@@ -477,7 +477,20 @@ function auditHarnessCoverage() {
 // F. SONDA LIVE (opcional) · certifica el comportamiento del middleware
 // ───────────────────────────────────────────────────────────────────────────
 const LIVE_TARGETS = [
-  { id: 'MC-F1', url: 'https://www.productoraear.com/celebraciones', expect: 200 },
+  // MC-F1 · `/celebraciones` es una ruta PURGADA por mandato constitucional:
+  // `next.config.ts:275-276` la redirige a `/` con `permanent: true` (301/308)
+  // para erradicar definitivamente el escaparate canibalizador que absorbía las
+  // URLs de venta. La aserción correcta NO es «200» (la ruta ya no sirve
+  // contenido propio por diseño) sino «3xx permanente aterrizando exactamente
+  // en `/`». Asertar 200 aquí medía una expectativa OBSOLETA contra una sonda
+  // viva: el código de producción medido es 308 (AMD-2: gana el contrato
+  // constitucional, y la aserción refuerza status + destino, no lo relaja).
+  {
+    id: 'MC-F1',
+    url: 'https://www.productoraear.com/celebraciones',
+    expect: 308,
+    expectedLocation: '/',
+  },
   {
     id: 'MC-F2',
     url: 'https://www.productoraear.com/proveedores?cat=finca',
@@ -546,6 +559,23 @@ function probe(target) {
   });
 }
 
+/**
+ * Ruta de aterrizaje canónica de una respuesta HTTP.
+ * Devuelve el `pathname` resuelto a partir de la cabecera `Location` (relativa o
+ * absoluta) o `null` si la respuesta no trae `Location` (2xx) o no es parseable.
+ * Existe para que una compuerta pueda exigir NO SÓLO el código de estado sino el
+ * destino exacto: «308» sin verificar el destino sería verde aunque redirigiese
+ * a la ruta equivocada.
+ */
+function resolveLocationPath(target, result) {
+  if (typeof result.location !== 'string' || result.location.length === 0) return null;
+  try {
+    return new URL(result.location, resolveTargetUrl(target)).pathname;
+  } catch {
+    return null;
+  }
+}
+
 async function auditLive() {
   // MC-F0 es una compuerta, no una nota: si no se sondeó un host real, el estado
   // es SIN_EVIDENCIA y el auditor DEBE fallar (EP-5: prohibido el verde por defecto).
@@ -571,19 +601,30 @@ async function auditLive() {
       target.forbiddenRedirect && typeof result.location === 'string'
         ? result.location.includes(target.forbiddenRedirect)
         : false;
-    const ok = result.status === target.expect && !sank;
+    // Destino canónico OPCIONAL: sólo se exige cuando el objetivo lo declara, de
+    // modo que los targets sin `expectedLocation` conservan su semántica previa
+    // (0 regresiones sobre MC-F2…MC-F5, que ya certificaban 200 sin refluir).
+    const landed =
+      target.expectedLocation === undefined
+        ? true
+        : resolveLocationPath(target, result) === target.expectedLocation;
+    const ok = result.status === target.expect && !sank && landed;
     record({
       id: target.id,
       severity: 'P0',
       area: 'live',
-      claim: `${target.url} responde ${target.expect} sin refluir a ${
-        target.forbiddenRedirect ?? 'otra ruta'
-      }`,
+      claim: `${target.url} responde ${target.expect}${
+        target.expectedLocation ? ` -> ${target.expectedLocation}` : ''
+      } sin refluir a ${target.forbiddenRedirect ?? 'otra ruta'}`,
       state: ok ? 'VERIFICADO' : 'FACHADA',
       evidence: { url: target.url, ...result, ts: new Date().toISOString() },
       detail: ok
         ? null
-        : 'Producción sigue sirviendo el comportamiento defectuoso (deploy pendiente o regresión).',
+        : target.expectedLocation !== undefined && !landed
+          ? `Redirección fuera del destino canónico: se esperaba ${target.expectedLocation} y aterrizó en ${
+              resolveLocationPath(target, result) ?? 'ninguna ruta (sin Location)'
+            }.`
+          : 'Producción sigue sirviendo el comportamiento defectuoso (deploy pendiente o regresión).',
     });
   }
 }

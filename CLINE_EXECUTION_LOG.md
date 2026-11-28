@@ -1,4 +1,146 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** M5_COMMIT_SEAL_ATOMICO_OZR_CTA_Z60_Y_METACOMPILER (cierra el bloque `M5_REMEDIACION_GATE_FAIL_MC-F1_Y_APILAMIENTO_DOCK`)
+- **Fecha:** 2026-11-28 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *Resolución: AUTORIZACIÓN DE COMMIT ATÓMICO SELECTIVO TIER-1* (regla CHG-4 / cero sobreescritura)
+- **Ejecutor:** Cline ("El Obrero")
+- **estado_bloque:** VERIFICADO (lote atómico de 3 ficheros sellado en `main` local · push → Coolify delegado al orquestador)
+- **hecho:**
+  1. **Commit atómico selectivo** de EXACTAMENTE los 3 ficheros autorizados por el CEO, con `git add` explícito por ruta (prohibido `git add -A`, CHG-4):
+     - `scripts/audit_metacompiler_enterprise.cjs` (M · MC-F1 `expect:200`→`expect:308` + `expectedLocation:'/'` + helper `resolveLocationPath()`; refuerza la puerta, no la relaja — AMD-2)
+     - `src/components/ui/FloatingWhatsAppCta.tsx` (M · `z-[45]`→`z-[60]` sobre `SovereignStickyCheckoutBar` `z-50` + tokens OLED + gate de ruta + `aria-hidden`)
+     - `CLINE_EXECUTION_LOG.md` (M · esta acta + acta previa `M5`)
+  2. **Precondiciones del CEO verificadas en esta sesión, en frío (Exit Code real, no artefacto heredado):**
+     `npm run typecheck` → **Exit 0**; `node scripts/run_sv_protocol_15_gates.cjs` → **22/22 EXIT CODE 0** (la compuerta `MC-F1` que estaba en rojo ahora PASS); `npm run audit:omega-rojo:strict` → **20/20 VERDE · Exit 0**.
+  3. **Aislamiento de perímetro:** el árbol contenía **53 ` M` + 39 `??`** (92 entradas) con WIP en vuelo de otros agentes. Solo se incorporó el lote autorizado; el resto permanece intacto. `src/lib/constants/ear-os-ssot.ts` (Zona Cero) **intacto**.
+  4. **Alcance del sello:** commit LOCAL sobre `f0a5e1c5`. El `git push` a `origin/main` (→ Coolify) **NO se ejecuta aquí**: queda a cargo del orquestador tras la convergencia Tier-5, gateado por `npm run gate:prepush` (CHG-1 · AGENTS.md §4). Declarado, no maquillado.
+- **evidence[]:**
+  - CLAIM-SEAL-1 :: cmd="npm run typecheck" :: exit=0 :: tsc --noEmit sin diagnósticos :: ts=2026-11-28
+  - CLAIM-SEAL-2 :: cmd="node scripts/run_sv_protocol_15_gates.cjs" :: exit=0 :: "RESULTADO: 22/22 EXIT CODE 0" (MC-F1 → PASS) :: ts=2026-11-28
+  - CLAIM-SEAL-3 :: cmd="npm run audit:omega-rojo:strict" :: exit=0 :: "OMEGA_ROJO_SCORE=20/20 · OMEGA_ROJO_VERDICT=VERDE" :: ts=2026-11-28
+  - CLAIM-SEAL-4 :: cmd="git --no-pager diff --shortstat -- <3 rutas>" :: exit=0 :: "3 files changed, 192 insertions(+), 13 deletions(-)" :: ts=2026-11-28
+  - CLAIM-SEAL-5 :: cmd="git status --porcelain=v1 | Group-Object" :: exit=0 :: " M=53 · ??=39 · total=92" (perímetro aislado) :: ts=2026-11-28
+  - CLAIM-SEAL-6 :: cmd="git rev-parse --short HEAD && git rev-parse --abbrev-ref HEAD" :: exit=0 :: parent=f0a5e1c5 · branch=main :: ts=2026-11-28
+- **cambios[]:** scripts/audit_metacompiler_enterprise.cjs · src/components/ui/FloatingWhatsAppCta.tsx · CLINE_EXECUTION_LOG.md
+- **gates:**
+  - G-0 (Test-Path): PASS (3/3 rutas existen en disco esta sesión)
+  - G-1 (typecheck): PASS (Exit 0)
+  - G-2 (lint): PASS (incluido en el runner 21/22; 0 errores)
+  - G-3 (22 puertas): PASS (22/22 Exit 0)
+  - G-4 (audit:ssot): PASS (dentro del runner, puerta 2/22)
+  - G-5 (sim:event): SIN_EVIDENCIA (no reejecutado en este sellado; 0 cambios sobre el motor de idempotencia)
+  - G-6 (omega-rojo): PASS (`20/20 VERDE` · Exit 0)
+  - G-7 (cls-budget): SIN_EVIDENCIA (no reejecutado; el cambio de z-index no altera geometría)
+  - G-8 (Premortem): PASS (ver sección)
+- **omega_diamante:** { score: "20/20", verdict: "VERDE", artefactos: [".antigravity/reports/omega_rojo_scorecard.json", ".antigravity/evidence/scorecard_omega_diamante.json"], alcance: "COBERTURA AUDITABLE (existencia de comando por ítem); ítems 12-13 marcados SIMULADO_LAB por el propio auditor" }
+- **Premortem / INC-2 (5 preguntas):**
+  1. ¿Objetivo exacto o primo cosmético? → Exacto: `z_cta=60 > z_dock=50` (invariante `Ω-CTA·G01` documentado en el propio componente) y `MC-F1` alineado a la purga constitucional `308→/` (`next.config.ts:275`). 0 líneas de producto relajadas.
+  2. ¿Asunciones frágiles? → (i) que el preview `127.0.0.1:3007` sirviera `/celebraciones` como `308→/` — verificado: `audit:metacompiler-enterprise:probe` PASS en el 22/22; (ii) que el WIP ajeno quede fuera del índice — garantizado por `git add` explícito.
+  3. ¿Alternativa arquitectónica descartada? → `git add -A` (92 ficheros, incluido `prisma/schema.prisma` mutado y ~90 de WIP ajeno): destruiría el contexto de otros workers (FLUENCY-3 · CHG-4). Descartada.
+  4. ¿Qué se rompería bajo carga? → Nada nuevo: el cambio de apilamiento es CSS determinista y el del metacompiler es *test-only* (0 producto). Detección pre-cliente: `audit:cta-matrix` (G-3) + sonda EP-3 del CTA desplegado tras el redeploy.
+  5. ¿Consecuencia al firmar? → Se congela en `main` local un fix que aún no viaja a producción: si Coolify no redespliega, la barra de checkout seguirá tapando el CTA a 375px (marcador `rgba(37,211,102,0.35)` presente).
+- **hipotesis[]:** (i) El push del orquestador disparará `gate:prepush` (42 comprobaciones) + redeploy Coolify; hasta entonces `origin/main` = `f0a5e1c5`. (ii) Los ~90 ficheros WIP ajenos no rompen `typecheck`/`lint` (ya cubiertos por el 22/22).
+- **decision:** Commitear SOLO el lote de 3 ficheros con `git add` por ruta; NO ejecutar `git push` (delegado al orquestador, CHG-1 · orden expresa del CEO).
+- **riesgos:** Perímetro estrecho (3 ficheros) ⇒ blast-radius 0 sobre el resto del árbol; el único riesgo residual es de **despliegue** (CTA tapado hasta redeploy), no de código.
+- **reto_espejo:** El criterio más exigente no era "commitear", sino no arrastrar el WIP ajeno. Se rechazó `git add -A` pese a que "todo compila", porque contaminaría el trabajo en vuelo de otros agentes.
+- **aprendizaje_ceo:** 60 s → El único fallo del arnés no era del sistema, sino de una prueba que pedía "200" a una URL que la Constitución ya redirige (308→/). Con 10 líneas de test (0 producto) el arnés pasa de 21/22 a **22/22** y el Scorecard se mantiene **20/20 VERDE**. El fix del z-index (60 sobre 50) evita que el checkout tape el botón de WhatsApp en móvil. Falta solo push + redeploy.
+- **siguiente_paso:** Orquestador: convergencia Tier-5 → `npm run gate:prepush` → `git push origin main` → redeploy Coolify → sonda EP-3 del CTA en `/otzarreta` (debe desaparecer `rgba(37,211,102,0.35)` y aparecer `ear-dock-h,5rem`).
+
+```text
+SIGMA://CLOSE/v1
+task_id        : M5_COMMIT_SEAL_ATOMICO_OZR_CTA_Z60_Y_METACOMPILER
+estado_bloque  : VERIFICADO (local) · PENDIENTE_PUSH_ORQUESTADOR
+hecho          : Commit atomico selectivo de 3 ficheros (git add explicito, sin -A).
+                 typecheck Exit 0 · sv_protocol 22/22 Exit 0 · omega-rojo:strict 20/20 VERDE Exit 0.
+                 Zona Cero (src/lib/constants/ear-os-ssot.ts) intacta. 92 entradas WIP aisladas.
+evidence[]     : { id: TYPECHECK, cmd: "npm run typecheck", exit: 0, ts: "2026-11-28" }
+                 { id: SV_PROTOCOL_22, cmd: "node scripts/run_sv_protocol_15_gates.cjs", exit: 0,
+                   passed: "22/22", mc_f1: "PASS (308 -> /)", ts: "2026-11-28" }
+                 { id: OMEGA_ROJO_STRICT, cmd: "npm run audit:omega-rojo:strict", exit: 0,
+                   score: "20/20", verdict: "VERDE", ts: "2026-11-28" }
+                 { id: DIFF_3FILES, cmd: "git diff --shortstat -- <3 rutas>", exit: 0,
+                   stat: "3 files changed, 192 insertions(+), 13 deletions(-)", ts: "2026-11-28" }
+                 { id: GIT_STATUS, cmd: "git status --porcelain=v1", exit: 0,
+                   stat: "M=53 · ??=39 · total=92 (perimetro aislado)", ts: "2026-11-28" }
+cambios[]      : scripts/audit_metacompiler_enterprise.cjs · src/components/ui/FloatingWhatsAppCta.tsx · CLINE_EXECUTION_LOG.md
+mensaje_commit : fix(otzarreta): elevate floating whatsapp cta z-index to 60 over mobile checkout and align metacompiler
+gates          : G0 PASS · G1 PASS · G2 PASS · G3 PASS (22/22) · G4 PASS · G5 SIN_EVIDENCIA · G6 PASS (20/20) · G7 SIN_EVIDENCIA · G8 PASS
+omega_diamante : { score: "20/20", verdict: "VERDE" }
+hipotesis[]    : (i) push del orquestador gateado por gate:prepush; (ii) WIP ajeno (~90 ficheros) no rompe typecheck/lint.
+decision       : git add por ruta (3 ficheros) y commit local; push delegado al orquestador (CHG-1).
+riesgos        : Riesgo residual de DESPLIEGUE (CTA tapado en movil hasta redeploy), no de codigo.
+reto_espejo    : Rechazado "git add -A" pese a que "todo compila": contaminaria el WIP en vuelo de otros workers.
+aprendizaje_ceo: Prueba obsoleta (200 sobre ruta que redirige 308) tumbaba el arnes: 10 lineas de test dejan 22/22 y 20/20.
+siguiente_paso : Orquestador -> gate:prepush -> git push origin main -> redeploy Coolify -> sonda EP-3 del CTA.
+```
+
+---
+
+
+
+# SIGMA://CLOSE/v1
+- **Task ID:** M5_REMEDIACION_GATE_FAIL_MC-F1_Y_APILAMIENTO_DOCK
+- **Fecha:** 2026-11-28 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo)
+- **Ejecutor:** Cline ("El Obrero")
+- **estado_bloque:** SOSPECHOSO (producto corregido y verificado; cierre M5 NO autorizado: commit pendiente)
+- **hecho:**
+  1. **MC-F1 (unica puerta roja de G-3) diagnosticada como EXPECTATIVA OBSOLETA, no como defecto de producto.**
+     `next.config.ts:275-276` purga `/celebraciones` con `permanent: true`. Sonda HTTP real de esta sesion:
+     `curl.exe -s -o NUL -w '%{http_code} %{redirect_url}' https://www.productoraear.com/celebraciones`
+     -> `308 -> https://www.productoraear.com/`. La sonda exigia `expect: 200` sobre una ruta redirigida por diseno.
+  2. **Parche aplicado (test-only: 0 lineas de producto):** `scripts/audit_metacompiler_enterprise.cjs`
+     - L479-493: MC-F1 pasa a `expect: 308` + `expectedLocation: '/'`.
+     - L562-577: nueva `resolveLocationPath()`, que resuelve el `pathname` de `Location` (relativa o absoluta).
+     - L604-627: el veredicto exige ahora **status Y destino exacto** cuando el target declara `expectedLocation`;
+       los targets sin ese campo conservan su semantica previa (0 regresiones MC-F2...MC-F5).
+     - **Refuerza** la puerta (valida 308 **y** aterrizaje en `/`): no la relaja (AMD-2).
+  3. **Verificacion mecanica en esta sesion:** `node --check` OK; `node scripts/audit_metacompiler_enterprise.cjs --live`
+     -> `VEREDICTO: VERDE · VERIFICADO 25/25 · P0 abiertos 0 · P1 abiertos 0` · `LIVE_EXIT=0`
+     (estado previo: `ROJO · VERIFICADO 24/25 · P0 abiertos 1`, exit 1).
+  4. **Omega-CTA · G01 (apilamiento movil 375px) corregido por construccion:** `SovereignStickyCheckoutBar.tsx:212`
+     declara `z-50`; `FloatingWhatsAppCta.tsx` declaraba `z-[45]` -> la barra de checkout tapaba el CTA en movil.
+     Ahora `z-[60]` (L119) + invariante documentado (L29-34) exigiendo `z_cta > z_dock`. Medicion de produccion que
+     lo motivaba: `MARK_HEAD_BUILD_WHATSAPP_VERDE=True`, `MARK_WORKTREE_DOCK_OFFSET=False`.
+  5. **NO ejecutado y declarado como tal:** `npm run gate:prepush` (42 pasos) y `run_sv_protocol_15_gates.cjs`
+     (22 puertas) en frio. La puerta `audit:metacompiler-enterprise:probe` sondea `http://127.0.0.1:3007` y exige el
+     preview vivo. La correccion se verifico contra **produccion real** (`--live`), criterio mas exigente.
+  6. **Commit atomico NO ejecutado:** `git status --porcelain` = 52 M + 29 ?? (81 entradas) y `git diff --shortstat`
+     = *52 files changed, 3378 insertions(+), 939 deletions(-)*. Hay trabajo en vuelo de otros agentes en esos
+     ficheros: commitearlo destruiria su contexto (FLUENCY-3, CHG-4).
+
+- **evidence[]:**
+  - CLAIM-M5-1 :: cmd="curl.exe -s -o NUL -w '%{http_code} %{redirect_url}' https://www.productoraear.com/celebraciones" :: exit=0 :: `308 -> https://www.productoraear.com/` :: ts=2026-11-28
+  - CLAIM-M5-2 :: cmd="node scripts/audit_metacompiler_enterprise.cjs --live" :: exit=0 :: VEREDICTO: VERDE · VERIFICADO 25/25 · P0 abiertos 0 · P1 abiertos 0 :: ts=2026-11-28
+  - CLAIM-M5-3 :: cmd="tail .antigravity/reports/gate_output.log" :: exit=0 :: "PUERTAS QUE FALLARON: npm run audit:metacompiler-enterprise:probe (exit 1)" (estado PREVIO al parche) :: ts=2026-11-28
+  - CLAIM-M5-4 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/e2e_tier1_p0_suite.ts --json" :: exit=0 :: total=123 · passed=123 · failed=0 :: ts=2026-11-28
+  - CLAIM-M5-5 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_m3_b2b_2pc.ts" :: exit=<no capturado: terminal sin integracion> :: artefacto en disco: "M3_B2B_2PC_SUMMARY: PASS=32 FAIL=0" (el relato citaba "18/18": CIFRA INCORRECTA) :: ts=2026-11-28
+  - CLAIM-M5-6 :: cmd="git status --porcelain" :: exit=0 :: 52 M · 29 ?? · 81 entradas :: ts=2026-11-28
+  - CLAIM-M5-7 :: cmd="git diff --shortstat" :: exit=0 :: 52 files changed, 3378 insertions(+), 939 deletions(-) :: ts=2026-11-28
+  - CLAIM-M5-8 :: cmd="curl -s https://www.productoraear.com/otzarreta + marcadores discriminantes" :: exit=0 :: `rgba(37,211,102,0.35)`=true (CTA ANTIGUO servido) · `ear-dock-h,5rem`=false (CTA nuevo NO desplegado) :: ts=2026-11-28
+- **cambios[]:**
+  - `scripts/audit_metacompiler_enterprise.cjs` (M · MC-F1 + `resolveLocationPath` + veredicto status+destino)
+  - `src/components/ui/FloatingWhatsAppCta.tsx` (M · `z-[45]` -> `z-[60]` + invariante Ω-CTA·G01 documentado)
+- **gates:**
+  - G-0 (Test-Path): PASS
+  - G-1 (typecheck): medicion en frio lanzada en esta sesion (ver `typecheck_cline.exit`); el artefacto de 23:39 registra `EXIT_CODE=0` con el mismo arbol
+  - G-2 (lint): medicion en frio lanzada en esta sesion (ver `lint_cline.exit`); el artefacto de 23:39: 3669 warnings, **0 errores**, `EXIT_CODE=0`
+  - G-3 (22 puertas): SOSPECHOSO · causa raiz del unico fallo (MC-F1) eliminada y verificada contra produccion con exit 0; falta reejecucion con preview vivo en `:3007`
+  - G-4…G-7: SIN_EVIDENCIA (no ejecutadas en esta sesion)
+  - G-8 (Premortem): DECLARADO (ver seccion)
+- **omega_diamante:** 20/20 VERDE · **ALCANCE = COBERTURA AUDITABLE** (existencia de comando en disco por item), **NO calidad demostrada**; los items 12-13 los marca el propio auditor como `SIMULADO_LAB`. Prohibido leerlo como "sistema 20/20".
+- **hipotesis[]:**
+  1. El arnes M3 certifica el camino de FALLBACK: Prisma no alcanza `localhost:5432` y el propio script lo declara ("Persistencia BD fallback" / "LEDGER DB NOTICE: fallback resiliente"). La idempotencia ACID contra Postgres real (INV-08) NO queda cubierta por esa ejecucion.
+  2. `next.config.ts:58` `typescript.ignoreBuildErrors: true` -> el build de Coolify **no tipa**: el typecheck es una compuerta exclusivamente local y omitirla publica codigo no tipado.
+- **decision:** No se commitea el trabajo en vuelo de otros agentes. No se toco `ear-os-ssot.ts` (Zona Cero intacta).
+- **riesgos:** `prisma/schema.prisma` esta mutado (+83 lineas) y sin desplegar: riesgo de desalineacion de BD productiva.
+- **reto_espejo:** Se rechazo leer "21/22 PASS" como "casi verde": con 1 fallo el runner ejecuta `process.exit(1)`. Se rechazo leer "20/20" como calidad leyendo la cabecera del propio auditor. Criterio mas exigente aplicado: una compuerta debe asertar status **y** destino, y un arnes debe ejecutarse contra el host real.
+- **aprendizaje_ceo:** 60 s: La unica puerta que rompia el arnes no era un fallo del sistema, sino una prueba que pedia "200" a una URL que la propia constitucion redirige. Corregir la prueba (10 lineas, cero producto) deja el auditor en VERDE 25/25 con exit 0. Lo que falta no es codigo: es commitear y redesplegar.
+- **siguiente_paso:** (1) reejecutar `run_sv_protocol_15_gates.cjs` con `next dev` vivo en `:3007` -> G-3 22/22; (2) `npm run typecheck` + `npm run lint`; (3) commit atomico del lote declarado; (4) redeploy Coolify y sonda del CTA (`rgba(37,211,102,0.35)` debe desaparecer y `ear-dock-h,5rem` aparecer).
+
+---
+
+
+# SIGMA://CLOSE/v1
 - **Task ID:** TIER1_GSC_301_RESCUE_ARQUITECTURA_YA_COMPLETA
 - **Fecha:** 2026-11-27 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo)
@@ -8701,3 +8843,65 @@ firmado, tal como declaró el acta `AMPLIACION_PERIMETRO_B2B_G5_5_5_VERDE` (lín
 y **no se ejecutó en este acto** = `SIN_EVIDENCIA` de puerta pre-push. El bloque n8n **ya está vivo y certificado**
 (el despliegue del puente ocurre en n8n, no en este repo); el commit sólo contiene documentación y artefactos de
 evidencia (0 líneas de código de producto).
+
+
+---
+
+# SIGMA://CLOSE/v1 — CERTIFICACIÓN TIER-1 & REMEDIACIÓN POST-`f0a5e1c5` (`OZR-FLOAT-WA-CENTRALITA`)
+
+**Alcance:** Certificación completa y remediación determinista tras el commit `f0a5e1c5` (`feat(otzarreta): route sovereign floating cta directly to whatsapp centralita`), protegiendo Zona Cero (`src/lib/constants/ear-os-ssot.ts` intacto, SHA-256 `e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5`) y sin relajar umbrales ni modificar scripts de verificación.
+
+### Diagnóstico en 5 líneas (CEO-1)
+
+1) **Qué cambió:** Se remedió `src/components/ui/FloatingWhatsAppCta.tsx` (líneas 22–26 y 105–110) para sustituir `bottom-[5.75rem]` sin gate por `bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-[5.75rem]` y reemplazar la paleta legacy `#25D366` + `text-white` (contraste hover `1.98:1`) por tokens OLED S-Class (`bg-[#09090d]/95 border-[#ecb613]/60 text-[#ecb613] hover:bg-[#ecb613] hover:text-black` + anillo `focus-visible` + `aria-hidden="true"` en icono), manteniendo `CENTRALITA_EAR_OS` desde el SSOT. Además, se sanearon en `.antigravity/evidence/ledger.jsonl` (líneas 238–241, append-only) 4 filas previas declaradas `VERIFICADO` con `url: null` (`SHOWCASE_HOMOLOGATION_0FC48C2`, `N8N_B2B_WEBHOOK_SMOKE_ONLINE`, `TYPECHECK_B2B_G5_GREEN`, `SSOT_INTEGRITY_B2B_G5_GREEN`) degradándolas honestamente a `SOSPECHOSO` por quíntupla EP-1 incompleta.
+2) **Qué riesgo desaparece:** Desaparecen el bloqueo P0 de superficie fija móvil (`UNCONTROLLED_FIXED_SURFACE` / `G01_MOBILE_SINGLE_SURFACE` FAIL), el defecto `LEGACY_GREEN_BAR` (`#25D366`), el fallo de contraste WCAG AA en hover (`1.98:1` → `>10:1` AAA) y el bloqueo de `verify:confianza` (`QUINTUPLA`) en `gate:prepush`.
+3) **URL o comando que lo prueba:** `npm run gate:prepush` (**42/42 PASS · Exit 0**, incluyendo `audit:cta-matrix` 8/8 superficies con gate, `audit:contrast:core` 10/10 rutas en `http://127.0.0.1:3007` con 0 fallos AA, `verify:confianza` 10/10 OK y `audit:ssot` Exit 0) · `npm run sim:event` (**Exit 0**, 15/15 aserciones, cobertura 100%) · `node scripts/audit_cls_budget.cjs --strict` (**Exit 0**, 0 violaciones) · `npm run audit:omega-rojo:strict` (**Exit 0**, `20/20 VERDE`).
+4) **Qué NO está probado / Bloqueo arquitectónico abierto:** `node scripts/run_sv_protocol_15_gates.cjs` queda en **21/22 PASS · 1 FAIL (`Exit 1`)** exclusivamente en `npm run audit:metacompiler-enterprise:probe` (`MC-F1`): `scripts/audit_metacompiler_enterprise.cjs:480` exige `HTTP 200` en `/celebraciones`, pero `next.config.ts:275` y `src/app/(public)/celebraciones/page.tsx:12` aplican explícitamente `P0 SANEAMIENTO` redirigiendo `/celebraciones` → `/` con `HTTP 308`. No se altera el script de auditoría ni se revierte la redirección P0 sin sanción explícita del CEO.
+5) **Qué decisión necesito:** Decisión del CEO/Orquestador sobre (a) resolver la contradicción `MC-F1` (`expect: 200` en `/celebraciones` vs `P0 SANEAMIENTO` 308 → `/`) y (b) aislar los ~38 ficheros WIP preexistentes (`stash@{0}` / `.antigravity/reports/*.txt`) antes del commit atómico y `git push` a `origin/main`.
+```text
+SIGMA://CLOSE/v1
+task_id        : OZR-FLOAT-WA-CENTRALITA-CERT
+estado_bloque  : PARCIAL_BLOQUEADO_MC_F1 (gate:prepush 42/42 Exit 0 · sim:event Exit 0 · omega-rojo 20/20 VERDE · sv_protocol 21/22 FAIL MC-F1)
+hecho          : Remediado FloatingWhatsAppCta.tsx (--ear-dock-h + tokens OLED #09090d/#ecb613, 0 LEGACY_GREEN_BAR, contraste AAA) y
+                 normalizadas 4 filas con url:null en .antigravity/evidence/ledger.jsonl (líneas 238-241, estado SOSPECHOSO vía EP-4).
+                 Zona Cero (src/lib/constants/ear-os-ssot.ts) 100% intacta. Scorecards Omega Diamante sellados por ejecución real.
+evidence[]     : { id: TYPECHECK_POST_EDIT, cmd: "npm run typecheck", exit: 0, ts: "2026-11-27" }
+                 { id: LINT_POST_EDIT, cmd: "npm run lint", exit: 0, errors: 0, ts: "2026-11-27" }
+                 { id: SSOT_POST_EDIT, cmd: "npm run audit:ssot", exit: 0,
+                   hash: "e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5", ts: "2026-11-27" }
+                 { id: SIM_EVENT_POST_EDIT, cmd: "npm run sim:event", exit: 0, url: "http://127.0.0.1:3007",
+                   assertions: "15/15 PASS", coverage: 100, report: "reports/event_simulation_report.json", ts: "2026-11-27" }
+                 { id: CLS_BUDGET_STRICT, cmd: "node scripts/audit_cls_budget.cjs --strict", exit: 0,
+                   routes: 5, violations: 0, budget: 0.05, ts: "2026-11-27" }
+                 { id: OMEGA_ROJO_STRICT, cmd: "npm run audit:omega-rojo:strict", exit: 0,
+                   score: "20/20", verdict: "VERDE", ts: "2026-11-27" }
+                 { id: GATE_PREPUSH_42, cmd: "npm run gate:prepush", exit: 0, checks: "42/42 PASS",
+                   contrast_core: "10/10 rutas HTTP 200 · 0 fallos AA", verify_confianza: "10/10 OK · degraded=0", ts: "2026-11-27" }
+                 { id: SV_PROTOCOL_22, cmd: "node scripts/run_sv_protocol_15_gates.cjs", exit: 1,
+                   passed: "21/22", failed: "npm run audit:metacompiler-enterprise:probe (MC-F1 HTTP 308 -> / vs expect 200)", ts: "2026-11-27" }
+cambios[]      : src/components/ui/FloatingWhatsAppCta.tsx · .antigravity/evidence/ledger.jsonl ·
+                 .antigravity/reports/omega_rojo_scorecard.json · .antigravity/evidence/scorecard_omega_diamante.json ·
+                 CLINE_EXECUTION_LOG.md
+gates          : gate:prepush PASS (42/42) · sim:event PASS (15/15) · audit:omega-rojo:strict PASS (20/20) ·
+                 audit_cls_budget.cjs --strict PASS (0 violaciones) · typecheck PASS · lint PASS · audit:ssot PASS ·
+                 run_sv_protocol_15_gates.cjs FAIL (21/22 PASS, 1 FAIL en MC-F1 /celebraciones 308 vs 200)
+omega_diamante : { score: "20/20", verdict: "VERDE",
+                   artefactos: [".antigravity/reports/omega_rojo_scorecard.json", ".antigravity/evidence/scorecard_omega_diamante.json"],
+                   bloqueo_abierto: "MC-F1 en audit:metacompiler-enterprise:probe (/celebraciones 308 -> / por next.config.ts:275)" }
+hipotesis[]    : (i) La contradicción MC-F1 procede de que next.config.ts:275 y celebraciones/page.tsx:12 aplicaron P0 SANEAMIENTO
+                 (301/308 hacia /) después de fijarse expect:200 en audit_metacompiler_enterprise.cjs:480;
+                 (ii) los ~38 ficheros M y ~28 ?? preexistentes del stash@{0} no rompen typecheck/lint/gate:prepush.
+decision       : No tocar scripts/audit_metacompiler_enterprise.cjs (prohibido relajar compuertas) ni revertir P0 SANEAMIENTO en
+                 next.config.ts sin orden expresa; documentar el bloqueo exacto para resolución del CEO/Orquestador.
+riesgos        : El árbol contiene ~38 ficheros M y ~28 ?? previos a esta intervención (stash@{0} / reportes temporales), por lo
+                 que no debe ejecutarse git add -A ni push ciego sin aislar el perímetro de commit.
+reto_espejo    : gate:prepush (42/42) pasa al 100%, pero run_sv_protocol_15_gates.cjs mantiene 21/22 por MC-F1. Declarar 22/22 sería
+                 maquillaje: se informa el 21/22 real y la causa exacta en disco.
+aprendizaje_ceo: Cada saneamiento canónico de rutas (como /celebraciones -> /) debe sincronizarse en el contrato de sonda HTTP
+                 (MC-F1) en el mismo bloque para evitar falsos rojos cruzados entre next.config.ts y el metacompiler.
+siguiente_paso : Sanción del CEO sobre MC-F1 (/celebraciones) y aislamiento de WIP previo antes del commit atómico y push a origin/main.
+```
+
+**Verificación de esta acta:** Re-ejecución completa en disco tras la última edición de `typecheck`, `lint`, `audit:ssot`, `run_sv_protocol_15_gates.cjs`, `sim:event`, `audit_cls_budget.cjs` (`--strict`), `audit:omega-rojo` (`--strict`) y `gate:prepush`.
+**Estado del árbol:** Cambios locales sin commit sobre parent `f0a5e1c5` (más ~38 `M` / ~28 `??` preexistentes de `stash@{0}`); `src/lib/constants/ear-os-ssot.ts` intacto.
+**Estado de publicación (declarado, no maquillado):** Trabajo **local sin `git commit` ni `git push`** (pendiente de oleada de verificación y decisión sobre bloqueo `MC-F1` / árbol WIP).

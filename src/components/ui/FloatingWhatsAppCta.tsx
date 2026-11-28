@@ -19,10 +19,19 @@ import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
  *
  * INV-12: el número nace del SSOT (`CENTRALITA_EAR_OS`), nunca de un literal.
  *
- * Visibilidad permanente (`flex`, sin `hidden lg:flex`): la ficha insignia
- * `/otzarreta` canaliza el 100% de su conversión por este disparador directo a
- * la Centralita — sin modal web intermedio — y el resto del sitio conserva el
- * copy genérico. El destino se resuelve por ruta, nunca por un literal.
+ * Visibilidad por ruta: en la ficha insignia `/otzarreta` (`flex` con offset
+ * `--ear-dock-h` sobre el dock móvil) canaliza el 100% de su conversión por
+ * este disparador directo a la Centralita — sin modal web intermedio — tanto
+ * en móvil como en escritorio. En el resto del sitio (`hidden lg:flex`) sólo se
+ * muestra en escritorio para no colisionar con `SovereignStickyCheckoutBar`
+ * en `/` ni duplicar al Concierge en móvil.
+ *
+ * APILAMIENTO (Ω-CTA · G01): `SovereignStickyCheckoutBar` se ancla en `z-50`
+ * (`src/components/checkout/SovereignStickyCheckoutBar.tsx:212`). Este disparador
+ * declara `z-[60]` para quedar SIEMPRE por encima del dock: con `z-[45]` la barra
+ * de checkout tapaba el CTA en móvil a 375px — defecto determinista de
+ * apilamiento, no cosmético. Si se cambia cualquiera de los dos `z`, hay que
+ * mantener estrictamente `z_cta > z_dock`.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -33,6 +42,8 @@ const DEFAULT_MESSAGE = 'Hola, me gustaría recibir información sobre los servi
 const OTZARRETA_MESSAGE = 'Hola Conserjería EAR OS, solicito disponibilidad para Restaurante Otzarreta (Derio).';
 /** Reconoce la ficha `/otzarreta` y su agenda (`restaurante-otzarreta`). */
 const OTZARRETA_SURFACE_PATTERN = /(?:^|\/)(?:otzarreta|restaurante-otzarreta)(?:\/|$)/i;
+/** Ficha insignia `/otzarreta`: única ruta donde el botón flota también en móvil (Concierge desactivado). */
+const OTZARRETA_FLAGSHIP_PATTERN = /^\/otzarreta(?:\/|$)/i;
 
 const WHATSAPP_DIGITS = CENTRALITA_EAR_OS.replace(/\D/g, '');
 const WHATSAPP_E164 = `+${WHATSAPP_DIGITS}`;
@@ -94,7 +105,9 @@ export const FloatingWhatsAppCta: React.FC = React.memo(function FloatingWhatsAp
   // El destino se resuelve por ruta: `/otzarreta` entra ya cualificado a la
   // Centralita; el resto del sitio mantiene el copy genérico. El número sigue
   // naciendo del SSOT (INV-12), nunca de un literal.
-  const message = OTZARRETA_SURFACE_PATTERN.test(pathname ?? '') ? OTZARRETA_MESSAGE : DEFAULT_MESSAGE;
+  const currentPath = pathname ?? '';
+  const isOtzarretaFlagship = OTZARRETA_FLAGSHIP_PATTERN.test(currentPath);
+  const message = OTZARRETA_SURFACE_PATTERN.test(currentPath) ? OTZARRETA_MESSAGE : DEFAULT_MESSAGE;
 
   return (
     <a
@@ -103,11 +116,11 @@ export const FloatingWhatsAppCta: React.FC = React.memo(function FloatingWhatsAp
       rel="noopener noreferrer"
       onClick={handleClick}
       data-lead-intake="whatsapp_click"
-      className="flex fixed bottom-[5.75rem] left-6 z-[45] items-center justify-center rounded-full border border-[#25D366]/60 bg-[#25D366] p-3.5 text-white shadow-[0_0_25px_rgba(37,211,102,0.35)] transition-all duration-300 hover:scale-110 hover:brightness-110 group"
+      className={`fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-[5.75rem] left-6 z-[60] ${isOtzarretaFlagship ? 'flex' : 'hidden lg:flex'} items-center justify-center rounded-full border border-[#ecb613]/60 bg-[#09090d]/95 p-3.5 text-[#ecb613] shadow-[0_0_25px_rgba(236,182,19,0.28)] transition-all duration-300 hover:scale-105 hover:bg-[#ecb613] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] group`}
       aria-label={`Solicitar disponibilidad por WhatsApp a la Centralita EAR OS (${CENTRALITA_EAR_OS})`}
       title={`WhatsApp directo · Centralita ${CENTRALITA_EAR_OS}`}
     >
-      <MessageCircle size={24} className="group-hover:animate-pulse" fill="currentColor" />
+      <MessageCircle size={24} className="group-hover:animate-pulse" fill="currentColor" aria-hidden="true" />
       <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 text-xs font-mono font-bold whitespace-nowrap">
         WHATSAPP DIRECTO · {CENTRALITA_EAR_OS}
       </span>
