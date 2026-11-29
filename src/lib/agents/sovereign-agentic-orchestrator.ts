@@ -105,7 +105,6 @@ export async function processSovereignAgentTurn(
   const panicVerdict = evaluatePanicButton({
     messageText: request.message,
     providerSlug: effectiveSlug,
-    totalEur: session.targetBudgetCents ? session.targetBudgetCents / 100 : undefined,
     clarificationCount: session.clarificationCount,
   });
 

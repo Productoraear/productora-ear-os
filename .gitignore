@@ -1,3 +1,6 @@
+# Local dumps & genomes
+EAR_OS_GENOMA_*.md
+
 node_modules
 .next/
 .vercel/

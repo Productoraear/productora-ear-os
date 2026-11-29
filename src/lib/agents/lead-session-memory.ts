@@ -275,7 +275,7 @@ export function extractParamsFromText(
   let targetBudgetCents = current.targetBudgetCents;
   if (!targetBudgetCents) {
     const budgetMatch = text.match(
-      /(\d{1,3}(?:[.\s]\d{3})*|\d{2,6})(?:[.,](\d{2}))?\s*(?:€|euros?|eur)\b/i,
+      /(\d{1,3}(?:[.\s]\d{3})*|\d{2,6})(?:[.,](\d{2}))?\s*(?:€|euros?\b|eur\b)/i,
     );
     if (budgetMatch) {
       const whole = budgetMatch[1].replace(/[.\s]/g, '');

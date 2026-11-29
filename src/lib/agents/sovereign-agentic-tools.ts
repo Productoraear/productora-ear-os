@@ -562,6 +562,7 @@ export interface ProposalLockDraftResult {
   readonly status: 'PENDING_PROVIDER_HITL_CONFIRMATION';
   readonly proposalSummary: string;
   readonly checkoutHoldHref: string;
+  readonly depositEur: number;
   readonly hitlPayload: {
     readonly ref: string;
     readonly clientName: string;
@@ -619,6 +620,7 @@ export function createProposalLockDraft(
     status: 'PENDING_PROVIDER_HITL_CONFIRMATION',
     proposalSummary,
     checkoutHoldHref,
+    depositEur: input.depositEur,
     hitlPayload: {
       ref,
       clientName: input.clientName,

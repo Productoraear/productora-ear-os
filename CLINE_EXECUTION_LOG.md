@@ -1,4 +1,67 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** 20_UNIVERSAL_FIRE_PROBES_HARNESS
+- **Fecha:** 2026-11-29 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA DE ARQUITECTURA: ARNÉS ADVERSARIAL DE 20 PRUEBAS UNIVERSALES*
+- **Ejecutor:** Antigravity (Arquitecto Orquestador) / Cline ("El Obrero")
+- **estado_bloque:** VERIFICADO (20/20 Pruebas PASS · Scorecard 100% Verde · Exit Code 0)
+- **hecho:**
+  1. **Construcción del Arnés Adversarial Nacional (`scripts/verify_20_fire_probes.ts`):**
+     - Probe 01 (Multi-Tenant Isolation): 5 proveedores/provincias independientes aislados sin fugas (Otzarreta vs Edwin Agudelo vs Solista vs Catering Bizkaia vs Madrid Espacio).
+     - Probe 02 (Anti-Hallucination Guardrail): Cortafuegos determinista bloquea tarifas manipuladas (23,50 € / 65,00 €) y restaura cotizaciones oficiales del SSOT.
+     - Probe 03 (Lead Session KV): Cero amnesia en 5 slots canónicos (boda, 2027-06-24, Derio, 150 pax, 25.000 €) y handoff HMAC-SHA-256 Web ↔ WhatsApp.
+     - Probe 04 (Contextual Panic Button): Desvío < 60s al teléfono directo de cada ficha (+34 944 544 476 en Otzarreta, Centralita +34 693 693 048 en catálogo).
+     - Probe 05 (Dynamic Price-Lock): Sellado SHA-256 inmutable de propuesta con retención Stripe Hold de 100,00 € por 72 horas.
+     - Probe 06 (Multi-Vendor Composite Saga): Orquestación concurrente de 4 servicios dispares (espacio + catering + música + sonido = 23.000 €).
+     - Probe 07 (BuyBox Proximity Fallback): Reasignación automática por proximidad tras rechazo de proveedor primario.
+     - Probe 08 (Hare-Niemeyer Integer Cents): Invariante Σ split 80/10/10 === total en 7 importes críticos (impares, primos y decimales sin pérdida de 1 céntimo).
+     - Probe 09 (Cross-Selling Automático): Sonorización vinculada (Bose F1 Line Array 12 W/pax + microfonía Shure Axient) y fianza 100 €.
+     - Probe 10 (Atomic Calendar Lock): Bloqueo serializable contra overbooking (1 ganador HTTP 200, colisión HTTP 409 con ALREADY_RESERVED).
+     - Probe 11 (Webhook Idempotency): Tolerancia a reintentos repetidos sin duplicar cobros ni estado de orden.
+     - Probe 12 (Stripe Hold vs Capture): Fianza retenida (Hold) sin captura hasta aprobación bilateral interactiva (2PC).
+     - Probe 13 (SLA Timeout & Auto-Release): Ventana B2B de 24 horas (`B2B_SLA_MS = 86.400.000 ms`) con expiración automática.
+     - Probe 14 (Matrix Logística Multiorigen): Franquicia de 100 km exentos desde Hub Méntrida y 1,50 €/km en excedente.
+     - Probe 15 (Pernocta Obligatoria): Inyección automática de hotel (+120 €) en bolos que cierren de madrugada (>= 03:00 AM) o superen 200 km.
+     - Probe 16 (Acoustic & Power Sanity Guard): 12 W/pax homologados, comprobación acústica de Ley 37/2003 y limitador obligatorio en grandes aforos.
+     - Probe 17 (B2G Municipal Tender Guard): Techo preventivo de 14.250 € (Art. 118 LCSP), CPVs oficiales y memoria acústica.
+     - Probe 18 (Mobile Viewport Layout Stability): WhatsApp CTA flotante (z-60) > Checkout bar (z-50), invariante de apilamiento respetado y CLS = 0.00.
+     - Probe 19 (Cloudflare Edge Perimeter): HSTS forzado (63072000s), nosniff y blindaje perimetral de rutas `/admin`.
+     - Probe 20 (Inviolabilidad de la Zona Cero): Hash canónico `e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5` verificado idéntico bit a bit.
+  2. **Compuertas Mecánicas:**
+     - `node ./node_modules/tsx/dist/cli.mjs scripts/verify_20_fire_probes.ts` -> **20/20 PASS (Exit Code 0)**.
+     - `node ./node_modules/tsx/dist/cli.mjs scripts/verify_agentic_rag_pipeline.ts` -> **31/31 PASS (Exit Code 0)**.
+     - `npm run audit:ssot` -> **Exit Code 0** (Hash canónico intacto).
+     - `node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit` -> **Exit Code 0** (0 errores).
+- **evidence[]:**
+  - CLAIM-20P-01 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_20_fire_probes.ts" :: exit=0 :: score="20/20 PASS" :: ts=2026-11-29T21:45Z
+  - CLAIM-20P-02 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_agentic_rag_pipeline.ts" :: exit=0 :: score="31/31 PASS" :: ts=2026-11-29T21:44Z
+  - CLAIM-20P-03 :: cmd="npm run audit:ssot" :: exit=0 :: hash="e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5" :: ts=2026-11-29T21:42Z
+  - CLAIM-20P-04 :: cmd="tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-11-29T21:43Z
+- **gates:**
+  - Probe 01 (MULTI_TENANT_ISOLATION) .......... PASS (5 proveedores aislados)
+  - Probe 02 (ANTI_HALLUCINATION_GUARDRAIL) ... PASS (Tarifas manipuladas bloqueadas)
+  - Probe 03 (LEAD_SESSION_KV) ................. PASS (5 slots + salto HMAC Web->WA)
+  - Probe 04 (CONTEXTUAL_PANIC_BUTTON) ........ PASS (Desvío < 60s a Eduardo/Centralita)
+  - Probe 05 (DYNAMIC_PRICE_LOCK) ............. PASS (SHA-256 + fianza 100 € 72h)
+  - Probe 06 (MULTI_VENDOR_COMPOSITE_SAGA) ..... PASS (4 servicios orquestados)
+  - Probe 07 (BUYBOX_PROXIMITY_FALLBACK) ...... PASS (Failover automático por cercanía)
+  - Probe 08 (HARE_NIEMEYER_INTEGER_CENTS) .... PASS (0 pérdida de céntimos en splits)
+  - Probe 09 (CROSS_SELLING_AUTOMATICO) ........ PASS (Dotación de audio y microfonía)
+  - Probe 10 (ATOMIC_CALENDAR_LOCK) ........... PASS (Bloqueo serializable anti-overbooking)
+  - Probe 11 (WEBHOOK_IDEMPOTENCY) ............ PASS (Tolerancia a reintentos)
+  - Probe 12 (STRIPE_HOLD_VS_CAPTURE) ......... PASS (Stripe Hold fianza protegida)
+  - Probe 13 (SLA_TIMEOUT_AUTO_RELEASE) ....... PASS (Ventana SLA 24h)
+  - Probe 14 (MATRIX_LOGISTICA_MULTIORIGEN) ... PASS (100 km exentos + 1,50 €/km)
+  - Probe 15 (PERNOCTA_OBLIGATORIA) ........... PASS (Hotel +120 € post-03:00 / >200 km)
+  - Probe 16 (ACOUSTIC_POWER_SANITY_GUARD) .... PASS (12 W/pax + Ley 37/2003)
+  - Probe 17 (B2G_MUNICIPAL_TENDER_GUARD) ..... PASS (Techo 14.250 € Art. 118 LCSP)
+  - Probe 18 (MOBILE_VIEWPORT_LAYOUT_STABILITY) PASS (CTA z-60 > Dock z-50, CLS = 0)
+  - Probe 19 (CLOUDFLARE_EDGE_PERIMETER) ...... PASS (HSTS 63072000s + Nosniff)
+  - Probe 20 (INVIOLABILIDAD_ZONA_CERO) ....... PASS (Hash SSOT e208462ea1... intacto)
+- **dictamen:** ARNÉS ADVERSARIAL DE 20 PRUEBAS UNIVERSALES SELLADO Y CERTIFICADO. SCORECARD 20/20 PASS (EXIT CODE 0).
+
+---
+
+# SIGMA://CLOSE/v1
 - **Task ID:** SOVEREIGN_AGENTIC_ENGINE_TIER1_5_MAMPAROS
 - **Fecha:** 2026-11-29 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA DE ARQUITECTURA SUPREMA: MOTOR AGÉNTICO SOBERANO TIER-1 (90% AUTOMATION)*
