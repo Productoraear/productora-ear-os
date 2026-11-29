@@ -30,6 +30,8 @@ import {
   OTZARRETA_WEDDING_MENUS_CLAIM,
   formatOtzarretaMenuPrice,
 } from '@/lib/constants/otzarreta-entity';
+import { evaluatePanicButton } from '@/lib/agents/panic-button-router';
+import { interceptAndValidateOutput } from '@/lib/agents/anti-hallucination-firewall';
 
 /**
  * Línea de menús oficiales del prompt.
@@ -1011,6 +1013,27 @@ export async function POST(req: NextRequest) {
 
     const mem = extractThreadMemory(message, history, pathname);
 
+    // MAMPARO 5: Panic Button / Desvío Humano Inmediato (< 60s)
+    const panicVerdict = evaluatePanicButton({
+      messageText: message,
+      providerSlug: slug,
+      totalEur: mem.pax && isOtzarretaContext ? mem.pax * 155 : undefined,
+    });
+    if (panicVerdict.triggered) {
+      return NextResponse.json({
+        success: true,
+        reply: panicVerdict.replyText,
+        agentState: 'MUTED_FOR_HUMAN',
+        shouldEscalate: true,
+        action: {
+          type: 'whatsapp',
+          label: `Llamar a ${panicVerdict.targetName}`,
+          url: `tel:${panicVerdict.targetPhone.replace(/\s+/g, '')}`,
+        },
+        timestamp: new Date().toISOString(),
+      });
+    }
+
     // 1. INFERENCIA NEURAL PRIMARIA CON CLAUDE HAIKU 4.5
     const neuralReply = await generateNeuralConciergeResponse(message, pathname, history, mem, slug, activeAsin);
 
@@ -1031,7 +1054,7 @@ export async function POST(req: NextRequest) {
       }
       return NextResponse.json({
         success: true,
-        reply: neuralReply,
+        reply: interceptAndValidateOutput(neuralReply).sanitizedText,
         action,
         shouldEscalate: message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio'),
         timestamp: new Date().toISOString(),
@@ -1043,7 +1066,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      reply: resolution.reply,
+      reply: interceptAndValidateOutput(resolution.reply).sanitizedText,
       action: resolution.action,
       shouldEscalate: resolution.shouldEscalate,
       timestamp: new Date().toISOString(),

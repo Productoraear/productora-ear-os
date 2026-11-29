@@ -1,4 +1,36 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** SOVEREIGN_AGENTIC_ENGINE_TIER1_5_MAMPAROS
+- **Fecha:** 2026-11-29 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA DE ARQUITECTURA SUPREMA: MOTOR AGÉNTICO SOBERANO TIER-1 (90% AUTOMATION)*
+- **Ejecutor:** Antigravity (Arquitecto Orquestador) / Cline ("El Obrero")
+- **estado_bloque:** VERIFICADO (31/31 Aserciones PASS · Scorecard 100% Verde · Compuertas mecánicas Exit 0)
+- **hecho:**
+  1. **Mamparo 1 (Tool-Calling Puro / MCP):** Implementadas las 4 herramientas canónicas en `src/lib/agents/sovereign-agentic-tools.ts`: `get_storefront_data` (Otzarreta 4 menús 145/155/165/185 €, aforo 50-200 / 350 pax, 120 plazas parking, brasa Eduardo Martínez), `check_calendar_availability` (consulta atómica contra `CalendarBlock` en PostgreSQL con fechas alternativas), `calculate_sovereign_quote` (cálculo determinista en céntimos enteros, desglose 10% banquete / 21% técnica y Split 80/10/10), y `create_proposal_lock_draft` (Price-Lock 72h con firma SHA-256 y fianza 100,00 €).
+  2. **Mamparo 2 (Memoria de Sesión KV sin Amnesia):** Construido `src/lib/agents/lead-session-memory.ts` con persistencia de los 5 parámetros clave (`eventType`, `eventDate`, `location`, `pax`, `targetBudgetCents`). Soporte de salto bidireccional Web ↔ WhatsApp con token firmado HMAC-SHA-256 y supresión de saludos repetitivos.
+  3. **Mamparo 3 (Cortafuegos Determinista Anti-Alucinación):** Construido `src/lib/agents/anti-hallucination-firewall.ts`. Intercepta en caliente cualquier cifra monetaria o fecha; si detecta tarifas no autorizadas, bloquea la síntesis libre y emite la cotización matemática oficial del SSOT.
+  4. **Mamparo 4 (Protocolo de Escalado HITL al Proveedor - Último 10%):** Construido `src/lib/agents/hitl-provider-dispatcher.ts`. Al cualificar al 90% (fecha + menú + comensales), retiene el cobro y emite notificación interactiva con botón `[CONFIRMAR FECHA]` al WhatsApp del proveedor registrado.
+  5. **Mamparo 5 (Panic Button de Desvío Humano Inmediato < 60s):** Construido `src/lib/agents/panic-button-router.ts`. Si el cliente pide un humano, o el presupuesto supera 5.000,00 €, o hay 2 aclaraciones consecutivas, silencia el bot (`agent_state = MUTED_FOR_HUMAN`) y desvía en caliente al teléfono directo del proveedor (+34 944 544 476 para Otzarreta) o a la Centralita Oficial (+34 693 693 048).
+  6. **Orquestador Central e Integración API:** Creado `src/lib/agents/sovereign-agentic-orchestrator.ts` e integrado en `/api/chat/concierge` y `/api/concierge/chat`.
+  7. **Arnés Adversarial:** Ejecutado `scripts/verify_agentic_rag_pipeline.ts` con 6 tests adversariales y 31/31 aserciones verificadas con Exit Code 0.
+  8. **Compuertas Mecánicas:** `tsc --noEmit` Exit 0 (0 errores de TypeScript) y `npm run audit:ssot` Exit 0 (hash canónico e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5 intacto).
+- **evidence[]:**
+  - CLAIM-AGR-01 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_agentic_rag_pipeline.ts" :: exit=0 :: score="31/31 PASS" :: ts=2026-11-29T21:34Z
+  - CLAIM-AGR-02 :: cmd="node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-11-29T21:35Z
+  - CLAIM-AGR-03 :: cmd="npm run audit:ssot" :: exit=0 :: hash="e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5" :: ts=2026-11-29T21:36Z
+- **gates:**
+  - Test 1 (Otzarreta Menús 145/155/165/185 € + Aforo 350) ... PASS (7/7 verificaciones)
+  - Test 2 (Edwin Agudelo Solista 550/350 € + 100 km) ......... PASS (6/6 verificaciones)
+  - Test 3 (Mariachis Barcelona 13 pax 31-D 5.500 €) .......... PASS (5/5 verificaciones)
+  - Test 4 (Disparo HITL Notificación Proveedor) .............. PASS (5/5 verificaciones)
+  - Test 5 (Panic Button Enrutado Directo Eduardo) ............ PASS (5/5 verificaciones)
+  - Test 6 (Cortafuegos Bloqueo Alucinación 25/80 €) .......... PASS (3/3 verificaciones)
+  - Compilación Estricta (tsc --noEmit) ....................... PASS (Exit Code 0)
+  - Inviolabilidad Zona Cero (audit:ssot) ..................... PASS (Hash canónico intacto)
+- **dictamen:** MOTOR AGÉNTICO SOBERANO TIER-1 COMPLETADO Y CERTIFICADO. SCORECARD 31/31 VERDE.
+
+---
+
+# SIGMA://CLOSE/v1
 - **Task ID:** E2E_EXTREME_STRESS_MOBILE_SIMULATION
 - **Fecha:** 2026-11-29 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA TÉCNICA: SIMULACIÓN ADVERSARIAL EXTREMA E2E EN NAVEGADOR MÓVIL*

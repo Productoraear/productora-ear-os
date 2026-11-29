@@ -18,6 +18,8 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 import { OTZARRETA_WEDDING_MENUS, formatOtzarretaMenuPrice } from '@/lib/constants/otzarreta-entity';
 import { buildWhatsAppHandoffUrl } from '@/lib/whatsapp/whatsapp-concierge';
+import { processSovereignAgentTurn } from '@/lib/agents/sovereign-agentic-orchestrator';
+import { interceptAndValidateOutput } from '@/lib/agents/anti-hallucination-firewall';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -215,6 +217,35 @@ export async function POST(request: Request) {
       : '';
 
     const lower = message.toLowerCase();
+    let reply = '';
+
+    // 0. EJECUCIÓN AGÉNTICA SOBERANA TIER-1 (5 MAMPAROS)
+    const sovereignTurn = await processSovereignAgentTurn({
+      message,
+      sessionId: (body as { sessionId?: string }).sessionId || ip,
+      providerSlug: isOtzarreta ? 'otzarreta' : isProviderFicha ? (pageContext.name || undefined) : undefined,
+      pathname: safePathname,
+      history,
+    });
+
+    if (sovereignTurn.panicButton?.triggered) {
+      return NextResponse.json({
+        success: true,
+        reply: sovereignTurn.replyText,
+        agentState: 'MUTED_FOR_HUMAN',
+        providers: [],
+        detectedLocation: {
+          province: 'Directo',
+          provinceSlug: 'directo',
+          category: 'Atención Directa',
+        },
+        panicButton: sovereignTurn.panicButton,
+      });
+    }
+
+    if (isOtzarreta || sovereignTurn.executedTools.quote || sovereignTurn.executedTools.storefront) {
+      reply = sovereignTurn.replyText;
+    }
 
     // 1. Detección heurística de provincia y categoría en lenguaje natural
     let detectedProv: string = provinceSlug || '';
@@ -263,7 +294,6 @@ export async function POST(request: Request) {
    - Escribe siempre cantidades redondas y naturales ("${TARIFA_ESTANDAR_SOLISTA_EUR} euros", "${TARIFA_BASE_SOLISTA_EUR} euros", "${DEPOSITO_STRIPE_EUR} euros"). Cero decimales mecánicos como ".00".`;
 
     // 4. Síntesis Conversacional S-Class (Tier 1: DeepSeek Cloud -> Tier 2: Gemini Flash -> Tier 3: Determinista)
-    let reply = '';
     const providersList = providers.map((p) => `${p.name} (${p.category || 'Proveedor'})`).join(', ');
 
     // ── ENRUTAMIENTO TAXONÓMICO (BLOQUE 4) ──────────────────────────────────
@@ -380,6 +410,13 @@ ${priceRule}
 
     // Normalizar fonéticamente cualquier cifra para que no existan aberraciones
     reply = normalizeCurrencyAndNumbers(reply);
+
+    // MAMPARO 3: Cortafuegos determinista anti-alucinación antes de emitir al cliente
+    const firewallCheck = interceptAndValidateOutput(
+      reply,
+      sovereignTurn.executedTools.quote,
+    );
+    reply = firewallCheck.sanitizedText;
 
     const cleanCentralitaDigits = CENTRALITA_EAR_OS.replace(/\D/g, '');
     const initialWaText = activeEntityName
