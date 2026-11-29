@@ -41,7 +41,7 @@ export interface SovereignQuoteInput {
   endHour?: number;
   /**
    * Franquicia logística aplicable AL SUJETO que despacha.
-   * - Hub Méntrida (Edwin Agudelo / base Méntrida): `LOGISTICA_KM_EXENTOS` (50).
+   * - Hub Méntrida (Edwin Agudelo / base Méntrida): `LOGISTICA_KM_EXENTOS` (100).
    * - Red Nacional: 0 — factura desde el km 0 de su propia base fiscal.
    * Si se omite, se aplica la franquicia del SSOT (comportamiento histórico).
    * Se resuelve SIEMPRE server-side con `logistics-origin.ts`.
@@ -84,7 +84,7 @@ export function calculateSovereignQuote(input: SovereignQuoteInput): SovereignQu
 
   /**
    * Payload firmado. La franquicia entra en la firma: dos sujetos con la misma
-   * distancia pero distinta franquicia (Hub 50 km vs Red 0 km) NO pueden
+   * distancia pero distinta franquicia (Hub 100 km vs Red 0 km) NO pueden
    * compartir `priceLockHash`. Recomputado y verificado siempre server-side en
    * `price-lock-verifier.ts` con el mismo `input`, sin hashes persistidos de
    * versiones anteriores.

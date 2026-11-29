@@ -47,10 +47,10 @@ interface BlockMutation {
 }
 
 const REVIEW_URLS = [
-  { label: '🏰 Finca Alubian (Madrid)', path: '/fincas/madrid/finca-alubian' },
-  { label: '🏰 Finca Salvago (Sevilla)', path: '/fincas/sevilla/finca-salvago' },
-  { label: '🏰 Finca San Dámaso (Madrid)', path: '/fincas/madrid/finca-san-damaso' },
-  { label: '🏰 Alquería Balada (Valencia)', path: '/fincas/valencia/alqueria-balada' },
+  { label: '🏰 Finca Alubian (Madrid)', path: '/fincas/p/madrid/finca-alubian' },
+  { label: '🏰 Finca Salvago (Sevilla)', path: '/fincas/p/sevilla/finca-salvago' },
+  { label: '🏰 Finca San Dámaso (Madrid)', path: '/fincas/p/madrid/finca-san-damaso' },
+  { label: '🏰 Alquería Balada (Valencia)', path: '/fincas/p/valencia/alqueria-balada' },
   { label: '🏰 Red General de Fincas', path: '/fincas' },
   { label: '⚡ Pantallas LED Mallorca', path: '/arsenal/pantallas-led/baleares' },
   { label: '⚡ Pantallas LED Madrid', path: '/arsenal/pantallas-led/madrid' },

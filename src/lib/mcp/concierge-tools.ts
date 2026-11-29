@@ -46,11 +46,15 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 import {
+  computeCombinedQuote,
   computeRider,
   computeSoloQuote,
   computeSplit,
   isAcousticContext,
   type AcousticContext,
+  type AcousticTierSpec,
+  type CombinedQuoteInput,
+  type CombinedQuoteResult,
   type QuoteBreakdown,
   type RiderResult,
   type SplitBreakdown,
@@ -400,6 +404,7 @@ export function runSimularPresupuesto(
 
 export interface RiderAcusticoData {
   readonly rider: RiderResult | null;
+  readonly acousticTier: AcousticTierSpec | null;
   readonly healthLimitDb: number;
   readonly wattsPerPax: number;
   /** `true` cuando el techo del contexto supera el límite de salud pública. */
@@ -418,6 +423,7 @@ export function runAuditarRiderAcustico(
   if (!isAcousticContext(input.context)) {
     return envelopeFail('CONTEXTO_ACUSTICO_DESCONOCIDO', { ...meta, source: 'live' }, {
       rider: null,
+      acousticTier: null,
       healthLimitDb: LIMITE_SPL_DB,
       wattsPerPax: WATTS_PER_PAX,
       exceedsPublicHealthLimit: false,
@@ -428,12 +434,55 @@ export function runAuditarRiderAcustico(
   return envelopeOk(
     {
       rider,
+      acousticTier: rider.acousticTier,
       healthLimitDb: LIMITE_SPL_DB,
       wattsPerPax: WATTS_PER_PAX,
       exceedsPublicHealthLimit: rider.maxDba > LIMITE_SPL_DB,
     },
     { ...meta, source: 'live' },
   );
+}
+
+export const cotizarEventoCombinadoInputSchema = z
+  .object({
+    destination: z.string().min(2).max(120).optional(),
+    distanceKm: z.number().min(0).max(5000),
+    pax: z.number().int().positive().max(5000),
+    context: z.enum(['festejo', 'boda_exterior', 'boda_interior', 'solista', 'vimume_senior']),
+    endHour: z.number().int().min(0).max(23).optional(),
+    coupon: z.string().max(64).nullable().optional(),
+    affiliateCode: z.string().max(64).nullable().optional(),
+  })
+  .strict();
+
+export type CotizarEventoCombinadoInput = z.infer<typeof cotizarEventoCombinadoInputSchema>;
+
+/**
+ * Cotización combinada determinista (Tarifa Artista + Pack Sonido + Logística/Hotel).
+ * Helper exportado del motor MCP sin alterar el catálogo cerrado de 10 tools públicas.
+ */
+export function runCotizarEventoCombinado(
+  input: CombinedQuoteInput,
+  meta: EnvelopeMeta = { source: 'live' },
+): ToolEnvelope<CombinedQuoteResult | null> {
+  const parsed = cotizarEventoCombinadoInputSchema.safeParse(input);
+  if (!parsed.success) {
+    const details = parsed.error.issues
+      .map((issue) => (issue.path.length > 0 ? `${issue.path.join('.')}: ${issue.message}` : issue.message))
+      .join('; ');
+    return envelopeFail(
+      `INVALID_COMBINED_QUOTE_INPUT: ${details}`,
+      { ...meta, source: 'live' },
+      null,
+    );
+  }
+  try {
+    const data: CombinedQuoteResult = computeCombinedQuote(parsed.data);
+    return envelopeOk(data, { ...meta, source: 'live' });
+  } catch (error: unknown) {
+    const detail = error instanceof Error ? error.message : 'COMBINED_QUOTE_FAILURE';
+    return envelopeFail(detail, { ...meta, source: 'live' }, null);
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════════════════ */
@@ -1228,7 +1277,7 @@ function describeToolCall(result: ToolCallResult): string {
         : '';
       return (
         `- auditar_rider_acustico: ${data.rider.minDba}-${data.rider.maxDba} dBA · ${data.rider.watts} W de potencia ` +
-        `para el aforo · límite salud pública ${data.healthLimitDb} dB.${flag}`
+        `para el aforo · dotación ${data.rider.acousticTier.equipmentSummary} · límite salud pública ${data.healthLimitDb} dB.${flag}`
       );
     }
     case 'verificar_fecha': {

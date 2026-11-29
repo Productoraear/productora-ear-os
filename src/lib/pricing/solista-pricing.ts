@@ -238,7 +238,8 @@ export function calculateSolistaQuote(input: SolistaQuoteInput): SolistaQuoteBre
     distanciaKm > LOGISTICA_KM_HOTEL ||
     (typeof input.horaFin === 'number' &&
       Number.isFinite(input.horaFin) &&
-      input.horaFin >= HORA_FIN_HOTEL);
+      input.horaFin >= HORA_FIN_HOTEL &&
+      input.horaFin < 12);
   const hotelCents = requiereHotel ? toCents(SUPLEMENTO_HOTEL_EUR) : 0;
 
   const totalCents = tarifaAplicadaCents + costeKmCents + hotelCents;

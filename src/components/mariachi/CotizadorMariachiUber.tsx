@@ -92,8 +92,8 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
   };
 
   return (
-    <div id="cotizador-uber" className="my-12 p-6 md:p-8 rounded-3xl bg-zinc-950 border border-amber-500/30 shadow-2xl text-white">
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-4 mb-6">
+    <div id="cotizador-uber" className="my-12 p-6 md:p-8 rounded-3xl bg-[#050507] border border-amber-500/30 shadow-[0_0_25px_rgba(236,182,19,0.12)] text-white">
+      <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
         <div>
           <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-400 text-black uppercase tracking-widest">
             S-Class Dispatch
@@ -135,7 +135,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
               <select
                 value={format}
                 onChange={(e) => setFormat(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
               >
                 {Object.keys(formatPrices).map((fmt) => (
                   <option key={fmt} value={fmt}>{fmt} ({formatPrices[fmt]} €)</option>
@@ -150,7 +150,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
                 required
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
               />
             </div>
 
@@ -161,7 +161,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
                 step="900"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
               />
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
                 placeholder="Ej: Paseo de la Castellana"
                 value={street}
                 onChange={(e) => setStreet(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
               />
             </div>
             <div>
@@ -202,7 +202,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
                 placeholder="Ej: 14, Finca San José"
                 value={number}
                 onChange={(e) => setNumber(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
               />
             </div>
             <div>
@@ -213,7 +213,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
                 placeholder="28001"
                 value={postalCode}
                 onChange={(e) => setPostalCode(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
               />
             </div>
           </div>
@@ -228,7 +228,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
               value={arrivalNotes}
               onChange={(e) => setArrivalNotes(e.target.value)}
               placeholder="Ej: Entrada trasera de servicio para no arruinar la sorpresa. Preguntar por Carmen en recepción."
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+              className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
             />
           </div>
 
@@ -243,12 +243,12 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
               placeholder="+34693693048"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+              className="w-full bg-[#0a0a0c] border border-white/10 rounded-xl p-3 text-xs text-white focus:border-amber-400 focus:outline-none"
             />
           </div>
 
           {/* Cláusula Antipicaresca */}
-          <div className="p-4 rounded-xl bg-zinc-900/90 border border-red-500/30 flex items-start gap-3">
+          <div className="p-4 rounded-xl bg-[#0a0a0c]/90 border border-red-500/30 flex items-start gap-3">
             <input
               type="checkbox"
               id="antiFraud"
@@ -266,11 +266,11 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold uppercase text-xs md:text-sm tracking-widest shadow-lg hover:from-amber-300 hover:to-amber-400 transition disabled:opacity-50"
+              className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold uppercase text-xs md:text-sm tracking-widest shadow-[0_0_25px_rgba(236,182,19,0.10)] hover:from-amber-300 hover:to-amber-400 transition disabled:opacity-50"
             >
               {isSubmitting ? "Verificando Despacho Blindado..." : `Reservar con Depósito Blindado (50%: ${depositPrice} €)`}
             </button>
-            <p className="text-center text-[10px] text-zinc-500 mt-2">
+            <p className="text-center text-[10px] text-zinc-400 mt-2">
               * El 50% restante se liquida únicamente a través de la pasarela segura tras verificar la llegada in situ del mariachi.
             </p>
           </div>

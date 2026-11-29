@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Volume2,
   Mic2,
@@ -116,6 +116,8 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
   const [selectedCat, setSelectedCat] = useState<string>("todos");
   const [cart, setCart] = useState<{ [id: string]: number }>({});
   const [guestsCount, setGuestsCount] = useState<number>(150);
+  // Slop 36 / WCAG 2.3.3: las micro-interacciones respetan prefers-reduced-motion.
+  const shouldReduceMotion = useReducedMotion();
 
   const filteredItems = selectedCat === "todos"
     ? ARSENAL_CATALOG
@@ -176,15 +178,15 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
               step="10"
               value={guestsCount}
               onChange={(e) => setGuestsCount(Number(e.target.value))}
-              className="w-full accent-[#ecb613] bg-zinc-800 rounded-lg cursor-pointer h-2"
+              className="w-full accent-[#ecb613] bg-white/[0.06] rounded-lg cursor-pointer h-2"
             />
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="rounded-xl border border-white/5 bg-black/40 p-3 text-center">
-                <span className="text-[10px] uppercase font-mono text-zinc-500">Potencia Óptima</span>
+                <span className="text-[10px] uppercase font-mono text-zinc-400">Potencia Óptima</span>
                 <p className="text-lg font-bold text-white">{recommendedWatts} W</p>
               </div>
               <div className="rounded-xl border border-white/5 bg-black/40 p-3 text-center">
-                <span className="text-[10px] uppercase font-mono text-zinc-500">Presión Legal</span>
+                <span className="text-[10px] uppercase font-mono text-zinc-400">Presión Legal</span>
                 <p className="text-lg font-bold text-[#ecb613]">&lt; 85 dBA</p>
               </div>
             </div>
@@ -220,10 +222,10 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
           {filteredItems.map((item) => (
             <motion.div
               layout
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.95 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
               key={item.id}
               className={`rounded-3xl border p-6 flex flex-col justify-between backdrop-blur-md relative transition-all duration-300 ${
                 item.popular
@@ -238,7 +240,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
               )}
 
               <div className="space-y-3">
-                <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">{item.brand}</span>
+                <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">{item.brand}</span>
                 <h3 className="text-lg font-bold text-white leading-snug">{item.name}</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">{item.specs}</p>
 
@@ -262,7 +264,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
               <div className="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
                 <div>
                   <span className="text-2xl font-extrabold text-white">{item.pricePerDayEur} €</span>
-                  <span className="text-xs text-zinc-500"> / jornada</span>
+                  <span className="text-xs text-zinc-400"> / jornada</span>
                 </div>
 
                 <button
@@ -280,9 +282,9 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
       {/* 4. BARRA DE CIERRE TRANSACCIONAL (STRIPE PRICE-LOCK DEDUCIBLE) */}
       {totalItemsCount > 0 && (
         <motion.div
-          initial={{ y: 50, opacity: 0 }}
+          initial={shouldReduceMotion ? false : { y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="fixed bottom-6 left-4 right-4 max-w-4xl mx-auto rounded-3xl border border-[#ecb613]/50 bg-[#030305]/95 p-5 backdrop-blur-xl shadow-2xl z-50 flex flex-wrap items-center justify-between gap-4"
+          className="fixed bottom-6 left-4 right-4 max-w-4xl mx-auto rounded-3xl border border-[#ecb613]/50 bg-[#030305]/95 p-5 backdrop-blur-xl shadow-[0_0_25px_rgba(236,182,19,0.12)] z-50 flex flex-wrap items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">

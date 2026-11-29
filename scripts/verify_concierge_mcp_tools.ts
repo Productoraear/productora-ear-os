@@ -382,7 +382,7 @@ async function main(): Promise<void> {
     'Claro. ```json\n{"tool_calls":[' +
     '{"name":"tarifa_logistica","arguments":{"distanceKm":120,"endHour":3}},' +
     '{"name":"cobrar_sin_permiso","arguments":{"eur":9999}},' +
-    '{"name":"split_soberano","args":{"totalEur":575}}' +
+    '{"name":"split_soberano","args":{"totalEur":500}}' +
     ']}\n```';
   const plan = parseToolPlan(llmReply);
   const planNames: readonly string[] = plan.map((call) => call.name);
@@ -403,13 +403,13 @@ async function main(): Promise<void> {
   check(
     'T18_EXECUTE_PLAN',
     execution.results.length === 2 &&
-      facts.includes('TOTAL 575.00 €') &&
-      facts.includes('460.00') &&
+      facts.includes('TOTAL 500.00 €') &&
+      facts.includes('400.00') &&
       facts.includes('HECHOS VERIFICADOS') &&
       facts.includes('NO RECALCULAR') &&
       execution.anyFailure === false,
-    `resultados=${execution.results.length} total_en_prompt=${facts.includes('TOTAL 575.00 €')} ` +
-      `split_en_prompt=${facts.includes('460.00')} fallos=${execution.anyFailure}`,
+    `resultados=${execution.results.length} total_en_prompt=${facts.includes('TOTAL 500.00 €')} ` +
+      `split_en_prompt=${facts.includes('400.00')} fallos=${execution.anyFailure}`,
   );
 
   report();

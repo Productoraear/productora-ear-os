@@ -5,6 +5,14 @@ import {
     SmartContractDocument,
 } from '@/lib/contracts/smartContractEngine';
 import { TARIFA_BASE_SOLISTA_EUR, DEPOSITO_STRIPE_EUR, CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import {
+    assertContractIssuable,
+    computeParametricDepositEur,
+    getB2bOrder,
+    getBookingRequest,
+    persistB2bOrderUpdate,
+    type B2bOrderLike,
+} from '@/lib/booking/b2b-orchestration';
 import { prisma } from '@/lib/prisma';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 
@@ -13,6 +21,9 @@ export const runtime = 'nodejs';
 
 interface GenerateContractRequestBody {
     requestId: string;
+    b2bOrderId?: string;
+    customDepositEur?: number;
+    customDepositPct?: number;
     client: {
         name: string;
         taxId?: string;
@@ -21,7 +32,7 @@ interface GenerateContractRequestBody {
         address?: string;
     };
     provider: {
-        id: string;
+        id?: string;
         name: string;
         taxId?: string;
         email: string;
@@ -65,9 +76,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             );
         }
 
-        if (!body.provider?.id || !body.provider?.name || !body.provider?.email) {
+        if (!body.provider?.name || !body.provider?.email) {
             return NextResponse.json(
-                { success: false, error: 'Datos de proveedor incompletos (id, name, email requeridos).' },
+                { success: false, error: 'Datos de proveedor incompletos (name, email requeridos).' },
                 { status: 400 }
             );
         }
@@ -77,6 +88,141 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 { success: false, error: 'Detalles del evento incompletos (date, location, city requeridos).' },
                 { status: 400 }
             );
+        }
+
+        // Default-Deny Gate (F5): nunca emitir contrato sin acuse "OK" expreso persistido en servidor.
+        // El cliente NO puede inyectar `b2bOrder` ni auto-afirmar `providerAccepted: true`.
+        const trimmedRequestId = body.requestId.trim();
+        const trimmedB2bOrderId = typeof body.b2bOrderId === 'string' ? body.b2bOrderId.trim() : '';
+        const lookupKey = trimmedB2bOrderId || trimmedRequestId;
+        const persistedOrder = await getB2bOrder(lookupKey);
+
+        if (trimmedB2bOrderId && !persistedOrder) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    code: 'DEFAULT_DENY_ORDER_NOT_FOUND',
+                    error: `Default-Deny: pedido B2B ${trimmedB2bOrderId} no encontrado en servidor.`,
+                },
+                { status: 409 }
+            );
+        }
+
+        if (
+            trimmedB2bOrderId &&
+            persistedOrder?.requestId &&
+            persistedOrder.requestId.trim() !== trimmedRequestId
+        ) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    code: 'B2B_ORDER_REQUEST_MISMATCH',
+                    error: `Conflicto de integridad: el pedido B2B ${trimmedB2bOrderId} no corresponde al requestId ${trimmedRequestId}.`,
+                },
+                { status: 409 }
+            );
+        }
+
+        const resolvedB2bOrder: B2bOrderLike | undefined = persistedOrder ?? undefined;
+        let safeBaseAmount = TARIFA_BASE_SOLISTA_EUR;
+        let parametricDeposit = DEPOSITO_STRIPE_EUR;
+
+        if (resolvedB2bOrder) {
+            try {
+                assertContractIssuable(resolvedB2bOrder);
+            } catch (denyErr) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        code: 'DEFAULT_DENY_PENDING_PROVIDER_OK',
+                        error:
+                            denyErr instanceof Error
+                                ? denyErr.message
+                                : 'Contrato bloqueado (Default-Deny): faltan acuses OK de proveedores.',
+                    },
+                    { status: 409 }
+                );
+            }
+
+            const orderLineSum = resolvedB2bOrder.lines.reduce(
+                (acc, line) =>
+                    acc +
+                    (typeof line.priceEur === 'number' && Number.isFinite(line.priceEur)
+                        ? Math.max(0, line.priceEur)
+                        : 0),
+                0
+            );
+            const persistedOrderBase =
+                typeof resolvedB2bOrder.totalEur === 'number' &&
+                Number.isFinite(resolvedB2bOrder.totalEur) &&
+                resolvedB2bOrder.totalEur > 0
+                    ? resolvedB2bOrder.totalEur
+                    : orderLineSum;
+            safeBaseAmount =
+                persistedOrderBase > 0
+                    ? Math.max(DEPOSITO_STRIPE_EUR, Math.round(persistedOrderBase * 100) / 100)
+                    : TARIFA_BASE_SOLISTA_EUR;
+
+            const b2bDepositSum = resolvedB2bOrder.lines.reduce(
+                (acc, line) =>
+                    acc +
+                    computeParametricDepositEur({
+                        lineTotalEur: line.priceEur ?? 0,
+                        customDepositEur:
+                            line.customDepositEur ??
+                            (line.customDepositPct ? null : line.depositEur),
+                        customDepositPct: line.customDepositPct,
+                    }),
+                0
+            );
+            const authoritativeDeposit = Math.max(
+                DEPOSITO_STRIPE_EUR,
+                typeof resolvedB2bOrder.depositTotalEur === 'number' &&
+                    Number.isFinite(resolvedB2bOrder.depositTotalEur)
+                    ? resolvedB2bOrder.depositTotalEur
+                    : 0,
+                Math.round(b2bDepositSum * 100) / 100
+            );
+            parametricDeposit = computeParametricDepositEur({
+                lineTotalEur: safeBaseAmount,
+                customDepositEur: authoritativeDeposit,
+            });
+        } else {
+            const persistedReq = await getBookingRequest(trimmedRequestId);
+            const requestConfirmed =
+                persistedReq?.status === 'ACCEPTED_BY_PROVIDER' ||
+                persistedReq?.status === 'FIANZA_STRIPE_LOCKED';
+            if (!requestConfirmed) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        code: 'DEFAULT_DENY_PENDING_PROVIDER_OK',
+                        error:
+                            'Default-Deny: Prohibido emitir contrato sin acuse "OK" expreso previo del proveedor persistido en servidor.',
+                    },
+                    { status: 409 }
+                );
+            }
+
+            const isStandaloneArtist =
+                persistedReq.category === 'artistas' ||
+                persistedReq.category === 'artista' ||
+                persistedReq.providerId === 'e78903' ||
+                persistedReq.providerId.toLowerCase().includes('edwin') ||
+                body.provider.id === 'e78903';
+            const rawReqBase =
+                typeof persistedReq.budgetEur === 'number' &&
+                Number.isFinite(persistedReq.budgetEur) &&
+                persistedReq.budgetEur > 0
+                    ? persistedReq.budgetEur
+                    : TARIFA_BASE_SOLISTA_EUR;
+            safeBaseAmount = isStandaloneArtist
+                ? Math.max(TARIFA_BASE_SOLISTA_EUR, Math.round(rawReqBase * 100) / 100)
+                : Math.max(DEPOSITO_STRIPE_EUR, Math.round(rawReqBase * 100) / 100);
+            parametricDeposit = computeParametricDepositEur({
+                lineTotalEur: safeBaseAmount,
+                customDepositEur: persistedReq.depositEur,
+            });
         }
 
         const params: GenerateContractParams = {
@@ -89,7 +235,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 address: body.client.address,
             },
             provider: {
-                id: body.provider.id,
+                id: body.provider.id ?? body.provider.email,
                 name: body.provider.name,
                 taxId: body.provider.taxId,
                 email: body.provider.email,
@@ -107,12 +253,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 venueName: body.eventDetails.venueName,
                 estimatedPax: body.eventDetails.estimatedPax,
             },
-            baseAmount: typeof body.baseAmount === 'number' && body.baseAmount > 0
-                ? body.baseAmount
-                : TARIFA_BASE_SOLISTA_EUR,
-            depositPaid: typeof body.depositPaid === 'number' && body.depositPaid >= 0
-                ? body.depositPaid
-                : DEPOSITO_STRIPE_EUR,
+            baseAmount: safeBaseAmount,
+            depositPaid: parametricDeposit,
+            providerAccepted: true,
+            requireProviderAck: true,
+            b2bOrder: resolvedB2bOrder,
         };
 
         const contract: SmartContractDocument = generateSmartContract(params);
@@ -135,6 +280,24 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             }
         } catch (dbError) {
             console.warn('[CONTRACT_GENERATE] Persistencia BD fallback (continuando con contrato emitido):', dbError);
+        }
+
+        if (resolvedB2bOrder) {
+            const nextStatus =
+                resolvedB2bOrder.status === 'PAID_ESCROW' ? 'PAID_ESCROW' : 'CONTRACT_ISSUED';
+            await persistB2bOrderUpdate(
+                {
+                    ...resolvedB2bOrder,
+                    status: nextStatus,
+                    contractId: persistedId,
+                    contractSha256: contract.sha256Hash,
+                },
+                {
+                    action: nextStatus === 'PAID_ESCROW' ? 'CONTRACT_ISSUED_POST_ESCROW' : 'CONTRACT_ISSUED',
+                    actor: 'SYSTEM',
+                    details: { contractId: persistedId, sha256Hash: contract.sha256Hash },
+                }
+            );
         }
 
         // 2. Despacho no bloqueante al cluster n8n (cero leads huérfanos)

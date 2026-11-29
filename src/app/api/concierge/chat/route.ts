@@ -5,14 +5,17 @@ import {
   type WhatsAppSessionHandoff,
 } from '@/lib/whatsapp/whatsapp-concierge';
 import {
+  AJUSTE_PREVENTIVO_B2G_EUR,
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
   LIMITE_SPL_DB,
+  LIMITE_B2G_LCSP_EUR,
   LOGISTICA_EUR_PER_KM,
-  LOGISTICA_KM_EXENTOS,
+  SOLISTA_KM_INCLUIDOS,
   SPLIT_SOBERANO,
   SUPLEMENTO_HOTEL_EUR,
   TARIFA_BASE_SOLISTA_EUR,
+  TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import { OTZARRETA_MAPS_URL, resolveOtzarretaQuery } from '@/lib/rag/provider-context';
 import { requireAdmin } from '@/lib/security/adminGuard';
@@ -143,7 +146,69 @@ const OTZARRETA_ROUTE_PATTERN = /(?:^|\/)(?:otzarreta|restaurante-otzarreta)(?:\
 
 function isOtzarretaTenant(pathname: string, providerSlug: string | null | undefined): boolean {
   if (providerSlug && /^(restaurante-)?otzarreta$/i.test(providerSlug.trim())) return true;
+  if (pathname.includes('/fincas/restaurante-eduardo-martinez')) return true;
   return OTZARRETA_ROUTE_PATTERN.test(pathname);
+}
+
+const NON_VENUE_EDWIN_RE = /\b(?:edwin(?:\s+agudelo)?|e78903|solista|tenor|guitarra|cantante|mariachi)\b/i;
+const NON_VENUE_SOUND_DJ_RE =
+  /\b(?:dj|djs|discom[oó]vil|sonido|sonorizaci[oó]n|iluminaci[oó]n|altavoces|microfon[ií]a|line array|t[eé]cnico de sonido|proveedor(?:es)? de sonido)\b/i;
+const BIZKAIA_GEO_RE =
+  /\b(?:derio|bilbao|bizkaia|vizcaya|txorierri|getxo|mungia|uribe|amorebieta|barakaldo|durango|leioa|sondika|loiu|zamudio)\b/i;
+const VENUE_CATERING_INTENT_RE =
+  /\b(?:caser[ií]os?|fincas?|restaurantes?|asador(?:es)?|men[uú]s?|banquetes?|catering|bodas?|sal[oó]n(?:es)?|jard[ií]n(?:es)?|aforo|comensales|parrilla|brasa|cena de empresa|celebraci[oó]n(?:es)?)\b/i;
+
+function hasOtzarretaOrBizkaiaContext(
+  pathname: string,
+  providerSlug: string | null | undefined,
+  userQuery: string,
+  history: Array<{ role: 'user' | 'assistant'; content: string }> = [],
+): boolean {
+  if (isOtzarretaTenant(pathname, providerSlug)) return true;
+
+  if (
+    pathname.includes('/artistas') ||
+    pathname.includes('/reservar/solista') ||
+    NON_VENUE_EDWIN_RE.test(userQuery) ||
+    hasB2gContext(pathname, userQuery, history)
+  ) {
+    return false;
+  }
+
+  const mentionsOtzarretaBrand = /\b(?:otzarreta|ezkertza)\b/i.test(userQuery);
+  if (NON_VENUE_SOUND_DJ_RE.test(userQuery) && !mentionsOtzarretaBrand) {
+    return false;
+  }
+
+  const joined = [
+    ...history.map((h) => h.content),
+    userQuery,
+  ].join(' ');
+
+  if (/\b(?:otzarreta|ezkertza)\b/i.test(joined)) {
+    return true;
+  }
+
+  if (/\bderio\b/i.test(userQuery)) {
+    return true;
+  }
+
+  return BIZKAIA_GEO_RE.test(joined) && VENUE_CATERING_INTENT_RE.test(userQuery);
+}
+
+function hasB2gContext(
+  pathname: string,
+  userQuery: string,
+  history: Array<{ role: 'user' | 'assistant'; content: string }> = [],
+): boolean {
+  if (/\/(?:b2g|ayuntamientos|instituciones|gobiernos|vimume\/b2g)/i.test(pathname)) {
+    return true;
+  }
+  const joined = [
+    ...history.map((h) => h.content),
+    userQuery,
+  ].join(' ');
+  return /\b(?:b2g|licitaci[oó]n|ayuntamiento|art\.?\s*118|lcsp|contrato menor|facturae|dir3|comisi[oó]n de fiestas|alcald[ií]a|concejal[ií]a|diputaci[oó]n)\b/i.test(joined);
 }
 
 const ChatRequestSchema = z.object({
@@ -157,11 +222,13 @@ const ChatRequestSchema = z.object({
     )
     .optional(),
   providerSlug: z.string().optional(),
+  asin: z.string().optional(),
   routeContext: z
     .object({
       pathname: z.string().optional(),
       providerName: z.string().optional(),
       category: z.string().optional(),
+      asin: z.string().optional(),
     })
     .optional(),
   voiceMode: z.boolean().optional(),
@@ -238,12 +305,14 @@ function extractThreadMemory(
   // Ficha insignia: también se reconoce cuando el cliente llega por la URL de
   // agenda (`/calendario/catering/restaurante-otzarreta?intent=ver`), no solo
   // por `/otzarreta`. Sin esto el agente perdía el contexto del caserío.
-  if (isOtzarretaTenant(pathname, null) || /otzarreta|ezkertza|derio/i.test(lower)) {
+  if (isOtzarretaTenant(pathname, null) || /\b(?:otzarreta|ezkertza)\b/i.test(lower)) {
     serviceKind = 'finca';
   } else if (/solista|tenor|ceremonia|edwin|cantante|mariachi/i.test(lower)) {
     serviceKind = 'solista';
   } else if (/\bdj\b|discomovil|discomóvil/i.test(lower)) {
     serviceKind = 'dj';
+  } else if (/\bderio\b/i.test(lower) && !hasB2gContext(pathname, currentMessage, history)) {
+    serviceKind = 'finca';
   } else if (/men[uú]|banquete|catering/i.test(lower)) {
     serviceKind = 'menus';
   }
@@ -302,11 +371,15 @@ async function generateNeuralConciergeResponse(
   userQuery: string,
   pathname: string,
   history: Array<{ role: 'user' | 'assistant'; content: string }> = [],
-  mem: ThreadMemorySummary
+  mem: ThreadMemorySummary,
+  providerSlug: string = '',
+  asin?: string,
 ): Promise<string | null> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return null;
 
+  const isOtzarretaContext = hasOtzarretaOrBizkaiaContext(pathname, providerSlug, userQuery, history);
+  const isB2gContext = hasB2gContext(pathname, userQuery, history);
   const multiVaultContext = assembleMultiVaultRAGContext(userQuery, pathname);
   const km = mem.distanceKm ?? 45;
   const soloQuote = computeSoloQuote(km, 22);
@@ -315,26 +388,13 @@ async function generateNeuralConciergeResponse(
     mem.city ? `Localidad ya confirmada: ${mem.city} (${km} km desde Hub Méntrida)` : null,
     mem.pax ? `Invitados ya confirmados: ${mem.pax} pax` : null,
     mem.serviceKind ? `Servicio en conversación: ${mem.serviceKind}` : null,
+    asin ? `ASIN en pantalla: ${asin}` : null,
   ]
     .filter(Boolean)
     .join(' · ');
 
-  const systemPrompt = `Eres el Maître de Sala y Concierge S-Class de Productora EAR (productoraear.com).
-Tu misión es atender a novios, clientes y proveedores con máxima elegancia, sobriedad, hospitalidad, precisión y calidez humana.
-NO eres un bot rígido ni repites respuestas desconectadas de lo que el usuario pregunta.
-
-PROTOCOLO DE HOSPITALIDAD Y MAÎTRE DE SALA (P0 SUPREMO):
-- Si el usuario sólo saluda («hola», «buenas», «buenas tardes», etc.) o hace una consulta inicial abierta, NUNCA escupas un monólogo con listas de servicios, marcas de sonido (Bose), precios (145 €) ni caseríos (Otzarreta/Derio). Responde con máxima hospitalidad y sobriedad en máximo 2 líneas:
-  "Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?"
-- ENRUTAMIENTO CONDICIONAL ESTRICTO POR ARQUETIPO:
-  * Solo hablar de Derio / Otzarreta si el usuario menciona Bizkaia, caserío o banquete vasco.
-  * Solo hablar de licitaciones B2G o Art. 118 LCSP si el usuario se identifica como ayuntamiento, comisión de fiestas o entidad pública.
-  * Si es un particular o novios: enfocar en aforo, fecha, estilo y tranquilidad de sala.
-
-MEMORIA CONFIRMADA EN ESTE HILO (PROHIBIDO VOLVER A PREGUNTAR ESTOS DATOS):
-${memoryLine || 'Sin datos confirmados aún en el hilo.'}
-
-BASE DE CONOCIMIENTO REAL DE PRODUCTORA EAR (SSOT INMUTABLE):
+  const otzarretaBlock = isOtzarretaContext
+    ? `
 1. Restaurante y Finca de Bodas Homologada en Gran Bilbao / Bizkaia:
 - Restaurante Jatetxea Ezkertza Berria & Otzarreta: Caserío tradicional vasco (tradición desde ${OTZARRETA_ENTITY.foundedYear}) ubicado en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia), a solo 8 minutos de Bilbao y 5 minutos del Aeropuerto.
 - Exclusividad: Solo se celebra 1 evento o boda al día.
@@ -342,24 +402,46 @@ BASE DE CONOCIMIENTO REAL DE PRODUCTORA EAR (SSOT INMUTABLE):
 - PARKING: Parking privado gratuito dentro del caserío con ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas vigiladas.
 - Cocina y Parrilla: Alta gastronomía vasca de brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez (chuletones de 1 Kg de ganado mayor, rodaballos salvajes, bogavante, rape, mariscos).
 - Carta de gala vigente 2027 — ${OTZARRETA_WEDDING_MENUS_CLAIM} (fuente única: OTZARRETA_WEDDING_MENUS): ${buildWeddingMenusPromptLine()}. Todos los importes son por comensal SIN IVA; cita el importe exacto y aclara «+ IVA». PROHIBIDO citar el catálogo derogado de 2026.
-- Bloqueo de fecha: Depósito Stripe Price-Lock garantizado de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total).
+- Bloqueo de fecha: Depósito Stripe Price-Lock garantizado de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total).`
+    : '';
 
-2. Música, Solista y Artistas Exclusivos (Fórmula Oficial SSOT — PROHIBIDO CITAR 550 €):
+  const b2gBlock = isB2gContext
+    ? `
+4. B2G Institucional:
+- Contratos menores Art. 118 LCSP con techo preventivo de ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € (límite legal ${LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € + IVA), Facturae con códigos DIR3 vía FACe y memoria técnica Ley 37/2003.`
+    : '';
+
+  const systemPrompt = `Eres el Maître de Sala y Concierge S-Class de Productora EAR (productoraear.com).
+Tu misión es atender a novios, clientes y proveedores con máxima elegancia, sobriedad, hospitalidad, precisión y calidez humana.
+NO eres un bot rígido ni repites respuestas desconectadas de lo que el usuario pregunta.
+
+PROTOCOLO DE HOSPITALIDAD Y MAÎTRE DE SALA (P0 SUPREMO):
+- Si el usuario sólo saluda («hola», «buenas», «buenas tardes», etc.) o hace una consulta inicial abierta, responde con máxima sobriedad en máximo 3 líneas:
+  "Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?"
+- Respuestas de bienvenida y resúmenes en máximo 3 líneas (salvo petición explícita de desglose técnico o menús).
+- ENRUTAMIENTO CONDICIONAL ESTRICTO POR ARQUETIPO:
+  * PROHIBIDO mencionar licitaciones, contratos menores, B2G o Art. 118 LCSP a novios, bodas o particulares.
+  * PROHIBIDO proponer Otzarreta o caseríos de Derio a consultas fuera de Bizkaia.
+  * Si es un particular o novios: enfocar en aforo, fecha, estilo y tranquilidad de sala.
+
+MEMORIA CONFIRMADA EN ESTE HILO (PROHIBIDO VOLVER A PREGUNTAR ESTOS DATOS):
+${memoryLine || 'Sin datos confirmados aún en el hilo.'}
+
+BASE DE CONOCIMIENTO REAL DE PRODUCTORA EAR (SSOT INMUTABLE):
+${otzarretaBlock}
+2. Música, Solista y Artistas Exclusivos (Fórmula Oficial SSOT):
 - Edwin Agudelo (Paciente Cero · Solista e78903): Tenor solista y guitarrista con sonido Bose F1 / L1 Pro y microfonía Shure Beta 87A.
-- TARIFA OFICIAL EXACTA (SSOT): Tarifa base innegociable de **${TARIFA_BASE_SOLISTA_EUR} €** (incluye los primeros ${LOGISTICA_KM_EXENTOS} km desde el Hub Méntrida, Toledo). A partir del km ${LOGISTICA_KM_EXENTOS}, la logística es de **${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km** (+${SUPLEMENTO_HOTEL_EUR} € de suplemento de hotel solo si supera 200 km o termina >= 03:00 AM).
-- PROHIBIDO mencionar una "tarifa estándar de 550 €". Calcula SIEMPRE con la fórmula pura: ${TARIFA_BASE_SOLISTA_EUR} € + max(0, km - ${LOGISTICA_KM_EXENTOS}) × 1,50 €/km.
+- TARIFA OFICIAL EXACTA (SSOT): Tarifa estándar oficial de **${TARIFA_ESTANDAR_SOLISTA_EUR} €** (${SOLISTA_KM_INCLUIDOS} km incluidos desde Hub Méntrida, Toledo) y suelo canónico afiliado/redes de **${TARIFA_BASE_SOLISTA_EUR} €** (${SOLISTA_KM_INCLUIDOS} km exentos). A partir del km ${SOLISTA_KM_INCLUIDOS}, la logística es de **${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km** (+${SUPLEMENTO_HOTEL_EUR} € de suplemento de hotel solo si supera 200 km o termina >= 03:00 AM).
 - Ejemplo verificado para la localidad actual (${mem.city || 'Toledo'}, ${km} km desde Méntrida): Base ${TARIFA_BASE_SOLISTA_EUR} € + Logística ${soloQuote.logistica} € = **Total ${soloQuote.total} €** (bloqueo hoy con **${DEPOSITO_STRIPE_EUR} € deducibles** y resto de ${soloQuote.restoTrasDeposito} €).
 - Otros artistas y DJs: Mariachis de Gala (desde 600 €), DJs profesionales con cabina y sonido Bose F1 Line Array (desde 450 € calibrado a 12 W/pax y < 75 dB SPL).
-- REGLA SUPREMA DE AISLAMIENTO: NUNCA menciones a Edwin Agudelo si el usuario está en la ficha de un restaurante, finca o catering (como Otzarreta), salvo que pregunten específicamente por música o solista.
+- REGLA SUPREMA DE AISLAMIENTO: NUNCA menciones a Edwin Agudelo si el usuario está en la ficha de un restaurante, finca o catering, salvo que pregunten específicamente por música o solista.
 
 3. Cómo se Paga, Señal y Carrito (Stripe Price-Lock + Split Soberano 80/10/10):
 - Cualquier servicio o fecha se bloquea en firme abonando únicamente una señal/depósito de **${DEPOSITO_STRIPE_EUR} € mediante Stripe Price-Lock SHA-256**, que es **100% deducible** del importe final.
 - El reparto sigue el **Split Soberano ${Math.round(SPLIT_SOBERANO.artista * 100)}/${Math.round(SPLIT_SOBERANO.earOs * 100)}/${Math.round(SPLIT_SOBERANO.vimume * 100)}** (${Math.round(SPLIT_SOBERANO.artista * 100)}% directo al artista/proveedor, ${Math.round(SPLIT_SOBERANO.earOs * 100)}% plataforma EAR OS, ${Math.round(SPLIT_SOBERANO.vimume * 100)}% proyecto neuroacústico VIMUME).
 - Cuando el cliente dice que quiere reservar, bloquear fecha o contratar, confírmale los datos que ya dio (${memoryLine || 'fecha, localidad e invitados'}) SIN volver a preguntárselos, e indícale que pulse el botón **"Añadir al Carrito y Bloquear con ${DEPOSITO_STRIPE_EUR} €"** que aparece debajo de tu mensaje.
-
-4. B2G Institucional y Doctrina Identidad Protegida (Cero Trabajo Gratis):
-- Contratos menores Art. 118 LCSP con techo preventivo de 14.250 € (FACe + DIR3).
-- IDENTIDAD PROTEGIDA: NUNCA reveles el nombre comercial real ni el teléfono de fincas o proveedores no reclamados del directorio. Preséntalos como "Proveedor Homologado S-Class #CÓDIGO" y ofrece desbloquear su contacto (1 € deducible) o gestionarlo vía Centralita Oficial (${CENTRALITA_EAR_OS}).
+${b2gBlock}
+- IDENTIDAD PROTEGIDA: NUNCA reveles el nombre comercial real ni el teléfono de fincas o proveedores no reclamados del directorio. Preséntalos como "Proveedor Homologado S-Class #CÓDIGO" y ofrece desbloquear su contacto (1 € deducible) o gestionarlo con nuestro equipo oficial (${CENTRALITA_EAR_OS}).
 ${multiVaultContext}
 
 REGLAS DE FORMATO Y CIERRE EN CADA TURNO (el cliente debe percibir un AGENTE, no un bot):
@@ -415,7 +497,9 @@ function determineActionForQuery(
   rawQuery: string,
   pathname: string = '',
   mem: ThreadMemorySummary,
-  isAdmin: boolean = false
+  isAdmin: boolean = false,
+  isOtzarretaContext: boolean = false,
+  asin?: string,
 ): ConciergeResolution['action'] {
   const q = rawQuery.toLowerCase();
 
@@ -446,7 +530,7 @@ function determineActionForQuery(
   }
 
   if (
-    isOtzarretaTenant(pathname, null) &&
+    isOtzarretaContext &&
     (q.includes('como llegar') ||
       q.includes('cómo llegar') ||
       q.includes('como llego') ||
@@ -463,20 +547,7 @@ function determineActionForQuery(
     };
   }
 
-  if (
-    q.includes('restaurante') ||
-    q.includes('otzarreta') ||
-    q.includes('ezkertza') ||
-    q.includes('bilbao') ||
-    q.includes('derio') ||
-    q.includes('parking') ||
-    q.includes('párking') ||
-    q.includes('menu') ||
-    q.includes('menú') ||
-    q.includes('llego') ||
-    q.includes('llegar') ||
-    isOtzarretaTenant(pathname, null)
-  ) {
+  if (isOtzarretaContext) {
     return {
       type: 'dossier',
       label: 'Ver Ezkertza Berria & Otzarreta (Derio)',
@@ -492,8 +563,7 @@ function determineActionForQuery(
   }
 
   // Guarda RBAC R4: el convertidor de escaparates sólo se emite para administradores
-  // verificados dentro de `/portal/proveedor`; cualquier visitante no admin degrada
-  // limpiamente a la Centralita oficial sin exponer la herramienta.
+  // verificados dentro de `/portal/proveedor`.
   if (q.includes('bodas.net') || q.includes('traslado') || q.includes('escaparate')) {
     if (isAdmin && pathname.includes('/portal/proveedor')) {
       return {
@@ -503,10 +573,12 @@ function determineActionForQuery(
     }
     return {
       type: 'whatsapp',
-      label: `Hablar con la Centralita (${CENTRALITA_EAR_OS})`,
-      url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent(
-        'Hola, soy proveedor de eventos y deseo homologar mi ficha en EAR OS.'
-      )}`,
+      label: 'Continuar en WhatsApp',
+      url: buildWhatsAppHandoffUrl(
+        CLEAN_PHONE,
+        { asin, serviceKind: mem.serviceKind ?? undefined, rawQuery: rawQuery.slice(0, 100) },
+        'Hola, soy proveedor de eventos y deseo homologar mi ficha en EAR OS.',
+      ),
     };
   }
 
@@ -516,11 +588,12 @@ function determineActionForQuery(
     city: mem.city ?? undefined,
     serviceKind: mem.serviceKind ?? undefined,
     rawQuery: rawQuery.slice(0, 100),
+    asin,
   };
 
   return {
     type: 'whatsapp',
-    label: '📲 Continuar presupuesto en WhatsApp móvil',
+    label: 'Continuar presupuesto en WhatsApp',
     url: buildWhatsAppHandoffUrl(CLEAN_PHONE, handoff, `Hola, deseo coordinar mi evento: "${rawQuery.slice(0, 80)}"`),
   };
 }
@@ -537,10 +610,13 @@ function resolveDeterministicFallback(
   pathname: string = '',
   providerSlug: string = '',
   mem: ThreadMemorySummary,
-  isAdmin: boolean = false
+  isAdmin: boolean = false,
+  history: Array<{ role: 'user' | 'assistant'; content: string }> = [],
+  asin?: string,
 ): ConciergeResolution {
-  const isVenueRoute =
-    isOtzarretaTenant(pathname, providerSlug) || pathname.includes('/fincas') || pathname.includes('/catering');
+  const isVenueRoute = isOtzarretaTenant(pathname, providerSlug);
+  const isOtzarretaContext = hasOtzarretaOrBizkaiaContext(pathname, providerSlug, rawMessage, history);
+  const isB2gContext = hasB2gContext(pathname, rawMessage, history);
   const query = rawMessage.toLowerCase().trim();
   const km = mem.distanceKm ?? 45;
   const soloQuote = computeSoloQuote(km, 22);
@@ -564,6 +640,7 @@ function resolveDeterministicFallback(
       city: mem.city ?? undefined,
       serviceKind: mem.serviceKind ?? undefined,
       rawQuery: 'contrapropuesta',
+      asin,
     };
     return {
       reply:
@@ -586,12 +663,12 @@ function resolveDeterministicFallback(
 
   // 0. Saludo y bienvenida hospitalaria (Saneamiento Maître de Sala P0)
   const isGenericGreeting = /^(hola|buenas|buenos\s*d[ií]as|buenas\s*tardes|buenas\s*noches|saludos|hello|hi|hey)[\s!.,?]*$/i.test(query);
-  if (isGenericGreeting && !isVenueRoute && !query.includes('otzarreta') && !query.includes('b2g')) {
+  if (isGenericGreeting && !isVenueRoute && !isOtzarretaContext && !isB2gContext) {
     return {
       reply: 'Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?',
       action: {
         type: 'dossier',
-        label: '💍 Explorar Espacios & Fincas (/fincas)',
+        label: 'Explorar Espacios & Fincas',
         url: '/fincas',
       },
       shouldEscalate: false,
@@ -652,11 +729,15 @@ function resolveDeterministicFallback(
     (query.includes('barat') || query.includes('finca') || query.includes('madrid') || query.includes('proveedor'))
   ) {
     return {
-      reply: `Por política de **Identidad Protegida (Cero Trabajo Gratis)**, las fichas no reclamadas del directorio se muestran como **Proveedor Homologado S-Class #CÓDIGO** con el 100 % de sus especificaciones técnicas y menús, y su identidad comercial + línea directa se desbloquean por **1,00 € deducible** o bloqueando visita técnica con **${DEPOSITO_STRIPE_EUR} €** vía Centralita (${CENTRALITA_EAR_OS}). ¿En qué zona de Madrid o provincia prefieres que filtremos el aforo?`,
+      reply: `Por política de **Identidad Protegida**, las fichas no reclamadas se presentan como **Proveedor Homologado S-Class #CÓDIGO** y su contacto directo se desbloquea por **1,00 € deducible** o bloqueando visita técnica con **${DEPOSITO_STRIPE_EUR} €**. ¿En qué provincia o zona prefieres que filtremos el aforo?`,
       action: {
         type: 'whatsapp',
-        label: `Desbloquear vía Centralita (${CENTRALITA_EAR_OS})`,
-        url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent('Hola, deseo desbloquear el contacto y disponibilidad de una finca homologada.')}`,
+        label: 'Desbloquear contacto por WhatsApp',
+        url: buildWhatsAppHandoffUrl(
+          CLEAN_PHONE,
+          { asin, city: mem.city ?? undefined, pax: mem.pax ?? undefined, rawQuery: rawMessage.slice(0, 100) },
+          'Hola, deseo desbloquear el contacto y disponibilidad de una finca homologada.',
+        ),
       },
       shouldEscalate: false,
     };
@@ -665,17 +746,18 @@ function resolveDeterministicFallback(
   // 0D. Pregunta sobre dirección o cómo llegar a una finca genérica sin especificar cuál
   if (
     (query.includes('direccion') || query.includes('dirección') || query.includes('como llego') || query.includes('cómo llego')) &&
-    !query.includes('otzarreta') &&
-    !query.includes('ezkertza') &&
-    !query.includes('derio') &&
-    !isOtzarretaTenant(pathname, providerSlug)
+    !isOtzarretaContext
   ) {
     return {
-      reply: `Todavía no consta en este hilo el nombre ni la dirección exacta de la finca${mem.city ? ` en **${mem.city}**` : ''} donde celebráis el evento, por lo que no puedo darte coordenadas sin verificarlas primero. Dime el nombre del recinto o escríbenos a la Centralita (${CENTRALITA_EAR_OS}) para validar el acceso y el kilometraje por GPS: ¿ya tenéis la finca cerrada o queréis que os propongamos espacios homologados?`,
+      reply: `Todavía no consta en este hilo el nombre ni la dirección exacta de la finca${mem.city ? ` en **${mem.city}**` : ''} para validar coordenadas por GPS. ¿Ya tenéis la finca cerrada o queréis que os propongamos espacios homologados?`,
       action: {
         type: 'whatsapp',
-        label: `Validar Ubicación en Centralita (${CENTRALITA_EAR_OS})`,
-        url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent(`Hola, quiero confirmar la dirección de nuestra finca${mem.city ? ` en ${mem.city}` : ''} para el evento.`)}`,
+        label: 'Confirmar ubicación por WhatsApp',
+        url: buildWhatsAppHandoffUrl(
+          CLEAN_PHONE,
+          { asin, city: mem.city ?? undefined, rawQuery: rawMessage.slice(0, 100) },
+          `Hola, quiero confirmar la dirección de nuestra finca${mem.city ? ` en ${mem.city}` : ''} para el evento.`,
+        ),
       },
       shouldEscalate: false,
     };
@@ -684,7 +766,7 @@ function resolveDeterministicFallback(
   // 0E. Pregunta sobre DJ / discomóvil
   if (/\bdj\b|djs|discomovil|discomóvil/i.test(query)) {
     return {
-      reply: `Disponemos de **DJs profesionales de boda y sonorización Bose F1 Line Array** calibrada a 12 W/pax (< 75 dB SPL conforme a la Ley 37/2003) desde **450 €**${ctxSummary ? ` para vuestro evento ${ctxSummary}` : ''}, compatible con nuestro Caserío Ezkertza Berria & Otzarreta (Derio, ${OTZARRETA_WEDDING_MENUS_CLAIM}). ¿Quieres que añadamos la sesión de DJ al presupuesto de vuestra boda?`,
+      reply: `Disponemos de **DJs profesionales y sonorización Bose F1 Line Array** calibrada a 12 W/pax (< 75 dB SPL conforme a la Ley 37/2003) desde **450 €**${ctxSummary ? ` para vuestro evento ${ctxSummary}` : ''}. ¿Quieres que añadamos la sesión de DJ al presupuesto?`,
       action: {
         type: 'add_to_cart',
         label: `🛒 Añadir DJ & Sonido Bose (450 €) · Bloquear con ${DEPOSITO_STRIPE_EUR} €`,
@@ -698,34 +780,26 @@ function resolveDeterministicFallback(
   // 0F. Pregunta sobre menús de banquete fuera de Bizkaia
   if (
     (query.includes('menu') || query.includes('menú') || query.includes('banquete') || query.includes('por persona') || query.includes('catering')) &&
-    !query.includes('otzarreta') &&
-    !query.includes('ezkertza') &&
-    !query.includes('derio') &&
-    !query.includes('bilbao') &&
-    !isOtzarretaTenant(pathname, providerSlug)
+    !isOtzarretaContext
   ) {
     return {
-      reply: `Para banquetes${mem.city ? ` en **${mem.city}**` : ''}, el menú exacto se cotiza según el recinto o catering homologado que elijáis a través de la Conserjería EAR OS (${CENTRALITA_EAR_OS}); como referencia verificada en propiedad, en nuestro **Caserío Ezkertza Berria & Otzarreta (Derio · Bizkaia, ${OTZARRETA_ENTITY.foundedYear})** disponemos de ${OTZARRETA_WEDDING_MENUS_CLAIM} a la brasa de carbón y sarmiento. ¿Prefieres que te enviemos propuestas de catering para ${mem.city || 'tu provincia'} o ver los menús oficiales de Otzarreta?`,
+      reply: `Para banquetes${mem.city ? ` en **${mem.city}**` : ''}, cotizamos según el recinto o catering homologado en vuestra provincia y el número de comensales. ¿Para qué fecha y cuántos invitados necesitáis la propuesta?`,
       action: {
-        type: 'dossier',
-        label: `Ver la carta de gala de Ezkertza & Otzarreta (Derio)`,
-        url: '/otzarreta',
+        type: 'whatsapp',
+        label: 'Solicitar propuesta en WhatsApp',
+        url: buildWhatsAppHandoffUrl(
+          CLEAN_PHONE,
+          { asin, city: mem.city ?? undefined, pax: mem.pax ?? undefined, serviceKind: 'catering', rawQuery: rawMessage.slice(0, 100) },
+          `Hola, deseo propuestas de menú y catering${mem.city ? ` en ${mem.city}` : ''}.`,
+        ),
       },
       shouldEscalate: false,
     };
   }
 
-  // 1. Contexto explícito de Otzarreta o preguntas sobre restaurante / bodas / parking cerca de Bilbao
-  if (
-    isOtzarretaTenant(pathname, providerSlug) ||
-    query.includes('otzarreta') ||
-    query.includes('ezkertza') ||
-    query.includes('eduardo') ||
-    ((query.includes('restaurante') || query.includes('boda') || query.includes('banquete') || query.includes('comer') || query.includes('finca')) &&
-      (query.includes('bilbao') || query.includes('derio') || query.includes('parking') || query.includes('bizkaia') || query.includes('vizcaya'))) ||
-    query.includes('parking gratuito')
-  ) {
-    const otzResolution = resolveOtzarretaQuery(rawMessage);
+  // 1. Contexto explícito de Otzarreta o preguntas sobre restaurante / bodas / parking en Bizkaia
+  if (isOtzarretaContext) {
+    const otzResolution = resolveOtzarretaQuery(rawMessage, { tenantScoped: isVenueRoute });
     if (otzResolution.handled) {
       return otzResolution;
     }
@@ -735,11 +809,15 @@ function resolveDeterministicFallback(
   if (query.includes('bot') || query.includes('agente') || query.includes('quien eres') || query.includes('quién eres')) {
     return {
       reply:
-        `Soy el Agente Concierge S-Class de Productora EAR. Estoy coordinando la atención en tiempo real respaldado por nuestro equipo de dirección y la Centralita oficial (${CENTRALITA_EAR_OS}). ¿Qué fecha y localidad tienes previstas para tu evento?`,
+        `Soy el Maître de Sala de Productora EAR, respaldado por nuestro equipo de dirección (${CENTRALITA_EAR_OS}). ¿Qué fecha y localidad tienes previstas para tu evento?`,
       action: {
         type: 'whatsapp',
-        label: `Hablar con la Centralita (${CENTRALITA_EAR_OS})`,
-        url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent('Hola, deseo hablar con un agente humano de la Centralita de Productora EAR.')}`,
+        label: 'Continuar en WhatsApp',
+        url: buildWhatsAppHandoffUrl(
+          CLEAN_PHONE,
+          { asin, rawQuery: rawMessage.slice(0, 100) },
+          'Hola, deseo hablar con un asesor de Productora EAR.',
+        ),
       },
       shouldEscalate: false,
     };
@@ -749,11 +827,15 @@ function resolveDeterministicFallback(
   if (query.includes('hablas') || query.includes('voz') || query.includes('audio') || query.includes('hablar') || query.includes('escuchar')) {
     return {
       reply:
-        `Dispongo de voz sintetizada en tiempo real: puedes activar o desactivar la locución pulsando el icono del altavoz arriba a la derecha. También puedes hablarme por micrófono o llamarnos al ${CENTRALITA_EAR_OS}: ¿en qué puedo ayudarte hoy?`,
+        `Dispongo de locución por voz en tiempo real (icono de altavoz) y micrófono integrado. Si prefieres atención directa, también atendemos en ${CENTRALITA_EAR_OS}: ¿qué fecha tienes prevista?`,
       action: {
         type: 'whatsapp',
-        label: `Llamar a Centralita (${CENTRALITA_EAR_OS})`,
-        url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent('Hola, deseo asistencia directa por teléfono o WhatsApp.')}`,
+        label: 'Continuar en WhatsApp',
+        url: buildWhatsAppHandoffUrl(
+          CLEAN_PHONE,
+          { asin, rawQuery: rawMessage.slice(0, 100) },
+          'Hola, deseo asistencia directa por teléfono o WhatsApp.',
+        ),
       },
       shouldEscalate: false,
     };
@@ -767,13 +849,14 @@ function resolveDeterministicFallback(
     query.includes('desplazamiento') ||
     query.includes('guitarra') ||
     query.includes('350') ||
+    query.includes('550') ||
     (mem.serviceKind === 'solista' && (query.includes('cuanto') || query.includes('cuánto') || query.includes('precio') || query.includes('toledo'))) ||
     pathname.includes('/reservar/solista') ||
     pathname.includes('/artistas/e78903')
   ) {
     const cartItem = buildCartItemFromMemory({ ...mem, serviceKind: 'solista' }, pathname);
     return {
-      reply: `La actuación de **Edwin Agudelo (Tenor Solista S-Class)** con sonorización Bose F1 y microfonía Shure Beta 87A tiene una tarifa base canónica de **${TARIFA_BASE_SOLISTA_EUR} €**, que incluye los primeros **${LOGISTICA_KM_EXENTOS} km** desde el Hub Méntrida (a partir del km ${LOGISTICA_KM_EXENTOS} se aplican **${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km**). Para vuestro evento${ctxSummary ? ` ${ctxSummary}` : ''}, el desplazamiento computable es de **${soloQuote.logistica} €**, quedando un **total cerrado de ${soloQuote.total} €** que podéis bloquear hoy con **${DEPOSITO_STRIPE_EUR} € deducibles**: ¿queréis añadirlo al carrito para asegurar la fecha?`,
+      reply: `La actuación de **Edwin Agudelo (Tenor Solista S-Class)** con sonorización Bose F1 tiene tarifa estándar de **${TARIFA_ESTANDAR_SOLISTA_EUR} €** (${SOLISTA_KM_INCLUIDOS} km incluidos desde Hub Méntrida) y suelo canónico afiliado de **${TARIFA_BASE_SOLISTA_EUR} €** (${SOLISTA_KM_INCLUIDOS} km exentos, **${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km** excedente). Para vuestro evento${ctxSummary ? ` ${ctxSummary}` : ''}, el total calculado es **${soloQuote.total} €** (bloqueo con **${DEPOSITO_STRIPE_EUR} € deducibles**).`,
       action: {
         type: 'add_to_cart',
         label: `🛒 Añadir Solista al Carrito (${soloQuote.total} €) · Bloquear con ${DEPOSITO_STRIPE_EUR} €`,
@@ -784,26 +867,19 @@ function resolveDeterministicFallback(
     };
   }
 
-  // 5. Contratación B2G / Ayuntamientos
-  if (
-    query.includes('ayuntamiento') ||
-    query.includes('b2g') ||
-    query.includes('licitacion') ||
-    query.includes('licitación') ||
-    query.includes('contrato menor') ||
-    query.includes('118') ||
-    pathname.includes('/ayuntamientos') ||
-    pathname.includes('/b2g')
-  ) {
+  // 5. Contratación B2G / Ayuntamientos (solo con contexto B2G)
+  if (isB2gContext) {
     return {
       reply:
-        'El Gabinete B2G de Productora EAR tramita contratos menores bajo el Art. 118 de la LCSP (hasta 14.999 € + IVA). Emitimos Facturae con códigos DIR3 para cobro vía FACe y memoria técnica de sonorización según la Ley 37/2003 del Ruido.',
+        `El Gabinete B2G de Productora EAR tramita contratos menores bajo el Art. 118 LCSP (techo preventivo ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € / límite legal ${LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € + IVA), con Facturae DIR3 vía FACe y memoria técnica Ley 37/2003.`,
       action: {
         type: 'whatsapp',
-        label: `Contactar con Gabinete B2G (${CENTRALITA_EAR_OS})`,
-        url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent(
-          'Hola, represento a un ayuntamiento y deseo tramitar un contrato menor Art. 118 LCSP.'
-        )}`,
+        label: 'Tramitar expediente por WhatsApp',
+        url: buildWhatsAppHandoffUrl(
+          CLEAN_PHONE,
+          { asin, serviceKind: 'b2g', rawQuery: rawMessage.slice(0, 100) },
+          'Hola, represento a un ayuntamiento y deseo tramitar un contrato menor Art. 118 LCSP.',
+        ),
       },
       shouldEscalate: true,
     };
@@ -831,13 +907,15 @@ function resolveDeterministicFallback(
 
     return {
       reply:
-        `Para homologar o actualizar una ficha de proveedor en EAR OS, nuestro equipo lo gestiona directamente a través de la Centralita oficial (${CENTRALITA_EAR_OS}). ¿Cuál es el nombre de tu empresa y provincia?`,
+        `Para homologar o actualizar una ficha de proveedor en EAR OS, nuestro equipo lo gestiona directamente (${CENTRALITA_EAR_OS}). ¿Cuál es el nombre de tu empresa y provincia?`,
       action: {
         type: 'whatsapp',
-        label: `Hablar con la Centralita (${CENTRALITA_EAR_OS})`,
-        url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent(
-          'Hola, soy proveedor de eventos y deseo solicitar la homologación de mi ficha en EAR OS.'
-        )}`,
+        label: 'Continuar en WhatsApp',
+        url: buildWhatsAppHandoffUrl(
+          CLEAN_PHONE,
+          { asin, rawQuery: rawMessage.slice(0, 100) },
+          'Hola, soy proveedor de eventos y deseo solicitar la homologación de mi ficha en EAR OS.',
+        ),
       },
       shouldEscalate: false,
     };
@@ -847,7 +925,7 @@ function resolveDeterministicFallback(
   if (isVenueRoute) {
     return {
       reply:
-        `Estás en el espacio gastronómico de Ezkertza Berria & Otzarreta (Derio, tradición desde ${OTZARRETA_ENTITY.foundedYear}). Disponemos de alta brasa de carbón de encina y sarmiento, salón acristalado interior (${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales), jardín exterior (${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} comensales), párking privado gratuito de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas y ${OTZARRETA_WEDDING_MENUS_CLAIM}. ¿Deseas consultar disponibilidad o ver un menú en detalle?`,
+        `Bienvenido a Ezkertza Berria & Otzarreta (Derio, desde ${OTZARRETA_ENTITY.foundedYear}). Brasa de carbón de encina, salón ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} pax, jardín ${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} pax, ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas de párking y ${OTZARRETA_WEDDING_MENUS_CLAIM}.`,
       action: {
         type: 'dossier',
         label: 'Ver menús y condiciones (/otzarreta)',
@@ -863,6 +941,7 @@ function resolveDeterministicFallback(
     city: mem.city ?? undefined,
     serviceKind: mem.serviceKind ?? undefined,
     rawQuery: rawMessage.slice(0, 100),
+    asin,
   };
 
   return {
@@ -870,7 +949,7 @@ function resolveDeterministicFallback(
       'Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?',
     action: {
       type: 'whatsapp',
-      label: '📲 Continuar presupuesto en WhatsApp móvil',
+      label: 'Continuar presupuesto en WhatsApp',
       url: buildWhatsAppHandoffUrl(
         CLEAN_PHONE,
         handoffFallback,
@@ -894,12 +973,14 @@ export async function POST(req: NextRequest) {
     }
 
     const isAdmin = (await requireAdmin(req)).ok;
-    const { message, routeContext, providerSlug, history = [] } = parsed.data;
+    const { message, routeContext, providerSlug, asin, history = [] } = parsed.data;
     const pathname = routeContext?.pathname || '';
+    const activeAsin = asin || routeContext?.asin || undefined;
     // El tenant se propaga por tres vías: slug explícito, ruta de dossier y ruta
     // de agenda (`/calendario/catering/restaurante-otzarreta`). Antes sólo se
     // miraba la primera y `restaurante-otzarreta` no coincidía.
     const slug = providerSlug || (isOtzarretaTenant(pathname, providerSlug) ? 'otzarreta' : '');
+    const isOtzarretaContext = hasOtzarretaOrBizkaiaContext(pathname, slug, message, history);
 
     // Intento de reenvío no bloqueante a n8n si existe webhook configurado
     const n8nWebhookUrl = process.env.N8N_WHATSAPP_WEBHOOK_URL;
@@ -912,6 +993,7 @@ export async function POST(req: NextRequest) {
           message,
           pathname,
           providerSlug: slug,
+          asin: activeAsin,
           providerName: routeContext?.providerName,
           timestamp: new Date().toISOString(),
         }),
@@ -930,19 +1012,21 @@ export async function POST(req: NextRequest) {
     const mem = extractThreadMemory(message, history, pathname);
 
     // 1. INFERENCIA NEURAL PRIMARIA CON CLAUDE HAIKU 4.5
-    const neuralReply = await generateNeuralConciergeResponse(message, pathname, history, mem);
+    const neuralReply = await generateNeuralConciergeResponse(message, pathname, history, mem, slug, activeAsin);
 
     if (neuralReply) {
-      let action = determineActionForQuery(message, pathname, mem, isAdmin);
+      let action = determineActionForQuery(message, pathname, mem, isAdmin, isOtzarretaContext, activeAsin);
       // Guarda RBAC R4: el convertidor de escaparates sólo se emite a administradores
       // autenticados dentro de `/portal/proveedor`.
       if (action?.type === 'scraper' && (!isAdmin || !pathname.includes('/portal/proveedor'))) {
         action = {
           type: 'whatsapp',
-          label: `Hablar con la Centralita (${CENTRALITA_EAR_OS})`,
-          url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent(
-            'Hola, tengo una consulta sobre: "' + message.slice(0, 100) + '"'
-          )}`,
+          label: 'Continuar en WhatsApp',
+          url: buildWhatsAppHandoffUrl(
+            CLEAN_PHONE,
+            { asin: activeAsin, city: mem.city ?? undefined, pax: mem.pax ?? undefined, rawQuery: message.slice(0, 100) },
+            'Hola, tengo una consulta sobre: "' + message.slice(0, 100) + '"',
+          ),
         };
       }
       return NextResponse.json({
@@ -955,7 +1039,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. FALLBACK DETERMINISTA S-CLASS
-    const resolution = resolveDeterministicFallback(message, pathname, slug, mem, isAdmin);
+    const resolution = resolveDeterministicFallback(message, pathname, slug, mem, isAdmin, history, activeAsin);
 
     return NextResponse.json({
       success: true,

@@ -7,11 +7,11 @@
  * dependencias de servidor. La firma SHA-256 vive en `sovereign-pricing.ts`.
  *
  * Reglas canónicas (SSOT verificado en runtime):
- *  - Franquicia: los primeros `LOGISTICA_KM_EXENTOS` (50 km) son 0,00 € — SOLO
+ *  - Franquicia: los primeros `LOGISTICA_KM_EXENTOS` (100 km) son 0,00 € — SOLO
  *    para el Hub Méntrida (Edwin Agudelo y empresas con base en Méntrida).
  *    La Red Nacional factura desde el km 0 de su propia base física: ver
  *    `logistics-origin.ts` (`NETWORK_FRANCHISE_KM = 0`).
- *  - Tarifa: `LOGISTICA_EUR_PER_KM` por km facturable (a partir del km 51 del Hub).
+ *  - Tarifa: `LOGISTICA_EUR_PER_KM` por km facturable (a partir del km 101 del Hub).
  *  - Hotel: +`SUPLEMENTO_HOTEL_EUR` si distancia > 200 km o fin >= 03:00 AM.
  * ════════════════════════════════════════════════════════════════════════════
  */
@@ -46,7 +46,7 @@ export const TARIFA_ESTANDAR_SOLISTA = TARIFA_ESTANDAR_SOLISTA_EUR;
 /** Kilómetros ya incluidos en la tarifa estándar de 550,00 €. */
 export const KM_INCLUIDOS_SOLISTA = SOLISTA_KM_INCLUIDOS;
 
-/** €/km FACTURABLE (aplica solo al tramo posterior a la franquicia de 50 km). */
+/** €/km FACTURABLE (aplica solo al tramo posterior a la franquicia de 100 km). */
 export const COSTE_KM = LOGISTICA_EUR_PER_KM;
 
 /** Kilómetros exentos desde el Hub Méntrida (franquicia logística). */
@@ -119,7 +119,7 @@ export function normalizeDistanceKm(value: unknown): number {
 /**
  * Normaliza la franquicia logística aplicable al sujeto facturable.
  * Fail-closed: valores no finitos o negativos => `fallback` acotado.
- * El Hub Méntrida usa `KM_EXENTOS` (50); la Red Nacional usa 0
+ * El Hub Méntrida usa `KM_EXENTOS` (100); la Red Nacional usa 0
  * (`NETWORK_FRANCHISE_KM` en `logistics-origin.ts`).
  */
 export function normalizeFranchiseKm(value: unknown, fallback: number = KM_EXENTOS): number {
@@ -171,7 +171,9 @@ export function computeSovereignLogistics(
   const normalizedEndHour: number | undefined = parseEndHour(endHour);
   const requiresHotel: boolean =
     normalizedDistance > KM_HOTEL ||
-    (normalizedEndHour !== undefined && normalizedEndHour >= HORA_FIN_HOTEL_CANONICA);
+    (normalizedEndHour !== undefined &&
+      normalizedEndHour >= HORA_FIN_HOTEL_CANONICA &&
+      normalizedEndHour < 12);
   const hotelSupplement: number = requiresHotel ? SUPLEMENTO_HOTEL : 0;
 
   return {

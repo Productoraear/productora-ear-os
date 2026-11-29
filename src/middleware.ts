@@ -85,6 +85,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   // — Funnel de reserva (paso transparente, cualquier subruta canónica) —
   '/reservar',
   '/reservar/solista',
+  '/booking/accept',
   // — Agenda y fichas —
   '/otzarreta',
   '/calendario',

@@ -11,11 +11,20 @@
  */
 
 import { NextResponse } from 'next/server';
+import { createHash } from 'node:crypto';
 
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import {
+  acknowledgeAndPersistB2bLine,
+  assertContractIssuable,
+  failoverAndPersistB2bLine,
+  findB2bLineByAckCodeOrOrder,
+} from '@/lib/booking/b2b-orchestration';
 import { dispatchToN8n } from '@/lib/services/n8n-dispatcher';
 import {
   loadDefaultFichas,
   parseInboundEvent,
+  parseProviderAckCommand,
   planConciergeReply,
   resolveMcpEndpointUrl,
   verifyWebhookSignature,
@@ -195,6 +204,210 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const now: number = Date.now();
+  const ackCmd = parseProviderAckCommand(parsed.event.text);
+
+  if (ackCmd !== null) {
+    const matched = await findB2bLineByAckCodeOrOrder({
+      ackCode: ackCmd.ackCode,
+      waRef: parsed.event.waRef,
+      action: ackCmd.action,
+    });
+
+    if (matched && matched.order.id) {
+      const orderId = matched.order.id;
+      const lineId = matched.line.id;
+
+      if (ackCmd.action === 'ACCEPT') {
+        let updatedOrder: Awaited<ReturnType<typeof acknowledgeAndPersistB2bLine>> = null;
+        try {
+          updatedOrder = await acknowledgeAndPersistB2bLine({
+            orderId,
+            lineId,
+            channel: 'WHATSAPP',
+            command: parsed.event.text,
+          });
+        } catch (ackErr) {
+          const errMsg = ackErr instanceof Error ? ackErr.message : 'ACK_REJECTED';
+          const locked = errMsg.includes('B2B_ORDER_LOCKED');
+          const reason = locked ? 'ORDER_LOCKED' : 'ACK_REJECTED';
+          const rejectReplyText = locked
+            ? `El expediente ${orderId} ya se encuentra liquidado o emitido y no admite nuevos acuses. Centralita: ${CENTRALITA_EAR_OS}.`
+            : `No se pudo procesar el acuse para ${lineId} (${orderId}): ${errMsg}. Centralita: ${CENTRALITA_EAR_OS}.`;
+          const rejectSha = createHash('sha256').update(rejectReplyText, 'utf8').digest('hex');
+
+          const dispatch: DispatchOutcome = await deliverToN8n({
+            channel: 'whatsapp',
+            leadId: parsed.event.waRef,
+            intent: 'b2b_provider_ack_rejected',
+            orderId,
+            lineId,
+            reason,
+            replyText: rejectReplyText,
+            messageId: parsed.event.messageId,
+            createsStripeSession: false,
+            timestamp: new Date(now).toISOString(),
+          });
+
+          return result(200, true, 'acuse rechazado por bloqueo de estado del expediente.', {
+            endpoint: 'whatsapp-concierge',
+            authenticatedBy,
+            ackProcessed: false,
+            reason,
+            action: 'ACCEPT',
+            orderId,
+            lineId,
+            allConfirmed: false,
+            switchedProviderId: null,
+            delivered: dispatch.delivered,
+            deadLettered: !dispatch.delivered,
+            lastError: dispatch.lastError,
+            waRef: parsed.event.waRef,
+            messageId: parsed.event.messageId,
+            createsStripeSession: false,
+            replyText: rejectReplyText,
+            evidenceSha256: rejectSha,
+          });
+        }
+        let allConfirmed = false;
+        if (updatedOrder) {
+          try {
+            assertContractIssuable(updatedOrder);
+            allConfirmed = true;
+          } catch {
+            allConfirmed = false;
+          }
+        }
+        const replyText = allConfirmed
+          ? `Acuse OK registrado para partida ${lineId} (${orderId}). Todas las partidas confirmadas; contrato y fianza habilitados. Centralita: ${CENTRALITA_EAR_OS}.`
+          : `Acuse OK registrado para partida ${lineId} (${orderId}). Esperando confirmacion del resto de proveedores. Centralita: ${CENTRALITA_EAR_OS}.`;
+        const evidenceSha256 = createHash('sha256').update(replyText, 'utf8').digest('hex');
+
+        const dispatch: DispatchOutcome = await deliverToN8n({
+          channel: 'whatsapp',
+          leadId: parsed.event.waRef,
+          intent: 'b2b_provider_ack_ok',
+          orderId,
+          lineId,
+          allConfirmed,
+          replyText,
+          messageId: parsed.event.messageId,
+          createsStripeSession: false,
+          timestamp: new Date(now).toISOString(),
+        });
+
+        return result(200, true, 'acuse OK de proveedor procesado en 2PC.', {
+          endpoint: 'whatsapp-concierge',
+          authenticatedBy,
+          ackProcessed: true,
+          action: 'ACCEPT',
+          orderId,
+          lineId,
+          allConfirmed,
+          switchedProviderId: null,
+          delivered: dispatch.delivered,
+          deadLettered: !dispatch.delivered,
+          lastError: dispatch.lastError,
+          waRef: parsed.event.waRef,
+          messageId: parsed.event.messageId,
+          createsStripeSession: false,
+          replyText,
+          evidenceSha256,
+        });
+      }
+
+      const failover = await failoverAndPersistB2bLine({
+        orderId,
+        lineId,
+        reason: 'RECHAZO',
+        actor: 'WHATSAPP',
+      });
+
+      const replyText = failover.switched
+        ? `Rechazo registrado en ${lineId} (${orderId}). Buy Box conmutado automaticamente al proveedor ${failover.newProviderId}. Centralita: ${CENTRALITA_EAR_OS}.`
+        : `Rechazo recibido en ${lineId} (${orderId}). Estado: ${failover.reason}. Centralita: ${CENTRALITA_EAR_OS}.`;
+      const evidenceSha256 = createHash('sha256').update(replyText, 'utf8').digest('hex');
+
+      const dispatch: DispatchOutcome = await deliverToN8n({
+        channel: 'whatsapp',
+        leadId: parsed.event.waRef,
+        intent: 'b2b_provider_rechazo_buybox',
+        orderId,
+        lineId,
+        previousProviderId: failover.previousProviderId,
+        switchedProviderId: failover.newProviderId,
+        replyText,
+        messageId: parsed.event.messageId,
+        createsStripeSession: false,
+        timestamp: new Date(now).toISOString(),
+      });
+
+      return result(200, true, 'rechazo procesado con conmutacion Buy Box.', {
+        endpoint: 'whatsapp-concierge',
+        authenticatedBy,
+        ackProcessed: true,
+        action: 'REJECT',
+        orderId,
+        lineId,
+        allConfirmed: false,
+        switched: failover.switched,
+        switchedProviderId: failover.newProviderId,
+        delivered: dispatch.delivered,
+        deadLettered: !dispatch.delivered,
+        lastError: dispatch.lastError,
+        waRef: parsed.event.waRef,
+        messageId: parsed.event.messageId,
+        createsStripeSession: false,
+        replyText,
+        evidenceSha256,
+      });
+    }
+
+    const failureReason = ackCmd.ackCode === null ? 'ACK_CODE_REQUIRED' : 'ACK_CODE_NOT_FOUND';
+    const ackReplyText =
+      ackCmd.ackCode === null
+        ? `Indica el codigo de partida junto a ${ackCmd.action === 'REJECT' ? 'RECHAZO' : 'OK'} (ej. "${ackCmd.action === 'REJECT' ? 'RECHAZO' : 'OK'} OK123456") porque no existe una unica partida pendiente univoca. Centralita: ${CENTRALITA_EAR_OS}.`
+        : `Codigo ${ackCmd.ackCode} no encontrado o ya conmutado en el expediente. Centralita ${CENTRALITA_EAR_OS} coordina el servicio.`;
+    const ackSha = createHash('sha256').update(ackReplyText, 'utf8').digest('hex');
+
+    const dispatch: DispatchOutcome = await deliverToN8n({
+      channel: 'whatsapp',
+      leadId: parsed.event.waRef,
+      intent: ackCmd.action === 'ACCEPT' ? 'b2b_provider_ack_unmatched' : 'b2b_provider_reject_unmatched',
+      reason: failureReason,
+      replyText: ackReplyText,
+      messageId: parsed.event.messageId,
+      createsStripeSession: false,
+      timestamp: new Date(now).toISOString(),
+    });
+
+    return result(
+      200,
+      true,
+      failureReason === 'ACK_CODE_REQUIRED'
+        ? 'se requiere codigo de partida para resolver comando 2PC.'
+        : 'codigo de partida no vigente o inexistente.',
+      {
+        endpoint: 'whatsapp-concierge',
+        authenticatedBy,
+        ackProcessed: false,
+        reason: failureReason,
+        action: ackCmd.action,
+        orderId: null,
+        lineId: null,
+        allConfirmed: false,
+        switchedProviderId: null,
+        delivered: dispatch.delivered,
+        deadLettered: !dispatch.delivered,
+        lastError: dispatch.lastError,
+        waRef: parsed.event.waRef,
+        messageId: parsed.event.messageId,
+        createsStripeSession: false,
+        replyText: ackReplyText,
+        evidenceSha256: ackSha,
+      },
+    );
+  }
+
   const plan: ConciergePlan = planConciergeReply(parsed.event, {
     entries: loadDefaultFichas(),
     now,

@@ -162,7 +162,7 @@ export default function SmartMarketplaceNav() {
       router.push(`/bodas/${locSlug}/musica-ceremonia`);
     } else if (termLower.includes('finca') || termLower.includes('lugar') || termLower.includes('espacio') || termLower.includes('masia') || termLower.includes('hacienda') || termLower.includes('cortijo') || termLower.includes('palacete') || termLower.includes('castillo') || termLower.includes('salon') || termLower === '') {
       // 📍 Red de 12 fincas homologadas S-Class con aforo, potencia y distancia reales.
-      router.push(`/fincas/${locSlug}`);
+      router.push(`/fincas/p/${locSlug}`);
     } else if (termLower.includes('chofer') || termLower.includes('coche') || termLower.includes('mercedes') || termLower.includes('vehiculo')) {
       router.push(`/servicios/chofer-vip/${locSlug}`);
     } else if (termLower.includes('luz') || termLower.includes('luces') || termLower.includes('navidad') || termLower.includes('monumental')) {
@@ -245,7 +245,7 @@ export default function SmartMarketplaceNav() {
                   {/* Col 1: Lugares & Fincas */}
                   <div className="space-y-3">
                     <div
-                      onClick={() => handleSelectCategory('Lugares para Boda', '/fincas/toledo')}
+                      onClick={() => handleSelectCategory('Lugares para Boda', '/fincas/p/toledo')}
                       className="flex items-center gap-2 font-bold text-white text-sm pb-1 border-b border-white/10 hover:text-[#ecb613] transition-colors cursor-pointer"
                     >
                       <Building2 className="w-4 h-4 text-[#ecb613]" />
@@ -568,7 +568,7 @@ export default function SmartMarketplaceNav() {
           {ZONES_LIST.map((zone) => (
             <Link
               key={zone.name}
-              href={`/fincas/${zone.slug}`}
+              href={`/fincas/p/${zone.slug}`}
               className="flex flex-col items-center text-center group shrink-0 w-28 sm:w-36 cursor-pointer"
             >
               {/* Circular Avatar with Zoom Effect */}

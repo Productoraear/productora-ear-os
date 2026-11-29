@@ -6,7 +6,8 @@
  * amparados bajo el Art. 1255 del Código Civil español y la Ley 37/2003 del Ruido.
  *
  * Integra:
- *  - Deducción íntegra de fianza (DEPOSITO_STRIPE_EUR = 100,00 €).
+ *  - Default-Deny (2PC): nunca se da por confirmado sin acuse "OK" expreso.
+ *  - Deducción íntegra de fianza paramétrica (>= DEPOSITO_STRIPE_EUR = 100,00 €).
  *  - Split Soberano inmutable: 80% Artista / 10% EAR OS / 10% VIMUME.
  *  - Rider Acústico telecalibrado (12 W/pax, < 75 dB SPL salud pública).
  *  - Sellado Criptográfico SHA-256 de inmutabilidad.
@@ -23,6 +24,11 @@ import {
     CENTRALITA_EAR_OS,
     TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
+import {
+    assertContractIssuable,
+    computeParametricDepositEur,
+    type B2bOrderLike,
+} from '@/lib/booking/b2b-orchestration';
 
 export type ContractPartyRole = 'CLIENT' | 'PROVIDER' | 'PRODUCER';
 
@@ -101,7 +107,7 @@ export interface GenerateContractParams {
         address?: string;
     };
     provider: {
-        id: string;
+        id?: string;
         name: string;
         taxId?: string;
         email: string;
@@ -121,6 +127,9 @@ export interface GenerateContractParams {
     };
     baseAmount?: number;
     depositPaid?: number;
+    providerAccepted?: boolean;
+    requireProviderAck?: boolean;
+    b2bOrder?: B2bOrderLike;
 }
 
 /** Productora EAR como entidad administradora y garante de la plataforma */
@@ -137,34 +146,42 @@ export const DEFAULT_PRODUCER_PARTY: SmartContractParty = Object.freeze({
  * Computa el desglose financiero exacto de acuerdo con el SSOT:
  * - IVA aplicable: 21% sobre base imponible
  * - Total con IVA = Base + IVA
- * - Fianza ya depositada (100 €) se deduce al 100%
+ * - Fianza paramétrica (>= 100 €) se deduce al 100%
  * - Split Soberano: computado sobre la base imponible neta
  */
 export function calculateContractFinancials(
     baseAmount: number = TARIFA_BASE_SOLISTA_EUR,
     depositPaid: number = DEPOSITO_STRIPE_EUR
 ): ContractFinancials {
-    const safeBase = Math.max(0, baseAmount);
-    const vatAmount = Number((safeBase * VAT_RATE).toFixed(2));
-    const totalAmount = Number((safeBase + vatAmount).toFixed(2));
-    const safeDeposit = Math.min(totalAmount, Math.max(0, depositPaid));
-    const remainingToPay = Number((totalAmount - safeDeposit).toFixed(2));
+    const finiteBase = Number.isFinite(baseAmount) ? baseAmount : TARIFA_BASE_SOLISTA_EUR;
+    const safeBase = Math.max(DEPOSITO_STRIPE_EUR, Math.round(finiteBase * 100) / 100);
+    const baseCents = Math.round(safeBase * 100);
+    const vatCents = Math.round(baseCents * VAT_RATE);
+    const totalCents = baseCents + vatCents;
 
-    const artistNet = Number((safeBase * SPLIT_SOBERANO.artista).toFixed(2));
-    const earOsNet = Number((safeBase * SPLIT_SOBERANO.earOs).toFixed(2));
-    const vimumeNet = Number((safeBase * SPLIT_SOBERANO.vimume).toFixed(2));
+    const parametricDeposit = computeParametricDepositEur({
+        lineTotalEur: safeBase,
+        customDepositEur: depositPaid,
+    });
+    const safeDeposit = Math.max(DEPOSITO_STRIPE_EUR, parametricDeposit);
+    const depositCents = Math.round(safeDeposit * 100);
+    const remainingCents = Math.max(0, totalCents - depositCents);
+
+    const artistCents = Math.round(baseCents * SPLIT_SOBERANO.artista);
+    const earOsCents = Math.round(baseCents * SPLIT_SOBERANO.earOs);
+    const vimumeCents = baseCents - artistCents - earOsCents;
 
     return {
-        baseAmount: safeBase,
+        baseAmount: baseCents / 100,
         vatRate: VAT_RATE,
-        vatAmount,
-        totalAmount,
-        depositDeducted: safeDeposit,
-        remainingToPay,
+        vatAmount: vatCents / 100,
+        totalAmount: totalCents / 100,
+        depositDeducted: depositCents / 100,
+        remainingToPay: remainingCents / 100,
         split: {
-            artistNet,
-            earOsNet,
-            vimumeNet,
+            artistNet: artistCents / 100,
+            earOsNet: earOsCents / 100,
+            vimumeNet: vimumeCents / 100,
         },
     };
 }
@@ -218,10 +235,25 @@ export function computeContractSha256(contractData: Omit<SmartContractDocument, 
 }
 
 /**
- * Genera el documento completo de Smart Contract
+ * Genera el documento completo de Smart Contract bajo política Default-Deny:
+ * - Si se suministra `b2bOrder`, exige `assertContractIssuable(b2bOrder)`.
+ * - Si `requireProviderAck === true`, exige `providerAccepted === true`.
+ * - Sin confirmación expresa, el contrato nace en estado `DRAFT` (nunca `ACCEPTED_BY_PROVIDER`).
  */
 export function generateSmartContract(params: GenerateContractParams): SmartContractDocument {
-    const contractId = `CTR-${params.requestId.replace(/^req-/, '').toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
+    if (params.b2bOrder !== undefined) {
+        assertContractIssuable(params.b2bOrder);
+    }
+
+    if (params.requireProviderAck === true && params.providerAccepted !== true && params.b2bOrder === undefined) {
+        throw new Error(
+            'CONTRACT_DEFAULT_DENY_UNCONFIRMED_PROVIDER: No se puede emitir contrato sin acuse "OK" expreso del proveedor.'
+        );
+    }
+
+    const isProviderConfirmed = params.providerAccepted === true || params.b2bOrder !== undefined;
+
+    const contractId = `CTR-${params.requestId.replace(/^req-/i, '').toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
     const createdAt = new Date().toISOString();
 
     const clientParty: SmartContractParty = {
@@ -264,7 +296,7 @@ export function generateSmartContract(params: GenerateContractParams): SmartCont
     const partialDoc: Omit<SmartContractDocument, 'sha256Hash'> = {
         contractId,
         requestId: params.requestId,
-        status: 'ACCEPTED_BY_PROVIDER',
+        status: isProviderConfirmed ? 'ACCEPTED_BY_PROVIDER' : 'DRAFT',
         createdAt,
         legalFramework: 'Art. 1255 Código Civil / Ley 37/2003 del Ruido / Ley 49/2002 de Mecenazgo',
         parties: {

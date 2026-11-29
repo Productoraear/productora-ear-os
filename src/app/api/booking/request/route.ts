@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
+import { z } from 'zod';
+import { CENTRALITA_EAR_OS, DEPOSITO_RESERVA_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+    computeParametricDepositEur,
+    listBookingRequests,
+    recordBookingRequest,
+} from '@/lib/booking/b2b-orchestration';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 
 export const runtime = 'nodejs';
@@ -15,6 +22,8 @@ interface BookingRequest {
     eventLocation: string;
     guests: number;
     budgetEur: number;
+    customDepositEur?: number;
+    customDepositPct?: number;
     clientName: string;
     clientPhone: string;
     notes?: string;
@@ -30,11 +39,14 @@ interface BookingRequestResponse {
     requestId: string;
     status: 'PENDING_PROVIDER';
     acceptWindowHours: number;
+    depositEur: number;
     message: string;
 }
 
 const ACCEPT_WINDOW_HOURS = 2;
 const PHONE_REGEX = /^\+?\d{9,15}$/;
+const CustomDepositEurSchema = z.number().finite().positive();
+const CustomDepositPctSchema = z.number().finite().positive().max(100);
 
 interface ValidationResult {
     valid: boolean;
@@ -144,6 +156,28 @@ function validateBookingRequest(raw: unknown): ValidationResult {
         }
     }
 
+    let customDepositEur: number | undefined;
+    if (body.customDepositEur !== undefined && body.customDepositEur !== null) {
+        const rawCustomEur = readOptionalNumber('customDepositEur');
+        const parsedEur = CustomDepositEurSchema.safeParse(rawCustomEur);
+        if (!parsedEur.success) {
+            errors.push('customDepositEur');
+        } else {
+            customDepositEur = parsedEur.data;
+        }
+    }
+
+    let customDepositPct: number | undefined;
+    if (body.customDepositPct !== undefined && body.customDepositPct !== null) {
+        const rawCustomPct = readOptionalNumber('customDepositPct');
+        const parsedPct = CustomDepositPctSchema.safeParse(rawCustomPct);
+        if (!parsedPct.success) {
+            errors.push('customDepositPct');
+        } else {
+            customDepositPct = parsedPct.data;
+        }
+    }
+
     if (errors.length > 0) {
         return { valid: false, errors: Array.from(new Set(errors)), data: null };
     }
@@ -156,6 +190,8 @@ function validateBookingRequest(raw: unknown): ValidationResult {
         eventLocation: eventLocation as string,
         guests: guests as number,
         budgetEur: budgetEur as number,
+        customDepositEur,
+        customDepositPct,
         clientName: clientName as string,
         clientPhone: normalizedPhone as string,
         notes: notes && notes.length > 0 ? notes : undefined,
@@ -176,9 +212,35 @@ function buildRequestId(providerId: string, eventDate: string, clientPhone: stri
     );
 }
 
+// ─── Consulta persistente para Radar en Vivo (sin PII telefónica) ─────────────
+
+export async function GET(req: NextRequest): Promise<NextResponse> {
+    const rawLimit = Number(req.nextUrl.searchParams.get('limit') ?? '20');
+    const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(100, Math.floor(rawLimit)) : 20;
+    const records = await listBookingRequests(limit);
+
+    const bookings = records.map((item) => ({
+        id: item.id,
+        requestId: item.requestId,
+        clientName: item.clientName,
+        clientPhone: CENTRALITA_EAR_OS,
+        providerName: item.providerName,
+        providerId: item.providerId,
+        eventDate: item.eventDate,
+        location: item.eventLocation,
+        budgetEur: item.budgetEur,
+        depositEur: Math.max(DEPOSITO_RESERVA_EUR, item.depositEur),
+        status: item.status,
+        createdAt: item.createdAt,
+        expiresAt: item.expiresAt,
+    }));
+
+    return NextResponse.json({ ok: true, bookings });
+}
+
 // ─── Endpoint: Request-to-Book (sin cobro — el cobro ocurre tras aceptación) ────
 
-export async function POST(req: NextRequest) {
+export async function POST(req: NextRequest): Promise<NextResponse> {
     let raw: unknown;
     try {
         raw = await req.json();
@@ -197,6 +259,40 @@ export async function POST(req: NextRequest) {
 
     const data = result.data;
     const requestId = buildRequestId(data.providerId, data.eventDate, data.clientPhone);
+    const depositEur = Math.max(
+        DEPOSITO_RESERVA_EUR,
+        computeParametricDepositEur({
+            lineTotalEur: data.budgetEur,
+            customDepositEur: data.customDepositEur,
+            customDepositPct: data.customDepositPct,
+        })
+    );
+    const nowMs = Date.now();
+
+    await recordBookingRequest({
+        id: requestId,
+        requestId,
+        providerId: data.providerId,
+        providerName: data.providerName,
+        category: data.category,
+        eventDate: data.eventDate,
+        eventLocation: data.eventLocation,
+        guests: data.guests,
+        budgetEur: data.budgetEur,
+        depositEur,
+        clientName: data.clientName,
+        clientPhone: data.clientPhone,
+        notes: data.notes,
+        startTime: data.startTime,
+        durationHours: data.durationHours,
+        eventType: data.eventType,
+        venueAddress: data.venueAddress,
+        city: data.city,
+        status: 'PENDIENTE_PROVEEDOR',
+        createdAt: new Date(nowMs).toISOString(),
+        expiresAt: new Date(nowMs + ACCEPT_WINDOW_HOURS * 60 * 60 * 1000).toISOString(),
+        excludeProviderIds: [data.providerId],
+    });
 
     // Despacho no bloqueante a n8n (call-center-intake). Aquí NO se cobra: el
     // depósito solo se habilita tras la aceptación del proveedor.
@@ -210,6 +306,7 @@ export async function POST(req: NextRequest) {
         eventLocation: data.eventLocation,
         guests: data.guests,
         budgetEur: data.budgetEur,
+        depositEur,
         clientName: data.clientName,
         clientPhone: data.clientPhone,
         notes: data.notes ?? null,
@@ -225,6 +322,7 @@ export async function POST(req: NextRequest) {
         requestId,
         status: 'PENDING_PROVIDER',
         acceptWindowHours: ACCEPT_WINDOW_HOURS,
+        depositEur,
         message: 'Solicitud enviada. El proveedor tiene 2 h para confirmar; solo entonces se habilita el deposito.',
     };
 

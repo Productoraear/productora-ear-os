@@ -23,13 +23,18 @@ import {
   ChevronUp,
   ShoppingCart,
 } from 'lucide-react';
-import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import {
+  CENTRALITA_EAR_OS,
+  SOLISTA_KM_INCLUIDOS,
+  TARIFA_BASE_SOLISTA_EUR,
+  TARIFA_ESTANDAR_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
 import {
   OTZARRETA_ENTITY,
-  OTZARRETA_SEATING_PRESET,
-  OTZARRETA_WEDDING_MENUS,
   OTZARRETA_WEDDING_MENUS_CLAIM,
 } from '@/lib/constants/otzarreta-entity';
+import { resolveQuickActions } from '@/lib/concierge/quick-actions';
+import { buildClientWhatsAppHandoffUrl } from '@/lib/whatsapp/client-handoff';
 import { resolveVoiceProfile, type VoiceProfile } from '@/lib/voice/voice-profile-engine';
 import { primeSpeechSynthesis, speakNatural, stopSpeaking } from '@/lib/voice/naturalVoice';
 import { useCart, type ExtendedServiceCategory } from '@/components/checkout/CartContext';
@@ -92,32 +97,54 @@ function isOtzarretaSurfaceRoute(pathname: string): boolean {
  */
 const OTZARRETA_FLAGSHIP_PATTERN = /^\/otzarreta(?:\/|$)/i;
 
+interface DomEntityContext {
+  readonly asin: string | null;
+  readonly entityName: string | null;
+  readonly category: string | null;
+}
+
+function readDomEntityContext(): DomEntityContext {
+  if (typeof document === 'undefined') {
+    return { asin: null, entityName: null, category: null };
+  }
+  const el = document.querySelector<HTMLElement>('[data-ear-asin]');
+  const metaAsin = document.querySelector<HTMLMetaElement>('meta[name="ear:asin"]')?.content?.trim() || null;
+  const metaName = document.querySelector<HTMLMetaElement>('meta[name="ear:entity-name"]')?.content?.trim() || null;
+  const metaCategory = document.querySelector<HTMLMetaElement>('meta[name="ear:category"]')?.content?.trim() || null;
+
+  const asin = el?.dataset.earAsin?.trim() || metaAsin || null;
+  const entityName = el?.dataset.earEntityName?.trim() || metaName || null;
+  const category = el?.dataset.earCategory?.trim() || metaCategory || null;
+
+  return { asin, entityName, category };
+}
+
 function getContextForRoute(pathname: string): RouteContextConfig {
   if (pathname.includes('/reservar/solista') || pathname.includes('/artistas/e78903') || pathname.includes('/edwin-agudelo')) {
     return {
       title: 'Edwin Agudelo · Solista Exclusivo',
-      badge: 'Tarifa Canónica 350 €',
-      greeting: 'Hola, soy la Centralita de Edwin Agudelo. ¿Tienes fecha para tu evento? Consulta disponibilidad o reserva con precio congelado.',
+      badge: `Tarifa ${TARIFA_ESTANDAR_SOLISTA_EUR} € · Suelo ${TARIFA_BASE_SOLISTA_EUR} €`,
+      greeting: `Bienvenido a la ficha de Edwin Agudelo. Tarifa estándar ${TARIFA_ESTANDAR_SOLISTA_EUR} € (${SOLISTA_KM_INCLUIDOS} km incluidos) o ${TARIFA_BASE_SOLISTA_EUR} € suelo afiliado. ¿Qué fecha y ciudad tienes previstas?`,
       category: 'Solista',
       providerName: 'Edwin Agudelo',
       suggestedWa: 'Hola Edwin, estoy en tu ficha de solista y deseo consultar disponibilidad y precio para mi fecha.',
     };
   }
-  if (pathname.includes('/ayuntamientos') || pathname.includes('/vimume/b2g') || pathname.includes('/b2g')) {
+  if (pathname.includes('/ayuntamientos') || pathname.includes('/vimume/b2g') || pathname.includes('/b2g') || pathname.includes('/instituciones')) {
     return {
       title: 'Gabinete B2G Institucional',
       badge: 'Art. 118 LCSP',
-      greeting: 'Gabinete B2G activo. ¿Deseas tramitar la memoria técnica, pliego o contrato menor Art. 118 LCSP para tu ayuntamiento?',
+      greeting: 'Gabinete B2G activo para entidades públicas (Art. 118 LCSP, Facturae y DIR3). ¿Qué actuación o memoria técnica necesitas?',
       category: 'B2G',
       providerName: 'Gabinete B2G EAR OS',
-      suggestedWa: 'Hola Edwin, represento a un ayuntamiento/entidad pública y deseo tramitar expediente B2G bajo Art. 118 LCSP.',
+      suggestedWa: 'Hola, represento a una entidad pública y deseo tramitar expediente B2G bajo Art. 118 LCSP.',
     };
   }
   if (pathname.includes('/proveedores')) {
     return {
       title: 'Directorio de Proveedores EAR OS',
-      badge: 'Catálogo Verificado · S-Class',
-      greeting: 'Bienvenido al directorio de proveedores homologados en EAR OS. ¿Buscas fincas, restaurantes, música en directo o disponibilidad para tu evento?',
+      badge: 'Catálogo Verificado',
+      greeting: 'Bienvenido al directorio homologado EAR OS. Selecciona una ficha para consultar disponibilidad, rider acústico o presupuesto.',
       category: 'Proveedor',
       providerName: 'Directorio Proveedores EAR OS',
       suggestedWa: 'Hola, estoy consultando el directorio de proveedores en EAR OS y necesito asesoramiento.',
@@ -126,18 +153,18 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   if (pathname.includes('/portal/proveedor') || pathname.includes('/fichas')) {
     return {
       title: 'Portal de Proveedores · EAR OS',
-      badge: 'Gestión Soberana · S-Class',
-      greeting: 'Conserjería de soporte para proveedores homologados. Contacta con la Centralita oficial para cualquier gestión de tu ficha.',
+      badge: 'Gestión Soberana',
+      greeting: 'Portal de soporte para proveedores homologados EAR OS. ¿Qué gestión de ficha o calendario deseas consultar?',
       category: 'Proveedor',
       providerName: 'Portal Proveedores EAR OS',
       suggestedWa: 'Hola, soy proveedor de eventos y deseo solicitar asistencia en EAR OS.',
     };
   }
-  if (isOtzarretaSurfaceRoute(pathname)) {
+  if (isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
     return {
       title: 'Ezkertza Berria & Otzarreta · Derio',
       badge: OTZARRETA_WEDDING_MENUS_CLAIM,
-      greeting: `Bienvenido al Caserío Restaurante Ezkertza Berria & Otzarreta en Derio (tradición desde ${OTZARRETA_ENTITY.foundedYear}). Alta brasa de carbón de encina y sarmiento, ${OTZARRETA_WEDDING_MENUS.length} ${OTZARRETA_WEDDING_MENUS_CLAIM}, salón acristalado interior (${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales), jardín exterior (${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} comensales) y ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas de párking privado.`,
+      greeting: `Bienvenido a Ezkertza Berria & Otzarreta (Derio, desde ${OTZARRETA_ENTITY.foundedYear}). Brasa de encina, salón 200 pax, jardín 350 pax y 4 menús desde ${OTZARRETA_ENTITY.weddingPriceFromEur} € + IVA.`,
       category: 'Fincas',
       providerName: 'Ezkertza Berria & Otzarreta / Eduardo Martínez',
       suggestedWa: 'Hola, estoy en la ficha de Ezkertza Berria & Otzarreta (Derio) y deseo consultar disponibilidad y menús para mi evento.',
@@ -147,7 +174,7 @@ function getContextForRoute(pathname: string): RouteContextConfig {
     return {
       title: 'Fincas & Espacios Homologados',
       badge: 'Garantía Acústica S-Class',
-      greeting: `Bienvenido al catálogo de Fincas Homologadas. ¿Buscas aforo, limitador acústico o ${OTZARRETA_WEDDING_MENUS_CLAIM} en Otzarreta (Derio ${OTZARRETA_ENTITY.foundedYear})?`,
+      greeting: 'Bienvenido al catálogo de Fincas Homologadas EAR OS. ¿Buscas disponibilidad, aforo o condición acústica en alguna provincia?',
       category: 'Fincas',
       providerName: 'Fincas Homologadas',
       suggestedWa: 'Hola, estoy valorando fincas en EAR OS y deseo consultar aforo y condiciones técnicas.',
@@ -157,7 +184,7 @@ function getContextForRoute(pathname: string): RouteContextConfig {
     return {
       title: 'Pulpetti Seating Planner SOTA',
       badge: 'Layout 3D / SVG',
-      greeting: 'Organizador interactivo de mesas y aforos. ¿Necesitas exportar tu plano de mesas o sincronizar invitados?',
+      greeting: 'Organizador interactivo de mesas y aforos S-Class. ¿Necesitas ayuda con mesas, capacidad o exportación PDF/SVG?',
       category: 'Herramientas',
       providerName: 'Pulpetti Seating Planner',
       suggestedWa: 'Hola, estoy configurando mi plano de mesas en el Seating Planner y requiero asistencia técnica.',
@@ -167,22 +194,19 @@ function getContextForRoute(pathname: string): RouteContextConfig {
     return {
       title: 'Planificador Presupuestario',
       badge: 'Split 80/10/10',
-      greeting: 'Calculadora de presupuesto en céntimos exactos. ¿Deseas fijar fecha con depósito Stripe Price-Lock?',
+      greeting: 'Calculadora de presupuesto en céntimos exactos. ¿Qué localidad, fecha y aforo tiene tu evento?',
       category: 'Presupuesto',
       providerName: 'Calculadora EAR OS',
-      suggestedWa: 'Hola Edwin, he calculado un presupuesto en la web y deseo formalizar reserva garantizada.',
+      suggestedWa: 'Hola, he calculado un presupuesto en la web y deseo formalizar reserva garantizada.',
     };
   }
 
-  // AF-1 / AF-3: ningún estado de presencia se afirma sin sonda. La Centralita
-  // se declara con su horario contractual, verificable; el canal directo es la
-  // línea oficial. Prohibido pintar "en línea" por defecto (verde por defecto).
   return {
-    title: 'Conserjería IA · Centralita EAR OS',
-    badge: 'Centralita 09:00–21:00',
-    greeting: 'Bienvenido a Productora EAR. Esta conserjería resuelve catálogo, aforos y disponibilidad. Para una decisión de sala, la Centralita responde en la línea oficial.',
+    title: 'Maître de Sala · EAR OS',
+    badge: 'Atención Personalizada',
+    greeting: 'Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?',
     category: 'General',
-    providerName: 'Centralita EAR OS',
+    providerName: 'Maître de Sala EAR OS',
     suggestedWa: 'Hola Productora EAR, estoy navegando por productoraear.com y deseo consultar disponibilidad e información.',
   };
 }
@@ -222,6 +246,56 @@ export function SovereignConciergeWidget({
   const routeContext = useMemo(() => getContextForRoute(pathname), [pathname]);
   const isOtzarretaSurface = useMemo(() => isOtzarretaSurfaceRoute(pathname), [pathname]);
   const activeVoiceProfile: VoiceProfile = useMemo(() => resolveVoiceProfile(pathname), [pathname]);
+  const quickActions = useMemo(() => resolveQuickActions(pathname), [pathname]);
+  const [activeEntityContext, setActiveEntityContext] = useState<DomEntityContext>({
+    asin: null,
+    entityName: null,
+    category: null,
+  });
+
+  // Captura dinámica de ASIN desde [data-ear-asin] / meta[name="ear:asin"] al navegar
+  useEffect(() => {
+    setActiveEntityContext({ asin: null, entityName: null, category: null });
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    let cancelled = false;
+    let observer: MutationObserver | null = null;
+    let rafId = 0;
+
+    const syncContext = () => {
+      if (cancelled) return;
+      const next = readDomEntityContext();
+      if (next.asin || next.entityName || next.category) {
+        setActiveEntityContext(next);
+        if (next.asin && observer) {
+          observer.disconnect();
+          observer = null;
+        }
+      }
+    };
+
+    rafId = window.requestAnimationFrame(syncContext);
+    observer = new MutationObserver(syncContext);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-ear-asin', 'data-ear-entity-name', 'data-ear-category'],
+    });
+    const timer = window.setTimeout(() => {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+    }, 1500);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+      if (observer) observer.disconnect();
+    };
+  }, [pathname]);
 
   // Initialize Speech Recognition & Greeting
   useEffect(() => {
@@ -382,6 +456,12 @@ export function SovereignConciergeWidget({
     (failedQuestion: string) => {
       const recoveryText =
         'Ahora mismo no he podido confirmarte ese dato desde la Conserjería. Para no hacerte esperar, sigue la conversación con un agente humano por WhatsApp: recibirá tu pregunta tal cual y responde con voz o audio.';
+      const recoveryAsin = activeEntityContext.asin ?? readDomEntityContext().asin;
+      const recoveryUrl = buildClientWhatsAppHandoffUrl({
+        phoneDigits: CLEAN_PHONE,
+        text: `Hola, vengo de ${pathname} y mi consulta es: "${failedQuestion.slice(0, 140)}"`,
+        asin: recoveryAsin,
+      });
       setMessages((prev) => [
         ...prev,
         {
@@ -391,16 +471,14 @@ export function SovereignConciergeWidget({
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           action: {
             type: 'whatsapp',
-            label: `Hablar con un agente (${CENTRALITA_EAR_OS})`,
-            url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent(
-              `Hola, vengo de ${pathname} y mi consulta es: "${failedQuestion.slice(0, 140)}"`
-            )}`,
+            label: 'Continuar en WhatsApp',
+            url: recoveryUrl,
           },
         },
       ]);
-      notifyWebhook('concierge_api_failure', { question: failedQuestion.slice(0, 140) });
+      notifyWebhook('concierge_api_failure', { question: failedQuestion.slice(0, 140), asin: recoveryAsin });
     },
-    [notifyWebhook, pathname]
+    [notifyWebhook, pathname, activeEntityContext.asin]
   );
 
   // Send message to conversational API
@@ -434,17 +512,24 @@ export function SovereignConciergeWidget({
             content: m.text,
           }));
 
+        const domSnapshot = readDomEntityContext();
+        const activeAsin = activeEntityContext.asin ?? domSnapshot.asin ?? undefined;
+        const activeEntityName = activeEntityContext.entityName ?? domSnapshot.entityName ?? routeContext.providerName;
+        const activeCategory = activeEntityContext.category ?? domSnapshot.category ?? routeContext.category;
+
         const res = await fetch('/api/concierge/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             message: q,
             providerSlug: detectedSlug,
+            asin: activeAsin,
             history: historyPayload,
             routeContext: {
               pathname,
-              providerName: routeContext.providerName,
-              category: routeContext.category,
+              providerName: activeEntityName,
+              category: activeCategory,
+              asin: activeAsin,
             },
           }),
         });
@@ -490,16 +575,17 @@ export function SovereignConciergeWidget({
         setIsSending(false);
       }
     },
-    [inputQuery, isSending, messages, pathname, routeContext, speakText, addItem, isOtzarretaSurface, pushRecoveryMessage, ttsEnabled]
+    [inputQuery, isSending, messages, pathname, routeContext, speakText, addItem, isOtzarretaSurface, pushRecoveryMessage, ttsEnabled, activeEntityContext]
   );
 
   useEffect(() => {
     handleSendMessageRef.current = handleSendMessage;
   }, [handleSendMessage]);
 
-  // Construct WhatsApp destination URL with contextual route, date and latest query
+  // Construct WhatsApp destination URL with contextual route, date, ASIN and latest query
   const waUrl = useMemo(() => {
-    let msg = routeContext.suggestedWa;
+    const entitySuffix = activeEntityContext.entityName ? ` (${activeEntityContext.entityName})` : '';
+    let msg = `${routeContext.suggestedWa}${entitySuffix}`;
     if (selectedDate) {
       msg += ` He preseleccionado la fecha ${selectedDate} en turno ${selectedSlot.toUpperCase()}.`;
     }
@@ -507,8 +593,12 @@ export function SovereignConciergeWidget({
     if (lastUserMessage) {
       msg += ` Consulta actual (${pathname}): "${lastUserMessage.slice(0, 140)}"`;
     }
-    return `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent(msg)}`;
-  }, [routeContext.suggestedWa, selectedDate, selectedSlot, messages, pathname]);
+    return buildClientWhatsAppHandoffUrl({
+      phoneDigits: CLEAN_PHONE,
+      text: msg,
+      asin: activeEntityContext.asin,
+    });
+  }, [routeContext.suggestedWa, selectedDate, selectedSlot, messages, pathname, activeEntityContext]);
 
   const handleWhatsAppClick = useCallback(() => {
     notifyWebhook('whatsapp_click');
@@ -560,7 +650,7 @@ export function SovereignConciergeWidget({
               </div>
               <div>
                 <h3 className="text-sm font-semibold leading-tight text-[#F4F1EA]">{routeContext.title}</h3>
-                <p className="text-xs leading-tight text-[#8E8A80]">{routeContext.badge} · atención humana en la Centralita</p>
+                <p className="text-xs leading-tight text-[#8E8A80]">{routeContext.badge}</p>
               </div>
             </div>
 
@@ -611,95 +701,25 @@ export function SovereignConciergeWidget({
             </div>
           </div>
 
-          {/* Quick Prompts Bar */}
+          {/* Quick Prompts Bar (<= 3 chips, contextual por arquetipo) */}
           <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#0A0A0E] px-3 py-2 text-xs">
-            {isOtzarretaSurface ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Qué menús de celebración tienen y a partir de qué precio?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Menús desde {OTZARRETA_ENTITY.weddingPriceFromEur} €
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cómo es la parrilla de carbón de encina y sarmiento desde 1902?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Brasa carbón y sarmiento
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cuál es el aforo del salón acristalado interior y del jardín exterior?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Salón {OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} · Jardín {OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cómo llego al caserío en Derio (1902) y cuánto párking privado hay?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Cómo llegar · {OTZARRETA_SEATING_PRESET.parkingSpaces} párking
-                </button>
-              </>
-            ) : pathname.includes('/seating-planner') ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cómo configuro mesas redondas de 8 a 12 comensales?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Mesas de 8 a 12 pax
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cómo se exporta el plano de mesas en SVG y PDF?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Exportar el plano
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cuál es el aforo máximo de invitados en el salón?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Aforo máximo
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cuáles son las tarifas de Edwin Agudelo?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Tarifas de solista
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cómo es la contratación B2G para Ayuntamientos bajo Art. 118 LCSP?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Contrato menor B2G
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cuáles son los menús y el aforo de Restaurante Otzarreta?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Menús de Otzarreta
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSendMessage('¿Cómo puedo bloquear mi fecha con el depósito deducible de 100 €?')}
-                  className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                >
-                  Bloquear mi fecha
-                </button>
-              </>
-            )}
+            {quickActions.slice(0, 3).map((action) => (
+              <button
+                key={action.id}
+                type="button"
+                onClick={() => {
+                  if (action.href) {
+                    setIsOpen(false);
+                    router.push(action.href);
+                  } else if (action.prompt) {
+                    void handleSendMessage(action.prompt);
+                  }
+                }}
+                className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+              >
+                {action.label}
+              </button>
+            ))}
           </div>
 
 
@@ -819,7 +839,7 @@ export function SovereignConciergeWidget({
             {isSending && (
               <div className="flex items-center gap-2 text-zinc-400 text-xs py-1">
                 <Loader2 size={14} className="animate-spin motion-reduce:animate-none text-[#ecb613]" />
-                <span className="font-mono text-[10px]">Consultando Centralita…</span>
+                <span className="font-mono text-[10px]">Consultando disponibilidad…</span>
               </div>
             )}
 
@@ -894,25 +914,6 @@ export function SovereignConciergeWidget({
 
             {showFastActions && (
               <div className="space-y-2 border-t border-white/[0.08] bg-[#08080C] p-3 text-xs">
-                {/* Botón WhatsApp */}
-                <button
-                  type="button"
-                  onClick={handleWhatsAppClick}
-                  className="w-full p-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl flex items-center justify-between text-[11px] transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <MessageSquare size={14} />
-                    <span>
-                      {isOtzarretaSurface
-                        ? 'Hablar con Conserjería por WhatsApp'
-                        : routeContext.category === 'Solista'
-                          ? 'Hablar directo con Edwin'
-                          : 'Hablar con Centralita por WhatsApp'}
-                    </span>
-                  </div>
-                  <ArrowRight size={13} />
-                </button>
-
                 {/* Botón Dossier */}
                 <button
                   type="button"

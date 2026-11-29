@@ -106,8 +106,41 @@ export interface ProviderResolutionResult {
 /**
  * Resuelve consultas cuando el usuario está en el contexto soberano de Ezkertza Berria & Otzarreta (Derio).
  */
-export function resolveOtzarretaQuery(rawQuery: string): ProviderResolutionResult {
+export function resolveOtzarretaQuery(
+  rawQuery: string,
+  options?: { tenantScoped?: boolean },
+): ProviderResolutionResult {
   const q = rawQuery.toLowerCase().trim();
+  const tenantScoped = options?.tenantScoped === true;
+  const mentionsOtzarretaBrand = /\b(?:otzarreta|ezkertza)\b/i.test(q);
+  const hasVenueIntent =
+    /\b(?:caser[ií]os?|fincas?|restaurantes?|asador(?:es)?|bodas?|banquetes?|catering|men[uú]s?|sal[oó]n(?:es)?|jard[ií]n(?:es)?|aforo|comensales|parrilla|brasa|otzarreta|ezkertza|derio)\b/i.test(q);
+  const hasExplicitEdwinIntent = /\b(?:edwin(?:\s+agudelo)?|e78903|solista|tenor|mariachi)\b/i.test(q);
+  const hasExplicitB2gIntent = /\b(?:b2g|licitaci[oó]n|licitaciones|ayuntamiento|art\.?\s*118|lcsp|contrato menor|facturae|dir3|comisi[oó]n de fiestas|alcald[ií]a|concejal[ií]a|diputaci[oó]n)\b/i.test(q);
+  const hasExternalSoundProviderIntent =
+    /\b(?:dj|djs|discom[oó]vil|sonido|sonorizaci[oó]n|iluminaci[oó]n|altavoces|line array|t[eé]cnico|proveedor(?:es)?)\b/i.test(q) &&
+    !mentionsOtzarretaBrand &&
+    !/\b(?:caser[ií]o|finca|sal[oó]n|jard[ií]n|banquete|boda|vecino|ruido|decibelio|ley 37|06:00|noche|exterior)\b/i.test(q);
+
+  const hasBareBizkaiaWithoutVenueIntent =
+    !tenantScoped &&
+    /\b(?:bilbao|bizkaia|vizcaya|getxo|mungia|txorierri|uribe)\b/i.test(q) &&
+    !hasVenueIntent &&
+    !mentionsOtzarretaBrand;
+
+  if (
+    !tenantScoped &&
+    (hasExplicitB2gIntent ||
+      (hasExplicitEdwinIntent && !mentionsOtzarretaBrand) ||
+      hasExternalSoundProviderIntent ||
+      hasBareBizkaiaWithoutVenueIntent)
+  ) {
+    return {
+      handled: false,
+      reply: '',
+      shouldEscalate: false,
+    };
+  }
 
   // 0. CÓMO LLEGAR · accesos · mapa (chip «Cómo llegar»).
   // Debe resolverse ANTES de cualquier otra rama porque la pregunta real del
@@ -534,9 +567,9 @@ export function resolveOtzarretaQuery(rawQuery: string): ProviderResolutionResul
     q.includes('direccion') ||
     q.includes('dirección') ||
     q.includes('derio') ||
-    q.includes('bizkaia') ||
     q.includes('aeropuerto') ||
-    q.includes('bilbao')
+    ((q.includes('bizkaia') || q.includes('vizcaya') || q.includes('bilbao')) &&
+      (tenantScoped || hasVenueIntent || mentionsOtzarretaBrand))
   ) {
     return {
       handled: true,
@@ -577,16 +610,17 @@ export function resolveOtzarretaQuery(rawQuery: string): ProviderResolutionResul
     };
   }
 
-  // 6. Consultas de música o DJ
+  // 6. Consultas de música o DJ (solo dentro de contexto de finca/Otzarreta)
   if (
-    q.includes('musica') ||
-    q.includes('música') ||
-    q.includes('dj') ||
-    q.includes('sonido') ||
-    q.includes('acustica') ||
-    q.includes('acústica') ||
-    q.includes('bose') ||
-    q.includes('edwin')
+    (tenantScoped || hasVenueIntent || mentionsOtzarretaBrand) &&
+    (q.includes('musica') ||
+      q.includes('música') ||
+      q.includes('dj') ||
+      q.includes('sonido') ||
+      q.includes('acustica') ||
+      q.includes('acústica') ||
+      q.includes('bose') ||
+      (tenantScoped && q.includes('edwin')))
   ) {
     return {
       handled: true,
@@ -601,7 +635,15 @@ export function resolveOtzarretaQuery(rawQuery: string): ProviderResolutionResul
     };
   }
 
-  // 7. Respuesta genérica
+  // 7. Respuesta genérica (solo si estamos en el tenant o hubo intención explícita de finca/Otzarreta)
+  if (!tenantScoped && !mentionsOtzarretaBrand && !hasVenueIntent) {
+    return {
+      handled: false,
+      reply: '',
+      shouldEscalate: false,
+    };
+  }
+
   return {
     handled: true,
     reply:

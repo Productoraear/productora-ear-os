@@ -605,7 +605,7 @@ function findInStaticPartitions(slugNorm: string) {
 }
 
 function resolveProviderAsin(
-  rawProvider: Record<string, any>,
+  rawProvider: Record<string, unknown>,
   canonicalSlug: string,
   fallbackSlug: string,
 ): string {

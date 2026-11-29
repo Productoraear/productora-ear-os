@@ -27,7 +27,9 @@ import type { FincaHomologada } from '@/lib/constants/fincas-catalog';
 import { CENTRALITA } from '@/lib/phone-constants';
 import { getFincaImage } from '@/lib/constants/fincas-images';
 import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { resolveEntityAsin } from '@/lib/entities/asin';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
+import { buildClientWhatsAppHandoffUrl } from '@/lib/whatsapp/client-handoff';
 
 export interface FincasCatalogExplorerProps {
     fincas: FincaHomologada[];
@@ -335,9 +337,12 @@ function FincaCard({
         province: finca.provincia,
     });
 
-    const waHref = `https://wa.me/${CENTRALITA.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-        `Hola Productora EAR, me interesa consultar disponibilidad técnica para "${publicFincaName}" (${finca.location}).`
-    )}`;
+    const fincaAsin = resolveEntityAsin('finca', finca.slug);
+    const waHref = buildClientWhatsAppHandoffUrl({
+        phoneDigits: CENTRALITA.whatsapp.replace(/\D/g, ''),
+        text: `Hola Productora EAR, me interesa consultar disponibilidad técnica para "${publicFincaName}" (${finca.location}).`,
+        asin: fincaAsin,
+    });
 
     return (
         <motion.article

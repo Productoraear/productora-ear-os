@@ -4,6 +4,8 @@
  * garantizando cero latencia, cero API cost, y total compatibilidad con PostGIS (geography 4326).
  */
 
+import { HUB_MENTRIDA_COORDINATES } from '../../constants/ear-os-ssot';
+
 export interface GeoCoordinates {
   latitude?: number;
   longitude?: number;
@@ -12,8 +14,11 @@ export interface GeoCoordinates {
 }
 
 // Canonical Spanish Provinces Coordinate Matrix (S-Class Offline Sovereignty)
-const PROVINCE_COORDINATES: { latitude: number; longitude: number }[] = []; // will use mapped keys
 const PROVINCES_MAP: Record<string, { latitude: number; longitude: number }> = {
+  mentrida: {
+    latitude: HUB_MENTRIDA_COORDINATES.latitude,
+    longitude: HUB_MENTRIDA_COORDINATES.longitude,
+  },
   madrid: { latitude: 40.416775, longitude: -3.703790 },
   barcelona: { latitude: 41.385064, longitude: 2.173403 },
   sevilla: { latitude: 37.389092, longitude: -5.984459 },
@@ -25,17 +30,24 @@ const PROVINCES_MAP: Record<string, { latitude: number; longitude: number }> = {
   cadiz: { latitude: 36.527061, longitude: -6.292557 },
   bilbao: { latitude: 43.263013, longitude: -2.934989 },
   vizcaya: { latitude: 43.263013, longitude: -2.934989 },
+  bizkaia: { latitude: 43.263013, longitude: -2.934989 },
   baleares: { latitude: 39.695262, longitude: 3.017571 },
+  illesbalears: { latitude: 39.695262, longitude: 3.017571 },
+  islasbaleares: { latitude: 39.695262, longitude: 3.017571 },
   mallorca: { latitude: 39.695262, longitude: 3.017571 },
   laspalmas: { latitude: 28.123546, longitude: -15.436257 },
   canarias: { latitude: 28.123546, longitude: -15.436257 },
   tenerife: { latitude: 28.463629, longitude: -16.251847 },
+  santacruzdetenerife: { latitude: 28.463629, longitude: -16.251847 },
   asturias: { latitude: 43.360290, longitude: -5.844760 },
   oviedo: { latitude: 43.360290, longitude: -5.844760 },
   coruna: { latitude: 43.362344, longitude: -8.411540 },
+  acoruna: { latitude: 43.362344, longitude: -8.411540 },
+  lacoruna: { latitude: 43.362344, longitude: -8.411540 },
   pontevedra: { latitude: 42.431000, longitude: -8.644350 },
   lugo: { latitude: 43.012070, longitude: -7.555980 },
   orense: { latitude: 42.335790, longitude: -7.863880 },
+  ourense: { latitude: 42.335790, longitude: -7.863880 },
   almeria: { latitude: 36.834042, longitude: -2.463714 },
   granada: { latitude: 37.177338, longitude: -3.598557 },
   cordoba: { latitude: 37.888175, longitude: -4.779383 },
@@ -47,6 +59,7 @@ const PROVINCES_MAP: Record<string, { latitude: number; longitude: number }> = {
   cuenca: { latitude: 40.070392, longitude: -2.137416 },
   guadalajara: { latitude: 40.630180, longitude: -3.162790 },
   castellon: { latitude: 39.986400, longitude: -0.051325 },
+  castello: { latitude: 39.986400, longitude: -0.051325 },
   tarragona: { latitude: 41.118882, longitude: 1.244491 },
   gerona: { latitude: 41.979401, longitude: 2.821426 },
   girona: { latitude: 41.979401, longitude: 2.821426 },
@@ -59,8 +72,11 @@ const PROVINCES_MAP: Record<string, { latitude: number; longitude: number }> = {
   navarra: { latitude: 42.695390, longitude: -1.676079 },
   pamplona: { latitude: 42.695390, longitude: -1.676079 },
   alava: { latitude: 42.846718, longitude: -2.671635 },
+  araba: { latitude: 42.846718, longitude: -2.671635 },
   vitoria: { latitude: 42.846718, longitude: -2.671635 },
   guipuzcoa: { latitude: 43.212000, longitude: -2.193000 },
+  gipuzkoa: { latitude: 43.318300, longitude: -1.981200 },
+  donostia: { latitude: 43.318300, longitude: -1.981200 },
   sansebastian: { latitude: 43.212000, longitude: -2.193000 },
   leon: { latitude: 42.598726, longitude: -5.567096 },
   zamora: { latitude: 41.506330, longitude: -5.744560 },
@@ -75,6 +91,8 @@ const PROVINCES_MAP: Record<string, { latitude: number; longitude: number }> = {
   badajoz: { latitude: 38.877892, longitude: -6.970610 },
   cantabria: { latitude: 43.182840, longitude: -3.987820 },
   santander: { latitude: 43.182840, longitude: -3.987820 },
+  ceuta: { latitude: 35.889400, longitude: -5.319800 },
+  melilla: { latitude: 35.292300, longitude: -2.938100 },
 };
 
 /**
@@ -129,19 +147,24 @@ export function geocodeAddressSync(address: string): { latitude: number; longitu
     }
   }
 
-  // 2. Matriz provincial estática (coincidencia por subcadena normalizada)
-  for (const key of Object.keys(PROVINCES_MAP)) {
-    if (normalized.includes(key)) {
-      return PROVINCES_MAP[key];
-    }
+  // 2. Coincidencia exacta en matriz provincial / Hub
+  if (PROVINCES_MAP[normalized]) {
+    return PROVINCES_MAP[normalized];
   }
 
-  // 3. Coincidencia por palabra individual
+  // 3. Coincidencia por palabra individual antes de subcadenas
   const words = address.toLowerCase().split(/[\s,]+/);
   for (const word of words) {
     const normWord = normalizeQuery(word);
-    if (PROVINCES_MAP[normWord]) {
+    if (normWord && PROVINCES_MAP[normWord]) {
       return PROVINCES_MAP[normWord];
+    }
+  }
+
+  // 4. Matriz provincial estática (coincidencia por subcadena normalizada)
+  for (const key of Object.keys(PROVINCES_MAP)) {
+    if (normalized.includes(key)) {
+      return PROVINCES_MAP[key];
     }
   }
 

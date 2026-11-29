@@ -8905,3 +8905,43 @@ siguiente_paso : Sanción del CEO sobre MC-F1 (/celebraciones) y aislamiento de 
 **Verificación de esta acta:** Re-ejecución completa en disco tras la última edición de `typecheck`, `lint`, `audit:ssot`, `run_sv_protocol_15_gates.cjs`, `sim:event`, `audit_cls_budget.cjs` (`--strict`), `audit:omega-rojo` (`--strict`) y `gate:prepush`.
 **Estado del árbol:** Cambios locales sin commit sobre parent `f0a5e1c5` (más ~38 `M` / ~28 `??` preexistentes de `stash@{0}`); `src/lib/constants/ear-os-ssot.ts` intacto.
 **Estado de publicación (declarado, no maquillado):** Trabajo **local sin `git commit` ni `git push`** (pendiente de oleada de verificación y decisión sobre bloqueo `MC-F1` / árbol WIP).
+
+---
+
+## 2026-11-29 · UNSLOP WAVE-1 (Rutas que cobran) + Auditoría forense del informe «SÍNTESIS OMEGA DIAMANTE»
+
+```
+SIGMA://CLOSE/v1
+task_id        : UNSLOP-WAVE1-REVENUE-ROUTES
+estado_bloque  : VERIFICADO
+hecho          : Redlining UNSLOP (Pases 2/3/5/7) sobre 5 rutas transaccionales + parche del medidor
+                 - src/components/checkout/SovereignCartDrawer.tsx (11 tokens: S07=3, S09=7, S11=1)
+                 - src/components/booking/UniversalPricingEngine.tsx (40: S07=2, S09=16, bordes=16, S11=6)
+                 - src/components/mariachi/CotizadorMariachiUber.tsx (22: S07=1, S09=10, bordes=9, S11=2)
+                 - src/app/booking/accept/page.tsx (8: S07=6, S11=1, h1 L274 text-2xl/sm:text-3xl -> text-4xl/sm:text-5xl)
+                 - src/components/arsenal/SovereignArsenalCommerceHub.tsx (S07=4, S09=1, S11=1 + useReducedMotion L119-120,225-228,285)
+                 - scripts/audit_slop_matrix.cjs L74-90: hasCodeLineMatching descarta comentarios JSX multilínea
+                   (elimina 1 falso positivo real: SovereignCartDrawer w-screen sólo citado en prosa)
+evidence[]     : { id: EV-W1-1, cmd: "node scripts/audit_slop_matrix.cjs --json", exit: 0, url: n/a, sha256: n/a, ts: 2026-11-29,
+                   res: "totalFindings 1346->1331 | newDebt 228->213 | 5 ficheros a CERO hallazgos nuevos" }
+                 { id: EV-W1-2, cmd: "npm run typecheck", exit: 0, url: n/a, sha256: n/a, ts: 2026-11-29 }
+                 { id: EV-W1-3, cmd: "eslint sobre los 5 ficheros", exit: 0, url: n/a, sha256: n/a, ts: 2026-11-29, res: "0 errores, 18 warnings preexistentes" }
+cambios[]      : src/components/checkout/SovereignCartDrawer.tsx, src/components/booking/UniversalPricingEngine.tsx,
+                 src/components/mariachi/CotizadorMariachiUber.tsx, src/app/booking/accept/page.tsx,
+                 src/components/arsenal/SovereignArsenalCommerceHub.tsx, scripts/audit_slop_matrix.cjs
+                 (5 ficheros versionados: 72 inserciones / 54 borrados; accept/page.tsx está SIN versionar)
+gates          : { G0: PASS, G1: PASS, G2: PASS, G3: SIN_EVIDENCIA, G4: SIN_EVIDENCIA, G5: SIN_EVIDENCIA,
+                   G6: SIN_EVIDENCIA, G7: SIN_EVIDENCIA, G8: PASS }
+omega_diamante : { score: "n/d (no se ejecutó audit:omega-rojo en esta tarea)", verdict: "ROJO",
+                   pendientes: ["213 hallazgos de slop pendientes", "S08_AI_PURPLE_GRADIENT=45 sigue vivo",
+                   "audit:slop NO figura en gate:prepush: la invariante de 0 gradientes purple no está protegida"] }
+hipotesis[]    : (i) el baseline sellado de 1127 hallazgos tolera deuda legacy de forma deliberada;
+                 (ii) el token S07/S09 es aditivo a escala de fichero: cero hallazgos nuevos no implica 0 hallazgos legacy.
+decision       : NO se ejecutó --seal-baseline: sellar deuda nueva sería «verde por defecto» (AF-5).
+riesgos        : src/app/booking/ está SIN versionar (`?? src/app/booking/`): la página de aceptación de reservas
+                 no existe en git y por tanto no viaja a Coolify.
+reto_espejo    : la clase se declara a CERO terminal, no a «promedio mejor»; el rojo global (213) se publica sin maquillar.
+aprendizaje_ceo: El frontend «enterprise» no se certifica con prosa: se certifica con 1331 hallazgos contados por un script.
+siguiente_paso : Wave 2 UNSLOP (S07+S09 en las 20 rutas de mayor tráfico) + decisión del CEO sobre versionar src/app/booking/.
+```
+

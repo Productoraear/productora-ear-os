@@ -1,6 +1,7 @@
 import { geocodeAddress, geocodeAddressSync, normalizeCoords, GeoCoordinates } from "../geo/geocoder";
 import {
   DEPOSITO_STRIPE_EUR,
+  HUB_MENTRIDA_COORDINATES,
   LOGISTICA_EUR_PER_KM,
   LOGISTICA_KM_EXENTOS,
   SPLIT_SOBERANO,
@@ -19,7 +20,7 @@ export interface GeoPricingResult {
   distanceKm: number;
   /** Kilómetros efectivamente facturables (distancia − franquicia aplicada). */
   billableKm: number;
-  /** Franquicia realmente aplicada: 50 = Hub Méntrida · 0 = Red Nacional. */
+  /** Franquicia realmente aplicada: 100 = Hub Méntrida · 0 = Red Nacional. */
   franchiseKm: number;
   travelCost: number;
   totalAmount: number;
@@ -50,20 +51,13 @@ export function calculateHaversineDistance(
 }
 
 /**
- * Redondeo monetario a 2 decimales (céntimos exactos, sin deriva flotante).
- */
-function round2(value: number): number {
-  return Math.round(value * 100) / 100;
-}
-
-/**
  * 🏛️ S-CLASS SERVER GEO-PRICING CORE
  * Toma origen, destino, tarifa base y costo por kilómetro, calcula la distancia física real y retorna
  * el desglose financiero exacto, incluyendo el cálculo del depósito de garantía.
  *
  * `franchiseKm` NO se decide aquí: lo dicta el resolutor de origen
  * (`src/lib/pricing/logistics-origin.ts`) según el sujeto que despacha.
- *  - Hub Méntrida (Edwin Agudelo / base Méntrida) -> 50 km de franquicia.
+ *  - Hub Méntrida (Edwin Agudelo / base Méntrida) -> 100 km de franquicia.
  *  - Red Nacional -> 0 km: factura desde el km 0 de su propia base fiscal.
  *
  * `strictGeocoding` (fail-closed) hace que una dirección no reconocida lance
@@ -153,14 +147,14 @@ export type OccasionType =
   | 'GENERAL';
 
 export interface EdwinPricingInput {
-  origin: GeoCoordinates | string;
+  origin?: GeoCoordinates | string;
   destination: GeoCoordinates | string;
   isSolistaPremium?: boolean;
   musiciansCount?: number; // Mínimo 5 si es grupo
   occasion?: OccasionType | string;
   /** Override explícito; por defecto la tarifa del SSOT (1,50 €/km). */
   costPerKm?: number;
-  /** Override explícito; por defecto la franquicia del SSOT (50 km). */
+  /** Override explícito; por defecto la franquicia del SSOT (100 km). */
   franchiseKm?: number;
   /** Modo de depósito; por defecto `fixed` (Price-Lock 100 €). */
   depositMode?: "fixed" | "percentage";
@@ -188,14 +182,14 @@ export interface EdwinFormatPricingResult extends GeoPricingResult {
  * - Formato Grupo: mínimo `GRUPO_MIN_MUSICOS` (5) músicos obligatorio
  *   (350 € + suplemento de quinteto = 750 €, +100 € por músico adicional).
  * - Distancia: `LOGISTICA_EUR_PER_KM` (1,50 €/km) con franquicia de
- *   `LOGISTICA_KM_EXENTOS` (50 km) desde el Hub Méntrida.
+ *   `LOGISTICA_KM_EXENTOS` (100 km) desde el Hub Méntrida.
  * - Depósito: Price-Lock inmutable de `DEPOSITO_STRIPE_EUR` (100 €), deducible.
  */
 export async function calculateEdwinAgudeloFormatPricing(
   params: EdwinPricingInput,
 ): Promise<EdwinFormatPricingResult> {
   const {
-    origin = "Madrid, España",
+    origin = HUB_MENTRIDA_COORDINATES,
     destination,
     isSolistaPremium = true,
     musiciansCount = 1,
@@ -232,6 +226,11 @@ export async function calculateEdwinAgudeloFormatPricing(
     depositValue,
   });
 
+  const totalCents = Math.round(geoRes.totalAmount * 100);
+  const providerCents = Math.round(totalCents * SPLIT_SOBERANO.artista);
+  const platformEarCents = Math.round(totalCents * SPLIT_SOBERANO.earOs);
+  const affiliateVimumeCents = totalCents - providerCents - platformEarCents;
+
   return {
     ...geoRes,
     baseFee,
@@ -239,9 +238,9 @@ export async function calculateEdwinAgudeloFormatPricing(
     formatLabel,
     occasion,
     split: {
-      providerAmount: round2(geoRes.totalAmount * SPLIT_SOBERANO.artista), // 80% Artista
-      platformEarAmount: round2(geoRes.totalAmount * SPLIT_SOBERANO.earOs), // 10% EAR OS
-      affiliateVimumeAmount: round2(geoRes.totalAmount * SPLIT_SOBERANO.vimume), // 10% VIMUME
+      providerAmount: providerCents / 100, // 80% Artista
+      platformEarAmount: platformEarCents / 100, // 10% EAR OS
+      affiliateVimumeAmount: affiliateVimumeCents / 100, // 10% VIMUME
     },
   };
 }

@@ -9,29 +9,27 @@
  * ----------------------------------------------------------------------------
  */
 
+import {
+  HUB_MENTRIDA_ADDRESS as SSOT_HUB_MENTRIDA_ADDRESS,
+  HUB_MENTRIDA_COORDINATES as SSOT_HUB_MENTRIDA_COORDINATES,
+} from '@/lib/constants/ear-os-ssot';
+import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
+import { findMunicipalityByQuery } from '@/lib/seo/spainMunicipalityCoverage';
+import { geocodeAddressSync } from '@/lib/services/geo/geocoder';
+import { calculateHaversineDistance } from '@/lib/services/pricing/geo-pricer';
+
 export interface GeoCoordinates {
   readonly latitude: number;
   readonly longitude: number;
 }
 
 /**
- * Coordenadas canónicas exactas de Edwin Agudelo (Hub Méntrida Km 0).
- * Sede: Calle de la Tórtola 5, Urbanización Encinasola, 45214 Méntrida (Toledo).
+ * Coordenadas canónicas exactas de Edwin Agudelo (Hub Méntrida Km 0),
+ * re-exportadas desde el SSOT inmutable (`ear-os-ssot.ts`).
  */
-export const HUB_MENTRIDA_COORDINATES: GeoCoordinates = Object.freeze({
-  latitude: 40.2378,
-  longitude: -4.1953,
-});
+export const HUB_MENTRIDA_COORDINATES: GeoCoordinates = SSOT_HUB_MENTRIDA_COORDINATES;
 
-export const HUB_MENTRIDA_ADDRESS = Object.freeze({
-  street: 'Calle de la Tórtola 5',
-  urbanization: 'Urbanización Encinasola',
-  postalCode: '45214',
-  municipality: 'Méntrida',
-  province: 'Toledo',
-  country: 'España',
-  gps: '40.2378, -4.1953',
-});
+export const HUB_MENTRIDA_ADDRESS = SSOT_HUB_MENTRIDA_ADDRESS;
 
 /** Umbral de distancia para despacho integrado vs desacoplado. */
 export const INTEGRATED_DISPATCH_THRESHOLD_KM: number = 150;
@@ -87,18 +85,122 @@ export const FINCA_DISTANCE_KM: number = 58;
 /** Distancia (km) para Toledo (referencia canónica de la red). */
 export const TOLEDO_DISTANCE_KM: number = 45;
 
-/**
- * Resuelve la población detectada y su distancia al Hub Méntrida.
- * Devuelve `null` si no se reconoce ninguna población en el texto.
- */
-export function resolveCityDistance(
-  lowerMessage: string,
+const STREET_PREFIX_RE =
+  /(?:^|[\s,])(?:calle|c\/|cl\.?|avda\.?|avenida|plaza|pza\.?|paseo|pso\.?|ronda|camino|carretera|ctra\.?|traves[ií]a|glorieta|pasaje|bulevar|v[ií]a|parque|puente)(?:\s+(?:de|del|la|los|las))*\s*$/i;
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function findWholeTokenIndex(haystack: string, needle: string): number {
+  const re = new RegExp(`(?:^|[^a-záéíóúüñ0-9])(${escapeRegex(needle)})(?:$|[^a-záéíóúüñ0-9])`, 'i');
+  const match = re.exec(haystack);
+  if (!match) return -1;
+  const fullIndex = match.index;
+  return fullIndex + (match[0].length - match[1].length - (match[0].endsWith(match[1]) ? 0 : 1));
+}
+
+function formatKnownCityName(city: string): string {
+  return city.charAt(0).toUpperCase() + city.slice(1);
+}
+
+function findCityKmMatch(
+  segment: string,
+  allowStreetMatch: boolean,
 ): { city: string; distanceKm: number } | null {
-  const hit = CITY_KM_FROM_MENTRIDA.find(([city]) => lowerMessage.includes(city));
-  if (hit) {
-    return { city: hit[0].charAt(0).toUpperCase() + hit[0].slice(1), distanceKm: hit[1] };
+  for (const [city, distanceKm] of CITY_KM_FROM_MENTRIDA) {
+    const idx = findWholeTokenIndex(segment, city);
+    if (idx === -1) continue;
+    if (!allowStreetMatch && STREET_PREFIX_RE.test(segment.slice(0, idx))) {
+      continue;
+    }
+    return { city: formatKnownCityName(city), distanceKm };
   }
   return null;
+}
+
+function resolveMunicipalityResult(
+  query: string,
+): { city: string; distanceKm: number } | null {
+  const municipality = findMunicipalityByQuery(query);
+  if (!municipality) return null;
+  if (municipality.slug === 'mentrida') {
+    return { city: municipality.name, distanceKm: 0 };
+  }
+  const coords =
+    geocodeAddressSync(municipality.provinceSlug) ??
+    geocodeAddressSync(municipality.provinceName);
+  if (coords) {
+    const roadKm = Math.round(calculateHaversineDistance(HUB_MENTRIDA_COORDINATES, coords) * 1.22);
+    return { city: municipality.name, distanceKm: roadKm };
+  }
+  const graphEntry = PROVINCIAS_52_GRAPH[municipality.provinceSlug];
+  if (graphEntry && Number.isFinite(graphEntry.distanceFromHubKm)) {
+    return { city: municipality.name, distanceKm: graphEntry.distanceFromHubKm };
+  }
+  return null;
+}
+
+/**
+ * Resuelve la población detectada y su distancia al Hub Méntrida.
+ * Prioriza el diccionario rápido de red (Bilbao=440, Derio=445, etc.) y cae
+ * de forma determinista a los 8.131 municipios oficiales + Haversine desde
+ * Hub Méntrida. Devuelve `null` si no se reconoce ninguna población.
+ */
+export function resolveCityDistance(
+  input: string,
+): { city: string; distanceKm: number } | null {
+  if (typeof input !== 'string') return null;
+  const lower = input.toLowerCase().trim();
+  if (lower.length === 0) return null;
+
+  const segments = lower
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+
+  // 1. Priorizar segmentos de destino (de derecha a izquierda en direcciones como
+  //    "Calle Toledo, Sevilla") evitando falsos positivos por nombres de vía.
+  for (let i = segments.length - 1; i >= 0; i -= 1) {
+    const hit = findCityKmMatch(segments[i], false);
+    if (hit) return hit;
+  }
+
+  // 2. Resolución sobre los 8.131 municipios oficiales (de derecha a izquierda en
+  //    segmentos no puramente callejeros para no confundir "Calle Toledo, Barakaldo").
+  for (let i = segments.length - 1; i >= 0; i -= 1) {
+    const seg = segments[i];
+    if (STREET_PREFIX_RE.test(seg.replace(/\s+[a-záéíóúüñ0-9-]+$/i, ' ').trim())) {
+      continue;
+    }
+    const muniHit = resolveMunicipalityResult(seg);
+    if (muniHit) return muniHit;
+  }
+
+  const fullMuniHit = resolveMunicipalityResult(lower);
+  if (fullMuniHit) return fullMuniHit;
+
+  // 3. Geocodificación directa por segmento (derecha a izquierda) y luego texto completo.
+  for (let i = segments.length - 1; i >= 0; i -= 1) {
+    const segCoords = geocodeAddressSync(segments[i]);
+    if (segCoords) {
+      const roadKm = Math.round(
+        calculateHaversineDistance(HUB_MENTRIDA_COORDINATES, segCoords) * 1.22,
+      );
+      return { city: segments[i], distanceKm: roadKm };
+    }
+  }
+
+  const directCoords = geocodeAddressSync(lower);
+  if (directCoords) {
+    const roadKm = Math.round(
+      calculateHaversineDistance(HUB_MENTRIDA_COORDINATES, directCoords) * 1.22,
+    );
+    return { city: lower, distanceKm: roadKm };
+  }
+
+  // 4. Último recurso: si solo había una vía con nombre de ciudad (p. ej. "Calle Toledo")
+  return findCityKmMatch(lower, true);
 }
 
 export type LogisticsDispatchMode = 'INTEGRATED_MENTRIDA_FLEET' | 'DECOUPLED_LOCAL_BUYBOX';

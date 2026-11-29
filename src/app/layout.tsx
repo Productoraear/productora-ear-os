@@ -50,9 +50,10 @@ import { SovereignMobileHUD } from "@/components/sclass/SovereignMobileHUD";
 // W44_T03 · El CTA flotante de WhatsApp es la superficie que capta el lead.
 // Estaba importado sólo por DynamicMobileExperienceOrchestrator, que hoy no se
 // monta en ningún layout: el botón existía en disco pero no se renderizaba, y
-// una telemetría sobre un botón invisible es una fachada. Se monta aquí (es
-// `hidden lg:flex`: sólo escritorio, no colisiona con el dock móvil) y el
-// propio componente se autoexcluye de /admin y /panel.
+// una telemetría sobre un botón invisible es una fachada. Se monta aquí
+// (`hidden lg:flex` en el sitio general para no colisionar con el dock móvil ni
+// el BuyBox de `/`, y `flex` en `/otzarreta` con offset `--ear-dock-h` donde
+// sustituye al Concierge), y el propio componente se autoexcluye de /admin y /panel.
 import { FloatingWhatsAppCta } from "@/components/ui/FloatingWhatsAppCta";
 import { SovereignConciergeWidget } from "@/components/concierge/SovereignConciergeWidget";
 import { AdminConciergeBridge } from "@/components/admin/AdminConciergeBridge";

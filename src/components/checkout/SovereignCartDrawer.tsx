@@ -61,7 +61,7 @@ export function SovereignCartDrawer() {
           El ancho se resuelve con `w-full` (nunca `w-screen`) para no
           desbordar 40 px en viewport 390 px. */}
       <div className="fixed inset-y-0 right-0 flex w-full max-w-md pl-10">
-        <div className="flex w-full flex-col justify-between border-l border-white/10 bg-zinc-950 p-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] shadow-2xl relative lg:pb-6">
+        <div className="flex w-full flex-col justify-between border-l border-white/10 bg-[#050507] p-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] shadow-[0_0_25px_rgba(236,182,19,0.12)] relative lg:pb-6">
           {/* Header */}
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -75,7 +75,7 @@ export function SovereignCartDrawer() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-[#0a0a0c] text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
                 aria-label="Cerrar cajón de compra"
               >
                 <X className="w-4 h-4" />
@@ -83,7 +83,7 @@ export function SovereignCartDrawer() {
             </div>
 
             {/* Free Logistics Progress Bar (Seguimiento de Logística Exenta) */}
-            <div className="my-4 p-3 rounded-xl bg-zinc-900/60 border border-white/5">
+            <div className="my-4 p-3 rounded-xl bg-[#0a0a0c]/60 border border-white/5">
               <div className="flex items-center justify-between text-xs font-mono mb-1.5">
                 <span className="flex items-center gap-1.5 text-zinc-300">
                   <Truck className="w-3.5 h-3.5 text-cyan-400" />
@@ -93,7 +93,7 @@ export function SovereignCartDrawer() {
                   {freeLogisticsProgress >= 100 ? 'Logística 0 € Cubierta' : `${freeLogisticsProgress.toFixed(0)}%`}
                 </span>
               </div>
-              <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-cyan-400 transition-all duration-500 rounded-full"
                   style={{ width: `${freeLogisticsProgress}%` }}
@@ -121,14 +121,14 @@ export function SovereignCartDrawer() {
             {/* Cart Items List */}
             <div className="space-y-3 overflow-y-auto max-h-[calc(100vh-380px)] pr-1">
               {items.length === 0 ? (
-                <div className="py-16 text-center text-zinc-500 font-mono text-xs">
+                <div className="py-16 text-center text-zinc-400 font-mono text-xs">
                   Tu bolsa de contratación está vacía.
                 </div>
               ) : (
                 items.map((item) => (
                   <div
                     key={item.id}
-                    className="p-3.5 rounded-2xl bg-zinc-900/60 border border-white/5 flex flex-col justify-between transition-all hover:border-white/10"
+                    className="p-3.5 rounded-2xl bg-[#0a0a0c]/60 border border-white/5 flex flex-col justify-between transition-all hover:border-white/10"
                   >
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div>
@@ -144,7 +144,7 @@ export function SovereignCartDrawer() {
                       <button
                         type="button"
                         onClick={() => removeItem(item.id)}
-                        className="text-zinc-500 hover:text-red-400 p-1 transition-colors"
+                        className="text-zinc-400 hover:text-red-400 p-1 transition-colors"
                         aria-label={`Eliminar ${item.name}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -153,7 +153,7 @@ export function SovereignCartDrawer() {
 
                     <div className="flex items-center justify-between pt-2 border-t border-white/5">
                       {/* Quantity Controls */}
-                      <div className="flex items-center gap-2 bg-zinc-950 px-2 py-1 rounded-lg border border-white/5">
+                      <div className="flex items-center gap-2 bg-[#050507] px-2 py-1 rounded-lg border border-white/5">
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.id, -1)}
@@ -215,7 +215,7 @@ export function SovereignCartDrawer() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
-            <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-500 text-center">
+            <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-400 text-center">
               <ShieldCheck className="w-3 h-3 text-emerald-400" />
               <span>Garantía Price-Lock SHA-256 · Calendario Inmutable</span>
             </div>

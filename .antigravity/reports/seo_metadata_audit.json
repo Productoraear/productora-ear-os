@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-11-27T15:01:01.167Z",
+  "auditedAt": "2026-11-29T15:03:54.397Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -11,19 +11,19 @@
   },
   "brandToken": "EAR",
   "totals": {
-    "pages": 321,
-    "publicPages": 257,
+    "pages": 322,
+    "publicPages": 258,
     "internalPages": 64,
     "withMetadata": 113,
     "dynamic": 36,
-    "withoutMetadata": 172,
+    "withoutMetadata": 173,
     "errored": 0,
     "layoutsIgnored": 10,
     "jsonLdPages": 82,
     "violations": 117,
     "violationsPublic": 103,
     "violationsInternal": 14,
-    "warnings": 281
+    "warnings": 282
   },
   "verdict": "FAIL",
   "violations": [
@@ -2697,6 +2697,13 @@
       "file": "src/app/boda/reserva-confirmada/page.tsx",
       "code": "CANONICAL_ABSENT",
       "detail": "sin alternates.canonical"
+    },
+    {
+      "route": "/booking/accept",
+      "surface": "public",
+      "file": "src/app/booking/accept/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
       "route": "/budget",
@@ -7520,6 +7527,22 @@
       "description": "Tu fianza de 100 € está verificada. Sigue en vivo el convoy logístico hacia tu finca.",
       "titleLength": 50,
       "descriptionLength": 85,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/booking/accept",
+      "surface": "public",
+      "file": "src/app/booking/accept/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,

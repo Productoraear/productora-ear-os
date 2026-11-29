@@ -62,6 +62,9 @@ const PROVINCE_KEYWORDS: Record<string, string> = {
   zaragoza: 'zaragoza',
   murcia: 'murcia',
   alicante: 'alicante',
+  bilbao: 'vizcaya',
+  bizkaia: 'vizcaya',
+  vizcaya: 'vizcaya',
   valladolid: 'valladolid',
   salamanca: 'salamanca',
   coruna: 'a-coruna',
@@ -168,14 +171,28 @@ export async function POST(request: Request) {
     const history = sanitizeConciergeHistory(body.history);
     const contextProbe = [safePathname, message, ...history.map((h) => h.content)].join(' ').toLowerCase();
 
-    const isOtzarreta =
-      safePathname.includes('otzarreta') ||
-      safePathname.includes('restaurante-eduardo-martinez') ||
-      /\b(?:otzarreta|derio|ezkertza|bilbao|bizkaia|vizcaya)\b/i.test(contextProbe);
-
     const isB2g =
       /\/(?:b2g|ayuntamientos|instituciones|gobiernos|vimume\/b2g)/i.test(safePathname) ||
-      /\b(?:b2g|licitaci[oó]n|ayuntamiento|art\.?\s*118|lcsp|contrato menor|facturae|dir3)\b/i.test(contextProbe);
+      /\b(?:b2g|licitaci[oó]n|licitaciones|ayuntamiento|art\.?\s*118|lcsp|contrato menor|facturae|dir3)\b/i.test(contextProbe);
+
+    const isOtzarretaTenantPath =
+      safePathname.includes('otzarreta') ||
+      safePathname.includes('restaurante-eduardo-martinez');
+
+    const hasNonVenueOverride =
+      isB2g ||
+      /\b(?:edwin(?:\s+agudelo)?|e78903|solista|tenor|guitarra|cantante|mariachi)\b/i.test(message) ||
+      /\b(?:dj|djs|discom[oó]vil|sonido|sonorizaci[oó]n|iluminaci[oó]n|altavoces|line array|t[eé]cnico de sonido|proveedor(?:es)? de sonido)\b/i.test(message);
+
+    const hasBizkaiaGeo = /\b(?:derio|bilbao|bizkaia|vizcaya|txorierri|getxo|mungia|uribe)\b/i.test(contextProbe);
+    const hasVenueIntent = /\b(?:caser[ií]os?|fincas?|restaurantes?|asador(?:es)?|men[uú]s?|banquetes?|catering|bodas?|sal[oó]n(?:es)?|jard[ií]n(?:es)?|aforo|comensales|parrilla|brasa)\b/i.test(message);
+
+    const isOtzarreta =
+      isOtzarretaTenantPath ||
+      (!hasNonVenueOverride &&
+        (/\b(?:otzarreta|ezkertza)\b/i.test(contextProbe) ||
+          /\bderio\b/i.test(message) ||
+          (hasBizkaiaGeo && hasVenueIntent)));
 
     // ── ANTI-SESGO DEL ROSTER (P0): si el usuario está en la ficha de un
     // proveedor de terceros, el concierge habla de ESE proveedor y de su gremio.
@@ -401,10 +418,15 @@ ${priceRule}
                 `Ver ${taxonomy.label} en el catálogo`,
                 'Calcular mi presupuesto',
               ]
-            : [
-                `Espacios y fincas en ${provName}`,
-                'Calcular mi presupuesto',
-              ];
+            : detectedCat === 'DJs' || detectedCat === 'Música'
+              ? [
+                  `Proveedores de ${detectedCat} en ${provName}`,
+                  'Calcular mi presupuesto',
+                ]
+              : [
+                  `Espacios y fincas en ${provName}`,
+                  'Calcular mi presupuesto',
+                ];
 
     return NextResponse.json({
       success: true,

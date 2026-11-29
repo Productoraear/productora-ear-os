@@ -2,11 +2,11 @@
   "probed": true,
   "source": "live",
   "mode": "LAB_OBSERVED",
-  "checkedAt": "2026-11-22T01:08:36.916Z",
+  "checkedAt": "2026-11-27T08:30:54.823Z",
   "base": "http://127.0.0.1:3007",
   "build": {
-    "buildId": "yi5KK9_8w1f6Y5yBxBDvK",
-    "standaloneServerMtime": "2026-11-22T01:06:56.412Z"
+    "buildId": null,
+    "standaloneServerMtime": null
   },
   "clsBudget": 0.05,
   "disclaimer": "CLS observado en laboratorio sobre primera carga (hadRecentInput descartado). NO es el p75 de campo: el p75 exige RUM/CrUX con tráfico real.",
@@ -25,8 +25,8 @@
     }
   ],
   "routes": {
-    "/otzarreta": {
-      "url": "http://127.0.0.1:3007/otzarreta",
+    "/celebraciones": {
+      "url": "http://127.0.0.1:3007/celebraciones",
       "viewports": {
         "mobile-360": {
           "viewport": "mobile-360",
@@ -36,8 +36,8 @@
           "probed": true,
           "source": "live",
           "mode": "LAB_OBSERVED",
-          "checkedAt": "2026-11-22T01:08:40.303Z",
-          "readyStateAtMeasure": "complete",
+          "checkedAt": "2026-11-27T08:31:02.186Z",
+          "readyStateAtMeasure": "interactive",
           "firstPaint": {
             "innerWidth": 360,
             "clientWidth": 360,
@@ -45,11 +45,11 @@
             "bodyScrollWidth": 360,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
-            "bodyOverflowX": "hidden",
-            "scrollHeight": 23021,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 7837,
             "readyState": "interactive",
-            "atMs": 1530
+            "atMs": 4092
           },
           "settled": {
             "innerWidth": 360,
@@ -58,29 +58,20 @@
             "bodyScrollWidth": 360,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
-            "bodyOverflowX": "hidden",
-            "scrollHeight": 23021,
-            "readyState": "complete",
-            "atMs": 2042
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 7837,
+            "readyState": "interactive",
+            "atMs": 4661
           },
           "hydration": {
-            "longTaskCount": 2,
-            "longTaskMaxMs": 421,
-            "lastLongTaskEndMs": 1523,
-            "mainThreadFreeAtMs": 1723,
-            "measuredAtMs": 2042,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "lastLongTaskEndMs": 0,
+            "mainThreadFreeAtMs": 200,
+            "measuredAtMs": 4660,
             "quietGapMs": 200,
-            "longTasks": [
-              {
-                "start": 868,
-                "duration": 421
-              },
-              {
-                "start": 1415,
-                "duration": 108
-              }
-            ]
+            "longTasks": []
           },
           "cls": {
             "observed": 0,
@@ -90,11 +81,11 @@
             "sources": []
           },
           "navigation": {
-            "domContentLoadedMs": 1412,
-            "loadEventMs": 1640,
-            "transferBytes": 96024
+            "domContentLoadedMs": 4077,
+            "loadEventMs": 0,
+            "transferBytes": 31710
           },
-          "timeOriginIso": "2026-11-22T01:08:38.261Z"
+          "timeOriginIso": "2026-11-27T08:30:57.526Z"
         },
         "mobile-390": {
           "viewport": "mobile-390",
@@ -104,8 +95,8 @@
           "probed": true,
           "source": "live",
           "mode": "LAB_OBSERVED",
-          "checkedAt": "2026-11-22T01:08:41.732Z",
-          "readyStateAtMeasure": "complete",
+          "checkedAt": "2026-11-27T08:31:07.464Z",
+          "readyStateAtMeasure": "interactive",
           "firstPaint": {
             "innerWidth": 390,
             "clientWidth": 390,
@@ -113,11 +104,11 @@
             "bodyScrollWidth": 390,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
-            "bodyOverflowX": "hidden",
-            "scrollHeight": 22347,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 8107,
             "readyState": "interactive",
-            "atMs": 722
+            "atMs": 4542
           },
           "settled": {
             "innerWidth": 390,
@@ -126,35 +117,23 @@
             "bodyScrollWidth": 390,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
+            "htmlOverflowX": "visible",
             "bodyOverflowX": "visible",
-            "scrollHeight": 26908,
-            "readyState": "complete",
-            "atMs": 1290
+            "scrollHeight": 8107,
+            "readyState": "interactive",
+            "atMs": 5064
           },
           "hydration": {
-            "longTaskCount": 4,
-            "longTaskMaxMs": 358,
-            "lastLongTaskEndMs": 1053,
-            "mainThreadFreeAtMs": 1253,
-            "measuredAtMs": 1290,
+            "longTaskCount": 1,
+            "longTaskMaxMs": 244,
+            "lastLongTaskEndMs": 4846,
+            "mainThreadFreeAtMs": 5046,
+            "measuredAtMs": 5063,
             "quietGapMs": 200,
             "longTasks": [
               {
-                "start": 175,
-                "duration": 358
-              },
-              {
-                "start": 627,
-                "duration": 67
-              },
-              {
-                "start": 910,
-                "duration": 70
-              },
-              {
-                "start": 980,
-                "duration": 73
+                "start": 4602,
+                "duration": 244
               }
             ]
           },
@@ -166,16 +145,16 @@
             "sources": []
           },
           "navigation": {
-            "domContentLoadedMs": 706,
-            "loadEventMs": 729,
-            "transferBytes": 96024
+            "domContentLoadedMs": 4457,
+            "loadEventMs": 0,
+            "transferBytes": 31709
           },
-          "timeOriginIso": "2026-11-22T01:08:40.443Z"
+          "timeOriginIso": "2026-11-27T08:31:02.401Z"
         }
       }
     },
-    "/calendario/catering/restaurante-otzarreta": {
-      "url": "http://127.0.0.1:3007/calendario/catering/restaurante-otzarreta",
+    "/bodas": {
+      "url": "http://127.0.0.1:3007/bodas",
       "viewports": {
         "mobile-360": {
           "viewport": "mobile-360",
@@ -185,8 +164,8 @@
           "probed": true,
           "source": "live",
           "mode": "LAB_OBSERVED",
-          "checkedAt": "2026-11-22T01:08:42.830Z",
-          "readyStateAtMeasure": "complete",
+          "checkedAt": "2026-11-27T08:31:30.816Z",
+          "readyStateAtMeasure": "interactive",
           "firstPaint": {
             "innerWidth": 360,
             "clientWidth": 360,
@@ -194,11 +173,11 @@
             "bodyScrollWidth": 360,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
-            "bodyOverflowX": "hidden",
-            "scrollHeight": 3305,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 2437,
             "readyState": "interactive",
-            "atMs": 475
+            "atMs": 22524
           },
           "settled": {
             "innerWidth": 360,
@@ -207,33 +186,20 @@
             "bodyScrollWidth": 360,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
+            "htmlOverflowX": "visible",
             "bodyOverflowX": "visible",
-            "scrollHeight": 3305,
-            "readyState": "complete",
-            "atMs": 999
+            "scrollHeight": 17583,
+            "readyState": "interactive",
+            "atMs": 23122
           },
           "hydration": {
-            "longTaskCount": 3,
-            "longTaskMaxMs": 149,
-            "lastLongTaskEndMs": 792,
-            "mainThreadFreeAtMs": 992,
-            "measuredAtMs": 999,
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "lastLongTaskEndMs": 0,
+            "mainThreadFreeAtMs": 200,
+            "measuredAtMs": 23121,
             "quietGapMs": 200,
-            "longTasks": [
-              {
-                "start": 278,
-                "duration": 149
-              },
-              {
-                "start": 489,
-                "duration": 65
-              },
-              {
-                "start": 717,
-                "duration": 75
-              }
-            ]
+            "longTasks": []
           },
           "cls": {
             "observed": 0,
@@ -243,11 +209,11 @@
             "sources": []
           },
           "navigation": {
-            "domContentLoadedMs": 286,
-            "loadEventMs": 575,
-            "transferBytes": 24034
+            "domContentLoadedMs": 22462,
+            "loadEventMs": 0,
+            "transferBytes": 47526
           },
-          "timeOriginIso": "2026-11-22T01:08:41.831Z"
+          "timeOriginIso": "2026-11-27T08:31:07.695Z"
         },
         "mobile-390": {
           "viewport": "mobile-390",
@@ -257,8 +223,8 @@
           "probed": true,
           "source": "live",
           "mode": "LAB_OBSERVED",
-          "checkedAt": "2026-11-22T01:08:43.851Z",
-          "readyStateAtMeasure": "complete",
+          "checkedAt": "2026-11-27T08:31:35.384Z",
+          "readyStateAtMeasure": "interactive",
           "firstPaint": {
             "innerWidth": 390,
             "clientWidth": 390,
@@ -266,11 +232,11 @@
             "bodyScrollWidth": 390,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
-            "bodyOverflowX": "hidden",
-            "scrollHeight": 3178,
-            "readyState": "complete",
-            "atMs": 378
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 17099,
+            "readyState": "interactive",
+            "atMs": 3691
           },
           "settled": {
             "innerWidth": 390,
@@ -279,27 +245,23 @@
             "bodyScrollWidth": 390,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
+            "htmlOverflowX": "visible",
             "bodyOverflowX": "visible",
-            "scrollHeight": 3178,
-            "readyState": "complete",
-            "atMs": 901
+            "scrollHeight": 17099,
+            "readyState": "interactive",
+            "atMs": 4092
           },
           "hydration": {
-            "longTaskCount": 2,
-            "longTaskMaxMs": 61,
-            "lastLongTaskEndMs": 602,
-            "mainThreadFreeAtMs": 802,
-            "measuredAtMs": 900,
+            "longTaskCount": 1,
+            "longTaskMaxMs": 179,
+            "lastLongTaskEndMs": 3379,
+            "mainThreadFreeAtMs": 3579,
+            "measuredAtMs": 4092,
             "quietGapMs": 200,
             "longTasks": [
               {
-                "start": 167,
-                "duration": 58
-              },
-              {
-                "start": 541,
-                "duration": 61
+                "start": 3200,
+                "duration": 179
               }
             ]
           },
@@ -311,11 +273,276 @@
             "sources": []
           },
           "navigation": {
-            "domContentLoadedMs": 367,
-            "loadEventMs": 370,
-            "transferBytes": 24033
+            "domContentLoadedMs": 3385,
+            "loadEventMs": 0,
+            "transferBytes": 47525
           },
-          "timeOriginIso": "2026-11-22T01:08:42.950Z"
+          "timeOriginIso": "2026-11-27T08:31:31.293Z"
+        }
+      }
+    },
+    "/fincas": {
+      "url": "http://127.0.0.1:3007/fincas",
+      "viewports": {
+        "mobile-360": {
+          "viewport": "mobile-360",
+          "width": 360,
+          "height": 740,
+          "status": 200,
+          "probed": true,
+          "source": "live",
+          "mode": "LAB_OBSERVED",
+          "checkedAt": "2026-11-27T08:31:42.627Z",
+          "readyStateAtMeasure": "interactive",
+          "firstPaint": {
+            "innerWidth": 360,
+            "clientWidth": 360,
+            "scrollWidth": 360,
+            "bodyScrollWidth": 360,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 30676,
+            "readyState": "interactive",
+            "atMs": 5521
+          },
+          "settled": {
+            "innerWidth": 360,
+            "clientWidth": 360,
+            "scrollWidth": 360,
+            "bodyScrollWidth": 360,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 30676,
+            "readyState": "interactive",
+            "atMs": 5923
+          },
+          "hydration": {
+            "longTaskCount": 2,
+            "longTaskMaxMs": 381,
+            "lastLongTaskEndMs": 5476,
+            "mainThreadFreeAtMs": 5676,
+            "measuredAtMs": 5922,
+            "quietGapMs": 200,
+            "longTasks": [
+              {
+                "start": 4789,
+                "duration": 172
+              },
+              {
+                "start": 5095,
+                "duration": 381
+              }
+            ]
+          },
+          "cls": {
+            "observed": 0,
+            "budget": 0.05,
+            "withinBudget": true,
+            "hadRecentInputFiltered": true,
+            "sources": []
+          },
+          "navigation": {
+            "domContentLoadedMs": 5096,
+            "loadEventMs": 0,
+            "transferBytes": 68813
+          },
+          "timeOriginIso": "2026-11-27T08:31:36.705Z"
+        },
+        "mobile-390": {
+          "viewport": "mobile-390",
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "probed": true,
+          "source": "live",
+          "mode": "LAB_OBSERVED",
+          "checkedAt": "2026-11-27T08:31:46.134Z",
+          "readyStateAtMeasure": "complete",
+          "firstPaint": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 29342,
+            "readyState": "complete",
+            "atMs": 2855
+          },
+          "settled": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 29342,
+            "readyState": "complete",
+            "atMs": 3258
+          },
+          "hydration": {
+            "longTaskCount": 1,
+            "longTaskMaxMs": 159,
+            "lastLongTaskEndMs": 1979,
+            "mainThreadFreeAtMs": 2179,
+            "measuredAtMs": 3257,
+            "quietGapMs": 200,
+            "longTasks": [
+              {
+                "start": 1820,
+                "duration": 159
+              }
+            ]
+          },
+          "cls": {
+            "observed": 0,
+            "budget": 0.05,
+            "withinBudget": true,
+            "hadRecentInputFiltered": true,
+            "sources": []
+          },
+          "navigation": {
+            "domContentLoadedMs": 2672,
+            "loadEventMs": 2675,
+            "transferBytes": 68812
+          },
+          "timeOriginIso": "2026-11-27T08:31:42.877Z"
+        }
+      }
+    },
+    "/artistas": {
+      "url": "http://127.0.0.1:3007/artistas",
+      "viewports": {
+        "mobile-360": {
+          "viewport": "mobile-360",
+          "width": 360,
+          "height": 740,
+          "status": 200,
+          "probed": true,
+          "source": "live",
+          "mode": "LAB_OBSERVED",
+          "checkedAt": "2026-11-27T08:31:48.996Z",
+          "readyStateAtMeasure": "interactive",
+          "firstPaint": {
+            "innerWidth": 360,
+            "clientWidth": 360,
+            "scrollWidth": 360,
+            "bodyScrollWidth": 360,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 2425,
+            "readyState": "interactive",
+            "atMs": 2156
+          },
+          "settled": {
+            "innerWidth": 360,
+            "clientWidth": 360,
+            "scrollWidth": 360,
+            "bodyScrollWidth": 360,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 9192,
+            "readyState": "interactive",
+            "atMs": 2657
+          },
+          "hydration": {
+            "longTaskCount": 0,
+            "longTaskMaxMs": 0,
+            "lastLongTaskEndMs": 0,
+            "mainThreadFreeAtMs": 200,
+            "measuredAtMs": 2656,
+            "quietGapMs": 200,
+            "longTasks": []
+          },
+          "cls": {
+            "observed": 0,
+            "budget": 0.05,
+            "withinBudget": true,
+            "hadRecentInputFiltered": true,
+            "sources": []
+          },
+          "navigation": {
+            "domContentLoadedMs": 2146,
+            "loadEventMs": 0,
+            "transferBytes": 50034
+          },
+          "timeOriginIso": "2026-11-27T08:31:46.340Z"
+        },
+        "mobile-390": {
+          "viewport": "mobile-390",
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "probed": true,
+          "source": "live",
+          "mode": "LAB_OBSERVED",
+          "checkedAt": "2026-11-27T08:31:58.828Z",
+          "readyStateAtMeasure": "interactive",
+          "firstPaint": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 9083,
+            "readyState": "interactive",
+            "atMs": 8790
+          },
+          "settled": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "scrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "horizontalScrollPx": 0,
+            "bodyHorizontalScrollPx": 0,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 9083,
+            "readyState": "interactive",
+            "atMs": 9206
+          },
+          "hydration": {
+            "longTaskCount": 1,
+            "longTaskMaxMs": 80,
+            "lastLongTaskEndMs": 7271,
+            "mainThreadFreeAtMs": 7471,
+            "measuredAtMs": 9202,
+            "quietGapMs": 200,
+            "longTasks": [
+              {
+                "start": 7191,
+                "duration": 80
+              }
+            ]
+          },
+          "cls": {
+            "observed": 0,
+            "budget": 0.05,
+            "withinBudget": true,
+            "hadRecentInputFiltered": true,
+            "sources": []
+          },
+          "navigation": {
+            "domContentLoadedMs": 8714,
+            "loadEventMs": 0,
+            "transferBytes": 50036
+          },
+          "timeOriginIso": "2026-11-27T08:31:49.626Z"
         }
       }
     },
@@ -330,8 +557,8 @@
           "probed": true,
           "source": "live",
           "mode": "LAB_OBSERVED",
-          "checkedAt": "2026-11-22T01:08:45.052Z",
-          "readyStateAtMeasure": "complete",
+          "checkedAt": "2026-11-27T08:32:02.236Z",
+          "readyStateAtMeasure": "interactive",
           "firstPaint": {
             "innerWidth": 360,
             "clientWidth": 360,
@@ -339,11 +566,11 @@
             "bodyScrollWidth": 360,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
-            "bodyOverflowX": "hidden",
-            "scrollHeight": 2425,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 6530,
             "readyState": "interactive",
-            "atMs": 540
+            "atMs": 2518
           },
           "settled": {
             "innerWidth": 360,
@@ -352,27 +579,23 @@
             "bodyScrollWidth": 360,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
+            "htmlOverflowX": "visible",
             "bodyOverflowX": "visible",
-            "scrollHeight": 8222,
-            "readyState": "complete",
-            "atMs": 1091
+            "scrollHeight": 6530,
+            "readyState": "interactive",
+            "atMs": 2922
           },
           "hydration": {
-            "longTaskCount": 2,
-            "longTaskMaxMs": 63,
-            "lastLongTaskEndMs": 884,
-            "mainThreadFreeAtMs": 1084,
-            "measuredAtMs": 1091,
+            "longTaskCount": 1,
+            "longTaskMaxMs": 157,
+            "lastLongTaskEndMs": 2478,
+            "mainThreadFreeAtMs": 2678,
+            "measuredAtMs": 2922,
             "quietGapMs": 200,
             "longTasks": [
               {
-                "start": 593,
-                "duration": 63
-              },
-              {
-                "start": 828,
-                "duration": 56
+                "start": 2321,
+                "duration": 157
               }
             ]
           },
@@ -384,11 +607,11 @@
             "sources": []
           },
           "navigation": {
-            "domContentLoadedMs": 439,
-            "loadEventMs": 675,
-            "transferBytes": 26867
+            "domContentLoadedMs": 2315,
+            "loadEventMs": 0,
+            "transferBytes": 32818
           },
-          "timeOriginIso": "2026-11-22T01:08:43.961Z"
+          "timeOriginIso": "2026-11-27T08:31:59.314Z"
         },
         "mobile-390": {
           "viewport": "mobile-390",
@@ -398,8 +621,8 @@
           "probed": true,
           "source": "live",
           "mode": "LAB_OBSERVED",
-          "checkedAt": "2026-11-22T01:08:46.053Z",
-          "readyStateAtMeasure": "complete",
+          "checkedAt": "2026-11-27T08:32:04.227Z",
+          "readyStateAtMeasure": "interactive",
           "firstPaint": {
             "innerWidth": 390,
             "clientWidth": 390,
@@ -407,11 +630,11 @@
             "bodyScrollWidth": 390,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
-            "bodyOverflowX": "hidden",
-            "scrollHeight": 2478,
+            "htmlOverflowX": "visible",
+            "bodyOverflowX": "visible",
+            "scrollHeight": 6333,
             "readyState": "interactive",
-            "atMs": 224
+            "atMs": 1104
           },
           "settled": {
             "innerWidth": 390,
@@ -420,27 +643,23 @@
             "bodyScrollWidth": 390,
             "horizontalScrollPx": 0,
             "bodyHorizontalScrollPx": 0,
-            "htmlOverflowX": "hidden",
+            "htmlOverflowX": "visible",
             "bodyOverflowX": "visible",
-            "scrollHeight": 8331,
-            "readyState": "complete",
-            "atMs": 900
+            "scrollHeight": 6333,
+            "readyState": "interactive",
+            "atMs": 1506
           },
           "hydration": {
-            "longTaskCount": 2,
-            "longTaskMaxMs": 62,
-            "lastLongTaskEndMs": 351,
-            "mainThreadFreeAtMs": 551,
-            "measuredAtMs": 900,
+            "longTaskCount": 1,
+            "longTaskMaxMs": 329,
+            "lastLongTaskEndMs": 1001,
+            "mainThreadFreeAtMs": 1201,
+            "measuredAtMs": 1505,
             "quietGapMs": 200,
             "longTasks": [
               {
-                "start": 233,
-                "duration": 62
-              },
-              {
-                "start": 297,
-                "duration": 54
+                "start": 672,
+                "duration": 329
               }
             ]
           },
@@ -452,21 +671,21 @@
             "sources": []
           },
           "navigation": {
-            "domContentLoadedMs": 98,
-            "loadEventMs": 363,
-            "transferBytes": 26867
+            "domContentLoadedMs": 672,
+            "loadEventMs": 0,
+            "transferBytes": 32820
           },
-          "timeOriginIso": "2026-11-22T01:08:45.153Z"
+          "timeOriginIso": "2026-11-27T08:32:02.721Z"
         }
       }
     }
   },
   "totals": {
-    "routes": 3,
-    "rows": 6,
+    "routes": 5,
+    "rows": 10,
     "rowsWithError": 0,
     "rowsOverBudget": 0,
     "maxObservedCls": 0
   },
-  "sha256": "9021db534f2b23ff8dcbcc569e6cd1635cd5686467b436776ae7696c53cb84d5"
+  "sha256": "239cee7625d323adf431bd35186e7cf2231e0c2ae1dde26a681ed169f61f9b95"
 }

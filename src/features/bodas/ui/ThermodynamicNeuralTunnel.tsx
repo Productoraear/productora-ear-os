@@ -530,7 +530,7 @@ export function analyzeNeuralIntent(rawQuery: string): NeuralIntentResult {
       headline: `FINCAS Y ESPACIOS SELECCIONADOS EN ${loc.toUpperCase()}`,
       responseHtml: `Catálogo de fincas verificadas con certificación acústica de 12 W/pax, licencias municipales al día y sin carrusel de competidores ni sobrecostes ocultos en **${loc}**.`,
       primaryActionLabel: `EXPLORAR FINCAS EN ${loc.toUpperCase()} →`,
-      primaryActionUrl: `/fincas/${locSlug}`,
+      primaryActionUrl: `/fincas/p/${locSlug}`,
       secondaryActionLabel: 'VER DIRECTORIO COMPLETO',
       secondaryActionUrl: `/proveedores?cat=finca&provincia=${locSlug}`,
       isCustomRedirect: true

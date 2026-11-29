@@ -1,9 +1,18 @@
 /**
  * Motor de Cálculo Logístico y Distancias S-Class
- * - Edwin Agudelo ➔ Méntrida, Toledo (40.2383, -4.1956)
+ * - Edwin Agudelo ➔ Méntrida, Toledo (40.2378, -4.1953)
  * - Mariachis ➔ Plaza Elíptica, Madrid (40.3847, -3.7183)
  * - Resto de Proveedores ➔ Coordenadas GPS de la App / Ciudad de Residencia
  */
+
+import {
+  HORA_FIN_HOTEL,
+  HUB_MENTRIDA_COORDINATES,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SUPLEMENTO_HOTEL_EUR,
+} from '@/lib/constants/ear-os-ssot';
 
 export interface BaseOriginConfig {
   name: string;
@@ -12,7 +21,11 @@ export interface BaseOriginConfig {
 }
 
 export const BASE_HUBS = {
-  EDWIN_AGUDELO: { name: 'Méntrida, Toledo (Zona Cero Edwin)', lat: 40.2383, lng: -4.1956 },
+  EDWIN_AGUDELO: {
+    name: 'Méntrida, Toledo (Zona Cero Edwin)',
+    lat: HUB_MENTRIDA_COORDINATES.latitude,
+    lng: HUB_MENTRIDA_COORDINATES.longitude,
+  },
   MARIACHIS: { name: 'Plaza Elíptica, Madrid (Base Mariachis)', lat: 40.3847, lng: -3.7183 }
 };
 
@@ -173,14 +186,15 @@ export interface LogisticsCostBreakdown {
 
 /**
  * Calcula la tarifa oficial de logística S-Class:
- * - 1,50 €/km a partir del km 50 desde la base oficial del proveedor
+ * - 1,50 €/km a partir del km 100 desde la base oficial del proveedor
  * - +120,00 € hotel si fin >= 3:00 AM o km > 200
  */
 export function calculateLogisticsFee(distanceKm: number, endHour: number = 2): LogisticsCostBreakdown {
-  const billableKm = Math.max(0, distanceKm - 50);
-  const kmCost = Math.round(billableKm * 1.5);
-  const requiresLodging = endHour >= 3 || distanceKm > 200;
-  const lodgingCost = requiresLodging ? 120 : 0;
+  const billableKm = Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS);
+  const kmCost = Math.round(billableKm * LOGISTICA_EUR_PER_KM);
+  const requiresLodging =
+    (endHour >= HORA_FIN_HOTEL && endHour < 12) || distanceKm > LOGISTICA_KM_HOTEL;
+  const lodgingCost = requiresLodging ? SUPLEMENTO_HOTEL_EUR : 0;
   const totalLogisticsFee = kmCost + lodgingCost;
 
   return {

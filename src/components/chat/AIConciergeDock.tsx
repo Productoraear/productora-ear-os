@@ -25,6 +25,7 @@ import {
   CalendarClock,
   type LucideIcon,
 } from 'lucide-react';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { ProviderRecord } from '@/lib/data/vampire-service';
 import {
   resolveWelcomeActions,
@@ -32,6 +33,7 @@ import {
   type ConciergeQuickActionIcon,
 } from '@/lib/concierge/quick-actions';
 import { resolveTaxonomyMatch } from '@/lib/search/taxonomy-index';
+import { buildClientWhatsAppHandoffUrl } from '@/lib/whatsapp/client-handoff';
 
 import {
   speakNatural,
@@ -64,7 +66,29 @@ interface ChatMessage {
    * presupuesto). Nunca los inventa el modelo (BLOQUE 4).
    */
   actionLinks?: ConciergeActionLink[];
+  whatsappHref?: string;
   timestamp: string;
+}
+
+interface DomEntityContext {
+  readonly asin: string | null;
+  readonly entityName: string | null;
+  readonly category: string | null;
+}
+
+function readDomEntityContext(): DomEntityContext {
+  if (typeof document === 'undefined') {
+    return { asin: null, entityName: null, category: null };
+  }
+  const el = document.querySelector<HTMLElement>('[data-ear-asin]');
+  const metaAsin = document.querySelector<HTMLMetaElement>('meta[name="ear:asin"]')?.content?.trim() || null;
+  const metaName = document.querySelector<HTMLMetaElement>('meta[name="ear:entity-name"]')?.content?.trim() || null;
+  const metaCategory = document.querySelector<HTMLMetaElement>('meta[name="ear:category"]')?.content?.trim() || null;
+  return {
+    asin: el?.dataset.earAsin?.trim() || metaAsin || null,
+    entityName: el?.dataset.earEntityName?.trim() || metaName || null,
+    category: el?.dataset.earCategory?.trim() || metaCategory || null,
+  };
 }
 
 interface ProviderWithPrice extends ProviderRecord {
@@ -192,12 +216,69 @@ export function AIConciergeDock() {
    * saber en qué página está el usuario para no venderle el roster equivocado.
    */
   const activePath = pathname || (typeof window !== 'undefined' ? window.location.pathname : '');
+  const [activeEntityContext, setActiveEntityContext] = useState<DomEntityContext>({
+    asin: null,
+    entityName: null,
+    category: null,
+  });
 
-  const buildWelcomeMessage = (): ChatMessage => ({
+  useEffect(() => {
+    setActiveEntityContext({ asin: null, entityName: null, category: null });
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    let cancelled = false;
+    let observer: MutationObserver | null = null;
+    let rafId = 0;
+
+    const sync = () => {
+      if (cancelled) return;
+      const next = readDomEntityContext();
+      if (next.asin || next.entityName || next.category) {
+        setActiveEntityContext(next);
+        if (next.asin && observer) {
+          observer.disconnect();
+          observer = null;
+        }
+      }
+    };
+
+    rafId = window.requestAnimationFrame(sync);
+    observer = new MutationObserver(sync);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-ear-asin', 'data-ear-entity-name', 'data-ear-category'],
+    });
+    const timer = window.setTimeout(() => {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+    }, 1500);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+      if (observer) observer.disconnect();
+    };
+  }, [activePath]);
+
+  const buildWelcomeMessage = (entityCtx: DomEntityContext = activeEntityContext): ChatMessage => ({
     id: `welcome-${Date.now()}`,
     sender: 'concierge',
-    text: 'Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?',
-    quickActions: resolveWelcomeActions(activePath),
+    text: entityCtx.entityName
+      ? `Bienvenido a ${entityCtx.entityName}. Puedo informarte sobre disponibilidad, detalles técnicos y presupuesto.`
+      : 'Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?',
+    quickActions: resolveWelcomeActions(activePath).slice(0, 3),
+    whatsappHref: entityCtx.asin
+      ? buildClientWhatsAppHandoffUrl({
+          phoneDigits: CENTRALITA_EAR_OS,
+          text: `Hola Productora EAR, consulto sobre ${entityCtx.entityName || activePath}.`,
+          asin: entityCtx.asin,
+        })
+      : undefined,
     timestamp: formatTimestamp(),
   });
 
@@ -219,16 +300,29 @@ export function AIConciergeDock() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        setMessages(JSON.parse(saved) as ChatMessage[]);
-      } else {
-        setMessages([buildWelcomeMessage()]);
+        const parsed = JSON.parse(saved) as ChatMessage[];
+        if (Array.isArray(parsed) && parsed.some((m) => m.sender === 'user')) {
+          setMessages(parsed);
+          return;
+        }
       }
+      setMessages([buildWelcomeMessage(readDomEntityContext())]);
     } catch {
-      // Silently ignore storage read errors
+      setMessages([buildWelcomeMessage(readDomEntityContext())]);
     }
-    // Sólo en el montaje: los chips se re-anclan a la ruta tras hidratar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Re-anclar bienvenida y chips (<= 3) cuando cambia la ruta o el ASIN si no hay turnos de usuario
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 0 || prev.every((m) => m.sender !== 'user')) {
+        return [buildWelcomeMessage(activeEntityContext)];
+      }
+      return prev;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activePath, activeEntityContext.asin, activeEntityContext.entityName]);
 
 
   useEffect(() => {
@@ -280,6 +374,10 @@ export function AIConciergeDock() {
     setIsLoading(true);
 
     try {
+      const domSnapshot = readDomEntityContext();
+      const activeAsin = activeEntityContext.asin ?? domSnapshot.asin ?? undefined;
+      const activeEntityName = activeEntityContext.entityName ?? domSnapshot.entityName ?? undefined;
+
       const response = await fetch('/api/chat/concierge', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -290,23 +388,36 @@ export function AIConciergeDock() {
           // que el usuario está en la ficha de un proveedor de terceros y le
           // vende el roster del solista.
           pathname: activePath,
+          asin: activeAsin,
+          entityName: activeEntityName,
         }),
       });
 
       const data = await response.json();
 
       if (response.ok && data.success) {
+        const resolvedWhatsappHref =
+          typeof data.taxonomy?.whatsappHref === 'string' && data.taxonomy.whatsappHref.startsWith('https://wa.me/')
+            ? data.taxonomy.whatsappHref
+            : activeAsin
+              ? buildClientWhatsAppHandoffUrl({
+                  phoneDigits: CENTRALITA_EAR_OS,
+                  text: `Hola Productora EAR, consulto sobre ${activeEntityName || activePath}: "${query.slice(0, 100)}"`,
+                  asin: activeAsin,
+                })
+              : undefined;
         const botMsg: ChatMessage = {
           id: `bot-${Date.now()}`,
           sender: 'concierge',
           text: data.reply,
           providers: data.providers,
           rosterRecommendation: data.rosterRecommendation,
-          suggestedChips: data.suggestedChips,
+          suggestedChips: Array.isArray(data.suggestedChips) ? data.suggestedChips.slice(0, 3) : undefined,
           // 🧭 ENRUTAMIENTO (BLOQUE 4): el motor devuelve los enlaces exactos a
           // catálogo/presupuesto; si no llegan, la taxonomía local los resuelve.
           actionLinks: buildActionLinks(data.actionLinks, data.taxonomy, query),
-          quickActions: resolveWelcomeActions(activePath),
+          quickActions: resolveWelcomeActions(activePath).slice(0, 3),
+          whatsappHref: resolvedWhatsappHref,
           timestamp: formatTimestamp(),
         };
         setMessages((prev) => [...prev, botMsg]);
@@ -775,6 +886,21 @@ export function AIConciergeDock() {
                   </div>
                 )}
 
+                {msg.whatsappHref && (
+                  <div className="pt-1">
+                    <a
+                      href={msg.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[10px] font-mono transition-colors"
+                    >
+                      <MessageSquare className="w-3 h-3" aria-hidden="true" />
+                      <span>Continuar en WhatsApp</span>
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
+
               </div>
             ))}
 
@@ -855,13 +981,13 @@ export function AIConciergeDock() {
             >
               <span>Garantía de Depósito Stripe 100 €</span>
               <span>
-                Centralita:{' '}
+                Atención directa:{' '}
                 <a
-                  href="tel:+34693693048"
+                  href={`tel:+${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
                   className="hover:text-[#ecb613] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] rounded"
-                  aria-label="Llamar a la centralita +34 693 693 048"
+                  aria-label={`Llamar al teléfono oficial ${CENTRALITA_EAR_OS}`}
                 >
-                  +34 693 693 048
+                  {CENTRALITA_EAR_OS}
                 </a>
               </span>
             </div>

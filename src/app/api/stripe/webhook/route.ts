@@ -22,6 +22,12 @@ import { createClient } from '@supabase/supabase-js';
 import { getStripe } from '@/lib/payments';
 import { replenishAfterAnchor } from '@/lib/concierge/deferred-demand';
 import { buildPostConversionScript } from '@/lib/concierge/sovereign-script';
+import {
+  assertContractIssuable,
+  computeParametricDepositEur,
+  getB2bOrder,
+  recordB2bEscrowPayment,
+} from '@/lib/booking/b2b-orchestration';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -120,6 +126,7 @@ export async function POST(req: NextRequest) {
       });
 
       const tasks: Array<Promise<unknown>> = [];
+      const criticalTasks: Array<Promise<unknown>> = [];
 
       // 0. PRUEBA PRIVADA DE PASARELA (1,00 €): se registra y se aísla.
       // Sin este corte, un smoke-test de 1,00 € entraría en el ledger de
@@ -163,13 +170,21 @@ export async function POST(req: NextRequest) {
       // 2. FLUJO DE COMISIONES Y SPLIT 80/10/10 (Commission Ledger)
       // P0: el split se calcula sobre el TOTAL del show (350 € => 280/35/35),
       // NO sobre el depósito de 100 €. El depósito es solo la tranche de cierre.
-      if (metadata.quoteHash || amountTotal === LEDGER_SSOT.DEPOSIT_STRIPE_EUR) {
+      const isB2bEscrow =
+        metadata.tipo === 'B2B_FESTIVAL_2PC_ESCROW' ||
+        (Boolean(metadata.b2bOrderId) && amountTotal >= LEDGER_SSOT.DEPOSIT_STRIPE_EUR);
+
+      if (metadata.quoteHash || amountTotal === LEDGER_SSOT.DEPOSIT_STRIPE_EUR || isB2bEscrow) {
         const quoteHash = metadata.quoteHash || 'DIRECT_DEPOSIT';
         const parsedTotalShow = metadata.totalEstimado ? Number(metadata.totalEstimado) : 0;
         const splitBase = Number.isFinite(parsedTotalShow) && parsedTotalShow > 0 ? parsedTotalShow : amountTotal;
-        const providerAmount = Number((splitBase * LEDGER_SSOT.SPLIT_ARTIST_PCT).toFixed(2));
-        const platformFee = Number((splitBase * LEDGER_SSOT.SPLIT_EAR_PCT).toFixed(2));
-        const reserveFund = Number((splitBase * LEDGER_SSOT.SPLIT_VIMUME_PCT).toFixed(2));
+        const splitBaseCents = Math.round(splitBase * 100);
+        const providerCents = Math.round(splitBaseCents * LEDGER_SSOT.SPLIT_ARTIST_PCT);
+        const platformCents = Math.round(splitBaseCents * LEDGER_SSOT.SPLIT_EAR_PCT);
+        const reserveCents = splitBaseCents - providerCents - platformCents;
+        const providerAmount = providerCents / 100;
+        const platformFee = platformCents / 100;
+        const reserveFund = reserveCents / 100;
 
         let vimumeCertificate = null;
         if (metadata.affiliateCode) {
@@ -183,38 +198,41 @@ export async function POST(req: NextRequest) {
         }
 
         if (process.env.POSTGRES_PRISMA_URL) {
-          tasks.push(
-            prisma.commissionLedger.upsert({
-              where: { reference: session.id },
-              update: {
-                status: 'PAID',
-                amount: splitBase,
-                notes: JSON.stringify({
-                  split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
-                  depositCollected: amountTotal,
-                  metadata,
-                  customerEmail: clientEmail,
-                  vimumeCertificate
-                })
-              },
-              create: {
-                amount: splitBase,
-                currency: session.currency?.toUpperCase() || 'EUR',
-                status: 'PAID',
-                reference: session.id,
-                sourceEvent: `STRIPE_CHECKOUT_PRICE_LOCK_${quoteHash}`,
-                description: `Depósito de Reserva EAR OS (Price-Lock) - Quote ${quoteHash}`,
-                notes: JSON.stringify({
-                  split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
-                  depositCollected: amountTotal,
-                  metadata,
-                  customerEmail: clientEmail,
-                  vimumeCertificate
-                })
-              }
-            }).then(() => console.log(`📜 [LEDGER COMMITTED] Entrada 80/10/10 idempotente para ${session.id}`))
-              .catch(err => console.warn('⚠️ [LEDGER DB NOTICE] Registro en fallback resiliente:', err.message))
-          );
+          const ledgerWrite = prisma.commissionLedger.upsert({
+            where: { reference: session.id },
+            update: {
+              status: 'PAID',
+              amount: splitBase,
+              notes: JSON.stringify({
+                split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
+                depositCollected: amountTotal,
+                metadata,
+                customerEmail: clientEmail,
+                vimumeCertificate
+              })
+            },
+            create: {
+              amount: splitBase,
+              currency: session.currency?.toUpperCase() || 'EUR',
+              status: 'PAID',
+              reference: session.id,
+              sourceEvent: `STRIPE_CHECKOUT_PRICE_LOCK_${quoteHash}`,
+              description: `Depósito de Reserva EAR OS (Price-Lock) - Quote ${quoteHash}`,
+              notes: JSON.stringify({
+                split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
+                depositCollected: amountTotal,
+                metadata,
+                customerEmail: clientEmail,
+                vimumeCertificate
+              })
+            }
+          }).then(() => console.log(`📜 [LEDGER COMMITTED] Entrada 80/10/10 idempotente para ${session.id}`))
+            .catch(err => console.warn('⚠️ [LEDGER DB NOTICE] Registro en fallback resiliente:', err.message));
+          if (isB2bEscrow) {
+            criticalTasks.push(ledgerWrite);
+          } else {
+            tasks.push(ledgerWrite);
+          }
         }
       }
 
@@ -292,6 +310,82 @@ export async function POST(req: NextRequest) {
             ),
           ),
         );
+      }
+
+      // 2quinquies. FLUJO B2B_FESTIVAL_2PC_ESCROW: liquidación paramétrica >= 100 € y >= order.depositTotalEur
+      if (isB2bEscrow && metadata.b2bOrderId) {
+        const b2bOrderId = metadata.b2bOrderId;
+        const parsedTotalEstimado = metadata.totalEstimado ? Number(metadata.totalEstimado) : amountTotal;
+        const verifiedDepositFloor = computeParametricDepositEur({
+          lineTotalEur: Number.isFinite(parsedTotalEstimado) && parsedTotalEstimado > 0 ? parsedTotalEstimado : amountTotal,
+          customDepositEur: amountTotal,
+        });
+
+        const b2bEscrowTask = async () => {
+          if (amountTotal < LEDGER_SSOT.DEPOSIT_STRIPE_EUR) {
+            console.warn(
+              `⚠️ [B2B ESCROW] Importe ${amountTotal} € inferior al suelo constitucional de ${LEDGER_SSOT.DEPOSIT_STRIPE_EUR} €`,
+            );
+            return;
+          }
+
+          const existingOrder = await getB2bOrder(b2bOrderId);
+          if (!existingOrder) {
+            console.warn(`⚠️ [B2B ESCROW] Pedido B2B ${b2bOrderId} no encontrado al liquidar sesión ${session.id}.`);
+            return;
+          }
+
+          try {
+            assertContractIssuable(existingOrder);
+          } catch (denyErr: unknown) {
+            console.warn(
+              `⚠️ [B2B ESCROW] Pedido B2B ${b2bOrderId} bloqueado por Default-Deny 2PC:`,
+              denyErr instanceof Error ? denyErr.message : String(denyErr),
+            );
+            return;
+          }
+
+          const lineDepositSum = existingOrder.lines.reduce(
+            (acc, l) =>
+              acc +
+              computeParametricDepositEur({
+                lineTotalEur: l.priceEur ?? 0,
+                customDepositEur: l.customDepositEur ?? (l.customDepositPct ? null : l.depositEur),
+                customDepositPct: l.customDepositPct,
+              }),
+            0,
+          );
+          const requiredOrderDepositEur = Math.max(
+            LEDGER_SSOT.DEPOSIT_STRIPE_EUR,
+            existingOrder.depositTotalEur ?? 0,
+            Math.round(lineDepositSum * 100) / 100,
+          );
+          if (amountTotal < requiredOrderDepositEur) {
+            console.warn(
+              `⚠️ [B2B ESCROW] Pago insuficiente (${amountTotal} €) para ${b2bOrderId}: fianza exigida ${requiredOrderDepositEur} €`,
+            );
+            return;
+          }
+
+          const escrowOrder = await recordB2bEscrowPayment({
+            orderId: b2bOrderId,
+            stripeSessionId: session.id,
+            amountTotalEur: Math.max(verifiedDepositFloor, amountTotal),
+          });
+          if (!escrowOrder) {
+            console.warn(`⚠️ [B2B ESCROW] Pedido B2B ${b2bOrderId} no encontrado al liquidar sesión ${session.id}.`);
+            return;
+          }
+          fireAndForgetN8n('stripe-price-lock', {
+            event: 'B2B_ESCROW_PAID',
+            b2bOrderId,
+            stripeSessionId: session.id,
+            amountTotalEur: amountTotal,
+            parametricFloorEur: requiredOrderDepositEur,
+          });
+        };
+
+        criticalTasks.push(b2bEscrowTask());
       }
 
       // 2ter. REPLIEGUE CONCÉNTRICO (FASE 4): el ancla ya está cobrada, así que
@@ -427,7 +521,22 @@ export async function POST(req: NextRequest) {
         tasks.push(payoutTask());
       }
 
-      waitUntil(Promise.allSettled(tasks));
+      if (criticalTasks.length > 0) {
+        try {
+          await Promise.all(criticalTasks);
+        } catch (err: unknown) {
+          const message = err instanceof Error ? err.message : String(err);
+          console.error('❌ [B2B ESCROW WEBHOOK] Error crítico persistiendo liquidación B2B:', message);
+          return NextResponse.json(
+            { error: 'B2B_ESCROW_PERSIST_FAILED', message },
+            { status: 500 },
+          );
+        }
+      }
+
+      if (tasks.length > 0) {
+        waitUntil(Promise.allSettled(tasks));
+      }
       return NextResponse.json({ received: true });
     }
 

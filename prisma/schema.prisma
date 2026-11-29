@@ -1710,7 +1710,7 @@ model Gig {
   status          CareerGigStatus @default(DRAFT)
   /// Caché pactado en céntimos enteros (35000 = 350,00 €).
   feeCents        Int             @default(0)
-  /// Logística S-Class en céntimos (150 = 1,50 €/km a partir del km 50).
+  /// Logística S-Class en céntimos (150 = 1,50 €/km a partir del km 100).
   kmRateCents     Int?
   distanceKm      Int?
   hotelCents      Int             @default(0)
@@ -1917,6 +1917,87 @@ model SystemAutomationConfig {
   @@index([department], name: "idx_system_automation_dept")
   @@map("system_automation_configs")
 }
+
+// ==========================================
+// 🔒 PROTOCOLO B2B 2PC / FESTIVALES & BUY BOX RESILIENCE (M3)
+// ==========================================
+model B2bBookingOrder {
+  id                String               @id @default(cuid())
+  requestId         String               @unique
+  title             String
+  eventDate         String
+  eventLocation     String
+  destinationCity   String
+  guestCount        Int                  @default(100)
+  totalCents        Int                  @default(0)
+  depositTotalCents Int                  @default(0)
+  status            String               @default("PENDING_ACK")
+  clientName        String?
+  clientEmail       String?
+  clientPhone       String?
+  stripeSessionId   String?              @unique
+  contractId        String?
+  contractSha256    String?
+  metadata          Json?
+  lines             B2bBookingLine[]
+  auditLogs         B2bBookingAuditLog[]
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  @@index([status], name: "idx_b2b_order_status")
+  @@index([eventDate], name: "idx_b2b_order_date")
+  @@map("b2b_booking_orders")
+}
+
+model B2bBookingLine {
+  id                 String          @id @default(cuid())
+  orderId            String
+  order              B2bBookingOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  category           String
+  providerId         String
+  providerName       String?
+  providerAsin       String?
+  destinationText    String
+  status             String          @default("PENDING")
+  priceCents         Int             @default(0)
+  depositCents       Int             @default(10000)
+  customDepositCents Int?
+  customDepositPct   Int?
+  ackCode            String?
+  ackChannel         String?
+  acceptedAt         DateTime?
+  rejectedAt         DateTime?
+  slaExpiresAt       DateTime
+  excludeProviderIds String[]        @default([])
+  fallbackCount      Int             @default(0)
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  @@index([orderId, status], name: "idx_b2b_line_order_status")
+  @@index([providerId, status], name: "idx_b2b_line_provider_status")
+  @@index([ackCode], name: "idx_b2b_line_ack_code")
+  @@index([slaExpiresAt], name: "idx_b2b_line_sla")
+  @@map("b2b_booking_lines")
+}
+
+model B2bBookingAuditLog {
+  id                 String          @id @default(cuid())
+  orderId            String
+  order              B2bBookingOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  lineId             String?
+  action             String
+  actor              String
+  previousProviderId String?
+  nextProviderId     String?
+  details            Json?
+  sha256             String?
+  createdAt          DateTime        @default(now())
+
+  @@index([orderId, createdAt], name: "idx_b2b_audit_order_time")
+  @@index([lineId], name: "idx_b2b_audit_line")
+  @@map("b2b_booking_audit_logs")
+}
+
 
 
 

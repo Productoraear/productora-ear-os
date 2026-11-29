@@ -6,7 +6,7 @@ import type { SpanishProvince } from './spanish-provinces';
  * - Potencia acústica: 12 W/pax con mínimos por tipo de venue.
  * - Sistemas Bose homologados: S1 Pro / F1 Model 812 + Subwoofer Array.
  * - Rider Acústico: Shure Beta 87A / Axient RF / GLXD4.
- * - Logística S-Class desde Hub Central Méntrida: 1,50 €/km desde km 50.
+ * - Logística S-Class desde Hub Central Méntrida: 1,50 €/km desde km 100.
  * - Suplemento hotelero (+120 €) si distancia > 200 km o fin >= 03:00 AM.
  * - Límite VIMUME B2G: < 75 dB SPL (forzado a 74 dB en residencias de mayores).
  * - Blindaje Criptográfico: SHA-256 Verification Hash (64 chars hex).

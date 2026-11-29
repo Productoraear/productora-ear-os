@@ -24,7 +24,12 @@
 import {
     DEPOSITO_STRIPE_EUR,
     TARIFA_BASE_SOLISTA_EUR,
+    TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
+import {
+    OTZARRETA_ENTITY,
+    OTZARRETA_SEATING_PRESET,
+} from '@/lib/constants/otzarreta-entity';
 
 export type ConciergeQuickActionIcon = 'music' | 'mic' | 'layout' | 'calendar';
 
@@ -45,50 +50,45 @@ export interface ConciergeQuickAction {
 /** Máximo de chips simultáneos (regla de reducción de ruido visual). */
 export const MAX_QUICK_ACTIONS = 3;
 
-/** Tarifa base del solista, leída del SSOT (nunca duplicada). */
-const SOLISTA_TARIFF_LABEL = `${TARIFA_BASE_SOLISTA_EUR.toLocaleString('es-ES', {
+/** Tarifa estándar del solista, leída del SSOT (nunca duplicada). */
+const SOLISTA_TARIFF_LABEL = `${TARIFA_ESTANDAR_SOLISTA_EUR.toLocaleString('es-ES', {
+    maximumFractionDigits: 0,
+})} €`;
+
+const SOLISTA_FLOOR_LABEL = `${TARIFA_BASE_SOLISTA_EUR.toLocaleString('es-ES', {
     maximumFractionDigits: 0,
 })} €`;
 
 /**
- * Las 3 acciones de conversión por defecto. Son las que el CEO pidió de forma
- * explícita: presupuesto de solista, mariachis por zona y organización de mesas.
- *
- * `/presupuesto` sirve el matcher + el terminal de costes en la MISMA página
- * (ver `src/app/(public)/presupuesto/page.tsx`): el ancla `#terminal-costes` es
- * el punto real de cotización, así que el chip aterriza en el motor activo y no
- * en una ruta que ignorase query params (clic muerto = INV-09).
- */
-/**
- * Las 3 acciones de conversión y triaje por defecto ordenadas por la Dirección Ejecutiva:
- * 1. [💍 Bodas & Fincas Singulares] (/fincas)
- * 2. [🎵 Música en Directo & Artistas] (/artistas)
- * 3. [⚡ Producción Técnica & Iluminación] (/produccion)
+ * Las 3 acciones de conversión y triaje por defecto:
+ * 1. Bodas & Fincas Singulares (/fincas)
+ * 2. Música en Directo & Artistas (/artistas)
+ * 3. Producción Técnica & Iluminación (/presupuesto)
  */
 const ACTION_BODAS_FINCAS: ConciergeQuickAction = {
     id: 'qa-bodas-fincas',
-    label: '💍 Bodas & Fincas Singulares',
+    label: 'Bodas & Fincas Singulares',
     icon: 'layout',
     href: '/fincas',
 };
 
 const ACTION_MUSICA_ARTISTAS: ConciergeQuickAction = {
     id: 'qa-musica-artistas',
-    label: '🎵 Música en Directo & Artistas',
+    label: 'Música en Directo & Artistas',
     icon: 'music',
     href: '/artistas',
 };
 
 const ACTION_PRODUCCION_TECNICA: ConciergeQuickAction = {
     id: 'qa-produccion-tecnica',
-    label: '⚡ Producción Técnica & Iluminación',
+    label: 'Producción Técnica & Presupuesto',
     icon: 'mic',
-    href: '/produccion',
+    href: '/presupuesto',
 };
 
 const ACTION_SOLISTA: ConciergeQuickAction = {
     id: 'qa-solista',
-    label: `Presupuesto de Solista (${SOLISTA_TARIFF_LABEL})`,
+    label: `Presupuesto Solista (${SOLISTA_TARIFF_LABEL} · suelo ${SOLISTA_FLOOR_LABEL})`,
     icon: 'mic',
     href: '/presupuesto#terminal-costes',
 };
@@ -102,9 +102,23 @@ const ACTION_MARIACHIS: ConciergeQuickAction = {
 
 const ACTION_MESAS: ConciergeQuickAction = {
     id: 'qa-mesas',
-    label: 'Organizar mesas del evento',
+    label: 'Mesas de 8 a 12 pax',
     icon: 'layout',
-    href: '/seating-planner',
+    prompt: '¿Cómo configuro mesas redondas de 8 a 12 comensales?',
+};
+
+const ACTION_EXPORTAR_PLANO: ConciergeQuickAction = {
+    id: 'qa-exportar-plano',
+    label: 'Exportar plano SVG/PDF',
+    icon: 'layout',
+    prompt: '¿Cómo se exporta el plano de mesas en SVG y PDF?',
+};
+
+const ACTION_AFORO_MESAS: ConciergeQuickAction = {
+    id: 'qa-aforo-mesas',
+    label: 'Aforo máximo del salón',
+    icon: 'calendar',
+    prompt: '¿Cuál es el aforo máximo de invitados en el salón?',
 };
 
 /** Acción de cierre: bloqueo de fecha con el depósito deducible del SSOT. */
@@ -115,31 +129,98 @@ const ACTION_BLOQUEO: ConciergeQuickAction = {
     prompt: 'Quiero bloquear la fecha de mi evento con el depósito deducible.',
 };
 
+const OTZARRETA_PATH_RE = /(?:^|\/)(?:otzarreta|restaurante-otzarreta|fincas\/restaurante-eduardo-martinez)(?:\/|$)/i;
+
+const ACTION_OTZARRETA_MENUS: ConciergeQuickAction = {
+    id: 'qa-otz-menus',
+    label: `Menús desde ${OTZARRETA_ENTITY.weddingPriceFromEur} €`,
+    icon: 'layout',
+    prompt: '¿Qué menús de celebración tienen y a partir de qué precio?',
+};
+
+const ACTION_OTZARRETA_AFORO: ConciergeQuickAction = {
+    id: 'qa-otz-aforo',
+    label: `Salón ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} · Jardín ${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax}`,
+    icon: 'layout',
+    prompt: '¿Cuál es el aforo del salón acristalado interior y del jardín exterior?',
+};
+
+const ACTION_OTZARRETA_LLEGAR: ConciergeQuickAction = {
+    id: 'qa-otz-llegar',
+    label: `Cómo llegar · ${OTZARRETA_SEATING_PRESET.parkingSpaces} párking`,
+    icon: 'calendar',
+    prompt: '¿Cómo llego al caserío en Derio (1902) y cuánto párking privado hay?',
+};
+
+const ACTION_B2G_CONTRATO: ConciergeQuickAction = {
+    id: 'qa-b2g-contrato',
+    label: 'Contrato menor Art. 118',
+    icon: 'layout',
+    prompt: '¿Cómo se tramita un contrato menor Art. 118 LCSP con Facturae y DIR3?',
+};
+
+const ACTION_B2G_MEMORIA: ConciergeQuickAction = {
+    id: 'qa-b2g-memoria',
+    label: 'Memoria técnica y sonometría',
+    icon: 'mic',
+    prompt: 'Necesito memoria técnica de sonorización Ley 37/2003 para festejos.',
+};
+
+const ACTION_B2G_PRESUPUESTO: ConciergeQuickAction = {
+    id: 'qa-b2g-presupuesto',
+    label: 'Presupuesto institucional',
+    icon: 'calendar',
+    href: '/presupuesto',
+};
+
+const ACTION_FINCA_AFORO: ConciergeQuickAction = {
+    id: 'qa-finca-aforo',
+    label: 'Aforo y limitador acústico',
+    icon: 'layout',
+    prompt: '¿Qué aforo, potencia eléctrica y limitador acústico tiene esta finca?',
+};
+
+const ACTION_PROVEEDOR_DISPO: ConciergeQuickAction = {
+    id: 'qa-proveedor-dispo',
+    label: 'Disponibilidad y presupuesto',
+    icon: 'calendar',
+    prompt: 'Quiero consultar disponibilidad y presupuesto para esta ficha.',
+};
+
 /**
- * Selecciona hasta 3 chips contextuales según la ruta activa.
- *
- * Reglas (en orden de prioridad):
- *  1. `/mariachis*`            -> mariachis (hub), presupuesto, bloqueo.
- *  2. `/seating-planner*`      -> mesas, presupuesto, mariachis.
- *  3. `/artistas*` o `/reservar*` -> presupuesto solista, bloqueo, mariachis.
- *  4. Cualquier otra ruta / Home -> 3 chips de triaje canónicos:
- *     - [💍 Bodas & Fincas Singulares]
- *     - [🎵 Música en Directo & Artistas]
- *     - [⚡ Producción Técnica & Iluminación]
+ * Selecciona hasta 3 chips contextuales según la ruta y arquetipo activos.
  *
  * @param pathname Ruta activa del navegador (`window.location.pathname`).
  */
 export function resolveQuickActions(pathname: string | null | undefined): ConciergeQuickAction[] {
     const path = typeof pathname === 'string' ? pathname.toLowerCase() : '';
 
+    if (OTZARRETA_PATH_RE.test(path)) {
+        return [ACTION_OTZARRETA_MENUS, ACTION_OTZARRETA_AFORO, ACTION_OTZARRETA_LLEGAR];
+    }
+    if (
+        path.startsWith('/b2g') ||
+        path.startsWith('/ayuntamientos') ||
+        path.startsWith('/instituciones') ||
+        path.startsWith('/vimume/b2g') ||
+        path.startsWith('/gobiernos')
+    ) {
+        return [ACTION_B2G_CONTRATO, ACTION_B2G_MEMORIA, ACTION_B2G_PRESUPUESTO];
+    }
     if (path.startsWith('/mariachis')) {
         return [ACTION_MARIACHIS, ACTION_SOLISTA, ACTION_BLOQUEO];
     }
     if (path.startsWith('/seating-planner')) {
-        return [ACTION_MESAS, ACTION_SOLISTA, ACTION_MARIACHIS];
+        return [ACTION_MESAS, ACTION_EXPORTAR_PLANO, ACTION_AFORO_MESAS];
     }
     if (path.startsWith('/artistas') || path.startsWith('/reservar')) {
         return [ACTION_SOLISTA, ACTION_BLOQUEO, ACTION_MARIACHIS];
+    }
+    if (path.startsWith('/fincas')) {
+        return [ACTION_FINCA_AFORO, ACTION_BLOQUEO, ACTION_PRODUCCION_TECNICA];
+    }
+    if (path.startsWith('/proveedores')) {
+        return [ACTION_PROVEEDOR_DISPO, ACTION_BLOQUEO, ACTION_PRODUCCION_TECNICA];
     }
 
     return [ACTION_BODAS_FINCAS, ACTION_MUSICA_ARTISTAS, ACTION_PRODUCCION_TECNICA];

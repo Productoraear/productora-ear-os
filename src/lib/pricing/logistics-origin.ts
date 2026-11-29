@@ -7,7 +7,7 @@
  *     base en Méntrida.
  *   · Para el resto de la red nacional el kilometraje se calcula por GPS /
  *     dirección fiscal del proveedor hasta el evento del cliente.
- *   · Fuera del Hub Méntrida NO existe franquicia de 50 km: `franchiseKm = 0`.
+ *   · Fuera del Hub Méntrida NO existe franquicia de 100 km: `franchiseKm = 0`.
  *
  * Módulo isomorfo: sin `node:crypto`, sin Prisma, sin red. Importable desde
  * Server Actions, motores de precio y componentes cliente.
@@ -18,21 +18,21 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import { LOGISTICA_EUR_PER_KM, LOGISTICA_KM_EXENTOS } from '../constants/ear-os-ssot';
+import {
+  HUB_MENTRIDA_COORDINATES,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+} from '../constants/ear-os-ssot';
 import { geocodeAddressSync, type GeoCoordinates } from '../services/geo/geocoder';
 
 /**
- * Coordenadas canónicas del Hub S-Class (Méntrida, Toledo).
- * Provenance: idénticas a `BASE_HUBS.EDWIN_AGUDELO` de
- * `src/features/search/utils/mentridaDistanceEngine.ts` (única fuente de verdad
- * geográfica del Hub; se replica aquí para no invertir la capa de dependencias
- * `features/ -> lib/`).
+ * Coordenadas canónicas del Hub S-Class (Méntrida, Toledo) importadas del SSOT.
  */
 export const HUB_MENTRIDA = Object.freeze({
   id: 'hub-mentrida',
   label: 'Hub S-Class Méntrida (Toledo)',
-  latitude: 40.2383,
-  longitude: -4.1956,
+  latitude: HUB_MENTRIDA_COORDINATES.latitude,
+  longitude: HUB_MENTRIDA_COORDINATES.longitude,
 });
 
 /** Franquicia aplicable a la Red Nacional: CERO. El Hub no se hereda. */
@@ -182,7 +182,7 @@ function subjectLabel(subject: LogisticsOriginSubject): string {
  * ¿El sujeto despacha desde el Hub Méntrida?
  * Solo identidad declarada (id/slug/name/city). Se excluyen a propósito
  * `location` y `province`: una calle "Méntrida" en Madrid no convierte a un
- * proveedor en Hub (le regalaría 50 km de franquicia que no le tocan).
+ * proveedor en Hub (le regalaría 100 km de franquicia que no le tocan).
  */
 export function isMentridaHubSubject(subject: LogisticsOriginSubject): boolean {
   const haystack = [subject.id, subject.slug, subject.name, subject.city].map(fold).join(' ');
@@ -302,6 +302,6 @@ export const LOGISTICS_ORIGIN_COPY = Object.freeze({
   network:
     'Despacho directo desde la base local del proveedor · kilometraje real por GPS o dirección fiscal',
   networkNote:
-    'Los proveedores de la Red Nacional no se despachan desde Méntrida: su kilometraje nace de su propia base fiscal y no heredan la franquicia de 50 km del Hub.',
+    `Los proveedores de la Red Nacional no se despachan desde Méntrida: su kilometraje nace de su propia base fiscal y no heredan la franquicia de ${LOGISTICA_KM_EXENTOS} km del Hub.`,
 });
 

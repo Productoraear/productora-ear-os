@@ -141,7 +141,7 @@ export function buildTerritorialInterlinks(activeProvince: string): Interlink[] 
       anchor: 'artistas-provincia',
     },
     {
-      href: `/fincas/${provSlug}`,
+      href: `/fincas/p/${provSlug}`,
       label: `Fincas homologadas en ${activeProvince}`,
       relation: 'GeographyGremio',
       anchor: 'fincas-provincia',

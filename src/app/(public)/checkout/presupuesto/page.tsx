@@ -21,17 +21,21 @@ import {
   SPLIT_SOBERANO,
   computeSovereignLogistics,
 } from '@/lib/pricing/logistics';
-import { VAT_RATE } from '@/lib/constants/ear-os-ssot';
+import { DEPOSITO_STRIPE_EUR, VAT_RATE } from '@/lib/constants/ear-os-ssot';
 import { CENTRALITA } from '@/lib/phone-constants';
 
 function ExternalVendorEscrowCheckout({
   venueParam,
   formatParam,
-  baseParam
+  baseParam,
+  depositParam = 0,
+  requestIdParam = '',
 }: {
   venueParam: string;
   formatParam: string;
   baseParam: number;
+  depositParam?: number;
+  requestIdParam?: string;
 }) {
   const [eventDate, setEventDate] = useState<string>('2026-09-15');
   const [eventLocation, setEventLocation] = useState<string>('Madrid');
@@ -41,8 +45,12 @@ function ExternalVendorEscrowCheckout({
   const [isProcessingStripe, setIsProcessingStripe] = useState<boolean>(false);
 
   // Limpieza y formato impecable del nombre del proveedor (por si llega como slug o URI codificado)
+  const isB2bFormat = formatParam.trim().toUpperCase() === 'B2B';
   const cleanVenueName = useMemo(() => {
     let name = decodeURIComponent(venueParam || '').trim();
+    if (!name && isB2bFormat) {
+      return requestIdParam ? `Expediente B2B (${requestIdParam})` : 'Expediente B2B Multi-Proveedor';
+    }
     if (name.startsWith('vendor-') || name.startsWith('prov-')) {
       name = name.replace(/^(vendor|prov)-/, '');
     }
@@ -58,7 +66,7 @@ function ExternalVendorEscrowCheckout({
       .replace(/Restáurante/gi, 'Restaurante')
       .replace(/Restaurante Ezkertza Berria/gi, 'Restaurante Ezkertza Berria');
     return name || 'Proveedor Homologado';
-  }, [venueParam]);
+  }, [venueParam, isB2bFormat, requestIdParam]);
 
   // Detector de Establecimiento Fijo (Finca / Restaurante / Palacio / Hotel)
   const isVenueProvider = useMemo(() => {
@@ -79,45 +87,61 @@ function ExternalVendorEscrowCheckout({
   // Si formatParam es 'Solista' y baseParam es 350, es residuo del antiguo copy-paste de la tarifa de Edwin.
   // Lo neutralizamos asignando el pack base o la tarifa estándar del proveedor (650 €).
   const isLegacySolistaArtifact = formatParam?.toLowerCase() === 'solista';
-  const effectivePackTitle = (!isLegacySolistaArtifact && formatParam) 
-    ? decodeURIComponent(formatParam) 
-    : 'Servicio Homologado S-Class';
+  const effectivePackTitle = isB2bFormat
+    ? (requestIdParam ? `Orquestación B2B 2PC · ${requestIdParam}` : 'Orquestación B2B 2PC')
+    : (!isLegacySolistaArtifact && formatParam)
+      ? decodeURIComponent(formatParam)
+      : 'Servicio Homologado S-Class';
 
-  const officialBasePrice = (baseParam > 0 && !(isLegacySolistaArtifact && baseParam === 350)) 
-    ? baseParam 
-    : 650;
+  const depositAmountEur =
+    typeof depositParam === 'number' && Number.isFinite(depositParam) && depositParam >= DEPOSITO_STRIPE_EUR
+      ? Math.round(depositParam * 100) / 100
+      : DEPOSITO_STRIPE_EUR;
 
-  const vatAmount = Math.round(officialBasePrice * 0.21 * 100) / 100;
-  const totalWithVat = Math.round((officialBasePrice + vatAmount) * 100) / 100;
+  const officialBasePrice = (baseParam > 0 && !(isLegacySolistaArtifact && baseParam === 350))
+    ? Math.round(baseParam * 100) / 100
+    : isB2bFormat && depositAmountEur > 650
+      ? depositAmountEur
+      : 650;
 
-  // Split Soberano Inmutable (80 / 10 / 10)
-  const providerNet80 = Math.round(officialBasePrice * 0.80 * 100) / 100;
-  const earInfrastructure10 = Math.round(officialBasePrice * 0.10 * 100) / 100;
-  const vimumeResearch10 = Math.round(officialBasePrice * 0.10 * 100) / 100;
+  const baseCents = Math.round(officialBasePrice * 100);
+  const vatCents = Math.round(baseCents * VAT_RATE);
+  const vatAmount = vatCents / 100;
+  const totalWithVat = (baseCents + vatCents) / 100;
+
+  // Split Soberano Inmutable (80 / 10 / 10) en céntimos enteros
+  const providerCents80 = Math.round(baseCents * SPLIT_SOBERANO.artist);
+  const earCents10 = Math.round(baseCents * SPLIT_SOBERANO.earOs);
+  const vimumeCents10 = baseCents - providerCents80 - earCents10;
+  const providerNet80 = providerCents80 / 100;
+  const earInfrastructure10 = earCents10 / 100;
+  const vimumeResearch10 = vimumeCents10 / 100;
 
   const priceLockHash = useMemo(() => {
-    const raw = `${cleanVenueName}-${officialBasePrice}-${eventDate}-${Date.now()}`;
+    const raw = `${cleanVenueName}-${officialBasePrice}-${eventDate}-${requestIdParam || '0'}`;
     let hash = 0;
     for (let i = 0; i < raw.length; i++) {
       hash = (hash << 5) - hash + raw.charCodeAt(i);
       hash |= 0;
     }
     return `SHA256-ESCROW-${Math.abs(hash).toString(16).toUpperCase()}-2026`;
-  }, [cleanVenueName, officialBasePrice, eventDate]);
+  }, [cleanVenueName, officialBasePrice, eventDate, requestIdParam]);
 
   const whatsappUrl = useMemo(() => {
+    const depositLabel = depositAmountEur.toLocaleString('es-ES', { minimumFractionDigits: 2 });
     const text = encodeURIComponent(
       `¡Hola Concierge de Productora EAR! Deseo formalizar la reserva para el proveedor homologado ${cleanVenueName}.\n\n` +
+      (requestIdParam ? `🆔 Expediente: ${requestIdParam}\n` : '') +
       `📅 Fecha: ${eventDate}\n` +
       `🏛️ Proveedor Homologado: ${cleanVenueName}\n` +
       `📦 Pack / Formato: ${effectivePackTitle}\n` +
       `📍 Lugar del Evento: ${eventLocation} (${pax} asistentes)\n` +
       `💰 Tarifa Estimada: ${totalWithVat.toLocaleString('es-ES')} € (IVA incl.)\n` +
-      `🔒 Depósito de Bloqueo: 100,00 € (Price-Lock SHA-256: ${priceLockHash})\n` +
+      `🔒 Depósito de Bloqueo: ${depositLabel} € (Price-Lock SHA-256: ${priceLockHash})\n` +
       `🛡️ Póliza de RC: 1.000.000 € y Split 80/10/10 garantizado por EAR OS.`
     );
     return `${CENTRALITA.whatsapp}?text=${text}`;
-  }, [cleanVenueName, eventDate, effectivePackTitle, eventLocation, pax, totalWithVat, priceLockHash]);
+  }, [cleanVenueName, eventDate, effectivePackTitle, eventLocation, pax, totalWithVat, priceLockHash, depositAmountEur, requestIdParam]);
 
   const handleStripeDeposit = async () => {
     setIsProcessingStripe(true);
@@ -126,7 +150,7 @@ function ExternalVendorEscrowCheckout({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          amount: 100,
+          amount: depositAmountEur,
           concept: `Depósito Fianza Escrow: ${cleanVenueName} (${effectivePackTitle})`,
           clientName: clientName || 'Cliente Particular',
           clientPhone: clientPhone.trim() || undefined,
@@ -136,7 +160,10 @@ function ExternalVendorEscrowCheckout({
             eventDate,
             eventLocation,
             priceLockHash,
-            totalBudget: totalWithVat
+            totalBudget: totalWithVat,
+            depositEur: String(depositAmountEur),
+            ...(requestIdParam ? { requestId: requestIdParam } : {}),
+            ...(isB2bFormat && requestIdParam ? { tipo: 'B2B_FESTIVAL_2PC_ESCROW', b2bOrderId: requestIdParam } : {}),
           }
         })
       });
@@ -168,7 +195,7 @@ function ExternalVendorEscrowCheckout({
                 {effectivePackTitle}
               </span>
               <span className="px-3 py-1 bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-mono font-bold">
-                Fianza: 100,00 € (Stripe Escrow)
+                Fianza: {depositAmountEur.toLocaleString('es-ES', { minimumFractionDigits: 2 })} € (Stripe Escrow)
               </span>
               <span className="px-3 py-1 bg-white/5 text-neutral-300 border border-white/10 rounded-full text-xs font-mono">
                 Split: 80% Proveedor / 10% EAR / 10% VIMUME
@@ -338,7 +365,9 @@ function ExternalVendorEscrowCheckout({
                 className="w-full py-4 px-4 rounded-2xl bg-white hover:bg-neutral-200 text-black font-black text-sm uppercase tracking-wider transition-all shadow-[0_0_30px_rgba(255,255,255,0.2)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <CreditCard className="w-4 h-4" />
-                {isProcessingStripe ? 'Conectando con Stripe...' : 'Bloquear Fecha con Fianza (100,00 €)'}
+                {isProcessingStripe
+                  ? 'Conectando con Stripe...'
+                  : `Bloquear Fecha con Fianza (${depositAmountEur.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €)`}
               </button>
 
               <SovereignWhatsAppButton url={whatsappUrl} category="Checkout Presupuesto" className="w-full py-3.5 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors text-center">
@@ -392,12 +421,17 @@ function EdwinAgudeloGalaCheckout() {
   const hotelSurcharge = logistics.hotelSupplement;
 
   const totalBaseBeforeVat = currentFormat.basePrice + kmLogisticsCost + hotelSurcharge;
-  const vatAmount = Math.round(totalBaseBeforeVat * VAT_RATE * 100) / 100;
-  const totalWithVat = Math.round((totalBaseBeforeVat + vatAmount) * 100) / 100;
+  const baseCents = Math.round(totalBaseBeforeVat * 100);
+  const vatCents = Math.round(baseCents * VAT_RATE);
+  const vatAmount = vatCents / 100;
+  const totalWithVat = (baseCents + vatCents) / 100;
 
-  const artistNet80 = Math.round(totalBaseBeforeVat * SPLIT_SOBERANO.artist * 100) / 100;
-  const earInfrastructure10 = Math.round(totalBaseBeforeVat * SPLIT_SOBERANO.earOs * 100) / 100;
-  const vimumeResearch10 = Math.round(totalBaseBeforeVat * SPLIT_SOBERANO.vimume * 100) / 100;
+  const artistCents80 = Math.round(baseCents * SPLIT_SOBERANO.artist);
+  const earCents10 = Math.round(baseCents * SPLIT_SOBERANO.earOs);
+  const vimumeCents10 = baseCents - artistCents80 - earCents10;
+  const artistNet80 = artistCents80 / 100;
+  const earInfrastructure10 = earCents10 / 100;
+  const vimumeResearch10 = vimumeCents10 / 100;
 
   useEffect(() => {
     const fetchSecureHash = async () => {
@@ -836,6 +870,12 @@ function CheckoutPresupuestoContent() {
   const venueParam = searchParams.get('venue') || searchParams.get('proveedor') || searchParams.get('artista') || '';
   const formatParam = searchParams.get('format') || searchParams.get('pack') || '';
   const baseParam = Number(searchParams.get('base') || searchParams.get('precio') || 0);
+  const depositParam = Number(searchParams.get('deposit') || 0);
+  const requestIdParam = searchParams.get('requestId') || '';
+
+  const isB2bOrBookingFlow =
+    formatParam.trim().toUpperCase() === 'B2B' ||
+    (formatParam.trim().toLowerCase() === 'fianza' && requestIdParam.trim().length > 0);
 
   const isExternalVendor = Boolean(
     venueParam && 
@@ -843,12 +883,14 @@ function CheckoutPresupuestoContent() {
     !venueParam.toLowerCase().includes('productora ear')
   );
 
-  if (isExternalVendor) {
+  if (isExternalVendor || isB2bOrBookingFlow) {
     return (
       <ExternalVendorEscrowCheckout 
         venueParam={venueParam} 
         formatParam={formatParam} 
-        baseParam={baseParam} 
+        baseParam={baseParam}
+        depositParam={depositParam}
+        requestIdParam={requestIdParam}
       />
     );
   }

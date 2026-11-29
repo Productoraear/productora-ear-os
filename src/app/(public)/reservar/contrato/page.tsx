@@ -2,25 +2,22 @@
  * ════════════════════════════════════════════════════════════════════════════
  * EAR OS · EXPEDIENTE CONTRACTUAL (`/reservar/contrato`)
  * ════════════════════════════════════════════════════════════════════════════
- * Server Component: resuelve los datos ANTES de renderizar. Hasta v1 este
- * contrato se podía abrir sin proveedor y con fecha ficticia (`2026-11-20`),
- * lo que permitía imprimir un「contrato」con datos inventados.
- *
- * Reglas de esta capa:
- *   1. Titular: sólo `?proveedor=<slug>` (o `?provider=<slug>` heredado) y se
- *      resuelve contra el registro real. NUNCA se acepta una razón social por
- *      texto libre (veto anti-suplantación).
- *   2. Importe: `?amount=` válido o `TARIFA_BASE_SOLISTA_EUR` del SSOT. Cero
- *      tarifas hardcodeadas.
- *   3. Fecha/plaza sin dato verificado ⇒ «Pendiente de confirmar».
- *   4. `robots: noindex`: es un borrador operativo, no una landing pública.
+ * Server Component: resuelve los datos ANTES de renderizar y aplica Default-Deny
+ * (2PC): nunca habilita el sellado contractual sin acuse "OK" expreso del
+ * proveedor en la base de datos o expediente B2B persistido.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
 import type { Metadata } from 'next';
 import React from 'react';
 
-import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import { DEPOSITO_STRIPE_EUR, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+  assertContractIssuable,
+  computeParametricDepositEur,
+  getB2bOrder,
+  getBookingRequest,
+} from '@/lib/booking/b2b-orchestration';
 import { resolveProviderContractSubject } from '@/lib/providers/provider-contract-resolver';
 import {
   CONTRACT_PENDING_LABEL,
@@ -58,10 +55,10 @@ function todayRequestId(): string {
   return `REQ-${iso}`;
 }
 
-function resolveAmount(raw: string | null): number {
+function resolveAmount(raw: string | null, minFloorEur: number = DEPOSITO_STRIPE_EUR): number {
   if (!raw) return TARIFA_BASE_SOLISTA_EUR;
   const parsed = Number(raw.replace(',', '.'));
-  if (!Number.isFinite(parsed) || parsed <= 0 || parsed > MAX_CONTRACT_AMOUNT_EUR) {
+  if (!Number.isFinite(parsed) || parsed < minFloorEur || parsed > MAX_CONTRACT_AMOUNT_EUR) {
     return TARIFA_BASE_SOLISTA_EUR;
   }
   return Math.round(parsed * 100) / 100;
@@ -76,6 +73,93 @@ export default async function ContractPage({ searchParams }: PageProps): Promise
   const rawRequestId = pick(query, 'requestId');
   const requestId =
     rawRequestId && REQUEST_ID.test(rawRequestId.trim()) ? rawRequestId.trim() : todayRequestId();
+  const rawOrderId = pick(query, 'orderId')?.trim() || null;
+
+  const draftMinFloor =
+    subject?.slug === 'edwin-agudelo' || subject?.source === 'artist'
+      ? TARIFA_BASE_SOLISTA_EUR
+      : DEPOSITO_STRIPE_EUR;
+  let baseAmount = resolveAmount(pick(query, 'amount'), draftMinFloor);
+
+  let providerConfirmed = false;
+  let blockingReason: string | null =
+    'Default-Deny activo: pendiente de acuse "OK" expreso del proveedor vía Portal o WhatsApp.';
+  let depositEur = computeParametricDepositEur({
+    lineTotalEur: baseAmount,
+    customDepositEur: DEPOSITO_STRIPE_EUR,
+  });
+
+  const b2bOrder = await getB2bOrder(rawOrderId ?? requestId);
+  if (b2bOrder) {
+    const orderLineSum = b2bOrder.lines.reduce(
+      (acc, l) =>
+        acc + (typeof l.priceEur === 'number' && Number.isFinite(l.priceEur) ? Math.max(0, l.priceEur) : 0),
+      0,
+    );
+    const authoritativeBase =
+      typeof b2bOrder.totalEur === 'number' && Number.isFinite(b2bOrder.totalEur) && b2bOrder.totalEur > 0
+        ? b2bOrder.totalEur
+        : orderLineSum;
+    if (authoritativeBase > 0) {
+      baseAmount = Math.max(DEPOSITO_STRIPE_EUR, Math.round(authoritativeBase * 100) / 100);
+    }
+
+    const orderDepositSum = b2bOrder.lines.reduce(
+      (acc, l) =>
+        acc +
+        computeParametricDepositEur({
+          lineTotalEur: l.priceEur ?? 0,
+          customDepositEur: l.customDepositEur ?? (l.customDepositPct ? null : l.depositEur),
+          customDepositPct: l.customDepositPct,
+        }),
+      0,
+    );
+    depositEur = computeParametricDepositEur({
+      lineTotalEur: baseAmount,
+      customDepositEur: Math.max(b2bOrder.depositTotalEur ?? 0, Math.round(orderDepositSum * 100) / 100),
+    });
+    try {
+      assertContractIssuable(b2bOrder);
+      providerConfirmed = true;
+      blockingReason = null;
+    } catch (err) {
+      providerConfirmed = false;
+      blockingReason =
+        err instanceof Error
+          ? err.message
+          : 'Default-Deny: pedido multi-proveedor pendiente de confirmación.';
+    }
+  } else {
+    const bookingReq = await getBookingRequest(requestId);
+    if (bookingReq) {
+      const isArtist =
+        bookingReq.category === 'artistas' ||
+        bookingReq.category === 'artista' ||
+        bookingReq.providerId === 'e78903' ||
+        bookingReq.providerId.toLowerCase().includes('edwin');
+      if (typeof bookingReq.budgetEur === 'number' && Number.isFinite(bookingReq.budgetEur) && bookingReq.budgetEur > 0) {
+        baseAmount = Math.round(
+          (isArtist
+            ? Math.max(TARIFA_BASE_SOLISTA_EUR, bookingReq.budgetEur)
+            : Math.max(DEPOSITO_STRIPE_EUR, bookingReq.budgetEur)) * 100,
+        ) / 100;
+      }
+      depositEur = computeParametricDepositEur({
+        lineTotalEur: baseAmount,
+        customDepositEur: bookingReq.depositEur,
+      });
+      if (
+        bookingReq.status === 'ACCEPTED_BY_PROVIDER' ||
+        bookingReq.status === 'FIANZA_STRIPE_LOCKED'
+      ) {
+        providerConfirmed = true;
+        blockingReason = null;
+      } else {
+        providerConfirmed = false;
+        blockingReason = `Default-Deny: solicitud ${requestId} en estado ${bookingReq.status} (requiere "OK" del proveedor).`;
+      }
+    }
+  }
 
   const rawDate = pick(query, 'date');
   const rawCity = pick(query, 'city');
@@ -87,7 +171,10 @@ export default async function ContractPage({ searchParams }: PageProps): Promise
     clientName: pick(query, 'client')?.trim() || 'Contratante por identificar',
     eventDate: rawDate && ISO_DATE.test(rawDate.trim()) ? rawDate.trim() : CONTRACT_PENDING_LABEL,
     eventCity: rawCity?.trim() || CONTRACT_PENDING_LABEL,
-    baseAmount: resolveAmount(pick(query, 'amount')),
+    baseAmount,
+    depositEur,
+    providerConfirmed,
+    blockingReason,
   };
 
   return <ContractSigningClient initial={initial} />;

@@ -39,6 +39,9 @@ export interface ContractSigningInitial {
     readonly eventDate: string;
     readonly eventCity: string;
     readonly baseAmount: number;
+    readonly depositEur?: number;
+    readonly providerConfirmed?: boolean;
+    readonly blockingReason?: string | null;
 }
 
 export const CONTRACT_PENDING_LABEL = 'Pendiente de confirmar';
@@ -71,17 +74,28 @@ export function ContractSigningClient({
     const clientName = initial.clientName;
     const eventDate = initial.eventDate;
     const eventCity = initial.eventCity;
-    const baseAmount = initial.baseAmount;
 
-    // Desglose financiero SSOT
-    const vatAmount = Number((baseAmount * VAT_RATE).toFixed(2));
-    const totalAmount = Number((baseAmount + vatAmount).toFixed(2));
-    const depositDeducted = DEPOSITO_STRIPE_EUR;
-    const remainingToPay = Number((totalAmount - depositDeducted).toFixed(2));
+    // Desglose financiero SSOT + Fianza Paramétrica (>= DEPOSITO_STRIPE_EUR)
+    const baseCents = Math.round(Math.max(DEPOSITO_STRIPE_EUR, initial.baseAmount) * 100);
+    const baseAmount = baseCents / 100;
+    const vatCents = Math.round(baseCents * VAT_RATE);
+    const totalCents = baseCents + vatCents;
+    const vatAmount = vatCents / 100;
+    const rawDeposit =
+        typeof initial.depositEur === 'number' && Number.isFinite(initial.depositEur)
+            ? initial.depositEur
+            : DEPOSITO_STRIPE_EUR;
+    const depositDeducted = Math.max(DEPOSITO_STRIPE_EUR, Math.round(rawDeposit * 100) / 100);
+    const depositCents = Math.round(depositDeducted * 100);
+    const remainingToPay = Math.max(0, totalCents - depositCents) / 100;
+    const providerConfirmed = initial.providerConfirmed === true;
 
-    const artistSplit = Number((baseAmount * SPLIT_SOBERANO.artista).toFixed(2));
-    const earOsSplit = Number((baseAmount * SPLIT_SOBERANO.earOs).toFixed(2));
-    const vimumeSplit = Number((baseAmount * SPLIT_SOBERANO.vimume).toFixed(2));
+    const artistCents = Math.round(baseCents * SPLIT_SOBERANO.artista);
+    const earOsCents = Math.round(baseCents * SPLIT_SOBERANO.earOs);
+    const vimumeCents = baseCents - artistCents - earOsCents;
+    const artistSplit = artistCents / 100;
+    const earOsSplit = earOsCents / 100;
+    const vimumeSplit = vimumeCents / 100;
 
     const [clientSignature, setClientSignature] = useState<SignatureData | null>(null);
     const [isAgreed, setIsAgreed] = useState(false);
@@ -91,7 +105,7 @@ export function ContractSigningClient({
     const [depositError, setDepositError] = useState<string | null>(null);
 
     const canTriggerDepositCheckout = Boolean(
-        initial.providerSlug && ISO_DATE_PATTERN.test(eventDate),
+        providerConfirmed && initial.providerSlug && ISO_DATE_PATTERN.test(eventDate),
     );
 
     const depositIdempotencyKey = useMemo(
@@ -103,7 +117,7 @@ export function ContractSigningClient({
     );
 
     const handleSealContract = () => {
-        if (!clientSignature || !isAgreed) return;
+        if (!providerConfirmed || !clientSignature || !isAgreed) return;
         setFinalContractSealed(true);
     };
 
@@ -324,13 +338,29 @@ export function ContractSigningClient({
                     </ul>
                 </div>
 
+                {/* Bloqueo Default-Deny cuando el proveedor aún no ha dado su OK expreso */}
+                {!providerConfirmed && (
+                    <div className="bg-amber-950/30 border border-amber-500/40 rounded-2xl p-5 backdrop-blur-md flex items-start gap-3">
+                        <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                        <div className="space-y-1">
+                            <p className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+                                Default-Deny · Sellado Bloqueado hasta Acuse &quot;OK&quot; del Proveedor
+                            </p>
+                            <p className="text-xs text-zinc-300">
+                                {initial.blockingReason ??
+                                    'No se puede emitir ni sellar el contrato definitivo hasta recibir la confirmación expresa ("OK") del proveedor vía Portal o WhatsApp.'}
+                            </p>
+                        </div>
+                    </div>
+                )}
+
                 {/* Bloqueo Transaccional de Depósito en Stripe */}
                 {canTriggerDepositCheckout && (
                     <div className="bg-[#09090d]/80 border border-[#ecb613]/30 rounded-2xl p-6 backdrop-blur-md space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <h2 className="text-xs font-semibold text-[#ecb613] uppercase tracking-wider flex items-center gap-2">
                                 <Lock className="w-4 h-4" />
-                                Depósito Vinculante Price-Lock ({DEPOSITO_STRIPE_EUR} €)
+                                Depósito Vinculante Price-Lock ({depositDeducted.toFixed(2)} €)
                             </h2>
                             <span className="text-[11px] font-mono text-gray-400">
                                 Fecha: {eventDate}
@@ -358,7 +388,7 @@ export function ContractSigningClient({
                                 <Lock className="w-3.5 h-3.5" />
                                 {depositLoading
                                     ? 'Abriendo Stripe…'
-                                    : `Bloquear Fecha con ${DEPOSITO_STRIPE_EUR} €`}
+                                    : `Bloquear Fecha con ${depositDeducted.toFixed(2)} €`}
                             </button>
                         </div>
                         {depositError && (
@@ -397,7 +427,7 @@ export function ContractSigningClient({
                             <button
                                 type="button"
                                 onClick={handleSealContract}
-                                disabled={!clientSignature || !isAgreed}
+                                disabled={!providerConfirmed || !clientSignature || !isAgreed}
                                 className="px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-[#ecb613] to-[#d8a40f] text-black disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition-all flex items-center gap-2 shadow-xl shadow-[#ecb613]/20"
                             >
                                 <Lock className="w-4 h-4" />

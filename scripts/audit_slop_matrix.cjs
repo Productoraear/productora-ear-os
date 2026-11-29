@@ -67,8 +67,24 @@ const INCLUDE = valueOf('--include', '')
  * Mismo criterio que scripts/audit_webgl_friction.cjs:63 (no se inventa API).
  */
 function hasCodeLineMatching(source, pattern) {
+  // Los comentarios JSX multilínea ({/* ... */}) también son documentación, no
+  // deuda visual: se descartan para no fabricar hallazgos falsos (verificado
+  // sobre SovereignCartDrawer.tsx, donde `w-screen` sólo aparecía citado en prosa).
+  let inJsxComment = false;
   return source.split(/\r?\n/).some((line) => {
     const trimmed = line.trimStart();
+    if (inJsxComment) {
+      if (trimmed.includes('*/}') || trimmed.endsWith('*/')) {
+        inJsxComment = false;
+      }
+      return false;
+    }
+    if (trimmed.startsWith('{/*')) {
+      if (!trimmed.includes('*/}')) {
+        inJsxComment = true;
+      }
+      return false;
+    }
     if (trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('/*')) {
       return false;
     }

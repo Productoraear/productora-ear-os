@@ -20,6 +20,17 @@ import {
   Loader2
 } from 'lucide-react';
 import ArtistAvailabilityCalendar from './ArtistAvailabilityCalendar';
+import {
+  DEPOSITO_STRIPE_EUR,
+  HORA_FIN_HOTEL,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SPLIT_SOBERANO,
+  SUPLEMENTO_HOTEL_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+  VAT_RATE,
+} from '@/lib/constants/ear-os-ssot';
 
 interface ArtistBookingSpecSheetProps {
   artistId: string;
@@ -69,7 +80,7 @@ export default function ArtistBookingSpecSheet({
   artistId,
   artistName,
   artistProvince,
-  basePrice = 350,
+  basePrice = TARIFA_BASE_SOLISTA_EUR,
   slug,
   onClose
 }: ArtistBookingSpecSheetProps) {
@@ -98,21 +109,27 @@ export default function ArtistBookingSpecSheet({
   // Tarifa artística base ajustada por formato y pase
   const tarifaArtistica = Math.round(basePrice * formatObj.multiplier) + timeSlotObj.supplement;
 
-  // Logística S-Class: 50 km de cortesía; 1,50 €/km adicional
-  const kmFacturables = Math.max(0, distanceKm - 50);
-  const costeKm = kmFacturables * 1.5;
-  const suplementoHotel = (distanceKm > 200 || finHoraTardia) ? 120 : 0;
+  // Logística S-Class: 100 km de cortesía (SSOT); 1,50 €/km adicional
+  const kmFacturables = Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS);
+  const costeKm = kmFacturables * LOGISTICA_EUR_PER_KM;
+  const suplementoHotel = (distanceKm > LOGISTICA_KM_HOTEL || finHoraTardia) ? SUPLEMENTO_HOTEL_EUR : 0;
   const totalLogistica = costeKm + suplementoHotel;
 
   // Total Presupuesto
   const totalNeto = tarifaArtistica + totalLogistica;
-  const iva = totalNeto * 0.21;
+  const iva = totalNeto * VAT_RATE;
   const totalPresupuesto = totalNeto + iva;
 
   // Split Soberano 80/10/10
-  const splitArtista = tarifaArtistica * 0.8;
-  const splitEarOs = tarifaArtistica * 0.1;
-  const splitVimume = tarifaArtistica * 0.1;
+  const splitArtista = tarifaArtistica * SPLIT_SOBERANO.artista;
+  const splitEarOs = tarifaArtistica * SPLIT_SOBERANO.earOs;
+  const splitVimume = tarifaArtistica * SPLIT_SOBERANO.vimume;
+  const splitArtistaPct = Math.round(SPLIT_SOBERANO.artista * 100);
+  const splitEarOsPct = Math.round(SPLIT_SOBERANO.earOs * 100);
+  const splitVimumePct = Math.round(SPLIT_SOBERANO.vimume * 100);
+  const depositoFormattedEs = DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',');
+  const eurPerKmFormattedEs = LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',');
+  const splitLabel = `${splitArtistaPct}/${splitEarOsPct}/${splitVimumePct}`;
 
   // Despacho del depósito vinculante de 100 € en Stripe con bloqueo de tramo
   const handleStripeDeposit = async () => {
@@ -169,8 +186,8 @@ export default function ArtistBookingSpecSheet({
       temaPersonalizado ? `🎵 *Tema Especial Solicitado:* ${temaPersonalizado}` : null,
       ``,
       `💶 *Presupuesto Estimado:* ${totalPresupuesto.toFixed(2)} € (IVA incl.)`,
-      `🔒 *Bloqueo de Tramo:* 100,00 € en Stripe (Price-Lock SHA-256)`,
-      `🤝 *Split Soberano Aplicado:* 80% Artista / 10% EAR OS / 10% VIMUME`,
+      `🔒 *Bloqueo de Tramo:* ${depositoFormattedEs} € en Stripe (Price-Lock SHA-256)`,
+      `🤝 *Split Soberano Aplicado:* ${splitArtistaPct}% Artista / ${splitEarOsPct}% EAR OS / ${splitVimumePct}% VIMUME`,
       ``,
       `Por favor confirmadme disponibilidad final para formalizar el cierre.`
     ].filter(Boolean);
@@ -188,7 +205,11 @@ export default function ArtistBookingSpecSheet({
     eventMunicipality,
     distanceKm,
     temaPersonalizado,
-    totalPresupuesto
+    totalPresupuesto,
+    depositoFormattedEs,
+    splitArtistaPct,
+    splitEarOsPct,
+    splitVimumePct
   ]);
 
   return (
@@ -204,13 +225,13 @@ export default function ArtistBookingSpecSheet({
             Contratar a <span className="text-[#ecb613]">{artistName}</span>
           </h3>
           <p className="text-xs text-slate-400 mt-1 font-mono">
-            {artistProvince} · Base homologada desde {basePrice} € · Split Soberano 80/10/10
+            {artistProvince} · Base homologada desde {basePrice} € · Split Soberano {splitLabel}
           </p>
         </div>
 
         <div className="flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 px-3.5 py-1.5 rounded-full text-xs font-mono text-emerald-400">
           <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Reserva con solo 100 €</span>
+          <span>Reserva con solo {DEPOSITO_STRIPE_EUR} €</span>
         </div>
       </div>
 
@@ -391,8 +412,8 @@ export default function ArtistBookingSpecSheet({
           />
           <div className="flex justify-between text-[10px] text-slate-500">
             <span>0 km (Radio local)</span>
-            <span>50 km (Cortesía incl.)</span>
-            <span>+50 km (1,50 €/km)</span>
+            <span>{LOGISTICA_KM_EXENTOS} km (Cortesía incl.)</span>
+            <span>+{LOGISTICA_KM_EXENTOS} km ({eurPerKmFormattedEs} €/km)</span>
           </div>
         </div>
       </div>
@@ -431,7 +452,7 @@ export default function ArtistBookingSpecSheet({
               onChange={(e) => setFinHoraTardia(e.target.checked)}
               className="accent-[#ecb613] w-4 h-4 rounded"
             />
-            <span>Hora de finalización después de las 03:00 AM (+120 € hotel)</span>
+            <span>Hora de finalización después de las {String(HORA_FIN_HOTEL).padStart(2, '0')}:00 AM (+{SUPLEMENTO_HOTEL_EUR} € hotel)</span>
           </label>
         </div>
       </div>
@@ -443,7 +464,7 @@ export default function ArtistBookingSpecSheet({
         <div className="flex justify-between items-center border-b border-white/10 pb-2">
           <span className="font-bold text-white uppercase flex items-center gap-1.5">
             <DollarSign className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
-            <span>Desglose Económico Transparente (Split Soberano 80/10/10)</span>
+            <span>Desglose Económico Transparente (Split Soberano {splitLabel})</span>
           </span>
           <span className="text-[#ecb613] font-bold text-sm">
             Total Estimado: {totalPresupuesto.toFixed(2)} €
@@ -452,15 +473,15 @@ export default function ArtistBookingSpecSheet({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px] pt-1">
           <div>
-            <span className="text-slate-500 uppercase block text-[10px]">80% Artista Neto</span>
+            <span className="text-slate-500 uppercase block text-[10px]">{splitArtistaPct}% Artista Neto</span>
             <span className="font-bold text-white">{splitArtista.toFixed(2)} €</span>
           </div>
           <div>
-            <span className="text-slate-500 uppercase block text-[10px]">10% EAR OS Telemetría</span>
+            <span className="text-slate-500 uppercase block text-[10px]">{splitEarOsPct}% EAR OS Telemetría</span>
             <span className="font-bold text-white">{splitEarOs.toFixed(2)} €</span>
           </div>
           <div>
-            <span className="text-slate-500 uppercase block text-[10px]">10% VIMUME (Deducible)</span>
+            <span className="text-slate-500 uppercase block text-[10px]">{splitVimumePct}% VIMUME (Deducible)</span>
             <span className="font-bold text-emerald-400">{splitVimume.toFixed(2)} €</span>
           </div>
           <div>
@@ -471,7 +492,7 @@ export default function ArtistBookingSpecSheet({
 
         <div className="pt-2 border-t border-white/5 text-[10px] text-slate-400 flex items-center justify-between">
           <span>* Aportación a VIMUME genera certificado de donación deducible hasta el 80% (Ley 49/2002).</span>
-          <span className="text-emerald-400 font-bold">Depósito de Cierre: 100,00 € en Stripe</span>
+          <span className="text-emerald-400 font-bold">Depósito de Cierre: {depositoFormattedEs} € en Stripe</span>
         </div>
       </div>
 
@@ -501,7 +522,7 @@ export default function ArtistBookingSpecSheet({
           ) : (
             <>
               <Lock className="w-4 h-4 fill-black" aria-hidden="true" />
-              <span>Bloquear Franja {selectedHourSlot} hrs (100 € Stripe)</span>
+              <span>Bloquear Franja {selectedHourSlot} hrs ({DEPOSITO_STRIPE_EUR} € Stripe)</span>
             </>
           )}
         </button>

@@ -202,7 +202,7 @@ export default function UniversalPricingEngine({
           <select
             value={selectedOccasion}
             onChange={(e) => setSelectedOccasion(e.target.value)}
-            className="w-full py-3.5 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-white font-medium text-sm focus:border-amber-400 focus:outline-none transition shadow-inner"
+            className="w-full py-3.5 px-4 rounded-2xl bg-[#0a0a0c] border border-white/10 text-white font-medium text-sm focus:border-amber-400 focus:outline-none transition shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
           >
             {EVENT_OCCASIONS.map((oc: any) => {
               const val = oc.id || oc.slug || oc.name;
@@ -248,12 +248,12 @@ export default function UniversalPricingEngine({
                 key={fmt.id}
                 onClick={() => setSelectedFormat(fmt)}
                 className={`cursor-pointer rounded-3xl p-6 sm:p-8 transition-all duration-300 relative border flex flex-col justify-between ${isSelected
-                  ? "bg-zinc-950 border-amber-400 ring-2 ring-amber-400/30 shadow-2xl scale-[1.01]"
-                  : "bg-zinc-950/60 border-zinc-800 hover:border-zinc-700 hover:bg-zinc-950"
+                  ? "bg-[#050507] border-amber-400 ring-2 ring-amber-400/30 shadow-[0_0_25px_rgba(236,182,19,0.12)] scale-[1.01]"
+                  : "bg-[#050507]/60 border-white/10 hover:border-white/15 hover:bg-[#050507]"
                   }`}
               >
                 {fmt.recommended && (
-                  <span className="absolute -top-3 right-6 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-md">
+                  <span className="absolute -top-3 right-6 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-[0_0_20px_rgba(236,182,19,0.08)]">
                     ★ Formato Más Elegido
                   </span>
                 )}
@@ -266,7 +266,7 @@ export default function UniversalPricingEngine({
                     </div>
                     <div className="text-right">
                       <span className="text-2xl font-black text-amber-400">{fmt.price} €</span>
-                      <span className="text-[10px] text-zinc-500 block">Total cerrado</span>
+                      <span className="text-[10px] text-zinc-400 block">Total cerrado</span>
                     </div>
                   </div>
 
@@ -274,7 +274,7 @@ export default function UniversalPricingEngine({
                     Ideal para: {fmt.idealFor}
                   </p>
 
-                  <ul className="space-y-2 text-xs text-zinc-300 pt-2 border-t border-zinc-900">
+                  <ul className="space-y-2 text-xs text-zinc-300 pt-2 border-t border-white/5">
                     {fmt.features.map((feat, i) => (
                       <li key={i} className="flex items-center gap-2">
                         <span className="text-amber-400">✔</span> {feat}
@@ -283,7 +283,7 @@ export default function UniversalPricingEngine({
                   </ul>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-zinc-900 flex justify-between items-center text-xs">
+                <div className="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-xs">
                   <span className="text-zinc-400">Anticipo en custodia (50%):</span>
                   <span className="font-bold text-white">{Math.round(fmt.price * 0.5)} €</span>
                 </div>
@@ -294,7 +294,7 @@ export default function UniversalPricingEngine({
       </section>
 
       {/* ACTO III: CORTESÍAS DESGLOSADAS */}
-      <section className="p-8 sm:p-10 rounded-3xl bg-zinc-950 border border-zinc-800 space-y-6 shadow-xl">
+      <section className="p-8 sm:p-10 rounded-3xl bg-[#050507] border border-white/10 space-y-6 shadow-[0_0_25px_rgba(236,182,19,0.10)]">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">
             Detalles Exclusivos Sin Coste Adicional
@@ -306,7 +306,7 @@ export default function UniversalPricingEngine({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-2">
+          <div className="p-4 rounded-2xl bg-[#0a0a0c]/60 border border-white/10 text-center space-y-2">
             <span className="text-2xl">💐</span>
             <h4 className="text-xs font-bold text-white uppercase">Flores en Mano</h4>
             <p className="text-[11px] text-zinc-400">
@@ -314,7 +314,7 @@ export default function UniversalPricingEngine({
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-2">
+          <div className="p-4 rounded-2xl bg-[#0a0a0c]/60 border border-white/10 text-center space-y-2">
             <span className="text-2xl">🔊</span>
             <h4 className="text-xs font-bold text-white uppercase">Sonido Autónomo</h4>
             <p className="text-[11px] text-zinc-400">
@@ -322,7 +322,7 @@ export default function UniversalPricingEngine({
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-2">
+          <div className="p-4 rounded-2xl bg-[#0a0a0c]/60 border border-white/10 text-center space-y-2">
             <span className="text-2xl">📸</span>
             <h4 className="text-xs font-bold text-white uppercase">Recuerdo Fotográfico</h4>
             <p className="text-[11px] text-zinc-400">
@@ -330,7 +330,7 @@ export default function UniversalPricingEngine({
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-center space-y-2">
+          <div className="p-4 rounded-2xl bg-[#0a0a0c]/60 border border-white/10 text-center space-y-2">
             <span className="text-2xl">🎩</span>
             <h4 className="text-xs font-bold text-white uppercase">Sombreros de Gala</h4>
             <p className="text-[11px] text-zinc-400">
@@ -341,7 +341,7 @@ export default function UniversalPricingEngine({
       </section>
 
       {/* ACTO IV: CIERRE Y DESPACHO GOLD */}
-      <section className="p-8 sm:p-12 rounded-3xl bg-zinc-950 border border-amber-500/40 space-y-8 shadow-2xl relative">
+      <section className="p-8 sm:p-12 rounded-3xl bg-[#050507] border border-amber-500/40 space-y-8 shadow-[0_0_25px_rgba(236,182,19,0.12)] relative">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             Reserva Oficial Blindada
@@ -364,7 +364,7 @@ export default function UniversalPricingEngine({
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="Ej. Carmen García"
-                className="w-full py-3 px-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:border-amber-400 focus:outline-none"
+                className="w-full py-3 px-4 rounded-xl bg-[#0a0a0c] border border-white/10 text-white text-sm focus:border-amber-400 focus:outline-none"
               />
             </div>
             <div>
@@ -375,7 +375,7 @@ export default function UniversalPricingEngine({
                 value={clientPhone}
                 onChange={(e) => setClientPhone(e.target.value)}
                 placeholder="+34 600 000 000"
-                className="w-full py-3 px-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:border-amber-400 focus:outline-none"
+                className="w-full py-3 px-4 rounded-xl bg-[#0a0a0c] border border-white/10 text-white text-sm focus:border-amber-400 focus:outline-none"
               />
             </div>
           </div>
@@ -389,7 +389,7 @@ export default function UniversalPricingEngine({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Calle, número o nombre del restaurante"
-                className="w-full py-3 px-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:border-amber-400 focus:outline-none"
+                className="w-full py-3 px-4 rounded-xl bg-[#0a0a0c] border border-white/10 text-white text-sm focus:border-amber-400 focus:outline-none"
               />
             </div>
             <div>
@@ -399,7 +399,7 @@ export default function UniversalPricingEngine({
                 required
                 value={eventTime}
                 onChange={(e) => setEventTime(e.target.value)}
-                className="w-full py-3 px-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:border-amber-400 focus:outline-none"
+                className="w-full py-3 px-4 rounded-xl bg-[#0a0a0c] border border-white/10 text-white text-sm focus:border-amber-400 focus:outline-none"
               />
             </div>
           </div>
@@ -413,11 +413,11 @@ export default function UniversalPricingEngine({
               value={arrivalNotes}
               onChange={(e) => setArrivalNotes(e.target.value)}
               placeholder="Ej. Entrar por el jardín trasero cuando suene la tarta..."
-              className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs focus:border-amber-400 focus:outline-none"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#0a0a0c] border border-white/10 text-white text-xs focus:border-amber-400 focus:outline-none"
             />
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+          <div className="p-4 rounded-2xl bg-[#0a0a0c]/80 border border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
             <div>
               <span className="text-zinc-400 block">Formato seleccionado:</span>
               <strong className="text-white text-sm">{selectedFormat.name}</strong>
@@ -433,12 +433,12 @@ export default function UniversalPricingEngine({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-black font-black uppercase tracking-wider text-sm transition shadow-2xl flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-black font-black uppercase tracking-wider text-sm transition shadow-[0_0_25px_rgba(236,182,19,0.12)] flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? "Procesando con Centralita Gold..." : getCtaLabel()}
           </button>
 
-          <p className="text-[11px] text-zinc-500 text-center">
+          <p className="text-[11px] text-zinc-400 text-center">
             🔒 <strong>Garantía Oficial EAR OS:</strong> Coordinación directa por la Centralita Gold (+34 693 693 048).
           </p>
         </form>
