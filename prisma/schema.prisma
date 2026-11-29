@@ -331,6 +331,12 @@ model providerProfile {
   city                 String?
   location             String?
   province             String?        @default("Madrid / Toledo")
+  countryCode          String         @default("ES")
+  currency             String         @default("EUR")
+  timezone             String         @default("Europe/Madrid")
+  memberCountMin       Int            @default(1)
+  memberCountMax       Int            @default(18)
+  internationalRider   Json?
   phone                String?
   email                String?
   userId               String?        @unique
@@ -648,6 +654,8 @@ model calendarBlock {
   id              String    @id @default(cuid())
   artistProfileId String?
   date            DateTime?
+  amountCents     Int?      @default(0)
+  currency        String    @default("EUR")
   createdAt       DateTime  @default(now())
 }
 
@@ -1929,6 +1937,7 @@ model B2bBookingOrder {
   eventLocation     String
   destinationCity   String
   guestCount        Int                  @default(100)
+  currency          String               @default("EUR")
   totalCents        Int                  @default(0)
   depositTotalCents Int                  @default(0)
   status            String               @default("PENDING_ACK")
@@ -1958,6 +1967,7 @@ model B2bBookingLine {
   providerName       String?
   providerAsin       String?
   destinationText    String
+  currency           String          @default("EUR")
   status             String          @default("PENDING")
   priceCents         Int             @default(0)
   depositCents       Int             @default(10000)
