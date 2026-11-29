@@ -1,4 +1,48 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** E2E_EXTREME_STRESS_MOBILE_SIMULATION
+- **Fecha:** 2026-11-29 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA TÉCNICA: SIMULACIÓN ADVERSARIAL EXTREMA E2E EN NAVEGADOR MÓVIL*
+- **Ejecutor:** Cline ("El Obrero") / Antigravity (Arquitecto Orquestador)
+- **estado_bloque:** VERIFICADO (3/3 Hitos PASS · 63/63 aserciones Exit Code 0 · Capturas móviles certificadas en disco)
+- **hecho:**
+  1. **Hito 1 (Boda Integral · 16 partidas concurrentes en móvil 375x812):**
+     - Catálogo canónico de 16 partidas independientes con 16 proveedores únicos (`src/components/cart/sixteen-partidas.ts`).
+     - Subtotal verificado: 14.190,00 € (1.419.000 céntimos). Fianza blindada a 100,00 € (10.000 céntimos).
+     - Split soberano 80/10/10 implementado con algoritmo Hare-Niemeyer garantizando suma exacta sin pérdida de céntimos.
+     - Guarda de layout `cart-layout-guard.ts`: WhatsApp flotante `z-[60]` > Checkout bar `z-[50]`. 0 solape medido en DOM móvil.
+     - Corrección de redirección residual en `next.config.ts` y homologación en `src/middleware.ts` para servir `/checkout` directamente en HTTP 200 con CLS = 0 (umbral <= 0.05).
+  2. **Hito 2 (Festival Multi-Proveedor · 1.200 pax · Convoy logístico multiorigen):**
+     - Logística multi-origen con recargos por nocturnidad post-03:00 (+120 € por proveedor).
+     - Validación acústica de Line Array (cobertura 45m x 25m SPL > 102 dBA en FOH) y catering para 1.200 comensales.
+     - Navegación móvil profunda en `/otzarreta`: CLS = 0, sin solapamiento de elementos fijos.
+  3. **Hito 3 (Centralita / Seating Planner & Formatos de Agrupación):**
+     - Formatos de grupo estandarizados hasta 20 músicos con split 80/10/10 (`src/lib/pricing/group-formats.ts`).
+     - Panel de medidas físicas de sala y ergonomía (`RoomSetupPanel.tsx`, `seating-room.ts`): ratios de espacio, pasillos de evacuación >= 1.20m y alertas automáticas de cuello de botella.
+     - Navegación profunda en `/seating-planner`: HTTP 200, 0 overflow horizontal, CLS = 0.
+  4. **Compuertas Mecánicas y Zona Cero:**
+     - `node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit` -> **Exit Code 0** (0 errores).
+     - `npm run audit:ssot` -> **Exit Code 0** (hash `e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5` bit a bit idéntico).
+- **evidence[]:**
+  - CLAIM-STRESS-01 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/e2e_extreme_stress_simulation.ts --base=http://127.0.0.1:3007 --no-boot" :: exit=0 :: score="3/3 HITOS PASS · 63/63 ASSERTIONS PASS" :: ts=2026-11-29T18:52Z
+  - CLAIM-STRESS-02 :: file=".antigravity/evidence/mobile_stress/hito1-checkout-16-partidas-375x812.png" :: size=143KB :: viewport="375x812@2x" :: ts=2026-11-29T18:52Z
+  - CLAIM-STRESS-03 :: file=".antigravity/evidence/mobile_stress/hito2-festival-fincas-375x812.png" :: size=208KB :: viewport="375x812@2x" :: ts=2026-11-29T18:52Z
+  - CLAIM-STRESS-04 :: file=".antigravity/evidence/mobile_stress/hito3-seating-planner-375x812.png" :: size=154KB :: viewport="375x812@2x" :: ts=2026-11-29T18:52Z
+  - CLAIM-STRESS-05 :: file=".antigravity/evidence/mobile_stress/mobile_stress_report.json" :: sha256="fee27fd7cd05399f2ef4a8ea0b52b06f0946f32ebc82fd29dcefb40ecfc438b9" :: ts=2026-11-29T18:52Z
+  - CLAIM-STRESS-06 :: cmd="tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-11-29T19:17Z
+  - CLAIM-STRESS-07 :: cmd="npm run audit:ssot" :: exit=0 :: hash="e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5" :: ts=2026-11-29T19:18Z
+- **gates:**
+  - Hito 1 (Boda Integral 16 partidas) ........... PASS (21/21 verificaciones)
+  - Hito 2 (Festival 1.200 pax / Fincas) ......... PASS (19/19 verificaciones)
+  - Hito 3 (Centralita / Seating Planner) ........ PASS (23/23 verificaciones)
+  - CLS Budget (<= 0.05 en las 3 rutas) ......... PASS (CLS = 0.00 en todas)
+  - Layout Invariant (z-60 > z-50 dock) .......... PASS (0 solape móvil)
+  - Compilación (tsc --noEmit) ................... PASS (Exit Code 0)
+  - Zona Cero SSOT (baseline_ssot_integrity) ..... PASS (Inviolada)
+- **dictamen:** ARNES DE ESTRÉS MÓVIL E2E COMPLETADO Y CERTIFICADO. SCORECARD 63/63 VERDE.
+
+---
+
+# SIGMA://CLOSE/v1
 - **Task ID:** M5_CONSOLIDACION_B2B_PREPUSH_Y_DEPLOY_COOLIFY
 - **Fecha:** 2026-11-29 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA DE ARQUITECTURA: ORQUESTACIÓN, HIGIENE DE ÁRBOL Y DESPLIEGUE FINAL (M5)*

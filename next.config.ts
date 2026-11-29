@@ -204,11 +204,6 @@ const nextConfig: NextConfig = {
       },
       // Alias de producción
       {
-        source: "/checkout",
-        destination: "/checkout/presupuesto",
-        permanent: false,
-      },
-      {
         source: "/dashboard",
         destination: "/admin",
         permanent: false,

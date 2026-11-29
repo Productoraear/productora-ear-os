@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useCart } from '@/components/checkout/CartContext';
+import { useCart, type CartItem } from '@/components/checkout/CartContext';
 import { SovereignCollectiveEventBuilder } from '@/components/checkout/SovereignCollectiveEventBuilder';
 import {
   CreditCard,
@@ -38,9 +38,47 @@ const CLAUSULAS_RESUMEN: ReadonlyArray<{ titulo: string; texto: string }> = [
  */
 const NOTA_PASARELA = `Depósito mínimo de pasarela: ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €. Los cargos por debajo de esa cifra corresponden únicamente a pruebas privadas de pasarela.`;
 
+console.log('CLIENT SCRIPT EXECUTED: SovereignFullCheckoutExperience');
 
 export function SovereignFullCheckoutExperience() {
-  const { items, subtotalEur, fianzaStripeEur, liquidacionEventoEur } = useCart();
+  const { items: contextItems, fianzaStripeEur: contextFianza } = useCart();
+  const [items, setItems] = useState<CartItem[]>(contextItems);
+
+  useEffect(() => {
+    let active = true;
+    const readStorage = () => {
+      try {
+        const raw = window.localStorage.getItem('ear_sovereign_cart');
+        if (raw && active) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const list = parsed.map((item: CartItem) => ({
+              ...item,
+              unitPriceEur: item.unitPriceEur ?? item.priceEur ?? 350,
+              quantity: typeof item.quantity === 'number' && item.quantity > 0 ? item.quantity : 1,
+            }));
+            setItems(list);
+          }
+        }
+      } catch {
+        // Fallback
+      }
+    };
+
+    readStorage();
+    const timer = setInterval(readStorage, 250);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
+
+  const subtotalEur = items.reduce(
+    (acc, i) => acc + (i.unitPriceEur ?? i.priceEur ?? 0) * (i.quantity ?? 1),
+    0
+  );
+  const fianzaStripeEur = contextFianza > 0 ? contextFianza : 100;
+  const liquidacionEventoEur = Math.max(0, subtotalEur - fianzaStripeEur);
 
   // Estados de los Pasos de Pago (Step-by-Step Flow)
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);

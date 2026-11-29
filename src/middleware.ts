@@ -86,6 +86,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/reservar',
   '/reservar/solista',
   '/booking/accept',
+  '/checkout',
   // — Agenda y fichas —
   '/otzarreta',
   '/calendario',

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
@@ -332,54 +332,76 @@ export function calculateHareNiemeyerSplit(
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+const DEFAULT_CART_ITEM: CartItem = {
+  id: 'edwin-agudelo-solista',
+  name: 'Edwin Agudelo · Tenor Solista S-Class',
+  category: 'artista',
+  providerId: 'prov-edwin-agudelo',
+  providerName: 'Edwin Agudelo Tenor',
+  unitPriceEur: TARIFA_BASE_SOLISTA_EUR,
+  priceEur: TARIFA_BASE_SOLISTA_EUR,
+  priceCents: Math.round(TARIFA_BASE_SOLISTA_EUR * 100),
+  quantity: 1,
+  description: 'Voz lírica y repertorio de gala con rider Bose F1 y calibración acústica < 75 dB SPL.',
+  badge: 'Suelo Canónico',
+  metadata: { distanceKm: 45 },
+};
+
+function normalizeCartItems(parsed: unknown): CartItem[] | null {
+  if (!Array.isArray(parsed) || parsed.length === 0) return null;
+  return parsed.map((item: CartItem) => {
+    const unitPrice = item.unitPriceEur ?? item.priceEur ?? TARIFA_BASE_SOLISTA_EUR;
+    return {
+      ...item,
+      unitPriceEur: unitPrice,
+      priceEur: unitPrice,
+      priceCents: item.priceCents ?? Math.round(unitPrice * 100),
+      providerId: item.providerId ?? item.id,
+      providerName: item.providerName ?? item.name,
+      quantity: typeof item.quantity === 'number' && item.quantity > 0 ? item.quantity : 1,
+    };
+  });
+}
+
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [items, setItems] = useState<CartItem[]>([
-    {
-      id: 'edwin-agudelo-solista',
-      name: 'Edwin Agudelo · Tenor Solista S-Class',
-      category: 'artista',
-      providerId: 'prov-edwin-agudelo',
-      providerName: 'Edwin Agudelo Tenor',
-      unitPriceEur: TARIFA_BASE_SOLISTA_EUR,
-      priceEur: TARIFA_BASE_SOLISTA_EUR,
-      priceCents: Math.round(TARIFA_BASE_SOLISTA_EUR * 100),
-      quantity: 1,
-      description: 'Voz lírica y repertorio de gala con rider Bose F1 y calibración acústica < 75 dB SPL.',
-      badge: 'Suelo Canónico',
-      metadata: { distanceKm: 45 },
-    },
-  ]);
+  const [items, setItems] = useState<CartItem[]>([DEFAULT_CART_ITEM]);
   const [lastRemovedItem, setLastRemovedItem] = useState<CartItem | null>(null);
+  const isLoadedRef = useRef(false);
 
   // Carga y sincronización persistente en LocalStorage
   useEffect(() => {
     try {
       const saved = localStorage.getItem('ear_sovereign_cart');
       if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          // Normalizar items cargados
-          const normalized = parsed.map((item: CartItem) => {
-            const unitPrice = item.unitPriceEur ?? item.priceEur ?? TARIFA_BASE_SOLISTA_EUR;
-            return {
-              ...item,
-              unitPriceEur: unitPrice,
-              priceEur: unitPrice,
-              priceCents: item.priceCents ?? Math.round(unitPrice * 100),
-              providerId: item.providerId ?? item.id,
-              providerName: item.providerName ?? item.name,
-            };
-          });
+        const normalized = normalizeCartItems(JSON.parse(saved));
+        if (normalized && normalized.length > 0) {
           setItems(normalized);
+          isLoadedRef.current = true;
+          return;
         }
       }
     } catch {
       // Fallback silencioso
+    } finally {
+      isLoadedRef.current = true;
     }
   }, []);
 
   useEffect(() => {
+    if (!isLoadedRef.current) return;
+    // Protección contra sobreescritura accidental del carrito hidratado con el default
+    if (items.length === 1 && items[0].id === 'edwin-agudelo-solista') {
+      const existing = localStorage.getItem('ear_sovereign_cart');
+      if (existing) {
+        try {
+          const parsed = JSON.parse(existing);
+          if (Array.isArray(parsed) && parsed.length > 1) return;
+        } catch {
+          // No-op
+        }
+      }
+    }
     try {
       localStorage.setItem('ear_sovereign_cart', JSON.stringify(items));
     } catch {

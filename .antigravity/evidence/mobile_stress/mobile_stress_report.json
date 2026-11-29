@@ -1,0 +1,488 @@
+{
+  "engine": "E2E_EXTREME_STRESS_SIMULATION",
+  "probed": true,
+  "source": "live",
+  "mode": "LAB_OBSERVED",
+  "checkedAt": "2026-11-29T18:52:02.798Z",
+  "baseUrl": "http://127.0.0.1:3007",
+  "server": {
+    "reachable": true,
+    "booted": false,
+    "reason": "servidor ya escuchando"
+  },
+  "browserExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewport": {
+    "width": 375,
+    "height": 812,
+    "deviceScaleFactor": 2
+  },
+  "clsBudget": 0.05,
+  "engineOnly": false,
+  "hitos": [
+    {
+      "id": "HITO-1",
+      "name": "Boda integral · 16 servicios concurrentes al carrito",
+      "status": "PASS",
+      "engine": [
+        {
+          "label": "16 partidas exactas en el catálogo",
+          "ok": true,
+          "detail": "len=16"
+        },
+        {
+          "label": "16 proveedores distintos (uno por partida)",
+          "ok": true,
+          "detail": "proveedores=16"
+        },
+        {
+          "label": "identificadores de partida únicos",
+          "ok": true,
+          "detail": "únicos=16"
+        },
+        {
+          "label": "todos los importes en céntimos enteros",
+          "ok": true,
+          "detail": "subtotal=1419000 céntimos"
+        },
+        {
+          "label": "subtotal de las 16 partidas = 1.419.000 céntimos (14.190,00 €)",
+          "ok": true,
+          "detail": "calculado=1419000 esperado=1419000"
+        },
+        {
+          "label": "retención de fianza atómica 100,00 € (Price-Lock)",
+          "ok": true,
+          "detail": "fianza=10000 céntimos · pendiente=1409000"
+        },
+        {
+          "label": "algoritmo declarado HARE_NIEMEYER_INTEGER_CENTS",
+          "ok": true,
+          "detail": "HARE_NIEMEYER_INTEGER_CENTS"
+        },
+        {
+          "label": "identidad contable 80/10/10: partes = total, sin céntimo perdido",
+          "ok": true,
+          "detail": "suma=1419000 total=1419000"
+        },
+        {
+          "label": "split exacto 1.135.200 / 141.900 / 141.900 céntimos",
+          "ok": true,
+          "detail": "1135200/141900/141900"
+        },
+        {
+          "label": "desglose por proveedor: 16 líneas y suma exacta al 80 %",
+          "ok": true,
+          "detail": "líneas=16"
+        },
+        {
+          "label": "sello Price-Lock del carrito es SHA-256 de 64 hex",
+          "ok": true,
+          "detail": "eeac121309b242f7"
+        },
+        {
+          "label": "saldo pendiente = subtotal − fianza, en céntimos enteros",
+          "ok": true,
+          "detail": "pendiente=1409000"
+        },
+        {
+          "label": "invariante Ω-CTA: CTA de WhatsApp por encima de la barra de cobro",
+          "ok": true,
+          "detail": "60 > 50"
+        },
+        {
+          "label": "detector de solape: dos rectángulos separados ⇒ OK",
+          "ok": true,
+          "detail": "OK"
+        },
+        {
+          "label": "control negativo: dos rectángulos solapados ⇒ SOLAPE (el detector no miente)",
+          "ok": true,
+          "detail": "SOLAPE"
+        }
+      ],
+      "browser": [
+        {
+          "label": "HTTP 200 en /checkout",
+          "ok": true,
+          "detail": "status=200"
+        },
+        {
+          "label": "el carrito hidratado conserva las 16 partidas (contrato propio de la app)",
+          "ok": true,
+          "detail": "items_en_localStorage=16"
+        },
+        {
+          "label": "el DOM pinta las 16 líneas de pedido",
+          "ok": true,
+          "detail": "filas=16"
+        },
+        {
+          "label": "subtotal pintado = 14190.00 € (o 14280.00 € con el upsell declarado)",
+          "ok": true,
+          "detail": "pintado=14190.00 €"
+        },
+        {
+          "label": "fianza retenida de 100.00 € pintada en la pasarela",
+          "ok": true,
+          "detail": "fianza_pintada=100.00 €"
+        },
+        {
+          "label": "CLS observado dentro del presupuesto 0,05",
+          "ok": true,
+          "detail": "cls=0"
+        },
+        {
+          "label": "cero desborde horizontal a 375 px",
+          "ok": true,
+          "detail": "scrollWidth=375 innerWidth=375"
+        },
+        {
+          "label": "dock móvil y CTA de WhatsApp conviven sin solape",
+          "ok": true,
+          "detail": "sin CTA de WhatsApp visible en esta ruta (declarado)"
+        }
+      ],
+      "metrics": {
+        "partidas": 16,
+        "proveedores": 16,
+        "subtotalCents": 1419000,
+        "subtotalEur": "14.190,00",
+        "depositCents": 10000,
+        "splitCents": [
+          1135200,
+          141900,
+          141900
+        ],
+        "priceLockSha256": "eeac121309b242f74f2b60855105c657f2fc5b2f04d136b1ff5f0ce5124a5505",
+        "algorithm": "HARE_NIEMEYER_INTEGER_CENTS",
+        "browser": {
+          "route": "/checkout",
+          "httpStatus": 200,
+          "navMs": 1722,
+          "cls": 0,
+          "lcpMs": 1648,
+          "longTasks": {
+            "count": 2,
+            "maxMs": 208
+          },
+          "overflowPx": 0,
+          "fixedSurfaces": 1,
+          "cartRowsInDom": 16,
+          "cartItemsInStorage": 16,
+          "renderedSubtotalText": "14190.00",
+          "renderedDepositText": "100.00",
+          "ctaZ": null
+        }
+      },
+      "screenshots": [
+        "D:\\EAR_OS_V2\\EAR_OS_V2\\.antigravity\\evidence\\mobile_stress\\hito1-checkout-16-partidas-375x812.png"
+      ],
+      "notes": [
+        "El carrito de 16 partidas se hidrata en el navegador por el contrato propio de la app (localStorage.ear_sovereign_cart): el motor que calcula es el REAL, no una copia."
+      ]
+    },
+    {
+      "id": "HITO-2",
+      "name": "Festival multi-proveedor · convoy logístico y BuyBox",
+      "status": "PASS",
+      "engine": [
+        {
+          "label": "el Hub mantiene la franquicia de 100 km y la Red Nacional factura desde el km 0",
+          "ok": true,
+          "detail": "Hub Méntrida (Toledo): franquicia=100 facturables=290 | Red Nacional · Bilbao: franquicia=0 facturables=620 | Red Nacional · Sevilla: franquicia=0 facturables=660"
+        },
+        {
+          "label": "kilometraje multiorigen acumulado = 1.570 km facturables",
+          "ok": true,
+          "detail": "acumulado=1570 km"
+        },
+        {
+          "label": "coste de convoy en céntimos enteros = 235.500 (2.355,00 €)",
+          "ok": true,
+          "detail": "travel=235500 céntimos"
+        },
+        {
+          "label": "suplemento de pernocta +120,00 € por base cuando el cierre supera las 03:00",
+          "ok": true,
+          "detail": "pernoctas=36000 céntimos (3 bases)"
+        },
+        {
+          "label": "regla de corte: 50 km + cierre 04:30 ⇒ pernocta; 50 km + cierre 22:00 ⇒ sin pernocta",
+          "ok": true,
+          "detail": "noche=120 € · día=0 €"
+        },
+        {
+          "label": "aforo de festival (1.000 pax) dispara columna Line Array",
+          "ok": true,
+          "detail": "Line Array presente en el rider"
+        },
+        {
+          "label": "limitador por debajo de 75 dB declarado (Ley 37/2003)",
+          "ok": true,
+          "detail": "limitador 75 dB presente"
+        },
+        {
+          "label": "el BuyBox resuelve un proveedor real de sonido para Sevilla",
+          "ok": true,
+          "detail": "id=v-551 nombre=Eventos & Celebraciones Ruiz Hnos"
+        },
+        {
+          "label": "ecuación del festival cuadra al céntimo: partidas + convoy + pernoctas",
+          "ok": true,
+          "detail": "total=1690500 céntimos (16.905,00 €)"
+        }
+      ],
+      "browser": [
+        {
+          "label": "HTTP 200 en /fincas",
+          "ok": true,
+          "detail": "status=200"
+        },
+        {
+          "label": "CLS observado dentro del presupuesto 0,05",
+          "ok": true,
+          "detail": "cls=0"
+        },
+        {
+          "label": "cero desborde horizontal a 375 px",
+          "ok": true,
+          "detail": "scrollWidth=375 innerWidth=375"
+        },
+        {
+          "label": "dock y CTA de WhatsApp conviven sin solape",
+          "ok": true,
+          "detail": "sin CTA de WhatsApp visible en esta ruta (declarado)"
+        },
+        {
+          "label": "la página se hidrata (readyState completo y carrito montado)",
+          "ok": true,
+          "detail": "readyState=complete"
+        }
+      ],
+      "metrics": {
+        "aforoPax": 1000,
+        "bases": 3,
+        "billableKm": 1570,
+        "travelCents": 235500,
+        "hotelCents": 36000,
+        "festivalTotalCents": 1690500,
+        "festivalTotalEur": "16.905,00",
+        "endHour": 4.5,
+        "browser": {
+          "route": "/fincas",
+          "httpStatus": 200,
+          "navMs": 11785,
+          "cls": 0,
+          "lcpMs": 12088,
+          "overflowPx": 0,
+          "fixedSurfaces": 4
+        }
+      },
+      "screenshots": [
+        "D:\\EAR_OS_V2\\EAR_OS_V2\\.antigravity\\evidence\\mobile_stress\\hito2-festival-fincas-375x812.png"
+      ],
+      "notes": [
+        "El convoy se calcula con el MISMO núcleo logístico que cobra el SSOT: no existe una segunda fórmula de kilómetros dentro del arnés."
+      ]
+    },
+    {
+      "id": "HITO-3",
+      "name": "Centralita / Concierge · mariachis de Nochevieja en Barcelona",
+      "status": "PASS",
+      "engine": [
+        {
+          "label": "agrupación de 13 componentes admitida (rango 5 a 20)",
+          "ok": true,
+          "detail": "músicos=13"
+        },
+        {
+          "label": "caché base de agrupación por encima del quinteto canónico = 118.500 céntimos (1.185,00 €)",
+          "ok": true,
+          "detail": "base=118500 céntimos"
+        },
+        {
+          "label": "escalado degresivo por músico adicional = 83.500 céntimos (835,00 €)",
+          "ok": true,
+          "detail": "adicionales=83500 céntimos"
+        },
+        {
+          "label": "los tramos degresivos suman exactamente el total de musicales adicionales",
+          "ok": true,
+          "detail": "tramos=4"
+        },
+        {
+          "label": "rider Line Array facturado a 450,00 € (columna de macro sala)",
+          "ok": true,
+          "detail": "rider=45000 céntimos"
+        },
+        {
+          "label": "desplazamiento a Barcelona: 520 km facturables tras la franquicia del Hub = 780,00 €",
+          "ok": true,
+          "detail": "facturables=520 km · coste=78000 céntimos"
+        },
+        {
+          "label": "pernocta del equipo por cierre a las 04:30 = 120,00 €",
+          "ok": true,
+          "detail": "hotel=12000 céntimos"
+        },
+        {
+          "label": "recargo de temporada pico del 31 de diciembre = 40 % sobre la actuación (988,00 €)",
+          "ok": true,
+          "detail": "recargo=98800 céntimos (40 %)"
+        },
+        {
+          "label": "tarifa de lista antes del cierre = 435.800 céntimos (4.358,00 €)",
+          "ok": true,
+          "detail": "lista=435800 céntimos"
+        },
+        {
+          "label": "presupuesto CERRADO respetado al céntimo: 550.000 céntimos (5.500,00 €)",
+          "ok": true,
+          "detail": "total=550000 · delta=114200"
+        },
+        {
+          "label": "el ajuste al presupuesto cerrado se declara en línea propia (ni se recorta ni se oculta)",
+          "ok": true,
+          "detail": "ajuste=114200 céntimos · avisos=1"
+        },
+        {
+          "label": "identidad contable: cada línea cumple unitario × cantidad = importe",
+          "ok": true,
+          "detail": "10 líneas"
+        },
+        {
+          "label": "la suma de líneas cuadra con el total cobrado",
+          "ok": true,
+          "detail": "suma=550000 total=550000"
+        },
+        {
+          "label": "Split Soberano exacto 440.000 / 55.000 / 55.000 céntimos (Hare-Niemeyer)",
+          "ok": true,
+          "detail": "440000/55000/55000 · HARE_NIEMEYER_INTEGER_CENTS"
+        },
+        {
+          "label": "fianza de 100,00 € y saldo en evento de 5.400,00 €",
+          "ok": true,
+          "detail": "fianza=10000 · saldo=540000"
+        },
+        {
+          "label": "cotización determinista: misma entrada ⇒ misma huella",
+          "ok": true,
+          "detail": "139rt7i1vrocs3"
+        },
+        {
+          "label": "fase 1 (prepare): la fecha del 31-D responde a la consulta de disponibilidad",
+          "ok": true,
+          "detail": "reason=AVAILABLE · storage=FALLBACK_OFFLINE_DISK"
+        },
+        {
+          "label": "fase 2 (commit): bloqueo atómico de la fecha concedido",
+          "ok": true,
+          "detail": "reason=LOCKED · lockId=offline_prod_1795978275428_seurzi1 · storage=FALLBACK_OFFLINE_DISK"
+        },
+        {
+          "label": "idempotencia ACID (INV-08): reintentar con el mismo pago devuelve la MISMA reserva",
+          "ok": true,
+          "detail": "lockId_repetido=offline_prod_1795978275428_seurzi1"
+        },
+        {
+          "label": "rollback del ensayo: la fecha se libera y no queda basura bloqueada",
+          "ok": true,
+          "detail": "reason=UNLOCKED · storage=FALLBACK_OFFLINE_DISK"
+        },
+        {
+          "label": "contrato sellado con SHA-256 y depósito deducido de 100,00 €",
+          "ok": true,
+          "detail": "sha256=69bf7ca4a0d48783 · deducido=100 €"
+        }
+      ],
+      "browser": [
+        {
+          "label": "HTTP 200 en /seating-planner",
+          "ok": true,
+          "detail": "status=200"
+        },
+        {
+          "label": "el planificador de mesas carga con aforo de festival (700 pax)",
+          "ok": true,
+          "detail": "title=\"Planificador de Mesas Pro | Productora EAR\" · readyState=complete"
+        },
+        {
+          "label": "CLS observado dentro del presupuesto 0,05",
+          "ok": true,
+          "detail": "cls=0"
+        },
+        {
+          "label": "cero desborde horizontal a 375 px",
+          "ok": true,
+          "detail": "scrollWidth=375 innerWidth=375"
+        },
+        {
+          "label": "dock y CTA de WhatsApp conviven sin solape",
+          "ok": true,
+          "detail": "sin CTA de WhatsApp visible en esta ruta (declarado)"
+        }
+      ],
+      "metrics": {
+        "format": "agrupacion",
+        "musicians": 13,
+        "lines": 10,
+        "listSubtotalCents": 435800,
+        "listSubtotalEur": "4358,00",
+        "closedTotalCents": 550000,
+        "closedTotalEur": "5500,00",
+        "depositCents": 10000,
+        "balanceCents": 540000,
+        "splitCents": [
+          440000,
+          55000,
+          55000
+        ],
+        "lineupFingerprint": "139rt7i1vrocs3",
+        "dateLock": {
+          "lockId": "offline_prod_1795978275428_seurzi1",
+          "storageMode": "FALLBACK_OFFLINE_DISK",
+          "sessionId": "e2e_stress_mariachi_20261231"
+        },
+        "contractSha256": "69bf7ca4a0d48783821b2fd019d81c7fc9ebfeee100a2582aa05ff1d21c8f76d",
+        "webhook": {
+          "attempted": false,
+          "delivered": false,
+          "mode": "SIMULADO",
+          "detail": "sin N8N_WHATSAPP_WEBHOOK_URL en el entorno: no se finge un envío"
+        },
+        "warnings": [
+          "PRESUPUESTO_CERRADO_POR_ENCIMA_DE_TARIFA: 1142,00 € de alcance extra declarados como línea, no absorbidos."
+        ],
+        "browser": {
+          "route": "/seating-planner?pax=700&aforo=1200",
+          "httpStatus": 200,
+          "navMs": 6514,
+          "cls": 0,
+          "lcpMs": 6580,
+          "longTasks": {
+            "count": 1,
+            "maxMs": 182
+          },
+          "overflowPx": 0,
+          "fixedSurfaces": 3
+        }
+      },
+      "screenshots": [
+        "D:\\EAR_OS_V2\\EAR_OS_V2\\.antigravity\\evidence\\mobile_stress\\hito3-seating-planner-375x812.png"
+      ],
+      "notes": [
+        "webhook n8n/WhatsApp: modo=SIMULADO · entregado=false · sin N8N_WHATSAPP_WEBHOOK_URL en el entorno: no se finge un envío"
+      ]
+    }
+  ],
+  "totals": {
+    "hitos": 3,
+    "passed": 3,
+    "failed": 0,
+    "sinEvidencia": 0,
+    "assertions": 63,
+    "assertionsFailed": 0
+  },
+  "sha256": "fee27fd7cd05399f2ef4a8ea0b52b06f0946f32ebc82fd29dcefb40ecfc438b9"
+}

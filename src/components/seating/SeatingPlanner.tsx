@@ -17,6 +17,9 @@
  *   · SeatingBoard          — lienzo interactivo (drag + snap + sillas).
  *   · SeatToolbar           — rotación, escala, plazas y etiqueta del elemento.
  *   · SeatingGuestPanel     — lista retráctil con etiquetas y RSVP en vivo.
+ *   · RoomSetupPanel        — medidas reales de sala, Ø canónicos de redonda,
+ *                             pasillos de evacuación (< 1,20 m = alerta roja) y
+ *                             dietas/alérgenos por asiento vinculados al RSVP.
  *   · SeatingPrintSheet     — hoja A4 (plano + lista alfabética), sólo al imprimir.
  *
  * Anti-fachada (AF-1): si `localStorage` no está disponible, la UI lo declara y
@@ -63,11 +66,18 @@ import {
   encodePlan,
   readTokenFromHash,
 } from '@/lib/seating/seating-codec';
+import {
+  ROOM_SETTINGS_STORAGE_KEY,
+  applyRoundDiameter,
+  roomDimensionsOf,
+  withRoomDimensions,
+} from '@/lib/seating/seating-room';
 
 import SeatingBoard from './SeatingBoard';
 import SeatingGuestPanel from './SeatingGuestPanel';
 import SeatingHeaderActions from './SeatingHeaderActions';
 import SeatingPrintSheet from './SeatingPrintSheet';
+import RoomSetupPanel from './RoomSetupPanel';
 import SeatToolbar, { type SelectionDescriptor } from './SeatToolbar';
 
 export interface SeatingPlannerProps {
@@ -164,10 +174,31 @@ export default function SeatingPlanner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Medidas de sala: clave PROPIA (`ROOM_SETTINGS_STORAGE_KEY`), no dentro del
+  // token `#plan=`. El códec está sellado con su arnés y no se migra por esto.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(ROOM_SETTINGS_STORAGE_KEY);
+      if (raw === null) return;
+      const parsed: unknown = JSON.parse(raw);
+      if (parsed === null || typeof parsed !== 'object') return;
+      const source = parsed as { readonly widthM?: unknown; readonly lengthM?: unknown };
+      setPlan((current) =>
+        withRoomDimensions(current, {
+          widthM: Number(source.widthM),
+          lengthM: Number(source.lengthM),
+        }),
+      );
+    } catch {
+      // Medidas ilegibles: se mantienen las de partida, sin fingir restauración.
+    }
+  }, []);
+
   // Autoguardado: cada cambio se persiste sin tocar la red.
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, encodePlan(plan));
+      window.localStorage.setItem(ROOM_SETTINGS_STORAGE_KEY, JSON.stringify(roomDimensionsOf(plan)));
       setStorageState('saved');
     } catch {
       setStorageState('unavailable');
@@ -236,6 +267,15 @@ export default function SeatingPlanner({
   );
   const handleRename = useCallback(
     (id: string, label: string) => apply((current) => renameTable(current, id, label)),
+    [apply],
+  );
+  const handleRoomChange = useCallback(
+    (dimensions: { readonly widthM: number; readonly lengthM: number }) =>
+      apply((current) => withRoomDimensions(current, dimensions)),
+    [apply],
+  );
+  const handleRoundDiameter = useCallback(
+    (diameterM: number) => apply((current) => applyRoundDiameter(current, diameterM)),
     [apply],
   );
 
@@ -498,6 +538,13 @@ export default function SeatingPlanner({
             onRename={handleRename}
             onRemove={handleRemoveSelected}
             onDeselect={() => setSelectedId(null)}
+          />
+
+          <RoomSetupPanel
+            plan={plan}
+            onRoomChange={handleRoomChange}
+            onRoundDiameter={handleRoundDiameter}
+            onToggleRsvp={handleToggleRsvp}
           />
         </div>
 
