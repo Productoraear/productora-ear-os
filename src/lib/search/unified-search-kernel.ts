@@ -702,6 +702,15 @@ export const SEARCH_COMMANDS: readonly SearchCommand[] = [
     keywords: ['calculadora', 'presupuesto', 'precio', 'cotizar', 'cotizador', 'kilometros', 'km', 'logistica', 'tarifa'],
   },
   {
+    id: 'cmd-concierge-ia',
+    group: 'CONVERSION',
+    title: 'Maître de Sala · Asistente IA',
+    subtitle: 'Consultoría en directo, disponibilidad y asesoramiento de gala',
+    href: '#open-concierge',
+    badge: 'IA S-Class',
+    keywords: ['maitre', 'concierge', 'asistente', 'ia', 'inteligencia', 'ayuda', 'chat', 'preguntar', 'sala'],
+  },
+  {
     id: 'cmd-bodas',
     group: 'CONVERSION',
     title: 'Bodas S-Class · Túnel nupcial',

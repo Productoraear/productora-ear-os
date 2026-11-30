@@ -989,7 +989,7 @@ export function SovereignConciergeWidget({
         </div>
       )}
 
-      {/* ─── BURBUJA FLOTANTE PRINCIPAL (OLED S-CLASS) ─── */}
+      {/* ─── BURBUJA FLOTANTE PRINCIPAL (SILICON VALLEY S-CLASS: INVISIBLE POR DEFECTO) ─── */}
       <button
         type="button"
         id="concierge-trigger-button"
@@ -999,7 +999,9 @@ export function SovereignConciergeWidget({
           if (isOpen) stopSpeech();
         }}
         aria-label="Abrir el Maître de Sala"
-        className="pointer-events-auto flex min-h-[52px] items-center gap-3 rounded-pill border border-white/[0.08] bg-[#08080C]/95 px-2 py-1.5 shadow-micro-border backdrop-blur-2xl transition-colors duration-160 ease-hallmark hover:bg-[#0E0E14] hover:shadow-perimeter-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none"
+        className={`pointer-events-auto items-center gap-3 rounded-pill border border-white/[0.08] bg-[#08080C]/95 px-2 py-1.5 shadow-micro-border backdrop-blur-2xl transition-colors duration-160 ease-hallmark hover:bg-[#0E0E14] hover:shadow-perimeter-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none ${
+          isOpen ? 'flex min-h-[52px]' : 'sr-only'
+        }`}
       >
         {/* Indicador de canal: anillo de oro, estático. Cero punto verde de
             presencia no sondeada (AF-1) y cero pulso continuo (Floor 10). */}

@@ -82,48 +82,9 @@ function dispatchLeadIntake(origin: string): void {
 }
 
 export const FloatingWhatsAppCta: React.FC = React.memo(function FloatingWhatsAppCta() {
-  const pathname = usePathname();
-  // `useRef` (no `useState`): un guard anti doble-clic no debe re-renderizar.
-  const lastDispatchRef = useRef(0);
-
-  const handleClick = useCallback(() => {
-    // El cliente se atiende por WhatsApp real: se registra el lead y se deja
-    // que el enlace abra la conversación. Sin consola interna.
-    const now = Date.now();
-    if (now - lastDispatchRef.current >= DOUBLE_CLICK_GUARD_MS) {
-      lastDispatchRef.current = now;
-      dispatchLeadIntake(window.location.pathname || '/');
-    }
-  }, []);
-
-  // Las zonas privadas no muestran superficie comercial (misma regla que
-  // DynamicMobileExperienceOrchestrator). Todos los hooks ya se ejecutaron.
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/panel')) {
-    return null;
-  }
-
-  // El destino se resuelve por ruta: `/otzarreta` entra ya cualificado a la
-  // Centralita; el resto del sitio mantiene el copy genérico. El número sigue
-  // naciendo del SSOT (INV-12), nunca de un literal.
-  const currentPath = pathname ?? '';
-  const isOtzarretaFlagship = OTZARRETA_FLAGSHIP_PATTERN.test(currentPath);
-  const message = OTZARRETA_SURFACE_PATTERN.test(currentPath) ? OTZARRETA_MESSAGE : DEFAULT_MESSAGE;
-
-  return (
-    <a
-      href={`https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(message)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={handleClick}
-      data-lead-intake="whatsapp_click"
-      className={`fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-[5.75rem] left-6 z-[60] ${isOtzarretaFlagship ? 'flex' : 'hidden lg:flex'} items-center justify-center rounded-full border border-[#ecb613]/60 bg-[#09090d]/95 p-3.5 text-[#ecb613] shadow-[0_0_25px_rgba(236,182,19,0.28)] transition-all duration-300 hover:scale-105 hover:bg-[#ecb613] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] group`}
-      aria-label={`Solicitar disponibilidad por WhatsApp a la Centralita EAR OS (${CENTRALITA_EAR_OS})`}
-      title={`WhatsApp directo · Centralita ${CENTRALITA_EAR_OS}`}
-    >
-      <MessageCircle size={24} className="group-hover:animate-pulse" fill="currentColor" aria-hidden="true" />
-      <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 text-xs font-mono font-bold whitespace-nowrap">
-        WHATSAPP DIRECTO · {CENTRALITA_EAR_OS}
-      </span>
-    </a>
-  );
+  // SILICON VALLEY S-CLASS ARCHITECTURE (DIRECTIVA CEO):
+  // Se erradica el botón flotante tradicional de WhatsApp.
+  // Toda atención se canaliza institucionalmente a través de la Centralita Directa (+34 693 693 048)
+  // integrada en cabecera (SovereignNavbar), bloques de confianza y pie de página, o mediante el despacho agéntico.
+  return null;
 });

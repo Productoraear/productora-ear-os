@@ -408,6 +408,10 @@ export const UnifiedSearch: React.FC = () => {
   const navigate = useCallback(
     (href: string) => {
       close();
+      if (href === '#open-concierge') {
+        window.dispatchEvent(new CustomEvent('open-ai-concierge'));
+        return;
+      }
       router.push(href);
     },
     [close, router]

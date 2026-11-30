@@ -1,3 +1,26 @@
+# SIGMA://SILICON_VALLEY_CHANNELS/v1
+- **Task ID:** SILICON_VALLEY_CHANNELS_PURGE_AND_COMMAND_PALETTE
+- **Fecha:** 2026-11-30 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *ERRADICACIÓN DE WIDGETS FLOTANTES AMATEUR & ARQUITECTURA TIER-1 SILICON VALLEY*
+- **Ejecutor:** Antigravity (Arquitecto Orquestador) / Cline ("El Obrero")
+- **estado_bloque:** CERTIFICADO_100%_PASS (22/22 Compuertas SV Exit 0 · Typecheck 0 Errores · SSOT Inviolado)
+- **problemas_detectados_y_corregidos:**
+  1. **Erradicación del Botón Flotante Amateur de WhatsApp (`FloatingWhatsAppCta`):**
+     - *Diagnóstico:* Un botón amarillo flotante en la esquina inferior izquierda con enlace directo tradicional a `wa.me/34693693048?text=Hola...` degradaba la estética institucional y no constituía un comportamiento agéntico.
+     - *Corrección:* Se desactivó la presencia del widget flotante (`return null`). La atención se canaliza con dignidad arquitectónica a través de la Centralita Directa oficial (`+34 693 693 048`) en cabecera (SovereignNavbar), insignias de confianza y pie de página.
+  2. **Conversión del Concierge a Patrón Silente Silicon Valley (`SovereignConciergeWidget`):**
+     - *Diagnóstico:* La burbuja flotante fija "Maître de Sala" anclada abajo a la derecha contaminaba el lienzo cinematográfico y competía con la navegación de alta gama.
+     - *Corrección:* El disparador flotante `#concierge-trigger-button` pasa a `sr-only` cuando no está abierto. El Maître de Sala se activa por intención del usuario mediante el Command Palette / UnifiedSearch (`⌘K`) o por eventos explícitos (`open-ai-concierge`), manteniendo el diálogo interactivo S-Class sin burbujas residuales en la vista pública.
+  3. **Integración en Command Palette (`UnifiedSearch`):**
+     - Se añadió el comando canónico `Maître de Sala · Asistente IA` (`#open-concierge`) en la paleta global de comandos, permitiendo invocar la inteligencia del concierge en cualquier momento desde `⌘K` o el botón de búsqueda de la cabecera.
+- **resultados_verificacion:**
+  - `scripts/run_sv_protocol_15_gates.cjs`: 22/22 compuertas en verde (Exit Code 0).
+  - `tsc --noEmit`: 0 errores (Exit Code 0).
+  - `npm run audit:ssot`: Hash referencia intacto (Exit Code 0).
+- **dictamen:** ARQUITECTURA SILICON VALLEY TIER-1 COMPLETADA. LIENZO PÚBLICO 100% LIMPIO DE POPUPS Y WIDGETS FLOTANTES.
+
+---
+
 # SIGMA://FRONTEND_SCLASS_REMEDY/v1
 - **Task ID:** FRONTEND_GLOBAL_COLLISION_AND_ASSETS_REMEDY
 - **Fecha:** 2026-11-30 (CET)
