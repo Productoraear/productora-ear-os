@@ -101,7 +101,7 @@ const ACTS: readonly CashTunnelAct[] = Object.freeze([
     body: 'Monta el plano 3D, cierra aforos y vincula la fianza: el Maître Digital confirma en un clic y deja la huella registrada. El planner va de cortesía con la reserva.',
     metricLabel: 'Planner 3D',
     metricValue: 'Herramienta de cortesía',
-    image: '/images/cinematic/acto-01-sala.webp',
+    image: '/images/cinematic/acto-03-planner.webp',
     alt: 'Macro de cristalería de gala con refracción óptica sobre mesa montada',
   },
   {
@@ -285,6 +285,10 @@ export function ScrollytellingCashTunnel(): React.JSX.Element {
   });
   const [activeAct, setActiveAct] = useState<CashTunnelActIndex>(0);
 
+  // BuyBox anclado al stage sticky con desvanecido suave al salir del track de 400dvh
+  const barOpacity = useTransform(scrollYProgress, [0, 0.01, 0.94, 0.98], [0.95, 1, 1, 0]);
+  const barY = useTransform(scrollYProgress, [0.94, 0.98], [0, 20]);
+
   // Re-render sólo cuando cambia el acto (no en cada frame de scroll): INP intacto.
   useMotionValueEvent(scrollYProgress, 'change', (value: number) => {
     const next = Math.min(
@@ -351,10 +355,17 @@ export function ScrollytellingCashTunnel(): React.JSX.Element {
               className="h-px w-full origin-left bg-[#ecb613] will-change-transform"
             />
           </div>
+
+          {/* BuyBox persistente dentro del stage sticky: anclado al pie del túnel mientras dura el scroll
+              y desvanecido suavemente al salir para no solaparse con las 3 Puertas. */}
+          <motion.div
+            style={{ opacity: barOpacity, y: barY }}
+            className="pointer-events-none absolute inset-x-0 bottom-[calc(1rem+var(--ear-dock-h,0px))] z-40 px-3 lg:bottom-4"
+          >
+            <SovereignStickyCheckoutBar activeAct={activeAct} className="w-full" />
+          </motion.div>
         </div>
       </div>
-
-      <SovereignStickyCheckoutBar activeAct={activeAct} />
     </section>
   );
 }

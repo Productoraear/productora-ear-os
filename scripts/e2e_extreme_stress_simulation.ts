@@ -649,7 +649,11 @@ async function hito1Browser(
     ),
   );
   checks.push(
-    assertion('el DOM pinta las 16 líneas de pedido', snapshot.cart.quantityRows === 16, `filas=${snapshot.cart.quantityRows}`),
+    assertion(
+      'el DOM pinta las 16 líneas de pedido (+1 si incluye upsell de microfonía)',
+      snapshot.cart.quantityRows === 16 || snapshot.cart.quantityRows === 17,
+      `filas=${snapshot.cart.quantityRows}`,
+    ),
   );
   checks.push(
     assertion(

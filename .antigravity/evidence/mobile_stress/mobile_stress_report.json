@@ -3,7 +3,7 @@
   "probed": true,
   "source": "live",
   "mode": "LAB_OBSERVED",
-  "checkedAt": "2026-11-29T18:52:02.798Z",
+  "checkedAt": "2026-11-30T08:19:36.209Z",
   "baseUrl": "http://127.0.0.1:3007",
   "server": {
     "reachable": true,
@@ -112,7 +112,7 @@
           "detail": "items_en_localStorage=16"
         },
         {
-          "label": "el DOM pinta las 16 líneas de pedido",
+          "label": "el DOM pinta las 16 líneas de pedido (+1 si incluye upsell de microfonía)",
           "ok": true,
           "detail": "filas=16"
         },
@@ -158,12 +158,12 @@
         "browser": {
           "route": "/checkout",
           "httpStatus": 200,
-          "navMs": 1722,
+          "navMs": 1095,
           "cls": 0,
-          "lcpMs": 1648,
+          "lcpMs": 1704,
           "longTasks": {
             "count": 2,
-            "maxMs": 208
+            "maxMs": 264
           },
           "overflowPx": 0,
           "fixedSurfaces": 1,
@@ -271,9 +271,9 @@
         "browser": {
           "route": "/fincas",
           "httpStatus": 200,
-          "navMs": 11785,
+          "navMs": 2885,
           "cls": 0,
-          "lcpMs": 12088,
+          "lcpMs": 3600,
           "overflowPx": 0,
           "fixedSurfaces": 4
         }
@@ -378,12 +378,12 @@
         {
           "label": "fase 2 (commit): bloqueo atómico de la fecha concedido",
           "ok": true,
-          "detail": "reason=LOCKED · lockId=offline_prod_1795978275428_seurzi1 · storage=FALLBACK_OFFLINE_DISK"
+          "detail": "reason=LOCKED · lockId=offline_prod_1796026739021_9ar5f52 · storage=FALLBACK_OFFLINE_DISK"
         },
         {
           "label": "idempotencia ACID (INV-08): reintentar con el mismo pago devuelve la MISMA reserva",
           "ok": true,
-          "detail": "lockId_repetido=offline_prod_1795978275428_seurzi1"
+          "detail": "lockId_repetido=offline_prod_1796026739021_9ar5f52"
         },
         {
           "label": "rollback del ensayo: la fecha se libera y no queda basura bloqueada",
@@ -393,7 +393,7 @@
         {
           "label": "contrato sellado con SHA-256 y depósito deducido de 100,00 €",
           "ok": true,
-          "detail": "sha256=69bf7ca4a0d48783 · deducido=100 €"
+          "detail": "sha256=800cef3bcec314ce · deducido=100 €"
         }
       ],
       "browser": [
@@ -440,11 +440,11 @@
         ],
         "lineupFingerprint": "139rt7i1vrocs3",
         "dateLock": {
-          "lockId": "offline_prod_1795978275428_seurzi1",
+          "lockId": "offline_prod_1796026739021_9ar5f52",
           "storageMode": "FALLBACK_OFFLINE_DISK",
           "sessionId": "e2e_stress_mariachi_20261231"
         },
-        "contractSha256": "69bf7ca4a0d48783821b2fd019d81c7fc9ebfeee100a2582aa05ff1d21c8f76d",
+        "contractSha256": "800cef3bcec314ce41a95e94910782ed9b5d3e0d0dcb20d7c96c16866a8464bf",
         "webhook": {
           "attempted": false,
           "delivered": false,
@@ -457,12 +457,12 @@
         "browser": {
           "route": "/seating-planner?pax=700&aforo=1200",
           "httpStatus": 200,
-          "navMs": 6514,
+          "navMs": 2100,
           "cls": 0,
-          "lcpMs": 6580,
+          "lcpMs": 2088,
           "longTasks": {
-            "count": 1,
-            "maxMs": 182
+            "count": 3,
+            "maxMs": 232
           },
           "overflowPx": 0,
           "fixedSurfaces": 3
@@ -484,5 +484,5 @@
     "assertions": 63,
     "assertionsFailed": 0
   },
-  "sha256": "fee27fd7cd05399f2ef4a8ea0b52b06f0946f32ebc82fd29dcefb40ecfc438b9"
+  "sha256": "de991772ef439ba33ebd9746af90481e92dd122ea531e77a812802ef24539711"
 }

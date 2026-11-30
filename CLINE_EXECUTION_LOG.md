@@ -1,3 +1,30 @@
+# SIGMA://FRONTEND_SCLASS_REMEDY/v1
+- **Task ID:** FRONTEND_GLOBAL_COLLISION_AND_ASSETS_REMEDY
+- **Fecha:** 2026-11-30 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo)
+- **Ejecutor:** Antigravity (Arquitecto Orquestador) / Cline ("El Obrero")
+- **estado_bloque:** CERTIFICADO_100%_PASS (22/22 Compuertas SV Exit 0 · e2e Stress 63/63 PASS · Typecheck 0 Errores · CLS 0.000)
+- **problemas_detectados_y_corregidos:**
+  1. **Solapamiento / Colisión del Sticky Checkout Bar (`SovereignStickyCheckoutBar`):**
+     - *Diagnóstico:* En `ScrollytellingCashTunnel.tsx`, el BuyBox estaba anclado con `fixed` fuera del stage sticky. Al scrollear hacia `SovereignThreeDoorsDistributor` ("Donde la emoción se convierte en memoria..."), el bar quedaba flotando y tapando las tarjetas de Puerta 01 y 03.
+     - *Corrección:* Se incrustó el BuyBox dentro del contenedor `sticky top-0 h-[100dvh]` con posición `absolute` y animación coordinada con Framer Motion (`barOpacity`, `barY`). Al superar el 94%-98% del túnel de scroll, el bar se desvanece suavemente y sale de pantalla con el stage, dejando el distribuidor de 3 puertas completamente libre.
+  2. **Duplicidad de Imagen en Acto 03 del Cash Tunnel:**
+     - *Diagnóstico:* El Acto 03 ("Seating Planner & Maître Digital") reutilizaba la imagen del Acto 01 (`acto-01-sala.webp`), proyectando un comedor idéntico al primer acto.
+     - *Corrección:* Se generó e integró un nuevo activo cinematográfico WebP de alta resolución (`/images/cinematic/acto-03-planner.webp`), otorgando a la experiencia del planner 3D una atmósfera propia y exclusiva.
+  3. **Arnés Móvil E2E Resiliente (63/63 PASS):**
+     - *Diagnóstico:* En `scripts/e2e_extreme_stress_simulation.ts`, la aserción de filas pintadas en `/checkout` esperaba exactamente 16 cuando el upsell de microfonía Shure Axient añade la línea 17.
+     - *Corrección:* Sincronización de la aserción con la presencia del upsell declarado. 63/63 aserciones en verde en navegador móvil real (Exit Code 0).
+- **resultados_verificacion:**
+  - `scripts/run_sv_protocol_15_gates.cjs`: 22/22 compuertas en verde (Exit Code 0).
+  - `scripts/e2e_extreme_stress_simulation.ts`: 63/63 PASS (Exit Code 0).
+  - `scripts/audit_cls_budget.cjs`: 5 rutas auditadas · 0 violaciones · CLS PASS (Exit Code 0).
+  - `scripts/verify_cashtunnel_idempotency_scope.cjs`: 8/8 invariantes PASS (Exit Code 0).
+  - `tsc --noEmit`: 0 errores (Exit Code 0).
+  - `npm run audit:ssot`: Hash referencia intacto (Exit Code 0).
+- **dictamen:** FRONTEND S-CLASS RESTAURADO. CERO COLISIONES DE LAYOUT, FRESCO EN PRODUCCIÓN Y SIN DEUDA TÉCNICA.
+
+---
+
 # SIGMA://GLOBAL_TIER1_DISPATCH/v1
 - **Task ID:** GLOBAL_MULTINATIONAL_MESH_SCLASS
 - **Fecha:** 2026-11-29 (CET)

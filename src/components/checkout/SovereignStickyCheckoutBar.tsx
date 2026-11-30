@@ -136,10 +136,12 @@ function createIntentNonce(): string {
 
 export interface SovereignStickyCheckoutBarProps {
   readonly activeAct: CashTunnelActIndex;
+  readonly className?: string;
 }
 
 export function SovereignStickyCheckoutBar({
   activeAct,
+  className,
 }: SovereignStickyCheckoutBarProps): React.JSX.Element {
   const terminal = ACT_TERMINALS[activeAct] ?? ACT_TERMINALS[0];
   const [fecha, setFecha] = useState<string>('');
@@ -209,7 +211,7 @@ export function SovereignStickyCheckoutBar({
   }, [startDeposit, terminal.formato]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+var(--ear-dock-h,0px))] z-50 px-3 lg:bottom-4">
+    <div className={className ?? "pointer-events-none absolute inset-x-0 bottom-[calc(1rem+var(--ear-dock-h,0px))] z-40 px-3 lg:bottom-4"}>
       <div className="pointer-events-auto mx-auto flex w-full max-w-3xl flex-col gap-1 rounded-2xl border border-white/10 bg-[#030305]/95 px-3 py-2.5 shadow-[0_-12px_44px_-14px_rgba(0,0,0,0.92)] backdrop-blur-xl">
         <div className="flex items-center gap-3">
           <div className="hidden min-w-0 flex-1 flex-col sm:flex">
