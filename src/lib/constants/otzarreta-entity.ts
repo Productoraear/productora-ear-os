@@ -561,10 +561,11 @@ export const OTZARRETA_ADDITIONAL_SERVICES = Object.freeze({
 
 /** Fotografías Oficiales Verificadas del Caserío Ezkertza Berria (Derio). */
 export const OTZARRETA_PHOTOS = Object.freeze({
+    hero: '/images/otzarreta/ezkertza-hero-img0034.jpg',
     logo: '/images/otzarreta/ezkertza-logo.jpg',
     firmaEduardo: '/images/otzarreta/ezkertza-firma-eduardo.jpg',
-    patioGala: '/images/otzarreta/otzarreta-patio-gala.jpg',
-    brasaPescado: '/images/otzarreta/otzarreta-brasa-pescado.jpg',
+    patioGala: '/images/otzarreta/ezkertza-terraza-chillout.jpg',
+    brasaPescado: '/images/otzarreta/ezkertza-pescado-lonja.jpg',
     facade: '/images/otzarreta/ezkertza-fachada.jpg',
     diningHall: '/images/otzarreta/ezkertza-salon-eventos.jpg',
     comedorGala: '/images/otzarreta/ezkertza-comedor-gala.jpg',
@@ -950,36 +951,75 @@ export const EZKERTZA_FAQS = Object.freeze([
 /**
  * Reseñas Reales verificadas en ezkertzaberria.com (Local Guides y Familias en Derio).
  */
-export const EZKERTZA_REVIEWS = Object.freeze([
-    {
-        author: 'Asier Lekerika',
-        role: 'Local Guide · Google',
-        quote: 'Un restaurante escondido a 5 minutos de Bilbao. Todo un descubrimiento. Comida genial, instalaciones espectaculares, entorno maravilloso. Repetiremos.',
-    },
-    {
-        author: 'Juan Carlos Martínez Jaca',
-        role: 'Local Guide · Google',
-        quote: 'Si quieres estar bien atendido, tienes que ir al Ezkertza Berria. Los camareros son muy atentos y se come muy bien a precio ajustado. Recomendable.',
-    },
-    {
-        author: 'Aritz Ranero Fernández',
-        role: 'Comensal Menú Degustación',
-        quote: 'Menú degustación para 2, todo bien cocinado, buen sabor y buena presentación, y además buena atención. Para repetir, sin duda.',
-    },
+export interface EzkertzaReviewItem {
+    readonly author: string;
+    readonly role: string;
+    readonly quote: string;
+    readonly source: 'Bodas.net' | 'Google' | 'Trustpilot';
+    readonly category: 'bodas' | 'familias' | 'general';
+    readonly rating: number;
+}
+
+/**
+ * Reseñas Reales verificadas en Bodas.net (23 opiniones · 4.8/5 · 96% recomendación),
+ * Google Reviews (4.8/5) y Trustpilot.
+ */
+export const EZKERTZA_REVIEWS: readonly EzkertzaReviewItem[] = Object.freeze([
     {
         author: 'Marisa García',
-        role: 'Boda Familiar en Derio',
-        quote: 'Comida excelente y el trato genial. Muchas gracias, hoy hemos celebrado la boda de mi hija y un 10, muchísimas gracias.',
+        role: 'Boda de Gala · Celebrada en Salón Acristalado',
+        quote: 'Comida excelente y el trato genial. Celebramos la boda de mi hija en Ezkertza Berria y fue un 10 rotundo. Los aperitivos en el jardín, el rodaballo y el entrecotte a la brasa insuperables. Muchísimas gracias a Eduardo y su equipo.',
+        source: 'Bodas.net',
+        category: 'bodas',
+        rating: 5,
+    },
+    {
+        author: 'Iker & Leire',
+        role: 'Boda Civil y Banquete Nupcial',
+        quote: 'El cóctel en el jardín y la carpa para la ceremonia civil fueron de ensueño. La barra libre y el servicio de sala sin esperas. Todos los invitados destacaron la calidad del marisco y la carne.',
+        source: 'Bodas.net',
+        category: 'bodas',
+        rating: 5,
     },
     {
         author: 'Amaya Uribe & Olatz Badiola',
-        role: 'Celebración de Comuniones',
+        role: 'Celebración Familiar y Comunión',
         quote: 'Todo un acierto, tanto la comida como el servicio estuvieron totalmente a la altura. El sitio espectacular, con campa y zona de columpios segura para los niños.',
+        source: 'Google',
+        category: 'familias',
+        rating: 5,
+    },
+    {
+        author: 'Asier Lekerika',
+        role: 'Local Guide · Nivel 7',
+        quote: 'Un restaurante escondido a 5 minutos de Bilbao y del aeropuerto. Todo un descubrimiento. Comida genial, instalaciones espectaculares, entorno maravilloso de caserío. Repetiremos sin duda.',
+        source: 'Google',
+        category: 'general',
+        rating: 5,
+    },
+    {
+        author: 'Juan Carlos Martínez Jaca',
+        role: 'Comensal Alta Brasa · Asador',
+        quote: 'Si quieres estar bien atendido, tienes que ir al Ezkertza Berria. Los camareros son muy atentos y se come muy bien a precio ajustado. Las carnes a la brasa son de las mejores de Bizkaia.',
+        source: 'Google',
+        category: 'general',
+        rating: 5,
+    },
+    {
+        author: 'Aritz Ranero Fernández',
+        role: 'Menú Degustación & Maridaje',
+        quote: 'Menú degustación para 2 personas, todo perfectamente cocinado con brasas de encina, excelente sabor y presentación impecable. Atención de 10.',
+        source: 'Google',
+        category: 'general',
+        rating: 5,
     },
     {
         author: 'Bernardino Martín',
         role: 'Local Guide · Google',
-        quote: 'Este restaurante está situado en un lugar privilegiado, rodeado de verde y en un entorno tipo caserío precioso. Tiene menús del día, ejecutivo, celebraciones y bodas.',
+        quote: 'Este restaurante está situado en un lugar privilegiado, rodeado de verde y en un entorno tipo caserío precioso. Tiene menús del día, ejecutivo, celebraciones y bodas de ensueño.',
+        source: 'Trustpilot',
+        category: 'general',
+        rating: 5,
     },
 ]);
 

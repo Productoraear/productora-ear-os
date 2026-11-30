@@ -69,6 +69,11 @@ export function MichelinSevenStarMenuExperience({
   const [selectedWeddingIndex, setSelectedWeddingIndex] = useState<number>(0);
   const [selectedDossierIndex, setSelectedDossierIndex] = useState<number>(0);
   const [virtualCartaIndex, setVirtualCartaIndex] = useState<number>(0);
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'bodas' | 'general' | 'familias'>('all');
+
+  const filteredReviews = reviewFilter === 'all'
+    ? EZKERTZA_REVIEWS
+    : EZKERTZA_REVIEWS.filter((r) => r.category === reviewFilter);
 
   const activeWeddingMenu =
     OTZARRETA_WEDDING_MENUS[selectedWeddingIndex] ?? OTZARRETA_WEDDING_MENUS[0];
@@ -83,15 +88,15 @@ export function MichelinSevenStarMenuExperience({
     <section
       id="carta-gastronomica-ezkertza"
       aria-label="Experiencia Integral y Carta Oficial — Restaurante Ezkertza Berria (Derio)"
-      className="mx-auto mt-16 w-full max-w-[1520px] px-4 sm:mt-24 sm:px-6 lg:px-8"
+      className="mx-auto mt-12 w-full max-w-[1520px] px-4 sm:mt-16 sm:px-6 lg:px-8"
     >
-      {/* ── SECCIÓN CLONADA DE EZKERTZABERRIA.COM: EL SABOR DE CASA ──────── */}
+      {/* ── ACTO II · EL SABOR DE CASA & PATRIMONIO DEL CASERÍO (1902) ──────── */}
       <div className="mb-14 rounded-3xl border border-white/[0.08] bg-[#0A0A0E] p-6 sm:p-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>EL SABOR DE CASA · CASERÍO DEL SIGLO XX EN DERIO (BIZKAIA)</span>
+              <span>ACTO II · PATRIMONIO Y RAÍZ DEL CASERÍO (1902) · DERIO (BIZKAIA)</span>
             </div>
             <h2 className="font-syne text-2xl font-black leading-tight text-[#F4F1EA] sm:text-4xl">
               Bienvenidos a Restaurante Ezkertza Berria
@@ -160,21 +165,20 @@ export function MichelinSevenStarMenuExperience({
         </div>
       </div>
 
-      {/* ── ENCABEZADO DE LA CARTA Y DOSSIERS OFICIALES ─────────────────── */}
+      {/* ── ACTO III · GASTRONOMÍA DE CASERÍO VASCO & ALTA BRASA ──────────────── */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
             <UtensilsCrossed className="h-3.5 w-3.5" />
-            <span>GASTRONOMÍA DE CASERÍO VASCO & ALTA BRASA · EDUARDO MARTÍNEZ</span>
+            <span>ACTO III · EL FUEGO, LA PARRILLA & LA MATERIA PRIMA · EDUARDO MARTÍNEZ</span>
           </div>
           <h2 className="font-syne text-2xl font-black leading-tight tracking-display text-[#F4F1EA] sm:text-4xl lg:text-5xl">
-            Carta Oficial y Menús de Ezkertza Berria
+            Alta Brasa y Selección de Pescados & Carnes
           </h2>
           <p className="text-sm leading-relaxed text-[#C9C4B8] sm:text-base">
-            La mejor selección de pescados y mariscos frescos de nuestros mares y pasión por la
-            mejor carne de nuestra tierra a la brasa de carbón de encina. Explora todos nuestros
-            menús de boda, comunión, grupos, degustación, ejecutivo, fin de semana, bodega y carta
-            virtual.
+            Pescados salvajes del Cantábrico a la brasa de carbón de encina y sarmiento, y carnes de
+            nuestra tierra con 45 días de maduración. Cero catering recalentado: directo del fuego al
+            comensal en Derio.
           </p>
         </div>
 
@@ -243,8 +247,23 @@ export function MichelinSevenStarMenuExperience({
         ))}
       </div>
 
+      {/* ── ACTO IV · EL BANQUETE DE GALA & LA CARTA EN CRISTAL LÍQUIDO ─── */}
+      <div className="mt-14 space-y-3">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+          <BookOpen className="h-3.5 w-3.5" />
+          <span>ACTO IV · EL BANQUETE DE GALA & LA CARTA EN CRISTAL LÍQUIDO</span>
+        </div>
+        <h2 className="font-syne text-2xl font-black leading-tight tracking-display text-[#F4F1EA] sm:text-4xl">
+          Carta Oficial y Dossiers de Celebración en Derio
+        </h2>
+        <p className="max-w-3xl text-sm leading-relaxed text-[#C9C4B8]">
+          Explora los 7 menús oficiales de bodas 2026, la carta de gala 2027, nuestra carta tradicional al completo,
+          las cartas virtuales en visor flipbook táctil, comuniones, menús degustación y exclusividad hasta el amanecer.
+        </p>
+      </div>
+
       {/* ── SELECTOR DE EXPERIENCIAS GASTRONÓMICAS (10 TABS COMPLETAS) ─── */}
-      <div className="mt-10 flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
+      <div className="mt-8 flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
         {(
           [
             { id: 'dossier2026', label: 'Dossier Bodas 2026 (7 Menús)', icon: Sparkles },
@@ -854,18 +873,19 @@ export function MichelinSevenStarMenuExperience({
         </div>
       )}
 
-      {/* ── SECCIÓN CLONADA DE EZKERTZABERRIA.COM: INSTALACIONES EN DERIO ─ */}
+      {/* ── ACTO V · ESPACIOS PRIVADOS EN SANTO DOMINGO HIRIBIDEA, 13 (DERIO) ─ */}
       <div className="mt-20 space-y-8">
         <div className="max-w-3xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#ecb613]">
-            SIEMPRE CERCA · UN EMPLAZAMIENTO ÚNICO A 8 MINUTOS DE BILBAO Y 5 DEL AEROPUERTO
-          </span>
-          <h3 className="mt-2 font-syne text-2xl font-black text-[#F4F1EA] sm:text-3xl">
-            Nuestras Instalaciones en Santo Domingo Hiribidea, 13 (Derio)
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+            <MapPin className="h-3.5 w-3.5" />
+            <span>ACTO V · ESPACIOS PRIVADOS EN SANTO DOMINGO HIRIBIDEA, 13 (DERIO)</span>
+          </div>
+          <h3 className="mt-2 font-syne text-2xl font-black text-[#F4F1EA] sm:text-4xl">
+            Nuestras Instalaciones en Derio (Bizkaia)
           </h3>
           <p className="mt-2 text-sm text-[#C9C4B8]">
-            El Restaurante Ezkertza Berria cuenta con unas impresionantes instalaciones en Derio
-            adaptadas para todas las necesidades familiares, corporativas y nupciales.
+            El Restaurante Ezkertza Berria cuenta con unas amplias instalaciones en Derio
+            adaptadas para todas las necesidades familiares, corporativas y banquetes nupciales a 8 minutos de Bilbao y 5 del Aeropuerto.
           </p>
         </div>
 
@@ -897,28 +917,70 @@ export function MichelinSevenStarMenuExperience({
         </div>
       </div>
 
-      {/* ── SECCIÓN CLONADA DE EZKERTZABERRIA.COM: RESEÑAS REALES ─────── */}
+      {/* ── ACTO VI · LA VOZ DE LAS PAREJAS & COMENSALES (CONFIANZA MULTICANAL) ─────── */}
       <div className="mt-20 space-y-8">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-[#ecb613]">
-            EN EZKERTZA BERRIA CUIDAMOS DE LOS TUYOS
-          </span>
-          <h3 className="mt-2 font-syne text-2xl font-black text-[#F4F1EA] sm:text-3xl">
-            Opiniones Verificadas de Nuestros Comensales en Derio
-          </h3>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+              <Star className="h-3.5 w-3.5 fill-[#ecb613]" />
+              <span>ACTO VI · LA VOZ DE LAS PAREJAS & COMENSALES (CONFIANZA MULTICANAL)</span>
+            </div>
+            <h3 className="mt-2 font-syne text-2xl font-black text-[#F4F1EA] sm:text-4xl">
+              Opiniones Verificadas en Bodas.net, Google y Trustpilot
+            </h3>
+            <p className="mt-2 text-sm text-[#C9C4B8]">
+              4.8 / 5 estrellas promedio · 96% de recomendación en Bodas.net (23 opiniones nupciales) y más de 400 opiniones en Google.
+            </p>
+          </div>
+
+          {/* Filtro interactivo por contexto */}
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'all', label: 'Todas las Opiniones' },
+              { id: 'bodas', label: 'Bodas & Parejas (Bodas.net)' },
+              { id: 'familias', label: 'Familias & Comuniones' },
+              { id: 'general', label: 'Comensales & Asador (Google)' },
+            ].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setReviewFilter(f.id as typeof reviewFilter)}
+                className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                  reviewFilter === f.id
+                    ? 'border border-[#ecb613] bg-[#ecb613] text-black shadow-md'
+                    : 'border border-white/10 bg-[#0A0A0E] text-gray-300 hover:border-white/25'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {EZKERTZA_REVIEWS.map((rev) => (
+          {filteredReviews.map((rev) => (
             <div
               key={rev.author}
-              className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-6"
+              className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-6 shadow-elevation-1"
             >
               <div>
-                <div className="flex gap-1 text-[#ecb613]">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-[#ecb613]" />
-                  ))}
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-1 text-[#ecb613]">
+                    {Array.from({ length: rev.rating ?? 5 }).map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-[#ecb613]" />
+                    ))}
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold ${
+                      rev.source === 'Bodas.net'
+                        ? 'border border-rose-500/30 bg-rose-500/10 text-rose-300'
+                        : rev.source === 'Google'
+                        ? 'border border-sky-500/30 bg-sky-500/10 text-sky-300'
+                        : 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                    }`}
+                  >
+                    {rev.source}
+                  </span>
                 </div>
                 <p className="mt-3 text-xs italic leading-relaxed text-[#D6D2C7] sm:text-sm">
                   &ldquo;{rev.quote}&rdquo;
@@ -933,15 +995,16 @@ export function MichelinSevenStarMenuExperience({
         </div>
       </div>
 
-      {/* ── SECCIÓN CLONADA DE EZKERTZABERRIA.COM: PREGUNTAS FRECUENTES Y HORARIOS 7 DÍAS ─ */}
+      {/* ── ACTO VII · CÁMARA CANÓNICA: FAQ OFICIAL Y HORARIOS 7 DÍAS ─ */}
       <div className="mt-20 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-[#ecb613]" />
-            <h3 className="font-syne text-2xl font-black text-[#F4F1EA]">
-              Preguntas Frecuentes (FAQ Oficial Derio)
-            </h3>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+            <HelpCircle className="h-3.5 w-3.5" />
+            <span>ACTO VII · CÁMARA CANÓNICA DE INFORMACIÓN (DERIO)</span>
           </div>
+          <h3 className="font-syne text-2xl font-black text-[#F4F1EA] sm:text-3xl">
+            Preguntas Frecuentes (FAQ Oficial Derio)
+          </h3>
           <div className="space-y-3">
             {EZKERTZA_FAQS.map((faq) => (
               <div

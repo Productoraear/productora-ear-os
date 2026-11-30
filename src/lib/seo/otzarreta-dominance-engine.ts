@@ -787,12 +787,12 @@ const KITCHEN: readonly string[] = Object.freeze([
     'La cocina de Eduardo Martínez une la tradición vasca documentada desde 1902 y 1962 con la parrilla al carbón de encina y sarmiento en Derio.',
     'Lejos del catering recalentado en cubetas, cada chuletón de ganado mayor y cada rodaballo salvaje del Cantábrico pasan de la brasa viva al plato.',
     'El dossier oficial vigente fija una carta cerrada de menús de gala ' +
-        `(${menuName(0)} ${menuPriceLabel(0)} … ${menuName(OTZARRETA_WEDDING_MENUS.length - 1)} ${menuPriceLabel(OTZARRETA_WEDDING_MENUS.length - 1)}) ` +
-        'junto a menús de comunión y de grupo, sin sorpresas al firmar.',
+    `(${menuName(0)} ${menuPriceLabel(0)} … ${menuName(OTZARRETA_WEDDING_MENUS.length - 1)} ${menuPriceLabel(OTZARRETA_WEDDING_MENUS.length - 1)}) ` +
+    'junto a menús de comunión y de grupo, sin sorpresas al firmar.',
     'Cuatro generaciones de oficio respaldan una cocina de cazuela vasca y brasa directa apoyada en bodega seleccionada y servicio de sala propio.',
     'El recinto elabora, emplata y sirve en la misma finca de Derio, asegurando temperatura, punto de brasa y ritmo de mesa en banquetes de hasta 350 pax.',
     `Desde el ${menuName(0)} (${menuPriceLabel(0)}) hasta el ${menuName(OTZARRETA_WEDDING_MENUS.length - 1)} ` +
-        `(${menuPriceLabel(OTZARRETA_WEDDING_MENUS.length - 1)} con txangurro y parrilla al sarmiento), cada partida es pública y trazable.`,
+    `(${menuPriceLabel(OTZARRETA_WEDDING_MENUS.length - 1)} con txangurro y parrilla al sarmiento), cada partida es pública y trazable.`,
     'El tamaño de la carta es limitado y se sirve con barra libre, sesión de DJ y autobús de invitados incluidos según el menú de gala elegido.',
     'La cocina adapta menús identificados en mesa para celíacos, vegetarianos y alergias alimentarias sin perder la calidad del banquete principal.',
     'El comedor acristalado de 50 a 200 comensales y la carpa exterior hasta 350 plazas permiten celebrar con total holgura en cualquier estación.',
@@ -1323,14 +1323,13 @@ function buildLanding(seed: LandingSeed): OtzarretaLanding {
         seed.scope === 'provincial'
             ? `El servicio cubre toda Bizkaia con salida desde ${OTZARRETA_ENTITY.fullAddress}.`
             : seed.municipality.distanceKm === 0
-              ? `La casa está en el propio ${seed.municipality.name}, en ${OTZARRETA_ENTITY.fullAddress}, sin trayecto entre ceremonia y banquete.`
-              : `Desde ${seed.municipality.landmark} hay ${seed.municipality.distanceKm} km por ${seed.municipality.corridor} hasta ${OTZARRETA_ENTITY.fullAddress}.`;
+                ? `La casa está en el propio ${seed.municipality.name}, en ${OTZARRETA_ENTITY.fullAddress}, sin trayecto entre ceremonia y banquete.`
+                : `Desde ${seed.municipality.landmark} hay ${seed.municipality.distanceKm} km por ${seed.municipality.corridor} hasta ${OTZARRETA_ENTITY.fullAddress}.`;
 
-    const description = `${capitalize(seed.keyword)}: ${seed.vertical.promise}. ${
-        seed.scope === 'provincial'
-            ? 'Servicio en toda Bizkaia desde Derio (Txorierri).'
-            : `${seed.municipality.distanceKm} km desde ${seed.municipality.landmark}.`
-    } Depósito ${depositLabel()} deducible.`;
+    const description = `${capitalize(seed.keyword)}: ${seed.vertical.promise}. ${seed.scope === 'provincial'
+        ? 'Servicio en toda Bizkaia desde Derio (Txorierri).'
+        : `${seed.municipality.distanceKm} km desde ${seed.municipality.landmark}.`
+        } Depósito ${depositLabel()} deducible.`;
 
     const uniqueCopy = composeOtzarretaUniqueCopy(context);
     const faqs = buildFaqs(context);
@@ -1370,9 +1369,8 @@ function buildLanding(seed: LandingSeed): OtzarretaLanding {
         title,
         description,
         h1: seed.h1,
-        kicker: `${OTZARRETA_ENTITY.commercialName} · ${
-            seed.scope === 'provincial' ? 'Bizkaia' : seed.municipality.name
-        } · Derio`,
+        kicker: `${OTZARRETA_ENTITY.commercialName} · ${seed.scope === 'provincial' ? 'Bizkaia' : seed.municipality.name
+            } · Derio`,
         keyword: seed.keyword,
         keywords: [
             seed.keyword,

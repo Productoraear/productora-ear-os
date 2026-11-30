@@ -228,11 +228,11 @@ export function matchMarketplaceTop3(
   const filtered = request.preferredCategory === 'all'
     ? uniqueCandidates
     : uniqueCandidates.filter((c) => {
-        if (request.preferredCategory === 'fincas') return c.category.includes('finca') || c.category.includes('espacio');
-        if (request.preferredCategory === 'artistas') return c.category.includes('artist') || c.category.includes('music');
-        if (request.preferredCategory === 'produccion') return c.category.includes('tecnic') || c.category.includes('produc') || c.category.includes('luz');
-        return true;
-      });
+      if (request.preferredCategory === 'fincas') return c.category.includes('finca') || c.category.includes('espacio');
+      if (request.preferredCategory === 'artistas') return c.category.includes('artist') || c.category.includes('music');
+      if (request.preferredCategory === 'produccion') return c.category.includes('tecnic') || c.category.includes('produc') || c.category.includes('luz');
+      return true;
+    });
 
   // Puntuar cada entidad
   const scored = filtered.map((c) => scoreMarketplaceEntity(c, request));
@@ -296,10 +296,10 @@ export function evaluateBilateralMatch(
     reason: isTwoWay
       ? '🔥 It\'s a Match Perfecto: Aforo, acústica < 75 dB, tarifa SSOT y consentimiento bilateral sincronizados con AirCover de Gala activo.'
       : 'Compatibilidad bilateral incompleta: ' +
-        (!capacityMatch ? 'aforo fuera de rango; ' : '') +
-        (!acousticMatch ? 'límite acústico superado; ' : '') +
-        (!budgetMatch ? 'presupuesto insuficiente; ' : '') +
-        (!providerAccepted ? 'pendiente aceptación de sala por proveedor.' : ''),
+      (!capacityMatch ? 'aforo fuera de rango; ' : '') +
+      (!acousticMatch ? 'límite acústico superado; ' : '') +
+      (!budgetMatch ? 'presupuesto insuficiente; ' : '') +
+      (!providerAccepted ? 'pendiente aceptación de sala por proveedor.' : ''),
   };
 }
 
@@ -401,10 +401,10 @@ export function resolveNearest3pProvider(params: Nearest3pProviderQuery): Neares
     resolvedMunicipality?.provinceSlug ??
     (resolvedProvince
       ? resolvedProvince.name
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
       : null);
 
   const destinationCoords =
@@ -664,10 +664,10 @@ export function resolveHybridLogisticsQuote(
       vanLogisticsChargedFromToledo: !isDecoupled,
       ...(isDecoupled
         ? {
-            resolutionTier: localProviderCandidateName
-              ? ('FALLBACK_LABEL' as const)
-              : nearest3p?.resolutionTier,
-          }
+          resolutionTier: localProviderCandidateName
+            ? ('FALLBACK_LABEL' as const)
+            : nearest3p?.resolutionTier,
+        }
         : {}),
     },
     note: isDecoupled
