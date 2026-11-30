@@ -168,7 +168,7 @@ export function refineWithVelocityOracle(input: OracleRefineInput): OracleRefine
 
     pepitaDeOro = `Estimados novios:
 
-Agradecemos vuestra consulta para celebrar vuestra boda en Restaurante Otzarreta (Derio, Bizkaia). 
+Agradecemos vuestra consulta para celebrar vuestra boda en Restaurante Ezkertza Berria (Derio, Bizkaia). 
 
 En el asador seguimos una regla inquebrantable de calidad: solo aceptamos un único evento al día para asegurar la exclusividad absoluta de las instalaciones, la carpa y los jardines para vuestros invitados.
 

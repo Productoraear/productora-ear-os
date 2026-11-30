@@ -76,7 +76,7 @@ const ACTS: readonly CashTunnelAct[] = Object.freeze([
     slug: 'restauracion-fincas',
     eyebrow: 'Acto 01 · Restauración & Fincas Singulares',
     title: 'La mesa se cierra antes de la primera copa.',
-    body: 'Salones acristalados, brasa de encina y menús de temporada 2026 en fincas homologadas (Otzarreta). Bloquea el sábado con la fianza deducible.',
+    body: 'Salones acristalados, brasa de encina y menús de temporada 2026 en fincas homologadas (Ezkertza Berria). Bloquea el sábado con la fianza deducible.',
     metricLabel: 'Depósito Price-Lock',
     metricValue: `${eur(DEPOSITO_STRIPE_EUR)} deducibles`,
     image: '/images/cinematic/acto-01-sala.webp',

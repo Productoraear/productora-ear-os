@@ -30,7 +30,7 @@ const CALENDAR_BLOCK_URL = '/calendario/catering/restaurante-otzarreta?intent=bl
  */
 export const OTZARRETA_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent('Restaurante Otzarreta Ezkertza Berria, Santo Domingo Hiribidea 13, 48160 Derio, Bizkaia');
+  encodeURIComponent('Restaurante Ezkertza Berria, Santo Domingo Hiribidea 13, 48160 Derio, Bizkaia');
 
 export interface ProviderKnowledgeBase {
   slug: string;
@@ -190,7 +190,7 @@ export function resolveOtzarretaQuery(
     return {
       handled: true,
       reply:
-        `En Restaurante Otzarreta la fiesta y el baile están garantizados en nuestro salón acristalado interior (${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales), operando bajo un estricto protocolo de monitorización sonométrica preventiva conforme a la Ley 37/2003 del Ruido (< 75 dB SPL en confort acústico). En exteriores y jardín priorizamos ceremonia civil y cóctel; el baile nocturno se traslada al salón interior para que disfrutéis sin riesgo de interrupciones municipales ni quejas vecinales.`,
+        `En Restaurante Ezkertza Berria la fiesta y el baile están garantizados en nuestro salón acristalado interior (${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales), operando bajo un estricto protocolo de monitorización sonométrica preventiva conforme a la Ley 37/2003 del Ruido (< 75 dB SPL en confort acústico). En exteriores y jardín priorizamos ceremonia civil y cóctel; el baile nocturno se traslada al salón interior para que disfrutéis sin riesgo de interrupciones municipales ni quejas vecinales.`,
       action: {
         type: 'date_picker',
         label: `Bloquear fecha en el calendario (${DEPOSITO_STRIPE_EUR} € deducibles)`,
@@ -215,7 +215,7 @@ export function resolveOtzarretaQuery(
     return {
       handled: true,
       reply:
-        `En Restaurante Otzarreta el suplemento por menú especial es de 0,00 €. Adaptamos el banquete completo con protocolo estricto de cocina limpia sin gluten para celíacos, alternativas gastronómicas para veganos/vegetarianos y menú infantil específico, al mismo precio cerrado del menú contratado y sin sobrecostes. Podéis gestionar cada caso directamente en el Seating Planner digital de vuestra boda.`,
+        `En Restaurante Ezkertza Berria el suplemento por menú especial es de 0,00 €. Adaptamos el banquete completo con protocolo estricto de cocina limpia sin gluten para celíacos, alternativas gastronómicas para veganos/vegetarianos y menú infantil específico, al mismo precio cerrado del menú contratado y sin sobrecostes. Podéis gestionar cada caso directamente en el Seating Planner digital de vuestra boda.`,
       action: {
         type: 'dossier',
         label: 'Ver garantías de cocina y alérgenos en el Dossier',
@@ -387,7 +387,7 @@ export function resolveOtzarretaQuery(
     return {
       handled: true,
       reply:
-        `Restaurante Otzarreta opera bajo la más estricta legalidad tributaria y contractual. Toda contratación cuenta con presupuesto formal, contrato digital con validez jurídica y factura oficial desglosada con su IVA correspondiente (10% en banquete). Es la única garantía de que vuestro evento está blindado con seguro de responsabilidad civil y trazabilidad bancaria completa.`,
+        `Restaurante Ezkertza Berria opera bajo la más estricta legalidad tributaria y contractual. Toda contratación cuenta con presupuesto formal, contrato digital con validez jurídica y factura oficial desglosada con su IVA correspondiente (10% en banquete). Es la única garantía de que vuestro evento está blindado con seguro de responsabilidad civil y trazabilidad bancaria completa.`,
       action: {
         type: 'whatsapp',
         label: `Consultar con Dirección (${CENTRALITA_EAR_OS})`,

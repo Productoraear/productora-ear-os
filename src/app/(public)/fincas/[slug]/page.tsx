@@ -197,11 +197,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (OTZARRETA_ALIASES.has(slugLower)) {
     const asin = resolveEntityAsin('finca', 'otzarreta');
     return {
-      title: 'Restaurante Otzarreta | Bodas, Asador & Banquetes en Derio (Bizkaia)',
+      title: 'Restaurante Ezkertza Berria | Bodas, Asador & Banquetes en Derio (Bizkaia)',
       description: 'Caserío tradicional vasco para banquetes de boda exclusivos en Derio (Bizkaia).',
       other: {
         'ear:asin': asin,
-        'ear:entity-name': 'Restaurante Otzarreta',
+        'ear:entity-name': 'Restaurante Ezkertza Berria',
         'ear:category': 'Fincas',
       },
     };

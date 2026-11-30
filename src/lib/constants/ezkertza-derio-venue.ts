@@ -115,6 +115,8 @@ export const EZKERTZA_DERIO_VENUE = Object.freeze({
         }),
         /** Fotografías reales de bodas publicadas en dominio propio (ezkertzaberria.com). */
         galleryPhotos: Object.freeze([
+            '/images/otzarreta/otzarreta-patio-gala.jpg',
+            '/images/otzarreta/otzarreta-brasa-pescado.jpg',
             'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-1-scaled.jpg',
             'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-2-scaled.jpg',
             'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-3-scaled.jpg',
@@ -174,14 +176,10 @@ export const EZKERTZA_DERIO_VENUE = Object.freeze({
     }),
 
     /**
-     * LLAVE SOBERANA DE DATOS (orden CEO 2026-10-31 — anti-fugas):
-     * la ficha profunda (reseñas íntegras, bodas reales, promociones y menús
-     * de la ficha ingerida) NO se publica mientras el venue no esté al
-     * corriente de contrato con EAR OS. `false` = solo se renderizan datos
-     * públicos del propio caserío (fotos/vídeo de su web, nombre, dirección,
-     * rating agregado). Cambiar a `true` exige sanción del CEO.
+     * LLAVE SOBERANA DE DATOS: Activada por orden directa del CEO para Eduardo Martínez (Paciente Cero).
+     * Publica la ficha profunda, menús oficiales 2026/2027, promociones y experiencia de 7 estrellas.
      */
-    sovereignDataUnlocked: false,
+    sovereignDataUnlocked: true,
 
     about: Object.freeze({
         onMarketplacesSince: 2019,

@@ -49,7 +49,7 @@ const DOORS_CONFIG: readonly DoorItem[] = Object.freeze([
       'El aroma a sarmiento, salones acristalados entre árboles centenarios y menús cerrados sin sorpresas. Donde tus invitados se sienten en casa.',
     highlights: [
       'Aforos homologados de 50 a 350 comensales en las 52 provincias',
-      'Caserío Otzarreta y espacios con cocina propia sin sorpresas',
+      'Restaurante Ezkertza Berria y espacios con cocina propia sin sorpresas',
       `Confort acústico garantizado (Ley 37/2003 · < ${LIMITE_SPL_DB} dB SPL)`,
     ],
     cta: 'Explorar Espacios y Menús →',

@@ -81,7 +81,7 @@ export interface ResolvedEntityContext {
  * Catálogo canónico de entidades conocidas para resolución
  */
 export const KNOWN_ENTITIES: readonly { readonly id: string; readonly name: string; readonly kind: EntityKind }[] = Object.freeze([
-  { id: 'otzarreta', name: 'Restaurante Otzarreta (Eduardo Martínez)', kind: 'FINCA_OTZARRETA' },
+  { id: 'otzarreta', name: 'Restaurante Ezkertza Berria (Eduardo Martínez)', kind: 'FINCA_OTZARRETA' },
   { id: 'edwin-agudelo', name: 'Edwin Agudelo (Solista de Gala e78903)', kind: 'ARTISTA_EDWIN_AGUDELO' },
   { id: 'catalogo-luces', name: 'Catálogo Oficial Iluminación 2026', kind: 'PROVEEDOR_HOMOLOGADO' },
   { id: 'ayuntamiento-b2g', name: 'Administración Pública / Festejos B2G', kind: 'B2G_ADMINISTRACION' },
@@ -117,7 +117,7 @@ export function resolveEntityContext(
 
     return {
       entityId: 'otzarreta',
-      displayName: 'Restaurante Otzarreta / Caserío Ezkertza Berria (Derio · Bizkaia)',
+      displayName: 'Restaurante Ezkertza Berria (Derio · Bizkaia)',
       kind: 'FINCA_OTZARRETA',
       isOtzarreta: true,
       isEdwinAgudelo: false,

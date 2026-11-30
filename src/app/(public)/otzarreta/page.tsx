@@ -58,7 +58,7 @@ const OTZARRETA_MENU_RANGE_LABEL = `${OTZARRETA_WEDDING_MENUS[0]?.priceEur ?? 0}
 const OTZARRETA_ASIN = resolveEntityAsin('finca', 'otzarreta');
 
 export const metadata: Metadata = {
-  title: 'Restaurante Otzarreta · Bodas y Banquetes | EAR OS',
+  title: 'Restaurante Ezkertza Berria · Bodas, Asador y Banquetes | EAR OS',
   description:
     `Banquetes nupciales exclusivos para hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales en caserío tradicional con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas. ${OTZARRETA_WEDDING_MENUS_CLAIM}.`,
   alternates: {
@@ -66,11 +66,11 @@ export const metadata: Metadata = {
   },
   other: {
     'ear:asin': OTZARRETA_ASIN,
-    'ear:entity-name': 'Restaurante Otzarreta',
+    'ear:entity-name': 'Restaurante Ezkertza Berria',
     'ear:category': 'Fincas',
   },
   openGraph: {
-    title: 'Restaurante Otzarreta | Bodas, Asador & Banquetes de Gala en Derio',
+    title: 'Restaurante Ezkertza Berria | Bodas, Asador & Banquetes de Gala en Derio',
     description:
       `Caserío vasco con capacidad para ${OTZARRETA_SEATING_PRESET.totalPax} comensales, parking privado de más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas, jardines y alta parrilla al carbón. ${OTZARRETA_WEDDING_MENUS_CLAIM}.`,
     url: 'https://productoraear.com/otzarreta',
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
         url: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/05/Fachada-Principal-1.jpg',
         width: 1200,
         height: 630,
-        alt: 'Restaurante Otzarreta · Fachada Principal del Caserío en Derio'
+        alt: 'Restaurante Ezkertza Berria · Fachada Principal del Caserío en Derio'
       }
     ]
   }
@@ -101,14 +101,11 @@ export default async function OtzarretaFlagshipPage({
       {
         '@type': ['Restaurant', 'EventVenue'],
         '@id': 'https://productoraear.com/otzarreta#venue',
-        name: 'Restaurante Otzarreta',
-        alternateName: 'Restaurante Otzarreta Derio',
+        name: 'Restaurante Ezkertza Berria',
+        alternateName: 'Caserío Jatetxea Ezkertza Berria',
         description:
           `Caserío tradicional vasco para banquetes de boda y eventos corporativos para hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales con parrilla al carbón de Eduardo Martínez.`,
         url: 'https://productoraear.com/otzarreta',
-        // PEAJE SOBERANO: la lÃ­nea del recinto NO viaja en el JSON-LD. El
-        // saneador (`sanitizeSchemaContact`) inyecta el punto de contacto de la
-        // ConserjerÃ­a EAR OS en el render.
         servesCuisine: ['Basque', 'Parrilla', 'Traditional Spanish', 'Seafood', 'Asador'],
         priceRange: '€€€',
         address: {
@@ -148,7 +145,7 @@ export default async function OtzarretaFlagshipPage({
           {
             '@type': 'ListItem',
             position: 3,
-            name: 'Restaurante Otzarreta',
+            name: 'Restaurante Ezkertza Berria',
             item: 'https://productoraear.com/otzarreta',
           },
         ]
@@ -157,7 +154,7 @@ export default async function OtzarretaFlagshipPage({
   };
 
   const whatsappConciergeUrl = buildDemandWhatsappUrl({
-    entityName: 'Restaurante Otzarreta',
+    entityName: 'Restaurante Ezkertza Berria',
     intent: 'disponibilidad',
     detail: 'boda o banquete',
     asin: OTZARRETA_ASIN,
@@ -178,7 +175,7 @@ export default async function OtzarretaFlagshipPage({
   return (
     <main
       data-ear-asin={OTZARRETA_ASIN}
-      data-ear-entity-name="Restaurante Otzarreta"
+      data-ear-entity-name="Restaurante Ezkertza Berria"
       data-ear-category="Fincas"
       className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#030305] px-0 pt-24 pb-32 text-white selection:bg-[#ecb613] selection:text-black sm:pt-28 sm:pb-16"
     >
@@ -200,8 +197,8 @@ export default async function OtzarretaFlagshipPage({
 
           {/* Fotografía a sangre. `fetchPriority` alto porque es el LCP. */}
           <img
-            src={OTZARRETA_ENTITY.scrapedAssets.facade}
-            alt="Fachada del caserío Restaurante Otzarreta en Derio (Bizkaia)"
+            src="/images/otzarreta/otzarreta-patio-gala.jpg"
+            alt="Fachada y jardines del caserío Restaurante Ezkertza Berria en Derio (Bizkaia)"
             className="h-[clamp(380px,58svh,600px)] w-full object-cover"
             fetchPriority="high"
             decoding="async"
@@ -224,9 +221,9 @@ export default async function OtzarretaFlagshipPage({
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-10 lg:p-14">
             <div className="max-w-3xl min-w-0 space-y-4 sm:space-y-6">
               <h1 className="font-syne text-[clamp(1.6rem,8.2vw,4.25rem)] font-black leading-[1.06] tracking-display-tight text-[#F4F1EA] [overflow-wrap:break-word] [min-width:0]">
-                Asador Tradicional Otzarreta
+                Restaurante Ezkertza Berria
                 <span className="mt-1 block text-[clamp(0.9375rem,4vw,1.375rem)] font-medium leading-snug tracking-normal text-[#C9C4B8]">
-                  Derio, Bizkaia desde 1902
+                  Caserío y Asador Tradicional Vasco · Santo Domingo Hiribidea, 13 (Derio, Bizkaia)
                 </span>
               </h1>
 
@@ -363,7 +360,7 @@ export default async function OtzarretaFlagshipPage({
                   <div className="flex items-start gap-3">
                     <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
                     <div className="min-w-0">
-                      <strong className="text-white">Anuncios de tu competencia en tu perfil:</strong> Cuando una novia entra a ver Restaurante Otzarreta, la plataforma le recomienda fincas rivales en el lateral.
+                      <strong className="text-white">Anuncios de tu competencia en tu perfil:</strong> Cuando una novia entra a ver Restaurante Ezkertza Berria, la plataforma le recomienda fincas rivales en el lateral.
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -698,7 +695,7 @@ export default async function OtzarretaFlagshipPage({
 
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
             Sin cuotas abusivas ni riesgos. El depósito de garantía de <strong>{DEPOSITO_STRIPE_EUR} €</strong> sella la
-            exclusividad de la fecha en el calendario oficial de Eduardo Martínez (Restaurante Otzarreta · Derio) y se descuenta al 100% de la liquidación final
+            exclusividad de la fecha en el calendario oficial de Eduardo Martínez (Restaurante Ezkertza Berria · Derio) y se descuenta al 100% de la liquidación final
             del banquete.
           </p>
 
@@ -713,7 +710,7 @@ export default async function OtzarretaFlagshipPage({
 
             <SovereignWhatsAppButton
               url={whatsappConciergeUrl}
-              providerName="Restaurante Otzarreta"
+              providerName="Restaurante Ezkertza Berria"
               category="Finca y Banquetes"
               className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-4 text-center text-sm font-bold text-black shadow-lg transition-all hover:brightness-110 sm:w-auto sm:px-6"
             >
@@ -735,10 +732,10 @@ export default async function OtzarretaFlagshipPage({
       <footer className="mx-auto w-full max-w-7xl border-t border-white/10 px-4 pt-10 text-xs text-gray-400 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="min-w-0">
-            <div className="font-bold text-white text-sm mb-1">Restaurante Otzarreta</div>
+            <div className="font-bold text-white text-sm mb-1">Restaurante Ezkertza Berria</div>
             <p>{OTZARRETA_ENTITY.affiliatedVenues[0].address}</p>
             <p className="mt-2 leading-relaxed text-gray-500">
-              {supplierContactWithheldNotice('Restaurante Otzarreta')}
+              {supplierContactWithheldNotice('Restaurante Ezkertza Berria')}
             </p>
           </div>
 
@@ -751,10 +748,10 @@ export default async function OtzarretaFlagshipPage({
           </div>
 
           <div className="min-w-0 text-left md:text-right">
-            <div className="font-bold text-white text-sm mb-1">Restaurante Otzarreta · Derio</div>
+            <div className="font-bold text-white text-sm mb-1">Restaurante Ezkertza Berria · Derio</div>
             <p>Bizkaia / Txorierri · Asador & Finca de Banquetes</p>
             <p className="mt-1">{OTZARRETA_WEDDING_MENUS_CLAIM}</p>
-            <p>© {new Date().getFullYear()} Restaurante Otzarreta & Productora EAR</p>
+            <p>© {new Date().getFullYear()} Restaurante Ezkertza Berria & Productora EAR</p>
           </div>
         </div>
       </footer>

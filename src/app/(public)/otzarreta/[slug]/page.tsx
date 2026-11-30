@@ -99,7 +99,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             url: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/05/Fachada-Principal-1.jpg',
             width: 1200,
             height: 630,
-            alt: `${clusterLanding.h1} · Restaurante Otzarreta (Derio)`
+            alt: `${clusterLanding.h1} · Restaurante Ezkertza Berria (Derio)`
           }
         ]
       }
@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!landing) {
     return {
-      title: 'Restaurante Otzarreta · Derio (Bizkaia)',
+      title: 'Restaurante Ezkertza Berria · Derio (Bizkaia)',
       description:
         'Cocina de cazuela vasca y parrilla al carbón de Eduardo Martínez en Derio (Bizkaia).'
     };
@@ -135,7 +135,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/05/Fachada-Principal-1.jpg',
           width: 1200,
           height: 630,
-          alt: `${landing.h1} · Restaurante Otzarreta (Derio)`
+          alt: `${landing.h1} · Restaurante Ezkertza Berria (Derio)`
         }
       ]
     }
@@ -159,7 +159,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
   // Si corresponde al Clúster Transaccional de 126 Landings de Bizkaia / Txorierri
   if (clusterLanding) {
     const whatsappUrl = buildDemandWhatsappUrl({
-      entityName: 'Restaurante Otzarreta (Derio)',
+      entityName: 'Restaurante Ezkertza Berria (Derio)',
       intent: 'disponibilidad',
       detail: clusterLanding.h1
     });
@@ -168,7 +168,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
       {
         '@context': 'https://schema.org',
         '@type': 'Restaurant',
-        name: `Restaurante Otzarreta (${clusterLanding.municipalityName})`,
+        name: `Restaurante Ezkertza Berria (${clusterLanding.municipalityName})`,
         description: clusterLanding.description,
         telephone: SOVEREIGN_DEMAND_CHANNEL.telDisplay,
         address: {
@@ -206,7 +206,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
             </Link>
             <span>/</span>
             <Link href="/otzarreta" className="hover:text-white transition-colors">
-              Restaurante Otzarreta
+              Restaurante Ezkertza Berria
             </Link>
             <span>/</span>
             <span className="text-[#ecb613]">{clusterLanding.municipalityName}</span>
@@ -222,7 +222,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight font-sans leading-[1.1]">
               {clusterLanding.h1}
               <span className="block text-xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613] font-serif italic font-normal mt-2">
-                Restaurante Otzarreta · Eduardo Martínez (Derio)
+                Restaurante Ezkertza Berria · Eduardo Martínez (Derio)
               </span>
             </h1>
 
@@ -240,7 +240,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
               </a>
               <SovereignWhatsAppButton
                 url={whatsappUrl}
-                providerName="Restaurante Otzarreta"
+                providerName="Restaurante Ezkertza Berria"
                 category="Finca y Banquetes"
                 className="px-6 py-3.5 rounded-xl bg-[#25D366] text-black font-bold text-sm hover:brightness-110 transition-all flex items-center gap-2 shadow-lg"
               >
@@ -321,7 +321,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
               Dirección gastronómica y maestría de brasas por Eduardo Martínez. Capacidad técnica de 50 a 200 en salón acristalado y hasta 350 comensales en carpa de jardines botánicos. Centralita de demanda y coordinación operativa gestionada por Productora EAR.
             </p>
             <p className="text-[10px] text-gray-500 font-mono break-all">
-              Entidad verificada · Restaurante Otzarreta (Derio, Bizkaia) · Centralita Soberana:{' '}
+              Entidad verificada · Restaurante Ezkertza Berria (Derio, Bizkaia) · Centralita Soberana:{' '}
               {SOVEREIGN_DEMAND_CHANNEL.telDisplay}
             </p>
           </div>
@@ -336,7 +336,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
   }
 
   const whatsappUrl = buildDemandWhatsappUrl({
-    entityName: 'Restaurante Otzarreta',
+    entityName: 'Restaurante Ezkertza Berria',
     intent: 'disponibilidad',
     detail: landing.h1
   });
@@ -364,7 +364,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
           </Link>
           <span>/</span>
           <Link href="/otzarreta" className="hover:text-white transition-colors">
-            Restaurante Otzarreta
+            Restaurante Ezkertza Berria
           </Link>
           <span>/</span>
           <span className="text-[#ecb613]">{landing.municipalityName}</span>
@@ -380,7 +380,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight font-sans leading-[1.1]">
             {landing.h1}
             <span className="block text-xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613] font-serif italic font-normal mt-2">
-              Restaurante Otzarreta · Eduardo Martínez
+              Restaurante Ezkertza Berria · Eduardo Martínez
             </span>
           </h1>
 
@@ -399,7 +399,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
             </a>
             <SovereignWhatsAppButton
               url={whatsappUrl}
-              providerName="Restaurante Otzarreta"
+              providerName="Restaurante Ezkertza Berria"
               category="Finca y Banquetes"
               className="px-6 py-3.5 rounded-xl bg-[#25D366] text-black font-bold text-sm hover:brightness-110 transition-all flex items-center gap-2 shadow-lg"
             >
@@ -419,7 +419,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
             </div>
             <div className="flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" />
-              <span>Restaurante Otzarreta · Derio</span>
+              <span>Restaurante Ezkertza Berria · Derio</span>
             </div>
           </div>
         </div>
@@ -509,12 +509,12 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
             </div>
           </dl>
           <p className="text-[10px] text-gray-500 font-mono break-all">
-            Entidad verificada · Restaurante Otzarreta (Derio, Bizkaia) · línea de la casa{' '}
+            Entidad verificada · Restaurante Ezkertza Berria (Derio, Bizkaia) · línea de la casa{' '}
             {supplierLineMask(landing.phone)} (protegida) · canal único:{' '}
             {SOVEREIGN_DEMAND_CHANNEL.telDisplay} · fuente: ezkertzaberria.com
           </p>
           <p className="text-[10px] text-gray-500 leading-relaxed">
-            {supplierContactWithheldNotice('Restaurante Otzarreta')}
+            {supplierContactWithheldNotice('Restaurante Ezkertza Berria')}
           </p>
         </div>
 
@@ -522,7 +522,7 @@ export default async function OtzarretaDynamicLandingPage({ params }: Props): Pr
         {landing.related.length > 0 && (
           <div className="space-y-4 pt-6 border-t border-white/10">
             <div className="text-xs font-mono text-gray-400 uppercase tracking-wider">
-              Otras Opciones en el Clúster de Restaurante Otzarreta en Bizkaia:
+              Otras Opciones en el Clúster de Restaurante Ezkertza Berria en Bizkaia:
             </div>
             <div className="flex flex-wrap gap-3">
               {landing.related.map((rel, idx) => (

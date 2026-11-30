@@ -8,7 +8,7 @@
  * 
  *   Score = (ProximidadKm * 0.4) + (FiabilidadTecnica * 0.3) + (RespetoTarifasSSOT * 0.3)
  * 
- * 1. Entidades Ancla 1P (Edwin Agudelo e78903 y Restaurante Otzarreta):
+ * 1. Entidades Ancla 1P (Edwin Agudelo e78903 y Restaurante Ezkertza Berria):
  *    Fijan el estándar de oro (Benchmark Score 1.0) para sus categorías sin
  *    canibalizar al catálogo 3P.
  * 2. Triaje en 3 pasos: (Dónde/Cuándo) → (Aforo/Estilo) → (Presupuesto).
@@ -76,7 +76,7 @@ export const ANCHOR_1P_BENCHMARKS: CandidateMarketplaceEntity[] = [
   {
     id: 'otzarreta',
     slug: 'otzarreta',
-    name: 'Restaurante Otzarreta (Eduardo Martínez)',
+    name: 'Restaurante Ezkertza Berria (Eduardo Martínez)',
     category: 'fincas',
     province: 'Bizkaia',
     basePriceEur: 145,

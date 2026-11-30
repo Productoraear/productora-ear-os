@@ -143,7 +143,7 @@ export const JOURNEYS: Readonly<Record<DoorId, JourneyContent>> = Object.freeze(
         ctas: {
           COLD: { label: 'Ver menús', href: '/otzarreta' },
           WARM: { label: 'Calcular mi presupuesto', href: '/presupuesto' },
-          HOT: { label: 'Reservar menú y fecha', href: 'WA:Hola, quiero reservar fecha y menú en Restaurante Otzarreta.' },
+          HOT: { label: 'Reservar menú y fecha', href: 'WA:Hola, quiero reservar fecha y menú en Restaurante Ezkertza Berria.' },
         },
       },
       {

@@ -1316,8 +1316,8 @@ function buildLanding(seed: LandingSeed): OtzarretaLanding {
     const path = `/otzarreta/${seed.slug}`;
     const title =
         seed.kind === 'geo'
-            ? `${seed.vertical.label} en ${seed.municipality.name} | Restaurante Otzarreta`
-            : `${capitalize(seed.keyword)} | Restaurante Otzarreta`;
+            ? `${seed.vertical.label} en ${seed.municipality.name} | Restaurante Ezkertza Berria`
+            : `${capitalize(seed.keyword)} | Restaurante Ezkertza Berria`;
 
     const distanceText =
         seed.scope === 'provincial'
