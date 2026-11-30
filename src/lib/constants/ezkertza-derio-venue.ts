@@ -113,22 +113,28 @@ export const EZKERTZA_DERIO_VENUE = Object.freeze({
             provider: 'vimeo',
             videoId: '606467438',
         }),
-        /** Fotografías reales de bodas publicadas en dominio propio (ezkertzaberria.com). */
+        /** Fotografías reales de bodas e instalaciones publicadas en dominio propio (ezkertzaberria.com).
+         *  CERO páginas de PDF de bodas como imágenes en la galería fotográfica (solo fotos reales del caserío en Derio).
+         */
         galleryPhotos: Object.freeze([
+            '/images/otzarreta/ezkertza-fachada.jpg',
             '/images/otzarreta/otzarreta-patio-gala.jpg',
             '/images/otzarreta/otzarreta-brasa-pescado.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-1-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-2-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-3-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-4-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-5-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-6-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-7-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-8-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2023/03/2023BODAS-WEB-9-scaled.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2021/06/24-Bodas-civiles.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2021/06/novios-1022x1536.jpg',
-            'https://www.ezkertzaberria.com/wp-content/uploads/2021/09/comedor.jpg',
+            '/images/otzarreta/ezkertza-comedor-gala.jpg',
+            '/images/otzarreta/ezkertza-mesa-imperial.jpg',
+            '/images/otzarreta/ezkertza-terraza-chillout.jpg',
+            '/images/otzarreta/ezkertza-jardines.jpg',
+            '/images/otzarreta/ezkertza-boda-civil.jpg',
+            '/images/otzarreta/ezkertza-ceremonia-jardin.jpg',
+            '/images/otzarreta/ezkertza-novios.jpg',
+            '/images/otzarreta/ezkertza-salon-eventos.jpg',
+            '/images/otzarreta/ezkertza-pescado-lonja.jpg',
+            '/images/otzarreta/ezkertza-carne-brasa.jpg',
+            '/images/otzarreta/ezkertza-degustacion-plato.jpg',
+            '/images/otzarreta/ezkertza-bodega-vino.jpg',
+            '/images/otzarreta/ezkertza-columpios-infantil.jpg',
+            '/images/otzarreta/ezkertza-accesibilidad.jpg',
+            '/images/otzarreta/ezkertza-foto-historica.jpg',
             // ── Segunda pasada de vampirización (2026-10-31) desde ezkertza_assets.json ──
             // Doctrina CEO: hasta el último bit EXCEPTO marcas de agua y URL que
             // apunten al origen (logos). Se excluyen: LOGO-EZKERTZA (×2), cartas

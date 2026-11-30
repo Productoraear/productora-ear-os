@@ -15,6 +15,15 @@ import {
   OTZARRETA_SEATING_PRESET,
   OTZARRETA_WEDDING_MENUS,
   OTZARRETA_WEDDING_MENUS_CLAIM,
+  OTZARRETA_VEGAN_MENU,
+  OTZARRETA_COMMUNION_MENUS,
+  OTZARRETA_GROUP_MENUS,
+  EZKERTZA_A_LA_CARTA_SECTIONS,
+  EZKERTZA_WINE_CELLAR,
+  EZKERTZA_DAILY_AND_SPECIAL_MENUS,
+  EZKERTZA_COMMUNION_EXTRAS_AND_RULES,
+  EZKERTZA_OPENING_HOURS,
+  EZKERTZA_FAQS,
   formatOtzarretaMenuPrice,
 } from '@/lib/constants/otzarreta-entity';
 
@@ -208,17 +217,216 @@ export function resolveOtzarretaQuery(
     q.includes('alérgeno') ||
     q.includes('gluten') ||
     q.includes('vegano') ||
+    q.includes('vegana') ||
+    q.includes('vegetariano') ||
     q.includes('suplemento') ||
     q.includes('recargo') ||
     q.includes('especial')
   ) {
+    const veganCourses = OTZARRETA_VEGAN_MENU.courses.join(' · ');
     return {
       handled: true,
       reply:
-        `En Restaurante Ezkertza Berria el suplemento por menú especial es de 0,00 €. Adaptamos el banquete completo con protocolo estricto de cocina limpia sin gluten para celíacos, alternativas gastronómicas para veganos/vegetarianos y menú infantil específico, al mismo precio cerrado del menú contratado y sin sobrecostes. Podéis gestionar cada caso directamente en el Seating Planner digital de vuestra boda.`,
+        `En Restaurante Ezkertza Berria (Derio) el suplemento por adaptación de alérgenos es de 0,00 €. Contamos con protocolo de cocina limpia sin gluten (pan sin gluten 2,50 € en carta y postres adaptados) y nuestro ${OTZARRETA_VEGAN_MENU.name} de 8 pases (${veganCourses}). Recomendamos avisar con antelación o indicarlo en el Seating Planner digital.`,
       action: {
         type: 'dossier',
-        label: 'Ver garantías de cocina y alérgenos en el Dossier',
+        label: 'Ver Menú Vegano y Garantías de Alérgenos',
+        url: '/otzarreta',
+      },
+      shouldEscalate: false,
+    };
+  }
+
+  // 1c-bis. Horarios de apertura (7 días), Mascotas, Wifi, Transporte Público, Cambiadores, Chill Out, Teléfono 24h
+  if (
+    q.includes('horario') ||
+    q.includes('abierto') ||
+    q.includes('abris') ||
+    q.includes('abrís') ||
+    q.includes('mascota') ||
+    q.includes('perro') ||
+    q.includes('chill out') ||
+    q.includes('desayunar') ||
+    q.includes('columpio') ||
+    q.includes('trona') ||
+    q.includes('cambiador') ||
+    q.includes('ascensor') ||
+    q.includes('diversidad funcional') ||
+    q.includes('silla de ruedas') ||
+    q.includes('wifi') ||
+    q.includes('wi-fi') ||
+    q.includes('transporte publico') ||
+    q.includes('transporte público') ||
+    q.includes('24 horas') ||
+    q.includes('619') ||
+    q.includes('944')
+  ) {
+    const hoursText = EZKERTZA_OPENING_HOURS.map((h) => `${h.days}: ${h.hours}`).join(' · ');
+    return {
+      handled: true,
+      reply:
+        `En Restaurante Ezkertza Berria (${OTZARRETA_ENTITY.fullAddress}) abrimos los 7 días de la semana (${hoursText}). Las mascotas son bienvenidas, disponemos de terraza y zona Chill Out (puedes venir a desayunar o tomar algo sin pasar por comedor), Wi-Fi gratuito en todo el recinto, parking gratuito, campa con columpios, múltiples cambiadores y tronas, ascensor y accesibilidad total, y acceso en autobús y tren. Teléfonos: ${OTZARRETA_ENTITY.primaryPhone} y Urgencias/Reservas 24h Eduardo: +34 619 455 396.`,
+      action: {
+        type: 'whatsapp',
+        label: `Contactar con Ezkertza Berria (${CENTRALITA_EAR_OS})`,
+        url: `https://wa.me/${CLEAN_PHONE}?text=${encodeURIComponent('Hola, deseo realizar una consulta sobre las instalaciones y horarios de Restaurante Ezkertza Berria en Derio.')}`,
+      },
+      shouldEscalate: false,
+    };
+  }
+
+  // 1c-ter. Comuniones (Gorbea, Unbe, Serantes, Akarlanda, Paloma, Niños y Extras de Comunión)
+  if (
+    q.includes('comunion') ||
+    q.includes('comunión') ||
+    q.includes('comuniones') ||
+    q.includes('gorbea') ||
+    q.includes('unbe') ||
+    q.includes('serantes') ||
+    q.includes('akarlanda') ||
+    q.includes('hinchable') ||
+    q.includes('mago') ||
+    q.includes('payaso') ||
+    q.includes('fuente de chocolate')
+  ) {
+    const comList = OTZARRETA_COMMUNION_MENUS.map(
+      (m) => `• ${m.name} (${m.price2026Eur} € / 2027: ${m.price2027Eur} € + IVA): ${m.summary}`,
+    ).join('\n');
+    const extList = EZKERTZA_COMMUNION_EXTRAS_AND_RULES.extras
+      .map((e) => `${e.name} (${e.priceLabel})`)
+      .join(' · ');
+    return {
+      handled: true,
+      reply:
+        `En Restaurante Ezkertza Berria (Derio) disponemos de amplios jardines con campa y columpios seguros para Comuniones:\n${comList}\n` +
+        `• Normativa y horario: ${EZKERTZA_COMMUNION_EXTRAS_AND_RULES.maxDiningRoomTime} · ${EZKERTZA_COMMUNION_EXTRAS_AND_RULES.maxPartyAndDiscoTime}. ${EZKERTZA_COMMUNION_EXTRAS_AND_RULES.childCommunionRule}\n` +
+        `• Extras disponibles: ${extList}.`,
+      action: {
+        type: 'date_picker',
+        label: `Reservar fecha de Comunión (Fianza ${DEPOSITO_STRIPE_EUR} €)`,
+        url: CALENDAR_BLOCK_URL,
+      },
+      shouldEscalate: true,
+    };
+  }
+
+  // 1c-quater. Menús de Grupos (1 al 6: 40 € a 71 € + IVA)
+  if (
+    q.includes('menu de grupo') ||
+    q.includes('menú de grupo') ||
+    q.includes('menus de grupo') ||
+    q.includes('menús de grupo') ||
+    q.includes('comida de empresa') ||
+    q.includes('cena de empresa') ||
+    q.includes('cuadrilla')
+  ) {
+    const grpList = OTZARRETA_GROUP_MENUS.map(
+      (g) => `• ${g.name} (${g.priceEur} € + IVA): ${g.summary}`,
+    ).join('\n');
+    return {
+      handled: true,
+      reply:
+        `En Restaurante Ezkertza Berria (Derio) ofrecemos 6 Menús de Grupos (para grupos de 8 a 50 personas, servidos a mesa completa y personalizables):\n${grpList}`,
+      action: {
+        type: 'dossier',
+        label: 'Ver Menús de Grupos completos en la ficha',
+        url: '/otzarreta',
+      },
+      shouldEscalate: false,
+    };
+  }
+
+  // 1c-quinquies. Menú Degustación (29,90 €), Menú Ejecutivo (25 €), Menú Fin de Semana (40 €), Menú Chuletón (30 €)
+  if (
+    q.includes('degustacion') ||
+    q.includes('degustación') ||
+    q.includes('29,90') ||
+    q.includes('ejecutivo') ||
+    q.includes('fin de semana') ||
+    q.includes('menu chuleton') ||
+    q.includes('menú chuletón') ||
+    q.includes('menu del dia') ||
+    q.includes('menú del día')
+  ) {
+    const dailyList = EZKERTZA_DAILY_AND_SPECIAL_MENUS.map(
+      (m) => `• ${m.name} (${m.priceEur.toFixed(2).replace('.', ',')} € IVA incluido · ${m.schedule}): ${m.courses.join(' | ')}`,
+    ).join('\n');
+    return {
+      handled: true,
+      reply: `En Restaurante Ezkertza Berria (Derio) disponemos de nuestros menús especiales con IVA incluido:\n${dailyList}`,
+      action: {
+        type: 'dossier',
+        label: 'Ver Carta Virtual y Menús en Ezkertza Berria',
+        url: '/otzarreta',
+      },
+      shouldEscalate: false,
+    };
+  }
+
+  // 1c-sexies. Bodega, Vinos, Rioja, Ribera del Duero, Txakoli, Albariño, Cava y Champagne
+  if (
+    q.includes('vino') ||
+    q.includes('bodega') ||
+    q.includes('rioja') ||
+    q.includes('ribera') ||
+    q.includes('txakoli') ||
+    q.includes('albarino') ||
+    q.includes('albariño') ||
+    q.includes('champagne') ||
+    q.includes('cava') ||
+    q.includes('vega sicilia') ||
+    q.includes('muga') ||
+    q.includes('remelluri')
+  ) {
+    const wineList = EZKERTZA_WINE_CELLAR.map(
+      (cat) => `• ${cat.category}: ${cat.wines.map((w) => `${w.name} (${w.priceLabel})`).join(' · ')}`,
+    ).join('\n');
+    return {
+      handled: true,
+      reply: `Nuestra Bodega Oficial en Restaurante Ezkertza Berria (Derio, precios IVA incluido):\n${wineList}`,
+      action: {
+        type: 'dossier',
+        label: 'Explorar Bodega y Carta Virtual en Ezkertza Berria',
+        url: '/otzarreta',
+      },
+      shouldEscalate: false,
+    };
+  }
+
+  // 1c-septies. Platos específicos de Nuestra Carta (Entrantes, Mariscos, Arroces, Pescados, Carnes, Postres)
+  if (
+    q.includes('nuestra carta') ||
+    q.includes('carta virtual') ||
+    q.includes('entrante') ||
+    q.includes('marisco') ||
+    q.includes('paella') ||
+    q.includes('arroz caldoso') ||
+    q.includes('kokotxa') ||
+    q.includes('bacalao') ||
+    q.includes('begi haundi') ||
+    q.includes('solomillo') ||
+    q.includes('entrecot') ||
+    q.includes('rabo de buey') ||
+    q.includes('cochinillo') ||
+    q.includes('pantxineta') ||
+    q.includes('torrija') ||
+    q.includes('mamia') ||
+    q.includes('cuajada') ||
+    q.includes('sopa de pescado') ||
+    q.includes('pochas') ||
+    q.includes('zamburina') ||
+    q.includes('zamburiña') ||
+    q.includes('txangurro')
+  ) {
+    const cartaSummary = EZKERTZA_A_LA_CARTA_SECTIONS.map(
+      (sec) => `• ${sec.category}: ${sec.items.map((i) => `${i.name} (${i.priceLabel})`).join(' · ')}`,
+    ).join('\n');
+    return {
+      handled: true,
+      reply: `Platos oficiales de Nuestra Carta en Restaurante Ezkertza Berria (Derio, IVA incluido):\n${cartaSummary}`,
+      action: {
+        type: 'dossier',
+        label: 'Abrir Carta Virtual completa en Ezkertza Berria',
         url: '/otzarreta',
       },
       shouldEscalate: false,

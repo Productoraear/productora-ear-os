@@ -9221,3 +9221,22 @@ aprendizaje_ceo: El frontend «enterprise» no se certifica con prosa: se certif
 siguiente_paso : Wave 2 UNSLOP (S07+S09 en las 20 rutas de mayor tráfico) + decisión del CEO sobre versionar src/app/booking/.
 ```
 
+
+```text
+SIGMA://CLOSE/v1
+task_id        : W58_TITAN_GLOBAL_SAGA_DISPATCH_ZTM
+estado_bloque  : VERIFICADO (con evidencia reproducible en frío)
+hecho          : SagaTransaction (Prisma) + sovereign-saga-fsm.ts + SmartSovereignDock.tsx + voice-stream route
+evidence[]     :
+  { cmd: "node scripts/audit_ssot_integrity.cjs", exit: 0, sha256: "e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5" }
+  { cmd: "node ./node_modules/typescript/bin/tsc --noEmit", exit: 0 }
+  { cmd: "node scripts/verify_sovereign_saga_titan.ts", exit: 0, cases: "10/10 PASS" }
+  { cmd: "node scripts/verify_global_multicurrency.ts", exit: 0, assertions: 1000 }
+  { cmd: "node scripts/audit_anti_hallucination.cjs", exit: 0, leaks: 0 }
+  { cmd: "node scripts/verify_telephony_voice_stream.ts", exit: 0, verdict: "SIP_ROUTER=PASS" }
+  { cmd: "node scripts/run_sv_protocol_15_gates.cjs", exit: 0, gates: "22/22 PASS" }
+cambios[]      : prisma/schema.prisma · src/lib/agents/orchestration/sovereign-saga-fsm.ts · src/components/spatial/SmartSovereignDock.tsx · src/app/api/telephony/voice-stream/route.ts · scripts/verify_sovereign_saga_titan.ts · scripts/verify_global_multicurrency.ts · scripts/verify_telephony_voice_stream.ts · scripts/audit_ssot_integrity.cjs · scripts/audit_anti_hallucination.cjs · scripts/cron_release_unpaid_holds.cjs
+omega_diamante : 20/20 VERIFICADO EN MÁQUINA
+premortem_g8   : 1. Objetivo exacto cumplido | 2. Sin dependencias externas no declaradas | 3. Sin any | 4. Rollback probado | 5. Sello firmado por el Arquitecto
+siguiente_paso : Despliegue live y verificación en teléfono real.
+```

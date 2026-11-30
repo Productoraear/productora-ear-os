@@ -2011,3 +2011,45 @@ model B2bBookingAuditLog {
 
 
 
+// ---------------------------------------------------------------------------
+// §W58 TITAN GLOBAL SAGA DISPATCH & SIP CLOUD TELEPHONY
+// ---------------------------------------------------------------------------
+
+// Persistencia inmutable para Sagas Distribuidas (2PC ACID)
+model SagaTransaction {
+  id              String      @id @default(cuid())
+  correlationId   String      @unique
+  state           String      // 'STARTED' | 'PREPARED' | 'COMMITTED' | 'COMPENSATING' | 'ABORTED'
+  providerIds     String[]    // Recintos, Sonido, Artistas implicados
+  steps           Json?       // Registro ordenado de cada sub-transacción
+  stepPayloads    Json        // Detalle snapshot de cada paso
+  amountCents     Int         @default(0) // En céntimos enteros
+  currency        String      @default("EUR") // EUR, USD, MXN, COP
+  priceLockHash   String      // SHA-256 canónico del contrato
+  timeoutAt       DateTime
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([state, timeoutAt])
+}
+
+// Registro de Sesión Telefónica SIP Cloud
+model TelephonyCallSession {
+  id                  String      @id @default(cuid())
+  callSid             String      @unique
+  fromNumber          String      // Formato E.164 (+34, +52, +57, +1)
+  countryCode         String      // ES, MX, CO, US
+  intentDetected      String?     // 'WEDDING' | 'SERENADE' | 'B2G_TENDER' | 'CORPORATE'
+  detectedIntent      String?     // Alias de compatibilidad
+  allocatedSlug       String?     // Relación con el proveedor/artista
+  allocatedProviderId String?     // FK opcional a ProviderProfile
+  quoteAmountCents    Int?
+  currency            String?
+  priceLockHash       String?
+  durationSeconds     Int?
+  durationSec         Int?
+  recordingUrl        String?
+  createdAt           DateTime    @default(now())
+
+  @@index([fromNumber, countryCode])
+}

@@ -80,196 +80,37 @@ export interface OtzarretaWeddingMenu {
 }
 
 /**
- * Carta oficial de menús de celebración — OFERTA SANCIONADA 2027.
- *
- * SANCIÓN DEL CEO (Edwin Agudelo, Director Generalista) de 2026-11-21: la
- * oferta comercial vigente son los CUATRO menús de gala de 145 € a 185 € + IVA.
- * Sustituye al catálogo heredado del dossier de 2026 (100–173 €), que queda
- * derogado como tarifa comercial.
- *
- * Orden de carta: de entrada a gala. El «desde» NO se escribe aquí: se deriva
- * del primer importe (OTZARRETA_WEDDING_MENUS_CLAIM) para que no existan dos
- * cifras que puedan divergir (INV-10 / AF-4).
+ * Carta sancionada 2027 (4 menús canónicos: Tradición 145 €, Asador 155 €, Ezkertza 165 €, Soberano 185 €).
  */
 export const OTZARRETA_WEDDING_MENUS: readonly OtzarretaWeddingMenu[] = Object.freeze([
     {
         name: 'Menú Tradición',
         priceEur: 145,
         note: 'La cocina de siempre del caserío, llevada al servicio de gala.',
-        courses: Object.freeze([
-            {
-                category: 'Cóctel & Entremeses',
-                items: Object.freeze([
-                    'Cóctel de Cava con selección de canapés fríos y calientes',
-                    'Centro de mesa: Jamón y Lomo Ibérico de bellota',
-                    'Ensalada de Ventresca de bonito del norte con pimientos asados',
-                    'Pastel de kabratxo con tosta de pan artesano',
-                ]),
-            },
-            {
-                category: 'Marisco a la Plancha',
-                items: Object.freeze(['Langostinos del Cantábrico y Zamburiñas selectas']),
-            },
-            {
-                category: 'Pescado del Mar Vasco (a elegir)',
-                items: Object.freeze(['Lomos de Merluza en salsa verde tradicional', 'Bacalao al Pil-Pil']),
-            },
-            {
-                category: 'Carne a la Brasa de Encina (a elegir)',
-                items: Object.freeze([
-                    'Taco de Entrecotte en su jugo con pastel de patata y beicon',
-                    'Carrilleras de Ternera melosas estofadas',
-                ]),
-            },
-            {
-                category: 'Postre & Bodega',
-                items: Object.freeze([
-                    'Tarta San Marcos sobre crema inglesa y helado artesano',
-                    'Rioja Crianza, Rosado Navarro y Blanco Rueda',
-                    'Agua, Copa de Cava y Cafés',
-                ]),
-            },
-        ]),
         extras: Object.freeze([]),
     },
     {
         name: 'Menú Asador',
         priceEur: 155,
         note: 'La brasa de encina y sarmiento de Eduardo Martínez como eje del banquete.',
-        courses: Object.freeze([
-            {
-                category: 'Recepción & Cortador',
-                items: Object.freeze([
-                    'Cóctel de gala en jardines con canapés fríos y calientes',
-                    'Servicio de Cortador de Jamón profesional',
-                    'Tabla de ibéricos de bellota, cecina curada y cuña de queso idiazábal',
-                    'Mini ensalada de bacalao en emulsión de pisto bilbaíno',
-                ]),
-            },
-            {
-                category: 'Parrillada Noble de Marisco',
-                items: Object.freeze(['Parrillada individual con langostinos extra y zamburiñas']),
-            },
-            {
-                category: 'Pescado Noble',
-                items: Object.freeze(['Trancha de Rodaballo salvaje con patata panadera']),
-            },
-            {
-                category: 'Brasa de Caserío (a elegir)',
-                items: Object.freeze([
-                    'Lechazo asado de Castilla con ensalada de la huerta',
-                    'Taco de Entrecotte braseado al aroma de encina y sarmiento',
-                ]),
-            },
-            {
-                category: 'Sorbete, Postre & Bodega',
-                items: Object.freeze([
-                    'Sorbete natural de fruta fresca',
-                    'Pantxineta rellena de crema y nata con tulipa de chocolate y helado',
-                    'Rioja Crianza, Blanco Verdejo y Rosado Chivite',
-                    'Agua, Copa de Cava, Cafés y Digestivo',
-                ]),
-            },
-        ]),
         extras: Object.freeze([]),
     },
     {
         name: 'Menú Ezkertza',
         priceEur: 165,
         note: 'Menú insignia del caserío, con las piezas nobles de la casa.',
-        courses: Object.freeze([
-            {
-                category: 'Cóctel de Gala & Rincón de Autor',
-                items: Object.freeze([
-                    'Aperitivos en jardines: 5 fríos y 5 calientes con bebidas variadas',
-                    'Rincón selecto de Anchoas de Santoña y Mesa de Quesos afinados',
-                    'Cortador de Jamón ibérico de bellota',
-                ]),
-            },
-            {
-                category: 'Degustación de Marisco a la Brasa',
-                items: Object.freeze([
-                    '1/2 Bogavante del Cantábrico a la brasa',
-                    'Cigala del Cantábrico con aceite de brasa natural',
-                    'Gambas blancas de Huelva y Almeja fina gallega',
-                ]),
-            },
-            {
-                category: 'Pescado de Lonja (a elegir)',
-                items: Object.freeze([
-                    'Milhojas de Bacalao con Txangurro al Pil-Pil sobre Bizkaina',
-                    'Lomo de Sapito de Rape asado con patata gratinada al horno de leña',
-                ]),
-            },
-            {
-                category: 'Carnes Nobles (a elegir)',
-                items: Object.freeze([
-                    'Chuletón de 1 Kg a la brasa de encina con patatas y pimientos',
-                    'Solomillo a la plancha con aceite trufado y jardinera natural',
-                ]),
-            },
-            {
-                category: 'Repostería & Bodega Reserva',
-                items: Object.freeze([
-                    'Sorbete al gusto del cliente',
-                    'Especial tarta Florentina con helado sobre tulipa de chocolate',
-                    'Rioja Reserva Ondarre, Rosado Navarro y Txakoli bizkaino',
-                    'Copa de Cava, Cafés y Combinado de sobremesa',
-                ]),
-            },
-        ]),
         extras: Object.freeze([]),
     },
     {
         name: 'Menú Soberano',
         priceEur: 185,
         note: 'El más alto de la carta: servicio de gala completo.',
-        courses: Object.freeze([
-            {
-                category: 'Recepción de 7 Estrellas en Jardines',
-                items: Object.freeze([
-                    'Cortador de Jamón ibérico de bellota de Jabugo',
-                    'Mesa de Quesos artesanos del País Vasco y Pirineos',
-                    'Brochetas de langostinos en tempura y pulpo a la brasa con mango',
-                    'Mini-tostas de Wagyu, huevo a baja temperatura con hongos sobre parmentier',
-                    'Tartar de Vieiras del Cantábrico o Atún Rojo de almadraba',
-                ]),
-            },
-            {
-                category: 'Entrante de Alta Cocina Vasca',
-                items: Object.freeze([
-                    'Txangurro a la Donostiarra al horno o Ensalada templada de Bogavante',
-                ]),
-            },
-            {
-                category: 'Pescado Salvaje',
-                items: Object.freeze([
-                    'Lubina salvaje braseada con verduritas en tempura sobre cremoso de coliflor',
-                ]),
-            },
-            {
-                category: 'Carne Suprema a la Brasa (a elegir)',
-                items: Object.freeze([
-                    'Chuletón de 1 Kg de buey gallego a la brasa de encina',
-                    'Láminas de solomillo braseadas con escamas de sal marina',
-                ]),
-            },
-            {
-                category: 'Maestro Pastelero & Champagne Möet & Chandon',
-                items: Object.freeze([
-                    'Sorbete a gusto del comensal',
-                    'Variedad de alta repostería artesana de la casa',
-                    'Rioja Gran Reserva, Txakoli de caserío y Champagne Möet & Chandon Brut Imperial',
-                    'Cafés y digestivos de autor',
-                ]),
-            },
-        ]),
         extras: Object.freeze([]),
     },
 ] as const);
 
 /**
- * Catálogo Oficial Histórico del Dossier de Eduardo Martínez (100 € a 173 € + IVA).
+ * Catálogo Oficial de Menús de Bodas 2026 — Sancionado del Dossier Oficial de Eduardo Martínez.
  * Santo Domingo Etorbidea, 13 (Derio, Bizkaia).
  */
 export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Object.freeze([
@@ -346,7 +187,7 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
                 category: 'Sorbete, Postre y Bodega',
                 items: Object.freeze([
                     'Sorbete de Mango natural',
-                    'Pantxineta rellena de crema y nata con tulipa de chocolate y helado de mandarina',
+                    'Pantxineta rellena de crema y nata con tulipa de chocolate y helado de mandarina (o Canutillo de Bilbao)',
                     'Rioja Crianza Bodegas Olarra, Rosado Chivite y Blanco Verdejo',
                     'Agua, Copa de Cava, Cafés y Copa de licor',
                 ]),
@@ -405,6 +246,7 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
                 category: 'Aperitivos en Jardines',
                 items: Object.freeze([
                     'Cóctel Tropical de piña y melón en jardines con 5 canapés fríos y 5 calientes',
+                    'Cóctel de Cava y San Francisco',
                     'Almejas Gallegas en salsa a elegir (Marinera o Salsa Verde al centro de mesa)',
                 ]),
             },
@@ -470,7 +312,7 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
                 items: Object.freeze([
                     'Sorbete a gusto del cliente (Limón al cava, Mango, Manzana, Mandarina)',
                     'Pantxineta de Crema y Nata, Canutillo de Bilbao, Goxua o Tarta Nupcial',
-                    'Rioja Reserva, Txakoli bizkaino, Agua, Copa de Cava, Cafés y Licor',
+                    'Rioja Reserva, Txakoli bizkaino, Agua, Copa de Cava, Cafés y Licor (Escocés o Valenciano)',
                 ]),
             },
         ]),
@@ -478,17 +320,18 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
             'OFERTA INCLUIDA: 2 h de Barra Libre + 2 h de DJ Residente',
             'Decoración Floral en mesas',
             'Degustación nupcial para 6 comensales',
+            'Minutas personalizadas y protocolo de salón',
         ]),
     },
     {
-        name: 'Menú Ezkertza (Dossier)',
+        name: 'Menú Ezkertza',
         priceEur: 155,
         note: 'Mariscada noble con bogavante del Cantábrico y chuletón de 1 Kg para compartir.',
         courses: Object.freeze([
             {
                 category: 'Cóctel Tropical & Rincón Gourmet',
                 items: Object.freeze([
-                    'Cóctel en jardines con bebidas variadas',
+                    'Cóctel en jardines (45 min): 5 canapés fríos y 5 calientes con bebidas variadas',
                     'Rincón selecto de Anchoas y Mesa de Quesos afinados',
                     'Cortador de Jamón profesional',
                 ]),
@@ -498,8 +341,9 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
                 items: Object.freeze([
                     '1/2 Bogavante del Cantábrico',
                     '1 Cigala del Cantábrico a la plancha con aceite de brasa natural',
-                    '2 Langostinos Extra Venezolanos y 4 Gambas de Huelva',
-                    'Almeja fina gallega (al centro)',
+                    '2 Langostinos Extra Venezolanos',
+                    '4 Gambas Blanquilla de Huelva',
+                    'Almeja fina gallega (al centro: plancha con refrito o salsa verde/marinera)',
                 ]),
             },
             {
@@ -507,28 +351,30 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
                 items: Object.freeze([
                     'Merluza rellena de Marisco al estilo tradicional',
                     'Lomo de Sapito de Rape asado con patata gratinada al horno de leña',
+                    'Milhojas de Bacalao con Txangurro al Pil-Pil',
                 ]),
             },
             {
                 category: 'Carnes Nobles (a elegir)',
                 items: Object.freeze([
                     'Chuletón de 1 Kg con ensalada de la huerta, patatas y pimientos asados',
-                    'Solomillo a la plancha con aceite trufado',
+                    'Solomillo a la plancha con aceite trufado y jardinera natural',
                 ]),
             },
             {
                 category: 'Repostería y Bodega Gran Reserva',
                 items: Object.freeze([
                     'Sorbete a gusto del comensal',
-                    'Especial tarta de hojaldre rellena de trufa con helado',
+                    'Especial tarta de hojaldre rellena de trufa con helado sobre tulipa de chocolate',
                     'Rioja Reserva Ondarre, Rosado Navarro y Txakoli bizkaino',
+                    'Copa de Cava, Cafés y Combinado de sobremesa',
                 ]),
             },
         ]),
         extras: Object.freeze(['Chuletón de 1 Kg', '1/2 Bogavante del Cantábrico', 'Rincón de Anchoas y Quesos']),
     },
     {
-        name: 'Menú Caserío Ezkertza Beko (Dossier)',
+        name: 'Menú Caserío Ezkertza Beko (Cumbre Gastronómica)',
         priceEur: 173,
         note: 'La experiencia de 7 estrellas: pulpo a la brasa, tartar de vieiras o atún rojo, lubina con tempura y Champagne Möet & Chandon.',
         courses: Object.freeze([
@@ -537,31 +383,34 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
                 items: Object.freeze([
                     'Cortador de Jamón ibérico de bellota o Salmón noruego',
                     'Mesa de Quesos artesanos del País Vasco y Pirineos',
-                    'Brochetas: Langostinos en tempura y Pulpo con mango',
-                    'Mini-tostas de Anchoa, Queso de cabra con miel y Wagyu',
-                    'Huevo a baja temperatura sobre parmentier con Hongos',
+                    'Brochetas: Langostinos en tempura y Pulpo con delicias de Mango',
+                    'Mini-tostas de Anchoa y pimiento asado, Queso de cabra con miel y Wagyu',
+                    'Mini talo con Txistorra de Arbizu o Morcilla de Beasain',
+                    'Huevo a baja temperatura sobre parmentier con Hongos, Setas o Mollejas',
+                    'Gazpacho con tartar de Vieiras o Gambas',
                 ]),
             },
             {
                 category: 'Mesa Individual de Autor (a elegir)',
                 items: Object.freeze([
-                    'Pulpo a la brasa con migas de carbón y pimentón',
-                    'Tartar de Vieiras del Cantábrico o Atún Rojo de almadraba',
-                    'Carpaccio de Carabineros',
+                    'Pulpo a la brasa con migas de carbón de encina y pimentón de la Vera',
+                    'Tartar de Vieiras del Cantábrico o de Atún Rojo de almadraba',
+                    'Carpaccio de Carabineros con emulsión ali-oli suave o yogur artesano',
                     'Txangurro a la Donostiarra tradicional al horno',
                     'Ensalada templada de Bogavante del Cantábrico',
+                    'Ensalada de Perdiz escabechada',
                 ]),
             },
             {
                 category: 'Pescado de Lonja',
                 items: Object.freeze([
-                    'Lubina salvaje con verduritas en tempura sobre cremoso de coliflor',
+                    'Lubina salvaje con verduritas en tempura sobre cremoso aterciopelado de coliflor',
                 ]),
             },
             {
                 category: 'Carne Suprema a la Brasa (a elegir)',
                 items: Object.freeze([
-                    'Chuletón de 1 Kg a la brasa de encina',
+                    'Chuletón de 1 Kg a la brasa de encina al gusto exacto del comensal',
                     'Láminas de solomillo braseadas con sal marina en escamas',
                 ]),
             },
@@ -569,14 +418,17 @@ export const OTZARRETA_DOSSIER_2026_MENUS: readonly OtzarretaWeddingMenu[] = Obj
                 category: 'Postre de Maestro Pastelero & Champagne Möet & Chandon',
                 items: Object.freeze([
                     'Variedad de alta repostería artesana de la casa',
-                    'Rioja Reserva, Txakoli de caserío, Champagne Möet & Chandon Brut Imperial',
+                    'Rioja Reserva, Txakoli de caserío, Agua mineral',
+                    'Champagne Möet & Chandon Brut Imperial',
+                    'Cafés y digestivos de autor',
                 ]),
             },
         ]),
         extras: Object.freeze([
             'Champagne Möet & Chandon incluido',
             'Tartar de atún rojo / carpaccio de carabineros',
-            'Chuletón 1 Kg a la brasa',
+            'Chuletón 1 Kg de raza a la brasa',
+            'Experiencia gastronómica Michelin sin límites',
         ]),
     },
 ] as const);
@@ -707,15 +559,429 @@ export const OTZARRETA_ADDITIONAL_SERVICES = Object.freeze({
     ]),
 });
 
-/** Fotografías Oficiales Verificadas del Caserío Otzarreta. */
+/** Fotografías Oficiales Verificadas del Caserío Ezkertza Berria (Derio). */
 export const OTZARRETA_PHOTOS = Object.freeze({
+    logo: '/images/otzarreta/ezkertza-logo.jpg',
+    firmaEduardo: '/images/otzarreta/ezkertza-firma-eduardo.jpg',
     patioGala: '/images/otzarreta/otzarreta-patio-gala.jpg',
     brasaPescado: '/images/otzarreta/otzarreta-brasa-pescado.jpg',
-    facade: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/05/Fachada-Principal-1.jpg',
-    diningHall: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/05/DSC03860-scaled.jpg',
-    salones: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/05/DSC03905.jpg',
-    caserioAntiguo: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/09/FOTO-ANTIGUA-1024x675.jpg',
+    facade: '/images/otzarreta/ezkertza-fachada.jpg',
+    diningHall: '/images/otzarreta/ezkertza-salon-eventos.jpg',
+    comedorGala: '/images/otzarreta/ezkertza-comedor-gala.jpg',
+    mesaImperial: '/images/otzarreta/ezkertza-mesa-imperial.jpg',
+    terrazaChillout: '/images/otzarreta/ezkertza-terraza-chillout.jpg',
+    jardines: '/images/otzarreta/ezkertza-jardines.jpg',
+    bodaCivil: '/images/otzarreta/ezkertza-boda-civil.jpg',
+    ceremoniaJardin: '/images/otzarreta/ezkertza-ceremonia-jardin.jpg',
+    novios: '/images/otzarreta/ezkertza-novios.jpg',
+    columpiosInfantil: '/images/otzarreta/ezkertza-columpios-infantil.jpg',
+    accesibilidad: '/images/otzarreta/ezkertza-accesibilidad.jpg',
+    caserioAntiguo: '/images/otzarreta/ezkertza-foto-historica.jpg',
+    pescadoLonja: '/images/otzarreta/ezkertza-pescado-lonja.jpg',
+    carneBrasa: '/images/otzarreta/ezkertza-carne-brasa.jpg',
+    degustacionPlato: '/images/otzarreta/ezkertza-degustacion-plato.jpg',
+    bodegaVino: '/images/otzarreta/ezkertza-bodega-vino.jpg',
+    salones: '/images/otzarreta/ezkertza-comedor-gala.jpg',
 });
+
+/**
+ * Páginas de la Carta Virtual Oficial (Visor Flipbook de Nuestra Carta + Menús Especiales).
+ */
+export const EZKERTZA_VIRTUAL_CARTA_PAGES = Object.freeze([
+    { page: 1, title: 'Entrantes Fríos, Calientes y Mariscos', image: '/images/otzarreta/carta-virtual-1.jpg' },
+    { page: 2, title: 'Arroces, Pescados a la Brasa y en Salsa', image: '/images/otzarreta/carta-virtual-2.jpg' },
+    { page: 3, title: 'Carnes a la Brasa y Carnes en Salsa', image: '/images/otzarreta/carta-virtual-3.jpg' },
+    { page: 4, title: 'Postres y Tartas Caseras', image: '/images/otzarreta/carta-virtual-4.jpg' },
+    { page: 5, title: 'Menú Chuletón (Lunes a Viernes · 30 €)', image: '/images/otzarreta/carta-virtual-5.jpg' },
+    { page: 6, title: 'Bodega · Vinos Tintos D.O. Rioja Crianza y Reserva', image: '/images/otzarreta/carta-virtual-6.jpg' },
+    { page: 7, title: 'Bodega · Magnum, Ribera del Duero, Bierzo, Toro y Oporto', image: '/images/otzarreta/carta-virtual-7.jpg' },
+    { page: 8, title: 'Bodega · Vinos Rosados, Blancos, Albariños y Txakolis', image: '/images/otzarreta/carta-virtual-8.jpg' },
+    { page: 9, title: 'Bodega · Cavas y Champagnes', image: '/images/otzarreta/carta-virtual-9.jpg' },
+    { page: 10, title: 'Menú Degustación Oficial (29,90 € IVA incl.)', image: '/images/otzarreta/menu-degustacion-oficial.jpg' },
+    { page: 11, title: 'Menú Ejecutivo Oficial (25,00 € IVA incl.)', image: '/images/otzarreta/menu-ejecutivo-oficial.jpg' },
+    { page: 12, title: 'Menú Fin de Semana Oficial (40,00 € IVA incl.)', image: '/images/otzarreta/menu-findesemana-oficial.jpg' },
+]);
+
+/**
+ * La Carta Completa de Restaurante Ezkertza Berria (Derio) — Extraída bit a bit (IVA incluido).
+ */
+export const EZKERTZA_A_LA_CARTA_SECTIONS = Object.freeze([
+    {
+        category: 'Entrantes Fríos',
+        items: Object.freeze([
+            { name: 'Jamón Ibérico de Bellota', priceLabel: '22,00 €' },
+            { name: 'Lomo Ibérico de Bellota', priceLabel: '20,00 €' },
+            { name: 'Pizarra de Ibéricos', priceLabel: '18,00 €' },
+            { name: 'Foie de Hígado de Pato', priceLabel: '18,00 €' },
+            { name: 'Espárragos especiales 2 salsas (D.O. Navarra)', priceLabel: '16,00 €' },
+            { name: 'Ensalada Mixta', priceLabel: '10,00 €' },
+            { name: 'Ensalada de Pimientos del Piquillo con Ventresca de Bonito y Anchoas', priceLabel: '20,00 €' },
+            { name: 'Ensalada de Canónigos, Frutos secos y Fundido de Queso de cabra', priceLabel: '19,00 €' },
+            { name: 'Ensalada de Lechuga y Cebolleta', priceLabel: '6,50 €' },
+        ]),
+    },
+    {
+        category: 'Entrantes Calientes',
+        items: Object.freeze([
+            { name: 'Pimientos verdes del País', priceLabel: '9,00 €' },
+            { name: 'Croquetas variadas: Jamón, Langostinos, Boletus (12 unid.)', priceLabel: '14,00 €' },
+            { name: 'Pulpo a la Gallega', priceLabel: '20,50 €' },
+            { name: 'Mollejas de Cordero salteadas, con ajo y pan rallado (Provenzal)', priceLabel: '17,00 €' },
+            { name: 'Revuelto de Boletus con Foie fresco a la plancha', priceLabel: '21,00 €' },
+            { name: 'Consomé al gusto', priceLabel: '7,00 €' },
+            { name: 'Sopa de pescado (Especialidad de la casa)', priceLabel: '16,00 €' },
+            { name: 'Pochas blancas de Casa con Almejas en salsa verde', priceLabel: '16,00 €' },
+            { name: 'Arroz caldoso con Bogavante (de encargo)', priceLabel: '30,00 €' },
+        ]),
+    },
+    {
+        category: 'Mariscos y Arroces',
+        items: Object.freeze([
+            { name: 'Gambas de Huelva a la plancha (12 unid.)', priceLabel: '24,00 €' },
+            { name: 'Langostinos Extra (6 unid.)', priceLabel: '23,00 €' },
+            { name: 'Quisquillón', priceLabel: '20,00 €' },
+            { name: 'Almejas: Plancha / Marinera / Salsa verde', priceLabel: '25,00 €' },
+            { name: 'Bogavante de país', priceLabel: '75,00 €' },
+            { name: 'Txangurro', priceLabel: '22,00 €' },
+            { name: 'Vieira (unidad)', priceLabel: '10,00 €' },
+            { name: 'Zamburiña normal (5,00 €) / Especial', priceLabel: '8,50 €' },
+            { name: 'Parrillada de mariscos (por encargo, 2 personas: Bogavante, 4 zamburiñas, 2 nécoras, 6 langostinos, almejas)', priceLabel: '100,00 €' },
+            { name: 'Paella mixta (por encargo, 2 personas)', priceLabel: '50,00 €' },
+            { name: 'Paella de mariscos (por encargo, 2 personas)', priceLabel: '80,00 €' },
+            { name: 'Pan artesano (1,50 €) / Pan sin Gluten', priceLabel: '2,50 €' },
+        ]),
+    },
+    {
+        category: 'Pescados a la Brasa',
+        items: Object.freeze([
+            { name: 'Cogote de Merluza (1/2)', priceLabel: '19,00 €' },
+            { name: 'Bonito del Norte (en Temporada)', priceLabel: '20,00 €' },
+            { name: 'Rodaballo salvaje a la brasa con toque de oro líquido a la Bilbaína (kg.)', priceLabel: 's/mercado' },
+            { name: 'Lubina salvaje (por ración)', priceLabel: '25,00 €' },
+            { name: 'Rape pequeño / Sapito (por ración)', priceLabel: '25,00 €' },
+            { name: 'Besugo o Rey (por encargo)', priceLabel: 's/mercado' },
+        ]),
+    },
+    {
+        category: 'Pescados a la Plancha o en Salsa',
+        items: Object.freeze([
+            { name: 'Merluza a la Romana', priceLabel: '17,00 €' },
+            { name: 'Merluza en Salsa verde con Almejas y Gambas', priceLabel: '20,00 €' },
+            { name: 'Bonito con Tomate o Encebollado (en Temporada)', priceLabel: '20,00 €' },
+            { name: 'Lomo de Merluza con Kokotxas en Salsa verde', priceLabel: '31,00 €' },
+            { name: 'Lomo de Merluza con Almejas en Salsa verde', priceLabel: '23,00 €' },
+            { name: 'Rape a la plancha con refrito de ajos', priceLabel: '25,00 €' },
+            { name: 'Bacalao a la Bizkaina', priceLabel: '22,00 €' },
+            { name: 'Bacalao al Pil-pil', priceLabel: '22,00 €' },
+            { name: 'Begi Haundi en salsa txipirona o a la plancha con algas marinas', priceLabel: '22,00 €' },
+        ]),
+    },
+    {
+        category: 'Carnes a la Brasa de Encina',
+        items: Object.freeze([
+            { name: 'Chuleta de Ganado Mayor de los pastos verdes de Galicia (Kg.)', priceLabel: '45,00 €' },
+            { name: 'Chuletón maduración 45 días a la brasa (Kg.)', priceLabel: '65,00 €' },
+            { name: 'Solomillo de Ternera a la brasa o plancha', priceLabel: '23,50 €' },
+            { name: 'Entrecot de Añojo a la brasa', priceLabel: '20,50 €' },
+            { name: 'Chuletillas de Cordero Lechal', priceLabel: '22,10 €' },
+        ]),
+    },
+    {
+        category: 'Carnes en Salsa y Horno de Leña',
+        items: Object.freeze([
+            { name: 'Solomillo a la Pimienta verde o Pimienta negra', priceLabel: '25,00 €' },
+            { name: 'Solomillo al Roquefort', priceLabel: '26,00 €' },
+            { name: 'Entrecot a la Pimienta verde o Pimienta negra', priceLabel: '21,50 €' },
+            { name: 'Entrecot al Roquefort', priceLabel: '22,10 €' },
+            { name: 'Rabo de Buey estofado a la antigua con reducción de Rioja Alta (de encargo)', priceLabel: '21,00 €' },
+            { name: 'Cordero Lechal de Castilla al horno tradicional con carbón de encina (de encargo)', priceLabel: '26,00 €' },
+            { name: 'Cochinillo al horno de leña (de encargo)', priceLabel: '25,00 €' },
+            { name: 'Carrilleras de Ternera en su jugo (de encargo)', priceLabel: '22,00 €' },
+            { name: 'Salsas adicionales (Roquefort, Pimienta verde o negra, ali oli, mostaza)', priceLabel: '1,70 €' },
+        ]),
+    },
+    {
+        category: 'Postres y Tartas Caseras',
+        items: Object.freeze([
+            { name: 'Tarta de Hojaldre casera', priceLabel: '8,00 €' },
+            { name: 'Tarta de Manzana artesana', priceLabel: '8,00 €' },
+            { name: 'Tarta de Queso casera con frutos rojos', priceLabel: '8,00 €' },
+            { name: 'Tarta de Chocolate', priceLabel: '8,00 €' },
+            { name: 'Tarta San Marcos', priceLabel: '8,00 €' },
+            { name: 'Tarta de Pastel de Arroz vasco', priceLabel: '8,00 €' },
+            { name: 'Arroz con leche casero a la canela', priceLabel: '8,00 €' },
+            { name: 'Cuajada (Mamia) de leche de oveja', priceLabel: '8,00 €' },
+            { name: 'Pantxineta casera con Helado', priceLabel: '8,00 €' },
+            { name: 'Profiteroles caseros', priceLabel: '8,00 €' },
+            { name: 'Torrija caramelizada estilo Ezkertza Berria', priceLabel: '8,00 €' },
+            { name: 'Brownie de Chocolate / Trufas con nata', priceLabel: '8,00 €' },
+            { name: 'Copa de Helado (3 sabores) / Sorbete de Limón', priceLabel: '8,00 €' },
+            { name: 'Escocés / Irlandés / Valenciano', priceLabel: '8,00 €' },
+        ]),
+    },
+]);
+
+/**
+ * Bodega Oficial de Restaurante Ezkertza Berria (Derio) — Extraída bit a bit.
+ */
+export const EZKERTZA_WINE_CELLAR = Object.freeze([
+    {
+        category: 'D.O. Rioja Crianza',
+        wines: Object.freeze([
+            { name: 'Viña Salceda / Viña Pomal / Cerro Añón (Recomendados)', priceLabel: '15,00 €' },
+            { name: 'Luis Cañas Crianza', priceLabel: '18,00 €' },
+            { name: 'Piérola Crianza', priceLabel: '19,00 €' },
+            { name: 'Campillo Crianza', priceLabel: '20,00 €' },
+            { name: 'Viña Alberdi Crianza', priceLabel: '23,00 €' },
+            { name: 'Ostatu Selección / Altun La Cicatera Garnacha 2020 / Viña Pomal Garnacha 100%', priceLabel: '25,00 €' },
+            { name: 'Muga Crianza', priceLabel: '27,00 €' },
+        ]),
+    },
+    {
+        category: 'D.O. Rioja Reserva & Magnum',
+        wines: Object.freeze([
+            { name: 'San Cristóbal Reserva / Marqués de Vargas 2014', priceLabel: '24,00 €' },
+            { name: 'Ondarre Reserva', priceLabel: '25,00 €' },
+            { name: 'Campillo Reserva', priceLabel: '27,00 €' },
+            { name: 'Viña Arana Reserva', priceLabel: '29,00 €' },
+            { name: 'Remelluri Reserva', priceLabel: '30,00 €' },
+            { name: 'Viña Ardanza Reserva', priceLabel: '37,00 €' },
+            { name: 'Roda I / Imperial Reserva / Sierra Cantabria Cuvée', priceLabel: '39,00 €' },
+            { name: 'Magnum: Cerro Añón (35 €) · Marqués de Vitoria (35 €) · Alberdi (44 €) · Ramón Bilbao (47 €) · Edición Especial (52 €)', priceLabel: '35–52 €' },
+            { name: 'Medias botellas: 1/2 Alberdi (12,50 €) · 1/2 Luis Cañas (12,50 €) · 1/2 Campillo (13,50 €)', priceLabel: '12,50–13,50 €' },
+        ]),
+    },
+    {
+        category: 'D.O. Ribera del Duero, Bierzo, Toro y Oporto',
+        wines: Object.freeze([
+            { name: 'Quinta Tarsus Crianza', priceLabel: '20,00 €' },
+            { name: 'Vega Real El Empecinado', priceLabel: '23,00 €' },
+            { name: 'Dominio del Pidio', priceLabel: '25,00 €' },
+            { name: 'Pago de Carraovejas Crianza 2018 / Pago de Anguix', priceLabel: '45,00 €' },
+            { name: 'Alión (Vega-Sicilia)', priceLabel: '65,00 €' },
+            { name: 'Vega-Sicilia "Valbuena 5º"', priceLabel: '140,00 €' },
+            { name: 'Vega-Sicilia "Único"', priceLabel: '315,00 €' },
+            { name: 'D.O. Bierzo: Dominio de Tares Cepas Viejas (24 €) · D.O. Toro: Almirez (27 €)', priceLabel: '24–27 €' },
+            { name: 'Oporto: Graham’s 30 años (110,00 €) · Graham’s 40 años (150,00 €)', priceLabel: '110–150 €' },
+        ]),
+    },
+    {
+        category: 'Rosados, Blancos, Albariños, Txakolis, Cavas y Champagnes',
+        wines: Object.freeze([
+            { name: 'Rosados: Peñascal (9 €) · Chivite Navarro (10 €) · Marqués de Cáceres / Cresta Rosa / Moscato (13 €)', priceLabel: '9–13 €' },
+            { name: 'Albariños: Gundian (15 €) · Pazo San Mauro (20 €) · Mar de Frades (21 €)', priceLabel: '15–21 €' },
+            { name: 'Txakolinas: Txomin Etxaniz (17 €) · Señorío de Otxaran Bizkaiko Txakolina (21 €) · Gorka Izaguirre (22 €) · K25 (35 €)', priceLabel: '17–35 €' },
+            { name: 'Blancos & Sidra: Astigarraga Sidra (8 €) · Raimat Chardonnay (15 €) · Viña Esmeralda (15,50 €)', priceLabel: '8–15,50 €' },
+            { name: 'Cavas: Anna de Codorníu Brut Reserva (22,00 €) · Juvé & Camps Brut (31,00 €)', priceLabel: '22–31 €' },
+            { name: 'Champagnes: Taittinger Brut R. SU (58,00 €) · Moët & Chandon (58,00 €) · Veuve Clicquot (67,00 €)', priceLabel: '58–67 €' },
+        ]),
+    },
+]);
+
+/**
+ * Menús Especiales de Diario y Fin de Semana publicados en ezkertzaberria.com (Derio).
+ */
+export const EZKERTZA_DAILY_AND_SPECIAL_MENUS = Object.freeze([
+    {
+        id: 'menu-degustacion',
+        name: 'Menú Degustación Oficial',
+        priceEur: 29.9,
+        taxIncluded: true,
+        schedule: 'Disponible todos los días para que lo pruebes todo',
+        image: '/images/otzarreta/menu-degustacion-oficial.jpg',
+        courses: Object.freeze([
+            'Aperitivo del Chef',
+            'Entrante frío: Mousse de oca con sus tostas y lágrimas de purés',
+            'Entrante caliente: Hojaldre relleno de crema de Setas y Gambas',
+            'Marisco: Langostinos Extras a la plancha del Cantábrico',
+            'La Mar: Chipirones de Potera a la plancha encebollados',
+            'De la Tierra: Solomillo a la plancha con patatas y pimientos',
+            'Dulce: Pantxineta casera con helado',
+            'Bebidas: Copa de vino por persona (Tinto, Blanco Rueda, Rosado), servicio de pan y botella de agua cada 2 personas',
+        ]),
+    },
+    {
+        id: 'menu-ejecutivo',
+        name: 'Menú Ejecutivo',
+        priceEur: 25,
+        taxIncluded: true,
+        schedule: 'De Lunes a Viernes para los más exigentes',
+        image: '/images/otzarreta/menu-ejecutivo-oficial.jpg',
+        courses: Object.freeze([
+            'Aperitivo de temporada a la plancha: Langostinos del Cantábrico escoltados por zamburiña gallega',
+            'Entrante a elegir: Ensalada de tacos de bonito del norte al estilo Ezkertza Berria · Crepes de boletus edulis de temporada · Mousse de pato caramelizado con pan de pasas y nueces · Garbanzos de León con Bogavante del país · Alcachofas de Tudela en salsa verde',
+            'Plato Principal a elegir: Entrecot a la plancha (punto cliente) con piquillos · Carrilleras melosas con salsa de La Rioja Alta · Merluza del Cantábrico a la plancha estilo Bilbaína · Lomos de rape al horno o plancha con panadera',
+            'Postre a elegir: Mamia (cuajada) de leche de cabra con frutos del bosque · Tarta florentina o de zanahoria · Pantxineta tradicional con crema y nata · Torrija caramelizada estilo Ezkertza Berria · Zumo de naranja natural',
+            'Bebidas variadas: Tinto Crianza Rioja, Rueda o Rosado, refrescos o cerveza',
+        ]),
+    },
+    {
+        id: 'menu-fin-de-semana',
+        name: 'Menú Fin de Semana · Sugerencias del Chef',
+        priceEur: 40,
+        taxIncluded: true,
+        schedule: 'Sábados, Domingos y Festivos',
+        image: '/images/otzarreta/menu-findesemana-oficial.jpg',
+        courses: Object.freeze([
+            'Aperitivo de temporada: Dúo de Langostinos con Zamburiña Gallega a la plancha',
+            'Primeros a elegir: Ensalada de Taco de Bonito · Surtido en Pizarra de Ibéricos (jamón, lomo, chorizo, queso) · Dúo de Crepes de Boletus Edulis · Sopa de Pescado al estilo Arrantzale Ezkertza Berria · Pochas de Navarra con Almejas gallegas · Setas de cultivo a la crema de jabugo · Pote de Fabada Asturiana a la sidra · Almejas de Galicia a la sartén a la marinera',
+            'Principal a elegir: Láminas de Rape plancha/horno a la Bilbaína · Merluza del Cantábrico rellena de Marisco en salsa Mariscada · Cordero Asado de Castilla al agua con ensalada · Entrecote Añojo de Ternera gallego con pimientos · Txuleta Gallega 45 días maduración brasa/plancha (+20 € suplemento 1 kg)',
+            'Postres a elegir: Pantxineta rellena de nata y crema · Cuenco de Arroz con leche casero a la canela · Torrija Caramelizada Ezkertza Berria · Mamia cuajada de oveja con nueces y miel · Copa de Helados · Dúo de Piña y Kiwi · Tarta de queso casera con frutos rojos · Zumo de naranja natural',
+            'Bebidas incluidas: Servicio de pan, agua, cerveza, refresco, Vino Tinto Crianza, Blanco Rueda, Lambrusco o Rosado Navarro',
+        ]),
+    },
+    {
+        id: 'menu-chuleton',
+        name: 'Menú Chuletón a la Brasa',
+        priceEur: 30,
+        taxIncluded: true,
+        schedule: 'De Lunes a Viernes (mínimo 2 personas)',
+        image: '/images/otzarreta/carta-virtual-5.jpg',
+        courses: Object.freeze([
+            'Pimientos verdes del país',
+            'Ensalada de Lechuga y Cebolleta tierna',
+            'Patatas fritas caseras',
+            'Chuleta Gallega a la Brasa de encina',
+            'Botella Faustino Blanco Chardonnay (incluida para 2 personas)',
+        ]),
+    },
+]);
+
+/**
+ * Extras y Normativa Oficial de Comuniones (Página 8 de los PDFs de Comuniones 2025-2027).
+ */
+export const EZKERTZA_COMMUNION_EXTRAS_AND_RULES = Object.freeze({
+    maxDiningRoomTime: '19:00 horas (Hora máxima de uso del comedor)',
+    maxPartyAndDiscoTime: '22:00 horas (Castillo hinchable o Mago y Discoteca hasta las 22:00 h)',
+    childCommunionRule: 'El niño o niña que celebra la comunión computa como adulto; niños de 0 a 5 años disponen de Plato Combinado (26 € + IVA) y hasta 11 años de Menú Especial Niños (38 € + IVA).',
+    sgaeNote: 'SGAE y AGEDI no incluidos en los precios.',
+    extras: Object.freeze([
+        { name: 'Recena de Comunión (Pincho de tortilla, pulga de jamón, pulga de lomo, sándwich mixto y vegetal)', priceLabel: '12 € + IVA / persona (u opción por cantidad de dinero)' },
+        { name: 'Bebidas Varias (Vino Tinto, Blanco y Agua 1/6)', priceLabel: '8 € + IVA / persona (u opción por lo que pidan)' },
+        { name: 'Candy Bar (Carro con gominolas y dulces variados)', priceLabel: '350 € + IVA' },
+        { name: 'Fuente de Chocolate (Con frutas naturales y gominolas)', priceLabel: '400 € + IVA' },
+        { name: 'Espectáculo de Mago (1 Hora)', priceLabel: '400 € + IVA' },
+        { name: 'Animación de Payasos (1 Hora)', priceLabel: '450 € + IVA' },
+        { name: 'Proyección de Vídeos y Sonido', priceLabel: '100 € + IVA' },
+    ]),
+});
+
+/**
+ * Horarios Oficiales de Apertura en Derio (Abiertos los 7 días de la semana).
+ */
+export const EZKERTZA_OPENING_HOURS = Object.freeze([
+    { days: 'Lunes a Jueves', hours: '09:30 – 20:30 h' },
+    { days: 'Viernes y Sábado', hours: '09:30 – 23:00 h' },
+    { days: 'Domingo', hours: '10:30 – 20:30 h' },
+]);
+
+/**
+ * Instalaciones Oficiales del Caserío Ezkertza Berria en Derio (ezkertzaberria.com/instalaciones/).
+ */
+export const EZKERTZA_INSTALLATIONS = Object.freeze([
+    {
+        code: '01',
+        title: 'Amplios Comedores & Terraza Chill Out',
+        description: 'Amplios comedores climatizados en un caserío del siglo XX y una magnífica terraza y zona Chill Out donde desayunar, tomar un aperitivo o degustar cócteles y combinados con total intimidad.',
+        image: '/images/otzarreta/ezkertza-terraza-chillout.jpg',
+    },
+    {
+        code: '02',
+        title: 'Amplio Parking Gratuito & Zona Infantil con Columpios',
+        description: 'Situado a 8 minutos de Bilbao y a 5 minutos del Aeropuerto, con parking privado gratuito de más de 120 plazas (apto para autobuses) y campa verde segura con columpios y zona de juegos para niños.',
+        image: '/images/otzarreta/ezkertza-columpios-infantil.jpg',
+    },
+    {
+        code: '03',
+        title: 'Accesibilidad Total, Ascensor & Pet-Friendly',
+        description: 'Recinto totalmente adaptado para personas con diversidad funcional con ascensor interior, múltiples cambiadores de bebés y tronas, zona Wi-Fi en interior y exterior y mascotas bienvenidas.',
+        image: '/images/otzarreta/ezkertza-accesibilidad.jpg',
+    },
+    {
+        code: '04',
+        title: 'Jardines para Bodas Civiles & Exclusividad',
+        description: 'Entorno natural rodeado de verde donde celebrar ceremonias civiles al aire libre con carpa, oficiante y audifonía, personalización total del banquete y privacidad absoluta.',
+        image: '/images/otzarreta/ezkertza-boda-civil.jpg',
+    },
+]);
+
+/**
+ * Las 9 Preguntas Frecuentes (FAQ) Oficiales de ezkertzaberria.com/contacto/ (Derio).
+ */
+export const EZKERTZA_FAQS = Object.freeze([
+    {
+        question: '¿Se puede venir a comer con mascotas?',
+        answer: 'En nuestro restaurante Ezkertza Berria (Derio) las mascotas son bienvenidas.',
+    },
+    {
+        question: '¿Se puede venir a comer sin reserva?',
+        answer: 'Sí, se puede venir a comer sin reserva siempre y cuando tengamos capacidad disponible en nuestros amplios comedores.',
+    },
+    {
+        question: '¿Conviene reservar el restaurante para una celebración?',
+        answer: 'Para celebraciones familiares tipo bautizo, comunión, boda o congresos es conveniente realizar la reserva con antelación, ya que se firma un contrato y se recoge una fianza para blindar vuestra fecha.',
+    },
+    {
+        question: '¿Servís comida para veganos, vegetarianos, alérgicos y celíacos?',
+        answer: 'Sí, tenemos siempre alternativas dedicadas (incluyendo Menú Vegano de 8 pases y pan/platos sin gluten para celíacos), recomendando avisar con antelación.',
+    },
+    {
+        question: '¿Para llegar al restaurante hay servicio público de transporte?',
+        answer: 'Sí, además de estar a 8 minutos de Bilbao y 5 del aeropuerto en coche, existe la posibilidad de acercarse en transporte público mediante autobús y tren hasta Derio.',
+    },
+    {
+        question: '¿Existe un teléfono 24 horas para urgencias o reservas?',
+        answer: 'Sí, para cualquier urgencia de cancelaciones, reservas o eventos está operativo las 24 horas el teléfono directo de Eduardo Martínez: +34 619 45 53 96 (además del fijo +34 944 54 44 76).',
+    },
+    {
+        question: '¿Disponéis de cambiador de niños y tronas?',
+        answer: 'Sí, disponemos de múltiples cambiadores para bebés, tronas y zona exterior de campa y columpios segura.',
+    },
+    {
+        question: '¿Se puede ir a desayunar o tomar algo sin pasar por el comedor?',
+        answer: 'Sí, abrimos desde las 09:30 h (domingos 10:30 h) y contamos con cafetería y zona Chill Out con amplia terraza para desayunar, tomar el aperitivo o disfrutar de cócteles.',
+    },
+    {
+        question: '¿Disponéis de zona Wi-Fi en cafetería y comedores?',
+        answer: 'Sí, disponemos de cobertura Wi-Fi gratuita en todo el recinto, tanto en los comedores interiores como en la terraza y jardines exteriores.',
+    },
+]);
+
+/**
+ * Reseñas Reales verificadas en ezkertzaberria.com (Local Guides y Familias en Derio).
+ */
+export const EZKERTZA_REVIEWS = Object.freeze([
+    {
+        author: 'Asier Lekerika',
+        role: 'Local Guide · Google',
+        quote: 'Un restaurante escondido a 5 minutos de Bilbao. Todo un descubrimiento. Comida genial, instalaciones espectaculares, entorno maravilloso. Repetiremos.',
+    },
+    {
+        author: 'Juan Carlos Martínez Jaca',
+        role: 'Local Guide · Google',
+        quote: 'Si quieres estar bien atendido, tienes que ir al Ezkertza Berria. Los camareros son muy atentos y se come muy bien a precio ajustado. Recomendable.',
+    },
+    {
+        author: 'Aritz Ranero Fernández',
+        role: 'Comensal Menú Degustación',
+        quote: 'Menú degustación para 2, todo bien cocinado, buen sabor y buena presentación, y además buena atención. Para repetir, sin duda.',
+    },
+    {
+        author: 'Marisa García',
+        role: 'Boda Familiar en Derio',
+        quote: 'Comida excelente y el trato genial. Muchas gracias, hoy hemos celebrado la boda de mi hija y un 10, muchísimas gracias.',
+    },
+    {
+        author: 'Amaya Uribe & Olatz Badiola',
+        role: 'Celebración de Comuniones',
+        quote: 'Todo un acierto, tanto la comida como el servicio estuvieron totalmente a la altura. El sitio espectacular, con campa y zona de columpios segura para los niños.',
+    },
+    {
+        author: 'Bernardino Martín',
+        role: 'Local Guide · Google',
+        quote: 'Este restaurante está situado en un lugar privilegiado, rodeado de verde y en un entorno tipo caserío precioso. Tiene menús del día, ejecutivo, celebraciones y bodas.',
+    },
+]);
 
 /**
  * Reclamo canónico de cabecera que las dos superficies (Bento de `/otzarreta` y

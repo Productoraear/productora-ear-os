@@ -1,0 +1,241 @@
+'use client';
+
+/**
+ * ════════════════════════════════════════════════════════════════════════════
+ * COPILOTO ESPACIAL — SMART SOVEREIGN DOCK (SCROLL-AWARE CAPSULE)
+ * ════════════════════════════════════════════════════════════════════════════
+ * Doctrina Scroll-Aware (Cero botones parásitos en el Hero):
+ *   · Oculto mientras `scrollY < 280px`.
+ *   · Al superar 280px, emerge suavemente en `#030305` con `border-white/10`.
+ *   · Unifica la atención en una única cápsula interactiva:
+ *     [ Asistente de Sala / Evento ] | [ WhatsApp 24/7 ]
+ *   · Canvas Reactivo en vivo: permite ajustar comensales, reubicar distribución
+ *     de mesas (Seating Planner) y recalcular el total al céntimo (céntimos enteros).
+ * ════════════════════════════════════════════════════════════════════════════
+ */
+
+import React, { useEffect, useMemo, useState } from 'react';
+import { Bot, LayoutGrid, MessageCircle, ShieldCheck, Sparkles, X } from 'lucide-react';
+import {
+  CENTRALITA_EAR_OS,
+  DEPOSITO_STRIPE_EUR,
+  WATTS_PER_PAX,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+import { OTZARRETA_WEDDING_MENUS } from '@/lib/constants/otzarreta-entity';
+
+export interface SmartSovereignDockProps {
+  readonly initialPax?: number;
+  readonly scrollThresholdPx?: number;
+}
+
+function formatCentsToEur(cents: number): string {
+  const euros = (cents / 100).toFixed(2).replace('.', ',');
+  return `${euros} €`;
+}
+
+export function SmartSovereignDock({
+  initialPax = 120,
+  scrollThresholdPx = 280,
+}: SmartSovereignDockProps): React.JSX.Element | null {
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+  const [isCanvasOpen, setIsCanvasOpen] = useState<boolean>(false);
+  const [pax, setPax] = useState<number>(initialPax);
+  const [seatsPerTable, setSeatsPerTable] = useState<8 | 10 | 12>(10);
+  const [selectedMenuName, setSelectedMenuName] = useState<string>('Menú Ezkertza');
+
+  useEffect(() => {
+    const handleScroll = (): void => {
+      const currentY = window.scrollY;
+      setIsVisible(currentY >= scrollThresholdPx);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [scrollThresholdPx]);
+
+  const activeMenu = useMemo(
+    () =>
+      OTZARRETA_WEDDING_MENUS.find((m) => m.name === selectedMenuName) ??
+      OTZARRETA_WEDDING_MENUS.find((m) => m.priceEur === 155) ??
+      OTZARRETA_WEDDING_MENUS[0],
+    [selectedMenuName],
+  );
+
+  // Aritmética determinista en céntimos enteros
+  const financialSnapshot = useMemo(() => {
+    const tableCount = Math.max(1, Math.ceil(pax / seatsPerTable));
+    const totalWatts = pax * WATTS_PER_PAX;
+    const menuPriceEur = activeMenu?.priceEur ?? 155;
+    const banquetCents = Math.round(menuPriceEur * pax * 100);
+    const artistCents = Math.round(TARIFA_BASE_SOLISTA_EUR * 100);
+    const totalCents = banquetCents + artistCents;
+    const depositCents = Math.round(DEPOSITO_STRIPE_EUR * 100);
+    return {
+      tableCount,
+      totalWatts,
+      banquetCents,
+      artistCents,
+      totalCents,
+      depositCents,
+    };
+  }, [activeMenu, pax, seatsPerTable]);
+
+  const cleanPhone = CENTRALITA_EAR_OS.replace(/[^\d]/g, '');
+  const whatsappHref = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+    `Hola, solicito reserva asistida EAR OS (${pax} pax · ${financialSnapshot.tableCount} mesas · Menú ${activeMenu.name})`,
+  )}`;
+
+  if (!isVisible) {
+    return null;
+  }
+
+  return (
+    <div
+      data-testid="smart-sovereign-dock"
+      className="fixed inset-x-0 bottom-4 z-50 mx-auto flex max-w-xl flex-col items-center px-4 transition-all duration-300"
+    >
+      {isCanvasOpen && (
+        <div className="mb-3 w-full rounded-2xl border border-white/10 bg-[#030305]/95 p-4 text-white shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+          <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#ecb613]" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+                Canvas Reactivo · Seating & Escandallo en Vivo
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsCanvasOpen(false)}
+              className="rounded-lg p-1 text-white/60 hover:bg-white/10 hover:text-white"
+              aria-label="Cerrar asistente espacial"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {/* Control de Aforo y Reubicación de Mesas */}
+            <div className="rounded-xl border border-white/10 bg-[#0A0A0E] p-3">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-white/60">
+                  Aforo & Distribución 3D
+                </span>
+                <LayoutGrid className="h-3.5 w-3.5 text-[#ecb613]" />
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="dock-pax-range" className="text-xs text-white/80">
+                  {pax} comensales
+                </label>
+                <span className="rounded-md bg-[#ecb613]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#ecb613]">
+                  {financialSnapshot.tableCount} mesas ({seatsPerTable}/mesa)
+                </span>
+              </div>
+              <input
+                id="dock-pax-range"
+                type="range"
+                min={40}
+                max={320}
+                step={5}
+                value={pax}
+                onChange={(e) => setPax(Number.parseInt(e.target.value, 10))}
+                className="mt-2 w-full accent-[#ecb613]"
+              />
+              <div className="mt-2 flex gap-1.5">
+                {([8, 10, 12] as const).map((size) => (
+                  <button
+                    key={size}
+                    type="button"
+                    onClick={() => setSeatsPerTable(size)}
+                    className={`flex-1 rounded-lg border px-2 py-1 font-mono text-[10px] transition-colors ${
+                      seatsPerTable === size
+                        ? 'border-[#ecb613] bg-[#ecb613]/20 text-[#ecb613]'
+                        : 'border-white/10 bg-black/40 text-white/60 hover:text-white'
+                    }`}
+                  >
+                    {size} pax/mesa
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Desglose Financiero al Céntimo en Vivo */}
+            <div className="rounded-xl border border-white/10 bg-[#0A0A0E] p-3">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-white/60">
+                  Escandallo Multi-Proveedor
+                </span>
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+              </div>
+              <div className="space-y-1 font-mono text-[11px]">
+                <div className="flex justify-between text-white/75">
+                  <span>{activeMenu.name}:</span>
+                  <span>{formatCentsToEur(financialSnapshot.banquetCents)}</span>
+                </div>
+                <div className="flex justify-between text-white/75">
+                  <span>Solista Gala (e78903):</span>
+                  <span>{formatCentsToEur(financialSnapshot.artistCents)}</span>
+                </div>
+                <div className="flex justify-between text-white/50">
+                  <span>Potencia Acústica:</span>
+                  <span>{financialSnapshot.totalWatts} W SPL</span>
+                </div>
+                <div className="mt-1.5 flex justify-between border-t border-white/10 pt-1.5 text-xs font-bold text-[#ecb613]">
+                  <span>Total Exacto:</span>
+                  <span>{formatCentsToEur(financialSnapshot.totalCents)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex gap-1.5">
+              {OTZARRETA_WEDDING_MENUS.map((menu) => (
+                <button
+                  key={menu.name}
+                  type="button"
+                  onClick={() => setSelectedMenuName(menu.name)}
+                  className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] transition-colors ${
+                    selectedMenuName === menu.name
+                      ? 'border-[#ecb613] bg-[#ecb613] font-bold text-[#030305]'
+                      : 'border-white/10 bg-white/5 text-white/70 hover:text-white'
+                  }`}
+                >
+                  {menu.priceEur ?? 155} €
+                </button>
+              ))}
+            </div>
+            <span className="font-mono text-[10px] text-emerald-400">
+              Fianza Price-Lock: {formatCentsToEur(financialSnapshot.depositCents)}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Cápsula Única Unificada (#030305 + border-white/10) */}
+      <div className="flex items-center divide-x divide-white/10 rounded-full border border-white/10 bg-[#030305]/95 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+        <button
+          type="button"
+          onClick={() => setIsCanvasOpen((prev) => !prev)}
+          className="inline-flex items-center gap-2 rounded-l-full px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:text-[#ecb613]"
+        >
+          <Bot className="h-4 w-4 text-[#ecb613]" />
+          <span>Asistente de Sala / Evento</span>
+        </button>
+
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-r-full px-3.5 py-1.5 text-xs font-medium text-emerald-400 transition-colors hover:text-emerald-300"
+        >
+          <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+          <MessageCircle className="h-3.5 w-3.5" />
+          <span>WhatsApp 24/7</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export default SmartSovereignDock;
