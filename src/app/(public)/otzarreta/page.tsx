@@ -378,33 +378,6 @@ export default async function OtzarretaFlagshipPage({
           </div>
         </div>
       </footer>
-    
-      {/* ── DOCK FLOTANTE PERMANENTE DE WHATSAPP (CONSERJERÍA ACTIVA) ─── */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
-        <a
-          href={whatsappConciergeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contactar por WhatsApp con la Conserjería de Ezkertza Berria"
-          className="group relative flex items-center gap-3 rounded-full border border-emerald-400/40 bg-[#0A0A0E]/95 px-4 py-3 shadow-[0_10px_35px_rgba(0,0,0,0.8),0_0_20px_rgba(37,211,102,0.3)] backdrop-blur-md transition-all hover:scale-105 hover:border-emerald-400 active:scale-95"
-        >
-          <span className="relative flex h-3.5 w-3.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-emerald-500" />
-          </span>
-          <div className="flex flex-col text-left">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
-              Atención Inmediata
-            </span>
-            <span className="text-xs font-semibold text-white group-hover:text-emerald-300">
-              WhatsApp · Eduardo Martínez
-            </span>
-          </div>
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-black">
-            <Phone className="h-4 w-4 fill-black" />
-          </div>
-        </a>
-      </div>
     </main>
   );
 }

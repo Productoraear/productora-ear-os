@@ -22,7 +22,8 @@ import {
   Phone,
   Calendar,
 } from 'lucide-react';
-import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { supplierLineMask } from '@/lib/providers/sovereign-lead-gate';
 import {
   OTZARRETA_ENTITY,
   OTZARRETA_WEDDING_MENUS,
@@ -196,7 +197,7 @@ export function MichelinSevenStarMenuExperience({
               en cada celebración en Derio.&rdquo;
             </p>
             <p className="mt-1.5 font-mono font-semibold text-[#ecb613]">
-              — Eduardo Martínez · Tel. 24h: +34 619 455 396
+              — Eduardo Martínez · Conserjería 24h: {CENTRALITA_EAR_OS}
             </p>
           </div>
         </div>
@@ -1051,8 +1052,8 @@ export function MichelinSevenStarMenuExperience({
               <div className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#ecb613]" />
                 <span>
-                  Reservas Comedor: <strong>+34 944 544 476</strong> · Urgencias 24h Eduardo:{' '}
-                  <strong>+34 619 455 396</strong>
+                  Conserjería de Reservas: <strong>{CENTRALITA_EAR_OS}</strong> · Línea directa{' '}
+                  <strong>{supplierLineMask(OTZARRETA_ENTITY.primaryPhone)}</strong> (al confirmar visita)
                 </span>
               </div>
             </div>

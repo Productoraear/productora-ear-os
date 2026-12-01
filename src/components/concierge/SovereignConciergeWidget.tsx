@@ -162,12 +162,12 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   }
   if (isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
     return {
-      title: 'Ezkertza Berria & Otzarreta · Derio',
+      title: 'Restaurante Ezkertza Berria · Derio',
       badge: OTZARRETA_WEDDING_MENUS_CLAIM,
-      greeting: `Bienvenido a Ezkertza Berria & Otzarreta (Derio, desde ${OTZARRETA_ENTITY.foundedYear}). Brasa de encina, salón 200 pax, jardín 350 pax y 4 menús desde ${OTZARRETA_ENTITY.weddingPriceFromEur} € + IVA.`,
+      greeting: `Bienvenido al Caserío Restaurante Ezkertza Berria (Derio, Bizkaia). Asador vasco con parrilla de carbón de encina y sarmiento, salones para hasta 350 comensales y menús de gala oficiales desde 100 € / 145 € + IVA bajo la dirección de Eduardo Martínez. ¿En qué fecha tienes pensado tu banquete o celebración?`,
       category: 'Fincas',
-      providerName: 'Ezkertza Berria & Otzarreta / Eduardo Martínez',
-      suggestedWa: 'Hola, estoy en la ficha de Ezkertza Berria & Otzarreta (Derio) y deseo consultar disponibilidad y menús para mi evento.',
+      providerName: 'Restaurante Ezkertza Berria / Eduardo Martínez',
+      suggestedWa: 'Hola, estoy en la ficha de Restaurante Ezkertza Berria (Derio) y deseo consultar disponibilidad y menús para mi evento.',
     };
   }
   if (pathname.includes('/fincas')) {
@@ -616,14 +616,6 @@ export function SovereignConciergeWidget({
 
   // Exclude from admin back-office routes
   if (!mounted || pathname.startsWith('/admin') || pathname.startsWith('/panel')) {
-    return null;
-  }
-
-  // `/otzarreta`: la conversión se canaliza por el CTA flotante de WhatsApp
-  // directo a la Centralita. Se desactiva el modal web del Concierge en esta
-  // ficha insignia para eliminar la superposición de disparadores flotantes y
-  // no desviar el lead fuera del canal soberano (+34 693 693 048).
-  if (OTZARRETA_FLAGSHIP_PATTERN.test(pathname)) {
     return null;
   }
 
