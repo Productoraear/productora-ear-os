@@ -981,38 +981,29 @@ export function SovereignConciergeWidget({
         </div>
       )}
 
-      {/* ─── BURBUJA FLOTANTE PRINCIPAL (SILICON VALLEY S-CLASS: INVISIBLE POR DEFECTO) ─── */}
-      <button
-        type="button"
-        id="concierge-trigger-button"
-        data-testid="concierge-trigger"
-        onClick={() => {
-          setIsOpen((prev) => !prev);
-          if (isOpen) stopSpeech();
-        }}
-        aria-label="Abrir el Maître de Sala"
-        className={`pointer-events-auto items-center gap-3 rounded-pill border border-white/[0.08] bg-[#08080C]/95 px-2 py-1.5 shadow-micro-border backdrop-blur-2xl transition-colors duration-160 ease-hallmark hover:bg-[#0E0E14] hover:shadow-perimeter-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none ${
-          isOpen ? 'flex min-h-[52px]' : 'sr-only'
-        }`}
-      >
-        {/* Indicador de canal: anillo de oro, estático. Cero punto verde de
-            presencia no sondeada (AF-1) y cero pulso continuo (Floor 10). */}
-        <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#ecb613]/30 bg-[#0E0E14] text-[#ecb613]">
-          {isOpen ? <X size={17} aria-hidden="true" /> : <Bot size={18} aria-hidden="true" />}
-          {!isOpen && (
-            <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#ecb613] ring-2 ring-[#08080C]" />
-          )}
-        </span>
-
-        {/* Etiqueta: quién responde y por qué canal, sin promesas de tiempo
-            que ninguna sonda verifique. 14 px limpios. */}
-        <span className="hidden pr-3 text-left sm:flex sm:flex-col">
-          <span className="text-[0.875rem] font-semibold leading-tight text-[#F4F1EA]">Maître de Sala</span>
-          <span className="text-xs leading-tight text-[#8E8A80]">
-            {isOpen ? 'Conversación abierta' : routeContext.badge}
+      {/* ─── BURBUJA FLOTANTE PRINCIPAL: erradicado el botón residual 18×14 px cuando está cerrado ─── */}
+      {isOpen && (
+        <button
+          type="button"
+          id="concierge-trigger-button"
+          data-testid="concierge-trigger"
+          onClick={() => {
+            setIsOpen(false);
+            stopSpeech();
+          }}
+          aria-label="Cerrar el Maître de Sala"
+          className="pointer-events-auto flex min-h-[52px] items-center gap-3 rounded-pill border border-white/[0.08] bg-[#08080C]/95 px-2 py-1.5 shadow-micro-border backdrop-blur-2xl transition-colors duration-160 ease-hallmark hover:bg-[#0E0E14] hover:shadow-perimeter-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none"
+        >
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#ecb613]/30 bg-[#0E0E14] text-[#ecb613]">
+            <X size={17} aria-hidden="true" />
           </span>
-        </span>
-      </button>
+
+          <span className="hidden pr-3 text-left sm:flex sm:flex-col">
+            <span className="text-[0.875rem] font-semibold leading-tight text-[#F4F1EA]">Maître de Sala</span>
+            <span className="text-xs leading-tight text-[#8E8A80]">Conversación abierta</span>
+          </span>
+        </button>
+      )}
     </div>
   );
 }

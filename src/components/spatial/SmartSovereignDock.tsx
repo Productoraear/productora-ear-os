@@ -30,6 +30,7 @@ export interface SmartSovereignDockProps {
 }
 
 const OTZARRETA_ROUTE_RE = /^\/otzarreta(?:\/|$)/i;
+const ARTISTS_ROUTE_RE = /^\/artistas(?:\/|$)/i;
 
 function formatCentsToEur(cents: number): string {
   const euros = (cents / 100).toFixed(2).replace('.', ',');
@@ -46,7 +47,13 @@ export function SmartSovereignDock({
   const [selectedMenuName, setSelectedMenuName] = useState<string>('Menú Ezkertza');
 
   const isOtzarretaRoute = pathname !== null && OTZARRETA_ROUTE_RE.test(pathname);
+  const isArtistsRoute = pathname !== null && ARTISTS_ROUTE_RE.test(pathname);
+  // Voz de sala en /otzarreta: fijo oficial (+34 944 544 476). Resto del dominio: Centralita (+34 693 693 048).
   const gatedPhoneDisplay = isOtzarretaRoute ? OTZARRETA_ENTITY.primaryPhone : CENTRALITA_EAR_OS;
+  // WhatsApp de Eduardo en /otzarreta: móvil verificado (+34 619 455 396). Resto: Centralita (+34 693 693 048).
+  const gatedWhatsappDisplay = isOtzarretaRoute
+    ? OTZARRETA_ENTITY.whatsappPhone
+    : CENTRALITA_EAR_OS;
 
   const activeMenu = useMemo(
     () =>
@@ -75,13 +82,24 @@ export function SmartSovereignDock({
     };
   }, [activeMenu, pax, seatsPerTable]);
 
-  const cleanPhone = gatedPhoneDisplay.replace(/[^\d]/g, '');
-  const whatsappHref = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+  const cleanVoicePhone = gatedPhoneDisplay.replace(/[^\d]/g, '');
+  const cleanWhatsappPhone = isOtzarretaRoute
+    ? OTZARRETA_ENTITY.whatsappPhoneRaw
+    : CENTRALITA_EAR_OS.replace(/[^\d]/g, '');
+  const whatsappHref = `https://wa.me/${cleanWhatsappPhone}?text=${encodeURIComponent(
     isOtzarretaRoute
       ? `Hola Eduardo Martínez (Restaurante Ezkertza Berria · Derio), solicito disponibilidad para ${pax} pax (${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`
-      : `Hola Centralita EAR OS, solicito reserva asistida (${pax} pax · ${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`,
+      : isArtistsRoute
+        ? 'Hola Centralita EAR OS, solicito disponibilidad y presupuesto artístico para mi evento.'
+        : `Hola Centralita EAR OS, solicito reserva asistida (${pax} pax · ${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`,
   )}`;
-  const telHref = `tel:+${cleanPhone}`;
+  const telHref = `tel:+${cleanVoicePhone}`;
+
+  const handleOpenAssistant = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('open-ai-concierge'));
+    }
+  };
 
   return (
     <div
@@ -210,7 +228,7 @@ export function SmartSovereignDock({
       <div className="pointer-events-auto flex items-center divide-x divide-white/10 rounded-full border border-white/10 bg-[#030305]/95 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
         <button
           type="button"
-          onClick={() => setIsCanvasOpen((prev) => !prev)}
+          onClick={handleOpenAssistant}
           className="inline-flex items-center gap-2 rounded-l-full px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:text-[#ecb613]"
         >
           <Bot className="h-4 w-4 text-[#ecb613]" />
@@ -233,7 +251,13 @@ export function SmartSovereignDock({
         >
           <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
           <MessageCircle className="h-3.5 w-3.5" />
-          <span>{isOtzarretaRoute ? `Eduardo · ${gatedPhoneDisplay}` : 'WhatsApp 24/7'}</span>
+          <span>
+            {isOtzarretaRoute
+              ? `Eduardo · ${gatedWhatsappDisplay}`
+              : isArtistsRoute
+                ? 'WhatsApp Artistas'
+                : 'WhatsApp 24/7'}
+          </span>
         </a>
       </div>
     </div>

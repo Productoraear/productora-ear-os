@@ -1064,6 +1064,8 @@ export const OTZARRETA_ENTITY = Object.freeze({
     phones: Object.freeze(['+34 944 544 476', '+34 619 455 396']),
     primaryPhone: '+34 944 544 476',
     primaryPhoneRaw: '+34944544476',
+    whatsappPhone: '+34 619 455 396',
+    whatsappPhoneRaw: '34619455396',
     email: 'info@ezkertzaberria.com',
     website: 'https://www.ezkertzaberria.com/',
     socials: Object.freeze({

@@ -111,9 +111,20 @@ export function MobileExperienceProvider({ children }: { children: React.ReactNo
   const [config, setConfig] = useState<MobileStudioConfig>(DEFAULT_MOBILE_STUDIO_CONFIG);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // Carga inicial: API + LocalStorage fallback
+  // Carga inicial: solo consultar API protegida /api/admin/* en rutas /admin
   useEffect(() => {
     let isMounted = true;
+    const isAdminRoute =
+      typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+
+    if (!isAdminRoute) {
+      setConfig(DEFAULT_MOBILE_STUDIO_CONFIG);
+      setIsLoading(false);
+      return () => {
+        isMounted = false;
+      };
+    }
+
     const fetchConfig = async () => {
       try {
         const res = await fetch('/api/admin/mobile-studio/config');
@@ -129,7 +140,7 @@ export function MobileExperienceProvider({ children }: { children: React.ReactNo
             setConfig(JSON.parse(cached));
           }
         }
-      } catch (err) {
+      } catch {
         const cached = localStorage.getItem('ear_mobile_studio_config');
         if (cached && isMounted) {
           setConfig(JSON.parse(cached));
