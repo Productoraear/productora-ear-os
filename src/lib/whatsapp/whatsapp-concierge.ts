@@ -56,6 +56,10 @@ import {
   resolveTrojanShowcaseQuery,
   type TrojanShowcaseMatch,
 } from '@/lib/whatsapp/trojan-rag-resolver';
+import {
+  triageWhatsAppVerticalContext,
+  type WhatsAppVerticalTriageResult,
+} from '@/lib/agents/context/provider-context';
 
 /* ──────────────────────────────────────────────────────────────────────────── */
 /* 0 · Constantes de contrato                                                  */
@@ -559,6 +563,8 @@ export interface ConciergePlanBody {
   readonly stateMachine?: SectoralStateMachineTransition;
   /** Respuesta RAG determinista del escaparate Caballo de Troya (partidas/FAQs/rider). */
   readonly trojanShowcaseMatch?: TrojanShowcaseMatch | null;
+  /** Triaje polimórfico de las 5 Macro-Verticales (Bodas/Empresas/Gobiernos/Familia/Arsenal). */
+  readonly verticalTriage?: WhatsAppVerticalTriageResult | null;
 }
 
 export interface ConciergePlan extends ConciergePlanBody {
@@ -731,6 +737,9 @@ export function renderWhatsAppReply(plan: ConciergePlanBody): string {
     lines.push(`Dossier verificado (${plan.trojanShowcaseMatch.headline}):`);
     lines.push(plan.trojanShowcaseMatch.factualSummary);
     lines.push(plan.trojanShowcaseMatch.conversionPrompt);
+  } else if (plan.verticalTriage !== undefined && plan.verticalTriage !== null && plan.verticalTriage.matched) {
+    lines.push('');
+    lines.push(plan.verticalTriage.reply);
   }
 
   if (plan.suggestions.length > 0) {
@@ -808,6 +817,7 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
   const query: string = event.fichaSlug ?? event.text;
   const intent: ConciergeIntent = extractIntent(event.text);
   const trojanShowcaseMatch: TrojanShowcaseMatch | null = resolveTrojanShowcaseQuery(event.text);
+  const verticalTriage: WhatsAppVerticalTriageResult = triageWhatsAppVerticalContext(event.text);
 
   const suggestions: readonly IndexEntry[] =
     event.fichaSlug !== null
@@ -899,6 +909,7 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
     humanPhone: CENTRALITA_EAR_OS,
     stateMachine,
     trojanShowcaseMatch,
+    verticalTriage,
   };
 
   const replyText: string = renderWhatsAppReply(body);

@@ -44,6 +44,12 @@ import {
   OTZARRETA_HUB,
   OTZARRETA_MUNICIPALITIES
 } from '@/lib/seo/otzarreta-dominance-engine';
+import {
+  buildDynamicBreadcrumbs,
+  buildUniversalTaxonomyNode,
+  inferVerticalFromPathOrQuery,
+  projectPolymorphicProvider,
+} from '@/lib/taxonomy/universal-taxonomy-router';
 
 /**
  * Sujeto canÃ³nico de los CTAs de esta alianza. Vive en el Data Lake de
@@ -92,21 +98,48 @@ export const metadata: Metadata = {
 export default async function OtzarretaFlagshipPage({
   searchParams,
 }: {
-  searchParams: Promise<{ malla?: string | string[] }>;
+  searchParams: Promise<{ malla?: string | string[]; vertical?: string | string[] }>;
 }): Promise<React.JSX.Element> {
   const sp = await searchParams;
   const mallaDemo = sp.malla === '1';
+  const activeVertical = inferVerticalFromPathOrQuery('/otzarreta', sp.vertical);
+  const taxonomyNode = buildUniversalTaxonomyNode({
+    vertical: activeVertical,
+    trojanCategory: 'RESTAURANTE_BODA',
+    province: 'Bizkaia',
+    municipality: 'Derio',
+    providerSlug: 'restaurante-ezkertza-berria',
+    providerName: 'Restaurante Ezkertza Berria',
+    customStorefrontPath: '/otzarreta',
+  });
+  const polymorphicSchema = projectPolymorphicProvider({
+    vertical: activeVertical,
+    trojanCategory: 'RESTAURANTE_BODA',
+    providerSlug: 'restaurante-ezkertza-berria',
+    providerName: 'Restaurante Ezkertza Berria',
+    province: 'Bizkaia',
+    municipality: 'Derio',
+    overridePath: '/otzarreta',
+  });
+  const dynamicBreadcrumbs = buildDynamicBreadcrumbs(
+    activeVertical,
+    taxonomyNode.level2Gremio.label,
+    taxonomyNode.level3Subcategory.label,
+    'Bizkaia',
+    'Restaurante Ezkertza Berria',
+    { customProviderPath: '/otzarreta' },
+  );
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['Restaurant', 'EventVenue'],
+        '@type': [...polymorphicSchema.schemaTypes],
         '@id': 'https://productoraear.com/otzarreta#venue',
         name: 'Restaurante Ezkertza Berria',
         alternateName: 'Caserío Jatetxea Ezkertza Berria',
-        description:
-          `Caserío tradicional vasco para banquetes de boda y eventos corporativos para hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales con parrilla al carbón de Eduardo Martínez.`,
-        url: 'https://productoraear.com/otzarreta',
+        description: polymorphicSchema.description,
+        url: polymorphicSchema.canonicalUrl,
         servesCuisine: ['Basque', 'Parrilla', 'Traditional Spanish', 'Seafood', 'Asador'],
         priceRange: '€€€',
         address: {
@@ -135,21 +168,8 @@ export default async function OtzarretaFlagshipPage({
         ]
       },
       {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Bizkaia',
-            item: 'https://productoraear.com/otzarreta',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Restaurante Ezkertza Berria',
-            item: 'https://productoraear.com/otzarreta',
-          },
-        ]
+        '@type': dynamicBreadcrumbs['@type'],
+        itemListElement: dynamicBreadcrumbs.itemListElement,
       }
     ]
   };
@@ -352,32 +372,6 @@ export default async function OtzarretaFlagshipPage({
       {/* â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â” */}
       {/* 10. DATOS DE CONTACTO & FICHA TÃ‰CNICA                  */}
       {/* â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â” */}
-      <footer className="mx-auto w-full max-w-7xl border-t border-white/10 px-4 pt-10 text-xs text-gray-400 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div className="min-w-0">
-            <div className="font-bold text-white text-sm mb-1">Restaurante Ezkertza Berria</div>
-            <p>{OTZARRETA_ENTITY.affiliatedVenues[0].address}</p>
-            <p className="mt-2 leading-relaxed text-gray-500">
-              {supplierContactWithheldNotice('Restaurante Ezkertza Berria')}
-            </p>
-          </div>
-
-          <div className="min-w-0">
-            <div className="font-bold text-white text-sm mb-1">Centralita Soberana Productora EAR</div>
-            <p>Atención y Conserjería de Bodas: {CENTRALITA_EAR_OS}</p>
-            <p className="mt-1">Párking privado cerrado más de {OTZARRETA_SEATING_PRESET.parkingSpaces} plazas</p>
-            <p className="mt-1">Dirección Gastronómica: Eduardo Martínez</p>
-            <p>Parrilla al carbón de encina y cocina de cazuela</p>
-          </div>
-
-          <div className="min-w-0 text-left md:text-right">
-            <div className="font-bold text-white text-sm mb-1">Restaurante Ezkertza Berria · Derio</div>
-            <p>Bizkaia / Txorierri · Asador & Finca de Banquetes</p>
-            <p className="mt-1">{OTZARRETA_WEDDING_MENUS_CLAIM}</p>
-            <p>© {new Date().getFullYear()} Restaurante Ezkertza Berria & Productora EAR</p>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

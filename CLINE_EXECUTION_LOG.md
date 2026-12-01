@@ -1,3 +1,41 @@
+# SIGMA://CLOSE/v1
+- **Task ID:** OMEGA_POLYMORPHIC_N_VERTICALS_CONSTITUTION_AND_INGESTION
+- **Fecha:** 2026-12-01 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVAS OMEGA: INDUSTRIALIZACIÓN DE INVENTARIO, MOTOR POLIMÓRFICO UNIVERSAL DE ARTISTAS & VENUES (5 MACRO-VERTICALES) & PROTOCOLO BLACK-BOX LEDGER*
+- **Ejecutor:** Antigravity (Arquitecto Orquestador) / Cline ("El Obrero")
+- **estado_bloque:** VERIFICADO (416/416 Aserciones Polimórficas PASS · 250 Proveedores Bizkaia/Madrid en PostgreSQL 16 · SSOT Resellado Exit 0 · Compuertas Mecánicas Exit 0)
+- **hecho:**
+  1. **Constitución Suprema & Black-Box Ledger (`scripts/workers/seal_master_constitution.cjs`):**
+     - `AGENTS.md`: Añadidas secciones `§4ter` (Doctrina de Taxonomía Polimórfica en `/bodas`, `/empresas`, `/gobiernos`, `/familia`, `/arsenal`) y `§9` (Protocolo Black-Box Ledger FinOps).
+     - `.clinerules`: Añadida sección `§15` (`BBL-1`, `BBL-2` de ejecución silenciosa y consulta obligatoria de `.ear_state.json`).
+     - `src/lib/constants/ear-os-ssot.ts` y `src/lib/security/ssotIntegrityGuard.ts`: Incorporado `UNIVERSAL_VERTICALS` + verificación de `CENTRALITA_EAR_OS` (`+34 693 693 048`) y resellado criptográfico `KNOWN_GOOD_SSOT_HASH = 3f761fcf9391c644b55f8f606a743282fa30da50848ab69948852b3546a2a155`.
+     - `.ear_state.json`: Inicializado y sincronizado con telemetría verificada.
+  2. **Motor Polimórfico Universal de 5 Niveles (`src/lib/taxonomy/universal-taxonomy-router.ts` & `src/lib/seo/schemaOrgGenerator.ts`):**
+     - Nivel 1 (`bodas` | `empresas` | `gobiernos` | `familia` | `arsenal`), Nivel 2 (`musica` | `shows-corporativos` | `festejos-cultura` | `serenatas-homenajes` | `sonorizacion-directo` + macro-gremios de venues), Nivel 3 (`solistas` | `mariachis` | `orquestas` | `cuartetos-cuerda` | `djs` | `shows-ecuestres`), Nivel 4 (52 provincias españolas con logística determinista desde Hub Méntrida/Madrid) y Nivel 5 (`/artistas/[slug]` y `/otzarreta`).
+     - Constructor `buildDynamicArtistSchema(artist, vertical, province)` con `@type` exactos (`["MusicGroup","Service"]`, `["PerformingGroup","BusinessEvent"]`, `["GovernmentService","MusicEvent"]`, `["Service","IndividualProduct"]`, `["Service","Product"]`) y `BreadcrumbList` de 6 posiciones (`Inicio` + 5 niveles).
+     - Proyección polimórfica de Venues en `/otzarreta` (`EventVenue`/`Restaurant`, `BusinessEvent`/`ConferenceCenter`, `FoodEstablishment`/`Restaurant`) y eliminación de footer secundario duplicado.
+  3. **Sutura del Roster Diamante Rojo, Triaje WhatsApp y Canal Conversacional:**
+     - `src/lib/constants/pricing-catalog.ts` y `src/lib/constants/sovereign-artists-roster.ts`: Proyección sin colisiones de los 6 escalones de Edwin Agudelo (`350 €`, `600 €`, `750 €`, `900 €`, `1.300 €`, `2.800 €–5.500 €`) con fianza Stripe `100 €` y Split `80/10/10`.
+     - `src/lib/agents/context/provider-context.ts` y `src/lib/whatsapp/whatsapp-concierge.ts`: Triaje determinista por vertical (boda, empresa factura NIF + 6+ multipista, ayuntamiento Art. 118 LCSP + VIMUME, serenata madre `350 €` con flores).
+     - `src/components/spatial/SmartSovereignDock.tsx` y `src/app/layout.tsx`: Montaje global incondicional con línea directa de Eduardo Martínez (`+34 944 544 476`) en `/otzarreta` y Centralita (`+34 693 693 048`) en el resto del dominio.
+  4. **CI/CD Bare-Metal Coolify e Ingesta PostgreSQL 16 (`scripts/workers/ingest_all_harvested_vendors.cjs`):**
+     - `.github/workflows/deploy-ghcr.yml`: Secret `COOLIFY_DEPLOY_WEBHOOK` activo + compuerta bloqueante `prod_deploy_freshness.cjs --wait=2100`.
+     - `prisma/schema.prisma` + migración `20261201124500_add_supported_verticals`: Columna `supportedVerticals TEXT[]` aplicada en vivo; `250` perfiles multiversales de Bizkaia y Madrid, `3.096` campos `ProviderProfileField` (esquema 380) y `397` activos HD `MediaAsset` (`cdn0.bodas.net/vendor/...`) persistidos en PostgreSQL 16.
+- **tabla_resolucion_rutas_polimorficas:**
+  - `/bodas/musica/solistas/{provincia}/edwin-agudelo` -> `["MusicGroup", "Service"]` (`350 €` / `750 €`, `12 W/pax`)
+  - `/empresas/shows-corporativos/solistas/{provincia}/edwin-agudelo` -> `["PerformingGroup", "BusinessEvent"]` (Factura NIF + RC `1.000.000 €`)
+  - `/gobiernos/festejos-cultura/solistas/{provincia}/edwin-agudelo` -> `["GovernmentService", "MusicEvent"]` (Art. 118 LCSP `< 14.250 €` + FACe + VIMUME)
+  - `/familia/serenatas-homenajes/solistas/{provincia}/edwin-agudelo` -> `["Service", "IndividualProduct"]` (`350 €` + sombreros + ramo cortesía)
+  - `/arsenal/sonorizacion-directo/solistas/{provincia}/edwin-agudelo` -> `["Service", "Product"]` (Bose F1 + Shure Axient + Ley 37/2003)
+  - `/bodas|empresas|familia/.../bizkaia/derio/restaurante-otzarreta` -> `EventVenue` / `ConferenceCenter` / `FoodEstablishment`
+- **evidence[]:**
+  - CLAIM-OMG-01 :: cmd="node scripts/workers/seal_master_constitution.cjs" :: exit=0 :: hash="3f761fcf9391c644b55f8f606a743282fa30da50848ab69948852b3546a2a155" :: ts=2026-12-01T12:08Z
+  - CLAIM-OMG-02 :: cmd="node scripts/test_artist_polymorphic_engine.cjs" :: exit=0 :: assertions="416/416 PASS" :: ts=2026-12-01T12:19Z
+  - CLAIM-OMG-03 :: cmd="node --env-file-if-exists=.env.local scripts/workers/ingest_all_harvested_vendors.cjs" :: exit=0 :: rows="250 profiles / 3096 fields / 397 HD assets" :: ts=2026-12-01T12:22Z
+  - CLAIM-OMG-04 :: cmd="npm run audit:ssot && npm run audit:cta-matrix && npm run audit:phone" :: exit=0 :: verdict="PASS" :: ts=2026-12-01T12:24Z
+
+---
+
 # SIGMA://SILICON_VALLEY_CHANNELS/v1
 - **Task ID:** SILICON_VALLEY_CHANNELS_PURGE_AND_COMMAND_PALETTE
 - **Fecha:** 2026-11-30 (CET)

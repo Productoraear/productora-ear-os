@@ -1,0 +1,129 @@
+{
+  "system": "EAR_OS_V2",
+  "level": "NIVEL_5_SPEC_DRIVEN",
+  "activeCommit": "fd588218",
+  "prodStatus": "FRESH",
+  "activeVerticals": [
+    "bodas",
+    "empresas",
+    "gobiernos",
+    "familia",
+    "arsenal"
+  ],
+  "centralita": "+34693693048",
+  "finopsProtocol": "BLACK_BOX_LEDGER",
+  "nextMilestone": "PROD_DEPLOY_VERIFICATION",
+  "polymorphicEngine": {
+    "verifiedAt": "2026-12-01T12:19:25.458Z",
+    "assertionsPassed": 416,
+    "artistVariantsTested": 20,
+    "edwinCanonicalPricesEur": [
+      350,
+      600,
+      750,
+      900,
+      1300,
+      "2800-5500"
+    ],
+    "stripeDepositEur": 100,
+    "sovereignSplit": "80/10/10",
+    "venuePolymorphism": {
+      "bodas": [
+        "EventVenue",
+        "Restaurant"
+      ],
+      "empresas": [
+        "BusinessEvent",
+        "ConferenceCenter"
+      ],
+      "familia": [
+        "FoodEstablishment",
+        "Restaurant"
+      ]
+    },
+    "sampleRoutes": [
+      {
+        "entity": "edwin-agudelo",
+        "vertical": "bodas",
+        "province": "madrid",
+        "distanceKm": 60,
+        "logisticsEur": 0,
+        "polymorphicPath": "/bodas/musica/solistas/madrid/edwin-agudelo",
+        "schemaTypes": [
+          "MusicGroup",
+          "Service"
+        ]
+      },
+      {
+        "entity": "edwin-agudelo",
+        "vertical": "empresas",
+        "province": "madrid",
+        "distanceKm": 60,
+        "logisticsEur": 0,
+        "polymorphicPath": "/empresas/shows-corporativos/solistas/madrid/edwin-agudelo",
+        "schemaTypes": [
+          "PerformingGroup",
+          "BusinessEvent"
+        ]
+      },
+      {
+        "entity": "edwin-agudelo",
+        "vertical": "gobiernos",
+        "province": "madrid",
+        "distanceKm": 60,
+        "logisticsEur": 0,
+        "polymorphicPath": "/gobiernos/festejos-cultura/solistas/madrid/edwin-agudelo",
+        "schemaTypes": [
+          "GovernmentService",
+          "MusicEvent"
+        ]
+      },
+      {
+        "entity": "edwin-agudelo",
+        "vertical": "familia",
+        "province": "madrid",
+        "distanceKm": 60,
+        "logisticsEur": 0,
+        "polymorphicPath": "/familia/serenatas-homenajes/solistas/madrid/edwin-agudelo",
+        "schemaTypes": [
+          "Service",
+          "IndividualProduct"
+        ]
+      },
+      {
+        "entity": "edwin-agudelo",
+        "vertical": "arsenal",
+        "province": "madrid",
+        "distanceKm": 60,
+        "logisticsEur": 0,
+        "polymorphicPath": "/arsenal/sonorizacion-directo/solistas/madrid/edwin-agudelo",
+        "schemaTypes": [
+          "Service",
+          "Product"
+        ]
+      }
+    ]
+  },
+  "massVendorIngestion": {
+    "ingestedAt": "2026-12-01T12:22:05.492Z",
+    "seedTotalProviders": 10754,
+    "seedVerticalDistribution": {
+      "bodas": 10754,
+      "empresas": 10754,
+      "gobiernos": 1106,
+      "familia": 10693,
+      "arsenal": 76
+    },
+    "postgresCohortRequested": 250,
+    "postgresTotalProfiles": 250,
+    "postgresBizkaiaProfiles": 44,
+    "postgresMadridProfiles": 206,
+    "postgresMultiverticalProfiles": 250,
+    "postgresCohortBizkaia": 44,
+    "postgresCohortMadrid": 226,
+    "postgresProfileFields380Count": 3096,
+    "postgresHdMediaAssetsCount": 397,
+    "contactGateCentralita": "+34 693 693 048",
+    "otzarretaDirectLine": "+34 944 544 476"
+  }
+}

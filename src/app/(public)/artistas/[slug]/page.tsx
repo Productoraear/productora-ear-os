@@ -26,11 +26,14 @@ import { buildClientWhatsAppHandoffUrl } from '@/lib/whatsapp/client-handoff';
 import ArtistBookingSpecSheet from '@/components/artists/ArtistBookingSpecSheet';
 import ArtistPanel360 from '@/components/artists/ArtistPanel360';
 import { PRODUCTORA_EAR_E78903_PROFILE } from '@/data/artists/productora-ear-e78903-full';
+import { buildDynamicArtistSchema } from '@/lib/seo/schemaOrgGenerator';
+import { inferVerticalFromPathOrQuery } from '@/lib/taxonomy/universal-taxonomy-router';
 
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 function findArtistInDataLake(slug: string): Record<string, any> | null {
@@ -192,14 +195,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function ArtistDetailPage({ params }: PageProps) {
+export default async function ArtistDetailPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : {};
+  const activeVertical = inferVerticalFromPathOrQuery(`/artistas/${slug}`, resolvedSearchParams.vertical);
+  const activeProvinceParam = Array.isArray(resolvedSearchParams.provincia)
+    ? resolvedSearchParams.provincia[0]
+    : resolvedSearchParams.provincia;
   const slugLower = slug.toLowerCase().trim();
 
   // 0. ESCAPARATE SOBERANO 13 SECCIONES — EDWIN AGUDELO / PRODUCTORA EAR (ID BODAS.NET: e78903)
   if (slugLower === 'edwin-agudelo' || slugLower === 'productora-ear' || slugLower === 'e78903') {
     const p = PRODUCTORA_EAR_E78903_PROFILE;
     const asin = resolveEntityAsin('artist', slugLower);
+    const artistJsonLd = buildDynamicArtistSchema(
+      'edwin-agudelo',
+      activeVertical,
+      activeProvinceParam ?? p.headquarters.province,
+    );
     return (
       <main
         data-ear-asin={asin}
@@ -207,6 +220,10 @@ export default async function ArtistDetailPage({ params }: PageProps) {
         data-ear-category="Solista"
         className="min-h-screen bg-[#030305] text-white pt-28 pb-24 font-sans selection:bg-[#ecb613]/30"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(artistJsonLd) }}
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           {/* CABECERA OFICIAL E78903 (100% DESBLOQUEADA · CERO COMPETIDORES INYECTADOS) */}
           <header className="p-6 sm:p-8 rounded-3xl bg-[#050507] border border-[#ecb613]/40 space-y-4">

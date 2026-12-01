@@ -354,6 +354,7 @@ model providerProfile {
   basePrice            Float          @default(500.0)
   description          String?        @db.Text
   status               String         @default("DRAFT") // DRAFT, ACTIVE_VERIFIED, SUSPENDED
+  supportedVerticals   String[]       @default(["bodas"])
   claimedAt            DateTime?
 
   // Relaciones (Aislamiento Multi-Tenant & Operaciones)
