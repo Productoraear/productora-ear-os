@@ -1,4 +1,51 @@
 import { PrismaClient, Role, WaybillStatus, VendorCategory, ClaimStatus, CommissionStatus } from '@prisma/client';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+
+interface SovereignSeedProvider {
+  readonly slug: string;
+  readonly vendorId: string | null;
+  readonly name: string;
+  readonly trojanCategory: string;
+  readonly prismaCategory: keyof typeof VendorCategory;
+  readonly catalogCategory: string;
+  readonly tier: 'DIRECTORY_UNCLAIMED' | 'CLAIMED_PRO' | 'SOVEREIGN_FOUNDER';
+  readonly claimStatus: keyof typeof ClaimStatus;
+  readonly province: string | null;
+  readonly city: string | null;
+  readonly contactPhone: string;
+  readonly basePriceEur: number | null;
+  readonly rating: number | null;
+  readonly reviewsCount: number;
+  readonly hdPhotos: readonly string[];
+}
+
+interface SovereignProvidersSeedFile {
+  readonly trojanShowcase: {
+    readonly partidasMusicales: ReadonlyArray<{
+      readonly code: string;
+      readonly name: string;
+      readonly summary: string;
+      readonly floorPriceEur: number;
+    }>;
+    readonly equipamientoAcustico: {
+      readonly paSystem: string;
+      readonly wirelessMics: string;
+      readonly digitalMixer: string;
+      readonly wattsMaxRider: number;
+    };
+  };
+  readonly sovereignOnboarding: {
+    readonly providerSlug: string;
+    readonly catalogCategory: string;
+    readonly fields: ReadonlyArray<{
+      readonly key: string;
+      readonly value: string | number | boolean | readonly string[];
+    }>;
+  };
+  readonly providers: readonly SovereignSeedProvider[];
+}
 
 const prisma = new PrismaClient();
 
@@ -182,6 +229,126 @@ async function main() {
     }
   });
   console.log('  ✔ Asiento en CommissionLedger verificado:', ledger.reference, `(${ledger.amount} €)`);
+
+  // 8. Ingesta Masiva del Escáner Caballo de Troya (`prisma/seeds/sovereign_providers_seed.json`)
+  const sovereignSeedPath = path.join(process.cwd(), 'prisma', 'seeds', 'sovereign_providers_seed.json');
+  if (existsSync(sovereignSeedPath)) {
+    const seedPayload = JSON.parse(readFileSync(sovereignSeedPath, 'utf8')) as SovereignProvidersSeedFile;
+    const gear = seedPayload.trojanShowcase.equipamientoAcustico;
+
+    // 8.1 Rider Acústico Oficial (Bose F1 + Shure Axient Digital + Behringer XR18)
+    await prisma.providerProfile.update({
+      where: { id: provider.id },
+      data: {
+        technicalRider: {
+          upsert: {
+            update: {
+              powerRequirementWatts: gear.wattsMaxRider,
+              mixerModel: gear.digitalMixer,
+              micSystem: gear.wirelessMics,
+              paSpeakers: gear.paSystem,
+            },
+            create: {
+              powerRequirementWatts: gear.wattsMaxRider,
+              mixerModel: gear.digitalMixer,
+              micSystem: gear.wirelessMics,
+              paSpeakers: gear.paSystem,
+            },
+          },
+        },
+      },
+    });
+
+    // 8.2 Partidas Musicales del Escaparate (Ceremonia, Cóctel, Banquete, Fiesta)
+    await prisma.providerPackage.deleteMany({ where: { providerId: provider.id } });
+    if (seedPayload.trojanShowcase.partidasMusicales.length > 0) {
+      await prisma.providerPackage.createMany({
+        data: seedPayload.trojanShowcase.partidasMusicales.map((partida) => ({
+          providerId: provider.id,
+          name: `${partida.code} · ${partida.name}`,
+          basePrice: partida.floorPriceEur,
+          servicesIncluded: partida.summary,
+        })),
+      });
+    }
+
+    // 8.3 Campos Tipados de Ficha Universal (380-field catalog keys)
+    for (const field of seedPayload.sovereignOnboarding.fields) {
+      const serialized = Array.isArray(field.value) ? field.value.join('\n') : String(field.value);
+      await prisma.providerProfileField.upsert({
+        where: {
+          uniq_provider_field: {
+            providerSlug: seedPayload.sovereignOnboarding.providerSlug,
+            fieldKey: field.key,
+          },
+        },
+        update: {
+          valueText: serialized,
+          category: seedPayload.sovereignOnboarding.catalogCategory,
+          updatedBy: 'trojan-harvest-seeder',
+        },
+        create: {
+          providerSlug: seedPayload.sovereignOnboarding.providerSlug,
+          fieldKey: field.key,
+          valueText: serialized,
+          category: seedPayload.sovereignOnboarding.catalogCategory,
+          updatedBy: 'trojan-harvest-seeder',
+        },
+      });
+    }
+
+    // 8.4 Inserción por lotes de proveedores cosechados (Contact-Gate + Categorías Homologadas)
+    const batchSize = 500;
+    let seededProviders = 0;
+    for (let i = 0; i < seedPayload.providers.length; i += batchSize) {
+      const slice = seedPayload.providers.slice(i, i + batchSize);
+      const batchData = slice
+        .filter((item) => item.slug !== 'productora-ear-sovereign')
+        .map((item) => ({
+          slug: item.slug,
+          name: `${item.name} [${item.slug.slice(0, 24)}]`,
+          companyName: item.name,
+          category: VendorCategory[item.prismaCategory] ?? VendorCategory.FINCA_ALQUILER,
+          city: item.city ?? undefined,
+          province: item.province ?? 'España',
+          location: [item.city, item.province].filter(Boolean).join(', ') || 'España',
+          phone: item.contactPhone,
+          isVerified: item.tier !== 'DIRECTORY_UNCLAIMED',
+          claimStatus: ClaimStatus[item.claimStatus] ?? ClaimStatus.GHOST_UNCLAIMED,
+          rating: item.rating ?? 4.8,
+          reviewsCount: item.reviewsCount,
+          basePrice: item.basePriceEur ?? 500,
+          status: item.tier !== 'DIRECTORY_UNCLAIMED' ? 'ACTIVE_VERIFIED' : 'DRAFT',
+        }));
+
+      const res = await prisma.providerProfile.createMany({
+        data: batchData,
+        skipDuplicates: true,
+      });
+      seededProviders += res.count;
+    }
+
+    // 8.5 Activos fotográficos HD verificados del proveedor soberano
+    const sovereignRow = seedPayload.providers.find((p) => p.slug === 'productora-ear-sovereign');
+    if (sovereignRow && sovereignRow.hdPhotos.length > 0) {
+      await prisma.mediaAsset.deleteMany({ where: { providerId: provider.id } });
+      await prisma.mediaAsset.createMany({
+        data: sovereignRow.hdPhotos.map((url, idx) => ({
+          providerId: provider.id,
+          url,
+          type: 'IMAGE',
+          sizeBytes: 0,
+          fileName: path.posix.basename(url),
+          fileHashSha256: createHash('sha256').update(url, 'utf8').digest('hex'),
+          displayOrder: idx,
+        })),
+      });
+    }
+
+    console.log(
+      `  ✔ Escáner Caballo de Troya conectado: ${seedPayload.providers.length} proveedores en seed (${seededProviders} nuevos insertados).`,
+    );
+  }
 
   console.log('✅ Poblamiento relacional S-Class completado con éxito (0 violaciones de FK).');
 }

@@ -18,6 +18,7 @@ import path from 'node:path';
 import { loadFullProviderCatalog, type EdgeProviderRecord } from '@/lib/providers/edge-partition-loader';
 import { OTZARRETA_KNOWLEDGE_BASE } from '@/lib/rag/provider-context';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
+import { resolveTrojanShowcaseQuery } from '@/lib/whatsapp/trojan-rag-resolver';
 
 export interface MultiVaultKnowledgeContext {
   providersSnippet: string;
@@ -184,6 +185,7 @@ export function queryVimumeKnowledge(query: string): string {
  * Ensambla el contexto dinámico multi-bóveda para nutrir el System Prompt del Concierge Neural.
  */
 export function assembleMultiVaultRAGContext(userQuery: string, pathname: string): string {
+  const trojanHit = resolveTrojanShowcaseQuery(userQuery);
   const dataLakeHits = queryDataLakeProviders(userQuery, 3);
   const b2gHits = queryB2GOpportunities(userQuery);
   const mariachiHits = queryMariachisCatalog(userQuery);
@@ -192,6 +194,11 @@ export function assembleMultiVaultRAGContext(userQuery: string, pathname: string
 
   const sections: string[] = [];
 
+  if (trojanHit) {
+    sections.push(
+      `ESCAPARATE CABALLO DE TROYA (${trojanHit.headline}):\n- ${trojanHit.factualSummary}\n- Cierre sugerido: ${trojanHit.conversionPrompt}`,
+    );
+  }
   if (dataLakeHits) {
     sections.push(`PROVEEDORES Y FINCAS RELACIONADOS DEL DATA LAKE:\n${dataLakeHits}`);
   }

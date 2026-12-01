@@ -51,6 +51,11 @@ import {
 } from '@/lib/budget/service-tree-engine';
 import { BUDGET_CATEGORIES, type BudgetCategoryId } from '@/lib/budget/budget-allocator-engine';
 import { loadIndexEntries, type IndexEntry } from '@/lib/mcp/fichas-catalog';
+import {
+  loadTrojanIndexedEntries,
+  resolveTrojanShowcaseQuery,
+  type TrojanShowcaseMatch,
+} from '@/lib/whatsapp/trojan-rag-resolver';
 
 /* ──────────────────────────────────────────────────────────────────────────── */
 /* 0 · Constantes de contrato                                                  */
@@ -552,6 +557,8 @@ export interface ConciergePlanBody {
   readonly humanPhone: string;
   /** Estado determinista de la máquina de 4 agentes sectoriales. */
   readonly stateMachine?: SectoralStateMachineTransition;
+  /** Respuesta RAG determinista del escaparate Caballo de Troya (partidas/FAQs/rider). */
+  readonly trojanShowcaseMatch?: TrojanShowcaseMatch | null;
 }
 
 export interface ConciergePlan extends ConciergePlanBody {
@@ -719,6 +726,13 @@ export function renderWhatsAppReply(plan: ConciergePlanBody): string {
   lines.push('EAR OS · Conserjeria de presupuestos');
   lines.push(`Centralita oficial: ${CENTRALITA_EAR_OS}`);
 
+  if (plan.trojanShowcaseMatch !== undefined && plan.trojanShowcaseMatch !== null) {
+    lines.push('');
+    lines.push(`Dossier verificado (${plan.trojanShowcaseMatch.headline}):`);
+    lines.push(plan.trojanShowcaseMatch.factualSummary);
+    lines.push(plan.trojanShowcaseMatch.conversionPrompt);
+  }
+
   if (plan.suggestions.length > 0) {
     lines.push('');
     lines.push('Fichas que encajan con lo que pides:');
@@ -793,6 +807,7 @@ export function renderWhatsAppReply(plan: ConciergePlanBody): string {
 export function planConciergeReply(event: InboundEvent, deps: PlanDeps): ConciergePlan {
   const query: string = event.fichaSlug ?? event.text;
   const intent: ConciergeIntent = extractIntent(event.text);
+  const trojanShowcaseMatch: TrojanShowcaseMatch | null = resolveTrojanShowcaseQuery(event.text);
 
   const suggestions: readonly IndexEntry[] =
     event.fichaSlug !== null
@@ -883,15 +898,28 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
     requiresHuman,
     humanPhone: CENTRALITA_EAR_OS,
     stateMachine,
+    trojanShowcaseMatch,
   };
 
   const replyText: string = renderWhatsAppReply(body);
   return { ...body, replyText, evidenceSha256: sha256(replyText) };
 }
 
-/** Carga el índice sellado (2.150 fichas). Inyectable para el arnés. */
+/** Carga el índice sellado enriquecido con la cosecha homologada Caballo de Troya. */
 export function loadDefaultFichas(): readonly IndexEntry[] {
-  return loadIndexEntries();
+  const baseEntries: readonly IndexEntry[] = loadIndexEntries();
+  const trojanEntries: readonly IndexEntry[] = loadTrojanIndexedEntries();
+  if (trojanEntries.length === 0) return baseEntries;
+
+  const seenSlugs = new Set<string>(baseEntries.map((e: IndexEntry) => e.slug));
+  const merged: IndexEntry[] = [...baseEntries];
+  for (const item of trojanEntries) {
+    if (!seenSlugs.has(item.slug)) {
+      seenSlugs.add(item.slug);
+      merged.push(item);
+    }
+  }
+  return merged;
 }
 
 /** Etiquetas de las macro-partidas canónicas (mensaje de ayuda del canal). */

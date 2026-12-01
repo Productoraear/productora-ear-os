@@ -9240,3 +9240,43 @@ omega_diamante : 20/20 VERIFICADO EN MÁQUINA
 premortem_g8   : 1. Objetivo exacto cumplido | 2. Sin dependencias externas no declaradas | 3. Sin any | 4. Rollback probado | 5. Sello firmado por el Arquitecto
 siguiente_paso : Despliegue live y verificación en teléfono real.
 ```
+
+
+```text
+SIGMA://CLOSE/v1
+task_id        : W59_TITAN_TROJAN_HORSE_HARVEST_AND_WHATSAPP_RAG
+estado_bloque  : VERIFICADO (ejecución determinista 0-tokens en CLI local)
+hecho          : Escáner CLI ingest_trojan_horse_harvest.cjs + sovereign_providers_seed.json (10.754 proveedores HD) + trojan-whatsapp-index.json + trojan-rag-resolver.ts + prisma/seed.ts
+inventario     :
+  - Registros brutos escaneados               : 27.136
+  - Proveedores únicos normalizados           : 10.884
+  - Proveedores HD homologados en seed        : 10.754 (FINCA_ALQUILER=1.532, RESTAURANTE_BODA=110, CATERING_BODA=403, MUSICA_DIRECTO=1.045, FOTOGRAFIA_VIDEO=3.127, FLORISTERIA_DECORACION=981, WEDDING_PLANNER=160, SERVICIOS_COMPLEMENTARIOS=3.396)
+  - Imágenes auditadas                        : 474.509 evaluadas -> 77.801 HD cdn0.bodas.net/vendor/ aceptadas -> 308.716 SKU /cat/ descartadas -> 172 logos/avatares/low-res descartadas
+  - Contact-Gate (DIRECTORY_UNCLAIMED)        : 100% ruteados a Centralita (+34 693 693 048) · 0 fugas PII
+  - Escaparate Caballo de Troya (id=78903)    : 4 partidas musicales (CEREMONIA, COCTEL, BANQUETE, FIESTA) + 21 FAQs reales + Rider Bose F1 2.000W RMS / Shure Axient Digital / Behringer XR18
+evidence[]     :
+  { cmd: "node scripts/workers/ingest_trojan_horse_harvest.cjs", exit: 0, providers_hd: 10754, leaks: 0 }
+  { cmd: "node ./node_modules/tsx/dist/cli.mjs scripts/verify_trojan_harvest_pipeline.ts", exit: 0, assertions: "42811/42811 PASS" }
+  { cmd: "npm run verify:trojan-schemas", exit: 0, assertions: "3207/3207 PASS (380 campos x 8 categorias)" }
+  { cmd: "npm run verify:whatsapp-concierge", exit: 0, cases: "29/29 PASS" }
+  { cmd: "node ./node_modules/prisma/build/index.js validate", exit: 0, verdict: "Prisma schema valid" }
+  { cmd: "npm run audit:ssot", exit: 0, sha256: "e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5" }
+  { cmd: "npm run audit:phone", exit: 0, violations: 0 }
+  { cmd: "npm run audit:integrity", exit: 0, invariants: "15/15 PASS" }
+  { cmd: "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit", exit: 0 }
+cambios[]      :
+  - scripts/workers/ingest_trojan_horse_harvest.cjs
+  - scripts/verify_trojan_harvest_pipeline.ts
+  - prisma/seeds/sovereign_providers_seed.json
+  - prisma/seed.ts
+  - src/lib/rag/trojan-whatsapp-index.json
+  - src/lib/whatsapp/trojan-rag-resolver.ts
+  - src/lib/whatsapp/whatsapp-concierge.ts
+  - src/lib/rag/multi-vault-aggregator.ts
+  - src/app/(public)/otzarreta/page.tsx
+  - src/components/concierge/SovereignConciergeWidget.tsx
+  - src/components/otzarreta/MichelinSevenStarMenuExperience.tsx
+  - package.json
+premortem_g8   : 1. FinOps Zero-Token Inference cumplida al 100% en CLI Node.js | 2. Contact-Gate estricto sin exposición de teléfonos unclaimed | 3. Suelo SSOT 350 EUR blindado frente al cortafuegos anti-alucinación | 4. Cero tipos any
+siguiente_paso : Ejecución opcional de `npx prisma db seed` contra el clúster PostgreSQL 16 de Coolify en ventana de sincronización.
+```

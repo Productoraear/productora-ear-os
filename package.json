@@ -94,6 +94,8 @@
     "verify:skills": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_skill_kernels.ts && node ./node_modules/tsx/dist/cli.mjs scripts/verify_skill_dispatcher.ts && node ./node_modules/tsx/dist/cli.mjs scripts/verify_skill_mcp.ts",
     "mcp:metacompiler": "node scripts/metacompiler_mcp_server.cjs",
     "verify:trojan-schemas": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_trojan_horse_schemas.ts",
+    "ingest:trojan": "node scripts/workers/ingest_trojan_horse_harvest.cjs",
+    "verify:trojan-harvest": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_trojan_harvest_pipeline.ts",
     "audit:asvs-l3": "node scripts/audit_asvs_l3_payloads.cjs",
     "audit:cisq": "node scripts/audit_cisq_structural.cjs",
     "audit:rich-results": "node scripts/audit_rich_results.cjs",
