@@ -20,6 +20,9 @@
  *   · /studio/artist/catalogo   → src/app/studio/artist/catalogo (W53_T17)
  *   · /studio/artist/conexiones → src/app/studio/artist/conexiones (W53_T16)
  *   · /studio/artist/fans       → src/app/studio/artist/fans (W53_T18)
+ *   · /studio/artist/finanzas   → src/app/studio/artist/finanzas (W53_T21)
+ *   · /studio/artist/legal      → src/app/studio/artist/legal (W53_T22)
+ *   · /studio/artist/merch      → src/app/studio/artist/merch (W53_T23)
  * ════════════════════════════════════════════════════════════════════════════
  */
 import type { LucideIcon } from 'lucide-react';
@@ -107,7 +110,7 @@ export const DEPARTMENTS: readonly CareerDepartment[] = [
     href: '/studio/artist/finanzas',
     icon: Wallet,
     description: 'Liquidaciones y reparto 80/10/10.',
-    buildStatus: 'pending',
+    buildStatus: 'live',
   },
   {
     id: 'legal',
@@ -115,7 +118,7 @@ export const DEPARTMENTS: readonly CareerDepartment[] = [
     href: '/studio/artist/legal',
     icon: Scale,
     description: 'Contratos, licencias y documentación.',
-    buildStatus: 'pending',
+    buildStatus: 'live',
   },
   {
     id: 'marketing',
@@ -139,7 +142,7 @@ export const DEPARTMENTS: readonly CareerDepartment[] = [
     href: '/studio/artist/merch',
     icon: ShoppingBag,
     description: 'Producto y tienda del artista.',
-    buildStatus: 'pending',
+    buildStatus: 'live',
   },
   {
     id: 'equipo',

@@ -8068,6 +8068,59 @@ siguiente_paso : Ejecutar 'npm run gate:prepush' (38/38) y 'node scripts/run_sv_
      - Línea 845 (`T1_F7_05`)
      - Línea 855 (`T1_F7_06`)
      - Líneas 1514-1516 (`T2_F7_05`)
+
+
+## W53_T21..T23 · Cierre de módulos Career OS (Finanzas/Royalties, Legal/Contratos, Merch) · 2026-12-02
+
+SIGMA://CLOSE/v1 · bloque parcial sin cierre de cola (el Arquitecto valida cierres)
+estado_bloque : VERIFICADO (G-1 tsc Exit 0 · G-2 eslint Exit 0 sobre los 9 ficheros · G-8 premortem abajo)
+hecho         : Tres departamentos del shell servidos con datos REALES del schema existente
+               (RoyaltyStatement / Contract / Track.splitsJson) más dominio puro nuevo:
+               finanzas audita cada liquidación contra royalty-splitter.ts (fail-closed,
+               deriva 80/10/10 visible); legal gestiona estados de firma con máquina
+               canónica; merch controla stock/tallas/márgenes con ledger JSON declarado.
+cambios[]     : src/lib/career/contracts.ts (NUEVO) · src/lib/career/merch.ts (NUEVO)
+               · src/app/studio/artist/finanzas/page.tsx (NUEVO)
+               · src/app/studio/artist/legal/{page,actions}.tsx (NUEVOS)
+               · src/app/studio/artist/merch/{page,actions,ledger}.tsx (NUEVOS)
+               · src/lib/career/departments.ts (finanzas/legal/merch → live)
+gates         : { G0: PASS (G-0: todos los ficheros citados abiertos en esta sesión),
+                 G1: PASS (node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit → exit 0),
+                 G2: PASS (eslint exit 0, 0 warnings, sobre finanzas, legal, merch, contracts, merch, departments),
+                 G3: SIN_EVIDENCIA (arnés 17 puertas no ejecutado: fuera del scope de la orden),
+                 G4: SIN_EVIDENCIA (audit:ssot no ejecutado: ear-os-ssot.ts NO se tocó, Zona Cero intacta),
+                 G8: PASS (premortem abajo) }
+evidence[]    : { cmd: "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit", exit: 0 (dos corridas: baseline y final) }
+               { cmd: "node ./node_modules/eslint/bin/eslint.js <9 ficheros>", exit: 0 (0 errors, 0 warnings tras limpieza) }
+               { cmd: "git status --short", salida: M departments.ts · ?? finanzas/ legal/ merch/ contracts.ts merch.ts } 
+               { cmd: "probe postgres .env", exit: ≠0, ECONNREFUSED 127.0.0.1:5432 → decisión de cero migraciones }
+decision      : CERO migraciones de schema y CERO `prisma generate`: PostgreSQL no es alcanzable
+               desde esta sesión (probe ECONNREFUSED 127.0.0.1:5432). Tocar schema habría creado
+               tablas fantasma en producción (FACHADA). Finanzas y Legal leen tablas REALES
+               existentes con degradación honesta (AF-1/AF-5); Merch persiste en ledger JSON por
+               artista (.data/career_merch_ledger_<artistId>.json) etiquetado storage:json-ledger,
+               siguiendo el precedente ya existente de .data/offline-b2b-orders.json.
+premortem_g8   : 1. Objetivo exacto: 3 vistas reales en /finanzas, /legal, /merch con SSOT de nav
+                 actualizado a live; no se entregó un primo cosmético: cada página degrada con
+                 source=demo|unavailable o declara storage:json-ledger.
+                 2. Asunciones frágiles: CAREER_OWNER_ARTIST_ID y PostgreSQL/ledger deben estar
+                 vivos en runtime; la clasificación de tipo de contrato deriva del título.
+                 3. Alternativa descartada: modelo MerchItem + migración (descartada: DB
+                 inalcanzable → sería FACHADA con formato de autoridad).
+                 4. Bajo carga: queries con select quirúrgico y take acotado (200/500/60), 0 N+1;
+                 el ledger se escribe atómico (tmp+rename).
+                 5. Riesgo aceptado: clasificación informática observacional de contratos y
+                 durabilidad del ledger en el filesystem del VPS (idéntica al precedente
+                 .data/offline-b2b-orders.json ya desplegado).
+reto_espejo    : Criterio más exigente aplicado: NO tocar el schema Prisma. Una migración no
+                 aplicable habría roto producción; la opción honesta fue datos reales existentes
+                 + ledger declarado, con aritmética entera en céntimos en ambos casos.
+hipotesis      : prisma.royaltyStatement / prisma.contract ya expuestos por el cliente generado
+                 (migración 20261110195500_add_career_os_models); server actions con redirect()
+                 propagan NEXT_REDIRECT fuera de los catch (patrón ya usado en fans).
+siguiente_paso : Validación HTTP de las 3 rutas con dev server (DB viva) + cierre de cola por
+                 el Arquitecto + commit atómico del milestone W53_T21..T23.
+
   2. Ejecutar `node ./node_modules/tsx/dist/cli.mjs scripts/e2e_tier1_p0_suite.ts` -> Verificar 123/123 PASS.
   3. Ejecutar `npm run gate:prepush` -> Verificar 38/38 PASS.
   4. Ejecutar git commit y push a `origin/main`.
