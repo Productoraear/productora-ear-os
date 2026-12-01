@@ -4,7 +4,7 @@
  * Y GARANTÍA DE MATCH BILATERAL DE EXPECTATIVAS (EAR OS V2)
  * ════════════════════════════════════════════════════════════════════════════
  * Reglas de Negocio Inmutables Verificadas (AGENTS.md §4 & PROJECT.md M1):
- *   1. Hub Méntrida (350 € base solista + 50 km exentos + 1,50 €/km + 120 € hotel)
+ *   1. Hub Méntrida (350 € base solista + 100 km exentos + 0,50 €/km + 80 € hotel)
  *      aplica EXCLUSIVAMENTE a Edwin Agudelo / Productora EAR o empresas con base en Méntrida.
  *   2. Cualquier otro proveedor del catálogo calcula kilometraje y logística
  *      desde su propia sede registrada (código postal / provincia / dirección).
@@ -16,7 +16,7 @@
  *      para empresas terceras radicadas físicamente en Méntrida (CP 45290).
  *   6. Segregación estricta de identidad: isEdwinOrProductoraEar solo es true
  *      para Edwin Agudelo o Productora EAR, jamás para terceros en Méntrida.
- *   7. Precisión monetaria en céntimos enteros (1,50 €/km no redondea a 2 €).
+ *   7. Precisión monetaria en céntimos enteros (0,50 €/km no redondea a 1 €).
  *   8. Resolución de rutas determinista ESM-safe (sin __dirname global).
  *
  * Salida Contractual Requerida:
@@ -100,30 +100,52 @@ const edwin: UniversalProviderMetadata = {
   province: 'Madrid',
 };
 
+check('1.0 Sanción CEO: franquicia canónica = 100 km (LOGISTICA_KM_EXENTOS sellado; 50 km deprecado)', () => {
+  expectEqual(LOGISTICA_KM_EXENTOS, 100, 'LOGISTICA_KM_EXENTOS debe ser 100 km');
+  expectEqual(LOGISTICA_EUR_PER_KM, 0.5, 'LOGISTICA_EUR_PER_KM debe ser 0,50 €/km');
+});
+
 check('1.1 Edwin Agudelo es identificado como Hub Méntrida y como Edwin/EAR', () => {
   expectEqual(isHubMentridaProvider(edwin), true, 'Edwin debe ser Hub Méntrida');
   expectEqual(isEdwinOrProductoraEarProvider(edwin), true, 'Edwin debe ser EdwinOrProductoraEar');
 });
 
-check('1.2 Simulación Edwin aplica 350 € base, 50 km exentos y 1,50 €/km a 80 km', () => {
+check('1.2 Simulación Edwin aplica 350 € base, 100 km exentos y 0,50 €/km a 80 km', () => {
   const sim = simulateUniversalProviderQuote({
     provider: edwin,
     guestsPax: 100,
     coupleTotalBudgetEur: 20000,
     tolerancePct: 10,
     distanceKm: 80,
+    endHour24: 15,
   });
   expectEqual(sim.unitBasePriceEur, TARIFA_BASE_SOLISTA_EUR, 'Base Edwin debe ser 350 €');
   expectEqual(sim.unitLabel, 'Tarifa Base Solista SSOT (350 €)', 'Etiqueta Edwin');
   expectEqual(sim.acousticLogistics.originLabel, 'Hub Méntrida (Exclusivo Edwin Agudelo)', 'Origen Hub Méntrida');
-  expectEqual(sim.acousticLogistics.freeKmIncluded, LOGISTICA_KM_EXENTOS, '50 km exentos');
-  expectEqual(sim.acousticLogistics.kmRateEur, LOGISTICA_EUR_PER_KM, '1,50 €/km');
-  expectEqual(sim.acousticLogistics.billableKm, 30, '80 - 50 = 30 km facturables');
-  expectEqual(sim.acousticLogistics.travelCostEur, 45, '30 * 1.5 = 45 €');
-  expectEqual(sim.acousticLogistics.hotelRequired, false, 'No hotel a 80 km con cierre normal');
+  expectEqual(sim.acousticLogistics.freeKmIncluded, LOGISTICA_KM_EXENTOS, '100 km exentos (SSOT sellado)');
+  expectEqual(sim.acousticLogistics.kmRateEur, LOGISTICA_EUR_PER_KM, '0,50 €/km');
+  expectEqual(sim.acousticLogistics.billableKm, 0, '80 km dentro de los 100 km de franquicia -> 0 km facturables');
+  expectEqual(sim.acousticLogistics.travelCostEur, 0, '0 km facturables -> 0,00 €');
+  expectEqual(sim.acousticLogistics.hotelRequired, false, 'No hotel a 80 km con cierre diurno');
 });
 
-check('1.3 Edwin Agudelo a distancia <= 50 km tiene coste de viaje 0,00 €', () => {
+check('1.2b Edwin Agudelo a 120 km factura 20 km excedentes a 0,50 €/km = 10,00 €', () => {
+  const sim = simulateUniversalProviderQuote({
+    provider: edwin,
+    guestsPax: 100,
+    coupleTotalBudgetEur: 20000,
+    tolerancePct: 10,
+    distanceKm: 120,
+    endHour24: 15,
+  });
+  expectEqual(sim.acousticLogistics.freeKmIncluded, LOGISTICA_KM_EXENTOS, '100 km exentos (SSOT sellado)');
+  expectEqual(sim.acousticLogistics.kmRateEur, LOGISTICA_EUR_PER_KM, '0,50 €/km');
+  expectEqual(sim.acousticLogistics.billableKm, 20, '120 - 100 = 20 km facturables');
+  expectEqual(sim.acousticLogistics.travelCostEur, 10, '20 * 0,5 = 10,00 €');
+  expectEqual(sim.acousticLogistics.hotelRequired, false, 'Sin hotel a 120 km (< 200 km)');
+});
+
+check('1.3 Edwin Agudelo a distancia <= 100 km tiene coste de viaje 0,00 €', () => {
   const sim = simulateUniversalProviderQuote({
     provider: edwin,
     guestsPax: 80,
@@ -135,7 +157,7 @@ check('1.3 Edwin Agudelo a distancia <= 50 km tiene coste de viaje 0,00 €', ()
   expectEqual(sim.acousticLogistics.travelCostEur, 0, 'Coste viaje 0 €');
 });
 
-check('1.4 Edwin Agudelo a 220 km activa suplemento de hotel de 120,00 €', () => {
+check('1.4 Edwin Agudelo a 220 km activa suplemento de hotel de 80,00 €', () => {
   const sim = simulateUniversalProviderQuote({
     provider: edwin,
     guestsPax: 120,
@@ -144,10 +166,10 @@ check('1.4 Edwin Agudelo a 220 km activa suplemento de hotel de 120,00 €', () 
     distanceKm: 220,
   });
   expectEqual(sim.acousticLogistics.hotelRequired, true, 'Hotel requerido > 200 km');
-  expectEqual(sim.acousticLogistics.hotelSupplementEur, SUPLEMENTO_HOTEL_EUR, '120 € hotel');
+  expectEqual(sim.acousticLogistics.hotelSupplementEur, SUPLEMENTO_HOTEL_EUR, '80 € hotel');
 });
 
-check('1.5 Edwin Agudelo con hora fin >= 03:00 activa hotel incluso a corta distancia', () => {
+check('1.5 Edwin Agudelo con hora fin >= 01:00 activa hotel incluso a corta distancia', () => {
   const sim = simulateUniversalProviderQuote({
     provider: edwin,
     guestsPax: 120,
@@ -157,10 +179,10 @@ check('1.5 Edwin Agudelo con hora fin >= 03:00 activa hotel incluso a corta dist
     endHour24: 4,
   });
   expectEqual(sim.acousticLogistics.hotelRequired, true, 'Hotel requerido cierre madrugada');
-  expectEqual(sim.acousticLogistics.hotelSupplementEur, 120, '120 € hotel madrugada');
+  expectEqual(sim.acousticLogistics.hotelSupplementEur, SUPLEMENTO_HOTEL_EUR, '80 € hotel madrugada');
 });
 
-check('1.6 Empresa con sede física registrada en Méntrida aplica Hub Méntrida en logística (50 km exentos)', () => {
+check('1.6 Empresa con sede física registrada en Méntrida aplica Hub Méntrida en logística (100 km exentos)', () => {
   const floristeriaMentrida: UniversalProviderMetadata = {
     id: 'flores-san-juan',
     slug: 'flores-san-juan',
@@ -180,7 +202,7 @@ check('1.6 Empresa con sede física registrada en Méntrida aplica Hub Méntrida
     distanceKm: 70,
   });
   expect(sim.acousticLogistics.originLabel.includes('Hub Méntrida'), 'Etiqueta origen incluye Hub Méntrida');
-  expectEqual(sim.acousticLogistics.freeKmIncluded, 50, '50 km exentos');
+  expectEqual(sim.acousticLogistics.freeKmIncluded, LOGISTICA_KM_EXENTOS, '100 km exentos (SSOT sellado)');
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -320,8 +342,8 @@ check('2.7 Tercero en Méntrida (Toledo) aplica logística Méntrida pero conser
   const log = calculateProviderLogistics(sonidoLocalMentrida, 60);
   expectEqual(log.isHubMentrida, true, 'isHubMentrida es true');
   expectEqual(log.isEdwinOrProductoraEar, false, 'isEdwinOrProductoraEar es estrictamente FALSE para terceros');
-  expectEqual(log.freeKmIncluded, 50, 'Aplica los 50 km exentos del Hub Méntrida');
-  expectEqual(log.kmRateEur, 1.5, 'Aplica tasa logística 1,50 €/km de Méntrida');
+  expectEqual(log.freeKmIncluded, LOGISTICA_KM_EXENTOS, 'Aplica los 100 km exentos del Hub Méntrida');
+  expectEqual(log.kmRateEur, 0.5, 'Aplica tasa logística 0,50 €/km de Méntrida');
   expectEqual(log.baseServiceEur, 800, 'Conserva su tarifa declarada de 800 €, NUNCA 350 €');
 });
 
@@ -352,8 +374,8 @@ check('3.1 calculateProviderLogistics("edwin-agudelo", "45290") devuelve invaria
   expectEqual(edwinLog.isHubMentrida, true, 'isHubMentrida true');
   expectEqual(edwinLog.isEdwinOrProductoraEar, true, 'isEdwinOrProductoraEar true');
   expectEqual(edwinLog.originPostalCode, '45290', 'CP Méntrida');
-  expectEqual(edwinLog.freeKmIncluded, 50, '50 km exentos');
-  expectEqual(edwinLog.kmRateEur, 1.5, '1.50 €/km');
+  expectEqual(edwinLog.freeKmIncluded, LOGISTICA_KM_EXENTOS, '100 km exentos (SSOT sellado)');
+  expectEqual(edwinLog.kmRateEur, LOGISTICA_EUR_PER_KM, '0,50 €/km (SSOT sellado)');
   expectEqual(edwinLog.baseServiceEur, 350, '350 € base solista');
   expect(edwinLog.originLabel.includes('Hub Méntrida'), 'Origen Hub Méntrida');
   expect(edwinLog.originLabel.includes('Exclusivo Edwin Agudelo'), 'Exclusivo Edwin Agudelo');
@@ -520,10 +542,10 @@ check('5.1 Muestreo de particiones edge: ningún proveedor externo adopta Hub M�
   }
 });
 
-check('5.2 Precisión matemática de 50 céntimos en cálculo de kilometraje (1 km a 1,50 €/km = 1,50 €)', () => {
-  const edwin51Km = calculateProviderLogistics('edwin-agudelo', 51);
-  expectEqual(edwin51Km.billableKm, 1, '51 - 50 = 1 km facturable');
-  expectEqual(edwin51Km.travelCostEur, 1.5, '1 km * 1.50 €/km debe ser 1.50 €, NO 2.00 €');
+check('5.2 Precisión matemática de 50 céntimos en cálculo de kilometraje (1 km a 0,50 €/km = 0,50 €)', () => {
+  const edwin101Km = calculateProviderLogistics('edwin-agudelo', 101);
+  expectEqual(edwin101Km.billableKm, 1, '101 - 100 = 1 km facturable');
+  expectEqual(edwin101Km.travelCostEur, 0.5, '1 km * 0.50 €/km debe ser 0.50 €, NO 1.00 €');
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
