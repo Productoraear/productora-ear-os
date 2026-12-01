@@ -14,20 +14,22 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import React, { useEffect, useMemo, useState } from 'react';
-import { Bot, LayoutGrid, MessageCircle, ShieldCheck, Sparkles, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { Bot, LayoutGrid, MessageCircle, Phone, ShieldCheck, Sparkles, X } from 'lucide-react';
 import {
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
   WATTS_PER_PAX,
   TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
-import { OTZARRETA_WEDDING_MENUS } from '@/lib/constants/otzarreta-entity';
+import { OTZARRETA_ENTITY, OTZARRETA_WEDDING_MENUS } from '@/lib/constants/otzarreta-entity';
 
 export interface SmartSovereignDockProps {
   readonly initialPax?: number;
-  readonly scrollThresholdPx?: number;
 }
+
+const OTZARRETA_ROUTE_RE = /^\/otzarreta(?:\/|$)/i;
 
 function formatCentsToEur(cents: number): string {
   const euros = (cents / 100).toFixed(2).replace('.', ',');
@@ -36,23 +38,15 @@ function formatCentsToEur(cents: number): string {
 
 export function SmartSovereignDock({
   initialPax = 120,
-  scrollThresholdPx = 280,
-}: SmartSovereignDockProps): React.JSX.Element | null {
-  const [isVisible, setIsVisible] = useState<boolean>(false);
+}: SmartSovereignDockProps): React.JSX.Element {
+  const pathname = usePathname();
   const [isCanvasOpen, setIsCanvasOpen] = useState<boolean>(false);
   const [pax, setPax] = useState<number>(initialPax);
   const [seatsPerTable, setSeatsPerTable] = useState<8 | 10 | 12>(10);
   const [selectedMenuName, setSelectedMenuName] = useState<string>('Menú Ezkertza');
 
-  useEffect(() => {
-    const handleScroll = (): void => {
-      const currentY = window.scrollY;
-      setIsVisible(currentY >= scrollThresholdPx);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [scrollThresholdPx]);
+  const isOtzarretaRoute = pathname !== null && OTZARRETA_ROUTE_RE.test(pathname);
+  const gatedPhoneDisplay = isOtzarretaRoute ? OTZARRETA_ENTITY.primaryPhone : CENTRALITA_EAR_OS;
 
   const activeMenu = useMemo(
     () =>
@@ -81,22 +75,22 @@ export function SmartSovereignDock({
     };
   }, [activeMenu, pax, seatsPerTable]);
 
-  const cleanPhone = CENTRALITA_EAR_OS.replace(/[^\d]/g, '');
+  const cleanPhone = gatedPhoneDisplay.replace(/[^\d]/g, '');
   const whatsappHref = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-    `Hola, solicito reserva asistida EAR OS (${pax} pax · ${financialSnapshot.tableCount} mesas · Menú ${activeMenu.name})`,
+    isOtzarretaRoute
+      ? `Hola Eduardo Martínez (Restaurante Ezkertza Berria · Derio), solicito disponibilidad para ${pax} pax (${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`
+      : `Hola Centralita EAR OS, solicito reserva asistida (${pax} pax · ${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`,
   )}`;
-
-  if (!isVisible) {
-    return null;
-  }
+  const telHref = `tel:+${cleanPhone}`;
 
   return (
     <div
       data-testid="smart-sovereign-dock"
-      className="fixed inset-x-0 bottom-4 z-50 mx-auto flex max-w-xl flex-col items-center px-4 transition-all duration-300"
+      data-active-phone={gatedPhoneDisplay}
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-6 z-50 mx-auto flex max-w-xl flex-col items-center px-4 transition-all duration-300"
     >
       {isCanvasOpen && (
-        <div className="mb-3 w-full rounded-2xl border border-white/10 bg-[#030305]/95 p-4 text-white shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+        <div className="pointer-events-auto mb-3 w-full rounded-2xl border border-white/10 bg-[#030305]/95 p-4 text-white shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#ecb613]" />
@@ -213,15 +207,23 @@ export function SmartSovereignDock({
       )}
 
       {/* Cápsula Única Unificada (#030305 + border-white/10) */}
-      <div className="flex items-center divide-x divide-white/10 rounded-full border border-white/10 bg-[#030305]/95 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+      <div className="pointer-events-auto flex items-center divide-x divide-white/10 rounded-full border border-white/10 bg-[#030305]/95 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
         <button
           type="button"
           onClick={() => setIsCanvasOpen((prev) => !prev)}
           className="inline-flex items-center gap-2 rounded-l-full px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:text-[#ecb613]"
         >
           <Bot className="h-4 w-4 text-[#ecb613]" />
-          <span>Asistente de Sala / Evento</span>
+          <span>{isOtzarretaRoute ? 'Sala Ezkertza' : 'Asistente de Sala'}</span>
         </button>
+
+        <a
+          href={telHref}
+          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F4F1EA] transition-colors hover:text-[#ecb613]"
+        >
+          <Phone className="h-3.5 w-3.5 text-[#ecb613]" />
+          <span>{gatedPhoneDisplay}</span>
+        </a>
 
         <a
           href={whatsappHref}
@@ -231,7 +233,7 @@ export function SmartSovereignDock({
         >
           <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
           <MessageCircle className="h-3.5 w-3.5" />
-          <span>WhatsApp 24/7</span>
+          <span>{isOtzarretaRoute ? `Eduardo · ${gatedPhoneDisplay}` : 'WhatsApp 24/7'}</span>
         </a>
       </div>
     </div>

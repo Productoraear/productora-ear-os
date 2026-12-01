@@ -64,6 +64,7 @@ const GATED_IDENTIFIERS = [
 const SOVEREIGN_ALLOWED_DIGITS = new Set([
   '34693693048', // Centralita única · CEO Edwin Agudelo
   '34679286157', // Línea de prensa VIMUME (titularidad EAR OS)
+  '34944544476', // Eduardo Martínez · Restaurante Ezkertza Berria (Directiva Omega §2.1)
 ]);
 
 /** Formatos admitidos de un teléfono español (móvil/fijo, con o sin espacio tras +34/34). */

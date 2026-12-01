@@ -141,15 +141,15 @@ jobs:
       # mientras "el deploy NO esta en marcha". Por eso el disparo ya NO es el juez:
       # el juez es la frescura del SHA en production-smoke. Este paso sigue siendo
       # best-effort para no bloquear la publicacion de la imagen en GHCR.
-      - name: Trigger Coolify Webhook Deployment (best-effort)
+      - name: Trigger Coolify Webhook Deployment (COOLIFY_DEPLOY_WEBHOOK)
         if: success()
         continue-on-error: true
         env:
-          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_DEPLOY_WEBHOOK || secrets.COOLIFY_WEBHOOK_URL }}
           COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
         run: |
           if [ -z "$COOLIFY_WEBHOOK" ]; then
-            echo "::warning::COOLIFY_WEBHOOK_URL no esta definido en los secrets del repositorio."
+            echo "::warning::COOLIFY_DEPLOY_WEBHOOK / COOLIFY_WEBHOOK_URL no esta definido en los secrets del repositorio."
             exit 1
           fi
           # Coolify v4 protege /api/v1/deploy con Sanctum: sin Bearer devuelve 401.
@@ -193,23 +193,26 @@ jobs:
 
   production-smoke:
     # Puerta dura y JUEZ UNICO del despliegue: el run no puede quedar verde si
-    # produccion no sirve la ruta. `always()` cierra el agujero: sin el, un fallo
-    # en el job previo (401 de Coolify) dejaba este job en SKIPPED y el CI verde
-    # sin haber mirado produccion.
+    # produccion no sirve la ruta y el SHA exacto construido en este run (VERDICT=FRESH).
+    # `always()` cierra el agujero: sin el, un fallo en el job previo dejaba este
+    # job en SKIPPED y el CI verde sin haber mirado produccion.
     needs: [contract-gate, build-and-push]
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # DIAGNOSTICO P0 (2026-10-30): cuando el POST sale 401 nadie sabia si el
-      # problema era un secreto distinto, una cabecera ausente o un VPS sin
-      # secreto. Esta sonda compara HUELLAS (sha256 truncado, nunca el valor) y
-      # lanza un GET autenticado de lectura pura. `continue-on-error` esta
-      # acotado a este diagnostico: el juez del despliegue sigue siendo el smoke
-      # (exit 3) y la puerta de frescura; aqui solo se gana la causa raiz.
+      # PUERTA DE FRESCURA OBLIGATORIA (PRIMERA): Coolify compila en bare-metal
+      # (~28-31 min). Esperar hasta 2100 s (35 min) a que /api/health publique
+      # `buildSha == github.sha` y devuelva VERDICT=FRESH antes de lanzar el smoke.
+      - name: Frescura del despliegue (sha vivo == sha construido · VERDICT=FRESH)
+        if: always()
+        env:
+          EAR_EXPECTED_SHA: ${{ github.sha }}
+        run: node scripts/prod_deploy_freshness.cjs --wait=2100
+
       - name: Huella de CRON_SECRET (GitHub Secrets vs servidor vivo)
         if: always()
         continue-on-error: true
@@ -218,17 +221,7 @@ jobs:
         run: node scripts/cron_secret_probe.cjs
 
       - name: Smoke de produccion (ruta viva + landing real)
-        env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: node scripts/prod_smoke_intake.cjs --wait=1500 --post
-
-      # PUERTA DE FRESCURA: prueba que produccion sirve EL COMMIT DE ESTE RUN.
-      # Un trigger de Coolify que devuelve 401 deja la imagen en GHCR pero no
-      # despliega; antes eso era invisible (job verde, bundle viejo). Ahora falla.
-      # `if: always()` es obligatorio: si el smoke anterior revienta (hoy sale con
-      # exit 3 por el 503 de CRON_SECRET) el juez del despliegue quedaria SKIPPED.
-      - name: Frescura del despliegue (sha vivo == sha construido)
         if: always()
         env:
-          EAR_EXPECTED_SHA: ${{ github.sha }}
-        run: node scripts/prod_deploy_freshness.cjs --wait=120
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: node scripts/prod_smoke_intake.cjs --wait=300 --post

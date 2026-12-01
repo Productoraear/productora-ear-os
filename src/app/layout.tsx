@@ -55,6 +55,7 @@ import { SovereignMobileHUD } from "@/components/sclass/SovereignMobileHUD";
 // el BuyBox de `/`, y `flex` en `/otzarreta` con offset `--ear-dock-h` donde
 // sustituye al Concierge), y el propio componente se autoexcluye de /admin y /panel.
 import { FloatingWhatsAppCta } from "@/components/ui/FloatingWhatsAppCta";
+import { SmartSovereignDock } from "@/components/spatial/SmartSovereignDock";
 import { SovereignConciergeWidget } from "@/components/concierge/SovereignConciergeWidget";
 import { AdminConciergeBridge } from "@/components/admin/AdminConciergeBridge";
 import { AdminOnlyOmniConsole } from "@/components/agents/AdminOnlyOmniConsole";
@@ -180,6 +181,7 @@ export default function RootLayout({
                               </main>
                               <SovereignFooter />
                               <SovereignMobileHUD />
+                              <SmartSovereignDock />
                               <FloatingWhatsAppCta />
                               <SovereignConciergeWidget
                                 scraperSlot={
