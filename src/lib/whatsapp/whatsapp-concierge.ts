@@ -763,7 +763,7 @@ export function renderWhatsAppReply(plan: ConciergePlanBody): string {
     if (plan.splitReport.totalEur < TARIFA_BASE_SOLISTA_EUR) {
       lines.push(
         `AVISO: el importe esta por debajo de la tarifa base ${eur(TARIFA_BASE_SOLISTA_EUR)} (INV-01): ` +
-          'no hay cotizacion cerrada con esa cifra.',
+        'no hay cotizacion cerrada con esa cifra.',
       );
     }
     for (const partida of plan.tree.macroPartidas) {
@@ -773,7 +773,7 @@ export function renderWhatsAppReply(plan: ConciergePlanBody): string {
     const split: SplitBreakdown = plan.splitReport.split;
     lines.push(
       `Reparto 80/10/10: artista ${eur(split.artista)} · EAR OS ${eur(split.earOs)} · VIMUME ${eur(split.vimume)}` +
-        (plan.splitReport.splitSumsToTotal ? '' : ' (EL REPARTO NO CUADRA: revisar antes de cerrar)'),
+      (plan.splitReport.splitSumsToTotal ? '' : ' (EL REPARTO NO CUADRA: revisar antes de cerrar)'),
     );
     lines.push(
       `Deposito Price-Lock: ${eur(plan.depositEur)} · 100% deducible · resta a liquidar ${eur(plan.remainderEur)}`,
@@ -822,8 +822,8 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
   const suggestions: readonly IndexEntry[] =
     event.fichaSlug !== null
       ? deps.entries.filter(
-          (entry: IndexEntry) => entry.slug === event.fichaSlug || entry.key === event.fichaSlug,
-        )
+        (entry: IndexEntry) => entry.slug === event.fichaSlug || entry.key === event.fichaSlug,
+      )
       : selectSuggestions(intent, query, deps.entries);
 
   // Si ningún resultado trae precio, la coincidencia textual no permite
@@ -835,8 +835,8 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
     suggestions.some((ficha: IndexEntry) => ficha.priceEur !== null)
       ? suggestions
       : selectSuggestions(intent, '', deps.entries, 200).filter(
-          (ficha: IndexEntry) => ficha.priceEur !== null,
-        );
+        (ficha: IndexEntry) => ficha.priceEur !== null,
+      );
   // Lista de fichas que se enseñan: las que tienen precio si existen; si no,
   // la coincidencia léxica real (sin precio inventado) para poder citarla.
   const listed: readonly IndexEntry[] = (

@@ -6,10 +6,10 @@
     "wave": 55,
     "total_tasks": 27,
     "total_completed_real": 0,
-    "total_pending": 24,
+    "total_pending": 23,
     "total_not_started": 0,
     "total_blocked_ceo": 0,
-    "total_w53_career_os": 23,
+    "total_w53_career_os": 22,
     "counter_integrity": "RECALCULADO POR AUDITORÍA (2026-11-09). Los contadores anteriores (total_tasks:6, total_pending:3) eran FALSOS: contaban solo las 6 tareas de WAVE 52 e ignoraban las 34 tareas W53_T01..W53_T34 (Career OS), que llevan status PENDING desde 2026-11-07T18:37:51Z sin que nadie las ejecutara. Error de 11x en la cifra que lee el CEO (violación AF-5 'verde por defecto' y SIG-2). Inventario medido leyendo el array tasks completo, línea a línea.",
     "counter_breakdown": {
       "completed_real": "Archivadas en completed[] con evidencia completa (W54_T01, W54_T02, W52_T02). El contador total_completed_real mide tareas[] con status COMPLETED_REAL, que ahora es 0 porque ya estan archivadas; el historico real se lee en completed[] (27 entradas).",
@@ -27,12 +27,12 @@
       "historic_completed_in_completed_array": 10
     },
     "counter_arithmetic_proof": "Recuento definitivo por estado sobre el array tasks: 3 COMPLETED_REAL (W54_T01, W54_T02, W52_T02) + 34 PENDING (W53_T01..W53_T34) + 1 CODE_PRESENT_PENDING_GATE (W52_T04) + 1 QUEUED (W52_T05) + 1 BLOCKED_CEO (W52_T06) = 40. total_tasks = 40. Cifra accionable para dirección: 35 tareas pendientes de EJECUCIÓN (34 PENDING + 1 QUEUED). Nota de honestidad: una primera versión de este campo declaró total_tasks: 41 dentro de la misma sesión de auditoría; se corrige a 40 porque la suma por estado da 40 y la cifra 41 era un error de recuento, no una entrada inexistente.",
-    "last_updated": "2026-11-25T20:44:23.505Z",
+    "last_updated": "2026-12-01T16:34:39.734Z",
     "whatsapp_concierge_2026_11_11": "W55_T02 no existía en la cola: la orden directiva la citaba como PENDING pero el array tasks[] no contenía ninguna entrada con ese id (verificado leyendo el JSON completo). Se CREA como QUEUED al frente del array con files/action/test/elevation_contract, y omega.js next la emite como única misión activa. Se declara el hueco en vez de fingir una promoción sobre una tarea inexistente.",
     "forensic_correction_2026_11_09": "AUDITORÍA FORENSE CLINE: el informe de cierre de Antigravity afirmaba 3 hitos 'en producción' con la cola cerrada. Medido en disco: los 4 commits (9df38f79, 949ce3bd, cdbfbd5c, 7b536593) EXISTEN y están en origin/main (refs/remotes/origin/main = 7b536593, idéntico a refs/heads/main). PERO .antigravity/tasks_queue.json seguía con status QUEUED en las tres tareas: nunca se ejecutó `node .antigravity/omega.js complete`. Se corrigen a COMPLETED_REAL con su evidencia de commit. [REFUTADO 19:10Z] La frase final de esta misma entrada, 'W52_T04 pasa a NOT_STARTED: sus 4 ficheros no existen en disco', es FALSA: los 5 ficheros existen (214/257/276/278 líneas) y el dashboard los monta en page.tsx:33-34 y :520-523. Ver counter_integrity y la entrada del log de 19:10Z. Se deja el texto original para no reescribir historia (regla R1), pero queda marcado como refutado.",
     "doctrine_v52": "WAVE 52 · ARTISTA SOBERANO: formación desbloqueada solo por mérito verificable (66/99 días), logros sincronizados con la ficha, banco Diamante Rojo con procedencia y cockpit honesto sobre qué plataformas tienen API pública. RETO_ESPEJO: el compilador propuso tocar SovereignNavbar, admin/layout y FincasB2BPortal; se descarta porque no corresponden a la intención (artistas) y romperían el aislamiento entre verticales.",
-    "meta_reconciled_at": "2026-11-25T20:44:23.505Z",
-    "meta_measurement": "audit_queue_counter_integrity.cjs · recuento por estado sobre el array tasks (fuente única de verdad)",
+    "meta_reconciled_at": "2026-12-01T16:34:39.734Z",
+    "meta_measurement": "omega.js · recuento por estado sobre el array tasks (fuente única de verdad)",
     "omega_contract_wave53": {
       "ts": "2026-11-10T19:01:17.912Z",
       "source": "omega.js · ORDEN A (CEO A+B+C)",
@@ -256,44 +256,6 @@
       "parked_at": "2026-11-11T11:50:00.000Z",
       "parked_by": "Edwin Agudelo (CEO)",
       "park_reason": "PIVOTE TACTICO A CONVERSION (ORDEN DIRECTIVA 2026-11-11): la serie de conectores secundarios de streaming se congela; la capacidad se reasigna a la Wave 55 (Agente Soberano + catalogo dinamico de 2150 fichas)."
-    },
-    {
-      "id": "W53_T12",
-      "title": "Importador CSV universal (Apple Music, Amazon, TIDAL, Bandcamp, DistroKid, SGAE, Ticketmaster)",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/lib/career/importers/csv-importer.ts",
-        "src/app/api/career/import/route.ts"
-      ],
-      "action": "Mapeo columnas->MetricKey por platformId en un objeto declarativo; parser tolerante a separador ; o , y decimales con coma; dinero a céntimos; validación y reporte de filas rechazadas; idempotente por hash de fila. Límite 10MB. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 + fixtures en scripts/fixtures/career/*.csv y test | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T12",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
     },
     {
       "id": "W53_T13",
@@ -1122,11 +1084,214 @@
       },
       "elevation_applied_at": "2026-11-10T20:45:50.328Z",
       "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
+    }
+  ],
+  "completed": [
+    {
+      "id": "TASK-009-AUTONOMOUS-AST-SCANNER",
+      "title": "Arnés de recorrido recursivo del árbol completo sin límites predefinidos de aserciones",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "PUENTE",
+      "target_file": "scripts/engine_autonomous_deep_audit.cjs",
+      "files": [
+        "scripts/engine_autonomous_deep_audit.cjs"
+      ],
+      "description": "Arnés de recorrido recursivo del árbol completo sin límites predefinidos de aserciones",
+      "action": "Arnés de recorrido recursivo del árbol completo sin límites predefinidos de aserciones",
+      "verification_script": "scripts/engine_autonomous_deep_audit.cjs",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/engine_autonomous_deep_audit.cjs",
+      "done_when": "tsc Exit 0 + node scripts/engine_autonomous_deep_audit.cjs Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "script_to_create": true,
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
+    },
+    {
+      "id": "TASK-008-DLP-SECRETS-AUDIT",
+      "title": "Auditoría DLP: 0 variables de servidor (STRIPE_SECRET_KEY, DB URLs) en componentes client-side",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "PUENTE",
+      "target_file": "src/**",
+      "files": [
+        "scripts/audit_public_secret_leaks.cjs"
+      ],
+      "description": "Auditoría DLP: 0 variables de servidor (STRIPE_SECRET_KEY, DB URLs) en componentes client-side",
+      "action": "Auditoría DLP: 0 variables de servidor (STRIPE_SECRET_KEY, DB URLs) en componentes client-side",
+      "verification_script": "npm run audit:public-secrets",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_public_secret_leaks.cjs",
+      "done_when": "tsc Exit 0 + node scripts/audit_public_secret_leaks.cjs Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
+    },
+    {
+      "id": "TASK-007-ANTI-CRASH-CONCURRENCY",
+      "title": "Resiliencia ante 100 llamadas simultáneas: 0 errores 500 no tipados y anti-overbooking 1-win/99-block (409)",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "PUENTE",
+      "target_file": "src/app/api/reservar/solista/deposit/route.ts",
+      "files": [
+        "src/app/api/reservar/solista/deposit/route.ts",
+        "scripts/audit_estres_estadio.mjs"
+      ],
+      "description": "Resiliencia ante 100 llamadas simultáneas: 0 errores 500 no tipados y anti-overbooking 1-win/99-block (409)",
+      "action": "Resiliencia ante 100 llamadas simultáneas: 0 errores 500 no tipados y anti-overbooking 1-win/99-block (409)",
+      "verification_script": "scripts/audit_estres_estadio.mjs",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_estres_estadio.mjs",
+      "done_when": "tsc Exit 0 + node scripts/audit_estres_estadio.mjs Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
+    },
+    {
+      "id": "TASK-006-SSOT-ZONA-CERO-HASH",
+      "title": "Verificación del Sentinel Hash SHA-256 e invariantes: suelo 350€, Split 80/10/10, fianza 100€, B2G 14.250€. Solo lectura",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "PUENTE",
+      "target_file": "src/lib/constants/ear-os-ssot.ts",
+      "files": [
+        "scripts/baseline_ssot_integrity.ts"
+      ],
+      "description": "Verificación del Sentinel Hash SHA-256 e invariantes: suelo 350€, Split 80/10/10, fianza 100€, B2G 14.250€. Solo lectura",
+      "action": "Verificación del Sentinel Hash SHA-256 e invariantes: suelo 350€, Split 80/10/10, fianza 100€, B2G 14.250€. Solo lectura",
+      "verification_script": "npm run audit:ssot",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts",
+      "done_when": "tsc Exit 0 + node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "zona_cero_readonly": true,
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
+    },
+    {
+      "id": "TASK-005-ARTIST-HUB-LOGISTICS",
+      "title": "Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 1,50 €/km extra)",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "ARTISTA",
+      "target_file": "src/lib/pricing/solista-pricing.ts",
+      "files": [
+        "src/lib/pricing/solista-pricing.ts",
+        "scripts/verify_logistics_multi_origin.ts"
+      ],
+      "description": "Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 1,50 €/km extra)",
+      "action": "Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 1,50 €/km extra)",
+      "verification_script": "npm run verify:logistics",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/tsx/dist/cli.mjs scripts/verify_logistics_multi_origin.ts",
+      "done_when": "tsc Exit 0 + node ./node_modules/tsx/dist/cli.mjs scripts/verify_logistics_multi_origin.ts Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
+    },
+    {
+      "id": "TASK-004-ACOUSTIC-LAW-MONITORING",
+      "title": "Protocolo sonométrico preventivo según Ley 37/2003 (<75 dB interior, 12 W/pax). ZONA CERO: solo verificar; mutar ear-os-ssot.ts requiere autorización del CEO",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "PROVEEDOR",
+      "target_file": "src/lib/constants/ear-os-ssot.ts",
+      "files": [
+        "scripts/verify_sonometro_pwa.cjs",
+        "src/lib/geo/geo-acoustic-radar.ts"
+      ],
+      "description": "Protocolo sonométrico preventivo según Ley 37/2003 (<75 dB interior, 12 W/pax). ZONA CERO: solo verificar; mutar ear-os-ssot.ts requiere autorización del CEO",
+      "action": "Protocolo sonométrico preventivo según Ley 37/2003 (<75 dB interior, 12 W/pax). ZONA CERO: solo verificar; mutar ear-os-ssot.ts requiere autorización del CEO",
+      "verification_script": "node scripts/verify_sonometro_pwa.cjs",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/verify_sonometro_pwa.cjs",
+      "done_when": "tsc Exit 0 + node scripts/verify_sonometro_pwa.cjs Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "zona_cero_readonly": true,
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
+    },
+    {
+      "id": "TASK-003-OTZARRETA-MAITRE-RAG",
+      "title": "Inyección RAG del Maître de Restaurante Otzarreta (Derio, Bizkaia): menús 145-185€, 120 plazas párking, celíacos 0€ y exclusividad",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "PROVEEDOR",
+      "target_file": "src/app/api/chat/concierge/route.ts",
+      "files": [
+        "src/app/api/chat/concierge/route.ts",
+        "scripts/verify_concierge_otzarreta.cjs"
+      ],
+      "description": "Inyección RAG del Maître de Restaurante Otzarreta (Derio, Bizkaia): menús 145-185€, 120 plazas párking, celíacos 0€ y exclusividad",
+      "action": "Inyección RAG del Maître de Restaurante Otzarreta (Derio, Bizkaia): menús 145-185€, 120 plazas párking, celíacos 0€ y exclusividad",
+      "verification_script": "scripts/verify_concierge_otzarreta.cjs",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/verify_concierge_otzarreta.cjs",
+      "done_when": "tsc Exit 0 + node scripts/verify_concierge_otzarreta.cjs Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "script_to_create": true,
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
+    },
+    {
+      "id": "TASK-002-SEATING-PLANNER-MENUS",
+      "title": "Conexión del Seating Planner (2 a 12 sillas por mesa, alérgenos) con cotización de menús oficiales (145-185€)",
+      "status": "COMPLETED",
+      "priority": "P1",
+      "actor": "CLIENTE",
+      "target_file": "src/components/seating/**",
+      "files": [
+        "src/components/seating/",
+        "scripts/verify_seating_planner.ts"
+      ],
+      "description": "Conexión del Seating Planner (2 a 12 sillas por mesa, alérgenos) con cotización de menús oficiales (145-185€)",
+      "action": "Conexión del Seating Planner (2 a 12 sillas por mesa, alérgenos) con cotización de menús oficiales (145-185€)",
+      "verification_script": "npm run verify:seating-planner",
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/tsx/dist/cli.mjs scripts/verify_seating_planner.ts",
+      "done_when": "tsc Exit 0 + node ./node_modules/tsx/dist/cli.mjs scripts/verify_seating_planner.ts Exit 0",
+      "expected_exit": 0,
+      "created_at": "2026-11-23T13:03:30.446Z",
+      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
+      "completed_at": "2026-11-23T13:40:45.631Z",
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.219Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
     },
     {
       "id": "TASK-001-GEO-52-PROVINCIAS",
       "title": "Selector provincial dinámico sobre las 52 provincias sin desvíos forzados a Madrid o Toledo",
-      "status": "DONE",
+      "status": "COMPLETED",
       "priority": "P1",
       "actor": "CLIENTE",
       "target_file": "src/app/reservar/solista/page.tsx",
@@ -1145,187 +1310,43 @@
       "origin": "OPUS_CANONICAL_QUEUE_v14.0",
       "opus_note": "Fase 1 aplicada por Opus: useState sin default, selector ALL_SPANISH_PROVINCES, API valida SpanishProvince. Pendiente: extender a /reservar, /artistas y logística derivada de provincia.",
       "completed_at": "2026-11-23T13:40:45.630Z",
-      "verified": true
+      "verified": true,
+      "exit_code": 0,
+      "archived_at": "2026-12-01T16:30:16.218Z",
+      "archived_by": "omega.js next (archivado con evidencia, sin destruccion)"
     },
     {
-      "id": "TASK-002-SEATING-PLANNER-MENUS",
-      "title": "Conexión del Seating Planner (2 a 12 sillas por mesa, alérgenos) con cotización de menús oficiales (145-185€)",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "CLIENTE",
-      "target_file": "src/components/seating/**",
+      "id": "W53_T12",
+      "title": "Importador CSV universal (Apple Music, Amazon, TIDAL, Bandcamp, DistroKid, SGAE, Ticketmaster)",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T12",
+      "completed_at": "2026-12-01T16:26:06.948Z",
       "files": [
-        "src/components/seating/",
-        "scripts/verify_seating_planner.ts"
+        "src/lib/career/importers/csv-importer.ts",
+        "src/app/api/career/import/route.ts"
       ],
-      "description": "Conexión del Seating Planner (2 a 12 sillas por mesa, alérgenos) con cotización de menús oficiales (145-185€)",
-      "action": "Conexión del Seating Planner (2 a 12 sillas por mesa, alérgenos) con cotización de menús oficiales (145-185€)",
-      "verification_script": "npm run verify:seating-planner",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/tsx/dist/cli.mjs scripts/verify_seating_planner.ts",
-      "done_when": "tsc Exit 0 + node ./node_modules/tsx/dist/cli.mjs scripts/verify_seating_planner.ts Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
     },
-    {
-      "id": "TASK-003-OTZARRETA-MAITRE-RAG",
-      "title": "Inyección RAG del Maître de Restaurante Otzarreta (Derio, Bizkaia): menús 145-185€, 120 plazas párking, celíacos 0€ y exclusividad",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "PROVEEDOR",
-      "target_file": "src/app/api/chat/concierge/route.ts",
-      "files": [
-        "src/app/api/chat/concierge/route.ts",
-        "scripts/verify_concierge_otzarreta.cjs"
-      ],
-      "description": "Inyección RAG del Maître de Restaurante Otzarreta (Derio, Bizkaia): menús 145-185€, 120 plazas párking, celíacos 0€ y exclusividad",
-      "action": "Inyección RAG del Maître de Restaurante Otzarreta (Derio, Bizkaia): menús 145-185€, 120 plazas párking, celíacos 0€ y exclusividad",
-      "verification_script": "scripts/verify_concierge_otzarreta.cjs",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/verify_concierge_otzarreta.cjs",
-      "done_when": "tsc Exit 0 + node scripts/verify_concierge_otzarreta.cjs Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "script_to_create": true,
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
-    },
-    {
-      "id": "TASK-004-ACOUSTIC-LAW-MONITORING",
-      "title": "Protocolo sonométrico preventivo según Ley 37/2003 (<75 dB interior, 12 W/pax). ZONA CERO: solo verificar; mutar ear-os-ssot.ts requiere autorización del CEO",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "PROVEEDOR",
-      "target_file": "src/lib/constants/ear-os-ssot.ts",
-      "files": [
-        "scripts/verify_sonometro_pwa.cjs",
-        "src/lib/geo/geo-acoustic-radar.ts"
-      ],
-      "description": "Protocolo sonométrico preventivo según Ley 37/2003 (<75 dB interior, 12 W/pax). ZONA CERO: solo verificar; mutar ear-os-ssot.ts requiere autorización del CEO",
-      "action": "Protocolo sonométrico preventivo según Ley 37/2003 (<75 dB interior, 12 W/pax). ZONA CERO: solo verificar; mutar ear-os-ssot.ts requiere autorización del CEO",
-      "verification_script": "node scripts/verify_sonometro_pwa.cjs",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/verify_sonometro_pwa.cjs",
-      "done_when": "tsc Exit 0 + node scripts/verify_sonometro_pwa.cjs Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "zona_cero_readonly": true,
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
-    },
-    {
-      "id": "TASK-005-ARTIST-HUB-LOGISTICS",
-      "title": "Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 1,50 €/km extra)",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "ARTISTA",
-      "target_file": "src/lib/pricing/solista-pricing.ts",
-      "files": [
-        "src/lib/pricing/solista-pricing.ts",
-        "scripts/verify_logistics_multi_origin.ts"
-      ],
-      "description": "Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 1,50 €/km extra)",
-      "action": "Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 1,50 €/km extra)",
-      "verification_script": "npm run verify:logistics",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/tsx/dist/cli.mjs scripts/verify_logistics_multi_origin.ts",
-      "done_when": "tsc Exit 0 + node ./node_modules/tsx/dist/cli.mjs scripts/verify_logistics_multi_origin.ts Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
-    },
-    {
-      "id": "TASK-006-SSOT-ZONA-CERO-HASH",
-      "title": "Verificación del Sentinel Hash SHA-256 e invariantes: suelo 350€, Split 80/10/10, fianza 100€, B2G 14.250€. Solo lectura",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "PUENTE",
-      "target_file": "src/lib/constants/ear-os-ssot.ts",
-      "files": [
-        "scripts/baseline_ssot_integrity.ts"
-      ],
-      "description": "Verificación del Sentinel Hash SHA-256 e invariantes: suelo 350€, Split 80/10/10, fianza 100€, B2G 14.250€. Solo lectura",
-      "action": "Verificación del Sentinel Hash SHA-256 e invariantes: suelo 350€, Split 80/10/10, fianza 100€, B2G 14.250€. Solo lectura",
-      "verification_script": "npm run audit:ssot",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts",
-      "done_when": "tsc Exit 0 + node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "zona_cero_readonly": true,
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
-    },
-    {
-      "id": "TASK-007-ANTI-CRASH-CONCURRENCY",
-      "title": "Resiliencia ante 100 llamadas simultáneas: 0 errores 500 no tipados y anti-overbooking 1-win/99-block (409)",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "PUENTE",
-      "target_file": "src/app/api/reservar/solista/deposit/route.ts",
-      "files": [
-        "src/app/api/reservar/solista/deposit/route.ts",
-        "scripts/audit_estres_estadio.mjs"
-      ],
-      "description": "Resiliencia ante 100 llamadas simultáneas: 0 errores 500 no tipados y anti-overbooking 1-win/99-block (409)",
-      "action": "Resiliencia ante 100 llamadas simultáneas: 0 errores 500 no tipados y anti-overbooking 1-win/99-block (409)",
-      "verification_script": "scripts/audit_estres_estadio.mjs",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_estres_estadio.mjs",
-      "done_when": "tsc Exit 0 + node scripts/audit_estres_estadio.mjs Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
-    },
-    {
-      "id": "TASK-008-DLP-SECRETS-AUDIT",
-      "title": "Auditoría DLP: 0 variables de servidor (STRIPE_SECRET_KEY, DB URLs) en componentes client-side",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "PUENTE",
-      "target_file": "src/**",
-      "files": [
-        "scripts/audit_public_secret_leaks.cjs"
-      ],
-      "description": "Auditoría DLP: 0 variables de servidor (STRIPE_SECRET_KEY, DB URLs) en componentes client-side",
-      "action": "Auditoría DLP: 0 variables de servidor (STRIPE_SECRET_KEY, DB URLs) en componentes client-side",
-      "verification_script": "npm run audit:public-secrets",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_public_secret_leaks.cjs",
-      "done_when": "tsc Exit 0 + node scripts/audit_public_secret_leaks.cjs Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
-    },
-    {
-      "id": "TASK-009-AUTONOMOUS-AST-SCANNER",
-      "title": "Arnés de recorrido recursivo del árbol completo sin límites predefinidos de aserciones",
-      "status": "DONE",
-      "priority": "P1",
-      "actor": "PUENTE",
-      "target_file": "scripts/engine_autonomous_deep_audit.cjs",
-      "files": [
-        "scripts/engine_autonomous_deep_audit.cjs"
-      ],
-      "description": "Arnés de recorrido recursivo del árbol completo sin límites predefinidos de aserciones",
-      "action": "Arnés de recorrido recursivo del árbol completo sin límites predefinidos de aserciones",
-      "verification_script": "scripts/engine_autonomous_deep_audit.cjs",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/engine_autonomous_deep_audit.cjs",
-      "done_when": "tsc Exit 0 + node scripts/engine_autonomous_deep_audit.cjs Exit 0",
-      "expected_exit": 0,
-      "created_at": "2026-11-23T13:03:30.446Z",
-      "origin": "OPUS_CANONICAL_QUEUE_v14.0",
-      "script_to_create": true,
-      "completed_at": "2026-11-23T13:40:45.631Z",
-      "verified": true
-    }
-  ],
-  "completed": [
     {
       "id": "AUDITORIA_100_CIERRE_FORENSE_SOTA",
       "task": "Auditoría forense integral 100%, verificación de 17 gates, scorecard 20/20 y sincronización con HEAD de origin/main",
@@ -1950,7 +1971,7 @@
     }
   ],
   "metadata": {
-    "last_updated": "2026-11-16T07:47:45.831Z",
+    "last_updated": "2026-12-01T16:34:39.737Z",
     "total_pending": 23,
     "current_sprint": "WAVE_52_ARTISTA_SOBERANO_MERITO",
     "orden_ejecutivo": ".antigravity/ORDEN_EJECUTIVO_OMEGA_ROJO_FASE_1.md",
@@ -1958,8 +1979,8 @@
     "ceo_mandate": "1) Agente Concierge IA 100% conectado a las fichas verificadas (Ezkertza/Derio, Otzarreta/Zarautz y 2.150 fichas en memoria) sin sesgo de solista. 2) 6 misiones atómicas encoladas para el obrero local con tácticas de dominancia y eliminación de cuellos de botella.",
     "total_completed_real": 0,
     "total_blocked_ceo": 0,
-    "total_w53_career_os": 23,
-    "meta_reconciled_at": "2026-11-16T07:47:45.831Z",
+    "total_w53_career_os": 22,
+    "meta_reconciled_at": "2026-12-01T16:34:39.737Z",
     "meta_measurement": "omega.js · recuento por estado sobre el array tasks (fuente única de verdad)",
     "total_tasks": 27
   },

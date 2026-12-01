@@ -2,10 +2,10 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type MobileExperienceMode = 
-  | 'SOVEREIGN_HUD_V5' 
-  | 'AI_CONCIERGE_DOCK' 
-  | 'CLASSIC_WHATSAPP' 
+export type MobileExperienceMode =
+  | 'SOVEREIGN_HUD_V5'
+  | 'AI_CONCIERGE_DOCK'
+  | 'CLASSIC_WHATSAPP'
   | 'MINIMAL_STEALTH';
 
 export type RoutingStrategy = 'AUTONOMOUS_ADAPTIVE' | 'MANUAL_OVERRIDE';
@@ -216,9 +216,9 @@ export function useMobileExperience() {
   if (!context) {
     return {
       config: DEFAULT_MOBILE_STUDIO_CONFIG,
-      setMode: async () => {},
-      setRoutingStrategy: async () => {},
-      updateConfig: async () => {},
+      setMode: async () => { },
+      setRoutingStrategy: async () => { },
+      updateConfig: async () => { },
       isLoading: false
     };
   }

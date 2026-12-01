@@ -233,33 +233,33 @@ export function buildDynamicArtistSchema(
       description: `Show de gala para ceremonia, cóctel y banquete nupcial en ${node.level4Territory.name}, calibrado a ${WATTS_PER_PAX} W/pax con repertorio romántico y bloqueo de fecha mediante fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
       offers: isEdwin
         ? [
-            {
-              '@type': 'Offer',
-              name: 'Show Solista de Gala Nupcial',
-              priceCurrency: 'EUR',
-              price: String(solistaPrice),
-              description: `Base canónica solista ${solistaPrice} € (${WATTS_PER_PAX} W/pax, repertorio romántico) con fianza Stripe Price-Lock de ${DEPOSITO_STRIPE_EUR} € (${splitPolicy}).`,
-              availability: 'https://schema.org/InStock',
-              url: storefrontUrl,
-            },
-            {
-              '@type': 'Offer',
-              name: 'Quinteto Imperial de Gala (5 Músicos)',
-              priceCurrency: 'EUR',
-              price: String(quintetoPrice),
-              description: `Quinteto de gala ${quintetoPrice} € para cóctel y banquete con fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
-              availability: 'https://schema.org/InStock',
-              url: storefrontUrl,
-            },
-          ]
-        : {
+          {
             '@type': 'Offer',
+            name: 'Show Solista de Gala Nupcial',
             priceCurrency: 'EUR',
             price: String(solistaPrice),
-            description: `Show de gala para cóctel y banquete (${WATTS_PER_PAX} W/pax) con fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
+            description: `Base canónica solista ${solistaPrice} € (${WATTS_PER_PAX} W/pax, repertorio romántico) con fianza Stripe Price-Lock de ${DEPOSITO_STRIPE_EUR} € (${splitPolicy}).`,
             availability: 'https://schema.org/InStock',
             url: storefrontUrl,
           },
+          {
+            '@type': 'Offer',
+            name: 'Quinteto Imperial de Gala (5 Músicos)',
+            priceCurrency: 'EUR',
+            price: String(quintetoPrice),
+            description: `Quinteto de gala ${quintetoPrice} € para cóctel y banquete con fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
+            availability: 'https://schema.org/InStock',
+            url: storefrontUrl,
+          },
+        ]
+        : {
+          '@type': 'Offer',
+          priceCurrency: 'EUR',
+          price: String(solistaPrice),
+          description: `Show de gala para cóctel y banquete (${WATTS_PER_PAX} W/pax) con fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
+          availability: 'https://schema.org/InStock',
+          url: storefrontUrl,
+        },
       additionalProperty: [logisticsProperty],
     };
   } else if (vertical === 'empresas') {
