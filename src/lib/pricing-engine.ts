@@ -27,7 +27,7 @@ export interface SClassQuote {
 export class SClassPricingEngine {
   // Fórmula: 12 Watts por persona para presión sonora óptima
   private static readonly WATTS_PER_PAX = 12;
-  private static readonly COST_PER_KM = 1.5;
+  private static readonly COST_PER_KM = 0.5;
 
   public static async generateQuote(params: EventParams): Promise<SClassQuote> {
     const format = PRICING_CATALOG[params.formatId];
@@ -124,8 +124,8 @@ export function calculateMariachiRate(params: BookingParams): RateDetails & { ac
     formatName = catalogItem.name;
   }
   
-  const kmExtra = params.distanciaKm > 50 ? (params.distanciaKm - 50) * 1.5 : 0;
-  const hotel = params.horaFin >= 3 || params.distanciaKm > 200 ? 120 : 0;
+  const kmExtra = params.distanciaKm > 50 ? (params.distanciaKm - 50) * 0.5 : 0;
+  const hotel = params.horaFin >= 1 || params.distanciaKm > 200 ? 80 : 0;
   let subtotal = tarifaBase + kmExtra + hotel;
   
   let acousticPower = 0;

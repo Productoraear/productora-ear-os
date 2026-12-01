@@ -400,7 +400,7 @@ export default async function MariachiNetworkPlazaPage({
                         </table>
                     </div>
                     <p className="mt-3 text-[11px] leading-relaxed text-white/40">
-                        Tarifas base sin logística variable (1,50 €/km desde el km
+                        Tarifas base sin logística variable (0,50 €/km desde el km
                         50 y 120 € de hotel cuando procede).{' '}
                         {UNCOVERED_PROVINCES_COUNT} provincias del país siguen sin
                         plaza real: llegar antes es ocupar el mapa.

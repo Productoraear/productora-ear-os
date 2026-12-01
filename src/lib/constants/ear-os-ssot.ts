@@ -22,8 +22,8 @@ export const SOLISTA_KM_INCLUIDOS: number = 100;
 export const SOLISTA_TARIFA_ETIQUETA: string = 'Tarifa estándar mínima';
 
 // 2. PARÁMETROS LOGÍSTICOS S-CLASS
-/** Coste por kilómetro adicional a partir de la demarcación exenta. */
-export const LOGISTICA_EUR_PER_KM: number = 1.5;
+/** Coste por kilómetro adicional a partir de la demarcación exenta (sanción CEO: 0,50 €/km). */
+export const LOGISTICA_EUR_PER_KM: number = 0.5;
 
 /** Kilómetros exentos desde la base operativa (Hub Méntrida para Edwin Agudelo). */
 export const LOGISTICA_KM_EXENTOS: number = 100;
@@ -49,11 +49,11 @@ export const HUB_MENTRIDA_ADDRESS = Object.freeze({
 /** Distancia límite que activa el suplemento hotelero obligatorio. */
 export const LOGISTICA_KM_HOTEL: number = 200;
 
-/** Suplemento hotelero fijo si hora fin >= 03:00 AM o distancia > 200 km. */
-export const SUPLEMENTO_HOTEL_EUR: number = 120.0;
+/** Suplemento hotelero fijo si hora fin >= 01:00 AM o distancia > 200 km (sanción CEO: 80,00 €). */
+export const SUPLEMENTO_HOTEL_EUR: number = 80.0;
 
-/** Hora límite de finalización que activa la pernocta logística. */
-export const HORA_FIN_HOTEL: number = 3;
+/** Hora límite de finalización que activa la pernocta logística (01:00 AM). */
+export const HORA_FIN_HOTEL: number = 1;
 
 // 3. PASARELA FINANCIERA, COBRO PREVIO & SPLIT SOBERANO
 /** Depósito de reserva Price-Lock SHA-256 (100% deducible de la liquidación final). */

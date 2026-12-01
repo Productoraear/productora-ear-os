@@ -158,7 +158,7 @@ if (
   LOGISTICS_FREE_KM === 50
 ) {
   passed++;
-  console.log('✅ CHECK 7: Reglas S-CLASS intactas (12W/pax, 350€, 100€, 1,50€/km, 50km)');
+  console.log('✅ CHECK 7: Reglas S-CLASS intactas (12W/pax, 350€, 100€, 0,50€/km, 50km)');
 } else {
   console.error('❌ CHECK 7: Reglas de negocio alteradas');
 }

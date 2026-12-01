@@ -74,7 +74,7 @@ export const ADMIN_SYSTEM_SCRIPTS: readonly SystemScriptItem[] = Object.freeze([
     name: 'Verificar Fórmulas de Pricing (31/31)',
     command: 'npm run verify:pricing',
     category: 'type_sanity',
-    description: 'Valida la unificación de tarifas (350 € + 1,50 €/km) y contratos financieros.',
+    description: 'Valida la unificación de tarifas (350 € + 0,50 €/km) y contratos financieros.',
     badge: 'Precios',
   },
 

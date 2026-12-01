@@ -57,7 +57,7 @@ export function QronosGanttScheduler({ className = '' }: { className?: string })
       description: 'Disparador reactivo al ingresar solicitud en formulariodebodas.com o WhatsApp. Calcula tarifa Edwin Agudelo (350€ + km).',
       executionTime: 'En tiempo real (< 250ms)',
       targetService: 'Stripe Price-Lock Engine / Call Center',
-      ssotRule: 'Split 80/10/10 · 1,50 €/km desde Méntrida a partir del km 50'
+      ssotRule: 'Split 80/10/10 · 0,50 €/km desde Méntrida a partir del km 50'
     },
     {
       id: 'track-3',

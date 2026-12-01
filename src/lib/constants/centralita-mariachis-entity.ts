@@ -17,7 +17,7 @@
  *  - Cero invención: no se publica dirección postal exacta ni coordenadas
  *    porque el operador no las expone como sede de atención al público.
  *  - Los importes nacen del SSOT (`ear-os-ssot.ts`): tarifa base 350,00 €,
- *    depósito 100,00 €, logística 1,50 €/km desde el km 50 y hotel 120,00 €.
+ *    depósito 100,00 €, logística 0,50 €/km desde el km 50 y hotel 120,00 €.
  *  - `verified:true` con regla explícita `platform-operator-line` + titularidad
  *    de la línea declarada (`lineOwner`), no un booleano suelto.
  * ════════════════════════════════════════════════════════════════════════════

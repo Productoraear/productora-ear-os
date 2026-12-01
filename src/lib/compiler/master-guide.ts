@@ -431,7 +431,7 @@ export const MASTER_EXECUTIVE_TEMPLATES: readonly MasterExecutiveTemplate[] = [
     tactic: 'MIDAS_SPLIT',
     targetAgent: 'CLINE',
     promptTemplate:
-      'Desplegar panel 360 en la ficha individual del artista con configurador de caché por formato, cálculo automático de desplazamiento (1,50 €/km desde km 50), reproductor multimedia de alta fidelidad, registro ISRC y liquidación 80/10/10 conectada a depósito de 100,00 €.',
+      'Desplegar panel 360 en la ficha individual del artista con configurador de caché por formato, cálculo automático de desplazamiento (0,50 €/km desde km 50), reproductor multimedia de alta fidelidad, registro ISRC y liquidación 80/10/10 conectada a depósito de 100,00 €.',
   },
   {
     id: 'TPL_B2G_MUNICIPIO',

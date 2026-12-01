@@ -336,7 +336,7 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         href: '/admin/flota',
         icon: Truck,
         badge: 'KM 0',
-        description: 'Vehículos, material técnico y portes 1,50 €/km',
+        description: 'Vehículos, material técnico y portes 0,50 €/km',
       },
       {
         id: 'scheduler',

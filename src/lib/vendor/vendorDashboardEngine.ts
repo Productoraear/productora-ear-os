@@ -48,9 +48,9 @@ export const MEAL_FEE_PER_PAX_EUR = 30;
 export const MEAL_MIN_DURATION_HOURS = 4;
 export const MEAL_MIN_DISTANCE_KM = 100;
 
-/** SSOT histórico EAR OS — Hotel +120€ si fin >= 3:00 AM o distancia > 200 km. */
-export const LATE_FINISH_HOTEL_FEE_EUR = 120;
-export const LATE_FINISH_HOUR = 3;
+/** SSOT histórico EAR OS — Hotel +80€ si fin >= 1:00 AM o distancia > 200 km. */
+export const LATE_FINISH_HOTEL_FEE_EUR = 80;
+export const LATE_FINISH_HOUR = 1;
 export const LONG_HAUL_KM = 200;
 
 /** PHASE 1 §4 — Grace Period: 1 hora desde el pago para cancelación gratuita. */
@@ -150,7 +150,7 @@ export function calculateVendorQuote(input: VendorQuoteInput): VendorQuoteBreakd
         kmFee = (input.distanceKm - input.freeKmThreshold) * input.ratePerKm;
     }
 
-    // Hotel +120€ si fin >= 3:00 AM o distancia > 200 km
+    // Hotel +80€ si fin >= 1:00 AM o distancia > 200 km
     const lateFinish = input.endTimeHour >= LATE_FINISH_HOUR || input.endTimeHour === 0;
     const hotelFee = lateFinish || input.distanceKm > LONG_HAUL_KM ? LATE_FINISH_HOTEL_FEE_EUR : 0;
 

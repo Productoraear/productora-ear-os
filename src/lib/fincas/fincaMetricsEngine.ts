@@ -3,8 +3,8 @@
  *
  * Reglas de negocio inmutables usadas por este motor:
  * - Tarifa Base Solista (Edwin Agudelo): 350,00 €.
- * - Logística: 1,50 €/km desde Méntrida a partir del km 50. +120 € (Hotel) si
- *   hora fin >= 3:00 AM o distancia > 200 km.
+ * - Logística: 0,50 €/km desde Méntrida a partir del km 50. +80 € (Hotel) si
+ *   hora fin >= 1:00 AM o distancia > 200 km.
  * - Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME.
  * - Cierre: Depósito de 100,00 € en Stripe (Price-Lock SHA-256 válido 24h-72h).
  * - Rider Acústico: 12 W/pax (Bose F1 812 / S1 Pro, Shure Beta 87A).
@@ -38,10 +38,10 @@ export const PACTO_100_FUNDADORES_SSOT = {
 
 export const SSOT = {
   TARIFA_BASE_SOLISTA_EUR: 350,
-  LOGISTICA_EUR_KM: 1.5,
+  LOGISTICA_EUR_KM: 0.5,
   UMBRAL_KM_GRATIS: 50,
-  HOTEL_EUR: 120,
-  HORA_FIN_HOTEL: 3,
+  HOTEL_EUR: 80,
+  HORA_FIN_HOTEL: 1,
   DISTANCIA_HOTEL_KM: 200,
   SPLIT_ARTISTA_PCT: 0.8,
   SPLIT_EAR_PCT: 0.1,

@@ -83,7 +83,8 @@ console.log('[BLOQUE 2] Verificando Motor de Pricing y Reparto 80/10/10...');
 
 // 2.1 Reglas de Suplemento Hotelero
 assert.equal(isHotelRequired(40, '22:00'), false, '40 km a las 22:00 no requiere hotel');
-assert.equal(isHotelRequired(150, '01:30'), false, '150 km a las 01:30 no requiere hotel');
+assert.equal(isHotelRequired(150, '00:30'), false, '150 km a las 00:30 no requiere hotel');
+assert.equal(isHotelRequired(150, '01:30'), true, '150 km a las 01:30 sí requiere hotel (fin >= 01:00)');
 assert.equal(isHotelRequired(201, '21:00'), true, '201 km (>200 km) requiere hotel');
 assert.equal(isHotelRequired(80, '03:00'), true, 'Fin a las 03:00 AM requiere hotel');
 assert.equal(isHotelRequired(80, '04:30'), true, 'Fin a las 04:30 AM requiere hotel');
@@ -120,13 +121,13 @@ assert.equal(resolveAcousticSystem(1200), 'Bose F1 Model 812 Dual Column (Array 
 assert.equal(resolveAcousticSystem(3000), 'Bose F1 Quad Array + Subwoofers + Limitador Cesva Homologado LRF');
 
 // 2.5 Simulación integral de evento
-// Evento: Menú Vasco (138 €/pax = 13.800 cents), 100 invitados, 80 km de distancia, fin a las 04:30 AM
+// Evento: Menú Vasco (138 €/pax = 13.800 cents), 100 invitados, 130 km de distancia, fin a las 04:30 AM
 // Extras: Solista Edwin (350 € = 35.000 cents fijo) + Barra Libre (15 € * 100 = 150.000 cents perPax)
 const pricingResult = calculateFincaEventPricing({
   menuId: 'boda-vasco',
   guestCount: 100,
   selectedExtraIds: ['solista-edwin', 'barra-libre-extra'],
-  distanceKm: 80,
+  distanceKm: 130,
   eventEndTime: '04:30',
   affiliateCommissionPct: 0.12,
 });
@@ -138,38 +139,38 @@ assert.equal(pricingResult.menuTotalCents, 1380000);
 // Extras: 35000 + (1500 * 100) = 185.000 céntimos (1.850,00 €)
 assert.equal(pricingResult.extrasTotalCents, 185000);
 
-// Logística km: (80 - 50) * 150 = 4.500 céntimos (45,00 €)
-assert.equal(pricingResult.logisticsKmCents, 4500);
+// Logística km: (130 - 100) * 50 = 1.500 céntimos (15,00 €)
+assert.equal(pricingResult.logisticsKmCents, 1500);
 
-// Logística Hotel: 12.000 céntimos (120,00 € por fin a las 04:30 AM)
-assert.equal(pricingResult.logisticsHotelCents, 12000);
+// Logística Hotel: 8.000 céntimos (80,00 € por fin a las 04:30 AM)
+assert.equal(pricingResult.logisticsHotelCents, 8000);
 
-// Subtotal neto: 1380000 + 185000 + 4500 + 12000 = 1.581.500 céntimos (15.815,00 €)
-assert.equal(pricingResult.subtotalCents, 1581500);
+// Subtotal neto: 1380000 + 185000 + 1500 + 8000 = 1.574.500 céntimos (15.745,00 €)
+assert.equal(pricingResult.subtotalCents, 1574500);
 
-// IVA 21%: 1581500 * 0.21 = 332.115 céntimos (3.321,15 €)
-assert.equal(pricingResult.ivaCents, 332115);
+// IVA 21%: 1574500 * 0.21 = 330.645 céntimos (3.306,45 €)
+assert.equal(pricingResult.ivaCents, 330645);
 
-// Total con IVA: 1581500 + 332115 = 1.913.615 céntimos (19.136,15 €)
-assert.equal(pricingResult.totalWithIvaCents, 1913615);
+// Total con IVA: 1574500 + 330645 = 1.905.145 céntimos (19.051,45 €)
+assert.equal(pricingResult.totalWithIvaCents, 1905145);
 
 // Split Soberano:
-// Artista (80%): 1581500 * 0.8 = 1.265.200 céntimos
-// EAR OS (10%): 1581500 * 0.1 = 158.150 céntimos
-// VIMUME (10%): 1581500 * 0.1 = 158.150 céntimos
-assert.equal(pricingResult.split.artistaCents, 1265200);
-assert.equal(pricingResult.split.earOsCents, 158150);
-assert.equal(pricingResult.split.vimumeCents, 158150);
+// Artista (80%): 1574500 * 0.8 = 1.259.600 céntimos
+// EAR OS (10%): 1574500 * 0.1 = 157.450 céntimos
+// VIMUME (10%): 1574500 * 0.1 = 157.450 céntimos
+assert.equal(pricingResult.split.artistaCents, 1259600);
+assert.equal(pricingResult.split.earOsCents, 157450);
+assert.equal(pricingResult.split.vimumeCents, 157450);
 assert.equal(
   pricingResult.split.artistaCents + pricingResult.split.earOsCents + pricingResult.split.vimumeCents,
   pricingResult.subtotalCents,
 );
 
-// Comisión Afiliado Finca: 12% sobre los 158.150 céntimos de EAR OS = 18.978 céntimos (189,78 €)
-assert.equal(pricingResult.affiliateCommissionCents, 18978);
+// Comisión Afiliado Finca: 12% sobre los 157.450 céntimos de EAR OS = 18.894 céntimos (188,94 €)
+assert.equal(pricingResult.affiliateCommissionCents, 18894);
 assert.equal(
   pricingResult.metadata.earOsNetAfterCommissionCents,
-  158150 - 18978,
+  157450 - 18894,
   'El margen neto de EAR OS se deduce correctamente',
 );
 
@@ -180,7 +181,7 @@ assert.equal(pricingResult.acousticRider.isCompliant, true);
 
 // Depósito de 100,00 € deducible
 assert.equal(pricingResult.depositDeductibleCents, 10000);
-assert.equal(pricingResult.metadata.pendingBalanceWithIvaCents, 1913615 - 10000);
+assert.equal(pricingResult.metadata.pendingBalanceWithIvaCents, 1905145 - 10000);
 
 // Manejo de errores
 assert.throws(
@@ -309,10 +310,10 @@ assert.equal(match150Eur.matchedMonthlyFeeEur, 150, '150,00 € se respeta ínte
 // Corrección del reloj de 24h en costeLogisticaMentrida
 assert.equal(costeLogisticaMentrida(20), 0, '20 km con horaFin por defecto (23h) no debe cobrar hotel');
 assert.equal(costeLogisticaMentrida(20, 23), 0, '20 km a las 23:00 no debe cobrar hotel');
-assert.equal(costeLogisticaMentrida(20, 2), 0, '20 km a las 02:00 AM no debe cobrar hotel');
-assert.equal(costeLogisticaMentrida(20, 3), 120, '20 km a las 03:00 AM sí debe cobrar hotel 120 €');
-assert.equal(costeLogisticaMentrida(20, 4), 120, '20 km a las 04:00 AM sí debe cobrar hotel 120 €');
-assert.equal(costeLogisticaMentrida(201, 21), 347, '201 km (> 200 km) debe cobrar kilometraje (227 €) + hotel (120 €) = 347 €');
+assert.equal(costeLogisticaMentrida(20, 2), 80, '20 km a las 02:00 AM sí debe cobrar hotel 80 € (fin >= 1:00 AM)');
+assert.equal(costeLogisticaMentrida(20, 3), 80, '20 km a las 03:00 AM sí debe cobrar hotel 80 €');
+assert.equal(costeLogisticaMentrida(20, 4), 80, '20 km a las 04:00 AM sí debe cobrar hotel 80 €');
+assert.equal(costeLogisticaMentrida(201, 21), 156, '201 km (> 200 km) debe cobrar kilometraje (75,50 €) + hotel (80 €) = 156 €');
 
 console.log('✅ BLOQUE 3 COMPLETADO: Métricas, Pacto 100 Fundadores y 0% Fuga verificados.\n');
 

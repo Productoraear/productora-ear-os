@@ -117,8 +117,8 @@ export function LumenInteractiveShowcase() {
           {/* Late Night Toggle */}
           <div className="mt-4 p-4 rounded-xl border border-white/10 bg-zinc-950/60 flex items-center justify-between">
             <div>
-              <div className="text-sm font-semibold text-zinc-200">Finalización Nocturna (≥ 3:00 AM)</div>
-              <div className="text-xs text-zinc-500 font-mono">Activa suplemento hotelero reglamentario (+120 €)</div>
+              <div className="text-sm font-semibold text-zinc-200">Finalización Nocturna (≥ 1:00 AM)</div>
+              <div className="text-xs text-zinc-500 font-mono">Activa suplemento hotelero reglamentario (+80 €)</div>
             </div>
             <button
               type="button"
@@ -160,7 +160,7 @@ export function LumenInteractiveShowcase() {
                 </div>
                 <div className="text-lg font-bold font-mono text-white">{selectedPreset.distanceKm} km</div>
                 <div className="text-[10px] text-zinc-500">
-                  {selectedPreset.distanceKm <= LOGISTICA_KM_EXENTOS ? 'Exento (≤ 50 km)' : `${kmFacturables} km facturables`}
+                  {selectedPreset.distanceKm <= LOGISTICA_KM_EXENTOS ? 'Exento (≤ 100 km)' : `${kmFacturables} km facturables`}
                 </div>
               </div>
 
@@ -193,7 +193,7 @@ export function LumenInteractiveShowcase() {
               </div>
               {suplementoHotel > 0 && (
                 <div className="flex justify-between text-amber-400">
-                  <span>Suplemento Hotel (Fin &gt; 3:00 AM)</span>
+                  <span>Suplemento Hotel (Fin &gt; 1:00 AM)</span>
                   <span>+{suplementoHotel.toFixed(2)} €</span>
                 </div>
               )}

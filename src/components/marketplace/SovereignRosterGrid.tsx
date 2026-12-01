@@ -525,8 +525,8 @@ export default function SovereignRosterGrid() {
         )}
 
         <p style={{ color: "rgba(255,255,255,0.38)", fontSize: 12 }} className="mt-10 max-w-4xl leading-relaxed">
-          Tarifas base desde el Hub Central de Méntrida (Toledo). Logística S-Class: +1,50 €/km a partir del km 50 ·
-          Suplemento hotelero +120 € si la jornada finaliza ≥ 3:00 AM o supera los 200 km. Depósito de reserva de 100 €
+          Tarifas base desde el Hub Central de Méntrida (Toledo). Logística S-Class: +0,50 €/km a partir del km 50 ·
+          Suplemento hotelero +80 € si la jornada finaliza ≥ 1:00 AM o supera los 200 km. Depósito de reserva de 100 €
           con Price-Lock SHA-256 (validez 24–72 h). Teléfono oficial de retención: +34 693 693 048.
         </p>
       </div>

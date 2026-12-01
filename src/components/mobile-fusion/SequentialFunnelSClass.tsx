@@ -66,7 +66,7 @@ export default function SequentialFunnelSClass() {
   const selectedFormat = ARTIST_FORMATS.find(f => f.id === state.formatId) ?? ARTIST_FORMATS[0];
   const basePrice = computeBasePrice(state);
 
-  // Cotización 100% SSOT (logística 1,50 €/km desde km 50, hotel +120 € >200 km,
+  // Cotización 100% SSOT (logística 0,50 €/km desde km 50, hotel +80 € >200 km,
   // depósito 100 €, split 80/10/10, 12 W/pax). Cero precios hardcodeados.
   const quote = calculateQuote({
     basePrice,

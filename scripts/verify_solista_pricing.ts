@@ -99,8 +99,8 @@ console.log('── 4. KILOMETRAJE ADICIONAL (100 km incluidos) ──');
 
   const excedido = calculateSolistaQuote({ distanciaKm: 200 });
   check('200 km -> 100 km adicionales', excedido.kmAdicionales === 100, `${excedido.kmAdicionales}`);
-  check('200 km -> 150,00 € (100 x 1,50)', excedido.costeKmAdicionalEur === 150, `${excedido.costeKmAdicionalEur}`);
-  check('total = 700,00 €', excedido.totalEur === 700, `${excedido.totalEur}`);
+  check('200 km -> 50,00 € (100 x 0,50)', excedido.costeKmAdicionalEur === 50, `${excedido.costeKmAdicionalEur}`);
+  check('total = 600,00 €', excedido.totalEur === 600, `${excedido.totalEur}`);
 }
 
 console.log('── 5. RESERVA 50% / LIQUIDACION 50% (suma exacta) ──');

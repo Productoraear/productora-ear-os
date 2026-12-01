@@ -10,8 +10,8 @@
  *     - Avalanche effect on mutated payload fields.
  *     - Simulated date collision handling (HTTP 409 Conflict).
  *  2. Financial & Logistical Invariants:
- *     - Logistics km: <= 50 km => 0 cents. > 50 km => 150 cents/km for (km - 50).
- *     - Hotel fee: distance > 200 km OR eventEndTime in [03:00, 11:59] => 120 € (12.000 cents).
+ *     - Logistics km: <= 50 km => 0 cents. > 50 km => 50 cents/km for (km - 50).
+ *     - Hotel fee: distance > 200 km OR eventEndTime in [01:00, 11:59] => 80 € (8.000 cents).
  *     - Normal evening event (23:00, distance <= 200 km) => strictly 0 cents.
  *     - Split Soberano 80/10/10 exact integer cents conservation.
  *     - Affiliate commission 10-15% deducted solely from EAR OS margin.
@@ -151,8 +151,8 @@ export async function runAdversarialStressSuite() {
   console.log('\n--- SCENARIO 2: FINANCIAL & LOGISTICAL INVARIANTS ---');
 
   check(LOGISTICA_KM_EXEMPT === 50, 'Canonical exempt km is exactly 50 km');
-  check(LOGISTICA_KM_RATE_CENTS === 150, 'Canonical rate is exactly 150 cents/km (1,50 €/km)');
-  check(LOGISTICA_HOTEL_CENTS === 12000, 'Canonical hotel fee is exactly 12000 cents (120,00 €)');
+  check(LOGISTICA_KM_RATE_CENTS === 50, 'Canonical rate is exactly 50 cents/km (0,50 €/km)');
+  check(LOGISTICA_HOTEL_CENTS === 8000, 'Canonical hotel fee is exactly 8000 cents (80,00 €)');
   check(DEPOSITO_PRICE_LOCK_CENTS === 10000, 'Canonical deposit is exactly 10000 cents (100,00 €)');
 
   // 2.1: Logistics km <= 50 km must charge 0 logisticsKmCents
@@ -180,7 +180,7 @@ export async function runAdversarialStressSuite() {
   });
   check(fiftyKmPricing.logisticsKmCents === 0, 'Distance exactly 50 km has 0 logisticsKmCents');
 
-  // 2.2: Logistics km > 50 km must charge exactly 150 cents/km for (km - 50)
+  // 2.2: Logistics km > 50 km must charge exactly 50 cents/km for (km - 50)
   const fiftyOneKmPricing = calculateFincaEventPricing({
     menuId: 'boda-castellana',
     guestCount: 100,
@@ -188,8 +188,8 @@ export async function runAdversarialStressSuite() {
     distanceKm: 51,
   });
   check(
-    fiftyOneKmPricing.logisticsKmCents === 150,
-    'Distance 51 km charges exactly 150 cents (1 km * 150 cents)'
+    fiftyOneKmPricing.logisticsKmCents === 50,
+    'Distance 51 km charges exactly 50 cents (1 km * 50 cents)'
   );
 
   const fiftyEightKmPricing = calculateFincaEventPricing({
@@ -199,8 +199,8 @@ export async function runAdversarialStressSuite() {
     distanceKm: 58,
   });
   check(
-    fiftyEightKmPricing.logisticsKmCents === 1200,
-    'Distance 58 km charges exactly 1200 cents (8 km * 150 cents = 12.00 €)'
+    fiftyEightKmPricing.logisticsKmCents === 400,
+    'Distance 58 km charges exactly 400 cents (8 km * 50 cents = 4.00 €)'
   );
 
   const hundredKmPricing = calculateFincaEventPricing({
@@ -210,8 +210,8 @@ export async function runAdversarialStressSuite() {
     distanceKm: 100,
   });
   check(
-    hundredKmPricing.logisticsKmCents === 7500,
-    'Distance 100 km charges exactly 7500 cents (50 km * 150 cents = 75.00 €)'
+    hundredKmPricing.logisticsKmCents === 2500,
+    'Distance 100 km charges exactly 2500 cents (50 km * 50 cents = 25.00 €)'
   );
 
   const twoHundredKmPricing = calculateFincaEventPricing({
@@ -221,8 +221,8 @@ export async function runAdversarialStressSuite() {
     distanceKm: 200,
   });
   check(
-    twoHundredKmPricing.logisticsKmCents === 22500,
-    'Distance 200 km charges exactly 22500 cents (150 km * 150 cents = 225.00 €)'
+    twoHundredKmPricing.logisticsKmCents === 7500,
+    'Distance 200 km charges exactly 7500 cents (150 km * 50 cents = 75.00 €)'
   );
 
   // 2.3: Hotel fee: distance trigger (> 200 km)
@@ -248,11 +248,12 @@ export async function runAdversarialStressSuite() {
     distanceKm: 201,
   });
   check(
-    twoHundredOneKmPricing.logisticsHotelCents === 12000,
-    'Distance 201 km charges exactly 12000 cents (120,00 € hotel fee)'
+    twoHundredOneKmPricing.logisticsHotelCents === 8000,
+    'Distance 201 km charges exactly 8000 cents (80,00 € hotel fee)'
   );
 
-  // 2.4: Hotel fee: early morning end time trigger (03:00 to 11:59) with distance <= 200 km
+  // 2.4: Hotel fee: early morning end time trigger (01:00 to 11:59) with distance <= 200 km
+  check(isHotelRequired(50, '01:00') === true, 'End time 01:00 triggers hotel fee');
   check(isHotelRequired(50, '03:00') === true, 'End time 03:00 triggers hotel fee');
   check(isHotelRequired(50, '04:30') === true, 'End time 04:30 triggers hotel fee');
   check(isHotelRequired(50, '06:00') === true, 'End time 06:00 triggers hotel fee');
@@ -266,8 +267,8 @@ export async function runAdversarialStressSuite() {
     eventEndTime: '04:00',
   });
   check(
-    earlyMorningPricing.logisticsHotelCents === 12000,
-    'Event ending at 04:00 with distance 50 km charges exactly 12000 cents hotel fee'
+    earlyMorningPricing.logisticsHotelCents === 8000,
+    'Event ending at 04:00 with distance 50 km charges exactly 8000 cents hotel fee'
   );
 
   // 2.5: Normal evening event (e.g. 23:00) with distance <= 200 km must NOT trigger hotel fee
@@ -280,12 +281,16 @@ export async function runAdversarialStressSuite() {
     'Evening event ending at 23:00 with distance 200 km does NOT trigger hotel fee'
   );
   check(
-    isHotelRequired(50, '01:30') === false,
-    'Event ending at 01:30 does NOT trigger hotel fee (< 03:00)'
+    isHotelRequired(50, '01:30') === true,
+    'Event ending at 01:30 DOES trigger hotel fee (>= 01:00)'
   );
   check(
-    isHotelRequired(50, '02:59') === false,
-    'Event ending at 02:59 does NOT trigger hotel fee (< 03:00)'
+    isHotelRequired(50, '02:59') === true,
+    'Event ending at 02:59 DOES trigger hotel fee (>= 01:00)'
+  );
+  check(
+    isHotelRequired(50, '00:59') === false,
+    'Event ending at 00:59 does NOT trigger hotel fee (< 01:00)'
   );
   check(
     isHotelRequired(50, '12:00') === false,

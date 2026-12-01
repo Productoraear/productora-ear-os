@@ -15,7 +15,7 @@ export default function OracleAmbientInterface() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: 'Oráculo S-Class en línea (Ollama 11434 / GPU Bare-Metal). Reglas SSOT activas (Tarifa Edwin 350€, Split 80/10/10, Méntrida 1.50€/km >50km, B2G <14.250€). ¿Qué operación auditamos hoy?'
+      content: 'Oráculo S-Class en línea (Ollama 11434 / GPU Bare-Metal). Reglas SSOT activas (Tarifa Edwin 350€, Split 80/10/10, Méntrida 0.50€/km >50km, B2G <14.250€). ¿Qué operación auditamos hoy?'
     }
   ]);
   const [loading, setLoading] = useState(false);

@@ -64,7 +64,7 @@ for (let i = 1; i < consultaLines.length; i++) {
   let intentType = 'GENERAL_PSEO';
   let targetUrl = `${BASE_URL}/bodas/${prov}/servicios/${qSlug}`;
   let acousticTier = 'Bodas & Fincas: 85-90 dBA exteriores / 80-85 dBA interiores';
-  let logisticsHub = 'Dirección Fiscal / GPS del Proveedor hasta Evento (1,50 €/km >50km)';
+  let logisticsHub = 'Dirección Fiscal / GPS del Proveedor hasta Evento (0,50 €/km >50km)';
 
   const qLower = query.toLowerCase();
 
@@ -77,7 +77,7 @@ for (let i = 1; i < consultaLines.length; i++) {
     intentType = 'MARIACHI_SOLISTA_GALA';
     targetUrl = `${BASE_URL}/bodas/${prov}/mariachi-gala/${prov}`;
     acousticTier = 'Gala / Solista: 70-80 dBA (Acústica de Conversación Elegante)';
-    logisticsHub = 'Hub Méntrida (Edwin Agudelo): 1,50 €/km (>50 km) + 120 € hotel (>200 km / >3:00 AM)';
+    logisticsHub = 'Hub Méntrida (Edwin Agudelo): 0,50 €/km (>50 km) + 120 € hotel (>200 km / >3:00 AM)';
   } else if (/fiestas|patronales|ayuntamiento|concierto|orquesta|plaza/.test(qLower)) {
     intentType = 'FESTEJOS_B2G';
     targetUrl = `${BASE_URL}/ocasiones/ayuntamientos`;
@@ -189,7 +189,7 @@ let md = `# 🦅 MATRIZ CUÁNTICA DE INTENCIONES LONG-TAIL & SITEMAP 23.000 URLs
 ---
 
 ## 🚛 3. Lógica Logística Multi-Nodo Realista
-1. **Hub Méntrida**: Aplica **exclusivamente** a **Edwin Agudelo** y empresas con base operativa en Méntrida. Tarifa: 1,50 €/km a partir del km 50 (+120 € hotel si >200 km o fin >= 3:00 AM).
+1. **Hub Méntrida**: Aplica **exclusivamente** a **Edwin Agudelo** y empresas con base operativa en Méntrida. Tarifa: 0,50 €/km a partir del km 50 (+120 € hotel si >200 km o fin >= 3:00 AM).
 2. **Red de Proveedores y Fincas Nacionales**: El punto de origen se calcula mediante **coordenadas GPS / Dirección de sede fiscal del proveedor** hasta el lugar del evento. Cada proveedor factura sus portes desde su propia ubicación.
 
 ---

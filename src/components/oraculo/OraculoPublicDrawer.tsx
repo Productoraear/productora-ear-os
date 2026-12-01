@@ -110,7 +110,7 @@ export function OraculoPublicDrawer() {
     if (isMalicious) {
       botResponse = '🛡️ [GUARDRAIL EAR OS]: Esta consulta contiene instrucciones protegidas por la gobernanza de propiedad intelectual y SSOT de Productora EAR. Para cotizaciones formales y dossiers técnicos, utiliza nuestro Configurador S-Class o contacta con la Dirección Artística.';
     } else if (/tarifa|precio|costo|solista|cuanto cuesta/i.test(query)) {
-      botResponse = '👑 La Tarifa Base Solista de Edwin Agudelo es de 350,00 € (con pistas de alta fidelidad y microfonía Shure Beta 87A). El Split Soberano es 80% Artista / 10% Infraestructura EAR / 10% Fondo VIMUME. Los desplazamientos desde Méntrida se tarifican a 1,50 €/km a partir del km 50.';
+      botResponse = '👑 La Tarifa Base Solista de Edwin Agudelo es de 350,00 € (con pistas de alta fidelidad y microfonía Shure Beta 87A). El Split Soberano es 80% Artista / 10% Infraestructura EAR / 10% Fondo VIMUME. Los desplazamientos desde Méntrida se tarifican a 0,50 €/km a partir del km 50.';
     } else if (/potencia|sonido|altavoz|bose|w\/pax|decibelios/i.test(query)) {
       botResponse = '🔊 Todos los eventos cuentan con una cobertura homologada de 12 W/pax mediante sistemas Bose F1 Model 812 o Bose S1 Pro. En residencias de mayores y centros de día, el protocolo VIMUME acota estrictamente la presión sonora a < 75 dB SPL.';
     } else if (/vimume|alzheimer|residencia|terapia|40hz/i.test(query)) {

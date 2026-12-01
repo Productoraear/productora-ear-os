@@ -55,7 +55,7 @@ const EARTH_RADIUS_KM = 6371;
 // Base logística soberana: Méntrida (Toledo)
 export const EAR_BASE: GeoPoint = { lat: 40.2385, lng: -4.1762 };
 
-// Umbral logístico canónico: 1,50 €/km a partir del km 50.
+// Umbral logístico canónico: 0,50 €/km a partir del km 50.
 const KM_FREE_THRESHOLD = 50;
 const AVG_SPEED_KMH = 75;
 

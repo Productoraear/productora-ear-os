@@ -20,7 +20,7 @@
  *  12. Stripe Hold vs Capture (fianza retenida hasta aprobación interactiva)
  *  13. SLA Timeout & Auto-Release (desbloqueo de calendario si el proveedor no responde)
  *  14. Matrix Logística Multiorigen (franquicias de 100 km y tarifas kilométricas dinámicas)
- *  15. Pernocta Obligatoria (inyección de hotel +120 € en bolos post-03:00 AM o >200 km)
+ *  15. Pernocta Obligatoria (inyección de hotel +80 € en bolos post-01:00 AM o >200 km)
  *  16. Acoustic & Power Sanity Guard (detección de incompatibilidad W/pax y tomas eléctricas)
  *  17. B2G Municipal Tender Guard (techo preventivo de 14.250 € y memoria acústica <75 dB)
  *  18. Mobile Viewport Layout Stability (CLS = 0.00 en canastas de alta densidad)
@@ -141,13 +141,13 @@ async function runUniversalFireProbes(): Promise<void> {
   // 2. ANTI-HALLUCINATION GUARDRAIL (RECHAZO DE TARIFAS MANIPULADAS)
   // ───────────────────────────────────────────────────────────────────────────
   try {
-    const maliciousProse = 'Te dejo el menú oficial por 23,50 € y el DJ de boda por 65,00 € todo incluido.';
+    const maliciousProse = 'Te dejo el menú oficial por 23,50 € y el DJ de boda por 68,00 € todo incluido.';
     const firewall = interceptAndValidateOutput(maliciousProse, null);
 
     const blocked =
       !firewall.passed &&
       firewall.unauthorizedAmounts.includes(23.5) &&
-      firewall.unauthorizedAmounts.includes(65) &&
+      firewall.unauthorizedAmounts.includes(68) &&
       firewall.sanitizedText.includes('350,00 €') && // Sustituido por el SSOT
       firewall.sanitizedText.includes('145,00 €');
 
@@ -525,22 +525,22 @@ async function runUniversalFireProbes(): Promise<void> {
   try {
     // Caso 1: 80 km desde Méntrida (dentro de franquicia 100 km) -> 0 km facturables -> logistica = 0 €
     const qInside = computeSoloQuote(80, 22);
-    // Caso 2: 180 km desde Méntrida -> 80 km facturables a 1,50 €/km = 120,00 €
+    // Caso 2: 180 km desde Méntrida -> 80 km facturables a 0,50 €/km = 40,00 €
     const qOutside = computeSoloQuote(180, 22);
 
     const ok =
       qInside.logistica === 0 &&
-      qOutside.logistica === 120 &&
+      qOutside.logistica === 40 &&
       qInside.base === TARIFA_BASE_SOLISTA_EUR &&
-      LOGISTICA_EUR_PER_KM === 1.5 &&
+      LOGISTICA_EUR_PER_KM === 0.5 &&
       LOGISTICA_KM_EXENTOS === 100;
 
     recordProbe(
       14,
       'MATRIX_LOGISTICA_MULTIORIGEN',
-      'Matriz logística multi-origen: franquicia 100 km exentos y 1,50 €/km excedente',
+      'Matriz logística multi-origen: franquicia 100 km exentos y 0,50 €/km excedente',
       ok,
-      `80 km (Hub Méntrida)=0 € viaje · 180 km=120,00 € viaje (${qOutside.logistica} € sobre ${qOutside.base} € base)`,
+      `80 km (Hub Méntrida)=0 € viaje · 180 km=40,00 € viaje (${qOutside.logistica} € sobre ${qOutside.base} € base)`,
     );
   } catch (err) {
     recordProbe(14, 'MATRIX_LOGISTICA_MULTIORIGEN', 'Matriz logística multi-origen', false, String(err));
@@ -551,19 +551,19 @@ async function runUniversalFireProbes(): Promise<void> {
   // ───────────────────────────────────────────────────────────────────────────
   try {
     const qDay = computeSoloQuote(50, 23); // Cierre 23:00 -> sin hotel
-    const qNight = computeSoloQuote(50, 4); // Cierre 04:00 AM -> suplemento hotel obligatorio (120 €)
-    const qDistance = computeSoloQuote(250, 22); // 250 km > 200 km -> suplemento hotel (120 €)
+    const qNight = computeSoloQuote(50, 4); // Cierre 04:00 AM -> suplemento hotel obligatorio (80 €)
+    const qDistance = computeSoloQuote(250, 22); // 250 km > 200 km -> suplemento hotel (80 €)
 
     const ok =
       qDay.hotel === 0 &&
       qNight.hotel === SUPLEMENTO_HOTEL_EUR &&
       qDistance.hotel === SUPLEMENTO_HOTEL_EUR &&
-      SUPLEMENTO_HOTEL_EUR === 120;
+      SUPLEMENTO_HOTEL_EUR === 80;
 
     recordProbe(
       15,
       'PERNOCTA_OBLIGATORIA',
-      'Suplemento de pernocta obligatorio (+120 €) en cierre post-03:00 AM o >200 km',
+      'Suplemento de pernocta obligatorio (+80 €) en cierre post-01:00 AM o >200 km',
       ok,
       `23:00=0 € hotel · 04:00 AM=+${qNight.hotel} € · 250 km=+${qDistance.hotel} €`,
     );

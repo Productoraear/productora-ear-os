@@ -6,7 +6,7 @@
  *   - Techo preventivo LCSP Art. 118 = 14.250,00 € (95% de 15.000,00 €)
  *   - SPL < 75 dB en zonas sensibles (tercera edad / VIMUME)
  *   - Rider acústico 12 W/pax (VIMUME/senior) o 18 W/pax (patronales/festejos)
- *   - Logística Méntrida / Multiorigen (1,50 €/km > 50 km + 120 € hotel)
+ *   - Logística Méntrida / Multiorigen (0,50 €/km > 50 km + 80 € hotel)
  *   - Split Soberano 80% Artista / 10% EAR OS / 10% VIMUME
  *   - Firma criptográfica SHA-256 Price-Lock
  *
@@ -248,7 +248,7 @@ ${adjustedCeilingApplied ? `\n> **[ALERTA LCSP]:** Presupuesto reajustado al 95%
 **Destino:** ${tender.venueName} (${tender.venueCoords.lat}, ${tender.venueCoords.lng})
 **Distancia Real:** ${distanceKm} km
 **Km Facturables (> 50 km):** ${logistics.billableKm} km
-**Coste Km (1,50 €/km):** ${logistics.kmCost.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
+**Coste Km (0,50 €/km):** ${logistics.kmCost.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
 **Pernocta Hotel:** ${logistics.requiresLodging ? `SÍ (+${logistics.lodgingCost.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €)` : 'NO'}
 **Tarifa Logística Total:** ${logistics.totalLogisticsFee.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
 ${convoy ? `\n### Convoy Multiorigen Arsenal (${convoy.legs.length} vías)\n${convoy.legs.map((l, i) => `- Vía #${i + 1}: ${l.originBase.providerName} (${l.originBase.city}) → ${l.distanceKm} km → Salida ${l.suggestedDepartureTime}`).join('\n')}\n**Ruta Crítica:** ${convoy.criticalPathOrigin}` : ''}

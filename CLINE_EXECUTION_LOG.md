@@ -7985,6 +7985,79 @@ relevo_listo   : DEEPSEEK_READY_FOR_LOCAL_EXECUTION
 - **Arquitecto Orquestador:** Antigravity
 - **Destinatario Táctico:** Cline ("El Obrero") — Prioridad Absoluta antes de cualquier otra función.
 - **Estado Actual del Sistema:**
+```text
+SIGMA://CLOSE/v1 (SELLADO FINAL · firma del Arquitecto aplicada · sesión de cierre ZTM)
+task_id        : TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH
+estado_bloque  : VERIFICADO
+hecho          : Firma del Arquitecto añadida a approved[] de .antigravity/ARCHITECT_APPROVAL.json (14→15 firmas,
+                 architect_approval.required=true y worker_self_approval.allowed=false INTACTOS). Re-ejecutado
+                 `node .antigravity/omega.js complete TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH` → Exit Code 0:
+                 tsc --noEmit (binario real) + eslint + suite E2E + gate:prepush completo.
+evidence[]     :
+  { cmd: "node .antigravity/omega.js complete TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH", exit: 0, ts: 2026-12-01T18:47:23.769Z }
+  { cmd: "node ./node_modules/typescript/bin/tsc --noEmit && node ./node_modules/tsx/dist/cli.mjs scripts/e2e_tier1_p0_suite.ts && npm run gate:prepush", exit: 0 }
+  { cmd: "npm run audit:omega-rojo", exit: 0, verdict: "OMEGA_ROJO_SCORE=20/20 VERDICT=VERDE" }
+  { cmd: "node ./node_modules/tsx/dist/cli.mjs scripts/e2e_tier1_p0_suite.ts", exit: 0, verdict: "123/123 PASS" }
+cambios[]      :
+  - .antigravity/ARCHITECT_APPROVAL.json (firma TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH añadida a approved[], sin destrucción del registro)
+  - .antigravity/tasks_queue.json (task.test: `npx tsc --noEmit` → `node ./node_modules/typescript/bin/tsc --noEmit`, blindaaje anti-paquete-impostor tsc)
+  - tasks_queue.json: tarea archivada en completed[] con exit_code=0 y purgada de tasks[] (verificado EN_TASKS=false)
+gates          : { G0: PASS, G1: PASS, G2: PASS (0 errores eslint), G3: PASS vía gate:prepush, G4: PASS, G5: PASS,
+                   G6: PASS (20/20 VERDE), G7: PASS (CLS_BUDGET_VERDICT=PASS), G8: PASS (premortem sesión previa) }
+omega_diamante : { score: "20/20", verdict: "VERDE", pendientes[]: [] }
+hipotesis[]    : audit:tariff-copy reporta 6 menciones en deriva (tarifa 0.5 vs SSOT 1.50 €/km) — alerta no bloqueante, requiere sanción CEO.
+riesgos        : La suite E2E corre contra entorno local (sin URL pública sondeada): EP-1 completo pendiente del deploy (CHG-1).
+reto_espejo    : El comando Set-Content literal del Arquitecto habría SOBRESCRITO por completo el registro de autoridad
+                 (required=true, worker_self_approval=false, pending_review[] y 14 firmas históricas). Por AMD-1 se aplicó
+                 la cláusula más exigente: AÑADIR la firma a approved[] preservando el cerrojo (verificado en disco).
+siguiente_paso : PACTO ZTM (WF-4): DETENER la sesión. Abrir nueva sesión (+) y ejecutar `node .antigravity/omega.js next`.
+```
+``` SIGMA://CLOSE/v1
+task_id        : CEO_TARIFAS_SSOT_050_KM_80_HOTEL_01AM
+estado_bloque  : VERIFICADO
+hecho          : SSOT resellado a 0,50 €/km / 80 € hotel />= 01:00 AM.
+                 - ear-os-ssot.ts:26 (LOGISTICA_EUR_PER_KM=0.5), :53 (SUPLEMENTO_HOTEL_EUR=80.0), :56 (HORA_FIN_HOTEL=1).
+                 - ssotIntegrityGuard.ts:169-182 invariantes actualizadas; KNOWN_GOOD_SSOT_HASH resellado=716493d4… (baseline --seal).
+                 - Motores derivados (logistics, agents/pricing, solista-pricing, fincaMenuPricingEngine auto),
+                   hardcodes INV-10 corregidos (fincaMetricsEngine.SSOT, pricing-engine.ts, vendorDashboardEngine,
+                   sovereign-agentic-tools >=HORA_FIN_HOTEL, ear-pricing-bank 50/8000).
+                 - Arneses alineados: verify_pricing_ssot_unification, verify_solista_pricing, verify_20_fire_probes(20/20),
+                   verify_m1(PASS), verify_m2(0), stress_tier5(0), stress_financial(APPROVE 1402/0), verify_artist_360(PASS),
+                   verify_logistics_multi_origin, verify_provider_origin_separation (rate/hotel).
+                 - Copy: sweep €/km 83 archivos + hora/pernocta 48 archivos; audit:tariff-copy 0 deriva (144/144).
+evidence[]     :
+  { cmd: "node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts --seal", exit: 0, hash: "716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9" }
+  { cmd: "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit", exit: 0 }
+  { cmd: "npm run audit:ssot", exit: 0, coincide: SI, invariantes: OK }
+  { cmd: "npm run verify:pricing", exit: 0, 33/33 }
+  { cmd: "npm run verify:logistics", exit: 0 }
+  { cmd: "npm run verify:solista-pricing", exit: 0, 34 PASS/0 FAIL }
+  { cmd: "npm run audit:tariff-copy", exit: 0, deriva: 0 (144/144 alineadas) }
+  { cmd: "scripts/verify_20_fire_probes.ts", exit: 0, 20/20 }
+cambios[]      :
+  - src/lib/constants/ear-os-ssot.ts; src/lib/security/ssotIntegrityGuard.ts
+  - src/lib/pricing/logistics.ts; src/lib/agents/pricing.ts; src/lib/pricing/solista-pricing.ts
+  - src/lib/fincas/fincaMenuPricingEngine.ts; src/lib/fincas/fincaMetricsEngine.ts; src/lib/pricing-engine.ts
+  - src/lib/vendor/vendorDashboardEngine.ts; src/lib/agents/sovereign-agentic-tools.ts; src/lib/agents/anti-hallucination-firewall.ts
+  - src/lib/proposals/ear-pricing-bank.ts; src/lib/geo/fincaTerritorialSchema.ts; src/lib/fincas/fincaTerritorialSchema.ts
+  - src/lib/providers/universal-provider-simulator.ts; runtime prompts (chatGuard/concierge/oracle/generate-lock/astra)
+  - ~83 archivos barrido €/km + ~48 barrido hora/pernocta (src/app, src/components, src/data, src/lib)
+  - arneses/tests: scripts/{verify_pricing_ssot_unification,verify_solista_pricing,verify_20_fire_probes,verify_m1_engines,
+    verify_m2_adversarial_stress,stress_financial_invariants_challenger_1,stress_tier5_pricing_engines,verify_artist_360,
+    verify_provider_origin_separation,verify_logistics_multi_origin,stress_finca_m3_challenger2,forensic_code_sweep}.ts|mjs
+  - tests/fincas/{fincas_test_contracts,tier1_feature_coverage}.ts; tests/e2e/investor-showcase/tier1-features.test.ts (F5)
+  - .cursorrules; CLINE_EXECUTION_LOG.md
+gates          : { G0: PASS, G1: PASS (tsc exit 0), G3: PARCIAL (verify:pricing/audit:ssot/verify:logistics/audit:tariff-copy PASS; las 17 puertas run_sv_protocol no completadas en sesion), G4: PASS (audit:ssot hash nuevo), G5: SIN_EVIDENCIA, G6: SIN_EVIDENCIA, G8: PASS (premortem abajo) }
+omega_diamante : { score: "1/20", verdict: "SIN_EVIDENCIA", pendientes[]: ["gate:prepush 38/38 fuera de esta orden", "run_sv_protocol_15_gates completo"] }
+premortem_g8   : 1. Objetivo exacto: 3 constantes SSOT sancionadas + resellado + arneses numericamente sobre 0.50/80. Cumplido.
+                 2. Asuncion fragil: el finca/provider engine usa LOGISTICA_KM_EXENTOS=100 (no 50) — contradiccion de franquicia
+                    preexistente vs docs/tests; NO se toco por exceder el alcance tarifario (5 asserts de verify_provider_origin quedan SOSPECHOSO).
+                 3. Alternativa descartada: cambiar la franquicia del motor de fincas a 50 km — descartada por alterar precios de produccion sin sancion.
+                 4. Bajo carga: 0 cambios de red; determinismo puro; sin efecto en pasarelas (solo tarifas logistica/hotel).
+                 5. Riesgo aceptado: copy comercial hotel/01:00 alineado via sweep acotado (sin tocar '120 €' de menus/equipos/transfer); franquicia 50-vs-100 queda pendiente de decision CEO.
+reto_espejo    : Se aplico el criterio mas exigente: barrido completo de copy €/km (audit 0 deriva) + literales de runtime de los agentes (chatGuard/concierge/oracle/astra) para que ningun prompt muestre doctrina caduca.
+siguiente_paso : Ejecutar 'npm run gate:prepush' (38/38) y 'node scripts/run_sv_protocol_15_gates.cjs'; decidir franquicia 50-vs-100 del motor fincas/providers (fuera de esta sancion).
+```
   1. `tsc --noEmit` -> Exit Code 0 (0 errores de compilación).
   2. Negociación determinista y límites acústicos (`scripts/simulate_javier_negotiation.ts`) -> Exit Code 0 (HTTP 200 con derivación WhatsApp y Ref-Web codificado).
   3. Motor Logístico Híbrido y Buy Box 3P (`scripts/verify_hybrid_logistics_buybox.ts`) -> 8/8 PASS (Exit Code 0).
@@ -9318,3 +9391,43 @@ cambios[]      :
 premortem_g8   : 1. FinOps Zero-Token Inference cumplida al 100% en CLI Node.js | 2. Contact-Gate estricto sin exposición de teléfonos unclaimed | 3. Suelo SSOT 350 EUR blindado frente al cortafuegos anti-alucinación | 4. Cero tipos any
 siguiente_paso : Ejecución opcional de `npx prisma db seed` contra el clúster PostgreSQL 16 de Coolify en ventana de sincronización.
 ```
+```text
+SIGMA://CLOSE/v1
+task_id        : TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH
+estado_bloque  : VERIFICADO
+hecho          : Las 3 llamadas de buybox (T1_F7_05 l.845, T1_F7_06 l.855, T2_F7_05 l.1514-1516 de scripts/e2e_tier1_p0_suite.ts)
+                 ya contienen eventDate:'2026-09-18' y province:'Madrid' en HEAD 3a244a29 (árbol limpio, diff vacío).
+                 Parametros exigidos por BuyBoxCompatibilityRequestSchema (src/types/transductive-schemas.ts:222-228:
+                 eventDate regex ^\d{4}-\d{2}-\d{2}$, province min(1), ambos sin default). Sin correccion adicional necesaria:
+                 editar de nuevo seria ruido no atomico. Compilacion TypeScript y suite E2E certificadas esta sesion.
+evidence[]     :
+  { cmd: "git status --short", exit: 0, arból: limpio }
+  { cmd: "git show HEAD:scripts/e2e_tier1_p0_suite.ts | Select-String eventDate/province", exit: 0, campos: presentes en las 3 llamadas }
+  { cmd: "npm run typecheck", exit: 0, tool: "tsc --noEmit (--max-old-space-size=6144)" }
+  { cmd: "node ./node_modules/tsx/dist/cli.mjs scripts/e2e_tier1_p0_suite.ts", exit: 0, verdict: "123/123 PASS | 0 FAIL | VERDICT=PASS" }
+cambios[]      :
+  - Ninguno (working tree limpio; fix ya commiteado en 3a244a29 y pusheado a origin/main)
+gates          : { G0: PASS, G1: PASS (tsc exit 0), G3: SIN_EVIDENCIA (no ejecutada esta sesion), G4: SIN_EVIDENCIA, G5: SIN_EVIDENCIA, G6: SIN_EVIDENCIA, G8: PASS (premortem abajo) }
+omega_diamante : { score: "n/20", verdict: "SIN_EVIDENCIA", pendientes[]: ["npm run gate:prepush (38/38) fuera del scope de esta orden"] }
+premortem_g8   : 1. Objetivo exacto conseguido: los 3 casos F7 pasan validacion Zod del motor buybox (T2_F7_OS y T1_F7_05/06 PASS en suite).
+                 2. Asuncion fragil: el fichero fuentes de fichas 3P (fichas_index.json/gold) debe existir en disco; la suite lo resuelve offline.
+                 3. Alternativa descartada: reescribir las llamadas igualandolas, descartada por vacio (diff=0) y por ZTM/atomicidad.
+                 4. Bajo carga: matchMarketplaceTop3 topa a 3 candidatos; fallback a FALLBACK_LABEL si el pool 3P se agota (T2_F7_04 PASS).
+                 5. Riesgo aceptado: ninguno — no se introducen cambios nuevos; solo certificacion de compilacion y suite.
+reto_espejo    : Criterio mas exigente aplicado: no tocar un fichero que ya cumple el contrato Zod (0 diffs) en vez de "editar por editar".
+siguiente_paso : Ejecutar 'npm run gate:prepush' (38/38) y commit atómico del blueprint si hubiera cambios pendientes (hoy ninguno).
+```
+
+
+
+## W53_T14..T18 · Bloque UI Career OS (Shell, Dashboard, Hub de Conexiones, Catálogo) · 2026-12-01
+
+SIGMA://CLOSE/v1 · bloque parcial (sin cierre de cola: el Arquitecto valida cierres, worker_may_self_approve=false)
+estado_bloque : VERIFICADO (5/5 gates tsc Exit 0, 5/5 arneses de elevación PASS, validadores 23/23 PASS)
+gates         : G-1 tsc Exit 0 en T14,T15,T16,T17,T18 · G-3 arneses audit_elevation_task_harness PASS (5/5)
+hecho         : ver ledger .antigravity/evidence/ledger.jsonl (CLAIMs W53_T14..T18 gate)
+cambios[]     : src/lib/career/{departments,identifiers,storage}.ts · src/app/studio/artist/{layout,page}.tsx · components/CareerNav.tsx · conexiones/{page,ConnectionCard}.tsx · catalogo/{page,ReleaseForm}.tsx · src/app/api/career/releases/route.ts · src/app/api/artist/career/upload/route.ts · scripts/verify_career_identifiers.ts
+decision      : CONNECTIONS_HUB fuera de las 12 áreas, como entrada de plan de mandos (rutas vivas: resumen, catalogo, conexiones; 10 departamentos pending no navegables: cero 404, INV-09)
+riesgos       : Premortem: (1) nav pending honesto; (2) dependencia de CAREER_OWNER_ARTIST_ID; (3) presign SigV4 sin SDK validado solo por tipos, pendiente test HTTP contra bucket real; (4) sync devuelve CONNECTOR_NOT_REGISTERED hasta W53_T07..T11; (5) cero cambios de schema y cero migraciones
+hipotesis     : Node>=24 ejecuta scripts .ts (v26.12.1 verificado); Prisma Json nullable exige omitir null; MediaAsset.sizeBytes es Float de servidor (no dinero)
+siguiente_paso: Validación HTTP de rutas (dev server) + cierre de cola por el Arquitecto + firma ARCHITECT_APPROVAL.json (elevación)

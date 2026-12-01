@@ -35,7 +35,7 @@ export interface SovereignQuoteInput {
   distanceKm: number;
   soundRider: SoundRiderType;
   /**
-   * Hora de finalización del evento en formato 24 h (3 = 03:00 AM).
+   * Hora de finalización del evento en formato 24 h (3 = 01:00 AM).
    * Activa el suplemento hotelero cuando >= `HORA_FIN_HOTEL_CANONICA`.
    */
   endHour?: number;

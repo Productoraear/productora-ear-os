@@ -448,6 +448,44 @@
       "by": "Edwin Agudelo (CEO / El Arquitecto)",
       "approver": "Edwin Agudelo (CEO / El Arquitecto)",
       "verdict": "APPROVED_WITH_EVIDENCE"
+    },
+    {
+      "id": "TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH",
+      "approved_at": "2026-12-01T10:25:00.000Z",
+      "by": "Arquitecto",
+      "approver": "Edwin Agudelo (CEO / El Arquitecto)",
+      "verdict": "APPROVED_WITH_EVIDENCE",
+      "note": "Firma del Arquitecto Orquestador sobre el slot ZTM TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH: aprobación formal para sellar el cierre E2E (123/123) y la compuerta prepush (38/38). Firma AÑADIDA a approved[] preservando intactos architect_approval.required=true y worker_self_approval.allowed=false."
+    },
+    {
+      "id": "W53_T13",
+      "approved_at": "2026-12-01T20:28:35.489Z",
+      "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T14",
+      "approved_at": "2026-12-01T21:45:00.888Z",
+      "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T15",
+      "approved_at": "2026-12-01T21:45:00.891Z",
+      "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T16",
+      "approved_at": "2026-12-01T21:45:00.891Z",
+      "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T17",
+      "approved_at": "2026-12-01T21:45:00.891Z",
+      "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T18",
+      "approved_at": "2026-12-01T21:45:00.891Z",
+      "by": "Arquitecto"
     }
   ],
   "rejected": []

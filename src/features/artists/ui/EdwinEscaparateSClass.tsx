@@ -43,7 +43,7 @@ import {
  *  · 4 ventajas competitivas
  *  · 2 packs "¿Qué incluye?"
  *  · 4 escalones de formato derivados de `MARIACHI_FORMATS`
- *  · Condiciones canónicas (100 € · 1,50 €/km desde km 50 · 12 W/pax · RC)
+ *  · Condiciones canónicas (100 € · 0,50 €/km desde km 50 · 12 W/pax · RC)
  *  · Oficina de representación con canal único (centralita SSOT)
  *
  * Reglas duras: sin `any`, sin `w-screen`, sin precios literales, sin teléfonos

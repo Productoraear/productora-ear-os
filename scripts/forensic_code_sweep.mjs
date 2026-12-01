@@ -104,7 +104,7 @@ async function checkSSOT() {
     { id: 'DEPOSITO_100', re: /100(\.00)?\s*[,€]/, desc: 'Depósito 100,00 €' },
     { id: 'RIDER_12W', re: /12\s*W\s*\/\s*pax/i, desc: 'Rider 12 W/pax' },
     { id: 'B2G_14250', re: /14[.,]250|14250/, desc: 'B2G < 14.250 €' },
-    { id: 'LOGISTICA_150_KM', re: /1[.,]50\s*€?\s*\/?\s*km/i, desc: 'Logística 1,50 €/km' },
+    { id: 'LOGISTICA_150_KM', re: /1[.,]50\s*€?\s*\/?\s*km/i, desc: 'Logística legacy (150 céntimos/km)' },
   ];
   const candidates = [];
   const scanDirs = ['src/lib', 'src/config', 'src/data', 'src/core', 'src/services', 'src/shared', 'src/types', 'config'];

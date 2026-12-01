@@ -675,7 +675,7 @@ function EdwinAgudeloGalaCheckout() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm font-semibold text-white group-hover:text-[#ecb613] transition-colors">Operación Nocturna Extendida</span>
-                    <span className="text-xs text-neutral-500 mt-1">El evento finaliza después de las 03:00 AM (Aplica suplemento de alojamiento +120€ independientemente de la distancia).</span>
+                    <span className="text-xs text-neutral-500 mt-1">El evento finaliza después de las 01:00 AM (Aplica suplemento de alojamiento +80€ independientemente de la distancia).</span>
                   </div>
                 </label>
               </div>

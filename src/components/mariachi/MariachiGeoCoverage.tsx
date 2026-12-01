@@ -47,7 +47,7 @@ export default function MariachiGeoCoverage() {
           <span className="text-[#ecb613]">Despacho por Kilometraje Real</span>
         </h2>
         <p className="text-sm sm:text-base text-white/60 font-sans">
-          Sin recargos arbitrarios. Calculamos la distancia precisa en kilómetros (1,50 €/km a partir del km 50) desde el centro logístico más próximo a tu ubicación.
+          Sin recargos arbitrarios. Calculamos la distancia precisa en kilómetros (0,50 €/km a partir del km 50) desde el centro logístico más próximo a tu ubicación.
         </p>
       </div>
 

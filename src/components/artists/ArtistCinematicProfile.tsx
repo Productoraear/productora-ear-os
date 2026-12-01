@@ -546,7 +546,7 @@ export default function ArtistCinematicProfile({
                     finalPrice: "350,00 €",
                     depositAmount: "100,00 €",
                     periodOrFormat: "Show Solista Premium Completo",
-                    legalNote: "Tarifa para eventos en radio de 50 km desde Méntrida. Kilometraje adicional: 1,50 €/km."
+                    legalNote: "Tarifa para eventos en radio de 50 km desde Méntrida. Kilometraje adicional: 0,50 €/km."
                   }}
                   guarantee={{
                     badgeText: "GARANTÍA Y COMPROMISO DIRECTO",
@@ -744,7 +744,7 @@ export default function ArtistCinematicProfile({
                     Calcular Presupuesto con Kilometraje Exacto
                   </h3>
                   <p className="text-xs text-white/60 mt-1">
-                    Tarifa del formato elegido desde Méntrida (Toledo). 50 km incluidos; 1,50 €/km adicional.
+                    Tarifa del formato elegido desde Méntrida (Toledo). 50 km incluidos; 0,50 €/km adicional.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-4 py-2 text-right">
@@ -928,7 +928,7 @@ export default function ArtistCinematicProfile({
 
               <div className="border-t border-white/10 pt-4 flex flex-wrap items-center justify-between text-xs text-white/50 font-mono gap-3">
                 <span>Logística S-Class: Hub Central Méntrida (Toledo) • Furgonetas 14 plazas de convoy con backline integrado.</span>
-                <span className="text-[#ecb613]">1,50 €/km a partir del km 50 • Hotel (+120 €) si fin &ge; 03:00 AM o &gt; 200 km.</span>
+                <span className="text-[#ecb613]">0,50 €/km a partir del km 50 • Hotel (+80 €) si fin &ge; 01:00 AM o &gt; 200 km.</span>
               </div>
             </div>
           </motion.div>
@@ -1103,7 +1103,7 @@ export default function ArtistCinematicProfile({
                     Calcular y Reservar Fecha
                   </h3>
                   <p className="text-xs text-white/50 mt-1">
-                    Sin intermediarios. Kilometraje: 1,50 €/km después de los primeros 50 km.
+                    Sin intermediarios. Kilometraje: 0,50 €/km después de los primeros 50 km.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-4 py-2 text-right">

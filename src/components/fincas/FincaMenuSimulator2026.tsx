@@ -10,7 +10,7 @@
  * Características Clave:
  *  1. Selector reactivo interactivo de menús 2026 (7 menús boda, comuniones, grupos).
  *  2. Control de comensales (pax), kilometraje desde Méntrida Hub (50 km exentos),
- *     hora de fin (hotel a partir de 03:00 AM o > 200 km) y comisión afiliado (10%-15%).
+ *     hora de fin (hotel a partir de 01:00 AM o > 200 km) y comisión afiliado (10%-15%).
  *  3. Matriz interactiva de los 16 extras y complementos de temporada 2026.
  *  4. Cálculo determinista en céntimos enteros con `calculateFincaEventPricing`.
  *  5. Desglose en vivo de Split Soberano 80/10/10, Rider acústico Ley 37/2003
@@ -581,7 +581,7 @@ export default function FincaMenuSimulator2026({
                 <div className="flex justify-between font-mono text-[10px] text-white/40">
                   <span>0 km (Hub)</span>
                   <span className="text-emerald-400 font-bold">&le; 50 km (Exento 0 €)</span>
-                  <span>+50 km (1,50 €/km)</span>
+                  <span>+50 km (0,50 €/km)</span>
                 </div>
               </div>
 
@@ -613,7 +613,7 @@ export default function FincaMenuSimulator2026({
 
                 {pricingResult?.metadata.hotelRequired && (
                   <p className="font-mono text-[10px] text-amber-300 flex items-center gap-1 pt-1">
-                    <AlertCircle size={11} /> Suplemento hotelero (+120,00 €) activado por horario o distancia.
+                    <AlertCircle size={11} /> Suplemento hotelero (+80,00 €) activado por horario o distancia.
                   </p>
                 )}
               </div>

@@ -1049,7 +1049,7 @@ async function main(): Promise<void> {
     return { ok, detail: JSON.stringify(l) };
   });
 
-  await runCase('T2_F1_02', 'T2', 'F1', 'Boundary 101 km -> 1 km billable at 1.50 €/km (travelCost=2, franchiseKm=100)', () => {
+  await runCase('T2_F1_02', 'T2', 'F1', 'Boundary 101 km -> 1 km billable at 0.50 €/km (travelCost=2, franchiseKm=100)', () => {
     if (!logisticsRes.ok) return { ok: false, detail: logisticsRes.error };
     const l = logisticsRes.mod.computeSovereignLogistics(101, 22);
     const ok = l.franchiseKm === 100 && l.billableKm === 1 && l.travelCost === 2 && l.requiresHotel === false;
@@ -1960,7 +1960,7 @@ async function main(): Promise<void> {
     const hubCoords = getProp<{ latitude?: number; longitude?: number }>(ssotRes.mod, 'HUB_MENTRIDA_COORDINATES');
     const origin = originRes.mod.resolveLogisticsOrigin({ id: 'e78903', slug: 'edwin-agudelo', name: 'Edwin Agudelo' });
     const dispatch = geoRes.mod.planLogisticsDispatch('Bilbao', 440);
-    // 2. Exact km & hotel calculation: 440 km - 100 km exempt = 340 km * 1.50 = 510 € + 120 € hotel
+    // 2. Exact km & hotel calculation: 440 km - 100 km exempt = 340 km * 0.50 = 170 € + 80 € hotel
     const logistics = logisticsRes.mod.computeSovereignLogistics(440, 22, { franchiseKm: origin.franchiseKm });
     // 3. Real 3P local sound provider in Bilbao/Vizcaya
     const nearestFn = getFn(buyboxRes.mod, 'resolveNearest3pProvider');
@@ -1992,8 +1992,8 @@ async function main(): Promise<void> {
       hubCoords?.longitude === -4.1953 &&
       origin.franchiseKm === 100 &&
       logistics.billableKm === 340 &&
-      logistics.travelCost === 510 &&
-      logistics.hotelSupplement === 120 &&
+      logistics.travelCost === 170 &&
+      logistics.hotelSupplement === 80 &&
       dispatch.dispatchMode === 'DECOUPLED_LOCAL_BUYBOX' &&
       hybrid.soundProvisioning.isLocalProvider === true &&
       hybrid.soundProvisioning.vanLogisticsChargedFromToledo === false &&

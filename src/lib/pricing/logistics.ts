@@ -12,7 +12,7 @@
  *    La Red Nacional factura desde el km 0 de su propia base física: ver
  *    `logistics-origin.ts` (`NETWORK_FRANCHISE_KM = 0`).
  *  - Tarifa: `LOGISTICA_EUR_PER_KM` por km facturable (a partir del km 101 del Hub).
- *  - Hotel: +`SUPLEMENTO_HOTEL_EUR` si distancia > 200 km o fin >= 03:00 AM.
+ *  - Hotel: +`SUPLEMENTO_HOTEL_EUR` si distancia > 200 km o fin >= 01:00 AM.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -55,10 +55,10 @@ export const KM_EXENTOS = LOGISTICA_KM_EXENTOS;
 /** Distancia que activa el suplemento hotelero (> 200 km). */
 export const KM_HOTEL = LOGISTICA_KM_HOTEL;
 
-/** Suplemento hotelero canónico (120 €). */
+/** Suplemento hotelero canónico (80 €). */
 export const SUPLEMENTO_HOTEL = SUPLEMENTO_HOTEL_EUR;
 
-/** Hora de fin que activa el suplemento hotelero (03:00 AM). */
+/** Hora de fin que activa el suplemento hotelero (01:00 AM). */
 export const HORA_FIN_HOTEL_CANONICA = HORA_FIN_HOTEL;
 
 export const SUPLEMENTO_TRIO = 250;

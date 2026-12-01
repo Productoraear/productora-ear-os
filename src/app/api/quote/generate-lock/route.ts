@@ -23,9 +23,9 @@ export const runtime = 'nodejs';
  * Firma canónica del depósito de 100 €. Reglas inmutables:
  * - Formato: catálogo ACG_SSOT (solista-edwin-agudelo 350 € / dúo 480 € /
  *   quinteto 750 €). NUNCA fallback silencioso a un índice por accidente.
- * - Logística: 1,50 €/km desde Méntrida a partir del km 100 de franquicia
+ * - Logística: 0,50 €/km desde Méntrida a partir del km 100 de franquicia
  *   (`LOGISTICA_KM_EXENTOS`, motor canónico `computeSovereignLogistics`).
- * - Suplemento hotelero: +120 € si hora fin >= 03:00 AM o distancia > 200 km.
+ * - Suplemento hotelero: +80 € si hora fin >= 01:00 AM o distancia > 200 km.
  * - Secreto HMAC: exclusivamente `process.env.STRIPE_SECRET_KEY`.
  *   Sin secreto no hay firma. PROHIBIDO cualquier fallback hardcodeado.
  */

@@ -496,8 +496,8 @@ assert(
 // 5.4 Test de estrés del motor de pricing para aforos extremos y distancias
 const pricingStressInputs = [
   { guests: 20, km: 0, time: '22:00', label: 'Evento íntimo 20 pax local' },
-  { guests: 120, km: 45, time: '02:00', label: 'Boda típica 120 pax km 45 (sin hotel ni km facturable)' },
-  { guests: 250, km: 90, time: '02:00', label: 'Boda 250 pax km 90 (40 km facturables a 1.50 €/km = 60 €)' },
+  { guests: 120, km: 45, time: '02:00', label: 'Boda típica 120 pax km 45 (fin 02:00 -> hotel 80 €)' },
+  { guests: 250, km: 90, time: '02:00', label: 'Boda 250 pax km 90 (40 km facturables a 0.50 €/km = 20 €)' },
   { guests: 300, km: 220, time: '04:00', label: 'Gran evento 300 pax km 220 fin 04:00 (hotel + km facturables)' },
 ];
 

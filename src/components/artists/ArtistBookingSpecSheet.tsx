@@ -109,7 +109,7 @@ export default function ArtistBookingSpecSheet({
   // Tarifa artística base ajustada por formato y pase
   const tarifaArtistica = Math.round(basePrice * formatObj.multiplier) + timeSlotObj.supplement;
 
-  // Logística S-Class: 100 km de cortesía (SSOT); 1,50 €/km adicional
+  // Logística S-Class: 100 km de cortesía (SSOT); 0,50 €/km adicional
   const kmFacturables = Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS);
   const costeKm = kmFacturables * LOGISTICA_EUR_PER_KM;
   const suplementoHotel = (distanceKm > LOGISTICA_KM_HOTEL || finHoraTardia) ? SUPLEMENTO_HOTEL_EUR : 0;

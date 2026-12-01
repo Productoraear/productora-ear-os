@@ -94,7 +94,7 @@ TIMESTAMP: ${new Date().toISOString()} | REPO: EAR_OS_V2 | MODO: BARE-METAL SOBE
    - Grid de 4 tarjetas KPI de alta fidelidad:
      * 26.418 Proveedores indexados en Data Lake local (+100% Soberano).
      * 100,00 € Depósito Stripe (Price-Lock 48h).
-     * 1,50 €/km Logística Méntrida Km 0 (>50km + 120€ hotel >200km o >3:00 AM).
+     * 0,50 €/km Logística Méntrida Km 0 (>50km + 120€ hotel >200km o >3:00 AM).
      * < 14.250 € Licitaciones Menores Festejos B2G (<75 dB SPL).
    - Accesos directos a prospección continua Scala Leads, inferencia Voice Studio y telemetría de inferencia local.
 

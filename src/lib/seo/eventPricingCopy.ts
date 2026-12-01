@@ -42,7 +42,7 @@ function toCents(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-/** Logística S-Class: 1,50 €/km a partir del km 50. Cero € dentro del radio. */
+/** Logística S-Class: 0,50 €/km a partir del km 50. Cero € dentro del radio. */
 export function computeLogisticsEur(distanceKm: number): number {
   if (!Number.isFinite(distanceKm)) return 0;
   const billableKm = Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS);

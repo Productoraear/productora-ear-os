@@ -164,7 +164,7 @@ export function QronosGuardrails({ className = '' }: { className?: string }) {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                <span><strong>Logística:</strong> 1,50 €/km desde Méntrida a partir de km 50.</span>
+                <span><strong>Logística:</strong> 0,50 €/km desde Méntrida a partir de km 50.</span>
               </li>
             </ul>
 

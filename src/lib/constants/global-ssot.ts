@@ -4,7 +4,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  * Extensión transcontinental del genoma de EAR OS.
  * Preserva intacta la Zona Cero de España (ear-os-ssot.ts) e implementa:
- *   · ESPAÑA (EUR): Base Solista 350,00 € · 100 km exentos · 1,50 €/km · Fianza 100,00 €
+ *   · ESPAÑA (EUR): Base Solista 350,00 € · 100 km exentos · 0,50 €/km · Fianza 100,00 €
  *   · MÉXICO (MXN): Base Agrupación 8.000 MXN · 50 km exentos · 25 MXN/km · Fianza 1.500 MXN
  *   · EE.UU. (USD): Base Solista $600 USD / Agrupación $1.800 USD · 50 mi exentas · $2.00 USD/mi · Fianza $150 USD
  *   · COLOMBIA (COP): Base Agrupación 1.800.000 COP · 30 km exentos · Fianza 200.000 COP
@@ -64,7 +64,7 @@ export const GLOBAL_TERRITORIES: Readonly<Record<GlobalCountryCode, TerritorialC
     timezone: 'Europe/Madrid',
     distanceUnit: 'km',
     exemptDistance: LOGISTICA_KM_EXENTOS, // 100 km
-    excessRatePerUnit: LOGISTICA_EUR_PER_KM, // 1,50 €/km
+    excessRatePerUnit: LOGISTICA_EUR_PER_KM, // 0,50 €/km
     baseSolista: TARIFA_BASE_SOLISTA_EUR, // 350,00 €
     baseAgrupacion: 550.0,
     depositDefault: DEPOSITO_STRIPE_EUR, // 100,00 €

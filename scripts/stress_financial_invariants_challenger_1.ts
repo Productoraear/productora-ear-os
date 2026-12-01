@@ -12,7 +12,7 @@
  *    `artistCents + earOsCents + vimumeCents === totalCents` (0 delta tolerance).
  * 2. Inviolable Solista Floor: >= 350.00 € across negative, zero, NaN, hostile inputs.
  * 3. Exact Distance Boundaries: 0, 49, 50, 51, 199, 200, 201 km.
- * 4. Exact Hour Boundaries: 2:59 (0 € hotel) vs 3:00 (120 € hotel) vs 4:00 (120 € hotel).
+ * 4. Exact Hour Boundaries: 00:59 (0 € hotel) vs 01:00 (80 € hotel) vs 03:00 (80 € hotel).
  * 5. Deposit Deduction: exactly 100.00 € deducted; net balance >= 0.
  * 6. ISRC ISO 3901 Edge Cases: canonical regex, lowercase normalization, hostile strings.
  * 7. Acoustic Rider (< 75 dB SPL, 12 W/pax) & B2G safe ceiling (< 14,250 €).
@@ -280,19 +280,19 @@ console.log('\n🧪 SUITE 3: Exact Distance Boundary Stress (0, 49, 50, 51, 199,
 
 const distanceBoundaries = [
   { km: 0, expectedChargeable: 0, expectedLogistics: 0.0, expectedHotel: 0, desc: '0 km (at hub)' },
-  { km: 49, expectedChargeable: 0, expectedLogistics: 0.0, expectedHotel: 0, desc: '49 km (inside 50km exemption)' },
-  { km: 50, expectedChargeable: 0, expectedLogistics: 0.0, expectedHotel: 0, desc: '50 km (exact exemption boundary)' },
-  { km: 51, expectedChargeable: 1, expectedLogistics: 1.50, expectedHotel: 0, desc: '51 km (1 chargeable km)' },
-  { km: 199, expectedChargeable: 149, expectedLogistics: 223.50, expectedHotel: 0, desc: '199 km (1km below hotel trigger)' },
-  { km: 200, expectedChargeable: 150, expectedLogistics: 225.00, expectedHotel: 0, desc: '200 km (exact hotel boundary)' },
-  { km: 201, expectedChargeable: 151, expectedLogistics: 226.50, expectedHotel: 120.00, desc: '201 km (triggers 120€ hotel)' },
+  { km: 49, expectedChargeable: 0, expectedLogistics: 0.0, expectedHotel: 0, desc: '49 km (inside 100km exemption)' },
+  { km: 50, expectedChargeable: 0, expectedLogistics: 0.0, expectedHotel: 0, desc: '50 km (inside 100km exemption)' },
+  { km: 51, expectedChargeable: 0, expectedLogistics: 0.0, expectedHotel: 0, desc: '51 km (inside 100km exemption)' },
+  { km: 199, expectedChargeable: 99, expectedLogistics: 49.50, expectedHotel: 0, desc: '199 km (1km below hotel trigger)' },
+  { km: 200, expectedChargeable: 100, expectedLogistics: 50.00, expectedHotel: 0, desc: '200 km (exact hotel boundary)' },
+  { km: 201, expectedChargeable: 101, expectedLogistics: 50.50, expectedHotel: 80.00, desc: '201 km (triggers 80€ hotel)' },
 ];
 
 for (const b of distanceBoundaries) {
   const q = calculateArtistQuote({
     format: 'SOLISTA',
     distanceKm: b.km,
-    endHour24: 1, // early hour to isolate distance hotel trigger
+    endHour24: 0, // medianoche para aislar el disparador por distancia
   });
 
   assert(
@@ -324,46 +324,59 @@ const qFractional49 = calculateArtistQuote({ format: 'SOLISTA', distanceKm: 49.9
 assert(qFractional49.chargeableKm === 0, 'DIST-49.99-CHARGEABLE', '49.99 km inside exemption');
 
 const qFractional50 = calculateArtistQuote({ format: 'SOLISTA', distanceKm: 50.5 });
-assert(qFractional50.chargeableKm === 0.5, 'DIST-50.5-CHARGEABLE', '50.5 km yields 0.5 chargeable km');
-assert(qFractional50.logisticsTotalEur === 0.75, 'DIST-50.5-COST', '50.5 km yields 0.75 € logistics');
+assert(qFractional50.chargeableKm === 0, 'DIST-50.5-CHARGEABLE', '50.5 km inside 100 km exemption yields 0 chargeable km');
+assert(qFractional50.logisticsTotalEur === 0, 'DIST-50.5-COST', '50.5 km yields 0 € logistics');
 
 const qFractional200 = calculateArtistQuote({ format: 'SOLISTA', distanceKm: 200.01, endHour24: 1 });
-assert(qFractional200.hotelSupplementEur === 120.00, 'DIST-200.01-HOTEL', '200.01 km triggers hotel');
+assert(qFractional200.hotelSupplementEur === 80.00, 'DIST-200.01-HOTEL', '200.01 km triggers hotel');
 
 console.log('  ✅ Distance boundaries 0, 49, 50, 51, 199, 200, 201 km verified exactly.');
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 4. EXACT HOUR BOUNDARIES (2:59, 3:00, 4:00)
+// 4. EXACT HOUR BOUNDARIES (00:59, 01:00, 03:00, 04:00)
 // ─────────────────────────────────────────────────────────────────────────────
-console.log('\n🧪 SUITE 4: Exact Hour Boundary Stress (2:59, 3:00, 4:00)...');
+console.log('\n🧪 SUITE 4: Exact Hour Boundary Stress (00:59, 01:00, 03:00, 04:00)...');
 
-// Boundary test for hour 2:59 (0 € hotel)
-// Tested both as decimal representation (2 + 59/60 = 2.98333) and direct 2.59
-const qHour259Decimal = calculateArtistQuote({
+// Boundary test for hour 00:59 (0 € hotel) — antes del umbral HORA_FIN_HOTEL = 1
+// Tested both as decimal representation (0 + 59/60 = 0.98333) and direct 0.59
+const qHour059Decimal = calculateArtistQuote({
   format: 'SOLISTA',
   distanceKm: 80,
-  endHour24: 2 + 59 / 60, // 2:59 in hours
+  endHour24: 0 + 59 / 60, // 00:59 in hours
 });
 assert(
-  qHour259Decimal.hotelSupplementEur === 0,
-  'HOUR-2:59-DECIMAL',
-  'Hour 2:59 (2.9833h) does NOT trigger hotel supplement',
-  `got=${qHour259Decimal.hotelSupplementEur}`
+  qHour059Decimal.hotelSupplementEur === 0,
+  'HOUR-0:59-DECIMAL',
+  'Hour 00:59 (0.9833h) does NOT trigger hotel supplement',
+  `got=${qHour059Decimal.hotelSupplementEur}`
 );
 
-const qHour259Direct = calculateArtistQuote({
+const qHour059Direct = calculateArtistQuote({
   format: 'SOLISTA',
   distanceKm: 80,
-  endHour24: 2.59,
+  endHour24: 0.59,
 });
 assert(
-  qHour259Direct.hotelSupplementEur === 0,
-  'HOUR-2:59-DIRECT',
-  'Hour 2.59 does NOT trigger hotel supplement',
-  `got=${qHour259Direct.hotelSupplementEur}`
+  qHour059Direct.hotelSupplementEur === 0,
+  'HOUR-0:59-DIRECT',
+  'Hour 0.59 does NOT trigger hotel supplement',
+  `got=${qHour059Direct.hotelSupplementEur}`
 );
 
-// Boundary test for hour 3:00 (120 € hotel)
+// Boundary test for hour 01:00 (80 € hotel)
+const qHour100 = calculateArtistQuote({
+  format: 'SOLISTA',
+  distanceKm: 80,
+  endHour24: 1.0,
+});
+assert(
+  qHour100.hotelSupplementEur === SUPLEMENTO_HOTEL_EUR,
+  'HOUR-1:00',
+  'Hour 1:00 EXACTLY triggers 80.00 € hotel supplement',
+  `got=${qHour100.hotelSupplementEur}`
+);
+
+// Boundary test for hour 03:00 (80 € hotel)
 const qHour300 = calculateArtistQuote({
   format: 'SOLISTA',
   distanceKm: 80,
@@ -372,11 +385,11 @@ const qHour300 = calculateArtistQuote({
 assert(
   qHour300.hotelSupplementEur === SUPLEMENTO_HOTEL_EUR,
   'HOUR-3:00',
-  'Hour 3:00 EXACTLY triggers 120.00 € hotel supplement',
+  'Hour 3:00 EXACTLY triggers 80.00 € hotel supplement',
   `got=${qHour300.hotelSupplementEur}`
 );
 
-// Boundary test for hour 4:00 (120 € hotel)
+// Boundary test for hour 4:00 (80 € hotel)
 const qHour400 = calculateArtistQuote({
   format: 'SOLISTA',
   distanceKm: 80,
@@ -385,7 +398,7 @@ const qHour400 = calculateArtistQuote({
 assert(
   qHour400.hotelSupplementEur === SUPLEMENTO_HOTEL_EUR,
   'HOUR-4:00',
-  'Hour 4:00 triggers 120.00 € hotel supplement',
+  'Hour 4:00 triggers 80.00 € hotel supplement',
   `got=${qHour400.hotelSupplementEur}`
 );
 
@@ -396,20 +409,20 @@ assert(qHourMidnight.hotelSupplementEur === 0, 'HOUR-0:00', 'Midnight (0h) does 
 const qHourUndefined = calculateArtistQuote({ format: 'SOLISTA', distanceKm: 80 });
 assert(qHourUndefined.hotelSupplementEur === 0, 'HOUR-UNDEFINED', 'Undefined hour does NOT trigger hotel');
 
-// Cross-trigger idempotence test: distance > 200 km AND endHour >= 3:00
+// Cross-trigger idempotence test: distance > 200 km AND endHour >= 1:00
 const qDoubleTrigger = calculateArtistQuote({
   format: 'SOLISTA',
   distanceKm: 250, // triggers hotel
   endHour24: 4,    // ALSO triggers hotel
 });
 assert(
-  qDoubleTrigger.hotelSupplementEur === 120.00,
+  qDoubleTrigger.hotelSupplementEur === 80.00,
   'HOTEL-IDEMPOTENT',
-  'Both distance > 200 km and hour >= 3 triggers hotel exactly ONCE (120.00 €, not 240 €)',
+  'Both distance > 200 km and hour >= 1 triggers hotel exactly ONCE (80.00 €, not 160 €)',
   `got=${qDoubleTrigger.hotelSupplementEur}`
 );
 
-console.log('  ✅ Hour boundaries 2:59 (0 €), 3:00 (120 €), 4:00 (120 €) verified with idempotence.');
+console.log('  ✅ Hour boundaries 00:59 (0 €), 01:00 (80 €), 03:00 (80 €), 04:00 (80 €) verified with idempotence.');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 5. DEPOSIT DEDUCTION & SETTLEMENT BALANCE
@@ -600,16 +613,16 @@ const qAtB2G = calculateArtistQuote({
 });
 assert(qAtB2G.b2gCeilingAlert === true, 'B2G-ALERT-AT', '14.250,00 € EXACTLY triggers B2G ceiling alert');
 
-// Test that logistics adding to total triggers B2G ceiling (14.200 € base + 75 € logistics = 14.275 €)
+// Test that logistics adding to total triggers B2G ceiling (14.200 € base + 50 € logistics = 14.250 €)
 const qLogisticsPushB2G = calculateArtistQuote({
   format: 'ORQUESTA',
-  distanceKm: 100, // 50 chargeable km * 1.5 = 75 €
+  distanceKm: 200, // 100 chargeable km * 0.5 = 50 € (sin hotel: 200 km no supera el umbral)
   requestedBaseCacheEur: 14200.00,
 });
 assert(
-  qLogisticsPushB2G.totalEventEur === 14275.00 && qLogisticsPushB2G.b2gCeilingAlert === true,
+  qLogisticsPushB2G.totalEventEur === 14250.00 && qLogisticsPushB2G.b2gCeilingAlert === true,
   'B2G-ALERT-LOGISTICS-PUSH',
-  'Total event price including logistics (14.275 €) triggers B2G ceiling alert'
+  'Total event price including logistics (14.250 €) triggers B2G ceiling alert'
 );
 
 const qAboveB2G = calculateArtistQuote({

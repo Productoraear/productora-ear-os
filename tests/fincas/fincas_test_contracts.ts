@@ -345,15 +345,15 @@ export function calculateFincaMenuPricingOracle(input: FincaMenuPricingInput): F
     }
   }
 
-  // 5. Logística km (1.50 €/km a partir del km 50 desde Méntrida o base)
+  // 5. Logística km (0.50 €/km a partir del km 50 desde Méntrida o base)
   let logisticsKmCents = 0;
   if (input.distanceKm > LOGISTICA_KM_EXENTOS) {
     const billableKm = input.distanceKm - LOGISTICA_KM_EXENTOS;
-    // 1.50 €/km = 150 céntimos/km
+    // 0.50 €/km = 50 céntimos/km
     logisticsKmCents = Math.round(billableKm * (LOGISTICA_EUR_PER_KM * 100));
   }
 
-  // 6. Logística hotel (120.00 € = 12000 céntimos si hora fin >= 3:00 AM o distancia > 200 km)
+  // 6. Logística hotel (80.00 € = 8000 céntimos si hora fin >= 1:00 AM o distancia > 200 km)
   let logisticsHotelCents = 0;
   let isHotelRequired = false;
   if (input.distanceKm > LOGISTICA_KM_HOTEL) {

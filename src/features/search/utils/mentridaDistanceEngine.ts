@@ -186,8 +186,8 @@ export interface LogisticsCostBreakdown {
 
 /**
  * Calcula la tarifa oficial de logística S-Class:
- * - 1,50 €/km a partir del km 100 desde la base oficial del proveedor
- * - +120,00 € hotel si fin >= 3:00 AM o km > 200
+ * - 0,50 €/km a partir del km 100 desde la base oficial del proveedor
+ * - +120,00 € hotel si fin >= 1:00 AM o km > 200
  */
 export function calculateLogisticsFee(distanceKm: number, endHour: number = 2): LogisticsCostBreakdown {
   const billableKm = Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS);

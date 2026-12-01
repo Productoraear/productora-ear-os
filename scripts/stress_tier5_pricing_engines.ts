@@ -329,15 +329,15 @@ export function runTier5StressTests(): { pass: boolean; summary: ReturnType<Stre
     h.assertEqual(r50.metadata.billableKm, 0, '50 km -> 0 facturables');
     h.assertEqual(r50.logisticsKmCents, 0, '0 céntimos');
 
-    // 51 km: 1 km facturable a 1,50 € (150 céntimos)
+    // 51 km: 1 km facturable a 0,50 € (50 céntimos)
     const r51 = runAtDistance(51);
     h.assertEqual(r51.metadata.billableKm, 1, '51 km -> 1 km facturable');
-    h.assertEqual(r51.logisticsKmCents, 150, '150 céntimos de logística');
+    h.assertEqual(r51.logisticsKmCents, 50, '50 céntimos de logística');
 
-    // 100 km: 50 km facturables a 1,50 € = 75,00 € (7.500 céntimos)
+    // 100 km: 50 km facturables a 0,50 € = 25,00 € (2.500 céntimos)
     const r100 = runAtDistance(100);
     h.assertEqual(r100.metadata.billableKm, 50, '100 km -> 50 km facturables');
-    h.assertEqual(r100.logisticsKmCents, 7500, '7.500 céntimos de logística');
+    h.assertEqual(r100.logisticsKmCents, 2500, '2.500 céntimos de logística');
   });
 
   h.test('Límites de suplemento de hotel por distancia (200 km vs 201 km)', () => {
@@ -352,7 +352,7 @@ export function runTier5StressTests(): { pass: boolean; summary: ReturnType<Stre
     h.assertEqual(r200.metadata.hotelRequired, false, 'hotelRequired false a 200 km');
     h.assertEqual(r200.logisticsHotelCents, 0, '0 céntimos de hotel');
 
-    // 201 km: supera los 200 km, REQUIERE hotel (120,00 € = 12.000 céntimos)
+    // 201 km: supera los 200 km, REQUIERE hotel (80,00 € = 8.000 céntimos)
     h.assert(isHotelRequired(201), '201 km requiere hotel');
     const r201 = calculateFincaEventPricing({
       menuId: 'boda-cantabrico',
@@ -361,14 +361,20 @@ export function runTier5StressTests(): { pass: boolean; summary: ReturnType<Stre
       distanceKm: 201,
     });
     h.assertEqual(r201.metadata.hotelRequired, true, 'hotelRequired true a 201 km');
-    h.assertEqual(r201.logisticsHotelCents, 12000, '12.000 céntimos de hotel');
+    h.assertEqual(r201.logisticsHotelCents, 8000, '8.000 céntimos de hotel');
   });
 
-  h.test('Límites de suplemento de hotel por hora de finalización (02:59, 03:00, 04:30, 12:00, 23:00)', () => {
-    // 02:59 AM -> NO hotel
-    h.assert(!isHotelRequired(100, '02:59'), '02:59 no requiere hotel');
+  h.test('Límites de suplemento de hotel por hora de finalización (00:59, 01:00, 02:59, 03:00, 04:30, 12:00, 23:00)', () => {
+    // 00:59 AM -> NO hotel (antes del umbral HORA_FIN_HOTEL = 1)
+    h.assert(!isHotelRequired(100, '00:59'), '00:59 no requiere hotel');
 
-    // 03:00 AM -> SÍ hotel (madrugada HORA_FIN_HOTEL = 3)
+    // 01:00 AM -> SÍ hotel (madrugada HORA_FIN_HOTEL = 1)
+    h.assert(isHotelRequired(100, '01:00'), '01:00 requiere hotel');
+
+    // 02:59 AM -> SÍ hotel
+    h.assert(isHotelRequired(100, '02:59'), '02:59 requiere hotel');
+
+    // 03:00 AM -> SÍ hotel
     h.assert(isHotelRequired(100, '03:00'), '03:00 requiere hotel');
 
     // 04:30 AM -> SÍ hotel

@@ -255,8 +255,8 @@ export function SClassPricingTerminal() {
                 className="bg-[#09090d] border border-white/15 rounded-xl px-3 py-2 min-h-[48px] text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
               >
                 <option value="estandar">📅 Planificado (0 € extra)</option>
-                <option value="express_hoy">⚡ Serenata Express Hoy (+120 €)</option>
-                <option value="urgencia_nocturna_24_7">🌙 Urgencia Nocturna 24/7 (+120 €)</option>
+                <option value="express_hoy">⚡ Serenata Express Hoy (+80 €)</option>
+                <option value="urgencia_nocturna_24_7">🌙 Urgencia Nocturna 24/7 (+80 €)</option>
               </select>
             </div>
 

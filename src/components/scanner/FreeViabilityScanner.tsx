@@ -99,7 +99,7 @@ export function FreeViabilityScanner() {
   }, [selectedProvince]);
 
   // Cálculo Canónico de Logística S-Class:
-  // 1,50 €/km a partir del km 50 (+ 120 € hotel si > 200 km)
+  // 0,50 €/km a partir del km 50 (+ 80 € hotel si > 200 km)
   const logisticsCost = useMemo(() => {
     const km = provinceConfig.distanceKm;
     let cost = 0;

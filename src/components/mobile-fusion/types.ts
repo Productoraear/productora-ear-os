@@ -219,9 +219,9 @@ export const MOODBOARD_AESTHETICS = [
  * COTIZADOR CANÓNICO — 100% SSOT (CERO PRECIOS HARDCODEADOS)
  * ═══════════════════════════════════════════════════════════════════════
  * Consume EXCLUSIVAMENTE las constantes inmutables de ear-os-ssot.ts:
- *  - Logística S-Class: LOGISTICA_EUR_PER_KM (1,50 €/km) a partir de
+ *  - Logística S-Class: LOGISTICA_EUR_PER_KM (0,50 €/km) a partir de
  *    LOGISTICA_KM_EXENTOS (km 50, Hub Méntrida).
- *  - Suplemento hotelero: SUPLEMENTO_HOTEL_EUR (+120 €) si distancia
+ *  - Suplemento hotelero: SUPLEMENTO_HOTEL_EUR (+80 €) si distancia
  *    > LOGISTICA_KM_HOTEL (200 km).
  *  - Depósito Price-Lock: DEPOSITO_STRIPE_EUR (100 €), 100% deducible.
  *  - Split Soberano: SPLIT_SOBERANO (80% Artista / 10% EAR OS / 10% VIMUME).
@@ -245,11 +245,11 @@ export function calculateQuote(params: {
   hasBoseSound: boolean;
   hasPhotocall: boolean;
 }) {
-  // Logística S-Class (SSOT): 1,50 €/km SOLO a partir del km exento 50.
+  // Logística S-Class (SSOT): 0,50 €/km SOLO a partir del km exento 50.
   const chargeableKm = Math.max(0, params.distanceKm - LOGISTICA_KM_EXENTOS);
   const kmFee = chargeableKm * LOGISTICA_EUR_PER_KM;
 
-  // Suplemento hotelero (SSOT): +120 € si distancia > 200 km (Hub Méntrida).
+  // Suplemento hotelero (SSOT): +80 € si distancia > 200 km (Hub Méntrida).
   const hotelFee = params.distanceKm > LOGISTICA_KM_HOTEL ? SUPLEMENTO_HOTEL_EUR : 0;
 
   const total = Math.round(params.basePrice + kmFee + hotelFee);

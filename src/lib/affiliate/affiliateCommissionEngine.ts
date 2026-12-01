@@ -42,7 +42,7 @@ export const LOGISTICS_BASE_RATE_PER_KM = LOGISTICA_EUR_PER_KM;
 export const LOGISTICS_FREE_KM = LOGISTICA_KM_EXENTOS;
 export const LOGISTICS_HOTEL_ALLOWANCE = SUPLEMENTO_HOTEL_EUR;
 export const LOGISTICS_HOTEL_KM_THRESHOLD = LOGISTICA_KM_HOTEL;
-export const LOGISTICS_HOTEL_TIME_THRESHOLD = HORA_FIN_HOTEL; // 3:00 AM
+export const LOGISTICS_HOTEL_TIME_THRESHOLD = HORA_FIN_HOTEL; // 1:00 AM
 
 export function computeLogisticsFee(distanceKm: number, endTimeHours?: number): { travelFee: number; hotelFee: number; totalLogistics: number } {
     let travelFee = 0;
@@ -51,7 +51,7 @@ export function computeLogisticsFee(distanceKm: number, endTimeHours?: number): 
     }
 
     let hotelFee = 0;
-    // Hotel aplica si distancia > 200km O si hora fin es >= 3:00 AM (y antes de mediodía para evitar falsos positivos PM)
+    // Hotel aplica si distancia > 200km O si hora fin es >= 1:00 AM (y antes de mediodía para evitar falsos positivos PM)
     if (distanceKm > LOGISTICS_HOTEL_KM_THRESHOLD || (endTimeHours !== undefined && endTimeHours >= LOGISTICS_HOTEL_TIME_THRESHOLD && endTimeHours < 12)) {
         hotelFee = LOGISTICS_HOTEL_ALLOWANCE;
     }

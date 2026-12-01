@@ -250,7 +250,7 @@ sessionReports.forEach((s, idx) => {
 
 masterIndexLines.push(`\n---\n\n## 🛡️ PROTOCOLOS Y REGLAS DE NEGOCIO INMUTABLES (SSOT)`);
 masterIndexLines.push(`- **Tarifa Solista:** 350,00 € (Edwin Agudelo).`);
-masterIndexLines.push(`- **Logística:** 1,50 €/km desde Méntrida a partir del km 50. Suplemento hotel (+120 €) si hora fin >= 3:00 AM.`);
+masterIndexLines.push(`- **Logística:** 0,50 €/km desde Méntrida a partir del km 50. Suplemento hotel (+120 €) si hora fin >= 3:00 AM.`);
 masterIndexLines.push(`- **Split Soberano:** 80% Artista / 10% EAR OS / 10% VIMUME.`);
 masterIndexLines.push(`- **Cierre:** Depósito de 100,00 € Stripe con Price-Lock SHA-256.`);
 masterIndexLines.push(`- **Teléfono Oficial:** +34 693 693 048.`);

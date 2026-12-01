@@ -23,7 +23,7 @@
 ---
 
 ## 🚛 3. Lógica Logística Multi-Nodo Realista
-1. **Hub Méntrida**: Aplica **exclusivamente** a **Edwin Agudelo** y empresas con base operativa en Méntrida. Tarifa: 1,50 €/km a partir del km 50 (+120 € hotel si >200 km o fin >= 3:00 AM).
+1. **Hub Méntrida**: Aplica **exclusivamente** a **Edwin Agudelo** y empresas con base operativa en Méntrida. Tarifa: 0,50 €/km a partir del km 50 (+120 € hotel si >200 km o fin >= 3:00 AM).
 2. **Red de Proveedores y Fincas Nacionales**: El punto de origen se calcula mediante **coordenadas GPS / Dirección de sede fiscal del proveedor** hasta el lugar del evento. Cada proveedor factura sus portes desde su propia ubicación.
 
 ---

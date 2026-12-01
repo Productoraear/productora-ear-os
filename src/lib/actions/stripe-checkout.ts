@@ -119,7 +119,7 @@ export async function createBookingCheckout(
     origin: logisticsOrigin.coordinates, // Hub Méntrida o base fiscal del proveedor
     destination: { lat: payload.destinationLat, lng: payload.destinationLng },
     baseFee: BASE_SOLISTA, // SSOT: 350 € (flujo embebido del Solista Premium)
-    costPerKm: COSTE_KM, // SSOT: 1,50 €/km
+    costPerKm: COSTE_KM, // SSOT: 0,50 €/km
     franchiseKm: logisticsOrigin.franchiseKm, // Hub: 50 km · Red Nacional: 0 km
     depositMode: "fixed",
     depositValue: DEPOSITO_STRIPE, // SSOT: Price-Lock inmutable de 100 €

@@ -254,7 +254,7 @@ const BLOQUE_A = [
     ['Horas de Barra Libre Incluidas', 'slider', { min: 2, max: 8, step: 1, defaultValue: 4, weight: 2 }],
     ['Gama de Marcas Spirits', 'select', { options: ['Estándar', 'Premium (Hendrick\'s, Monkey 47...)', 'Ultra-Premium'], weight: 1 }],
     ['Cócteles de Autor Personalizados', 'toggle', { weight: 1 }],
-    ['Hora Límite Mínima de Fiesta', 'select', { options: ['2:00 AM', '3:00 AM', '4:00 AM', '5:00 AM', 'Sin límite'], weight: 3, isKnockout: true }],
+    ['Hora Límite Mínima de Fiesta', 'select', { options: ['2:00 AM', '1:00 AM', '4:00 AM', '5:00 AM', 'Sin límite'], weight: 3, isKnockout: true }],
     ['Zona de Fiesta Exterior Nocturna', 'toggle', { weight: 1 }],
     ['DJ Residente vs Traer DJ Propio', 'select', { options: ['DJ propio obligatorio', 'DJ residente aceptado', 'Indiferente'], weight: 1 }],
     ['Música en Vivo durante Cena', 'toggle', { weight: 1 }],

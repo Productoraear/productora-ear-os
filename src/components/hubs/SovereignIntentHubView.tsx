@@ -43,7 +43,7 @@ const OFFICIAL_PHONE_DISPLAY = '+34 693 693 048';
 // SSOT Inmutable (AGENTS.md §4) — Aplica EXCLUSIVAMENTE a Edwin Agudelo / Productora EAR (Hub Méntrida)
 const SOLOIST_BASE_CENTS = 35000; // 350,00 €
 const EDWIN_FREE_KM = 50;
-const EDWIN_KM_RATE_CENTS = 150; // 1,50 €/km
+const EDWIN_KM_RATE_CENTS = 150; // 0,50 €/km
 const HOTEL_SUPPLEMENT_CENTS = 12000; // 120,00 €
 const DEPOSIT_CENTS = 10000; // 100,00 €
 const B2G_MAX_CENTS = 1425000; // 14.250,00 €
@@ -238,7 +238,7 @@ export function SovereignIntentHubView({
               </div>
               <p className="text-xs text-white/70">
                 {isEdwinScope
-                  ? 'Modo Roster Propio (Edwin Agudelo): Aplica suelo canónico de 350,00 € y logística desde Hub Méntrida (50 km exentos + 1,50 €/km).'
+                  ? 'Modo Roster Propio (Edwin Agudelo): Aplica suelo canónico de 350,00 € y logística desde Hub Méntrida (50 km exentos + 0,50 €/km).'
                   : `Modo Red Nacional de Proveedores: El kilometraje, tarifas, FAQs y disponibilidad se calculan desde la sede registrada en la ficha de cada proveedor (${registeredOriginLabel}).`}
               </p>
             </div>
@@ -346,7 +346,7 @@ export function SovereignIntentHubView({
                   </h2>
                   <p className="text-xs text-white/60 mt-1">
                     {isEdwinScope
-                      ? `Tarifa base 350,00 € + 1,50 €/km desde km 50 hacia ${location}.`
+                      ? `Tarifa base 350,00 € + 0,50 €/km desde km 50 hacia ${location}.`
                       : `Calcula sobre las condiciones declaradas por el proveedor desde su propia sede registrada hasta ${location}.`}
                   </p>
                 </div>
@@ -483,8 +483,8 @@ export function SovereignIntentHubView({
               {/* Checkbox nocturnidad */}
               <div className="pt-2 flex items-center justify-between p-4 rounded-2xl bg-white/[0.02] border border-white/10">
                 <div>
-                  <div className="text-xs font-bold text-white">Finalización a partir de las 03:00 AM o &gt;200 km</div>
-                  <div className="text-xs text-white/50 font-mono">Aplica suplemento reglamentario de dieta/hotel (+120,00 €)</div>
+                  <div className="text-xs font-bold text-white">Finalización a partir de las 01:00 AM o &gt;200 km</div>
+                  <div className="text-xs text-white/50 font-mono">Aplica suplemento reglamentario de dieta/hotel (+80,00 €)</div>
                 </div>
                 <input
                   type="checkbox"

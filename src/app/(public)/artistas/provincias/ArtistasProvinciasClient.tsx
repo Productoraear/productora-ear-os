@@ -220,7 +220,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
           <p className="text-white/40 text-lg max-w-2xl italic font-body leading-relaxed">
             {TOTAL_PROVINCIAS} provincias operativas · {TOTAL_OFERTAS} formatos
             entre {PRECIO_MINIMO} € y {PRECIO_MAXIMO} € · logística desde Méntrida
-            a 1,50 €/km (km 50 exento) · Split 80/10/10 · Price-Lock 100 € en
+            a 0,50 €/km (km 50 exento) · Split 80/10/10 · Price-Lock 100 € en
             Stripe.
           </p>
         </div>
@@ -323,8 +323,8 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
               <Zap size={12} /> Logística SSOT
             </p>
             <p className="font-body text-sm text-white/60 mt-2 leading-relaxed">
-              1,50 €/km desde Méntrida a partir del km 50. Suplemento +120 € solo
-              si fin {'>'} 03:00 AM o distancia {'>'} 200 km.
+              0,50 €/km desde Méntrida a partir del km 50. Suplemento +80 € solo
+              si fin {'>'} 01:00 AM o distancia {'>'} 200 km.
             </p>
           </div>
           <div className="rounded-2xl bg-[#050507] border border-white/10 p-5">

@@ -8,7 +8,7 @@
  *   · Fincas / Restaurantes / Catering → por comensales (pax) y cubierto/menú,
  *     conectado al 50% del Motor Magia Negra (`espacio_banquete`).
  *   · Música / Artistas / DJ / Sonido → por formato/pases, logística S-Class
- *     (1,50 €/km > 50 km, hotel 120 € > 200 km o cierre >= 03:00) y rider
+ *     (0,50 €/km > 50 km, hotel 120 € > 200 km o cierre >= 03:00) y rider
  *     acústico 12 W/pax (< 75 dB SPL Ley 37/2003), conectado al 15% (`musica_produccion`).
  *   · Fotografía / Vídeo / Dron → packs y horas de cobertura (`foto_video` 15%).
  *   · Moda / Estilismo / Transporte (`estilismo` 10%).
@@ -437,7 +437,7 @@ export function simulateUniversalProviderQuote(
   }
 
   // Regla de Origen S-Class (AGENTS.md §4):
-  // Hub Méntrida (50 km exentos + 1,50 €/km) aplica EXCLUSIVAMENTE a Edwin Agudelo / Productora EAR
+  // Hub Méntrida (50 km exentos + 0,50 €/km) aplica EXCLUSIVAMENTE a Edwin Agudelo / Productora EAR
   // o proveedores con sede física en Méntrida (Toledo, 45290).
   // Para cualquier otro proveedor, la logística se calcula desde la sede registrada en su ficha.
   const isEdwin = isEdwinOrProductoraEarProvider(provider);
@@ -631,7 +631,7 @@ export interface ProviderLogisticsOptions {
 
 /**
  * Contrato Canónico de Cálculo Logístico por Proveedor (PROJECT.md F1 & AGENTS.md §4):
- * - Edwin Agudelo / Sede Méntrida: Base 350,00 €, 50 km exentos, 1,50 €/km, hotel 120,00 € si > 200 km o >= 3:00 AM.
+ * - Edwin Agudelo / Sede Méntrida: Base 350,00 €, 50 km exentos, 0,50 €/km, hotel 120,00 € si > 200 km o >= 1:00 AM.
  * - Proveedor Externo: Sede y CP registrados propios, tarifas y kilómetros declarados o defecto sectorial.
  */
 export function calculateProviderLogistics(
@@ -723,7 +723,7 @@ export function calculateProviderLogistics(
       : SUPLEMENTO_HOTEL_EUR;
 
   const billableKm = Math.max(0, distanceKm - freeKmIncluded);
-  // Preservar precisión de 50 céntimos exactos de la tasa de 1,50 €/km
+  // Preservar precisión de 50 céntimos exactos de la tasa de 0,50 €/km
   const travelCostEur = Math.round(billableKm * kmRateEur * 100) / 100;
   const hotelRequired =
     distanceKm > LOGISTICA_KM_HOTEL || (endHour24 >= HORA_FIN_HOTEL && endHour24 <= 7);

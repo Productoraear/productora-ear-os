@@ -231,7 +231,7 @@ export function WeddingProviderGrid({
         {facet.radioKm !== DEFAULT_RADIO_KM && (
           <p className="text-[11px] font-mono text-white/40 leading-relaxed">
             📍 Radio de cobertura declarado: {facet.radioKm} km. La logística exacta se calcula
-            en el cotizador (1,50 €/km a partir del km 50 para desplazamientos desde el Hub).
+            en el cotizador (0,50 €/km a partir del km 50 para desplazamientos desde el Hub).
           </p>
         )}
       </div>

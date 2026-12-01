@@ -196,7 +196,7 @@ https://productoraear.com/checkout?amount=100`;
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Km Logística</span>
-                <span className="text-amber-300 font-bold text-sm">1,50 € / km</span>
+                <span className="text-amber-300 font-bold text-sm">0,50 € / km</span>
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Techo B2G LCSP</span>
@@ -546,8 +546,8 @@ https://productoraear.com/checkout?amount=100`;
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
                         <span className="text-amber-300 font-bold block">Logística Fuera de Méntrida</span>
-                        <span className="text-xl font-black text-white font-syne">1,50 € / km</span>
-                        <p className="text-zinc-500 text-[11px]">Primeros 50 km sin cargo. +120 € hotel si fin &ge; 3:00 AM o &gt; 200 km.</p>
+                        <span className="text-xl font-black text-white font-syne">0,50 € / km</span>
+                        <p className="text-zinc-500 text-[11px]">Primeros 100 km sin cargo. +80 € hotel si fin &ge; 1:00 AM o &gt; 200 km.</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
                         <span className="text-[#FF2B44] font-bold block">Licitación B2G Art. 118 LCSP</span>
@@ -700,8 +700,8 @@ https://productoraear.com/checkout?amount=100`;
                         <Compass size={16} /> Logística Méntrida Transparente
                       </div>
                       <p className="text-xs text-zinc-400 leading-relaxed">
-                        Tarifa de 1,50 €/km calculada automáticamente con GPS real y suplemento de hotel de 120 € si el evento 
-                        termina a las 3:00 AM o supera los 200 km. Todo previsto antes de salir.
+                        Tarifa de 0,50 €/km calculada automáticamente con GPS real y suplemento de hotel de 120 € si el evento 
+                        termina a las 1:00 AM o supera los 200 km. Todo previsto antes de salir.
                       </p>
                     </div>
                   </div>
@@ -939,7 +939,7 @@ https://productoraear.com/checkout?amount=100`;
                           className="w-4 h-4 rounded bg-zinc-900 border-zinc-700 accent-[#ecb613] cursor-pointer"
                         />
                         <label htmlFor="lateNight" className="text-xs font-mono text-zinc-300 cursor-pointer">
-                          Evento finaliza &ge; 3:00 AM (+120 € Hotel)
+                          Evento finaliza &ge; 1:00 AM (+80 € Hotel)
                         </label>
                       </div>
 

@@ -355,13 +355,13 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                 <strong className="text-[#00E5FF]">{distanceKm} km</strong>
               </div>
               <div className="flex justify-between text-zinc-300">
-                <span>Tarifa de Transporte (1,50 €/km &gt;50km):</span>
+                <span>Tarifa de Transporte (0,50 €/km &gt;50km):</span>
                 <strong>{logistics.kmCost} €</strong>
               </div>
               {logistics.requiresLodging && (
                 <div className="flex justify-between text-amber-400">
                   <span>Suplemento Hotel (Fin &gt;= 3AM o &gt;200km):</span>
-                  <strong>+120 €</strong>
+                  <strong>+80 €</strong>
                 </div>
               )}
             </div>

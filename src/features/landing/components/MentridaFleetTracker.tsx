@@ -3,7 +3,7 @@
 // src/features/landing/components/MentridaFleetTracker.tsx
 //
 // WIDGET TÁCTICO DE TELEMETRÍA Y DISTANCIA
-// Detecta la provincia, muestra la distancia desde Méntrida, tarifa 1,50 €/km
+// Detecta la provincia, muestra la distancia desde Méntrida, tarifa 0,50 €/km
 // (gratis los primeros 50 km) y la Garantía de Relevo Uber 0% cancelaciones.
 
 import { useMemo } from 'react';
@@ -61,7 +61,7 @@ export default function MentridaFleetTracker({ logistics }: MentridaFleetTracker
         </p>
         {logistics.isHotelApplied && (
           <p className="text-xs mt-1" style={{ color: ACCENT }}>
-            + {logistics.hotelFee.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })} Hotel (hora fin ≥ 3:00 AM o {String.fromCharCode(62)} 200 km)
+            + {logistics.hotelFee.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })} Hotel (hora fin ≥ 1:00 AM o {String.fromCharCode(62)} 200 km)
           </p>
         )}
       </div>

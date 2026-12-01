@@ -253,7 +253,7 @@ export default async function EarEventoLandingPage({
                                 {landing.eurPerKm.toFixed(2).replace('.', ',')} €/km después
                             </p>
                             <p>
-                                Hotel (&gt;200 km o fin ≥ 3:00):{' '}
+                                Hotel (&gt;200 km o fin ≥ 1:00):{' '}
                                 <span className="text-gray-300">
                                     {landing.hotelEur.toFixed(2).replace('.', ',')} €
                                 </span>

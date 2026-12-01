@@ -12,7 +12,7 @@
  *  - Cero invención: no se publica calle ni coordenadas de sede porque el
  *    operador no las expone como oficina de atención al público.
  *  - Importes desde `ear-os-ssot.ts`: tarifa base 350,00 €, depósito 100,00 €,
- *    logística 1,50 €/km desde el km 50 y hotel 120,00 €.
+ *    logística 0,50 €/km desde el km 50 y hotel 120,00 €.
  *  - `verified:true` con regla `platform-operator-line` y titularidad declarada.
  *  - Cobertura: 52 provincias españolas desde el SSOT geográfico existente.
  * ════════════════════════════════════════════════════════════════════════════

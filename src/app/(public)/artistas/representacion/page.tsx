@@ -83,7 +83,7 @@ const FICHA_TECNICA: readonly FichaTecnicaItem[] = [
     id: 'logistica',
     label: 'Logística y Kilometraje',
     value:
-      '1,50 €/km a partir del km 50 (+120 € suplemento hotelero si fin ≥ 3:00 AM o distancia > 200 km).',
+      '0,50 €/km a partir del km 50 (+80 € suplemento hotelero si fin ≥ 1:00 AM o distancia > 200 km).',
   },
   {
     id: 'rider',

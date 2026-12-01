@@ -166,8 +166,8 @@ export function validateSsotInvariants(): string[] {
         violations.push('Rider acústico alterado (75 dB SPL / 12 W-pax).');
     }
 
-    if (LOGISTICA_EUR_PER_KM !== 1.5 || LOGISTICA_KM_EXENTOS !== 100) {
-        violations.push('Logística S-Class alterada (1,50 €/km a partir del km 100).');
+    if (LOGISTICA_EUR_PER_KM !== 0.5 || LOGISTICA_KM_EXENTOS !== 100) {
+        violations.push('Logística S-Class alterada (0,50 €/km a partir del km 100).');
     }
 
     if (
@@ -178,8 +178,8 @@ export function validateSsotInvariants(): string[] {
         violations.push('Hub Méntrida alterado (debe ser 40.2378, -4.1953 · CP 45214).');
     }
 
-    if (SUPLEMENTO_HOTEL_EUR !== 120 || LOGISTICA_KM_HOTEL !== 200 || HORA_FIN_HOTEL !== 3) {
-        violations.push('Suplemento hotelero alterado (120 € / >200 km / fin >= 3:00 AM).');
+    if (SUPLEMENTO_HOTEL_EUR !== 80 || LOGISTICA_KM_HOTEL !== 200 || HORA_FIN_HOTEL !== 1) {
+        violations.push('Suplemento hotelero alterado (80 € / >200 km / fin >= 1:00 AM).');
     }
 
     if (VAT_RATE !== 0.21) {
@@ -221,6 +221,6 @@ export function verifySsotIntegrity(): SsotIntegrityReport {
     };
 }
 
-export const KNOWN_GOOD_SSOT_HASH = '3f761fcf9391c644b55f8f606a743282fa30da50848ab69948852b3546a2a155';
+export const KNOWN_GOOD_SSOT_HASH = '716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9';
 
 export { EAR_OS_SSOT };

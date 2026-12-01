@@ -8,8 +8,8 @@
  *
  * SSOT: Tarifa Base Solista = 350,00 €
  * Split: 80% Artista / 10% EAR OS / 10% VIMUME
- * Logística: 1,50 €/km desde Méntrida a partir del km 50
- * Suplemento hotel: +120 € si fin >= 3:00 AM o > 200 km
+ * Logística: 0,50 €/km desde Méntrida a partir del km 50
+ * Suplemento hotel: +80 € si fin >= 1:00 AM o > 200 km
  */
 
 export const TARIFA_BASE_SOLISTA = 350 as const;
@@ -43,7 +43,7 @@ function round2(value: number): number {
  *
  * @param baseFee Tarifa base de la actuación en euros.
  * @param distanceKm Distancia total en km desde Méntrida.
- * @param lateNight Indica si la actuación finaliza a las 3:00 AM o más tarde.
+ * @param lateNight Indica si la actuación finaliza a las 1:00 AM o más tarde.
  * @returns Desglose económico completo con splits aplicados.
  */
 export function calculateBudgetBreakdown(

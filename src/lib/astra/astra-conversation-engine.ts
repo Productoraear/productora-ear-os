@@ -243,7 +243,7 @@ function quoteCopy(quoteInput: SovereignQuoteInput, quote: SovereignQuoteResult)
     );
   }
   if (logistics.hotelSupplement > 0) {
-    lines.push(`• Pernoctación S-Class (> ${KM_HOTEL} km o fin ≥ 03:00 AM): ${logistics.hotelSupplement} €`);
+    lines.push(`• Pernoctación S-Class (> ${KM_HOTEL} km o fin ≥ 01:00 AM): ${logistics.hotelSupplement} €`);
   }
   if (sound > 0) lines.push(`• Rider acústico Bose F1 Elite: ${sound} €`);
 

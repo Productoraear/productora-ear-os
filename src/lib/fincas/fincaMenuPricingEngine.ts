@@ -11,9 +11,9 @@
  *  2. Split Soberano 80/10/10: 80% Artista/Proveedor, 10% EAR OS Infraestructura,
  *     10% VIMUME Impacto Social. Calculado mediante el algoritmo de mayor resto
  *     (Hare-Niemeyer / Largest Remainder) garantizando suma exacta al céntimo.
- *  3. Logística Canónica S-Class: 1,50 €/km (150 céntimos) tras 50 km exentos.
- *     Suplemento hotelero de 120,00 € (12.000 céntimos) si distancia > 200 km
- *     o si el evento finaliza a partir de las 03:00 AM (madrugada).
+ *  3. Logística Canónica S-Class: 0,50 €/km (50 céntimos) tras 50 km exentos.
+ *     Suplemento hotelero de 80,00 € (8.000 céntimos) si distancia > 200 km
+ *     o si el evento finaliza a partir de las 01:00 AM (madrugada).
  *  4. Comisión de Afiliado para Finca (10% a 15%): Se detrae EXCLUSIVAMENTE de la
  *     cuota del 10% de infraestructura EAR OS. El 80% del artista y el 10% de VIMUME
  *     permanecen 100% blindados e inalterados.
@@ -47,9 +47,9 @@ import {
 
 // ── CONSTANTES CANÓNICAS EN CÉNTIMOS ENTEROS ─────────────────────────────────
 
-export const LOGISTICA_KM_RATE_CENTS: number = Math.round(LOGISTICA_EUR_PER_KM * 100); // 150 céntimos = 1,50 €
+export const LOGISTICA_KM_RATE_CENTS: number = Math.round(LOGISTICA_EUR_PER_KM * 100); // 50 céntimos = 0,50 €
 export const LOGISTICA_KM_EXEMPT: number = LOGISTICA_KM_EXENTOS; // 50 km
-export const LOGISTICA_HOTEL_CENTS: number = Math.round(SUPLEMENTO_HOTEL_EUR * 100); // 12.000 céntimos = 120,00 €
+export const LOGISTICA_HOTEL_CENTS: number = Math.round(SUPLEMENTO_HOTEL_EUR * 100); // 8.000 céntimos = 80,00 €
 export const DEPOSITO_PRICE_LOCK_CENTS: number = Math.round(DEPOSITO_STRIPE_EUR * 100); // 10.000 céntimos = 100,00 €
 
 export const COMISION_AFILIADO_MIN_PCT: number = 0.10; // 10%
@@ -169,7 +169,7 @@ export function formatCentsEur(cents: number): string {
  * Determina si el evento requiere suplemento hotelero según distancia u hora de fin.
  * Requiere hotel si:
  *   - distancia > 200 km
- *   - hora de finalización >= 03:00 AM (madrugada) y antes de las 12:00 PM
+ *   - hora de finalización >= 01:00 AM (madrugada) y antes de las 12:00 PM
  */
 export function isHotelRequired(distanceKm: number, eventEndTime?: string): boolean {
   if (distanceKm > LOGISTICA_KM_HOTEL) {
@@ -281,8 +281,8 @@ export function distributeSplitSoberano(totalCents: number): {
  * Calcula de forma reactiva y determinista la cotización integral del evento en una finca:
  *  - Coste de Menú = guestCount * menuPricePerPaxCents
  *  - Coste de Complementos = Σ (isPerPax ? price * guestCount : price)
- *  - Logística km = max(0, distanceKm - 50) * 150 céntimos
- *  - Suplemento hotel = 12.000 céntimos si distanceKm > 200 o fin >= 03:00 AM
+ *  - Logística km = max(0, distanceKm - 50) * 50 céntimos
+ *  - Suplemento hotel = 8.000 céntimos si distanceKm > 200 o fin >= 01:00 AM
  *  - Subtotal neto = Menú + Complementos + Logística km + Hotel
  *  - IVA = 21% sobre subtotal neto
  *  - Total con IVA = Subtotal neto + IVA

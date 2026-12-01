@@ -61,7 +61,7 @@ const NEW_TASKS = [
     'node scripts/verify_sonometro_pwa.cjs', 'node scripts/verify_sonometro_pwa.cjs',
     ['scripts/verify_sonometro_pwa.cjs', 'src/lib/geo/geo-acoustic-radar.ts'], { zona_cero_readonly: true }),
   def('TASK-005-ARTIST-HUB-LOGISTICS', 'ARTISTA', 'src/lib/pricing/solista-pricing.ts',
-    'Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 1,50 €/km extra)',
+    'Logística soberana de Edwin Agudelo desde Hub Méntrida (550€ base, 100 km exentos, 0,50 €/km extra)',
     'npm run verify:logistics', `${TSX} scripts/verify_logistics_multi_origin.ts`,
     ['src/lib/pricing/solista-pricing.ts', 'scripts/verify_logistics_multi_origin.ts']),
   def('TASK-006-SSOT-ZONA-CERO-HASH', 'PUENTE', 'src/lib/constants/ear-os-ssot.ts',

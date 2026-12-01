@@ -516,7 +516,7 @@ export default function ArtistPanel360({
                 <div className="flex justify-between text-[11px] font-mono text-zinc-400">
                   <span className="text-emerald-400">✓ 50 km de cortesía exentos</span>
                   <span>
-                    Facturables: <strong className="text-white">{quote.chargeableKm} km</strong> × 1,50 €/km
+                    Facturables: <strong className="text-white">{quote.chargeableKm} km</strong> × 0,50 €/km
                   </span>
                 </div>
               </div>

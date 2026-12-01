@@ -50,7 +50,7 @@ export const TWELVE_CANONICAL_HUBS: readonly CanonicalHubDefinition[] = [
     absorbsRoutes: ['/mariachis', '/artists', '/serenatas', '/artistas/bodas', '/artistas/djs', '/artistas/orquestas'],
     tabs: [
       { id: 'catalogo', label: 'Catálogo por Provincia', description: 'Artistas verificados por zona' },
-      { id: 'calculadora', label: 'Calculadora Caché + Km', description: '350 € base + 1,50 €/km desde km 50' },
+      { id: 'calculadora', label: 'Calculadora Caché + Km', description: '350 € base + 0,50 €/km desde km 50' },
       { id: 'repertorio', label: 'Audios & Repertorio', description: 'Escucha previa Hi-Fi e ISRC' },
       { id: 'disponibilidad', label: 'Semáforo de Fecha', description: 'Consulta atómica sin colisiones' },
     ],

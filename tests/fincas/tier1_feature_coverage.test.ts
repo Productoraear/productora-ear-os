@@ -372,7 +372,7 @@ export async function runTier1FeatureCoverageTests(tracker: TestExecutionTracker
         throw new Error('Logística a < 50 km debe ser 0 €');
       }
 
-      // Caso 2: A 120 km con final a las 04:00 AM (dispara suplemento hotelero de 120 €)
+      // Caso 2: A 120 km con final a las 04:00 AM (dispara suplemento hotelero de 80 €)
       const inputLate: FincaMenuPricingInput = {
         menuId: 'menu-coctel-imperial-2026',
         guestCount: 50,
@@ -381,13 +381,13 @@ export async function runTier1FeatureCoverageTests(tracker: TestExecutionTracker
         eventEndTime: '04:00',
       };
       const resLate = calculateFincaMenuPricingOracle(inputLate);
-      // 70 km facturables * 150 = 10,500 cents (105.00 €)
-      if (resLate.logisticsKmCents !== 10500) {
-        throw new Error(`Logística km esperada 10500 cents, obtenida ${resLate.logisticsKmCents}`);
+      // 70 km facturables * 50 = 3,500 cents (35.00 €)
+      if (resLate.logisticsKmCents !== 3500) {
+        throw new Error(`Logística km esperada 3500 cents, obtenida ${resLate.logisticsKmCents}`);
       }
-      // Hotel activado por hora fin >= 03:00 AM: 12,000 cents (120.00 €)
-      if (resLate.logisticsHotelCents !== 12000) {
-        throw new Error(`Hotel esperado 12000 cents, obtenido ${resLate.logisticsHotelCents}`);
+      // Hotel activado por hora fin >= 01:00 AM: 8,000 cents (80.00 €)
+      if (resLate.logisticsHotelCents !== 8000) {
+        throw new Error(`Hotel esperado 8000 cents, obtenido ${resLate.logisticsHotelCents}`);
       }
       passed = true;
     } catch (err) {
@@ -397,7 +397,7 @@ export async function runTier1FeatureCoverageTests(tracker: TestExecutionTracker
     tracker.record({
       tier,
       featureId: 8,
-      testName: 'F8: Encargo Logística 1-Clic — Kilometraje SSOT (1,50 €/km > 50km) y hotel (120 €)',
+      testName: 'F8: Encargo Logística 1-Clic — Kilometraje SSOT (0,50 €/km > 50km) y hotel (80 €)',
       passed,
       status: passed ? 'PASS' : 'FAIL',
       durationMs: Date.now() - start,

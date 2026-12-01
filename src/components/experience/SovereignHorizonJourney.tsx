@@ -65,7 +65,7 @@ const STATIONS: Station[] = [
       { label: 'Comisión Afiliado', value: '10% - 15%' },
       { label: 'Depósito Price-Lock', value: `${DEPOSITO_STRIPE_EUR},00 € Deducible` },
       { label: 'Fuga Publicitaria', value: '0% Contractual' },
-      { label: 'Portes Logísticos', value: '1,50 €/km (>50 km Hub)' },
+      { label: 'Portes Logísticos', value: '0,50 €/km (>50 km Hub)' },
     ],
     ctaText: 'Acceder al Pacto de Fundadores',
     ctaHref: '#portal-b2b',

@@ -302,7 +302,7 @@ export function SovereignAppUiKitCollection() {
                       <div className="p-4 rounded-xl bg-zinc-950 border border-white/5">
                         <div className="text-zinc-500 mb-1">Logística Exenta</div>
                         <div className="text-lg font-bold text-cyan-400">50 km Hub Méntrida</div>
-                        <div className="text-[10px] text-zinc-400 mt-1">1,50 €/km adicional</div>
+                        <div className="text-[10px] text-zinc-400 mt-1">0,50 €/km adicional</div>
                       </div>
                     </div>
                   </div>

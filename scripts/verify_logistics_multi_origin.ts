@@ -96,10 +96,10 @@ const hubQuote = calculateSovereignQuote({ format: 'solista', distanceKm: 120, s
 const networkQuote = calculateSovereignQuote({ format: 'solista', distanceKm: 120, soundRider: 'standard', franchiseKm: 0 });
 
 check('Motor: Hub 120 km => 20 km facturables', hubQuote.logistics.billableKm === 20, `billableKm=${hubQuote.logistics.billableKm}`);
-check('Motor: Hub 120 km => 30,00 € de logística', hubQuote.logistics.travelCost === 30, `travelCost=${hubQuote.logistics.travelCost}`);
+check('Motor: Hub 120 km => 10,00 € de logística', hubQuote.logistics.travelCost === 10, `travelCost=${hubQuote.logistics.travelCost}`);
 check('Motor: Red 120 km => 120 km facturables', networkQuote.logistics.billableKm === 120, `billableKm=${networkQuote.logistics.billableKm}`);
-check('Motor: Red 120 km => 180,00 € de logística', networkQuote.logistics.travelCost === 180, `travelCost=${networkQuote.logistics.travelCost}`);
-check('Motor: Hub 380,00 € vs Red 530,00 €', hubQuote.totalBudget === 380 && networkQuote.totalBudget === 530, `hub=${hubQuote.totalBudget} red=${networkQuote.totalBudget}`);
+check('Motor: Red 120 km => 60,00 € de logística', networkQuote.logistics.travelCost === 60, `travelCost=${networkQuote.logistics.travelCost}`);
+check('Motor: Hub 360,00 € vs Red 410,00 €', hubQuote.totalBudget === 360 && networkQuote.totalBudget === 410, `hub=${hubQuote.totalBudget} red=${networkQuote.totalBudget}`);
 check('Motor: depósito inmutable 100,00 € en ambos', hubQuote.depositRequired === 100 && networkQuote.depositRequired === 100, `deposito=${hubQuote.depositRequired}`);
 
 const hubSplitSum = hubQuote.split.artist80 + hubQuote.split.earOs10 + hubQuote.split.vimume10;

@@ -159,8 +159,8 @@ const COUPLE_ARTIST = [
     ...build('couple', 5, 'Logística y Clima', 41, [
         ['Provincia del Evento', 'select', { options: PROVINCIAS, weight: 2 }],
         ['Km Gratuitos Esperados', 'slider', { min: 0, max: 200, step: 10, defaultValue: 50, weight: 1 }],
-        ['Acepta Kilometraje 1,50 €/km', 'toggle', { weight: 2 }],
-        ['Acepta Alojamiento +120 €', 'toggle', { weight: 1 }],
+        ['Acepta Kilometraje 0,50 €/km', 'toggle', { weight: 2 }],
+        ['Acepta Alojamiento +80 €', 'toggle', { weight: 1 }],
         ['Exige Camerino Privado', 'toggle', { weight: 1 }],
         ['Exige Menú Caliente Staff', 'toggle', { weight: 1 }],
         ['Exige Sombra / Plan B Interior', 'toggle', { weight: 1 }],
@@ -223,8 +223,8 @@ const ARTIST_SIDE = [
     ...build('artist', 10, 'Logística y Clima (Artista)', 91, [
         ['Base Geográfica', 'select', { options: [...PROVINCIAS, 'Portugal', 'Francia', 'Internacional'], weight: 2 }],
         ['Km Gratuitos', 'slider', { min: 0, max: 200, step: 10, defaultValue: 50, weight: 1 }],
-        ['Kilometraje Adicional 1,50 €/km', 'toggle', { weight: 2 }],
-        ['Exige Alojamiento +120 €', 'toggle', { weight: 1 }],
+        ['Kilometraje Adicional 0,50 €/km', 'toggle', { weight: 2 }],
+        ['Exige Alojamiento +80 €', 'toggle', { weight: 1 }],
         ['Camerino Privado', 'select', { options: ['Imprescindible', 'Recomendable', 'No necesario'], weight: 1 }],
         ['Manutención Staff', 'select', { options: ['Imprescindible', 'Recomendable', 'No necesaria'], weight: 1 }],
         ['Plan B Clima <10 min', 'toggle', { weight: 1 }],

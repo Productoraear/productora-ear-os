@@ -202,7 +202,7 @@ export default function AlquilerPage() {
                 <span className="text-[#00e5ff]">▸</span> Rider acústico por contexto
               </li>
               <li className="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
-                <span className="text-[#00e5ff]">▸</span> Logística S-Class 1,50 €/km desde km 50
+                <span className="text-[#00e5ff]">▸</span> Logística S-Class 0,50 €/km desde km 50
               </li>
             </ul>
             <a

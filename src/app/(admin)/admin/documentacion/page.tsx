@@ -302,7 +302,7 @@ export default function DocumentacionForensePage() {
                   <span className="text-[10px] text-zinc-500">Commits dfc74d5f a 851a2f8a</span>
                 </div>
                 <p className="text-zinc-300 font-sans text-xs">
-                  Implementación del protocolo de neuroacústica 40 Hz VIMUME para residencias de la tercera edad. Introducción del Cotizador Uber con tiempos de ruta y cálculo de desplazamiento desde el Hub Central de Méntrida a 1,50 €/km.
+                  Implementación del protocolo de neuroacústica 40 Hz VIMUME para residencias de la tercera edad. Introducción del Cotizador Uber con tiempos de ruta y cálculo de desplazamiento desde el Hub Central de Méntrida a 0,50 €/km.
                 </p>
               </div>
 
@@ -535,7 +535,7 @@ export default function DocumentacionForensePage() {
               {[
                 'verify:pricing (Tarifas SSOT y suelo 350 €)',
                 'audit:ssot (Integridad hash SHA-256)',
-                'verify:logistics (1,50 €/km + 120 € hotel)',
+                'verify:logistics (0,50 €/km + 80 € hotel)',
                 'verify:budget (Resto mayor en Allocator)',
                 'verify:confianza (Coherencia de sellos)',
                 'audit:cta-matrix (100% CTAs válidos)',

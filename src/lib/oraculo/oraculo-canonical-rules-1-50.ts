@@ -453,7 +453,7 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
     title: 'Kilometraje y Dietas de Edwin Agudelo',
     directive:
-      'Aplicar los 100 km de transporte incluidos desde Méntrida en la tarifa oficial de 550,00 €; cobrar a 1,50 €/km adicional a partir del km 101.',
+      'Aplicar los 100 km de transporte incluidos desde Méntrida en la tarifa oficial de 550,00 €; cobrar a 0,50 €/km adicional a partir del km 101.',
     rationale:
       'Claridad matemática transparente en gastos de desplazamiento a cualquiera de las 52 provincias españolas.',
     invariantRef: 'ear-os-ssot.ts:SOLISTA_KM_INCLUIDOS',

@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------------
  * Objetivo: demostrar que NO existe un segundo motor de dinero.
  *   1. Invariantes SSOT (base 350 €, depósito 100 €, franquicia 100 km).
- *   2. Franquicia y hotel canónicos (0/100/150/200/201 km, 03:00 AM).
+ *   2. Franquicia y hotel canónicos (0/100/150/200/201 km, 01:00 AM).
  *   3. Paridad exacta entre terminal de pricing, Astra, Deal-Closer,
  *      centralita mariachi, radar geo-acústico y Price-Lock.
  *   4. Bloqueo estático de matemáticas paralelas en la ruta de venta.
@@ -54,7 +54,7 @@ function check(name: string, ok: boolean, detail: string): void {
 check('SSOT: tarifa base solista 350,00 €', BASE_SOLISTA === 350, `BASE_SOLISTA=${BASE_SOLISTA}`);
 check('SSOT: depósito Stripe 100,00 €', DEPOSITO_STRIPE === 100, `DEPOSITO_STRIPE=${DEPOSITO_STRIPE}`);
 check('SSOT: franquicia de 100 km', KM_EXENTOS === 100, `KM_EXENTOS=${KM_EXENTOS}`);
-check('SSOT: tarifa logística 1,50 €/km (doctrina CEO)', COSTE_KM === 1.5, `COSTE_KM=${COSTE_KM}`);
+check('SSOT: tarifa logística 0,50 €/km (sanción CEO)', COSTE_KM === 0.5, `COSTE_KM=${COSTE_KM}`);
 
 /* ── 2. Franquicia y hotel canónicos ─────────────────────────────────────── */
 const zeroKm = computeSovereignLogistics(0);
@@ -64,8 +64,8 @@ const hundredKm = computeSovereignLogistics(100);
 const oneFiftyKm = computeSovereignLogistics(150);
 const twoHundredKm = computeSovereignLogistics(200);
 const twoOhOneKm = computeSovereignLogistics(201);
-const earlyEnd = computeSovereignLogistics(10, '03:00');
-const beforeHotelHour = computeSovereignLogistics(10, '02:59');
+const earlyEnd = computeSovereignLogistics(10, '01:00');
+const beforeHotelHour = computeSovereignLogistics(10, '00:59');
 
 check('Franquicia: 40 km => desplazamiento 0 €', fortyKm.travelCost === 0, `travelCost=${fortyKm.travelCost}`);
 check('Franquicia: 50 km => desplazamiento 0 €', fiftyKm.travelCost === 0, `travelCost=${fiftyKm.travelCost}`);
@@ -75,8 +75,8 @@ check(
   `billableKm=${hundredKm.billableKm} · travelCost=${hundredKm.travelCost}`,
 );
 check(
-  'Tramo facturable: 150 km => 50 km × 1,50 € = 75 €',
-  oneFiftyKm.billableKm === 50 && oneFiftyKm.travelCost === 75,
+  'Tramo facturable: 150 km => 50 km × 0,50 € = 25 €',
+  oneFiftyKm.billableKm === 50 && oneFiftyKm.travelCost === 25,
   `billableKm=${oneFiftyKm.billableKm} · travelCost=${oneFiftyKm.travelCost}`,
 );
 check(
@@ -85,17 +85,17 @@ check(
   `requiresHotel=${twoHundredKm.requiresHotel}`,
 );
 check(
-  'Hotel: 201 km SÍ pernocta (+120 €)',
+  'Hotel: 201 km SÍ pernocta (+80 €)',
   twoOhOneKm.requiresHotel === true && twoOhOneKm.hotelSupplement === SUPLEMENTO_HOTEL,
   `hotelSupplement=${twoOhOneKm.hotelSupplement}`,
 );
 check(
-  'Hotel: fin a las 03:00 AM activa pernocta aunque sean 10 km',
+  'Hotel: fin a las 01:00 AM activa pernocta aunque sean 10 km',
   earlyEnd.requiresHotel === true && earlyEnd.travelCost === 0,
-  `endHour=${String(parseEndHour('03:00'))} · hotel=${earlyEnd.hotelSupplement}`,
+  `endHour=${String(parseEndHour('01:00'))} · hotel=${earlyEnd.hotelSupplement}`,
 );
 check(
-  'Hotel: fin a las 02:59 AM NO activa pernocta',
+  'Hotel: fin a las 00:59 AM NO activa pernocta',
   beforeHotelHour.requiresHotel === false,
   `hotel=${beforeHotelHour.hotelSupplement}`,
 );
@@ -108,7 +108,7 @@ const quote150Again = calculateSovereignQuote({ format: 'solista', distanceKm: 1
 const splitSum = quote150.split.artist80 + quote150.split.earOs10 + quote150.split.vimume10;
 
 check('Presupuesto: 350 € + 0 € logística (100 km exentos) = 350 €', quote100.totalBudget === 350, `totalBudget=${quote100.totalBudget}`);
-check('Presupuesto: 350 € + 75 € logística (150 km) = 425 €', quote150.totalBudget === 425, `totalBudget=${quote150.totalBudget}`);
+check('Presupuesto: 350 € + 25 € logística (150 km) = 375 €', quote150.totalBudget === 375, `totalBudget=${quote150.totalBudget}`);
 check('Split 80/10/10 cierra al céntimo', splitSum === quote150.totalBudget, `suma=${splitSum}`);
 check(
   'Price-Lock: hash SHA-256 determinista',
@@ -123,7 +123,7 @@ check(
 );
 check(
   'Rider Bose F1 Elite: +150 € sobre el total canónico',
-  calculateSovereignQuote({ format: 'solista', distanceKm: 150, soundRider: 'bose_f1_elite' }).totalBudget === 575,
+  calculateSovereignQuote({ format: 'solista', distanceKm: 150, soundRider: 'bose_f1_elite' }).totalBudget === 525,
   `total=${calculateSovereignQuote({ format: 'solista', distanceKm: 150, soundRider: 'bose_f1_elite' }).totalBudget}`,
 );
 
@@ -221,7 +221,7 @@ const edwinSolista = await calculateEdwinAgudeloFormatPricing({
   destination: VALENCIA_COORDS,
 });
 check(
-  'Motor Edwin: base 350 € del SSOT y tarifa 1,50 €/km (no 0,75)',
+  'Motor Edwin: base 350 € del SSOT y tarifa 0,50 €/km (no 0,75)',
   edwinSolista.baseFee === BASE_SOLISTA && Math.abs(edwinSolista.travelCost - geoExpectedTravel) <= 0.75,
   `base=${edwinSolista.baseFee} € · travelCost=${edwinSolista.travelCost} € · km facturables=${Math.max(0, edwinSolista.distanceKm - KM_EXENTOS).toFixed(2)}`,
 );
@@ -273,9 +273,9 @@ const filesToScan: readonly string[] = [
 ];
 const forbiddenRules: readonly { pattern: RegExp; label: string }[] = [
   { pattern: /\*\s*COSTE_KM/, label: 'multiplicación manual por COSTE_KM (ignora la franquicia)' },
-  { pattern: /billableKm\s*\*\s*1\.5/, label: 'tarifa legacy 1,50 €/km hardcodeada' },
-  { pattern: /distanceKm\s*\*\s*0\.35/, label: 'tarifa legacy 0,35 €/km hardcodeada' },
-  { pattern: /costPerKm\s*[:=]\s*0\.75/, label: 'tarifa legacy 0,75 €/km hardcodeada' },
+  { pattern: /billableKm\s*\*\s*1\.5/, label: 'tarifa legacy de 150 céntimos hardcodeada' },
+  { pattern: /distanceKm\s*\*\s*0\.35/, label: 'tarifa legacy de 35 céntimos hardcodeada' },
+  { pattern: /costPerKm\s*[:=]\s*0\.75/, label: 'tarifa legacy de 75 céntimos hardcodeada' },
   { pattern: /depositValue:\s*150/, label: 'depósito de 150 € no canónico (SSOT: 100 €)' },
   { pattern: /depositValue:\s*30\b/, label: 'depósito porcentual del 30% no canónico (SSOT: 100 € fijos)' },
   { pattern: /baseFee\s*=\s*(1200|550|900|1800)\b/, label: 'escalera de tarifas hardcodeada en la ruta de venta' },

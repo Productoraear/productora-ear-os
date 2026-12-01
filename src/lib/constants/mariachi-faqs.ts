@@ -6,7 +6,7 @@ export interface FaqItem {
 export const MARIACHI_FAQS: FaqItem[] = [
   {
     question: "¿Cuánto cuesta contratar un mariachi en España con EAR OS?",
-    answer: "Nuestros precios son cerrados y públicos: Solista Serenata Express desde 350 €, Cuarteto Tradicional Ranchero por 600 €, Ensamble de Gala Imperial (mínimo 6 integrantes con Edwin Agudelo) por 900 €, y Ensamble Monumental S-Class (8 músicos) por 1.300 €. A la tarifa base se añade únicamente el kilometraje real (1,50 €/km a partir del km 50 desde la sede más cercana). No existen comisiones ocultas ni sorpresas de última hora."
+    answer: "Nuestros precios son cerrados y públicos: Solista Serenata Express desde 350 €, Cuarteto Tradicional Ranchero por 600 €, Ensamble de Gala Imperial (mínimo 6 integrantes con Edwin Agudelo) por 900 €, y Ensamble Monumental S-Class (8 músicos) por 1.300 €. A la tarifa base se añade únicamente el kilometraje real (0,50 €/km a partir del km 50 desde la sede más cercana). No existen comisiones ocultas ni sorpresas de última hora."
   },
   {
     question: "¿Cómo funciona el depósito de 100 € de Stripe y por qué es 100% deducible?",
@@ -18,7 +18,7 @@ export const MARIACHI_FAQS: FaqItem[] = [
   },
   {
     question: "¿Cómo se calcula el kilometraje si mi evento es en una finca o pueblo?",
-    answer: "Aplicamos la regla SSOT de EAR OS: los primeros 50 km desde la sede o hub provincial más cercano están incluidos. A partir del kilómetro 50, se factura a 1,50 €/km ida y vuelta. Si la actuación finaliza después de las 03:00 AM o la distancia supera los 200 km, se añade un suplemento de alojamiento de 120 € para garantizar el descanso y la seguridad de los músicos en carretera."
+    answer: "Aplicamos la regla SSOT de EAR OS: los primeros 50 km desde la sede o hub provincial más cercano están incluidos. A partir del kilómetro 50, se factura a 0,50 €/km ida y vuelta. Si la actuación finaliza después de las 01:00 AM o la distancia supera los 200 km, se añade un suplemento de alojamiento de 120 € para garantizar el descanso y la seguridad de los músicos en carretera."
   },
   {
     question: "¿Cumple el mariachi con las normativas de ruido de fincas (Ley 37/2003)?",

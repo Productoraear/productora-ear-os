@@ -920,7 +920,7 @@ export default function SolistaReservationPage() {
                     onChange={(e) => setDistance(Number(e.target.value))}
                     className="w-full accent-[#258DCD]"
                   />
-                  <p className="text-[11px] text-zinc-500 font-mono">Los primeros 50 km son gratuitos. Exceso a 1,50 €/km.</p>
+                  <p className="text-[11px] text-zinc-500 font-mono">Los primeros 50 km son gratuitos. Exceso a 0,50 €/km.</p>
                 </div>
 
                 <div className="space-y-3">
@@ -933,7 +933,7 @@ export default function SolistaReservationPage() {
                     onChange={(e) => setEndTime(e.target.value)}
                     className="w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#258DCD] font-mono text-sm"
                   />
-                  <p className="text-[11px] text-zinc-500 font-mono">Finalizaciones post 03:00 AM requieren suplemento de pernoctación.</p>
+                  <p className="text-[11px] text-zinc-500 font-mono">Finalizaciones post 01:00 AM requieren suplemento de pernoctación.</p>
                 </div>
 
                 <div className="space-y-3">
@@ -1023,7 +1023,7 @@ export default function SolistaReservationPage() {
                   {acousticRider.requiresAccommodation && (
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-zinc-400">Pernoctación</span>
-                      <span className="font-mono text-amber-400">Incluida (+120 €)</span>
+                      <span className="font-mono text-amber-400">Incluida (+80 €)</span>
                     </div>
                   )}
                   <div className="pt-2 border-t border-white/10">

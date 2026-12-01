@@ -578,7 +578,7 @@ export function CorporateAgreementBookingCockpit() {
                 <span className="font-mono text-white">{basePrice.toFixed(2)} €</span>
               </div>
               <div className="flex items-center justify-between text-zinc-400">
-                <span>Logística (5 km exceso × 1,50 €/km):</span>
+                <span>Logística (5 km exceso × 0,50 €/km):</span>
                 <span className="font-mono text-white">{logisticsCost.toFixed(2)} €</span>
               </div>
               <div className="border-t border-white/10 pt-2 flex items-center justify-between font-bold text-[13px] text-white">

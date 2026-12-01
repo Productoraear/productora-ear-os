@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: 'Productora EAR',
     title: 'Contratar Mariachis en Directo en España · Productora EAR',
     description:
-      'Directorio y cotizador oficial de mariachis: 4 formatos homologados, kilometraje exacto (1,50 €/km) y bloqueo de fecha garantizado en Stripe con 100 € deducibles.',
+      'Directorio y cotizador oficial de mariachis: 4 formatos homologados, kilometraje exacto (0,50 €/km) y bloqueo de fecha garantizado en Stripe con 100 € deducibles.',
     images: [
       {
         url: 'https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg',
@@ -183,7 +183,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[11px] font-mono font-bold">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Despacho Directo por Distancia Real (1,50 €/km)</span>
+                <span>Despacho Directo por Distancia Real (0,50 €/km)</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white font-syne uppercase">
                 ¿Por qué cotizar con la plataforma oficial de <span className="text-[#ecb613]">Mariachis EAR OS</span>?
@@ -290,7 +290,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
               Cobertura en Toda España
             </h2>
             <p className="text-xs text-slate-400 font-light">
-              Calculamos el kilometraje real desde el punto de partida hasta tu evento: 1,50 €/km a partir del km 50.
+              Calculamos el kilometraje real desde el punto de partida hasta tu evento: 0,50 €/km a partir del km 50.
             </p>
           </div>
 

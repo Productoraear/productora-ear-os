@@ -212,7 +212,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
   const provinceData = PROVINCIAS_52_GRAPH[safeProvince] || PROVINCIAS_52_GRAPH['madrid'];
   const distanceKm = provinceData?.distanceFromHubKm || 60;
   
-  // Cálculo logístico S-Class (SSOT: 1,50 €/km desde km 50 + Hotel si > 200km)
+  // Cálculo logístico S-Class (SSOT: 0,50 €/km desde km 50 + Hotel si > 200km)
   const billableKm = Math.max(0, distanceKm - 50);
   const kmFee = Math.round(billableKm * 1.5);
   const requiresHotel = distanceKm > 200;
@@ -305,7 +305,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
     },
     {
       q: `¿Cómo se calcula la logística desde el Hub Central en Méntrida (Toledo)?`,
-      a: `La logística está completamente estandarizada: 1,50 €/km a partir del km 50. Para distancias superiores a 200 km o actuaciones que finalizan después de las 3:00 AM, se aplica un suplemento fijo de hotel de 120 € para garantizar la seguridad del equipo.`
+      a: `La logística está completamente estandarizada: 0,50 €/km a partir del km 50. Para distancias superiores a 200 km o actuaciones que finalizan después de las 1:00 AM, se aplica un suplemento fijo de hotel de 120 € para garantizar la seguridad del equipo.`
     },
     {
       q: `¿Qué ventaja fiscal tiene el 10% aportado a VIMUME?`,

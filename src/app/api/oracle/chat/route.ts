@@ -52,7 +52,7 @@ const ORACLE_SYSTEM_PROMPT = `Eres el ORÁCULO EJECUTIVO S-CLASS de Productora E
 
 REGLAS DE NEGOCIO INMUTABLES (ZONA CERO SSOT):
 - Tarifa Base Solista (Edwin Agudelo): ${TARIFA_BASE_SOLISTA_EUR.toFixed(2)} € (suelo innegociable, incluye Bose F1/S1 Pro y microfonía Shure Beta 87A).
-- Logística: ${LOGISTICA_EUR_PER_KM.toFixed(2)} €/km desde Hub Méntrida a partir del km ${LOGISTICA_KM_EXENTOS} (+${SUPLEMENTO_HOTEL_EUR} € hotel si fin >= 03:00 AM o distancia > 200 km).
+- Logística: ${LOGISTICA_EUR_PER_KM.toFixed(2)} €/km desde Hub Méntrida a partir del km ${LOGISTICA_KM_EXENTOS} (+${SUPLEMENTO_HOTEL_EUR} € hotel si fin >= 01:00 AM o distancia > 200 km).
 - Split Soberano: ${Math.round(SPLIT_SOBERANO.artista * 100)}% Artista / ${Math.round(SPLIT_SOBERANO.earOs * 100)}% EAR OS / ${Math.round(SPLIT_SOBERANO.vimume * 100)}% VIMUME Impacto Social.
 - Cierre y Garantía: Depósito ${DEPOSITO_STRIPE_EUR.toFixed(2)} € Stripe Price-Lock SHA-256 (100% deducible del total, bloqueo atómico en calendario).
 - Acústica Ley 37/2003: < ${LIMITE_SPL_DB} dB SPL salud pública / 65-75 dBA VIMUME 40 Hz / ${WATTS_PER_PAX} W/pax.
@@ -83,7 +83,7 @@ function buildDeterministicExecutiveReply(query: string): string {
       '1. **5 Slots Obligatorios antes de Cotizar (1 pregunta por turno, memoria sin amnesia):**',
       '   • **Tipo de evento** (boda, gala corporativa, festejo municipal B2G, sesión VIMUME).',
       '   • **Fecha solicitada** (para verificar bloqueo en calendario con depósito Stripe de 100,00 €).',
-      '   • **Localidad exacta / Provincia** (para calcular kilometraje real desde Hub Méntrida: 50 km exentos + 1,50 €/km).',
+      '   • **Localidad exacta / Provincia** (para calcular kilometraje real desde Hub Méntrida: 50 km exentos + 0,50 €/km).',
       '   • **Aforo / Número de invitados** (para calibrar presión acústica a 12 W/pax y < 75 dB SPL).',
       '   • **Presupuesto orientativo / Formato deseado** (Solista 350,00 €, Mariachi, Menús Otzarreta 100–185 € o DJ).',
       '2. **Doctrina Cero Trabajo Gratis (Identidad Protegida):** Nunca entregues el nombre comercial ni teléfono de un proveedor no reclamado (`DIRECTORY_UNCLAIMED`). Muestra su encaje técnico como `Proveedor Homologado S-Class #CÓDIGO` y exige desbloqueo de 1,00 € deducible o fianza de 100,00 €.',
@@ -133,7 +133,7 @@ function buildDeterministicExecutiveReply(query: string): string {
     '👑 **Copiloto Ejecutivo EAR OS S-Class Activo:**',
     `Recibida tu consulta: *"${query}"*`,
     '',
-    '• **Finanzas & SSOT:** Tarifa Solista 350,00 € · Logística 1,50 €/km (>50 km) · Depósito 100,00 € deducible · Split 80/10/10 · Techo B2G 14.250,00 €.',
+    '• **Finanzas & SSOT:** Tarifa Solista 350,00 € · Logística 0,50 €/km (>50 km) · Depósito 100,00 € deducible · Split 80/10/10 · Techo B2G 14.250,00 €.',
     '• **Control Total de Prompts:** Abre `/admin/compiler` para editar libremente cada palabra, bloque o archivo antes de inyectar a `tasks_queue.json`.',
     '• **Radar & Telegram:** Abre `/admin` (pestaña Radar) para disparar el escaneo BOE/TED/Google News y enviar alertas a Telegram en 1 clic.',
     '• ¿Quieres que calculemos un presupuesto por kilómetros/aforo, preparemos un pliego B2G Art. 118 o editemos una orden para la cola?',

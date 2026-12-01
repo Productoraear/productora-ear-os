@@ -52,7 +52,7 @@ export default function UberStyleBookingDispatcher() {
 
   const calculateLogistics = (km: number, hotel: boolean) => {
     const extraKm = Math.max(0, km - LOGISTICA_KM_EXENTOS);
-    const kmCost = extraKm * LOGISTICA_EUR_PER_KM; // 1.50 €/km
+    const kmCost = extraKm * LOGISTICA_EUR_PER_KM; // 0.50 €/km
     const hotelCost = hotel ? SUPLEMENTO_HOTEL_EUR : 0; // 120 €
     return { kmCost, hotelCost, totalLogistics: kmCost + hotelCost };
   };
@@ -126,7 +126,7 @@ export default function UberStyleBookingDispatcher() {
             Mando de Asignación de Artistas, Portes y Rutas
           </h2>
           <p className="text-xs text-zinc-400 max-w-2xl">
-            Despacho en tiempo real estilo Uber/Airbnb: cálculo automático de logística desde Hub Méntrida (1,50 €/km a partir del km 50 + 120 € hotel si &gt; 200 km), supervisión acústica dBA y cerrojo ACID de fechas.
+            Despacho en tiempo real estilo Uber/Airbnb: cálculo automático de logística desde Hub Méntrida (0,50 €/km a partir del km 50 + 80 € hotel si &gt; 200 km), supervisión acústica dBA y cerrojo ACID de fechas.
           </p>
         </div>
 
@@ -264,7 +264,7 @@ export default function UberStyleBookingDispatcher() {
                   <span className="text-white">{Math.max(0, (selectedItem.distanceKmFromMentrida ?? 0) - LOGISTICA_KM_EXENTOS)} km</span>
                 </div>
                 <div className="flex justify-between text-zinc-400">
-                  <span>Porte Logístico (1,50€/km):</span>
+                  <span>Porte Logístico (0,50€/km):</span>
                   <span className="text-cyan-400">
                     {calculateLogistics(selectedItem.distanceKmFromMentrida ?? 0, selectedItem.hotelRequired).kmCost.toFixed(2)} €
                   </span>

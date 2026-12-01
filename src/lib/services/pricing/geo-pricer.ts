@@ -152,7 +152,7 @@ export interface EdwinPricingInput {
   isSolistaPremium?: boolean;
   musiciansCount?: number; // Mínimo 5 si es grupo
   occasion?: OccasionType | string;
-  /** Override explícito; por defecto la tarifa del SSOT (1,50 €/km). */
+  /** Override explícito; por defecto la tarifa del SSOT (0,50 €/km). */
   costPerKm?: number;
   /** Override explícito; por defecto la franquicia del SSOT (100 km). */
   franchiseKm?: number;
@@ -181,7 +181,7 @@ export interface EdwinFormatPricingResult extends GeoPricingResult {
  *   Privadas, Día de la Madre/Padre y San Valentín.
  * - Formato Grupo: mínimo `GRUPO_MIN_MUSICOS` (5) músicos obligatorio
  *   (350 € + suplemento de quinteto = 750 €, +100 € por músico adicional).
- * - Distancia: `LOGISTICA_EUR_PER_KM` (1,50 €/km) con franquicia de
+ * - Distancia: `LOGISTICA_EUR_PER_KM` (0,50 €/km) con franquicia de
  *   `LOGISTICA_KM_EXENTOS` (100 km) desde el Hub Méntrida.
  * - Depósito: Price-Lock inmutable de `DEPOSITO_STRIPE_EUR` (100 €), deducible.
  */

@@ -476,7 +476,7 @@ export const BANCO_PRECIOS_EAR: PartidaCatalogo[] = [
     capitulo: 'Logística',
     nombre: 'Kilometraje Operativo (a partir de 50 km desde Méntrida)',
     unidad: 'km',
-    precioCéntimos: 150, // 1,50 € por km (Regla inmutable)
+    precioCéntimos: 50, // 0,50 € por km (Regla inmutable)
     descripcion: 'Desplazamiento técnico y de flota de transporte para montaje y desmontaje',
     margenObjetivoPct: 20,
     proveedorVerificado: true,
@@ -488,7 +488,7 @@ export const BANCO_PRECIOS_EAR: PartidaCatalogo[] = [
     capitulo: 'Logística',
     nombre: 'Suplemento Alojamiento Técnico / Artístico',
     unidad: 'ud',
-    precioCéntimos: 12000, // 120,00 € (Regla inmutable si fin >= 3:00 AM o >200 km)
+    precioCéntimos: 8000, // 80,00 € (Regla inmutable si fin >= 1:00 AM o >200 km)
     descripcion: 'Alojamiento en hotel para equipo técnico cuando la operativa finaliza de madrugada o a larga distancia',
     margenObjetivoPct: 0,
     proveedorVerificado: true,

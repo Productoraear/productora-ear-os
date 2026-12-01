@@ -46,7 +46,7 @@ export default function MariachiDispatchConsole() {
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState<boolean>(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
 
-  const [endHour, setEndHour] = useState<number>(2); // 2:00 AM (sin hotel) vs 3:00 AM (con hotel)
+  const [endHour, setEndHour] = useState<number>(2); // 2:00 AM (sin hotel) vs 1:00 AM (con hotel)
   const [selectedHubId, setSelectedHubId] = useState<string>('madrid-eliptica');
   const [autoNearestHub, setAutoNearestHub] = useState<boolean>(true);
   const [selectedSongs, setSelectedSongs] = useState<string[]>(['1', '2', '3', '4', '5']);
@@ -242,7 +242,7 @@ export default function MariachiDispatchConsole() {
               2. Ubicación del Evento y Horario
             </h3>
             <p className="text-xs text-white/50">
-              Cálculo de 1,50 €/km desde la sede más cercana (a partir del km 50) + suplemento nocturno
+              Cálculo de 0,50 €/km desde la sede más cercana (a partir del km 50) + suplemento nocturno
             </p>
           </div>
 
@@ -396,7 +396,7 @@ export default function MariachiDispatchConsole() {
                 Hora Estimada de Finalización
               </span>
               <span className="font-mono text-[#ecb613] font-bold">
-                {endHour.toString().padStart(2, '0')}:00 {endHour >= 3 ? '(+120 € Hotel Nocturno)' : '(Sin recargo hotel)'}
+                {endHour.toString().padStart(2, '0')}:00 {endHour >= 3 ? '(+80 € Hotel Nocturno)' : '(Sin recargo hotel)'}
               </span>
             </div>
             <input
@@ -456,7 +456,7 @@ export default function MariachiDispatchConsole() {
               {quote.logistics.requiresLodging && (
                 <div className="flex justify-between text-rose-400 font-bold">
                   <span>Suplemento Hotel Nocturno:</span>
-                  <span>+120 €</span>
+                  <span>+80 €</span>
                 </div>
               )}
               <div className="flex justify-between text-white/70 pt-2 border-t border-white/5">

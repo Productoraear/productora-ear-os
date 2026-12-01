@@ -230,8 +230,8 @@ export function composeIntentLanding(input: ComposeLandingInput): ComposedIntent
   const t4S1_B = [`atiende recepciones de hasta 80 comensales, o incorpora refuerzo (+${SUPLEMENTO_RIDER_ELITE} €) para 150-250 invitados en ${c}. `, `formato estándar para grupos medios o suplemento de gran aforo (+${SUPLEMENTO_RIDER_ELITE} €) en salones de ${t}. `, `configuración compacta para recepciones íntimas o refuerzo élite (+${SUPLEMENTO_RIDER_ELITE} €) en ${p}. `, `responde desde eventos familiares de 50 asistentes en ${t} hasta salones concurridos (+${SUPLEMENTO_RIDER_ELITE} € en ${c}). `];
   const t4S1 = `${subPick(t4S1_A, key, 't4s1_a')} ${subPick(t4S1_B, key, 't4s1_b')}`;
 
-  const t4S2_A = [`Las celebraciones de ${s} que concluyan antes de las 03:00 AM`, `Si la jornada festiva en ${c} finaliza dentro del horario habitual previo a las 03:00 AM,`, `No se computa suplemento de madrugada en ${t}`, `La tarifa pactada en ${p}`];
-  const t4S2_B = [`no devengan recargo por nocturnidad en ${t}. `, `el importe presupuestado en ${t} se mantiene intacto. `, `siempre que el servicio de ${s} concluya antes de las 03:00 AM en ${p}. `, `se respeta íntegramente si la actuación culmina antes de las 03:00 AM en ${t}. `];
+  const t4S2_A = [`Las celebraciones de ${s} que concluyan antes de las 01:00 AM`, `Si la jornada festiva en ${c} finaliza dentro del horario habitual previo a las 01:00 AM,`, `No se computa suplemento de madrugada en ${t}`, `La tarifa pactada en ${p}`];
+  const t4S2_B = [`no devengan recargo por nocturnidad en ${t}. `, `el importe presupuestado en ${t} se mantiene intacto. `, `siempre que el servicio de ${s} concluya antes de las 01:00 AM en ${p}. `, `se respeta íntegramente si la actuación culmina antes de las 01:00 AM en ${t}. `];
   const t4S2 = `${subPick(t4S2_A, key, 't4s2_a')} ${subPick(t4S2_B, key, 't4s2_b')}`;
 
   const t4S3_A = [`El saldo pendiente de ${remainingBalanceEur} €`, `Los ${remainingBalanceEur} € remanentes`, `La cantidad final de ${remainingBalanceEur} €`, `Usted liquida los ${remainingBalanceEur} € restantes`];

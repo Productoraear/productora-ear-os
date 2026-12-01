@@ -10,7 +10,7 @@ import type { MariachiFormatId } from '@/lib/mariachi/mariachiDispatchCore';
  *
  * DOCTRINA DEL DATO VERIFICADO (CERO FACHADAS):
  *  - Los precios NUNCA se hardcodean aquí: provienen del SSOT canónico vía
- *    `MARIACHI_FORMATS` (tarifa base 350 €, depósito 100 €, logística 1,50 €/km).
+ *    `MARIACHI_FORMATS` (tarifa base 350 €, depósito 100 €, logística 0,50 €/km).
  *  - Cero cifras inventadas (sin "350+ eventos", sin ratings, sin % mágicos).
  *  - Cero `any` implícito: tipado estricto y exhaustivo.
  *  - Cada landing hereda el mismo motor real de reserva (Stripe + Price-Lock

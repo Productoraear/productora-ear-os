@@ -6,7 +6,7 @@
  *  · Tarifa estándar mínima oficial: 550,00 € con 100 km incluidos.
  *  · Suelo inviolable: 350,00 € (Pack Solista Premium), solo vía cupón válido.
  *  · Reserva de bloqueo de fecha: 50% del total presupuestado.
- *  · Km adicional por encima de los 100 incluidos: 1,50 €/km (SSOT).
+ *  · Km adicional por encima de los 100 incluidos: 0,50 €/km (SSOT).
  *
  * Este módulo es PURO e ISOMORFO (sin `fs`, sin `node:*`): puede importarse
  * desde componentes `'use client'` y desde Server Actions / Route Handlers.
@@ -86,7 +86,7 @@ export interface AfiliadoCupon {
 export interface SolistaQuoteInput {
   /** Kilómetros del desplazamiento (Hub Méntrida → destino). */
   readonly distanciaKm: number;
-  /** Hora de fin en formato 24h (>= 3 activa el suplemento hotelero). */
+  /** Hora de fin en formato 24h (>= 1 activa el suplemento hotelero). */
   readonly horaFin?: number;
   /** Código de afiliado introducido por el cliente (opcional). */
   readonly cupon?: string | null;

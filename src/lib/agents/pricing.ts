@@ -36,7 +36,7 @@ export interface QuoteBreakdown {
 
 /**
  * Presupuesto del Solista desde el Hub Méntrida (solo Edwin Agudelo).
- * Hotel si distancia > 200 km o si el show termina de madrugada (>= 3:00 y < 12:00).
+ * Hotel si distancia > 200 km o si el show termina de madrugada (>= 1:00 y < 12:00).
  * Supuesto: `endHour` es la hora de fin en formato 0-23; las horas >= 12 se consideran tarde/noche, no madrugada.
  */
 export function computeSoloQuote(distanceKm: number, endHour: number): QuoteBreakdown {

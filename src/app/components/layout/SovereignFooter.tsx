@@ -278,8 +278,8 @@ function SovereignFooterContent() {
               </div>
 
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-[10px] text-zinc-300 space-y-0.5">
-                <p><span className="text-white font-bold">Logística S-Class:</span> 1,50 €/km (&gt; 50 km)</p>
-                <p><span className="text-white font-bold">Suplemento Hotel:</span> +120 € (&gt; 200 km / fin &ge; 03:00)</p>
+                <p><span className="text-white font-bold">Logística S-Class:</span> 0,50 €/km (&gt; 50 km)</p>
+                <p><span className="text-white font-bold">Suplemento Hotel:</span> +80 € (&gt; 200 km / fin &ge; 01:00)</p>
                 <p><span className="text-white font-bold">Disponibilidad:</span> Soporte 24/7 en producción</p>
               </div>
             </div>

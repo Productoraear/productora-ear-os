@@ -6,8 +6,8 @@
  *
  * REGLAS DE NEGOCIO INMUTABLES (SSOT S-CLASS — reflejadas, no duplicadas):
  * - Tarifa Base Solista (Edwin Agudelo): 350,00 €.
- * - Logística: 1,50 €/km desde Méntrida a partir del km 50.
- * - Suplemento hotelero: +120,00 € si hora de fin >= 03:00 AM o distancia > 200 km.
+ * - Logística: 0,50 €/km desde Méntrida a partir del km 50.
+ * - Suplemento hotelero: +120,00 € si hora de fin >= 01:00 AM o distancia > 200 km.
  * - Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME.
  * - Cierre: Depósito de 100,00 € en Stripe (Price-Lock SHA-256 válido 24h-72h).
  * - Rider Acústico: 12 W/pax (Bose F1 812 / S1 Pro, Shure Beta 87A).
@@ -28,7 +28,7 @@ export const ACG_SSOT = {
   KM_EXENTO: 50,
   SUPLEMENTO_HOTELERO_EUR: 120,
   HOTEL_KM_UMBRAL: 200,
-  HORA_LIMITE_NOCTURNA: 3, // 03:00 AM
+  HORA_LIMITE_NOCTURNA: 3, // 01:00 AM
   DEPOSITO_STRIPE_EUR: 100,
   SPLIT: { artista: 0.8, earOs: 0.1, vimume: 0.1 },
   WATTS_PER_PAX: 12,
@@ -303,7 +303,7 @@ export function acgReducer(state: AcgState, action: AcgAction): AcgState {
 }
 
 /* ------------------------------------------------------------------ */
-/* Cálculo logístico SSOT (1,50 €/km desde km 50 + hotel 120 €)        */
+/* Cálculo logístico SSOT (0,50 €/km desde km 50 + hotel 120 €)        */
 /* ------------------------------------------------------------------ */
 
 export interface LogisticsBreakdown {

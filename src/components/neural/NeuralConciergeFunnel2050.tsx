@@ -145,7 +145,7 @@ export default function NeuralConciergeFunnel2050() {
     return PROVINCES[selectedProvinceIndex] || PROVINCES[0];
   }, [selectedProvinceIndex]);
 
-  // Logística SSOT: 1.50 €/km a partir del km 50
+  // Logística SSOT: 0.50 €/km a partir del km 50
   const logisticCostEur = useMemo(() => {
     if (activeProvince.distanceKm <= 50) return 0;
     return Math.round((activeProvince.distanceKm - 50) * 1.5);

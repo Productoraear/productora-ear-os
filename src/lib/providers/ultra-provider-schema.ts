@@ -52,7 +52,7 @@ export interface ProviderLocationAndLogistics {
   coordenadasGPS?: { lat: number; lng: number };
   radioKmGratuitos: number; // Km incluidos desde su sede antes de aplicar portes
   precioKmExtraCentimos: number; // Coste en céntimos por km adicional
-  suplementoNocturnoCentimos: number; // Si la actuación termina pasadas las 03:00 AM
+  suplementoNocturnoCentimos: number; // Si la actuación termina pasadas las 01:00 AM
   exigeAlojamientoKm: number; // Distancia en km a partir de la cual exige hotel (ej. 200 km)
 }
 

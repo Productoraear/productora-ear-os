@@ -226,7 +226,7 @@ export function generateCertifiedSClassProfile(
       {
         question: "¿Cuál es el punto de partida para el cálculo de kilometraje?",
         answer:
-          "Sede logística Méntrida (Toledo). Los primeros 50 km están exentos; posteriormente aplica la tarifa canónica de 1,50 €/km.",
+          "Sede logística Méntrida (Toledo). Los primeros 50 km están exentos; posteriormente aplica la tarifa canónica de 0,50 €/km.",
       },
     ],
   };

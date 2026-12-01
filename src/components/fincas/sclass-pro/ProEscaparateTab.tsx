@@ -87,7 +87,7 @@ export function ProEscaparateTab() {
       },
       {
         q: "¿Cuál es el punto de partida para el kilometraje?",
-        a: "Sede logística Méntrida (Toledo). Los primeros 50 km están exentos; posteriormente aplica la tarifa canónica de 1,50 €/km.",
+        a: "Sede logística Méntrida (Toledo). Los primeros 50 km están exentos; posteriormente aplica la tarifa canónica de 0,50 €/km.",
       },
     ],
   });
@@ -437,7 +437,7 @@ export function ProEscaparateTab() {
                     className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
                   />
                   <p className="text-[10px] text-zinc-400 font-mono">
-                    Punto de partida canónico: Méntrida, Toledo (primeros 50 km exentos; 1,50 €/km posterior).
+                    Punto de partida canónico: Méntrida, Toledo (primeros 50 km exentos; 0,50 €/km posterior).
                   </p>
                 </div>
               </div>
@@ -530,7 +530,7 @@ export function ProEscaparateTab() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-zinc-400">Suplemento Alojamiento (&gt; 200 km o fin &ge; 3:00 AM)</label>
+                  <label className="text-xs font-mono text-zinc-400">Suplemento Alojamiento (&gt; 200 km o fin &ge; 1:00 AM)</label>
                   <div className="relative">
                     <input
                       type="number"

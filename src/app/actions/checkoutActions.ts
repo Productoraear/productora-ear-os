@@ -121,7 +121,7 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
   let isAuthorized = false;
   let artistName = "";
   let baseFee: number = ROSTER_BASE_FEE_EUR; // Roster externo (no canonizado en SSOT)
-  let costPerKm: number = COSTE_KM; // SSOT logístico (1,50 €/km)
+  let costPerKm: number = COSTE_KM; // SSOT logístico (0,50 €/km)
 
   /**
    * Sujeto que despacha. Se rellena SOLO desde el perfil resuelto en servidor:
@@ -149,7 +149,7 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
 
     // FORENSIC STRIPE REVENUE SEAL: Edwin Agudelo Pricing Engine
     if (artist.slug === "edwin-agudelo" || artistName.toLowerCase().includes("edwin agudelo")) {
-      // Tarifa base y logística derivadas 1:1 del SSOT sellado (1,50 €/km).
+      // Tarifa base y logística derivadas 1:1 del SSOT sellado (0,50 €/km).
       // La franquicia (50 km) NO se fija aquí: la decide `resolveLogisticsOrigin`.
       costPerKm = COSTE_KM;
       baseFee = basePriceForFormat(sovereignFormat);
@@ -230,7 +230,7 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
     origin: originForPricing,
     destination,
     baseFee,
-    costPerKm, // SSOT: 1,50 €/km (nunca una tarifa duplicada)
+    costPerKm, // SSOT: 0,50 €/km (nunca una tarifa duplicada)
     franchiseKm, // Hub Méntrida: 50 km · Red Nacional: 0 km (sin herencia)
     depositMode: "fixed",
     depositValue: DEPOSITO_STRIPE, // Price-Lock inmutable (100 €), deducible del total

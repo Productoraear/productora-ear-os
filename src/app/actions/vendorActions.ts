@@ -115,14 +115,14 @@ const vendorInboxStore = new Map<string, VendorInboxItem[]>();
 /**
  * CÁLCULO LOGÍSTICO SSOT EDWIN AGUDELO
  * Tarifa Base: `TARIFA_BASE_SOLISTA_EUR` (350 €).
- * Logística: `LOGISTICA_EUR_PER_KM` (1,50 €/km) a partir del km 50 desde el Hub
- * Méntrida + 120 € de hotel si fin >= 3:00 AM o distancia > 200 km.
+ * Logística: `LOGISTICA_EUR_PER_KM` (0,50 €/km) a partir del km 50 desde el Hub
+ * Méntrida + 80 € de hotel si fin >= 1:00 AM o distancia > 200 km.
  * Toda la cifra nace de `computeSovereignLogistics()`: aquí no se multiplica
  * ningún kilómetro a mano ni se duplica el split.
  */
 export async function calculateEdwinAgudeloQuoteAction(params: {
   distanceKm: number;
-  endTimeHour?: number; // ej. 3 para 3:00 AM
+  endTimeHour?: number; // ej. 3 para 1:00 AM
   isManualOverride?: boolean;
   manualLogisticsFee?: number;
 }) {

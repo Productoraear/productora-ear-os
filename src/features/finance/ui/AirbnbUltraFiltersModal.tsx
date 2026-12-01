@@ -420,7 +420,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                       className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
                     >
                       <option value="rc-estandar-1m">Póliza RC 1.000.000 € (Incluida en todos los eventos)</option>
-                      <option value="rc-ampliada-2m">Póliza RC Ampliada 2.000.000 € (+120 €)</option>
+                      <option value="rc-ampliada-2m">Póliza RC Ampliada 2.000.000 € (+80 €)</option>
                       <option value="plan-prl-requerido">Plan de Prevención de Riesgos (PRL) y Coordinación</option>
                     </select>
                   </div>

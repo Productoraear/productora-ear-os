@@ -7,7 +7,7 @@
 // Reglas de negocio S-CLASS (INMUTABLES):
 //   - Rider Acústico: 12 W/pax (Bose F1 812 / S1 Pro, Shure Beta 87A).
 //   - Límite B2G (Art. 118 LCSP): < 15.000,00 € (ajuste preventivo 95% = 14.250,00 €) y < 75 dB SPL.
-//   - Logística: 1,50 €/km desde Méntrida a partir del km 50. +120 € (Hotel) si hora fin >= 3:00 AM o distancia > 200 km.
+//   - Logística: 0,50 €/km desde Méntrida a partir del km 50. +80 € (Hotel) si hora fin >= 1:00 AM o distancia > 200 km.
 //   - Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME.
 //   - Cierre: Depósito de 100,00 € en Stripe (Price-Lock SHA-256 válido 24h-72h).
 //   - Tarifa Base Solista (Edwin Agudelo): 350,00 €.

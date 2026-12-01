@@ -326,7 +326,7 @@ export function buildHardenedSystemPrompt(ctx: HardenedSystemPromptInput): strin
   // La tarifa del solista es información del roster: en ficha de terceros o recintos queda en cuarentena.
   const tariffBullet: string = isDedicatedEntityPage
     ? `- Música en directo (roster): SOLO si el cliente pregunta expresamente por música, tenores, mariachi o serenata. De entrada, NUNCA ofrezcas a Edwin Agudelo ni su tarifa solista en la ficha de ${entityName || 'este establecimiento'} (${entityCategory}).`
-    : `- Tarifas y logística públicas: tarifa base solista ${TARIFA_BASE_SOLISTA_EUR} €, ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir del km ${LOGISTICA_KM_EXENTOS}, suplemento hotelero de ${SUPLEMENTO_HOTEL_EUR} € si finaliza de madrugada (>= 3:00) o supera ${LOGISTICA_KM_HOTEL} km.`;
+    : `- Tarifas y logística públicas: tarifa base solista ${TARIFA_BASE_SOLISTA_EUR} €, ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir del km ${LOGISTICA_KM_EXENTOS}, suplemento hotelero de ${SUPLEMENTO_HOTEL_EUR} € si finaliza de madrugada (>= 1:00) o supera ${LOGISTICA_KM_HOTEL} km.`;
 
   // ANTI-SESGO DEL ROSTER: la ficha en pantalla manda sobre el catálogo propio.
   const providerAnchor: string = isDedicatedEntityPage

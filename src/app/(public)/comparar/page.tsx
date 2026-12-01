@@ -45,7 +45,7 @@ const comparisonItems = [
     feature: 'Cálculo de Desplazamiento',
     traditional: 'Costes de transporte arbitrarios o inflados por provincia',
     earOs:
-      '1,50 €/km exactos desde Méntrida a partir del km 50 (+120 € hotel si fin >= 3:00 AM o > 200 km)',
+      '0,50 €/km exactos desde Méntrida a partir del km 50 (+80 € hotel si fin >= 1:00 AM o > 200 km)',
     highlight: true,
   },
   {

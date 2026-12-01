@@ -455,7 +455,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                 </button>
               </div>
               <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-                <strong>En lenguaje claro:</strong> Estás en <strong>{pageTitle}</strong> ({pageSubtitle}). Aquí controlas la operación sin depender de programadores. Recuerda la regla de oro del sistema: el <strong>Hub Méntrida (350 € base + 1,50 €/km &gt; 50 km)</strong> aplica exclusivamente a <strong>Edwin Agudelo</strong>; todos los demás proveedores calculan tarifas y distancias desde su propia sede registrada con <strong>Match Bilateral de Expectativas</strong>.
+                <strong>En lenguaje claro:</strong> Estás en <strong>{pageTitle}</strong> ({pageSubtitle}). Aquí controlas la operación sin depender de programadores. Recuerda la regla de oro del sistema: el <strong>Hub Méntrida (350 € base + 0,50 €/km &gt; 50 km)</strong> aplica exclusivamente a <strong>Edwin Agudelo</strong>; todos los demás proveedores calculan tarifas y distancias desde su propia sede registrada con <strong>Match Bilateral de Expectativas</strong>.
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <Link

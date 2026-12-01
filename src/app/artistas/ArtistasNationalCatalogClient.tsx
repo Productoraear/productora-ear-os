@@ -797,7 +797,7 @@ export default function ArtistasNationalCatalogClient() {
                     Cotizador & Despacho Inmediato de <span className="text-[#ecb613]">Mariachis en Directo</span>
                   </h3>
                   <p className="text-xs text-slate-300 font-light max-w-2xl leading-relaxed">
-                    Calcula el kilometraje real (1,50 €/km), elige entre los 4 formatos homologados (Solista 350€, Cuarteto 600€, Gran Ensamble 900€, Gala Imperial 1.300€), configura repertorio charro a la carta y bloquea tu fecha con 100 € deducibles en Stripe.
+                    Calcula el kilometraje real (0,50 €/km), elige entre los 4 formatos homologados (Solista 350€, Cuarteto 600€, Gran Ensamble 900€, Gala Imperial 1.300€), configura repertorio charro a la carta y bloquea tu fecha con 100 € deducibles en Stripe.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 shrink-0 font-mono text-xs">
@@ -1125,7 +1125,7 @@ function ArtistDetailModal({ artist, onClose }: { artist: RealArtist; onClose: (
           <div className="mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl bg-gradient-to-r from-[#0c0a06] via-[#07070b] to-[#12080a] border border-[#ecb613]/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div className="text-xs font-mono">
               <span className="text-[#ecb613] font-bold block">🎺 Agrupación Homologada · Red Nacional de Mariachis EAR OS</span>
-              <span className="text-slate-400 text-[11px]">Calcula el desplazamiento exacto por km (1,50 €/km), 4 packs oficiales y reserva con 100 € deducibles.</span>
+              <span className="text-slate-400 text-[11px]">Calcula el desplazamiento exacto por km (0,50 €/km), 4 packs oficiales y reserva con 100 € deducibles.</span>
             </div>
             <a
               href={`/mariachis?artista=${encodeURIComponent(artist.name)}&provincia=${encodeURIComponent(artist.province)}`}

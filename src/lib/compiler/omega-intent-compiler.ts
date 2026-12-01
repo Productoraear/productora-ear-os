@@ -271,7 +271,7 @@ function resolveSemanticFiles(cleanInput: string): SemanticResolution {
         'src/components/widgets/BookingCalculator.tsx'
       ],
       macro:
-        'COTIZADOR S-CLASS: Fijar Tarifa Base Solista (350€), logística Méntrida 1.50€/km >50km (+120€ hotel si fin >= 3am o distancia > 200km) y pasarela Stripe con Price-Lock de 100€.',
+        'COTIZADOR S-CLASS: Fijar Tarifa Base Solista (350€), logística Méntrida 0.50€/km >50km (+80€ hotel si fin >= 1am o distancia > 200km) y pasarela Stripe con Price-Lock de 100€.',
       validation: 'npx tsc --noEmit -> Exit Code 0'
     };
   }
@@ -330,7 +330,7 @@ function resolveSemanticFiles(cleanInput: string): SemanticResolution {
         'src/lib/geo/mentrida-distance.ts'
       ],
       macro:
-        'LOGÍSTICA MÉNTRIDA KM 0: Cálculo geodésico de portes (1.50€/km tras km 50). Telemetría de vehículos Mercedes Vito y equipos acústicos Bose.',
+        'LOGÍSTICA MÉNTRIDA KM 0: Cálculo geodésico de portes (0.50€/km tras km 50). Telemetría de vehículos Mercedes Vito y equipos acústicos Bose.',
       validation: 'npx tsc --noEmit -> Exit Code 0'
     };
   }

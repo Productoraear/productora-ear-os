@@ -29,14 +29,14 @@ console.log('🧪 Iniciando verificación de Artista 360 Sovereign Contract...\n
 // 1. Suelo inmutable Edwin Agudelo
 const solistaQuote = calculateArtistQuote({
   format: 'SOLISTA',
-  distanceKm: 40, // Dentro de los 50 km exentos
-  endHour24: 1, // Antes de las 3:00 AM
+  distanceKm: 40, // Dentro de los 100 km exentos
+  endHour24: 0, // Antes de las 1:00 AM
   customBaseCacheEur: 200, // Intento de devaluación por debajo de 350 €
 });
 
 assert(solistaQuote.baseCacheEur === 350, 'El caché base debe mantenerse en el suelo de 350 €');
-assert(solistaQuote.logisticsTotalEur === 0, 'Km dentro de los 50 km exentos no generan cargo logístico');
-assert(solistaQuote.hotelSupplementEur === 0, 'No requiere hotel si fin < 3:00 y distancia <= 200 km');
+assert(solistaQuote.logisticsTotalEur === 0, 'Km dentro de los 100 km exentos no generan cargo logístico');
+assert(solistaQuote.hotelSupplementEur === 0, 'No requiere hotel si fin < 1:00 y distancia <= 200 km');
 assert(solistaQuote.totalEventEur === 350, 'Total evento solista base debe ser 350 €');
 assert(solistaQuote.pendingFinalSettlementEur === 250, 'Liquidación pendiente debe ser 350 - 100 = 250 €');
 console.log('✅ Suelo de Edwin Agudelo (350 €) blindado contra devaluaciones');
@@ -44,23 +44,23 @@ console.log('✅ Suelo de Edwin Agudelo (350 €) blindado contra devaluaciones'
 // 2. Logística y hotel
 const mariachiQuote = calculateArtistQuote({
   format: 'MARIACHI',
-  distanceKm: 250, // 200 km facturables tras 50 km exentos
-  endHour24: 4, // Después de las 3:00 AM -> Hotel 120 €
+  distanceKm: 250, // 150 km facturables tras 100 km exentos
+  endHour24: 4, // Después de las 1:00 AM -> Hotel 80 €
 });
 
 assert(mariachiQuote.baseCacheEur === MIN_CACHE_BY_FORMAT.MARIACHI, 'Caché mariachi respetado');
-assert(mariachiQuote.chargeableKm === 200, '250 km - 50 km exentos = 200 km');
-assert(mariachiQuote.logisticsTotalEur === 300, '200 km * 1.50 €/km = 300 €');
-assert(mariachiQuote.hotelSupplementEur === 120, 'Distancia > 200 km y hora >= 3:00 activa hotel de 120 €');
-assert(mariachiQuote.totalEventEur === 650 + 300 + 120, 'Cálculo total evento exacto');
-console.log('✅ Logística (1,50 €/km > 50 km) y Hotel (120 €) verificados');
+assert(mariachiQuote.chargeableKm === 150, '250 km - 100 km exentos = 150 km');
+assert(mariachiQuote.logisticsTotalEur === 75, '150 km * 0.50 €/km = 75 €');
+assert(mariachiQuote.hotelSupplementEur === 80, 'Distancia > 200 km y hora >= 1:00 activa hotel de 80 €');
+assert(mariachiQuote.totalEventEur === 650 + 75 + 80, 'Cálculo total evento exacto');
+console.log('✅ Logística (0,50 €/km > 100 km) y Hotel (80 €) verificados');
 
 // 3. Split Soberano 80/10/10 sin pérdida de céntimos
-const split = settleArtistSplit(1070);
-assert(split.artistAmountEur === 856.0, '80% de 1070 € = 856.0 €');
-assert(split.earOsAmountEur === 107.0, '10% de 1070 € = 107.0 €');
-assert(split.vimumeAmountEur === 107.0, '10% de 1070 € = 107.0 €');
-assert(split.artistAmountEur + split.earOsAmountEur + split.vimumeAmountEur === 1070.0, 'La suma del split debe ser exactamente 1070.0 €');
+const split = settleArtistSplit(805);
+assert(split.artistAmountEur === 644.0, '80% de 805 € = 644.0 €');
+assert(split.earOsAmountEur === 80.5, '10% de 805 € = 80.5 €');
+assert(split.vimumeAmountEur === 80.5, '10% de 805 € = 80.5 €');
+assert(split.artistAmountEur + split.earOsAmountEur + split.vimumeAmountEur === 805.0, 'La suma del split debe ser exactamente 805.0 €');
 console.log('✅ Split 80/10/10 matemático exacto');
 
 // 4. Validación ISRC

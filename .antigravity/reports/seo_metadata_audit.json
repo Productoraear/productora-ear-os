@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-11-29T15:03:54.397Z",
+  "auditedAt": "2026-12-01T18:31:02.036Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -19,9 +19,9 @@
     "withoutMetadata": 173,
     "errored": 0,
     "layoutsIgnored": 10,
-    "jsonLdPages": 82,
-    "violations": 117,
-    "violationsPublic": 103,
+    "jsonLdPages": 83,
+    "violations": 118,
+    "violationsPublic": 104,
     "violationsInternal": 14,
     "warnings": 282
   },
@@ -537,6 +537,13 @@
       "file": "src/app/(public)/oraculo/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "120 < 140"
+    },
+    {
+      "route": "/otzarreta",
+      "surface": "public",
+      "file": "src/app/(public)/otzarreta/page.tsx",
+      "code": "TITLE_TOO_LONG",
+      "detail": "64 > 60"
     },
     {
       "route": "/panel/afiliado",
@@ -4601,7 +4608,7 @@
       "unresolved": [],
       "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": false,
+      "jsonLd": true,
       "emptyAdjectives": []
     },
     {
@@ -6099,9 +6106,9 @@
       "surface": "public",
       "file": "src/app/(public)/otzarreta/page.tsx",
       "kind": "static",
-      "title": "Restaurante Otzarreta · Bodas y Banquetes | EAR OS",
+      "title": "Restaurante Ezkertza Berria · Bodas, Asador y Banquetes | EAR OS",
       "description": "Banquetes nupciales exclusivos para hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales en caserío tradicional con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas. ${OTZARRETA_WEDDING_MENUS_CLAIM}.",
-      "titleLength": 50,
+      "titleLength": 64,
       "descriptionLength": null,
       "interpolated": true,
       "unresolved": [],

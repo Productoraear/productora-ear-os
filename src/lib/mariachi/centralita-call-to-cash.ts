@@ -11,7 +11,7 @@
  *
  *  2. CONCILIACIÓN CON EL TARIFARIO OFICIAL Y AISLAMIENTO DE CATÁLOGO:
  *     - Edwin Agudelo (Mariachi Solista Premium / Solista con pistas):
- *       · Tarifa base: 550,00 € con 100 km incluidos (1,50 €/km adicional).
+ *       · Tarifa base: 550,00 € con 100 km incluidos (0,50 €/km adicional).
  *       · Reserva inmediata: 50% vía Stripe Checkout para bloquear fecha.
  *       · Suelo de cupón afiliado/redes: 350,00 € (`calculateSolistaQuote`).
  *     - Agrupaciones externas asociadas (Trío / Cuarteto / Agrupación Completa):
@@ -291,7 +291,7 @@ export interface ExpressMariachiQuoteResult {
 /**
  * Motor unificado de los Pasos 1 y 2 de la Directiva v5:
  *  - Si `formatId === 'solista_edwin'`:
- *    · Tarifa base 550,00 € con 100 km incluidos (1,50 €/km adicional).
+ *    · Tarifa base 550,00 € con 100 km incluidos (0,50 €/km adicional).
  *    · Reserva inmediata del 50% vía Stripe Checkout.
  *    · Suelo de cupón de afiliado/redes: 350,00 €.
  *  - Si `formatId` es una agrupación externa (`trio`, `cuarteto`, `agrupacion_completa`):

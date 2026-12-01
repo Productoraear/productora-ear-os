@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const profile = resolveSearchIntent(servicio, provincia);
   return {
     title: `${profile.gremioLabel} en ${profile.provinciaName} | Productora EAR`,
-    description: `${profile.dreamOutcome} Presupuesto cerrado desde ${profile.basePrice} € con fianza de ${profile.deposit} € (Price-Lock SHA-256). Logística Méntrida 1,50 €/km y Garantía de Relevo Uber 0% cancelaciones.`,
+    description: `${profile.dreamOutcome} Presupuesto cerrado desde ${profile.basePrice} € con fianza de ${profile.deposit} € (Price-Lock SHA-256). Logística Méntrida 0,50 €/km y Garantía de Relevo Uber 0% cancelaciones.`,
     alternates: {
       canonical: `https://productoraear.com/servicios/${servicio}/${provincia}`,
     },

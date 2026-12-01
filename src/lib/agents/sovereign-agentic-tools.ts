@@ -19,6 +19,7 @@ import { z } from 'zod';
 import {
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
+  HORA_FIN_HOTEL,
   LOGISTICA_EUR_PER_KM,
   LOGISTICA_KM_EXENTOS,
   SUPLEMENTO_HOTEL_EUR,
@@ -182,7 +183,7 @@ export function getStorefrontData(slug: string): StorefrontDataResult {
       ],
       menuRangeLabel: '350,00 € (suelo) a 550,00 € (estándar con 100 km incluidos)',
       conditions:
-        'Logística: 100 km exentos desde Méntrida; 1,50 €/km adicional. Pernocta +120 € si finaliza a partir de las 03:00 AM.',
+        'Logística: 100 km exentos desde Méntrida; 0,50 €/km adicional. Pernocta +80 € si finaliza a partir de las 01:00 AM.',
       pricingTerms: {
         vatFoodPct: 10,
         vatTechPct: 21,
@@ -381,10 +382,10 @@ export function calculateSovereignQuote(
     }
 
     // Suplemento nocturno / hotel
-    if (input.endHour >= 3 && input.endHour < 12) {
+    if (input.endHour >= HORA_FIN_HOTEL && input.endHour < 12) {
       const hotelCents = SUPLEMENTO_HOTEL_EUR * 100;
       lines.push({
-        label: `Suplemento hotelero pernocta post-03:00 (${SUPLEMENTO_HOTEL_EUR} €)`,
+        label: `Suplemento hotelero pernocta post-01:00 (${SUPLEMENTO_HOTEL_EUR} €)`,
         amountCents: hotelCents,
         vatPct: 21,
       });

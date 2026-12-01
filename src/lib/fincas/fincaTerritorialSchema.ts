@@ -82,7 +82,7 @@ export interface TerritorialLogisticsProfile {
   readonly isWithinExemptRadius: boolean;
   readonly exemptKm: number; // 50
   readonly billableKm: number;
-  readonly kmRateEur: number; // 1.50
+  readonly kmRateEur: number; // 0.50
   readonly kmCostCents: number;
   readonly kmCostEur: number;
   readonly requiresHotel: boolean;
