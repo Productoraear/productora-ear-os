@@ -1,16 +1,17 @@
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * ANTI-HALLUCINATION FIREWALL — MAMPARO 3: CORTAFUEGOS DETERMINISTA
+ * ANTI-HALLUCINATION FIREWALL — MAMPARO 3: CORTAFUEGOS DETERMINISTA POR TENANT
  * ════════════════════════════════════════════════════════════════════════════
- * Directiva del CEO (2026-11-29): Interceptor estricto en el pipeline de
- * respuesta antes de emitir a Web o WhatsApp.
+ * Directiva del CEO (Nivel 5 · Doctrina Palantir / Stripe):
+ * Interceptor estricto en el pipeline de respuesta antes de emitir a Web o WhatsApp,
+ * con aislamiento duro de espacio aéreo por `tenantId` / `providerSlug`:
  *
- * Si la respuesta contiene dígitos numéricos asociados a moneda (€) o fechas
- * de evento, el interceptor valida que coincidan exactamente con la salida de
- * un Tool Call ejecutado o del SSOT canónico.
- *
- * Si hay discrepancia o invención libre, la respuesta se BLOQUEA y se sustituye
- * por la cotización determinista oficial calculada por el motor matemático.
+ *  - Si `providerSlug === 'otzarreta'` (o ruta `/otzarreta`): valida
+ *    EXCLUSIVAMENTE contra precios oficiales de Otzarreta (0, 0.00, 2.50, 100,
+ *    145, 155, 165, 173, 185 y menús oficiales del dossier de Derio).
+ *  - PROHIBICIÓN ABSOLUTA: si el cortafuegos purga una respuesta en `/otzarreta`,
+ *    el fallback JAMÁS menciona a Edwin Agudelo, mariachis ni tarifas 350 €/550 €;
+ *    emite el fallback oficial de sala con derivación a Eduardo Martínez (+34 619 455 396).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -21,7 +22,13 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
-import { OTZARRETA_WEDDING_MENUS } from '@/lib/constants/otzarreta-entity';
+import {
+  EZKERTZA_DAILY_AND_SPECIAL_MENUS,
+  OTZARRETA_COMMUNION_MENUS,
+  OTZARRETA_ENTITY,
+  OTZARRETA_GROUP_MENUS,
+  OTZARRETA_WEDDING_MENUS,
+} from '@/lib/constants/otzarreta-entity';
 import type { SovereignQuoteBreakdown } from './sovereign-agentic-tools';
 
 export interface FirewallCheckResult {
@@ -32,18 +39,50 @@ export interface FirewallCheckResult {
   readonly correctedReason: string | null;
 }
 
-/** Conjunto base de importes canónicos universales autorizados. */
+export interface FirewallScopeOptions {
+  readonly providerSlug?: string | null;
+  readonly pathname?: string | null;
+}
+
+const OTZARRETA_TENANT_RE = /(?:^|\/)(?:otzarreta|restaurante-otzarreta|restaurante-eduardo-martinez)(?:\/|$|\?)/i;
+
+export function isOtzarretaFirewallScope(options?: FirewallScopeOptions): boolean {
+  const slug = (options?.providerSlug ?? '').trim();
+  const pathname = (options?.pathname ?? '').trim();
+  if (/^(?:restaurante-)?otzarreta$/i.test(slug)) return true;
+  return OTZARRETA_TENANT_RE.test(pathname);
+}
+
+/** Importes oficiales exclusivos del caserío Ezkertza Berria & Otzarreta (Derio). */
+const OTZARRETA_AUTHORIZED_AMOUNTS = new Set<number>([
+  0,
+  0.0,
+  2.5,
+  DEPOSITO_STRIPE_EUR, // 100
+  145,
+  155,
+  165,
+  173,
+  185,
+  ...OTZARRETA_WEDDING_MENUS.map((m) => m.priceEur ?? -1).filter((p) => p >= 0),
+  ...OTZARRETA_COMMUNION_MENUS.flatMap((m) => [m.price2026Eur, m.price2027Eur]).filter((p) => p >= 0),
+  ...OTZARRETA_GROUP_MENUS.map((m) => m.priceEur).filter((p) => p >= 0),
+  ...EZKERTZA_DAILY_AND_SPECIAL_MENUS.map((m) => m.priceEur ?? -1).filter((p) => p >= 0),
+]);
+
+/** Conjunto base de importes canónicos generales fuera de un tenant confinado. */
 const CANONICAL_AUTHORIZED_AMOUNTS = new Set<number>([
+  0,
   TARIFA_BASE_SOLISTA_EUR, // 350
   TARIFA_ESTANDAR_SOLISTA_EUR, // 550
   DEPOSITO_STRIPE_EUR, // 100
   SUPLEMENTO_HOTEL_EUR, // 120
   LOGISTICA_EUR_PER_KM, // 1.5
-  40, // Suelo grupo Otzarreta
-  ...OTZARRETA_WEDDING_MENUS.map((m) => m.priceEur ?? 0).filter((p) => p > 0), // 145, 155, 165, 185
+  40,
+  ...OTZARRETA_AUTHORIZED_AMOUNTS,
 ]);
 
-/** Extrae todos los importes en euros mencionados en el texto. */
+/** Extrae todos los importes en euros mencionados en el texto (incluyendo 0,00 €). */
 export function extractMonetaryAmounts(text: string): number[] {
   const amounts: number[] = [];
   const regex =
@@ -54,7 +93,7 @@ export function extractMonetaryAmounts(text: string): number[] {
     const whole = (match[1] || match[3] || '').replace(/[.\s]/g, '');
     const decimal = match[2] || match[4] ? `.${match[2] || match[4]}` : '';
     const parsed = parseFloat(`${whole}${decimal}`);
-    if (!isNaN(parsed) && parsed > 0) {
+    if (!Number.isNaN(parsed) && parsed >= 0) {
       amounts.push(parsed);
     }
   }
@@ -62,18 +101,25 @@ export function extractMonetaryAmounts(text: string): number[] {
   return amounts;
 }
 
-/** Interceptor y cortafuegos de salida. */
+/** Interceptor y cortafuegos de salida consciente del tenant activo. */
 export function interceptAndValidateOutput(
   candidateText: string,
   authorizedQuote?: SovereignQuoteBreakdown | null,
   additionalAuthorizedAmounts: number[] = [],
+  options?: FirewallScopeOptions,
 ): FirewallCheckResult {
+  const isOtzarretaScope = isOtzarretaFirewallScope(options);
   const detectedAmounts = extractMonetaryAmounts(candidateText);
 
-  // Construir conjunto de importes permitidos para esta invocación
-  const allowed = new Set<number>(CANONICAL_AUTHORIZED_AMOUNTS);
-  for (const amt of additionalAuthorizedAmounts) {
-    allowed.add(amt);
+  // En `/otzarreta`, confinar estrictamente al catálogo del caserío (ignorar tarifas de artistas externos)
+  const allowed = new Set<number>(
+    isOtzarretaScope ? OTZARRETA_AUTHORIZED_AMOUNTS : CANONICAL_AUTHORIZED_AMOUNTS,
+  );
+
+  if (!isOtzarretaScope) {
+    for (const amt of additionalAuthorizedAmounts) {
+      allowed.add(amt);
+    }
   }
 
   if (authorizedQuote) {
@@ -87,7 +133,6 @@ export function interceptAndValidateOutput(
     for (const line of authorizedQuote.lines) {
       allowed.add(line.amountCents / 100);
     }
-    // Añadir componentes split
     allowed.add(authorizedQuote.split.artistaCents / 100);
     allowed.add(authorizedQuote.split.earOsCents / 100);
     allowed.add(authorizedQuote.split.vimumeCents / 100);
@@ -95,16 +140,17 @@ export function interceptAndValidateOutput(
 
   const unauthorizedAmounts: number[] = [];
   for (const amount of detectedAmounts) {
-    // Permitir tolerancia de ±0.05 € por redondeos menores de IVA
     const isAllowed = Array.from(allowed).some(
-      (cand) => Math.abs(cand - amount) < 0.05 || Math.abs(cand * 1.10 - amount) < 0.05 || Math.abs(cand * 1.21 - amount) < 0.05,
+      (cand) =>
+        Math.abs(cand - amount) < 0.05 ||
+        Math.abs(cand * 1.1 - amount) < 0.05 ||
+        Math.abs(cand * 1.21 - amount) < 0.05,
     );
     if (!isAllowed) {
       unauthorizedAmounts.push(amount);
     }
   }
 
-  // Si no hay importes o todos están autorizados -> PASS
   if (unauthorizedAmounts.length === 0) {
     return {
       passed: true,
@@ -115,25 +161,34 @@ export function interceptAndValidateOutput(
     };
   }
 
-  // Si hay importes inventados no autorizados -> BLOQUEO Y SUSTITUCIÓN DETERMINISTA
   const reason = `ALUCINACION_PRECIO_DETECTADA: Importes no autorizados en la respuesta libre: [${unauthorizedAmounts.join(', ')} €].`;
 
   let deterministicReplacement: string;
   if (authorizedQuote) {
     const linesFmt = authorizedQuote.lines
-      .map((l) => `  · ${l.label}: ${(l.amountCents / 100).toLocaleString('es-ES', { minimumFractionDigits: 2 })} € (+${l.vatPct}% IVA)`)
+      .map(
+        (l) =>
+          `  · ${l.label}: ${(l.amountCents / 100).toLocaleString('es-ES', { minimumFractionDigits: 2 })} € (+${l.vatPct}% IVA)`,
+      )
       .join('\n');
 
     deterministicReplacement =
-      `📋 **COTIZACIÓN OFICIAL DETERMINISTA (MOTOR SOBERANO EAR OS)**\n` +
+      `COTIZACIÓN OFICIAL DETERMINISTA (MOTOR SOBERANO EAR OS)\n` +
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
       `${linesFmt}\n` +
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-      `**Subtotal:** ${(authorizedQuote.subtotalCents / 100).toLocaleString('es-ES', { minimumFractionDigits: 2 })} €\n` +
-      `**Total con IVA:** ${authorizedQuote.totalEur.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €\n` +
-      `**Fianza de reserva (Price-Lock 72h):** ${authorizedQuote.depositEur.toFixed(2)} €\n` +
-      `**Split Soberano 80/10/10:** Artista/Proveedor ${(authorizedQuote.split.artistaCents / 100).toFixed(2)} € · Plataforma ${(authorizedQuote.split.earOsCents / 100).toFixed(2)} € · VIMUME ${(authorizedQuote.split.vimumeCents / 100).toFixed(2)} €.\n\n` +
-      `*Aviso de Cortafuegos: Respuesta recalculada con cero margen de error sobre los contratos oficiales de la casa.*`;
+      `Subtotal: ${(authorizedQuote.subtotalCents / 100).toLocaleString('es-ES', { minimumFractionDigits: 2 })} €\n` +
+      `Total con IVA: ${authorizedQuote.totalEur.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €\n` +
+      `Fianza de reserva (Price-Lock 72h): ${authorizedQuote.depositEur.toFixed(2)} €\n` +
+      `Split Soberano 80/10/10: Artista/Proveedor ${(authorizedQuote.split.artistaCents / 100).toFixed(2)} € · Plataforma ${(authorizedQuote.split.earOsCents / 100).toFixed(2)} € · VIMUME ${(authorizedQuote.split.vimumeCents / 100).toFixed(2)} €.\n\n` +
+      `Aviso de Cortafuegos: Respuesta recalculada con cero margen de error sobre los contratos oficiales de la casa.`;
+  } else if (isOtzarretaScope) {
+    deterministicReplacement =
+      `En Restaurante Ezkertza Berria & Otzarreta (Derio, Bizkaia) nuestras tarifas oficiales verificadas son:\n` +
+      `  · Menús de Gala dirigidos por Eduardo Martínez: desde 145,00 € hasta 185,00 € (+10% IVA).\n` +
+      `  · Adaptación para celíacos, alérgenos y menú vegano: suplemento 0,00 € (pan sin gluten en carta 2,50 €).\n` +
+      `  · Bloqueo oficial de fecha en exclusiva (1 boda/día): fianza deducible de ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €.\n` +
+      `Para atención directa de sala o propuestas a medida, contacta con Eduardo Martínez en el ${OTZARRETA_ENTITY.whatsappPhone}.`;
   } else {
     deterministicReplacement =
       `Las cifras oficiales de catálogo son:\n` +

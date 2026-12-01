@@ -271,7 +271,8 @@ interface ThreadMemorySummary {
 function extractThreadMemory(
   currentMessage: string,
   history: Array<{ role: 'user' | 'assistant'; content: string }> = [],
-  pathname: string = ''
+  pathname: string = '',
+  providerSlug: string = '',
 ): ThreadMemorySummary {
   const userTexts = [
     ...history.filter((h) => h.role === 'user').map((h) => h.content),
@@ -279,20 +280,23 @@ function extractThreadMemory(
   ];
   const joined = userTexts.join(' ');
   const lower = joined.toLowerCase();
+  const isConfinedOtzarreta = isOtzarretaTenant(pathname, providerSlug);
 
-  let city: string | null = null;
+  let city: string | null = isConfinedOtzarreta ? 'Derio (Bizkaia)' : null;
   let distanceKm: number | null = null;
-  for (let i = userTexts.length - 1; i >= 0; i--) {
-    const hit = resolveCityDistance(userTexts[i].toLowerCase());
-    if (hit) {
-      city = hit.city;
-      distanceKm = hit.distanceKm;
-      break;
+  if (!isConfinedOtzarreta) {
+    for (let i = userTexts.length - 1; i >= 0; i--) {
+      const hit = resolveCityDistance(userTexts[i].toLowerCase());
+      if (hit) {
+        city = hit.city;
+        distanceKm = hit.distanceKm;
+        break;
+      }
     }
-  }
-  const explicitKm = lower.match(/(\d{1,4})\s*km\b/i);
-  if (explicitKm) {
-    distanceKm = parseInt(explicitKm[1], 10);
+    const explicitKm = lower.match(/(\d{1,4})\s*km\b/i);
+    if (explicitKm) {
+      distanceKm = parseInt(explicitKm[1], 10);
+    }
   }
 
   const dateMatch = joined.match(
@@ -623,12 +627,27 @@ function resolveDeterministicFallback(
   const km = mem.distanceKm ?? 45;
   const soloQuote = computeSoloQuote(km, 22);
   const ctxSummary = [
-    mem.dateText ? `el **${mem.dateText}**` : null,
-    mem.city ? `en **${mem.city}** (${km} km desde Hub Méntrida)` : null,
-    mem.pax ? `para **${mem.pax} invitados**` : null,
+    mem.dateText ? `el ${mem.dateText}` : null,
+    mem.city
+      ? isVenueRoute
+        ? `en ${mem.city}`
+        : `en ${mem.city} (${km} km desde Hub Méntrida)`
+      : null,
+    mem.pax ? `para ${mem.pax} invitados` : null,
   ]
     .filter(Boolean)
     .join(' ');
+
+  // 0-OTZ. PRECEDENCIA SOBERANA DE FICHA (/otzarreta):
+  // En la ficha de Eduardo Martínez (Derio), la política oficial de sala (acústica < 75 dB SPL
+  // y baile en salón interior, alérgenos/celíacos 0,00 €, accesos/parking 120 plazas, menús)
+  // prevalece SIEMPRE antes que cualquier rama general de DJ, sonido o booking nacional.
+  if (isVenueRoute) {
+    const otzDirect = resolveOtzarretaQuery(rawMessage, { tenantScoped: true });
+    if (otzDirect.handled) {
+      return otzDirect;
+    }
+  }
 
   // 0-NEG. NEGOTIATION_COUNTER_OFFER: el cliente contrapropone o regatea en caliente.
   // Guardrails inmutables (TypeScript, no criterio del LLM): se escucha con cintura,
@@ -1011,7 +1030,8 @@ export async function POST(req: NextRequest) {
       void dispatchTelegramHITLNotification(qualification.details);
     }
 
-    const mem = extractThreadMemory(message, history, pathname);
+    const mem = extractThreadMemory(message, history, pathname, slug);
+    const firewallScope = { providerSlug: slug, pathname };
 
     // MAMPARO 5: Panic Button / Desvío Humano Inmediato (< 60s)
     const panicVerdict = evaluatePanicButton({
@@ -1034,6 +1054,23 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // 0. SANDBOX DETERMINISTA DE TENANT (/otzarreta):
+    // En la ficha de Eduardo Martínez (Derio), las reglas contractuales de sala (celíacos 0,00 €,
+    // acústica < 75 dB SPL en salón interior, cómo llegar/120 plazas, menús oficiales) responden
+    // directamente desde el motor verificado sin deriva estocástica ni cruce con otros proveedores.
+    if (isOtzarretaTenant(pathname, slug)) {
+      const strictOtz = resolveOtzarretaQuery(message, { tenantScoped: true });
+      if (strictOtz.handled) {
+        return NextResponse.json({
+          success: true,
+          reply: interceptAndValidateOutput(strictOtz.reply, null, [], firewallScope).sanitizedText,
+          action: strictOtz.action,
+          shouldEscalate: strictOtz.shouldEscalate,
+          timestamp: new Date().toISOString(),
+        });
+      }
+    }
+
     // 1. INFERENCIA NEURAL PRIMARIA CON CLAUDE HAIKU 4.5
     const neuralReply = await generateNeuralConciergeResponse(message, pathname, history, mem, slug, activeAsin);
 
@@ -1054,7 +1091,7 @@ export async function POST(req: NextRequest) {
       }
       return NextResponse.json({
         success: true,
-        reply: interceptAndValidateOutput(neuralReply).sanitizedText,
+        reply: interceptAndValidateOutput(neuralReply, null, [450, 600, 1200], firewallScope).sanitizedText,
         action,
         shouldEscalate: message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio'),
         timestamp: new Date().toISOString(),
@@ -1066,7 +1103,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      reply: interceptAndValidateOutput(resolution.reply).sanitizedText,
+      reply: interceptAndValidateOutput(resolution.reply, null, [450, 600, 1200], firewallScope).sanitizedText,
       action: resolution.action,
       shouldEscalate: resolution.shouldEscalate,
       timestamp: new Date().toISOString(),

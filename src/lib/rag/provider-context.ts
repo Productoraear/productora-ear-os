@@ -227,7 +227,7 @@ export function resolveOtzarretaQuery(
     return {
       handled: true,
       reply:
-        `En Restaurante Ezkertza Berria (Derio) el suplemento por adaptación de alérgenos es de 0,00 €. Contamos con protocolo de cocina limpia sin gluten (pan sin gluten 2,50 € en carta y postres adaptados) y nuestro ${OTZARRETA_VEGAN_MENU.name} de 8 pases (${veganCourses}). Recomendamos avisar con antelación o indicarlo en el Seating Planner digital.`,
+        `En Restaurante Ezkertza Berria (Derio) el suplemento por adaptación de menú para invitados celíacos, alérgicos o veganos es de 0,00 € (sin suplemento). Contamos con protocolo estricto de cocina limpia sin gluten para celíacos (pan sin gluten 2,50 € en carta y postres adaptados) y nuestro ${OTZARRETA_VEGAN_MENU.name} de 8 pases (${veganCourses}). Recomendamos avisar con antelación o indicarlo en el Seating Planner digital.`,
       action: {
         type: 'dossier',
         label: 'Ver Menú Vegano y Garantías de Alérgenos',

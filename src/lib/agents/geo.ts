@@ -119,11 +119,75 @@ function findCityKmMatch(
   return null;
 }
 
+/**
+ * Blacklist de sustantivos comunes del castellano que coinciden con municipios
+ * de baja densidad del INE (p. ej. "Vecinos" en Salamanca, "Peligros" en Granada,
+ * "Casas", etc.) para impedir falsos positivos geográficos en frases conversacionales.
+ */
+export const GEO_COMMON_NOUN_STOPWORDS = new Set<string>([
+  'vecinos',
+  'vecino',
+  'casas',
+  'casa',
+  'peligros',
+  'peligro',
+  'amigos',
+  'amigo',
+  'abuela',
+  'abuelo',
+  'padres',
+  'padre',
+  'madre',
+  'fiesta',
+  'fiestas',
+  'policia',
+  'policía',
+]);
+
+const EXPLICIT_MUNICIPALITY_CONTEXT_RE =
+  /\b(?:municipio|pueblo|localidad|ayuntamiento)\s+de\s+([a-záéíóúüñ]+)/i;
+
+function sanitizeCommonNounStopwords(rawQuery: string): string {
+  const explicitMatch = rawQuery.match(EXPLICIT_MUNICIPALITY_CONTEXT_RE);
+  const explicitlyNamedTown = explicitMatch ? explicitMatch[1].toLowerCase() : null;
+
+  return rawQuery
+    .split(/(\s+|[,.;:!?¿¡()]+)/)
+    .map((token) => {
+      const clean = token
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+      if (
+        (GEO_COMMON_NOUN_STOPWORDS.has(token.toLowerCase()) || GEO_COMMON_NOUN_STOPWORDS.has(clean)) &&
+        clean !== explicitlyNamedTown
+      ) {
+        return '';
+      }
+      return token;
+    })
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function resolveMunicipalityResult(
   query: string,
 ): { city: string; distanceKm: number } | null {
-  const municipality = findMunicipalityByQuery(query);
+  const sanitizedQuery = sanitizeCommonNounStopwords(query);
+  if (!sanitizedQuery) return null;
+  const municipality = findMunicipalityByQuery(sanitizedQuery);
   if (!municipality) return null;
+  const muniNorm = municipality.name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (
+    GEO_COMMON_NOUN_STOPWORDS.has(muniNorm) &&
+    !EXPLICIT_MUNICIPALITY_CONTEXT_RE.test(query)
+  ) {
+    return null;
+  }
   if (municipality.slug === 'mentrida') {
     return { city: municipality.name, distanceKm: 0 };
   }
