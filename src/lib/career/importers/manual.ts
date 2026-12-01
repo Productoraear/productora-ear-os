@@ -22,6 +22,18 @@ import { prisma } from '@/lib/prisma';
 
 import { METRIC_KEYS, getPlatform } from '../platform-registry';
 
+/**
+ * Tríptico honesto de persistencia (SOTA_2026 / P0-4): `ingestMetricPoints`
+ * MATERIALIZA el lote en BD real con `prisma.metricSnapshot.createMany`, de modo
+ * que la persistencia efectivamente es REAL (mode:REAL / source:live) y se
+ * promete `persisted:true` solo cuando la transacción confirma las filas.
+ */
+export const PERSISTENCE_MARKERS = {
+  mode: 'REAL' as const,
+  source: 'live' as const,
+  persisted: true as const,
+} as const;
+
 /** Punto de métrica de entrada, espejo estricto de `MetricPoint` (registry). */
 export const metricPointSchema = z
   .object({
@@ -51,6 +63,8 @@ export interface CareerIngestResult {
   count: number;
   error?: string;
   provenanceHash?: string;
+  /** Tríptico honesto de persistencia real (mode:REAL / source:live). */
+  persistence?: typeof PERSISTENCE_MARKERS;
 }
 
 /**
@@ -127,7 +141,7 @@ export async function ingestMetricPoints(
   }));
 
   const created = await prisma.metricSnapshot.createMany({ data: rows });
-  return { ok: true, persisted: true, count: created.count, provenanceHash };
+  return { ok: true, persisted: true, count: created.count, provenanceHash, persistence: PERSISTENCE_MARKERS };
 }
 
 export default ingestMetricPoints;
