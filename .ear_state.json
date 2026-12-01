@@ -12,7 +12,7 @@
   ],
   "centralita": "+34693693048",
   "finopsProtocol": "BLACK_BOX_LEDGER",
-  "nextMilestone": "PROD_DEPLOY_VERIFICATION",
+  "nextMilestone": "AUDIT_FRESHNESS",
   "polymorphicEngine": {
     "verifiedAt": "2026-12-01T12:19:25.458Z",
     "assertionsPassed": 416,
@@ -125,5 +125,33 @@
     "postgresHdMediaAssetsCount": 397,
     "contactGateCentralita": "+34 693 693 048",
     "otzarretaDirectLine": "+34 944 544 476"
+  },
+  "batch2000HubsIngestion": {
+    "ingestedAtUtc": "2026-12-01T14:23:13.267Z",
+    "dbPoolHealth": "HEALTHY",
+    "batchSize": 100,
+    "backpressureDelayMs": 250,
+    "depositCentsCanonical": 10000,
+    "contactGateCentralita": "+34 693 693 048",
+    "batchTargetRequested": 2000,
+    "batchProcessedCount": 1801,
+    "hubBreakdownIngested": {
+      "barcelona": 713,
+      "valencia": 465,
+      "sevilla": 401,
+      "malaga": 222
+    },
+    "postgresTotalProfiles": 2041,
+    "postgresMultiverticalProfiles": 2041,
+    "postgresHubTotals": {
+      "barcelona": 713,
+      "valencia": 465,
+      "sevilla": 401,
+      "malaga": 222
+    },
+    "postgresProfileFieldsCount": 24568,
+    "postgresHdMediaAssetsCount": 3914,
+    "newFieldsInserted": 21472,
+    "newMediaInserted": 3517
   }
 }
