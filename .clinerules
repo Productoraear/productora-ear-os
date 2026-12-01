@@ -211,6 +211,13 @@ AMD-1. Ningún agente puede relajar este contrato.
 AMD-2. Ante discrepancia entre documentos o directivas, **gana siempre la cláusula más exigente**.
 AMD-3. Todo cambio en doctrina se versiona en Git con hash y justificación.
 
+
+## §15 · PROTOCOLO BLACK-BOX LEDGER (EJECUCIÓN SILENCIOSA)
+
+BBL-1. Al ejecutar comandos de verificación, redirigir salidas secundarias a log o /dev/null.
+       Consultar siempre `.ear_state.json` antes de iniciar cualquier razonamiento complejo.
+BBL-2. Salida permitida en terminal: línea única de control `SIGMA://ACK` o `SIGMA://STATE_V1`.
+
 # ════════════════════════════════════════════════════════════════════════════════
 # FIN OMEGA://DOCTRINE/V11_SIGMA_AI_FLUENCY · v11.0 · 2026-11-05
 # ════════════════════════════════════════════════════════════════════════════════

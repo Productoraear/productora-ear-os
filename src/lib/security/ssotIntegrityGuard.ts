@@ -41,6 +41,7 @@ import {
     VAT_RATE,
     SPLIT_SOBERANO,
     CENTRALITA_EAR_OS,
+    UNIVERSAL_VERTICALS,
 } from '@/lib/constants/ear-os-ssot';
 
 export interface SsotIntegrityReport {
@@ -86,6 +87,7 @@ function canonicalizeSsot(): Record<string, CanonicalNumber | CanonicalString | 
         WATTS_PER_PAX: { value: WATTS_PER_PAX },
         VAT_RATE: { value: VAT_RATE },
         CENTRALITA_EAR_OS: { value: CENTRALITA_EAR_OS },
+        UNIVERSAL_VERTICALS: { value: UNIVERSAL_VERTICALS.join(',') },
         SPLIT_SOBERANO: {
             artista: SPLIT_SOBERANO.artista,
             earOs: SPLIT_SOBERANO.earOs,
@@ -184,6 +186,10 @@ export function validateSsotInvariants(): string[] {
         violations.push('VAT_RATE alterado (debe ser 21%).');
     }
 
+    if (UNIVERSAL_VERTICALS.join(',') !== 'bodas,empresas,gobiernos,familia,arsenal') {
+        violations.push('UNIVERSAL_VERTICALS alterado (debe contener las 5 macro-verticales canónicas).');
+    }
+
     return violations;
 }
 
@@ -215,6 +221,6 @@ export function verifySsotIntegrity(): SsotIntegrityReport {
     };
 }
 
-export const KNOWN_GOOD_SSOT_HASH = 'e208462ea1a4e6796b31743ee0200794f18221fcc1154cb9e5e56526a0c41ea5';
+export const KNOWN_GOOD_SSOT_HASH = '3f761fcf9391c644b55f8f606a743282fa30da50848ab69948852b3546a2a155';
 
 export { EAR_OS_SSOT };

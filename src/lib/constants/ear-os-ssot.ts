@@ -103,6 +103,10 @@ export const WATTS_PER_PAX: number = 12;
 /** Canal telefónico oficial EAR OS (Centralita CEO Edwin Agudelo). */
 export const CENTRALITA_EAR_OS: string = '+34 693 693 048';
 
+/** Las 5 Macro-Verticales universales soberanas de EAR OS (Nivel 1 Taxonómico). */
+export const UNIVERSAL_VERTICALS = ['bodas', 'empresas', 'gobiernos', 'familia', 'arsenal'] as const;
+export type UniversalVertical = (typeof UNIVERSAL_VERTICALS)[number];
+
 /** Tipo impositivo de IVA general en España. */
 export const VAT_RATE: number = 0.21;
 
@@ -132,6 +136,7 @@ export const EAR_OS_SSOT = Object.freeze({
   LIMITE_SPL_DB,
   WATTS_PER_PAX,
   CENTRALITA_EAR_OS,
+  UNIVERSAL_VERTICALS,
   VAT_RATE,
 } as const);
 

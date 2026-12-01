@@ -108,6 +108,15 @@ Madurez Nivel 5: Spec-Driven Development (SDD) Constitucional. Prohibido el cód
   - `node scripts/run_sv_protocol_15_gates.cjs` (17/17 puertas Exit 0).
   - Pre-push bloqueante: `npm run gate:prepush`.
 
+
+### §4ter. DOCTRINA DE TAXONOMÍA POLIMÓRFICA (5 MACRO-VERTICALES)
+- Toda entidad (venue o artista) debe proyectarse dinámicamente en: `/bodas`, `/empresas`, `/gobiernos`, `/familia` y `/arsenal`.
+- Prohibido hardcodear rutas exclusivas de boda para entidades multiversales.
+
+### §9. PROTOCOLO BLACK-BOX LEDGER (FINOPS)
+- Toda ejecución debe escribir su estado en `.ear_state.json`.
+- Prohibido emitir salidas verborrágicas en stdout que saturen la ventana de tokens.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
