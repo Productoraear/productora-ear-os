@@ -9532,3 +9532,19 @@ reto_espejo    : Criterio más exigente aplicado: PUBLISHED exige publishedUrl r
 siguiente_paso : Validación HTTP de las rutas nuevas en dev server (localhost:3007) + cierre de cola por el Arquitecto +
                  commit atómico del lote (CHG-4: revisar git status y tamaño de diff antes).
 
+---
+## SIGMA://CLOSE/v1 · W53_T18 (2026-12-02 · Overnight Batch)
+task_id        : W53_T18
+estado_bloque  : VERIFICADO
+hecho          : Cierre canónico sellado por omega.js (`OMEGA_COMPLETE_EXIT=0`). Sin cambios de código necesarios en esta sesión: CASO A (archivos ya existentes y con lógica). `src/lib/career/storage.ts` (SigV4 puro, presigned PUT, límites por tipo, cero any) y `src/app/api/artist/career/upload/route.ts` (init JSON + S3 presign, fallback multipart solo en dev, tríptico mode:REAL/source:live/persisted:true, zod fail-closed, select explícito INV-20) ya cumplían el contrato elevado.
+evidence[]     :
+  { cmd: "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit", exit: 0, ts: "2026-12-02" }
+  { cmd: "node scripts/audit_elevation_task_harness.cjs --task=W53_T18", exit: 0, resultado: "ARNES_ELEVACION=PASS FINDINGS=0 · archivos 2/2 · any explícitos 0 · persistencia mode=true source=true persisted=true" }
+  { cmd: "node .antigravity/omega.js complete W53_T18", exit: 0, resultado: "W53_T18 -> COMPLETADA Y PURGADA" }
+cambios[]      : (ninguno en src/ — CASO A verificado en esta sesión)
+firma          : Arquitecto presente en .antigravity/ARCHITECT_APPROVAL.json approved[] (2026-12-01T21:45:00.891Z)
+gates          : { G0: PASS (Test-Path 4/4), G1: PASS (tsc exit 0), G2: PASS (lint exit 0, 1 warning pre-existente MediaKind unused en upload/route.ts:45), G3: SIN_EVIDENCIA (fuera de scope de la orden nocturna), G8: PASS (Pacto ZTM: DETENTE según omega.js) }
+premortem_g8   : 1. Objetivo exacto: subida de media a S3/R2 con presigned PUT; cumplido y sellado por omega.js sin reescritura (CASO A). 2. Asunción frágil: el fallback local solo es válido en desarrollo; en producción sin S3 responde 503 honesto (AF-5). 3. Alternativa descartada: SDK AWS (@aws-sdk/client-s3) — descartada por peso y por doctrina de hashing puro con node:crypto; firma SigV4 verificable sin dependencias. 4. Bajo carga: límites duros por tipo (10MB/150MB/500MB/20MB) y expiración de presign acotada [60,3600]s; sin retransmisión de binario por el servidor (subida directa). 5. Riesgo aceptado: sha256 lo aporta el cliente (hashProvenance=client_computed, declarado sin overclaim AF-2); el servidor no ha visto el binario.
+reto_espejo    : criterio más exigente aplicado: tsc + arnés de elevación + firma de Arquitecto exigidos ANTES del complete; el arnés fallaría con Exit 1 si faltara cualquiera de los trípticos REAL/live/persisted.
+siguiente_paso : nueva sesión Cline: `node .antigravity/omega.js next` (Pacto ZTM WF-4: 1 tarea por sesión).
+
