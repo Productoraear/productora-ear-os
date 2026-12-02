@@ -162,12 +162,12 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   }
   if (isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
     return {
-      title: 'Restaurante Ezkertza Berria · Derio',
+      title: 'Asador de Gala en Derio (Txorierri)',
       badge: OTZARRETA_WEDDING_MENUS_CLAIM,
-      greeting: `Bienvenido al Caserío Restaurante Ezkertza Berria (Derio, Bizkaia). Asador vasco con parrilla de carbón de encina y sarmiento, salones para hasta 350 comensales y menús de gala oficiales desde 100 € / 145 € + IVA bajo la dirección de Eduardo Martínez. ¿En qué fecha tienes pensado tu banquete o celebración?`,
+      greeting: `Bienvenido al Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR. Alta brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez, salón acristalado de 50 a 200 comensales (carpa exterior hasta 350 pax) y menús de gala desde 145 € hasta 185 € + IVA. ¿Qué deseas consultar?`,
       category: 'Fincas',
-      providerName: 'Restaurante Ezkertza Berria / Eduardo Martínez',
-      suggestedWa: 'Hola, estoy en la ficha de Restaurante Ezkertza Berria (Derio) y deseo consultar disponibilidad y menús para mi evento.',
+      providerName: 'Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR',
+      suggestedWa: 'Hola Centralita Oficial EAR OS, deseo consultar disponibilidad y menús en el Asador de Gala en Derio (Txorierri).',
     };
   }
   if (pathname.includes('/fincas')) {
@@ -228,6 +228,8 @@ export function SovereignConciergeWidget({
 
   // Conversational Chat State
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const messagesRef = useRef<ChatMessage[]>([]);
+  const lastGreetingRouteRef = useRef<string | null>(null);
   const [inputQuery, setInputQuery] = useState('');
   const [isSending, setIsSending] = useState(false);
 
@@ -335,17 +337,45 @@ export function SovereignConciergeWidget({
     }
   }, []);
 
-  // Update greeting when route changes or initial load
+  // Mantener ref sincronizado para historial continuo sin cierres obsoletos
   useEffect(() => {
-    setMessages([
-      {
-        id: 'initial-greeting',
-        role: 'assistant',
-        text: routeContext.greeting,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      },
-    ]);
-  }, [routeContext.greeting]);
+    messagesRef.current = messages;
+  }, [messages]);
+
+  // Inicializar bienvenida sin reiniciar ni borrar conversaciones activas (§2.4)
+  useEffect(() => {
+    const surfaceKey = isOtzarretaSurface ? 'otzarreta' : pathname;
+    setMessages((prev) => {
+      if (prev.length === 0) {
+        lastGreetingRouteRef.current = surfaceKey;
+        return [
+          {
+            id: 'initial-greeting',
+            role: 'assistant',
+            text: routeContext.greeting,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          },
+        ];
+      }
+      // Si el usuario ya envió mensajes en esta superficie, JAMÁS reiniciar al saludo inicial
+      const hasUserHistory = prev.some((m) => m.role === 'user');
+      if (hasUserHistory && lastGreetingRouteRef.current === surfaceKey) {
+        return prev;
+      }
+      if (!hasUserHistory && lastGreetingRouteRef.current !== surfaceKey) {
+        lastGreetingRouteRef.current = surfaceKey;
+        return [
+          {
+            id: 'initial-greeting',
+            role: 'assistant',
+            text: routeContext.greeting,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          },
+        ];
+      }
+      return prev;
+    });
+  }, [routeContext.greeting, pathname, isOtzarretaSurface]);
 
   // Scroll to bottom when messages update
   useEffect(() => {
@@ -498,15 +528,19 @@ export function SovereignConciergeWidget({
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
 
-      setMessages((prev) => [...prev, userMsg]);
+      setMessages((prev) => {
+        const next = [...prev, userMsg];
+        messagesRef.current = next;
+        return next;
+      });
       setInputQuery('');
       setIsSending(true);
 
       try {
         const detectedSlug = isOtzarretaSurface ? 'otzarreta' : '';
-        const historyPayload = messages
-          .filter((m) => m.id !== 'initial-greeting')
-          .slice(-8)
+        const historyPayload = messagesRef.current
+          .filter((m) => m.id !== 'initial-greeting' && m.id !== userMsg.id)
+          .slice(-12)
           .map((m) => ({
             role: m.role,
             content: m.text,

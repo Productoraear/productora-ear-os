@@ -23,7 +23,7 @@ import {
   WATTS_PER_PAX,
   TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
-import { OTZARRETA_ENTITY, OTZARRETA_WEDDING_MENUS } from '@/lib/constants/otzarreta-entity';
+import { OTZARRETA_WEDDING_MENUS } from '@/lib/constants/otzarreta-entity';
 
 export interface SmartSovereignDockProps {
   readonly initialPax?: number;
@@ -48,12 +48,9 @@ export function SmartSovereignDock({
 
   const isOtzarretaRoute = pathname !== null && OTZARRETA_ROUTE_RE.test(pathname);
   const isArtistsRoute = pathname !== null && ARTISTS_ROUTE_RE.test(pathname);
-  // Voz de sala en /otzarreta: fijo oficial (+34 944 544 476). Resto del dominio: Centralita (+34 693 693 048).
-  const gatedPhoneDisplay = isOtzarretaRoute ? OTZARRETA_ENTITY.primaryPhone : CENTRALITA_EAR_OS;
-  // WhatsApp de Eduardo en /otzarreta: móvil verificado (+34 619 455 396). Resto: Centralita (+34 693 693 048).
-  const gatedWhatsappDisplay = isOtzarretaRoute
-    ? OTZARRETA_ENTITY.whatsappPhone
-    : CENTRALITA_EAR_OS;
+  // Contact-Gate estricto (§2.1): antes de abonar la fianza Price-Lock de 100 €,
+  // todo contacto público se canaliza exclusivamente hacia la Centralita Oficial (+34 693 693 048).
+  const gatedPhoneDisplay = CENTRALITA_EAR_OS;
 
   const activeMenu = useMemo(
     () =>
@@ -83,12 +80,10 @@ export function SmartSovereignDock({
   }, [activeMenu, pax, seatsPerTable]);
 
   const cleanVoicePhone = gatedPhoneDisplay.replace(/[^\d]/g, '');
-  const cleanWhatsappPhone = isOtzarretaRoute
-    ? OTZARRETA_ENTITY.whatsappPhoneRaw
-    : CENTRALITA_EAR_OS.replace(/[^\d]/g, '');
+  const cleanWhatsappPhone = CENTRALITA_EAR_OS.replace(/[^\d]/g, '');
   const whatsappHref = `https://wa.me/${cleanWhatsappPhone}?text=${encodeURIComponent(
     isOtzarretaRoute
-      ? `Hola Eduardo Martínez (Restaurante Ezkertza Berria · Derio), solicito disponibilidad para ${pax} pax (${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`
+      ? `Hola Centralita Oficial EAR OS, solicito disponibilidad en el Asador de Gala en Derio (Txorierri) para ${pax} pax (${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`
       : isArtistsRoute
         ? 'Hola Centralita EAR OS, solicito disponibilidad y presupuesto artístico para mi evento.'
         : `Hola Centralita EAR OS, solicito reserva asistida (${pax} pax · ${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`,
@@ -253,7 +248,7 @@ export function SmartSovereignDock({
           <MessageCircle className="h-3.5 w-3.5" />
           <span>
             {isOtzarretaRoute
-              ? `Eduardo · ${gatedWhatsappDisplay}`
+              ? 'WhatsApp Sala Derio'
               : isArtistsRoute
                 ? 'WhatsApp Artistas'
                 : 'WhatsApp 24/7'}

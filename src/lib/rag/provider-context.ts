@@ -31,6 +31,77 @@ const CLEAN_PHONE = CENTRALITA_EAR_OS.replace(/\D/g, '');
 const DEPOSIT_EUR_LABEL = DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',');
 const CALENDAR_BLOCK_URL = '/calendario/catering/restaurante-otzarreta?intent=bloquear';
 
+/** Identidad comercial institucional anti-picaresca (evita desintermediación en Google). */
+export const INSTITUTIONAL_OTZARRETA_LABEL =
+  'Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR';
+
+/** Etiqueta de sustitución canónica para cualquier dato de contacto directo previo a fianza. */
+export const MASKED_CENTRALITA_LABEL = `Centralita Oficial EAR OS: ${CENTRALITA_EAR_OS} (Horario 24/7)`;
+
+const SPANISH_PHONE_ANY_RE =
+  /(?:(?:\+|00)?34[\s.-]?)?(?<!\d)[6789]\d{2}(?:[\s.-]?\d{2,3}){2,3}(?!\d)/g;
+const PROVIDER_EMAIL_RE =
+  /\b[a-z0-9._%+-]+@(?!productoraear\.com\b)[a-z0-9.-]+\.[a-z]{2,}\b/gi;
+const PROVIDER_EXTERNAL_URL_RE =
+  /https?:\/\/(?:www\.)?(?!productoraear\.com\b|wa\.me\/34693693048\b|www\.google\.com\/maps\b|google\.com\/maps\b|maps\.google\.com\b)[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s)]*)?/gi;
+
+/**
+ * Contact-Gate estricto en salida (§2.1):
+ * Reemplaza cualquier número telefónico español de 9 dígitos (distinto de la
+ * Centralita +34 693 693 048), correo electrónico externo o URL directa de
+ * proveedor por `Centralita Oficial EAR OS: +34 693 693 048 (Horario 24/7)`.
+ */
+export function maskContactInfo(text: string): string {
+  if (!text) return text;
+  const phoneMasked = text.replace(SPANISH_PHONE_ANY_RE, (match) => {
+    const digits = match.replace(/\D/g, '');
+    const national9 = digits.length >= 9 ? digits.slice(-9) : digits;
+    if (national9 === '693693048') {
+      return match;
+    }
+    if (national9.length === 9 && /^[6789]\d{8}$/.test(national9)) {
+      return MASKED_CENTRALITA_LABEL;
+    }
+    return match;
+  });
+
+  return phoneMasked
+    .replace(PROVIDER_EMAIL_RE, MASKED_CENTRALITA_LABEL)
+    .replace(PROVIDER_EXTERNAL_URL_RE, MASKED_CENTRALITA_LABEL);
+}
+
+/**
+ * Filtrado anti-picaresca de nombres comerciales repetitivos en copy público (§2.2):
+ * Proyecta la identidad institucional asociada al ecosistema Productora EAR.
+ */
+export function sanitizeCommercialIdentity(text: string): string {
+  if (!text) return text;
+  return text
+    .replace(
+      /\b(?:Caser[ií]o\s+)?Restaurante\s+(?:Jatetxea\s+)?Ezkertza\s+Berria(?:\s*&\s*Otzarreta)?\b/gi,
+      INSTITUTIONAL_OTZARRETA_LABEL,
+    )
+    .replace(/\bEzkertza\s+Berria\s*&\s*Otzarreta\b/gi, INSTITUTIONAL_OTZARRETA_LABEL)
+    .replace(/\bRestaurante\s+Otzarreta\b/gi, INSTITUTIONAL_OTZARRETA_LABEL);
+}
+
+function finalizeOtzarretaResult(result: ProviderResolutionResult): ProviderResolutionResult {
+  if (!result.handled) return result;
+  return {
+    ...result,
+    reply: maskContactInfo(sanitizeCommercialIdentity(result.reply)),
+    action: result.action
+      ? {
+          ...result.action,
+          label: maskContactInfo(sanitizeCommercialIdentity(result.action.label)),
+          url: result.action.url
+            ? result.action.url.replace(/wa\.me\/(?!34693693048\b)\d{9,15}/gi, `wa.me/${CLEAN_PHONE}`)
+            : undefined,
+        }
+      : undefined,
+  };
+}
+
 /**
  * Deep link de mapa de la ficha insignia.
  * Fuente única: la sede canónica declarada en la cabecera de este módulo
@@ -119,6 +190,13 @@ export function resolveOtzarretaQuery(
   rawQuery: string,
   options?: { tenantScoped?: boolean },
 ): ProviderResolutionResult {
+  return finalizeOtzarretaResult(resolveOtzarretaQueryCore(rawQuery, options));
+}
+
+function resolveOtzarretaQueryCore(
+  rawQuery: string,
+  options?: { tenantScoped?: boolean },
+): ProviderResolutionResult {
   const q = rawQuery.toLowerCase().trim();
   const tenantScoped = options?.tenantScoped === true;
   const mentionsOtzarretaBrand = /\b(?:otzarreta|ezkertza)\b/i.test(q);
@@ -149,6 +227,76 @@ export function resolveOtzarretaQuery(
       reply: '',
       shouldEscalate: false,
     };
+  }
+
+  // 00-A. QUIRÚRGICO #1: Comparativa Menú Asador (155 € + IVA) vs. Menú Soberano (185 € + IVA)
+  if (
+    q.includes('soberano') ||
+    q.includes('185') ||
+    ((q.includes('asador') || q.includes('155')) &&
+      (q.includes('diferencia') || q.includes('compar') || q.includes('vs') || q.includes('menu') || q.includes('menú')))
+  ) {
+    return finalizeOtzarretaResult({
+      handled: true,
+      reply:
+        `En el ${INSTITUTIONAL_OTZARRETA_LABEL} (tradición desde ${OTZARRETA_ENTITY.foundedYear}), esta es la diferencia exacta entre ambos menús de gala:\n` +
+        `• Menú Asador (155,00 € + IVA): el protagonista es la brasa al carbón de encina y sarmiento de Eduardo Martínez.\n` +
+        `• Menú Soberano (185,00 € + IVA): el servicio de gala más alto, con las piezas nobles de la casa (marisco, txangurro, pescados salvajes y maridaje de reserva).\n` +
+        `• Incluido en ambos menús: suplemento de celíacos e intolerancias a 0,00 € y aparcamiento privado de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas incluido.\n` +
+        `Para gestionar tu propuesta o visita técnica, te atendemos en ${MASKED_CENTRALITA_LABEL}.`,
+      action: {
+        type: 'date_picker',
+        label: `Bloquear fecha con depósito Price-Lock de ${DEPOSITO_STRIPE_EUR} €`,
+        url: CALENDAR_BLOCK_URL,
+      },
+      shouldEscalate: false,
+    });
+  }
+
+  // 00-B. QUIRÚRGICO #2: Plan B de lluvia en el jardín (boda 120 personas / 50-200 interior / 350 carpa)
+  if (
+    q.includes('lluvia') ||
+    q.includes('llueve') ||
+    q.includes('chaparron') ||
+    q.includes('chaparrón') ||
+    q.includes('mal tiempo') ||
+    q.includes('plan b')
+  ) {
+    return finalizeOtzarretaResult({
+      handled: true,
+      reply:
+        `El caserío (${INSTITUTIONAL_OTZARRETA_LABEL}) cuenta con un comedor acristalado, climatizado e insonorizado con aforo garantizado de 50 a ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales. Una boda de 120 comensales entra con holgura absoluta en el interior sin necesidad de carpas improvisadas. La carpa exterior de jardín cubre banquetes de hasta ${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} pax. Atención coordinada en ${MASKED_CENTRALITA_LABEL}.`,
+      action: {
+        type: 'dossier',
+        label: 'Ver espacios acristalados y Plan B',
+        url: '/otzarreta',
+      },
+      shouldEscalate: false,
+    });
+  }
+
+  // 00-C. QUIRÚRGICO #3: Fianza / Depósito Price-Lock 100,00 € en Stripe con sello SHA-256
+  if (
+    q.includes('fianza') ||
+    q.includes('deposito') ||
+    q.includes('depósito') ||
+    q.includes('bloquear') ||
+    q.includes('price-lock') ||
+    q.includes('price lock') ||
+    q.includes('señal') ||
+    q.includes('senal')
+  ) {
+    return finalizeOtzarretaResult({
+      handled: true,
+      reply:
+        `La reserva en el ${INSTITUTIONAL_OTZARRETA_LABEL} se formaliza exclusivamente mediante un depósito Price-Lock de ${DEPOSIT_EUR_LABEL} € en Stripe con sello SHA-256. Este importe se deduce al 100% de la liquidación final del banquete y congela la fecha atómicamente en el calendario impidiendo que otra pareja la reserve. Para asistencia inmediata, ${MASKED_CENTRALITA_LABEL}.`,
+      action: {
+        type: 'date_picker',
+        label: `Bloquear fecha con depósito Price-Lock de ${DEPOSITO_STRIPE_EUR} €`,
+        url: CALENDAR_BLOCK_URL,
+      },
+      shouldEscalate: false,
+    });
   }
 
   // 0. CÓMO LLEGAR · accesos · mapa (chip «Cómo llegar»).

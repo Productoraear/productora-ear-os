@@ -121,9 +121,9 @@ async function runSuite(): Promise<void> {
     `[FAIL FIREWALL] Fuga de Edwin Agudelo en fallback de Otzarreta: ${hostilePurge.sanitizedText}`,
   );
   assert.equal(
-    hostilePurge.sanitizedText.includes('+34 619 455 396'),
+    hostilePurge.sanitizedText.includes('+34 693 693 048'),
     true,
-    '[FAIL FIREWALL] El fallback de Otzarreta debe derivar al móvil de Eduardo Martínez (+34 619 455 396)',
+    '[FAIL FIREWALL] El fallback de Otzarreta debe derivar a la Centralita Oficial (+34 693 693 048) sin filtrar teléfonos directos',
   );
 
   // 3. Ejecutar los 3 Casos Reales del Golden Eval Militar contra el Route Handler real

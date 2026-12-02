@@ -1,4 +1,25 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** ANTI_LEAK_CONTACT_GATE_AND_SURGICAL_OTZARRETA_MAITRE
+- **Fecha:** 2026-12-02 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA: SANITIZACIÓN ANTI-FUGAS, CONTACT-GATE & AGENTE QUIRÚRGICO*
+- **Ejecutor:** Antigravity (Arquitecto Orquestador)
+- **estado_bloque:** VERIFICADO (Contact-Gate 100% Sellado · 3/3 Preguntas Quirúrgicas PASS · tsc Exit 0 · W53_T20 Exit 0 · Chips & Military Eval PASS · Árbol Git Limpio)
+- **archivos_intervenidos:**
+  - `src/lib/rag/provider-context.ts`: Implementación de `maskContactInfo(text)`, `sanitizeCommercialIdentity(text)`, `INSTITUTIONAL_OTZARRETA_LABEL` (`Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR`) y las 3 ramas quirúrgicas del Maître (Asador 155 € vs. Soberano 185 €, Plan B lluvia 120 pax / 50–200 interior / 350 carpa, y Depósito Price-Lock 100,00 € Stripe SHA-256).
+  - `src/app/api/concierge/chat/route.ts`: Aplicación obligatoria de `maskContactInfo(sanitizeCommercialIdentity(...))` en todas las rutas de respuesta y `sanitizeActionForContactGate` en botones `action`, precedencia del sandbox Otzarreta antes de `evaluatePanicButton` (evitando secuestro por umbral 5.000 € en bodas de 120 pax) y derivación exclusiva a Centralita `+34 693 693 048`.
+  - `src/lib/agents/anti-hallucination-firewall.ts`: Sustitución del fallback de `/otzarreta` hacia identidad institucional y Centralita `+34 693 693 048` sin teléfonos directos.
+  - `src/components/spatial/SmartSovereignDock.tsx`: Canalización estricta de voz y WhatsApp públicos a Centralita Oficial `+34 693 693 048` antes del depósito Price-Lock.
+  - `src/components/concierge/SovereignConciergeWidget.tsx`: Corrección del hook de historial continuo (`messagesRef` + guarda en `useEffect` para no reiniciar al mensaje de bienvenida cuando existe conversación activa) y saneamiento de identidad institucional en `/otzarreta`.
+  - `tests/military_golden_eval_suite.ts`: Alineado el aserto de fallback del cortafuegos con Centralita Oficial `+34 693 693 048`.
+- **evidence[]:**
+  - CLAIM-CG-01 :: cmd="node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-12-02T11:21Z
+  - CLAIM-CG-02 :: cmd="node scripts/audit_elevation_task_harness.cjs --task=W53_T20" :: exit=0 :: verdict="PASS" :: ts=2026-12-02T11:21Z
+  - CLAIM-CG-03 :: cmd="POST /api/concierge/chat (Q1 Asador vs Soberano, Q2 Lluvia 120 pax, Q3 Fianza Price-Lock 100 €)" :: exit=0 :: phoneLeaks=0 :: commercialNameLeaks=0 :: ts=2026-12-02T11:22Z
+  - CLAIM-CG-04 :: cmd="npm run verify:concierge-chips && node ./node_modules/tsx/dist/cli.mjs tests/military_golden_eval_suite.ts && npm run audit:phone" :: exit=0 :: verdict="PASS" :: ts=2026-12-02T11:22Z
+
+---
+
+# SIGMA://CLOSE/v1
 - **Task ID:** FOUNDATION_10X_OMEGA_DIAMANTE_V13_SCLASS
 - **Fecha:** 2026-12-02 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Sistémico — *DIRECTIVA SUPREMA DE ARQUITECTURA S-CLASS: FUNDACIÓN TOTAL 10X & DOMINANCIA*

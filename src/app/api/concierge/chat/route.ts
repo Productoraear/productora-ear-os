@@ -17,7 +17,13 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
-import { OTZARRETA_MAPS_URL, resolveOtzarretaQuery } from '@/lib/rag/provider-context';
+import {
+  INSTITUTIONAL_OTZARRETA_LABEL,
+  OTZARRETA_MAPS_URL,
+  maskContactInfo,
+  resolveOtzarretaQuery,
+  sanitizeCommercialIdentity,
+} from '@/lib/rag/provider-context';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import { assembleMultiVaultRAGContext } from '@/lib/rag/multi-vault-aggregator';
 import { buildAgentMinimumStandardBlock } from '@/lib/agents/agent-minimum-standard';
@@ -1032,43 +1038,78 @@ export async function POST(req: NextRequest) {
 
     const mem = extractThreadMemory(message, history, pathname, slug);
     const firewallScope = { providerSlug: slug, pathname };
+    const isOtzTenant = isOtzarretaTenant(pathname, slug);
 
-    // MAMPARO 5: Panic Button / Desvío Humano Inmediato (< 60s)
-    const panicVerdict = evaluatePanicButton({
-      messageText: message,
-      providerSlug: slug,
-      totalEur: mem.pax && isOtzarretaContext ? mem.pax * 155 : undefined,
-    });
-    if (panicVerdict.triggered) {
-      return NextResponse.json({
-        success: true,
-        reply: panicVerdict.replyText,
-        agentState: 'MUTED_FOR_HUMAN',
-        shouldEscalate: true,
-        action: {
-          type: 'whatsapp',
-          label: `Llamar a ${panicVerdict.targetName}`,
-          url: `tel:${panicVerdict.targetPhone.replace(/\s+/g, '')}`,
-        },
-        timestamp: new Date().toISOString(),
-      });
-    }
+    const sanitizeActionForContactGate = (
+      action?: ConciergeResolution['action'],
+    ): ConciergeResolution['action'] => {
+      if (!action) return action;
+      let safeUrl = action.url;
+      if (safeUrl) {
+        if (/^tel:/i.test(safeUrl) && !safeUrl.includes(CLEAN_PHONE)) {
+          safeUrl = `tel:+${CLEAN_PHONE}`;
+        }
+        if (/wa\.me\//i.test(safeUrl)) {
+          safeUrl = safeUrl.replace(/wa\.me\/(?!34693693048\b)\d{9,15}/gi, `wa.me/${CLEAN_PHONE}`);
+        }
+      }
+      return {
+        ...action,
+        label: maskContactInfo(sanitizeCommercialIdentity(action.label)),
+        url: safeUrl,
+      };
+    };
 
-    // 0. SANDBOX DETERMINISTA DE TENANT (/otzarreta):
-    // En la ficha de Eduardo Martínez (Derio), las reglas contractuales de sala (celíacos 0,00 €,
-    // acústica < 75 dB SPL en salón interior, cómo llegar/120 plazas, menús oficiales) responden
-    // directamente desde el motor verificado sin deriva estocástica ni cruce con otros proveedores.
-    if (isOtzarretaTenant(pathname, slug)) {
+    const sanitizeReplyText = (rawText: string): string =>
+      maskContactInfo(sanitizeCommercialIdentity(rawText));
+
+    // 0. SANDBOX DETERMINISTA QUIRÚRGICO DE TENANT (/otzarreta):
+    // Evalúa ANTES del Panic Button por umbral de 5.000 € para que consultas de boda
+    // de 120 pax con lluvia, comparativa Asador/Soberano, fianza Price-Lock 100 €,
+    // celíacos o acústica respondan con precisión quirúrgica y cero fugas de teléfono.
+    const explicitHumanRequest =
+      /\b(?:quiero hablar con (?:una persona|un humano|alguien|el due[ñn]o|el responsable)|p[aá]same con alguien|no me entiendes|humano|persona real|operador(?:a)?|atenci[oó]n personal|ll[aá]mame|contactar directamente)\b/i.test(
+        message,
+      );
+
+    if (isOtzTenant && !explicitHumanRequest) {
       const strictOtz = resolveOtzarretaQuery(message, { tenantScoped: true });
       if (strictOtz.handled) {
+        const fw = interceptAndValidateOutput(strictOtz.reply, null, [], firewallScope);
         return NextResponse.json({
           success: true,
-          reply: interceptAndValidateOutput(strictOtz.reply, null, [], firewallScope).sanitizedText,
-          action: strictOtz.action,
+          reply: sanitizeReplyText(fw.sanitizedText),
+          action: sanitizeActionForContactGate(strictOtz.action),
           shouldEscalate: strictOtz.shouldEscalate,
           timestamp: new Date().toISOString(),
         });
       }
+    }
+
+    // MAMPARO 5: Panic Button / Desvío Humano Inmediato (< 60s) con Contact-Gate estricto
+    const panicVerdict = evaluatePanicButton({
+      messageText: message,
+      providerSlug: slug,
+      totalEur: !isOtzTenant && mem.pax && isOtzarretaContext ? mem.pax * 155 : undefined,
+    });
+    if (panicVerdict.triggered) {
+      const safePanicReply = sanitizeReplyText(
+        isOtzTenant
+          ? `Te pongo en contacto inmediato con nuestra dirección de sala para el ${INSTITUTIONAL_OTZARRETA_LABEL} a través de la Centralita Oficial EAR OS: ${CENTRALITA_EAR_OS} (Horario 24/7).`
+          : panicVerdict.replyText,
+      );
+      return NextResponse.json({
+        success: true,
+        reply: safePanicReply,
+        agentState: 'MUTED_FOR_HUMAN',
+        shouldEscalate: true,
+        action: {
+          type: 'whatsapp',
+          label: `Llamar a Centralita Oficial (${CENTRALITA_EAR_OS})`,
+          url: `tel:+${CLEAN_PHONE}`,
+        },
+        timestamp: new Date().toISOString(),
+      });
     }
 
     // 1. INFERENCIA NEURAL PRIMARIA CON CLAUDE HAIKU 4.5
@@ -1091,8 +1132,10 @@ export async function POST(req: NextRequest) {
       }
       return NextResponse.json({
         success: true,
-        reply: interceptAndValidateOutput(neuralReply, null, [450, 600, 1200], firewallScope).sanitizedText,
-        action,
+        reply: sanitizeReplyText(
+          interceptAndValidateOutput(neuralReply, null, [450, 600, 1200], firewallScope).sanitizedText,
+        ),
+        action: sanitizeActionForContactGate(action),
         shouldEscalate: message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio'),
         timestamp: new Date().toISOString(),
       });
@@ -1103,8 +1146,10 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      reply: interceptAndValidateOutput(resolution.reply, null, [450, 600, 1200], firewallScope).sanitizedText,
-      action: resolution.action,
+      reply: sanitizeReplyText(
+        interceptAndValidateOutput(resolution.reply, null, [450, 600, 1200], firewallScope).sanitizedText,
+      ),
+      action: sanitizeActionForContactGate(resolution.action),
       shouldEscalate: resolution.shouldEscalate,
       timestamp: new Date().toISOString(),
     });

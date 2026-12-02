@@ -16,6 +16,7 @@
  */
 
 import {
+  CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
   LOGISTICA_EUR_PER_KM,
   SUPLEMENTO_HOTEL_EUR,
@@ -25,7 +26,6 @@ import {
 import {
   EZKERTZA_DAILY_AND_SPECIAL_MENUS,
   OTZARRETA_COMMUNION_MENUS,
-  OTZARRETA_ENTITY,
   OTZARRETA_GROUP_MENUS,
   OTZARRETA_WEDDING_MENUS,
 } from '@/lib/constants/otzarreta-entity';
@@ -184,11 +184,11 @@ export function interceptAndValidateOutput(
       `Aviso de Cortafuegos: Respuesta recalculada con cero margen de error sobre los contratos oficiales de la casa.`;
   } else if (isOtzarretaScope) {
     deterministicReplacement =
-      `En Restaurante Ezkertza Berria & Otzarreta (Derio, Bizkaia) nuestras tarifas oficiales verificadas son:\n` +
+      `En el Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR nuestras tarifas oficiales verificadas son:\n` +
       `  · Menús de Gala dirigidos por Eduardo Martínez: desde 145,00 € hasta 185,00 € (+10% IVA).\n` +
       `  · Adaptación para celíacos, alérgenos y menú vegano: suplemento 0,00 € (pan sin gluten en carta 2,50 €).\n` +
-      `  · Bloqueo oficial de fecha en exclusiva (1 boda/día): fianza deducible de ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €.\n` +
-      `Para atención directa de sala o propuestas a medida, contacta con Eduardo Martínez en el ${OTZARRETA_ENTITY.whatsappPhone}.`;
+      `  · Bloqueo oficial de fecha en exclusiva (1 boda/día): depósito Price-Lock de ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € en Stripe con sello SHA-256 (100% deducible).\n` +
+      `Para atención directa de sala o propuestas a medida, contacta con la Centralita Oficial EAR OS: ${CENTRALITA_EAR_OS} (Horario 24/7).`;
   } else {
     deterministicReplacement =
       `Las cifras oficiales de catálogo son:\n` +
