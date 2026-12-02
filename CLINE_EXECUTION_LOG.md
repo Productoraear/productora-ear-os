@@ -1,3 +1,23 @@
+# SIGMA://CAD_DECORATOR/v1 · SIGMA://CLOSE/v1
+- **Task ID:** PORTAL_SAVE_FIX_BODAS_URL_INGEST_AND_SEATING_CAD_2D_SUITE
+- **Fecha:** 2026-12-02 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA S-CLASS: INGESTA URL BODAS.NET, CORRECCIÓN DE PORTAL & TRANSFORMACIÓN CAD 2D DEL SEATING PLANNER (7 BIBLIOTECAS, 6 CAPAS, COTAS Y UNDO/REDO)*
+- **Ejecutor:** Orquestador Supremo `/swarm` + 4 Subagentes (`portal-fixer`, `trojan-ingestor`, `seating-cad`, `cad-portal-verifier`) + Auditoría E2E Live Chromium `:3007`
+- **estado_bloque:** VERIFICADO (Guardado PostgreSQL 16 Real en `/portal/proveedor` · Extractor `/api/trojan/ingest-url` 10/10 PASS · Suite CAD 2D 64 Elementos Vectoriales en 7 Bibliotecas y 6 Capas · 281/281 Aserciones Seating · E2E Chrome 0 Errores Consola · tsc Exit 0 · SSOT Intacto · Árbol Git Limpio)
+- **archivos_intervenidos:**
+  - **Misión 1 (Portal Proveedor):** `src/app/(portal)/portal/proveedor/page.tsx`, `src/app/actions/portal-provider-actions.ts`, `src/components/providers/ProviderUniversalCockpit.tsx` (soporte `ALLOW_LOCAL_DEV_PORTAL=true`, localhost dev y `ear_provider_token` en tiempo constante preservando `requireAdminFromHeaders` + `EAR_ADMIN_TOKEN` fail-closed en prod; `dirtyKeys` completo para mutaciones/limpiezas/categoría; Toast OLED con claves persistidas en PostgreSQL 16; panel UI "Importar Escaparate Bodas.net por URL").
+  - **Misión 2 (Extractor Bodas.net URL):** `src/lib/providers/bodas-url-extractor.ts`, `src/app/api/trojan/ingest-url/route.ts`, `scripts/verify_trojan_ingest_url.ts` (Cheerio JSON-LD `LocalBusiness`/`Restaurant` + `@graph` + `geo` lat/lng + galería full-res + mapeo Zod `ProviderTrojanOnboardingSchema` y claves del catálogo de 380 campos + `maskContactInfo()` hacia `+34 693 693 048` + anti-SSRF).
+  - **Misión 3 (Seating Planner CAD 2D Figma-Grade):** `src/lib/seating/seating-plan.ts`, `src/lib/seating/seating-codec.ts`, `src/lib/seating/seating-pricing.ts`, `src/components/seating/{DecorPalettePanel,FixtureGlyph,SeatToolbar,SeatingBoard,SeatingHeaderActions,SeatingPlanner,SeatingPrintSheet}.tsx`, `scripts/verify_seating_planner.ts` (64 elementos vectoriales insertables = 60 `FixtureKind` + 4 presets mesa Ø150/180/200 e Imperial 200×100 cm en 7 bibliotecas; 6 capas `floor|structure|furniture|seating|decor|overhead` + `heightCm` + `zOrder` + `locked`; Undo/Redo inmutable `past|present|future` con contadores y atajos `Ctrl+Z`, `Ctrl+Shift+Z`, `Ctrl+Y`, `Ctrl+D`, `Alt+Arrastrar`, `Supr`; cuadrícula `10/25/50/Libre cm`; auditoría de pasillos `< 60 cm`; selección múltiple marquee + `Shift+Clic`; rotación imantada `15°/45°/90°`; fix síncrono React 19 `historyRef`).
+  - **Verificación E2E Live:** `scripts/verify_live_portal_and_seating_cad.mjs` (auditoría real Chromium contra `localhost:3007`).
+- **evidence[]:**
+  - CLAIM-CAD-01 :: cmd="node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-12-02T16:47Z
+  - CLAIM-CAD-02 :: cmd="npm run verify:seating-planner" :: exit=0 :: assertions=281 :: vectorElements=64 :: layers=6 :: ts=2026-12-02T16:47Z
+  - CLAIM-CAD-03 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_trojan_ingest_url.ts" :: exit=0 :: assertions="10/10_PASS" :: phoneLeaks=0 :: ts=2026-12-02T16:47Z
+  - CLAIM-CAD-04 :: cmd="npm run audit:phone && npm run audit:ssot && npm run audit:metacompiler-enterprise:probe" :: exit=0 :: phoneViolations=0 :: metacompiler="25/25_VERDE" :: ts=2026-12-02T16:47Z
+  - CLAIM-CAD-05 :: cmd="node scripts/verify_live_portal_and_seating_cad.mjs (localhost:3007)" :: exit=0 :: portalDbPersisted=true :: seatingTabs=7 :: ctrlD_ctrlZ_ctrlY="PASS" :: consoleErrors=0 :: ts=2026-12-02T21:31Z
+
+---
+
 # SIGMA://CLOSE/v1
 - **Task ID:** NEURAL_BRAIN_OTZARRETA_AND_SEMANTIC_MAITRE_REFACTOR
 - **Fecha:** 2026-12-02 (CET)

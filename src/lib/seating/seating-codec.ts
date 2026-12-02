@@ -19,14 +19,21 @@
  */
 
 import {
+  CHAIR_STYLES,
   DIETARY_TAGS,
-  GUEST_TAGS,
   FIXTURE_KINDS,
+  FIXTURE_SPEC,
+  GUEST_TAGS,
+  LAYER_ORDER,
   clampSeats,
   clampScale,
   isGuestSeated,
   normalizeRotation,
+  resolveElementLayer,
+  resolveFixtureHeightCm,
   tableSeatRange,
+  type CanvasLayer,
+  type ChairStyle,
   type DietaryTag,
   type FixtureKind,
   type GuestTag,
@@ -74,10 +81,29 @@ const DIETARY_CODE: Readonly<Record<DietaryTag, string>> = Object.freeze({
   otro: 'o',
 });
 
-const MAX_HASH_LENGTH = 24000;
+/** Códigos compactos de las 6 capas CAD (`floor`, `structure`, `furniture`, `seating`, `decor`, `overhead`). */
+const LAYER_CODE: Readonly<Record<CanvasLayer, string>> = Object.freeze({
+  floor: 'l',
+  structure: 's',
+  furniture: 'f',
+  seating: 'e',
+  decor: 'd',
+  overhead: 'o',
+});
+
+/** Códigos compactos de los 5 estilos de sillería. */
+const CHAIR_STYLE_CODE: Readonly<Record<ChairStyle, string>> = Object.freeze({
+  chiavari: 'c',
+  crossback: 'x',
+  tiffany: 't',
+  medallion: 'm',
+  'rustic-bench': 'b',
+});
+
+const MAX_HASH_LENGTH = 32000;
 const MAX_TABLES = 200;
 const MAX_GUESTS = 500;
-const MAX_FIXTURES = 40;
+const MAX_FIXTURES = 200;
 
 /**
  * Formato v2 del token:
@@ -143,9 +169,59 @@ function optionalNumber(cell: string | undefined, fallback: number): number {
  * esquema lo decide la cabecera, pero aceptar ambas anchuras aquí es lo que
  * permite que un token viejo no reviente.
  */
+function decodeLayerCell(cell: string | undefined): CanvasLayer | undefined {
+  if (cell === undefined || cell === '' || cell === '-') return undefined;
+  const matched = LAYER_ORDER.find((candidate) => LAYER_CODE[candidate] === cell);
+  if (matched === undefined) {
+    throw new SeatingPlanError('UNKNOWN_SCHEMA', `capa CAD desconocida: ${cell}`);
+  }
+  return matched;
+}
+
+function decodeZOrderCell(cell: string | undefined): number | undefined {
+  if (cell === undefined || cell === '' || cell === '-') return undefined;
+  const parsed = Number.parseInt(cell, 10);
+  if (!Number.isFinite(parsed)) {
+    throw new SeatingPlanError('UNKNOWN_SCHEMA', `profundidad zOrder inválida: ${cell}`);
+  }
+  const clamped = Math.max(-1000, Math.min(1000, Math.trunc(parsed)));
+  return clamped === 0 ? undefined : clamped;
+}
+
+function decodeLockedCell(cell: string | undefined): boolean | undefined {
+  if (cell === undefined || cell === '' || cell === '-' || cell === '0') return undefined;
+  if (cell === '1') return true;
+  throw new SeatingPlanError('UNKNOWN_SCHEMA', `bandera locked inválida: ${cell}`);
+}
+
+function decodeChairStyleCell(cell: string | undefined): ChairStyle | undefined {
+  if (cell === undefined || cell === '' || cell === '-') return undefined;
+  const matched = CHAIR_STYLES.find((candidate) => CHAIR_STYLE_CODE[candidate] === cell);
+  if (matched === undefined) {
+    throw new SeatingPlanError('UNKNOWN_SCHEMA', `estilo de silla desconocido: ${cell}`);
+  }
+  return matched;
+}
+
+function decodePositiveCmCell(cell: string | undefined): number | undefined {
+  if (cell === undefined || cell === '' || cell === '-') return undefined;
+  const parsed = Number.parseInt(cell, 10);
+  if (!Number.isFinite(parsed) || parsed < 0 || parsed > 2000) {
+    throw new SeatingPlanError('UNKNOWN_SCHEMA', `medida en cm inválida: ${cell}`);
+  }
+  return Math.trunc(parsed);
+}
+
+function appendCompactExtras(base: readonly string[], extras: readonly string[]): string {
+  let end = extras.length;
+  while (end > 0 && extras[end - 1] === '-') end -= 1;
+  if (end === 0) return base.join(',');
+  return [...base, ...extras.slice(0, end)].join(',');
+}
+
 function decodeRow(row: string, context: DecodeContext): SeatingTable {
   const cells = row.split(',');
-  if (cells.length !== 5 && cells.length !== 7) {
+  if (cells.length !== 5 && (cells.length < 7 || cells.length > 12)) {
     throw new SeatingPlanError('UNKNOWN_SCHEMA', `fila ${context.position + 1} inválida`);
   }
   const shapeCode = cells[1];
@@ -166,6 +242,11 @@ function decodeRow(row: string, context: DecodeContext): SeatingTable {
   if (!Number.isFinite(x) || !Number.isFinite(y)) {
     throw new SeatingPlanError('UNKNOWN_SCHEMA', `coordenadas no válidas en fila ${context.position + 1}`);
   }
+  const layer = decodeLayerCell(cells[7]);
+  const zOrder = decodeZOrderCell(cells[8]);
+  const locked = decodeLockedCell(cells[9]);
+  const chairStyle = decodeChairStyleCell(cells[10]);
+  const diameterCm = decodePositiveCmCell(cells[11]);
   return {
     id: `mesa-${context.position + 1}`,
     label: readValue(context, cells[0] ?? '').slice(0, 40),
@@ -175,13 +256,18 @@ function decodeRow(row: string, context: DecodeContext): SeatingTable {
     y,
     rotation: normalizeRotation(optionalNumber(cells[5], 0)),
     scale: clampScale(optionalNumber(cells[6], 1)),
+    ...(layer !== undefined ? { layer } : {}),
+    ...(zOrder !== undefined ? { zOrder } : {}),
+    ...(locked === true ? { locked: true } : {}),
+    ...(chairStyle !== undefined ? { chairStyle } : {}),
+    ...(diameterCm !== undefined ? { diameterCm } : {}),
   };
 }
 
-/** Una fila de mobiliario: `<kindIdx>,<labelIdx>,<x>,<y>,<rotation>,<scale>`. */
+/** Una fila de mobiliario: `<kindIdx>,<labelIdx>,<x>,<y>,<rotation>,<scale>[,<layer>,<zOrder>,<locked>,<heightCm>]`. */
 function decodeFixtureRow(row: string, context: DecodeContext): SeatingFixture {
   const cells = row.split(',');
-  if (cells.length !== 6) {
+  if (cells.length < 6 || cells.length > 10) {
     throw new SeatingPlanError('UNKNOWN_SCHEMA', `mobiliario ${context.position + 1} inválido`);
   }
   const kindIndex = Number.parseInt(cells[0] ?? '', 10);
@@ -194,6 +280,10 @@ function decodeFixtureRow(row: string, context: DecodeContext): SeatingFixture {
   if (!Number.isFinite(x) || !Number.isFinite(y)) {
     throw new SeatingPlanError('UNKNOWN_SCHEMA', `coordenadas de mobiliario no válidas (${context.position + 1})`);
   }
+  const layer = decodeLayerCell(cells[6]) ?? FIXTURE_SPEC[kind].defaultLayer;
+  const zOrder = decodeZOrderCell(cells[7]);
+  const locked = decodeLockedCell(cells[8]);
+  const heightCm = decodePositiveCmCell(cells[9]) ?? FIXTURE_SPEC[kind].heightCm;
   return {
     id: `mobiliario-${context.position + 1}`,
     kind,
@@ -202,6 +292,10 @@ function decodeFixtureRow(row: string, context: DecodeContext): SeatingFixture {
     y,
     rotation: normalizeRotation(optionalNumber(cells[4], 0)),
     scale: clampScale(optionalNumber(cells[5], 1)),
+    layer,
+    heightCm,
+    ...(zOrder !== undefined ? { zOrder } : {}),
+    ...(locked === true ? { locked: true } : {}),
   };
 }
 
@@ -302,8 +396,8 @@ export function encodePlan(plan: SeatingPlan): string {
     String(SCHEMA_VERSION),
   ].join(',');
 
-  const rows = plan.tables.map((table) =>
-    [
+  const rows = plan.tables.map((table) => {
+    const base = [
       indexOf(table.label),
       SHAPE_CODE[table.shape],
       String(clampSeats(table.shape, table.seats)),
@@ -311,19 +405,39 @@ export function encodePlan(plan: SeatingPlan): string {
       String(table.y),
       String(table.rotation),
       String(table.scale),
-    ].join(','),
-  );
+    ];
+    const resolvedLayer = resolveElementLayer(table);
+    const zVal = table.zOrder !== undefined && Number.isFinite(table.zOrder) ? Math.trunc(table.zOrder) : 0;
+    const extras = [
+      resolvedLayer !== 'seating' ? LAYER_CODE[resolvedLayer] : '-',
+      zVal !== 0 ? String(zVal) : '-',
+      table.locked === true ? '1' : '-',
+      table.chairStyle !== undefined ? CHAIR_STYLE_CODE[table.chairStyle] : '-',
+      table.diameterCm !== undefined && Number.isFinite(table.diameterCm) ? String(Math.round(table.diameterCm)) : '-',
+    ];
+    return appendCompactExtras(base, extras);
+  });
 
-  const fixtureRows = plan.fixtures.map((fixture) =>
-    [
+  const fixtureRows = plan.fixtures.map((fixture) => {
+    const base = [
       String(FIXTURE_KINDS.indexOf(fixture.kind)),
       indexOf(fixture.label),
       String(fixture.x),
       String(fixture.y),
       String(fixture.rotation),
       String(fixture.scale),
-    ].join(','),
-  );
+    ];
+    const resolvedLayer = resolveElementLayer(fixture);
+    const zVal = fixture.zOrder !== undefined && Number.isFinite(fixture.zOrder) ? Math.trunc(fixture.zOrder) : 0;
+    const heightCm = resolveFixtureHeightCm(fixture);
+    const extras = [
+      resolvedLayer !== FIXTURE_SPEC[fixture.kind].defaultLayer ? LAYER_CODE[resolvedLayer] : '-',
+      zVal !== 0 ? String(zVal) : '-',
+      fixture.locked === true ? '1' : '-',
+      heightCm !== FIXTURE_SPEC[fixture.kind].heightCm ? String(heightCm) : '-',
+    ];
+    return appendCompactExtras(base, extras);
+  });
 
   const guestRows = plan.guests.map((guest) => {
     const tableSpot = isGuestSeated(guest) ? tableIndexById.get(guest.tableId ?? '') : undefined;

@@ -18,35 +18,68 @@
  */
 
 import {
+  CHAIR_STYLES,
+  CLASSIC_FIXTURE_KINDS,
+  DECOR_FIXTURE_KINDS,
+  DECOR_PALETTE_CATALOG,
+  FIXTURE_KINDS,
   FIXTURE_SPEC,
+  GRID_SNAP_OPTIONS_CM,
   GUEST_TAGS,
+  LAYER_ORDER,
   MAX_ELEMENT_SCALE,
   MAX_SEATS_BY_SHAPE,
   MAX_TABLE_SEATS,
+  MIN_CORRIDOR_CM,
   MIN_ELEMENT_SCALE,
   MIN_TABLE_SEATS,
+  ROTATION_SNAP_OPTIONS_DEG,
   SeatingPlanError,
+  TABLE_PRESETS,
   addFixture,
   addGuest,
+  addPresetTable,
+  addTable,
+  auditCorridorClearances,
   autoSeatGuests,
+  bringElementToFront,
   buildDefaultPlan,
+  canRedo,
+  canUndo,
+  createSeatingHistory,
+  duplicateSelection,
   effectiveMetrics,
   fixtureMetrics,
   guestAtSeat,
   guestsOfTable,
+  moveElement,
   nudgeTableSeats,
+  pushHistoryState,
+  redoHistory,
+  removeElements,
   removeFixture,
   removeTable,
+  resolveElementLayer,
+  resolveFixtureHeightCm,
   rotateElement,
   rotatedBounds,
   scaleElement,
   seatCapacity,
   seatGuest,
+  sendElementToBack,
+  setElementLayer,
+  setElementLocked,
+  setTableChairStyle,
   setTableSeats,
   setTableShape,
+  snapMeters,
+  snapRotationDeg,
+  sortRenderablesByLayer,
   tableSeatRange,
   tallyGuests,
+  toggleElementLocked,
   totalSeats,
+  undoHistory,
   unseatGuest,
   unseatedGuests,
   updateGuest,
@@ -557,6 +590,235 @@ assert(!href.includes('Ana') && !href.includes('Luis'), 'sutura: NINGÚN nombre 
 const hashParam = new URLSearchParams(href.split('?')[1]).get('seatingPlan');
 assert(isSeatingPlanHash(hashParam), 'sutura: el hash tiene forma válida');
 assert(!isSeatingPlanHash('<script>'), 'sutura: rechaza una query manipulada');
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * 25 · SISTEMA DE 6 CAPAS CAD (floor < structure < furniture < seating < decor < overhead)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+assert(
+  LAYER_ORDER.join(',') === 'floor,structure,furniture,seating,decor,overhead',
+  'capas: orden estricto de 6 capas floor < structure < furniture < seating < decor < overhead',
+);
+
+// Insertamos en orden inverso al esperado para demostrar que sortRenderablesByLayer ordena estrictamente.
+let layeredPlan = buildDefaultPlan({ pax: 16, venueCapacity: 60, eventName: 'Capas CAD 6' });
+layeredPlan = addFixture(layeredPlan, 'lighting-truss'); // overhead
+layeredPlan = addFixture(layeredPlan, 'photocall'); // decor
+layeredPlan = addFixture(layeredPlan, 'sofa-chester'); // furniture
+layeredPlan = addFixture(layeredPlan, 'bedouin-10x15'); // structure
+layeredPlan = addFixture(layeredPlan, 'aisle-white'); // floor
+const trussId = layeredPlan.fixtures[0]!.id;
+const photocallId = layeredPlan.fixtures[1]!.id;
+const sofaId = layeredPlan.fixtures[2]!.id;
+const bedouinId = layeredPlan.fixtures[3]!.id;
+const carpetId = layeredPlan.fixtures[4]!.id;
+const table1Id = layeredPlan.tables[0]!.id;
+const table2Id = layeredPlan.tables[1]!.id;
+
+assert(resolveElementLayer(layeredPlan.fixtures[4]!) === 'floor', 'capas: alfombra resuelve a floor');
+assert(resolveElementLayer(layeredPlan.fixtures[3]!) === 'structure', 'capas: carpa beduina resuelve a structure');
+assert(resolveElementLayer(layeredPlan.fixtures[2]!) === 'furniture', 'capas: sofá Chester resuelve a furniture');
+assert(resolveElementLayer(layeredPlan.tables[0]!) === 'seating', 'capas: mesa resuelve a seating');
+assert(resolveElementLayer(layeredPlan.fixtures[1]!) === 'decor', 'capas: photocall resuelve a decor');
+assert(resolveElementLayer(layeredPlan.fixtures[0]!) === 'overhead', 'capas: truss resuelve a overhead');
+
+const sortedInitial = sortRenderablesByLayer(layeredPlan);
+const posOf = (list: readonly { readonly id: string }[], id: string): number =>
+  list.findIndex((item) => item.id === id);
+
+assert(posOf(sortedInitial, carpetId) < posOf(sortedInitial, bedouinId), 'capas: floor < structure');
+assert(posOf(sortedInitial, bedouinId) < posOf(sortedInitial, sofaId), 'capas: structure < furniture');
+assert(posOf(sortedInitial, sofaId) < posOf(sortedInitial, table1Id), 'capas: furniture < seating');
+assert(posOf(sortedInitial, table1Id) < posOf(sortedInitial, photocallId), 'capas: seating < decor');
+assert(posOf(sortedInitial, photocallId) < posOf(sortedInitial, trussId), 'capas: decor < overhead');
+
+/* Traer al frente / Enviar al fondo operan DENTRO de la capa sin romper la jerarquía. */
+const table1Front = bringElementToFront(layeredPlan, { id: table1Id });
+const sortedAfterFront = sortRenderablesByLayer(table1Front);
+assert(
+  posOf(sortedAfterFront, table1Id) > posOf(sortedAfterFront, table2Id),
+  'orden Z: bringElementToFront coloca mesa-1 por delante de mesa-2',
+);
+assert(
+  bringElementToFront(table1Front, table1Id) === table1Front,
+  'orden Z: bringElementToFront es idempotente si ya está al frente de su capa',
+);
+
+const table1Back = sendElementToBack(table1Front, table1Id);
+const sortedAfterBack = sortRenderablesByLayer(table1Back);
+assert(
+  posOf(sortedAfterBack, table1Id) < posOf(sortedAfterBack, table2Id),
+  'orden Z: sendElementToBack coloca mesa-1 por detrás de mesa-2',
+);
+assert(
+  sendElementToBack(table1Back, table1Id) === table1Back,
+  'orden Z: sendElementToBack es idempotente si ya está al fondo de su capa',
+);
+
+const carpetFront = bringElementToFront(addFixture(layeredPlan, 'dancefloor'), carpetId);
+const sortedCarpetFront = sortRenderablesByLayer(carpetFront);
+assert(
+  posOf(sortedCarpetFront, carpetId) < posOf(sortedCarpetFront, bedouinId),
+  'capas: bringElementToFront en floor nunca salta encima de structure/seating',
+);
+
+const tableMovedToDecor = setElementLayer(layeredPlan, table1Id, 'decor');
+assert(resolveElementLayer(tableMovedToDecor.tables[0]!) === 'decor', 'capas: setElementLayer cambia capa explícitamente');
+assert(setElementLayer(tableMovedToDecor, table1Id, 'decor') === tableMovedToDecor, 'capas: setElementLayer es idempotente');
+
+/* Códec v2 preserva capa, zOrder, locked, chairStyle, diameterCm y heightCm. */
+const customLayered = setElementLocked(
+  bringElementToFront(setElementLayer(layeredPlan, photocallId, 'overhead'), photocallId),
+  bedouinId,
+  true,
+);
+const customWithChair = setTableChairStyle(customLayered, table1Id, 'crossback');
+const customRoundTrip = decodePlan(encodePlan(customWithChair));
+assert(resolveElementLayer(customRoundTrip.fixtures[1]!) === 'overhead', 'códec v2: conserva la capa personalizada');
+assert(customRoundTrip.fixtures[1]!.zOrder === customWithChair.fixtures[1]!.zOrder, 'códec v2: conserva zOrder');
+assert(customRoundTrip.fixtures[3]!.locked === true, 'códec v2: conserva bandera locked en carpa');
+assert(customRoundTrip.tables[0]!.chairStyle === 'crossback', 'códec v2: conserva chairStyle en mesa');
+assert(
+  encodePlan(decodePlan(encodePlan(customWithChair))) === encodePlan(customWithChair),
+  'códec v2: round-trip con 6 capas, zOrder, locked y chairStyle es estable',
+);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * 26 · MOTOR DE DESHACER / REHACER (UNDO / REDO INMUTABLE)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+const hist0 = createSeatingHistory(base);
+assert(hist0.past.length === 0 && hist0.future.length === 0, 'historial: nace con past y future vacíos');
+assert(canUndo(hist0) === false && canRedo(hist0) === false, 'historial: canUndo y canRedo son false al inicio');
+assert(undoHistory(hist0) === hist0 && redoHistory(hist0) === hist0, 'historial: undo/redo vacío es idempotente');
+assert(pushHistoryState(hist0, base) === hist0, 'historial: push idéntico no ensucia past');
+
+const step1Plan = addTable(base, 'rectangular');
+const hist1 = pushHistoryState(hist0, step1Plan);
+assert(hist1.past.length === 1 && hist1.present === step1Plan && hist1.future.length === 0, 'historial: push #1 registra past');
+assert(canUndo(hist1) === true && canRedo(hist1) === false, 'historial: tras push se puede deshacer y no rehacer');
+
+const step2Plan = addFixture(step1Plan, 'pergola');
+const hist2 = pushHistoryState(hist1, step2Plan);
+assert(hist2.past.length === 2 && hist2.present === step2Plan, 'historial: push #2 acumula en past');
+
+const undone1 = undoHistory(hist2);
+assert(undone1.present === step1Plan, 'historial: undo #1 vuelve a step1');
+assert(undone1.past.length === 1 && undone1.future.length === 1, 'historial: undo mueve present a future');
+assert(canUndo(undone1) === true && canRedo(undone1) === true, 'historial: permite undo y redo');
+
+const undone2 = undoHistory(undone1);
+assert(undone2.present === base && undone2.past.length === 0 && undone2.future.length === 2, 'historial: undo #2 vuelve a base');
+
+const redone1 = redoHistory(undone2);
+assert(redone1.present === step1Plan && redone1.past.length === 1 && redone1.future.length === 1, 'historial: redo #1 restaura step1');
+
+const branchedPlan = moveElement(step1Plan, firstId, 4.5, 5.0);
+const branched = pushHistoryState(redone1, branchedPlan);
+assert(branched.future.length === 0 && branched.present === branchedPlan, 'historial: nueva acción limpia la rama future');
+
+let capped = createSeatingHistory(base);
+for (let step = 1; step <= 5; step += 1) {
+  capped = pushHistoryState(capped, moveElement(capped.present, firstId, step, step), 3);
+}
+assert(capped.past.length === 3, 'historial: respeta maxDepth truncando estados antiguos');
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * 27 · PRECISIÓN CAD: SNAP 10/25/50/0 CM · ROTACIÓN 15/45/90 · LOCKED · CTRL+D · PASILLOS < 60 CM
+ * ═══════════════════════════════════════════════════════════════════════════ */
+assert(GRID_SNAP_OPTIONS_CM.join(',') === '10,25,50,0', 'snap: soporta 10, 25, 50 y 0 (libre) cm');
+assert(snapMeters(1.24, 10) === 1.2, 'snap 10cm: 1.24 m ⇒ 1.2 m');
+assert(snapMeters(1.38, 25) === 1.5, 'snap 25cm: 1.38 m ⇒ 1.5 m');
+assert(snapMeters(1.38, 50) === 1.5, 'snap 50cm: 1.38 m ⇒ 1.5 m');
+assert(snapMeters(1.37, 0) === 1.37, 'snap libre (0cm): conserva precisión centimétrica');
+
+assert(ROTATION_SNAP_OPTIONS_DEG.join(',') === '15,45,90', 'rotación imantada: soporta 15°, 45° y 90°');
+assert(snapRotationDeg(22, 15) === 15 && snapRotationDeg(23, 15) === 30, 'rotación imantada: paso 15°');
+assert(snapRotationDeg(30, 45) === 45 && snapRotationDeg(70, 90) === 90, 'rotación imantada: pasos 45° y 90°');
+
+/* Bloqueo (`locked`): impide mover, rotar, escalar o borrar accidentalmente una carpa/muro. */
+const withWall = addFixture(base, 'wall');
+const wallId = withWall.fixtures[0]!.id;
+const lockedWall = toggleElementLocked(withWall, wallId);
+assert(lockedWall.fixtures[0]!.locked === true, 'locked: activa bloqueo en muro');
+assert(moveElement(lockedWall, wallId, 9, 9) === lockedWall, 'locked: impide mover un muro bloqueado');
+assert(rotateElement(lockedWall, wallId, 90) === lockedWall, 'locked: impide rotar un muro bloqueado');
+assert(scaleElement(lockedWall, wallId, 1.4) === lockedWall, 'locked: impide escalar un muro bloqueado');
+assert(removeElements(lockedWall, [wallId]) === lockedWall, 'locked: impide borrar un muro bloqueado');
+assert(toggleElementLocked(lockedWall, wallId).fixtures[0]!.locked === false, 'locked: desbloquea al alternar');
+
+/* Duplicación rápida (`Ctrl+D` / `duplicateSelection`) */
+const dupResult = duplicateSelection(lockedWall, [firstId, wallId], 0.6);
+assert(dupResult.duplicatedIds.length === 2, 'Ctrl+D: duplica mesa y muro seleccionados');
+assert(dupResult.plan.tables.length === lockedWall.tables.length + 1, 'Ctrl+D: añade la mesa clonada');
+assert(dupResult.plan.fixtures.length === lockedWall.fixtures.length + 1, 'Ctrl+D: añade el fixture clonado');
+const clonedWall = dupResult.plan.fixtures[1]!;
+assert(clonedWall.locked === false, 'Ctrl+D: la copia nace desbloqueada para arrastrar al instante');
+assert(clonedWall.x === lockedWall.fixtures[0]!.x + 0.6, 'Ctrl+D: desplaza la copia +0.6 m');
+
+/* Auditoría automática de pasillos < 60 cm entre mesas y obstáculos */
+assert(MIN_CORRIDOR_CM === 60, 'pasillos: umbral mínimo canónico de 60 cm');
+const spaciousAudit = auditCorridorClearances(base);
+assert(spaciousAudit.ok === true, 'pasillos: el plano por defecto cumple >= 60 cm');
+const tightPlan = moveElement(base, base.tables[1]!.id, base.tables[0]!.x + 2.0, base.tables[0]!.y);
+const tightAudit = auditCorridorClearances(tightPlan);
+assert(tightAudit.ok === false && tightAudit.warnings.length >= 1, 'pasillos: detecta pasillo < 60 cm entre mesas');
+assert(
+  tightAudit.minClearanceCm !== null && tightAudit.minClearanceCm < 60,
+  'pasillos: cuantifica distancia libre en centímetros (< 60 cm)',
+);
+// Una alfombra (floor) o guirnaldas (overhead) superpuestas sobre una mesa NO disparan falsa alerta de pasillo.
+const withCarpetOverTable = moveElement(addFixture(base, 'aisle-white'), 'mobiliario-1', base.tables[0]!.x, base.tables[0]!.y);
+assert(
+  auditCorridorClearances(withCarpetOverTable).ok === true,
+  'pasillos: alfombra en floor no dispara falso positivo de colisión con mesas',
+);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * 28 · 7 BIBLIOTECAS VECTORIALES (60 FIXTURE KINDS + 4 PRESETS DE MESA + 5 SILLAS)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+assert(DECOR_PALETTE_CATALOG.length === 7, 'bibliotecas CAD: exactamente 7 pestañas');
+assert(
+  DECOR_PALETTE_CATALOG.map((tab) => tab.label).join('|') ===
+    'Arquitectura|Mesas y Banquete|Sillería|Ceremonia y Flores|Puntos WOW|Iluminación y Sonido|Paisajismo y Chill-out',
+  'bibliotecas CAD: los 7 títulos de biblioteca coinciden con la directiva',
+);
+assert(
+  CLASSIC_FIXTURE_KINDS.every((kind, index) => FIXTURE_KINDS[index] === kind),
+  'bibliotecas CAD: conserva índices 0..3 clásicos para retrocompatibilidad #plan=',
+);
+assert(TABLE_PRESETS.length === 4, 'mesas: 4 presets directos (Ø150, Ø180, Ø200, Imperial 200×100)');
+assert(CHAIR_STYLES.length === 5, 'sillería: 5 estilos seleccionables (chiavari, crossback, tiffany, medallion, rustic-bench)');
+assert(DECOR_FIXTURE_KINDS.length === 50, 'bibliotecas CAD: 50 elementos vectoriales repartidos en las 7 pestañas');
+assert(FIXTURE_KINDS.length === 60, 'bibliotecas CAD: 60 FixtureKind totales (4 clásicos + 6 compat + 50 de 7 bibliotecas)');
+
+const withPreset200 = addPresetTable(base, 'round-200', 'tiffany');
+const presetTable = withPreset200.tables[withPreset200.tables.length - 1]!;
+assert(
+  presetTable.diameterCm === 200 && presetTable.seats === 12 && presetTable.chairStyle === 'tiffany',
+  'mesas: preset Redonda Ø200 cm inserta 12 sillas con estilo Tiffany',
+);
+
+let allSixtyPlan = buildDefaultPlan({ pax: 16, venueCapacity: 200, eventName: 'Suite 60 CAD' });
+for (const kind of FIXTURE_KINDS) {
+  const spec = FIXTURE_SPEC[kind];
+  assert(
+    spec.width > 0 && spec.height > 0 && spec.heightCm > 0 && spec.label.length > 0 && LAYER_ORDER.includes(spec.defaultLayer),
+    `catálogo CAD: ${kind} tiene dimensiones, heightCm (${spec.heightCm}), etiqueta y capa válida`,
+  );
+  allSixtyPlan = addFixture(allSixtyPlan, kind);
+}
+assert(allSixtyPlan.fixtures.length === 60, 'catálogo CAD: los 60 FixtureKind se insertan en el plano');
+
+const allSixtyRoundTrip = decodePlan(encodePlan(allSixtyPlan));
+assert(
+  allSixtyRoundTrip.fixtures.length === 60 &&
+    allSixtyRoundTrip.fixtures.every(
+      (fixture, idx) =>
+        fixture.kind === FIXTURE_KINDS[idx] &&
+        resolveElementLayer(fixture) === FIXTURE_SPEC[FIXTURE_KINDS[idx]!].defaultLayer &&
+        resolveFixtureHeightCm(fixture) === FIXTURE_SPEC[FIXTURE_KINDS[idx]!].heightCm,
+    ),
+  'catálogo CAD: los 60 elementos, sus 6 capas y sus heightCm sobreviven al códec #plan=',
+);
 
 /* Informe */
 if (failures.length > 0) {

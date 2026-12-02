@@ -1,22 +1,18 @@
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * SEATING PLANNER PRO — MOTOR DE LAYOUT (PURO, SIN DOM, SIN I/O)
+ * SEATING PLANNER PRO — MOTOR CAD 2D S-CLASS (PURO, SIN DOM, SIN I/O)
  * ════════════════════════════════════════════════════════════════════════════
  * Skill rectora: `.antigravity/skills/marketing-leadmagnet-seating.md`
  *   · El plano organiza, NO cotiza (FASE 3.4). Cero importes aquí.
- *   · Se rellena con el aforo y la provincia del presupuesto sellado (FASE 3.3).
- *   · Validación de aforo contra la ficha del espacio (FASE 2).
+ *   · 6 capas CAD estrictas: floor -> structure -> furniture -> seating -> decor -> overhead.
+ *   · 7 bibliotecas vectoriales (60 FixtureKind + presets de mesas Ø150/180/200 e Imperial).
+ *   · Historial Undo/Redo inmutable, snap 10/25/50/0 cm, pasillos < 60 cm,
+ *     duplicación (Ctrl+D), rotación imantada 15°/45°/90° y bloqueo (`locked`).
  *
  * Leyes de implementación:
- *   1. Determinista: sin `Math.random`, sin `Date.now`. Mismo estado de entrada
- *      ⇒ mismo plano. El enlace compartible (`#plan=`) sólo es fiable así.
+ *   1. Determinista: sin `Math.random`, sin `Date.now`.
  *   2. Cero `any`: todo tipado, cerrado y exhaustivo.
- *   3. La capacidad de cada mesa se calcula por geometría, no por una tabla
- *      mágica: radio utilizable / radio por comensal (60 cm de ancho de servicio).
- *   4. TODA mutación del usuario es una función pura de este módulo, nunca un
- *      `setState` ad-hoc en el componente: así lo que el cliente ve, lo que
- *      imprime, lo que comparte y lo que se hashea hacia `/presupuesto` nacen
- *      del mismo cálculo y no pueden divergir.
+ *   3. TODA mutación es una función pura e idempotente de este módulo.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -24,11 +20,19 @@
 export type TableShape = 'round' | 'rectangular' | 'presidential';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * 1 · CONTROL INDIVIDUAL DEL ELEMENTO (rotación, escala, plazas)
+ * 1 · CONTROL INDIVIDUAL DEL ELEMENTO (rotación, escala, plazas, snap)
  * ───────────────────────────────────────────────────────────────────────────── */
 
 /** Pasos de rotación ofrecidos en la UI. El modelo admite giro libre 0–359. */
 export const ROTATION_STEPS_DEG = Object.freeze([0, 45, 90, 135, 180, 225, 270, 315] as const);
+
+/** Pasos de imantación angular CAD (15°, 45°, 90°). */
+export type RotationSnapDeg = 15 | 45 | 90;
+export const ROTATION_SNAP_OPTIONS_DEG: readonly RotationSnapDeg[] = Object.freeze([15, 45, 90]);
+
+/** Opciones de cuadrícula milimétrica en centímetros (0 = movimiento libre). */
+export type GridSnapCm = 0 | 10 | 25 | 50;
+export const GRID_SNAP_OPTIONS_CM: readonly GridSnapCm[] = Object.freeze([10, 25, 50, 0]);
 
 /** Escala mínima/máxima de una mesa (proporcional a su geometría nominal). */
 export const MIN_ELEMENT_SCALE = 0.6;
@@ -39,10 +43,7 @@ export const ELEMENT_SCALE_STEP = 0.1;
 export const MIN_TABLE_SEATS = 2;
 export const MAX_TABLE_SEATS = 12;
 
-/**
- * Plazas admitidas por la directiva: 2 a 12 en TODAS las tipologías
- * (`round`, `rectangular`, `presidential`).
- */
+/** Plazas admitidas: 2 a 12 en TODAS las tipologías. */
 export function tableSeatRange(shape: TableShape): { readonly min: number; readonly max: number } {
   return { min: MIN_TABLE_SEATS, max: Math.min(MAX_TABLE_SEATS, MAX_SEATS_BY_SHAPE[shape]) };
 }
@@ -52,6 +53,22 @@ export function normalizeRotation(deg: number): number {
   if (!Number.isFinite(deg)) return 0;
   const wrapped = Math.round(deg) % 360;
   return wrapped < 0 ? wrapped + 360 : wrapped;
+}
+
+/** Imanta un ángulo al paso configurado (15°, 45° o 90°) y normaliza 0–359. */
+export function snapRotationDeg(deg: number, stepDeg: RotationSnapDeg = 15): number {
+  if (!Number.isFinite(deg)) return 0;
+  const step = stepDeg === 90 ? 90 : stepDeg === 45 ? 45 : 15;
+  return normalizeRotation(Math.round(deg / step) * step);
+}
+
+/** Imanta una coordenada en metros a la cuadrícula elegida (10/25/50 cm o libre 0). */
+export function snapMeters(valueM: number, snapCm: GridSnapCm): number {
+  if (!Number.isFinite(valueM)) return 0;
+  const nonNegative = Math.max(0, valueM);
+  if (snapCm <= 0) return round2(nonNegative);
+  const stepM = snapCm / 100;
+  return round2(Math.round(nonNegative / stepM) * stepM);
 }
 
 /** Acota la escala al rango operable y la redondea a 0,01 para no arrastrar flotantes. */
@@ -69,7 +86,7 @@ export function clampSeats(shape: TableShape, seats: number): number {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * 2 · INVITADOS Y ETIQUETAS
+ * 2 · INVITADOS, ETIQUETAS Y DIETAS
  * ───────────────────────────────────────────────────────────────────────────── */
 
 /** Vocabulario cerrado de etiquetas (un solo acento de color por categoría). */
@@ -79,7 +96,6 @@ export const GUEST_TAGS: readonly GuestTag[] = Object.freeze(['novia', 'novio', 
 
 export interface GuestTagStyle {
   readonly label: string;
-  /** Hex del acento. Un solo color por categoría, sin degradados (UNSLOP). */
   readonly hex: string;
 }
 
@@ -94,10 +110,6 @@ export const GUEST_TAG_STYLE: Readonly<Record<GuestTag, GuestTagStyle>> = Object
 /** Estado RSVP de un invitado. `pending` = invitado sin confirmar. */
 export type RsvpState = 'pending' | 'confirmed';
 
-/**
- * Restricciones dietéticas y alérgenos alimentarios para banquetería y cocina.
- * Estándar Pulpetti para fincas, salones y catering de alta gama.
- */
 export type DietaryTag =
   | 'celiaco'
   | 'vegano'
@@ -147,13 +159,9 @@ export interface SeatingGuest {
   readonly name: string;
   readonly tag: GuestTag;
   readonly rsvp: RsvpState;
-  /** `null` = todavía sin asiento asignado. */
   readonly tableId: string | null;
-  /** Índice de asiento dentro de la mesa (0..seats-1). */
   readonly seatIndex: number | null;
-  /** Restricciones dietéticas o alérgenos alimentarios (Pulpetti banqueting standard). */
   readonly dietary?: readonly DietaryTag[];
-  /** Indicaciones adicionales de cocina para el comensal. */
   readonly dietaryNotes?: string;
 }
 
@@ -163,36 +171,439 @@ export function isGuestSeated(guest: SeatingGuest): boolean {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * 3 · MOBILIARIO Y ZONAS DE EVENTO
+ * 3 · 6 CAPAS CAD, SILLERÍA Y 7 BIBLIOTECAS VECTORIALES (60 FIXTURE KINDS)
  * ───────────────────────────────────────────────────────────────────────────── */
 
-export type FixtureKind = 'dancefloor' | 'cakeTable' | 'bar' | 'stage';
+/** Las 6 capas estrictas del plano CAD 2D. */
+export type CanvasLayer = 'floor' | 'structure' | 'furniture' | 'seating' | 'decor' | 'overhead';
 
-export const FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze([
+export const LAYER_ORDER: readonly CanvasLayer[] = Object.freeze([
+  'floor',
+  'structure',
+  'furniture',
+  'seating',
+  'decor',
+  'overhead',
+]);
+
+export const LAYER_LABEL: Readonly<Record<CanvasLayer, string>> = Object.freeze({
+  floor: 'Suelo',
+  structure: 'Estructura',
+  furniture: 'Mobiliario',
+  seating: 'Sillería',
+  decor: 'Decoración',
+  overhead: 'Aéreo',
+});
+
+export function isCanvasLayer(value: unknown): value is CanvasLayer {
+  return typeof value === 'string' && (LAYER_ORDER as readonly string[]).includes(value);
+}
+
+/** Estilos de sillería aplicables a mesas de banquete. */
+export type ChairStyle = 'chiavari' | 'crossback' | 'tiffany' | 'medallion' | 'rustic-bench';
+
+export const CHAIR_STYLES: readonly ChairStyle[] = Object.freeze([
+  'chiavari',
+  'crossback',
+  'tiffany',
+  'medallion',
+  'rustic-bench',
+]);
+
+export const CHAIR_STYLE_LABEL: Readonly<Record<ChairStyle, string>> = Object.freeze({
+  chiavari: 'Chiavari',
+  crossback: 'Crossback',
+  tiffany: 'Tiffany',
+  medallion: 'Medallón',
+  'rustic-bench': 'Banco rústico',
+});
+
+export function isChairStyle(value: unknown): value is ChairStyle {
+  return typeof value === 'string' && (CHAIR_STYLES as readonly string[]).includes(value);
+}
+
+/** Las 7 bibliotecas vectoriales del panel lateral tabulado. */
+export type DecorCategory =
+  | 'arquitectura'
+  | 'mesas'
+  | 'silleria'
+  | 'ceremonia'
+  | 'wow'
+  | 'iluminacion'
+  | 'paisajismo';
+
+export const DECOR_CATEGORIES: readonly DecorCategory[] = Object.freeze([
+  'arquitectura',
+  'mesas',
+  'silleria',
+  'ceremonia',
+  'wow',
+  'iluminacion',
+  'paisajismo',
+]);
+
+/** Presets directos de mesas de banquete en la biblioteca "Mesas & Banquete". */
+export type TablePresetId = 'round-150' | 'round-180' | 'round-200' | 'imperial-200x100';
+
+export interface TablePresetSpec {
+  readonly id: TablePresetId;
+  readonly label: string;
+  readonly shape: TableShape;
+  readonly seats: number;
+  readonly scale: number;
+  readonly diameterCm?: number;
+  readonly widthM: number;
+  readonly heightM: number;
+  readonly heightCm: number;
+}
+
+export const TABLE_PRESETS: readonly TablePresetSpec[] = Object.freeze([
+  {
+    id: 'round-150',
+    label: 'Redonda Ø150 cm',
+    shape: 'round',
+    seats: 8,
+    scale: 0.83,
+    diameterCm: 150,
+    widthM: 1.5,
+    heightM: 1.5,
+    heightCm: 76,
+  },
+  {
+    id: 'round-180',
+    label: 'Redonda Ø180 cm',
+    shape: 'round',
+    seats: 10,
+    scale: 1.0,
+    diameterCm: 180,
+    widthM: 1.8,
+    heightM: 1.8,
+    heightCm: 76,
+  },
+  {
+    id: 'round-200',
+    label: 'Redonda Ø200 cm',
+    shape: 'round',
+    seats: 12,
+    scale: 1.11,
+    diameterCm: 200,
+    widthM: 2.0,
+    heightM: 2.0,
+    heightCm: 76,
+  },
+  {
+    id: 'imperial-200x100',
+    label: 'Imperial 200×100 cm',
+    shape: 'rectangular',
+    seats: 8,
+    scale: 0.83,
+    widthM: 2.0,
+    heightM: 1.0,
+    heightCm: 76,
+  },
+]);
+
+export type FixtureKind =
+  // Clásicos históricos (índices 0..3 fijos para retrocompatibilidad #plan=)
+  | 'dancefloor'
+  | 'cakeTable'
+  | 'bar'
+  | 'stage'
+  // Compatibilidad catálogo base
+  | 'tent-3x3'
+  | 'tent-6x6'
+  | 'chillout-sofa'
+  | 'aisle-carpet'
+  | 'centerpiece'
+  | 'string-lights'
+  // 1 · Arquitectura
+  | 'bedouin-10x15'
+  | 'bedouin-15x20'
+  | 'tent-gable'
+  | 'pergola'
+  | 'wall'
+  | 'pillar-round'
+  | 'pillar-square'
+  | 'door-swing'
+  | 'stairs'
+  | 'stage-modular'
+  // 2 · Mesas & Banquete (objetos especiales)
+  | 'u-table'
+  | 'oval-presidential'
+  | 'cocktail-table'
+  | 'bar-curved'
+  | 'mobile-bar'
+  // 3 · Sillería (piezas vectoriales insertables)
+  | 'chair-chiavari'
+  | 'chair-crossback'
+  | 'chair-tiffany'
+  | 'chair-medallion'
+  | 'bench-rustic'
+  // 4 · Ceremonia & Flores
+  | 'arch-circle'
+  | 'arch-hexagonal'
+  | 'arch-canopy'
+  | 'arch-floral'
+  | 'aisle-white'
+  | 'aisle-jute'
+  | 'aisle-persian'
+  | 'pedestal'
+  | 'lectern'
+  | 'centerpiece-low'
+  | 'candelabra-tall'
+  // 5 · Puntos WOW
+  | 'photocall'
+  | 'photobooth-360'
+  | 'cake-table'
+  | 'candy-bar'
+  | 'jamon-corner'
+  | 'cheese-buffet'
+  | 'glitter-bar'
+  | 'guestbook-table'
+  // 6 · Iluminación & Sonido
+  | 'string-lights-zigzag'
+  | 'led-uplight'
+  | 'lighting-truss'
+  | 'hanging-lamps'
+  | 'wood-light-post'
+  | 'stage-dj'
+  // 7 · Paisajismo & Chill-out
+  | 'sofa-chester'
+  | 'sofa-pallet'
+  | 'coffee-table'
+  | 'olive-tree'
+  | 'hedge-planter';
+
+/** Los 4 objetos clásicos conservan índices 0..3 para retrocompatibilidad `#plan=`. */
+export const CLASSIC_FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze([
   'dancefloor',
   'cakeTable',
   'bar',
   'stage',
 ]);
 
+/** Objetos de compatibilidad extendida (índices 4..9). */
+export const COMPAT_FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze([
+  'tent-3x3',
+  'tent-6x6',
+  'chillout-sofa',
+  'aisle-carpet',
+  'centerpiece',
+  'string-lights',
+]);
+
+export interface DecorCategorySpec {
+  readonly id: DecorCategory;
+  readonly label: string;
+  readonly items: readonly FixtureKind[];
+}
+
+export const DECOR_PALETTE_CATALOG: readonly DecorCategorySpec[] = Object.freeze<readonly DecorCategorySpec[]>([
+  {
+    id: 'arquitectura',
+    label: 'Arquitectura',
+    items: Object.freeze<readonly FixtureKind[]>([
+      'bedouin-10x15',
+      'bedouin-15x20',
+      'tent-gable',
+      'pergola',
+      'wall',
+      'pillar-round',
+      'pillar-square',
+      'door-swing',
+      'stairs',
+      'stage-modular',
+    ]),
+  },
+  {
+    id: 'mesas',
+    label: 'Mesas y Banquete',
+    items: Object.freeze<readonly FixtureKind[]>([
+      'u-table',
+      'oval-presidential',
+      'cocktail-table',
+      'bar-curved',
+      'mobile-bar',
+    ]),
+  },
+  {
+    id: 'silleria',
+    label: 'Sillería',
+    items: Object.freeze<readonly FixtureKind[]>([
+      'chair-chiavari',
+      'chair-crossback',
+      'chair-tiffany',
+      'chair-medallion',
+      'bench-rustic',
+    ]),
+  },
+  {
+    id: 'ceremonia',
+    label: 'Ceremonia y Flores',
+    items: Object.freeze<readonly FixtureKind[]>([
+      'arch-circle',
+      'arch-hexagonal',
+      'arch-canopy',
+      'arch-floral',
+      'aisle-white',
+      'aisle-jute',
+      'aisle-persian',
+      'pedestal',
+      'lectern',
+      'centerpiece-low',
+      'candelabra-tall',
+    ]),
+  },
+  {
+    id: 'wow',
+    label: 'Puntos WOW',
+    items: Object.freeze<readonly FixtureKind[]>([
+      'photocall',
+      'photobooth-360',
+      'cake-table',
+      'candy-bar',
+      'jamon-corner',
+      'cheese-buffet',
+      'glitter-bar',
+      'guestbook-table',
+    ]),
+  },
+  {
+    id: 'iluminacion',
+    label: 'Iluminación y Sonido',
+    items: Object.freeze<readonly FixtureKind[]>([
+      'string-lights-zigzag',
+      'led-uplight',
+      'lighting-truss',
+      'hanging-lamps',
+      'wood-light-post',
+      'stage-dj',
+    ]),
+  },
+  {
+    id: 'paisajismo',
+    label: 'Paisajismo y Chill-out',
+    items: Object.freeze<readonly FixtureKind[]>([
+      'sofa-chester',
+      'sofa-pallet',
+      'coffee-table',
+      'olive-tree',
+      'hedge-planter',
+    ]),
+  },
+]);
+
+/** Los 50 objetos vectoriales de las 7 bibliotecas del panel lateral. */
+export const DECOR_FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze(
+  DECOR_PALETTE_CATALOG.flatMap((category) => category.items),
+);
+
+/** Registro completo y ordenado (60 `FixtureKind` en total; 0..3 fijos). */
+export const FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze([
+  ...CLASSIC_FIXTURE_KINDS,
+  ...COMPAT_FIXTURE_KINDS,
+  ...DECOR_FIXTURE_KINDS,
+]);
+
 export interface FixtureSpec {
   readonly label: string;
-  /** Huella nominal en metros, ya SIN rotar (la rotación la aplica el tablero). */
+  /** Huella nominal en metros, ya SIN rotar. */
   readonly width: number;
   readonly height: number;
+  /** Altura física real en centímetros (para alzado, volúmenes y auditoría). */
+  readonly heightCm: number;
+  /** Capa por defecto en el orden CAD de 6 capas. */
+  readonly defaultLayer: CanvasLayer;
+  /** Biblioteca del panel lateral. */
+  readonly category?: DecorCategory;
+  /** Si actúa como obstáculo físico de paso a nivel de suelo (auditoría de pasillos). */
+  readonly blocksCorridor?: boolean;
 }
 
 export const FIXTURE_SPEC: Readonly<Record<FixtureKind, FixtureSpec>> = Object.freeze({
-  dancefloor: { label: 'Pista de baile', width: 5.0, height: 4.0 },
-  cakeTable: { label: 'Mesa de tarta / regalos', width: 2.0, height: 1.0 },
-  bar: { label: 'Barra / cóctel', width: 3.0, height: 1.0 },
-  stage: { label: 'Escenario / música en vivo', width: 5.0, height: 2.4 },
+  // Clásicos (0..3)
+  dancefloor: { label: 'Pista de baile', width: 5.0, height: 4.0, heightCm: 2, defaultLayer: 'floor', blocksCorridor: false },
+  cakeTable: { label: 'Mesa de tarta / regalos', width: 2.0, height: 1.0, heightCm: 80, defaultLayer: 'decor', blocksCorridor: true },
+  bar: { label: 'Barra / cóctel', width: 3.0, height: 1.0, heightCm: 110, defaultLayer: 'furniture', blocksCorridor: true },
+  stage: { label: 'Escenario / música en vivo', width: 5.0, height: 2.4, heightCm: 60, defaultLayer: 'structure', blocksCorridor: true },
+
+  // Compatibilidad (4..9)
+  'tent-3x3': { label: 'Carpa 3×3 m', width: 3.0, height: 3.0, heightCm: 310, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: false },
+  'tent-6x6': { label: 'Carpa 6×6 m', width: 6.0, height: 6.0, heightCm: 360, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: false },
+  'chillout-sofa': { label: 'Sofá chill-out', width: 2.4, height: 1.0, heightCm: 75, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
+  'aisle-carpet': { label: 'Alfombra de pasillo', width: 1.8, height: 7.0, heightCm: 1, defaultLayer: 'floor', category: 'ceremonia', blocksCorridor: false },
+  centerpiece: { label: 'Centro de mesa', width: 0.6, height: 0.6, heightCm: 30, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: false },
+  'string-lights': { label: 'Postes de guirnaldas', width: 5.0, height: 0.9, heightCm: 320, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
+
+  // 1 · Arquitectura (10)
+  'bedouin-10x15': { label: 'Carpa beduina 10×15 m', width: 10.0, height: 15.0, heightCm: 420, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: false },
+  'bedouin-15x20': { label: 'Carpa beduina 15×20 m', width: 15.0, height: 20.0, heightCm: 480, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: false },
+  'tent-gable': { label: 'Carpa dos aguas', width: 8.0, height: 6.0, heightCm: 380, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: false },
+  pergola: { label: 'Pérgola', width: 4.0, height: 4.0, heightCm: 290, defaultLayer: 'overhead', category: 'arquitectura', blocksCorridor: false },
+  wall: { label: 'Muro estructural', width: 4.0, height: 0.3, heightCm: 300, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+  'pillar-round': { label: 'Pilar redondo', width: 0.6, height: 0.6, heightCm: 320, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+  'pillar-square': { label: 'Pilar cuadrado', width: 0.6, height: 0.6, heightCm: 320, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+  'door-swing': { label: 'Puerta con arco', width: 1.2, height: 1.2, heightCm: 220, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+  stairs: { label: 'Escaleras', width: 2.4, height: 1.4, heightCm: 120, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+  'stage-modular': { label: 'Tarima modular', width: 4.0, height: 3.0, heightCm: 50, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+
+  // 2 · Mesas & Banquete (5 fixtures especiales + 4 presets de mesa)
+  'u-table': { label: 'Mesa en U', width: 5.0, height: 3.4, heightCm: 76, defaultLayer: 'seating', category: 'mesas', blocksCorridor: true },
+  'oval-presidential': { label: 'Presidencial ovalada', width: 4.6, height: 1.2, heightCm: 76, defaultLayer: 'seating', category: 'mesas', blocksCorridor: true },
+  'cocktail-table': { label: 'Mesa alta cóctel', width: 0.8, height: 0.8, heightCm: 110, defaultLayer: 'furniture', category: 'mesas', blocksCorridor: true },
+  'bar-curved': { label: 'Barra modular curva', width: 3.2, height: 1.4, heightCm: 110, defaultLayer: 'furniture', category: 'mesas', blocksCorridor: true },
+  'mobile-bar': { label: 'Barra recta móvil', width: 2.4, height: 0.9, heightCm: 110, defaultLayer: 'furniture', category: 'mesas', blocksCorridor: true },
+
+  // 3 · Sillería (5)
+  'chair-chiavari': { label: 'Silla Chiavari', width: 0.5, height: 0.5, heightCm: 92, defaultLayer: 'seating', category: 'silleria', blocksCorridor: false },
+  'chair-crossback': { label: 'Silla Crossback', width: 0.5, height: 0.5, heightCm: 89, defaultLayer: 'seating', category: 'silleria', blocksCorridor: false },
+  'chair-tiffany': { label: 'Silla Tiffany', width: 0.5, height: 0.5, heightCm: 92, defaultLayer: 'seating', category: 'silleria', blocksCorridor: false },
+  'chair-medallion': { label: 'Silla Medallón', width: 0.55, height: 0.55, heightCm: 96, defaultLayer: 'seating', category: 'silleria', blocksCorridor: false },
+  'bench-rustic': { label: 'Banco rústico', width: 2.0, height: 0.5, heightCm: 46, defaultLayer: 'seating', category: 'silleria', blocksCorridor: true },
+
+  // 4 · Ceremonia & Flores (11)
+  'arch-circle': { label: 'Arco nupcial circular', width: 2.4, height: 0.9, heightCm: 250, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: true },
+  'arch-hexagonal': { label: 'Arco hexagonal', width: 2.5, height: 0.9, heightCm: 260, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: true },
+  'arch-canopy': { label: 'Arco canopy floral', width: 2.8, height: 1.6, heightCm: 270, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: false },
+  'arch-floral': { label: 'Arco de flores clásico', width: 2.6, height: 0.9, heightCm: 250, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: true },
+  'aisle-white': { label: 'Alfombra blanca', width: 1.8, height: 7.0, heightCm: 1, defaultLayer: 'floor', category: 'ceremonia', blocksCorridor: false },
+  'aisle-jute': { label: 'Alfombra de yute', width: 1.8, height: 7.0, heightCm: 1, defaultLayer: 'floor', category: 'ceremonia', blocksCorridor: false },
+  'aisle-persian': { label: 'Alfombra persa', width: 1.8, height: 7.0, heightCm: 2, defaultLayer: 'floor', category: 'ceremonia', blocksCorridor: false },
+  pedestal: { label: 'Peana floral', width: 0.5, height: 0.5, heightCm: 100, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: true },
+  lectern: { label: 'Atril de ceremonia', width: 0.9, height: 0.8, heightCm: 115, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: true },
+  'centerpiece-low': { label: 'Centro de mesa bajo', width: 0.6, height: 0.6, heightCm: 25, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: false },
+  'candelabra-tall': { label: 'Candelabro alto', width: 0.5, height: 0.5, heightCm: 85, defaultLayer: 'decor', category: 'ceremonia', blocksCorridor: false },
+
+  // 5 · Puntos WOW (8)
+  photocall: { label: 'Photocall 3×2,4 m', width: 3.0, height: 1.0, heightCm: 240, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+  'photobooth-360': { label: 'Plataforma vídeo 360°', width: 2.2, height: 2.2, heightCm: 180, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+  'cake-table': { label: 'Mesa tarta nupcial', width: 1.8, height: 1.0, heightCm: 85, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+  'candy-bar': { label: 'Candy bar', width: 2.2, height: 0.9, heightCm: 95, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+  'jamon-corner': { label: 'Rincón corte de jamón', width: 2.0, height: 1.0, heightCm: 105, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+  'cheese-buffet': { label: 'Buffet de quesos', width: 2.2, height: 1.0, heightCm: 90, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+  'glitter-bar': { label: 'Glitter bar', width: 1.8, height: 0.9, heightCm: 95, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+  'guestbook-table': { label: 'Mesa de firmas', width: 1.5, height: 0.8, heightCm: 78, defaultLayer: 'decor', category: 'wow', blocksCorridor: true },
+
+  // 6 · Iluminación & Sonido (6)
+  'string-lights-zigzag': { label: 'Guirnaldas zig-zag', width: 6.0, height: 2.0, heightCm: 340, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
+  'led-uplight': { label: 'Foco LED uplighting', width: 0.4, height: 0.4, heightCm: 35, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
+  'lighting-truss': { label: 'Truss DJ cuadrado', width: 4.5, height: 0.9, heightCm: 360, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
+  'hanging-lamps': { label: 'Lámparas colgadas', width: 3.0, height: 1.2, heightCm: 290, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
+  'wood-light-post': { label: 'Poste madera luz ext.', width: 0.6, height: 0.6, heightCm: 300, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
+  'stage-dj': { label: 'Tarima música / DJ', width: 4.0, height: 2.2, heightCm: 60, defaultLayer: 'structure', category: 'iluminacion', blocksCorridor: true },
+
+  // 7 · Paisajismo & Chill-out (5)
+  'sofa-chester': { label: 'Sofá Chester', width: 2.3, height: 1.0, heightCm: 78, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
+  'sofa-pallet': { label: 'Sofá de palets', width: 2.2, height: 1.0, heightCm: 70, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
+  'coffee-table': { label: 'Mesa de centro baja', width: 1.2, height: 0.7, heightCm: 42, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
+  'olive-tree': { label: 'Olivo en maceta', width: 1.0, height: 1.0, heightCm: 210, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
+  'hedge-planter': { label: 'Jardinera de seto', width: 1.8, height: 0.5, heightCm: 140, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
 });
 
 /** Zonas espaciales del recinto para clasificación de mesas y montaje. */
 export type SeatingZone = 'interior' | 'exterior' | 'terraza' | 'jardin' | 'pista';
 
-/** Un objeto de mobiliario: mismas coordenadas y rotación que una mesa. */
+/** Un objeto de mobiliario/arquitectura/decoración: mismas coordenadas que una mesa. */
 export interface SeatingFixture {
   readonly id: string;
   readonly kind: FixtureKind;
@@ -202,6 +613,10 @@ export interface SeatingFixture {
   readonly rotation: number;
   readonly scale: number;
   readonly zone?: SeatingZone;
+  readonly layer?: CanvasLayer;
+  readonly zOrder?: number;
+  readonly heightCm?: number;
+  readonly locked?: boolean;
 }
 
 /** Ancho de servicio por comensal en metros (estándar de banquete). */
@@ -226,35 +641,30 @@ export interface SeatingTable {
   readonly id: string;
   readonly label: string;
   readonly shape: TableShape;
-  /** Plazas montadas (2–12). Se acota con `clampSeats`. */
   readonly seats: number;
-  /** Esquina superior izquierda en metros desde el origen del plano (0,01 m). */
   readonly x: number;
   readonly y: number;
-  /** Giro sobre el centro de la mesa, en grados 0–359 (sentido horario). */
   readonly rotation: number;
-  /** Factor de tamaño sobre la geometría nominal (0,60–1,80). */
   readonly scale: number;
   readonly zone?: SeatingZone;
+  readonly layer?: CanvasLayer;
+  readonly zOrder?: number;
+  readonly locked?: boolean;
+  readonly chairStyle?: ChairStyle;
+  readonly diameterCm?: number;
 }
 
 export interface SeatingPlan {
-  /** Versión del formato: un enlace viejo no se hidrata con un esquema nuevo. */
   readonly version: 1;
   readonly eventName: string;
   readonly pax: number;
-  /** Aforo declarado del espacio (0 = sin aforo declarado, sin validación). */
   readonly venueCapacity: number;
-  /** Dimensiones físicas de la sala en metros (ancho x largo). */
   readonly roomDimensions?: { readonly widthM: number; readonly lengthM: number };
   readonly tables: readonly SeatingTable[];
-  /** Mobiliario y zonas de evento (pista, tarta, barra, escenario). */
   readonly fixtures: readonly SeatingFixture[];
-  /** Invitados con etiqueta y RSVP. El orden de entrada se preserva. */
   readonly guests: readonly SeatingGuest[];
 }
 
-/** Vocabulario cerrado de errores del motor. */
 export type SeatingErrorCode =
   | 'INVALID_PAX'
   | 'INVALID_SEATS'
@@ -276,8 +686,6 @@ export class SeatingPlanError extends Error {
 export function seatCapacity(shape: TableShape): number {
   const metrics = TABLE_METRICS[shape];
   const range = tableSeatRange(shape);
-  // Mesa redonda: comensales alrededor de la circunferencia.
-  // Mesa rectangular/presidencial: largo por los dos lados largos + una cabecera.
   const seats =
     shape === 'round'
       ? Math.floor((Math.PI * metrics.width) / GUEST_PITCH_M)
@@ -285,14 +693,6 @@ export function seatCapacity(shape: TableShape): number {
   return Math.min(range.max, Math.max(range.min, seats));
 }
 
-/**
- * Rejilla determinista de mesas para un aforo.
- *
- * No hay colocación "al azar": se reparte en columnas de 4 como máximo, con
- * separación fija de 3,2 m entre centros (1,2 m de pasillo de servicio a cada
- * lado de una mesa de 2,4 m). Un plano que cambia entre recargas rompería el
- * enlace compartible.
- */
 export function buildDefaultPlan(input: {
   readonly pax: number;
   readonly venueCapacity?: number;
@@ -336,7 +736,6 @@ export function buildDefaultPlan(input: {
   });
 }
 
-/** Aforo total sentado del plano (suma de asientos). */
 export function totalSeats(plan: SeatingPlan): number {
   return plan.tables.reduce((acc, table) => acc + table.seats, 0);
 }
@@ -345,14 +744,11 @@ export interface PlanValidation {
   readonly ok: boolean;
   readonly seats: number;
   readonly missingSeats: number;
-  /** `true` si el plano excede el aforo declarado del espacio. */
   readonly exceedsVenue: boolean;
   readonly overflow: number;
-  /** Invitados anotados que aún no tienen asiento. */
   readonly unseatedGuests: number;
 }
 
-/** Valida el plano contra el aforo del evento, el espacio y la lista de invitados. */
 export function validatePlan(plan: SeatingPlan): PlanValidation {
   const seats = totalSeats(plan);
   const exceedsVenue = plan.venueCapacity > 0 && seats > plan.venueCapacity;
@@ -368,23 +764,17 @@ export function validatePlan(plan: SeatingPlan): PlanValidation {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * 4 · CONTADOR DE AFORO EN VIVO (asientos · sentados · RSVP)
+ * 4 · CONTADOR DE AFORO EN VIVO
  * ───────────────────────────────────────────────────────────────────────────── */
 
 export interface GuestTally {
-  /** Invitados anotados en la lista, sentados o no. */
   readonly listed: number;
-  /** Invitados con asiento asignado. */
   readonly seated: number;
-  /** Invitados anotados con `rsvp === 'confirmed'`. */
   readonly confirmed: number;
-  /** Invitados que ya están sentados Y han confirmado. */
   readonly confirmedSeated: number;
-  /** Asientos montados que siguen vacíos (nunca negativo). */
   readonly freeSeats: number;
 }
 
-/** Cuenta el estado de la lista contra los asientos montados. Función pura. */
 export function tallyGuests(plan: SeatingPlan): GuestTally {
   let seated = 0;
   let confirmed = 0;
@@ -408,14 +798,9 @@ export function tallyGuests(plan: SeatingPlan): GuestTally {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * 5 · MOTOR DE MUTACIÓN (PURO · INMUTABLE · IDEMPOTENTE)
- * ─────────────────────────────────────────────────────────────────────────────
- * Cada operador devuelve un plano NUEVO. Ningún handler de UI reescribe mesas a
- * mano: si el operador no cambia nada, devuelve el MISMO objeto por referencia y
- * React no re-renderiza (idempotencia real, no maquillada).
+ * 5 · MOTOR DE MUTACIÓN (PURO · INMUTABLE · IDEMPOTENTE · RESPETA `locked`)
  * ───────────────────────────────────────────────────────────────────────────── */
 
-/** Mapa de mesas a un nuevo array; el resto del plano se conserva. */
 function mapTables(plan: SeatingPlan, mutate: (table: SeatingTable) => SeatingTable): SeatingPlan {
   let changed = false;
   const tables = plan.tables.map((table) => {
@@ -426,65 +811,86 @@ function mapTables(plan: SeatingPlan, mutate: (table: SeatingTable) => SeatingTa
   return changed ? { ...plan, tables } : plan;
 }
 
-/** Mueve una mesa u objeto de mobiliario (redondeo a 0,01 m, nunca negativo). */
+export function isElementLocked(element: SeatingTable | SeatingFixture): boolean {
+  return element.locked === true;
+}
+
+/** Mueve una mesa u objeto (bloqueado ⇒ no se mueve; idempotente). */
 export function moveElement(plan: SeatingPlan, id: string, x: number, y: number): SeatingPlan {
   const nx = round2(Math.max(0, x));
   const ny = round2(Math.max(0, y));
   const table = plan.tables.find((candidate) => candidate.id === id);
   if (table !== undefined) {
-    if (table.x === nx && table.y === ny) return plan;
+    if (table.locked === true || (table.x === nx && table.y === ny)) return plan;
     return mapTables(plan, (candidate) => (candidate.id === id ? { ...candidate, x: nx, y: ny } : candidate));
   }
   let changed = false;
   const fixtures = plan.fixtures.map((fixture) => {
-    if (fixture.id !== id || (fixture.x === nx && fixture.y === ny)) return fixture;
+    if (fixture.id !== id || fixture.locked === true || (fixture.x === nx && fixture.y === ny)) return fixture;
     changed = true;
     return { ...fixture, x: nx, y: ny };
   });
   return changed ? { ...plan, fixtures } : plan;
 }
 
-/** Rota una mesa u objeto a `deg` grados (normalizado 0–359). */
+/** Desplaza un conjunto de elementos seleccionados respetando `locked` y `snapCm`. */
+export function moveMultipleElements(
+  plan: SeatingPlan,
+  ids: readonly string[],
+  dxM: number,
+  dyM: number,
+  snapCm: GridSnapCm = 0,
+): SeatingPlan {
+  if (ids.length === 0 || (dxM === 0 && dyM === 0)) return plan;
+  const idSet = new Set(ids);
+  let next = plan;
+  for (const table of plan.tables) {
+    if (idSet.has(table.id) && table.locked !== true) {
+      next = moveElement(next, table.id, snapMeters(table.x + dxM, snapCm), snapMeters(table.y + dyM, snapCm));
+    }
+  }
+  for (const fixture of plan.fixtures) {
+    if (idSet.has(fixture.id) && fixture.locked !== true) {
+      next = moveElement(next, fixture.id, snapMeters(fixture.x + dxM, snapCm), snapMeters(fixture.y + dyM, snapCm));
+    }
+  }
+  return next;
+}
+
+/** Rota una mesa u objeto a `deg` grados (normalizado 0–359; respeta `locked`). */
 export function rotateElement(plan: SeatingPlan, id: string, deg: number): SeatingPlan {
   const rotation = normalizeRotation(deg);
   const table = plan.tables.find((candidate) => candidate.id === id);
   if (table !== undefined) {
-    if (table.rotation === rotation) return plan;
+    if (table.locked === true || table.rotation === rotation) return plan;
     return mapTables(plan, (candidate) => (candidate.id === id ? { ...candidate, rotation } : candidate));
   }
   let changed = false;
   const fixtures = plan.fixtures.map((fixture) => {
-    if (fixture.id !== id || fixture.rotation === rotation) return fixture;
+    if (fixture.id !== id || fixture.locked === true || fixture.rotation === rotation) return fixture;
     changed = true;
     return { ...fixture, rotation };
   });
   return changed ? { ...plan, fixtures } : plan;
 }
 
-/** Escala una mesa u objeto (0,60–1,80). */
+/** Escala una mesa u objeto (0,60–1,80; respeta `locked`). */
 export function scaleElement(plan: SeatingPlan, id: string, scale: number): SeatingPlan {
   const next = clampScale(scale);
   const table = plan.tables.find((candidate) => candidate.id === id);
   if (table !== undefined) {
-    if (table.scale === next) return plan;
+    if (table.locked === true || table.scale === next) return plan;
     return mapTables(plan, (candidate) => (candidate.id === id ? { ...candidate, scale: next } : candidate));
   }
   let changed = false;
   const fixtures = plan.fixtures.map((fixture) => {
-    if (fixture.id !== id || fixture.scale === next) return fixture;
+    if (fixture.id !== id || fixture.locked === true || fixture.scale === next) return fixture;
     changed = true;
     return { ...fixture, scale: next };
   });
   return changed ? { ...plan, fixtures } : plan;
 }
 
-/**
- * Ajusta las plazas de una mesa al valor absoluto `seats` (2–12).
- *
- * Al BAJAR plazas se desalojan los invitados que ocupaban asientos que dejan de
- * existir: quedan en la lista, sin mesa, con su etiqueta intacta. No se borra a
- * nadie por redimensionar (un invitado perdido es un fallo comercial).
- */
 export function setTableSeats(plan: SeatingPlan, id: string, seats: number): SeatingPlan {
   const table = plan.tables.find((candidate) => candidate.id === id);
   if (table === undefined) return plan;
@@ -502,18 +908,12 @@ export function setTableSeats(plan: SeatingPlan, id: string, seats: number): Sea
   return { ...plan, tables, guests };
 }
 
-/** Suma o resta plazas a una mesa (el operador `+ / -` de la toolbar). */
 export function nudgeTableSeats(plan: SeatingPlan, id: string, delta: number): SeatingPlan {
   const table = plan.tables.find((candidate) => candidate.id === id);
   if (table === undefined) return plan;
   return setTableSeats(plan, id, table.seats + Math.trunc(delta));
 }
 
-/**
- * Cambia la tipología respetando las plazas ya montadas: una presidencial de 10
- * que pasa a redonda conserva sus 10 asientos, y el tope de la nueva geometría
- * sólo recorta lo que el montaje no admite.
- */
 export function setTableShape(plan: SeatingPlan, id: string, shape: TableShape): SeatingPlan {
   const table = plan.tables.find((candidate) => candidate.id === id);
   if (table === undefined || table.shape === shape) return plan;
@@ -529,7 +929,13 @@ export function setTableShape(plan: SeatingPlan, id: string, shape: TableShape):
   return { ...plan, tables, guests };
 }
 
-/** Renombra una mesa (etiqueta saneada; 1–40 caracteres). */
+export function setTableChairStyle(plan: SeatingPlan, id: string, style: ChairStyle): SeatingPlan {
+  if (!isChairStyle(style)) return plan;
+  const table = plan.tables.find((candidate) => candidate.id === id);
+  if (table === undefined || table.chairStyle === style) return plan;
+  return mapTables(plan, (candidate) => (candidate.id === id ? { ...candidate, chairStyle: style } : candidate));
+}
+
 export function renameTable(plan: SeatingPlan, id: string, label: string): SeatingPlan {
   const clean = label.replace(/\s+/g, ' ').trim().slice(0, 40);
   if (clean.length === 0) return plan;
@@ -540,7 +946,6 @@ export function renameTable(plan: SeatingPlan, id: string, label: string): Seati
 
 const NEW_TABLE_GAP_M = 3.2;
 
-/** Siguiente número libre de mesa (nunca reutiliza un hueco histórico). */
 function nextTableNumber(plan: SeatingPlan): number {
   const taken = new Set(plan.tables.map((table) => table.id));
   let candidate = plan.tables.length + 1;
@@ -548,7 +953,13 @@ function nextTableNumber(plan: SeatingPlan): number {
   return candidate;
 }
 
-/** Añade una mesa en la primera celda de la rejilla que quede libre. */
+function nextFixtureNumber(plan: SeatingPlan): number {
+  const taken = new Set(plan.fixtures.map((fixture) => fixture.id));
+  let candidate = plan.fixtures.length + 1;
+  while (taken.has(`mobiliario-${candidate}`)) candidate += 1;
+  return candidate;
+}
+
 export function addTable(plan: SeatingPlan, shape: TableShape): SeatingPlan {
   const index = nextTableNumber(plan);
   const slots = plan.tables.length;
@@ -565,7 +976,32 @@ export function addTable(plan: SeatingPlan, shape: TableShape): SeatingPlan {
   return { ...plan, tables: [...plan.tables, next] };
 }
 
-/** Elimina una mesa y libera a sus invitados (no los borra). */
+/** Inserta una mesa preconfigurada (Ø150/180/200 cm o Imperial 200×100 cm). */
+export function addPresetTable(
+  plan: SeatingPlan,
+  presetId: TablePresetId,
+  chairStyle?: ChairStyle,
+): SeatingPlan {
+  const preset = TABLE_PRESETS.find((candidate) => candidate.id === presetId);
+  if (preset === undefined) return plan;
+  const index = nextTableNumber(plan);
+  const slots = plan.tables.length;
+  const next: SeatingTable = {
+    id: `mesa-${index}`,
+    label: `${preset.label} #${index}`.slice(0, 40),
+    shape: preset.shape,
+    seats: clampSeats(preset.shape, preset.seats),
+    x: round2(1.5 + (slots % 4) * NEW_TABLE_GAP_M),
+    y: round2(1.5 + Math.floor(slots / 4) * NEW_TABLE_GAP_M),
+    rotation: 0,
+    scale: clampScale(preset.scale),
+    layer: 'seating',
+    ...(preset.diameterCm !== undefined ? { diameterCm: preset.diameterCm } : {}),
+    ...(chairStyle !== undefined && isChairStyle(chairStyle) ? { chairStyle } : {}),
+  };
+  return { ...plan, tables: [...plan.tables, next] };
+}
+
 export function removeTable(plan: SeatingPlan, id: string): SeatingPlan {
   if (!plan.tables.some((table) => table.id === id)) return plan;
   return {
@@ -577,11 +1013,8 @@ export function removeTable(plan: SeatingPlan, id: string): SeatingPlan {
   };
 }
 
-/** Añade un objeto de mobiliario. El id es `mobiliario-<n>` (determinista). */
 export function addFixture(plan: SeatingPlan, kind: FixtureKind): SeatingPlan {
-  const taken = new Set(plan.fixtures.map((fixture) => fixture.id));
-  let index = plan.fixtures.length + 1;
-  while (taken.has(`mobiliario-${index}`)) index += 1;
+  const index = nextFixtureNumber(plan);
   const spec = FIXTURE_SPEC[kind];
   const slots = plan.fixtures.length;
   const next: SeatingFixture = {
@@ -592,20 +1025,102 @@ export function addFixture(plan: SeatingPlan, kind: FixtureKind): SeatingPlan {
     y: round2(1.5 + Math.floor(slots / 3) * 5),
     rotation: 0,
     scale: 1,
+    layer: spec.defaultLayer,
+    heightCm: spec.heightCm,
   };
   return { ...plan, fixtures: [...plan.fixtures, next] };
 }
 
-/** Elimina un objeto de mobiliario por id. */
 export function removeFixture(plan: SeatingPlan, id: string): SeatingPlan {
   if (!plan.fixtures.some((fixture) => fixture.id === id)) return plan;
   return { ...plan, fixtures: plan.fixtures.filter((fixture) => fixture.id !== id) };
 }
 
+/** Elimina todos los elementos seleccionados (mesas y fixtures) en un único paso. */
+export function removeElements(plan: SeatingPlan, ids: readonly string[]): SeatingPlan {
+  if (ids.length === 0) return plan;
+  const idSet = new Set(ids);
+  const tables = plan.tables.filter((table) => !idSet.has(table.id) || table.locked === true);
+  const fixtures = plan.fixtures.filter((fixture) => !idSet.has(fixture.id) || fixture.locked === true);
+  if (tables.length === plan.tables.length && fixtures.length === plan.fixtures.length) return plan;
+  const removedTableIds = new Set(
+    plan.tables.filter((table) => idSet.has(table.id) && table.locked !== true).map((table) => table.id),
+  );
+  const guests =
+    removedTableIds.size > 0
+      ? plan.guests.map((guest) =>
+          guest.tableId !== null && removedTableIds.has(guest.tableId)
+            ? { ...guest, tableId: null, seatIndex: null }
+            : guest,
+        )
+      : plan.guests;
+  return { ...plan, tables, fixtures, guests };
+}
+
+/**
+ * Duplicación rápida (`Ctrl+D` / `Alt+Arrastrar`).
+ * Clona cada mesa o fixture seleccionado con id determinista único y desplazamiento
+ * `offsetM`, desbloqueado para que el usuario pueda arrastrar la copia al instante.
+ */
+export function duplicateSelection(
+  plan: SeatingPlan,
+  ids: readonly string[],
+  offsetM = 0.6,
+): { readonly plan: SeatingPlan; readonly duplicatedIds: readonly string[] } {
+  if (ids.length === 0) return { plan, duplicatedIds: [] };
+  const idSet = new Set(ids);
+  const shift = Number.isFinite(offsetM) ? round2(Math.max(0, offsetM)) : 0.6;
+  const newTables: SeatingTable[] = [...plan.tables];
+  const newFixtures: SeatingFixture[] = [...plan.fixtures];
+  const duplicatedIds: string[] = [];
+
+  let nextT = nextTableNumber(plan);
+  const takenTables = new Set(plan.tables.map((t) => t.id));
+  for (const table of plan.tables) {
+    if (!idSet.has(table.id)) continue;
+    while (takenTables.has(`mesa-${nextT}`)) nextT += 1;
+    const id = `mesa-${nextT}`;
+    takenTables.add(id);
+    nextT += 1;
+    newTables.push({
+      ...table,
+      id,
+      label: `${table.label} copia`.slice(0, 40),
+      x: round2(table.x + shift),
+      y: round2(table.y + shift),
+      locked: false,
+    });
+    duplicatedIds.push(id);
+  }
+
+  let nextF = nextFixtureNumber(plan);
+  const takenFixtures = new Set(plan.fixtures.map((f) => f.id));
+  for (const fixture of plan.fixtures) {
+    if (!idSet.has(fixture.id)) continue;
+    while (takenFixtures.has(`mobiliario-${nextF}`)) nextF += 1;
+    const id = `mobiliario-${nextF}`;
+    takenFixtures.add(id);
+    nextF += 1;
+    newFixtures.push({
+      ...fixture,
+      id,
+      x: round2(fixture.x + shift),
+      y: round2(fixture.y + shift),
+      locked: false,
+    });
+    duplicatedIds.push(id);
+  }
+
+  if (duplicatedIds.length === 0) return { plan, duplicatedIds: [] };
+  return {
+    plan: { ...plan, tables: newTables, fixtures: newFixtures },
+    duplicatedIds,
+  };
+}
+
 const MAX_GUEST_NAME = 40;
 const MAX_GUESTS = 500;
 
-/** Siguiente id de invitado. Determinista: no usa reloj ni aleatorio. */
 function nextGuestId(plan: SeatingPlan): string {
   const taken = new Set(plan.guests.map((guest) => guest.id));
   let index = plan.guests.length + 1;
@@ -613,10 +1128,6 @@ function nextGuestId(plan: SeatingPlan): string {
   return `invitado-${index}`;
 }
 
-/**
- * Añade un invitado a la lista (sin asiento). Devuelve el plano intacto si el
- * nombre está vacío, si es un duplicado exacto o si la lista ya está al tope.
- */
 export function addGuest(
   plan: SeatingPlan,
   input: {
@@ -649,13 +1160,11 @@ export function addGuest(
   return { ...plan, guests: [...plan.guests, next] };
 }
 
-/** Quita un invitado de la lista por id. */
 export function removeGuest(plan: SeatingPlan, id: string): SeatingPlan {
   if (!plan.guests.some((guest) => guest.id === id)) return plan;
   return { ...plan, guests: plan.guests.filter((guest) => guest.id !== id) };
 }
 
-/** Cambia etiqueta, RSVP y/o preferencias dietéticas de un invitado. */
 export function updateGuest(
   plan: SeatingPlan,
   id: string,
@@ -705,15 +1214,6 @@ export function updateGuest(
   };
 }
 
-/**
- * Sienta a un invitado en `(tableId, seatIndex)`.
- *
- * Reglas de integridad, todas verificadas aquí y no en la UI:
- *   · El asiento debe existir (0 ≤ seatIndex < seats).
- *   · Si lo ocupaba otro invitado, ése vuelve a la lista sin asiento (nunca dos
- *     personas en la misma silla).
- *   · Si el invitado ya estaba sentado, se libera su silla anterior.
- */
 export function seatGuest(plan: SeatingPlan, guestId: string, tableId: string, seatIndex: number): SeatingPlan {
   const guest = plan.guests.find((candidate) => candidate.id === guestId);
   const table = plan.tables.find((candidate) => candidate.id === tableId);
@@ -723,7 +1223,6 @@ export function seatGuest(plan: SeatingPlan, guestId: string, tableId: string, s
 
   const guests = plan.guests.map((candidate) => {
     if (candidate.id === guestId) return { ...candidate, tableId, seatIndex };
-    // Desalojo por colisión: mismo destino exacto.
     if (candidate.tableId === tableId && candidate.seatIndex === seatIndex) {
       return { ...candidate, tableId: null, seatIndex: null };
     }
@@ -732,7 +1231,6 @@ export function seatGuest(plan: SeatingPlan, guestId: string, tableId: string, s
   return { ...plan, guests };
 }
 
-/** Devuelve un invitado a la lista (sin asiento). */
 export function unseatGuest(plan: SeatingPlan, guestId: string): SeatingPlan {
   const guest = plan.guests.find((candidate) => candidate.id === guestId);
   if (guest === undefined || !isGuestSeated(guest)) return plan;
@@ -744,11 +1242,6 @@ export function unseatGuest(plan: SeatingPlan, guestId: string): SeatingPlan {
   };
 }
 
-/**
- * Auto-colocación determinista: sienta a los invitados sin asiento en el primer
- * hueco libre, respetando el orden de la lista y el de las mesas. Es la acción
- * "Sentar automáticamente": sin azar, mismo plano ⇒ mismo reparto.
- */
 export function autoSeatGuests(plan: SeatingPlan): SeatingPlan {
   const taken = new Map<string, Set<number>>();
   for (const guest of plan.guests) {
@@ -793,26 +1286,26 @@ export function autoSeatGuests(plan: SeatingPlan): SeatingPlan {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * 6 · CONSULTAS DE PRESENTACIÓN (geometría efectiva tras rotar y escalar)
+ * 6 · CONSULTAS DE PRESENTACIÓN (geometría, pasillos < 60 cm, dietas, sillas)
  * ───────────────────────────────────────────────────────────────────────────── */
 
-/** Ancho/alto EFECTIVOS en metros de una mesa tras aplicar escala. */
 export function effectiveMetrics(table: SeatingTable): { readonly width: number; readonly height: number } {
   const metrics = TABLE_METRICS[table.shape];
   return { width: round2(metrics.width * table.scale), height: round2(metrics.height * table.scale) };
 }
 
-/** Ancho/alto EFECTIVOS en metros de un objeto de mobiliario tras aplicar escala. */
 export function fixtureMetrics(fixture: SeatingFixture): { readonly width: number; readonly height: number } {
   const spec = FIXTURE_SPEC[fixture.kind];
   return { width: round2(spec.width * fixture.scale), height: round2(spec.height * fixture.scale) };
 }
 
-/**
- * Caja envolvente tras rotar. Una mesa a 90° ocupa lo que antes era su alto: sin
- * esto, el tablero recortaría las mesas giradas y el drag las dejaría salirse
- * por el borde derecho.
- */
+export function resolveFixtureHeightCm(fixture: SeatingFixture): number {
+  if (fixture.heightCm !== undefined && Number.isFinite(fixture.heightCm) && fixture.heightCm >= 0) {
+    return Math.round(fixture.heightCm);
+  }
+  return FIXTURE_SPEC[fixture.kind].heightCm;
+}
+
 export function rotatedBounds(
   metrics: { readonly width: number; readonly height: number },
   rotationDeg: number,
@@ -826,19 +1319,132 @@ export function rotatedBounds(
   };
 }
 
-/** Invitado sentado en `(tableId, seatIndex)`, si lo hay. */
+/** Pasillo mínimo libre exigido entre mesas y obstáculos físicos (60 cm). */
+export const MIN_CORRIDOR_CM = 60;
+
+export interface CorridorClearanceWarning {
+  readonly aId: string;
+  readonly aLabel: string;
+  readonly bId: string;
+  readonly bLabel: string;
+  readonly distanceCm: number;
+  readonly midX: number;
+  readonly midY: number;
+}
+
+export interface CorridorAuditResult {
+  readonly ok: boolean;
+  readonly minClearanceCm: number | null;
+  readonly thresholdCm: number;
+  readonly checkedPairs: number;
+  readonly warnings: readonly CorridorClearanceWarning[];
+}
+
+interface ObstacleBox {
+  readonly id: string;
+  readonly label: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+function centeredBox(
+  id: string,
+  label: string,
+  x: number,
+  y: number,
+  nominal: { readonly width: number; readonly height: number },
+  rotationDeg: number,
+): ObstacleBox {
+  const bounds = rotatedBounds(nominal, rotationDeg);
+  const cx = x + nominal.width / 2;
+  const cy = y + nominal.height / 2;
+  return {
+    id,
+    label,
+    x: cx - bounds.width / 2,
+    y: cy - bounds.height / 2,
+    width: bounds.width,
+    height: bounds.height,
+  };
+}
+
+function boxClearanceM(a: ObstacleBox, b: ObstacleBox): number {
+  const dx = Math.max(a.x - (b.x + b.width), b.x - (a.x + a.width), 0);
+  const dy = Math.max(a.y - (b.y + b.height), b.y - (a.y + a.height), 0);
+  if (dx === 0 && dy === 0) return 0;
+  return Math.hypot(dx, dy);
+}
+
+/**
+ * Audita las distancias libres entre todas las mesas y obstáculos físicos
+ * (muros, pilares, barras, sofás, escenarios, puntos WOW...). Excluye capas
+ * transitables (`floor`, `overhead`) y centros sobre mesa.
+ */
+export function auditCorridorClearances(
+  plan: SeatingPlan,
+  minClearanceCm = MIN_CORRIDOR_CM,
+): CorridorAuditResult {
+  const threshold = Math.max(1, Math.round(minClearanceCm));
+  const boxes: ObstacleBox[] = [];
+
+  for (const table of plan.tables) {
+    const layer = resolveElementLayer(table);
+    if (layer === 'floor' || layer === 'overhead') continue;
+    boxes.push(centeredBox(table.id, table.label, table.x, table.y, effectiveMetrics(table), table.rotation));
+  }
+  for (const fixture of plan.fixtures) {
+    const layer = resolveElementLayer(fixture);
+    const spec = FIXTURE_SPEC[fixture.kind];
+    if (layer === 'floor' || layer === 'overhead' || spec.blocksCorridor === false) continue;
+    boxes.push(centeredBox(fixture.id, fixture.label, fixture.x, fixture.y, fixtureMetrics(fixture), fixture.rotation));
+  }
+
+  const warnings: CorridorClearanceWarning[] = [];
+  let minCm = Number.POSITIVE_INFINITY;
+  let checkedPairs = 0;
+
+  for (let i = 0; i < boxes.length; i += 1) {
+    for (let j = i + 1; j < boxes.length; j += 1) {
+      const left = boxes[i]!;
+      const right = boxes[j]!;
+      const distCm = Math.round(boxClearanceM(left, right) * 100);
+      checkedPairs += 1;
+      if (distCm < minCm) minCm = distCm;
+      if (distCm < threshold) {
+        warnings.push({
+          aId: left.id,
+          aLabel: left.label,
+          bId: right.id,
+          bLabel: right.label,
+          distanceCm: distCm,
+          midX: round2((left.x + left.width / 2 + right.x + right.width / 2) / 2),
+          midY: round2((left.y + left.height / 2 + right.y + right.height / 2) / 2),
+        });
+      }
+    }
+  }
+
+  return {
+    ok: warnings.length === 0,
+    minClearanceCm: Number.isFinite(minCm) ? minCm : null,
+    thresholdCm: threshold,
+    checkedPairs,
+    warnings,
+  };
+}
+
 export function guestAtSeat(plan: SeatingPlan, tableId: string, seatIndex: number): SeatingGuest | null {
   return plan.guests.find((guest) => guest.tableId === tableId && guest.seatIndex === seatIndex) ?? null;
 }
 
-/** Invitados sentados en una mesa, ordenados por asiento. */
 export function guestsOfTable(plan: SeatingPlan, tableId: string): readonly SeatingGuest[] {
   return plan.guests
     .filter((guest) => guest.tableId === tableId && guest.seatIndex !== null)
     .sort((left, right) => (left.seatIndex ?? 0) - (right.seatIndex ?? 0));
 }
 
-/** Invitados sin asiento. */
 export function unseatedGuests(plan: SeatingPlan): readonly SeatingGuest[] {
   return plan.guests.filter((guest) => !isGuestSeated(guest));
 }
@@ -847,10 +1453,6 @@ export function isDietaryTag(candidate: unknown): candidate is DietaryTag {
   return typeof candidate === 'string' && DIETARY_TAGS.includes(candidate as DietaryTag);
 }
 
-/**
- * Conteo total de menús especiales y restricciones dietéticas para cocina.
- * Garantiza que las 9 categorías devuelven siempre un entero no negativo.
- */
 export function tallyDietary(plan: SeatingPlan): Record<DietaryTag, number> {
   const result: Record<DietaryTag, number> = {
     celiaco: 0,
@@ -875,9 +1477,6 @@ export function tallyDietary(plan: SeatingPlan): Record<DietaryTag, number> {
   return result;
 }
 
-/**
- * Conteo de menús especiales desglosado por mesa para el servicio de sala y cocina.
- */
 export function tallyDietaryByTable(plan: SeatingPlan): Record<string, Record<DietaryTag, number>> {
   const byTable: Record<string, Record<DietaryTag, number>> = {};
   for (const table of plan.tables) {
@@ -913,15 +1512,6 @@ export interface SeatPoint {
   readonly cy: number;
 }
 
-/**
- * Posición determinista de cada asiento alrededor de una mesa (sin rotación).
- *
- * Cubre estrictamente de 2 a 12 comensales en TODAS las tipologías (`round`,
- * `rectangular`, `presidential`), incluidos los conteos impares 5, 7, 9 y 11:
- *   · Redonda: reparto angular uniforme empezando arriba (−90°).
- *   · Rectangular / Presidencial: `perSide = max(1, ceil((seats - 2) / 2))` en
- *     los dos lados largos + 1 o 2 cabeceras según el resto (`0`, `1` o `2`).
- */
 export function computeSeatPositions(
   shape: TableShape,
   seats: number,
@@ -937,7 +1527,6 @@ export function computeSeatPositions(
   if (shape === 'round') {
     const radius = halfW + seatGap;
     return Array.from({ length: clamped }, (_unused, index) => {
-      // −90° = arriba; el reparto avanza en sentido horario.
       const angle = (index / clamped) * Math.PI * 2 - Math.PI / 2;
       return {
         cx: round2(halfW + Math.cos(angle) * radius),
@@ -946,7 +1535,6 @@ export function computeSeatPositions(
     });
   }
 
-  // Rectangular y presidencial: sillas por los dos lados largos + cabeceras.
   const perSide = Math.max(1, Math.ceil((clamped - 2) / 2));
   const remaining = clamped - perSide * 2;
   const hasHead = remaining >= 1;
@@ -964,4 +1552,231 @@ export function computeSeatPositions(
 
 function round2(value: number): number {
   return Math.round(value * 100) / 100;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * 7 · SISTEMA DE 6 CAPAS CAD, BLOQUEO (`locked`) Y ORDEN Z DETERMINISTA
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+export type ElementSelectionRef = string | { readonly id: string };
+
+function resolveSelectionId(selection: ElementSelectionRef): string {
+  return typeof selection === 'string' ? selection : selection.id;
+}
+
+/** Resuelve la capa efectiva de una mesa (`seating`) o fixture (`defaultLayer`). */
+export function resolveElementLayer(element: SeatingTable | SeatingFixture): CanvasLayer {
+  if (element.layer !== undefined && isCanvasLayer(element.layer)) {
+    return element.layer;
+  }
+  if ('kind' in element) {
+    return FIXTURE_SPEC[element.kind].defaultLayer;
+  }
+  return 'seating';
+}
+
+export function layerRank(layer: CanvasLayer): number {
+  return LAYER_ORDER.indexOf(layer);
+}
+
+export type RenderableElement =
+  | {
+      readonly kind: 'table';
+      readonly id: string;
+      readonly layer: CanvasLayer;
+      readonly zOrder: number;
+      readonly index: number;
+      readonly element: SeatingTable;
+    }
+  | {
+      readonly kind: 'fixture';
+      readonly id: string;
+      readonly layer: CanvasLayer;
+      readonly zOrder: number;
+      readonly index: number;
+      readonly element: SeatingFixture;
+    };
+
+/**
+ * Ordena todos los elementos pintables respetando estrictamente las 6 capas:
+ *   `floor` < `structure` < `furniture` < `seating` < `decor` < `overhead`.
+ */
+export function sortRenderablesByLayer(plan: SeatingPlan): readonly RenderableElement[] {
+  const renderables: RenderableElement[] = [
+    ...plan.fixtures.map((fixture, index) => ({
+      kind: 'fixture' as const,
+      id: fixture.id,
+      layer: resolveElementLayer(fixture),
+      zOrder: Number.isFinite(fixture.zOrder) ? Math.trunc(fixture.zOrder ?? 0) : 0,
+      index,
+      element: fixture,
+    })),
+    ...plan.tables.map((table, index) => ({
+      kind: 'table' as const,
+      id: table.id,
+      layer: resolveElementLayer(table),
+      zOrder: Number.isFinite(table.zOrder) ? Math.trunc(table.zOrder ?? 0) : 0,
+      index,
+      element: table,
+    })),
+  ];
+
+  return renderables.sort((left, right) => {
+    const layerDiff = layerRank(left.layer) - layerRank(right.layer);
+    if (layerDiff !== 0) return layerDiff;
+    const zDiff = left.zOrder - right.zOrder;
+    if (zDiff !== 0) return zDiff;
+    if (left.kind !== right.kind) return left.kind === 'fixture' ? -1 : 1;
+    return left.index - right.index;
+  });
+}
+
+function findElementById(plan: SeatingPlan, id: string): SeatingTable | SeatingFixture | undefined {
+  return (
+    plan.tables.find((table) => table.id === id) ??
+    plan.fixtures.find((fixture) => fixture.id === id)
+  );
+}
+
+function patchElementMeta(
+  plan: SeatingPlan,
+  id: string,
+  patch: { readonly layer?: CanvasLayer; readonly zOrder?: number; readonly locked?: boolean },
+): SeatingPlan {
+  if (plan.tables.some((table) => table.id === id)) {
+    return mapTables(plan, (table) => (table.id === id ? { ...table, ...patch } : table));
+  }
+  let changed = false;
+  const fixtures = plan.fixtures.map((fixture) => {
+    if (fixture.id !== id) return fixture;
+    changed = true;
+    return { ...fixture, ...patch };
+  });
+  return changed ? { ...plan, fixtures } : plan;
+}
+
+export function setElementLayer(
+  plan: SeatingPlan,
+  selection: ElementSelectionRef,
+  layer: CanvasLayer,
+): SeatingPlan {
+  if (!isCanvasLayer(layer)) return plan;
+  const id = resolveSelectionId(selection);
+  const target = findElementById(plan, id);
+  if (target === undefined) return plan;
+  if (resolveElementLayer(target) === layer && target.layer === layer) return plan;
+  return patchElementMeta(plan, id, { layer, zOrder: 0 });
+}
+
+export function setElementLocked(
+  plan: SeatingPlan,
+  selection: ElementSelectionRef,
+  locked: boolean,
+): SeatingPlan {
+  const id = resolveSelectionId(selection);
+  const target = findElementById(plan, id);
+  if (target === undefined) return plan;
+  if ((target.locked === true) === locked) return plan;
+  return patchElementMeta(plan, id, { locked });
+}
+
+export function toggleElementLocked(plan: SeatingPlan, selection: ElementSelectionRef): SeatingPlan {
+  const id = resolveSelectionId(selection);
+  const target = findElementById(plan, id);
+  if (target === undefined) return plan;
+  return setElementLocked(plan, id, target.locked !== true);
+}
+
+export function bringElementToFront(plan: SeatingPlan, selection: ElementSelectionRef): SeatingPlan {
+  const id = resolveSelectionId(selection);
+  const target = findElementById(plan, id);
+  if (target === undefined) return plan;
+  const targetLayer = resolveElementLayer(target);
+  const peers = sortRenderablesByLayer(plan).filter(
+    (entry) => entry.layer === targetLayer && entry.id !== id,
+  );
+  if (peers.length === 0) return plan;
+  const maxPeerZ = peers.reduce((acc, entry) => Math.max(acc, entry.zOrder), Number.NEGATIVE_INFINITY);
+  const currentZ = Number.isFinite(target.zOrder) ? Math.trunc(target.zOrder ?? 0) : 0;
+  if (currentZ > maxPeerZ) return plan;
+  return patchElementMeta(plan, id, { zOrder: maxPeerZ + 1 });
+}
+
+export function sendElementToBack(plan: SeatingPlan, selection: ElementSelectionRef): SeatingPlan {
+  const id = resolveSelectionId(selection);
+  const target = findElementById(plan, id);
+  if (target === undefined) return plan;
+  const targetLayer = resolveElementLayer(target);
+  const peers = sortRenderablesByLayer(plan).filter(
+    (entry) => entry.layer === targetLayer && entry.id !== id,
+  );
+  if (peers.length === 0) return plan;
+  const minPeerZ = peers.reduce((acc, entry) => Math.min(acc, entry.zOrder), Number.POSITIVE_INFINITY);
+  const currentZ = Number.isFinite(target.zOrder) ? Math.trunc(target.zOrder ?? 0) : 0;
+  if (currentZ < minPeerZ) return plan;
+  return patchElementMeta(plan, id, { zOrder: minPeerZ - 1 });
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * 8 · MOTOR DE DESHACER / REHACER (UNDO / REDO INMUTABLE)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+export interface SeatingHistoryState {
+  readonly past: readonly SeatingPlan[];
+  readonly present: SeatingPlan;
+  readonly future: readonly SeatingPlan[];
+}
+
+export const DEFAULT_HISTORY_MAX_DEPTH = 60;
+
+export function createSeatingHistory(initial: SeatingPlan): SeatingHistoryState {
+  return {
+    past: [],
+    present: initial,
+    future: [],
+  };
+}
+
+export function pushHistoryState(
+  history: SeatingHistoryState,
+  next: SeatingPlan,
+  maxDepth = DEFAULT_HISTORY_MAX_DEPTH,
+): SeatingHistoryState {
+  if (next === history.present) return history;
+  const limit = Math.max(1, Math.trunc(maxDepth));
+  const combined = [...history.past, history.present];
+  const past = combined.length > limit ? combined.slice(combined.length - limit) : combined;
+  return {
+    past,
+    present: next,
+    future: [],
+  };
+}
+
+export function undoHistory(history: SeatingHistoryState): SeatingHistoryState {
+  if (history.past.length === 0) return history;
+  const previous = history.past[history.past.length - 1]!;
+  return {
+    past: history.past.slice(0, -1),
+    present: previous,
+    future: [history.present, ...history.future],
+  };
+}
+
+export function redoHistory(history: SeatingHistoryState): SeatingHistoryState {
+  if (history.future.length === 0) return history;
+  const next = history.future[0]!;
+  return {
+    past: [...history.past, history.present],
+    present: next,
+    future: history.future.slice(1),
+  };
+}
+
+export function canUndo(history: SeatingHistoryState): boolean {
+  return history.past.length > 0;
+}
+
+export function canRedo(history: SeatingHistoryState): boolean {
+  return history.future.length > 0;
 }

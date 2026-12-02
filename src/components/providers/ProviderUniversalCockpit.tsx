@@ -25,24 +25,26 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
   Printer,
-  FileText,
   Building2,
   Calendar,
   Camera,
-  Check,
   CheckCircle2,
   DollarSign,
+  Download,
   ExternalLink,
   Eye,
   EyeOff,
   Flower2,
+  Globe,
+  Image as ImageIcon,
   Layers,
   Lock,
+  MapPin,
   Music,
   PhoneCall,
   Radio,
@@ -51,9 +53,11 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Star,
+  Users,
   UtensilsCrossed,
-  Wand2,
   UserPlus,
+  X,
 } from 'lucide-react';
 import {
   CENTRALITA_EAR_OS,
@@ -63,15 +67,16 @@ import {
 import {
   buildProviderFieldSet,
   groupProviderFields,
-  type ProviderFieldDef,
-  type ProviderFieldGroup,
 } from '@/lib/providers/provider-field-catalog';
 import {
   mapTrojanCategoryToCatalog,
   ProviderProfileCategoryEnum,
   type ProviderProfileCategory,
 } from '@/lib/providers/trojan-horse-schema';
-import { savePortalProviderProfileAction } from '@/app/actions/portal-provider-actions';
+import {
+  loadPortalProviderProfileAction,
+  savePortalProviderProfileAction,
+} from '@/app/actions/portal-provider-actions';
 import SeatingPlanner from '@/components/seating/SeatingPlanner';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import { TrojanOnboardingModal } from './TrojanOnboardingModal';
@@ -83,6 +88,56 @@ export interface ProviderUniversalCockpitProps {
   readonly initialCategory?: ProviderProfileCategory;
   readonly initialTier?: 'DIRECTORY_UNCLAIMED' | 'CLAIMED_PRO' | 'SOVEREIGN_FOUNDER';
   readonly initialValues?: Record<string, string>;
+}
+
+interface TrojanIngestUrlMetadata {
+  readonly sourceUrl: string;
+  readonly address: string | null;
+  readonly city: string | null;
+  readonly priceRange: string | null;
+  readonly ratingValue: number | null;
+  readonly reviewCount: number | null;
+  readonly latitude?: number | null;
+  readonly longitude?: number | null;
+  readonly maskedPhone: string;
+}
+
+interface TrojanIngestUrlData {
+  readonly providerSlug: string;
+  readonly businessName: string;
+  readonly category: ProviderProfileCategory;
+  readonly description: string;
+  readonly capacityMax: number | null;
+  readonly galleryUrls: readonly string[];
+  readonly metadata: TrojanIngestUrlMetadata;
+  readonly fieldValues: Readonly<Record<string, string>>;
+  readonly onboardingPayload: unknown;
+}
+
+interface TrojanIngestUrlResponse {
+  readonly success: boolean;
+  readonly error?: string;
+  readonly data?: TrojanIngestUrlData;
+}
+
+interface SaveBannerState {
+  readonly kind: 'success' | 'error' | 'info';
+  readonly title: string;
+  readonly message: string;
+  readonly persistedCount?: number;
+  readonly persistedKeys?: readonly string[];
+  readonly savedAtIso?: string;
+}
+
+function formatSavedTimeEs(iso: string | undefined): string | null {
+  if (!iso) return null;
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleTimeString('es-ES', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
 }
 
 const CATEGORY_METADATA: Readonly<
@@ -200,13 +255,15 @@ const PROVIDER_CAPABILITIES: readonly PlatformCapabilityItem[] = Object.freeze([
 
 export function ProviderUniversalCockpit({
   initialSlug = 'eduardo-martinez',
-  initialBusinessName = 'Restaurante Otzarreta / Ezkertza Berria',
+  initialBusinessName = 'Asador Tradicional de Gala en Derio (Txorierri)',
   initialCategory = 'FINCA_ALQUILER',
   initialTier = 'CLAIMED_PRO',
   initialValues = {},
 }: ProviderUniversalCockpitProps) {
   const [activeTab, setActiveTab] = useState<'cockpit' | 'campos' | 'seating' | 'agenda' | 'capacidades'>('cockpit');
   const [selectedCategory, setSelectedCategory] = useState<ProviderProfileCategory>(initialCategory);
+  const [savedCategory, setSavedCategory] = useState<ProviderProfileCategory>(initialCategory);
+  const savedCategoryRef = useRef<ProviderProfileCategory>(initialCategory);
   const [providerSlug, setProviderSlug] = useState<string>(initialSlug);
   const [businessName, setBusinessName] = useState<string>(initialBusinessName);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
@@ -221,10 +278,17 @@ export function ProviderUniversalCockpit({
   // Estado del editor de campos
   const [values, setValues] = useState<Record<string, string>>(initialValues);
   const [initialSnapshot, setInitialSnapshot] = useState<Record<string, string>>(initialValues);
+  const [touchedKeys, setTouchedKeys] = useState<ReadonlySet<string>>(() => new Set());
   const [activeGroupId, setActiveGroupId] = useState<string>(groupedFields[0]?.group.id ?? 'identidad');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
-  const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
+  const [saveBanner, setSaveBanner] = useState<SaveBannerState | null>(null);
+
+  // Estado del panel «Importar Escaparate Bodas.net por URL»
+  const [importUrl, setImportUrl] = useState<string>('');
+  const [isImportingUrl, setIsImportingUrl] = useState<boolean>(false);
+  const [importError, setImportError] = useState<string | null>(null);
+  const [importedPreview, setImportedPreview] = useState<TrojanIngestUrlData | null>(null);
 
   // Presets de Seating Planner para Eduardo Martínez
   const [seatingPreset, setSeatingPreset] = useState<{
@@ -239,7 +303,7 @@ export function ProviderUniversalCockpit({
     capacity: 200,
   });
 
-  // Umbral HITL (Human-in-the-Loop 5% ↔ 90% según AGENTS.md § 2)
+  // Umbral HITL (Human-in-the-Loop 5% a 90% según AGENTS.md § 2)
   const [hitlThreshold, setHitlThreshold] = useState<number>(25);
 
   const handleHitlChange = useCallback((threshold: number) => {
@@ -268,36 +332,267 @@ export function ProviderUniversalCockpit({
     }
   }, [providerSlug]);
 
-  // Claves modificadas (dirty state)
+  // Claves modificadas (dirty state):
+  //   · Detecta mutaciones desde valor previo a otro valor o limpieza a ""
+  //   · Conserva campos que pasan de undefined a "" si fueron tocados explícitamente
+  //   · Incluye cualquier campo nuevo (p. ej. importación desde URL)
   const dirtyKeys = useMemo(() => {
+    const allKeys = new Set<string>([
+      ...Object.keys(values),
+      ...Object.keys(initialSnapshot),
+      ...touchedKeys,
+    ]);
     const dirty: string[] = [];
-    for (const key of Object.keys(values)) {
-      if ((values[key] ?? '') !== (initialSnapshot[key] ?? '')) {
+    for (const key of allKeys) {
+      const hadInitial = Object.prototype.hasOwnProperty.call(initialSnapshot, key);
+      const initialVal = hadInitial ? (initialSnapshot[key] ?? '') : undefined;
+      const hasCurrent = Object.prototype.hasOwnProperty.call(values, key);
+      const currentVal = hasCurrent ? values[key] : undefined;
+
+      if (hadInitial) {
+        if ((currentVal ?? '') !== (initialVal ?? '')) {
+          dirty.push(key);
+        }
+      } else if ((currentVal !== undefined && currentVal !== '') || touchedKeys.has(key)) {
         dirty.push(key);
       }
     }
     return dirty;
-  }, [values, initialSnapshot]);
+  }, [values, initialSnapshot, touchedKeys]);
+
+  const isCategoryDirty =
+    selectedCategory !== savedCategory || selectedCategory !== savedCategoryRef.current;
+  const hasUnsavedChanges = dirtyKeys.length > 0 || isCategoryDirty;
 
   const handleFieldChange = useCallback((fieldKey: string, nextValue: string) => {
     setValues((prev) => ({ ...prev, [fieldKey]: nextValue }));
-    setSaveFeedback(null);
+    setTouchedKeys((prev) => {
+      if (prev.has(fieldKey)) return prev;
+      const next = new Set(prev);
+      next.add(fieldKey);
+      return next;
+    });
+    setSaveBanner(null);
   }, []);
 
-  const handleSaveFields = async () => {
-    if (dirtyKeys.length === 0) return;
+  const handleCategoryChange = useCallback(
+    async (nextCategory: ProviderProfileCategory) => {
+      setSelectedCategory(nextCategory);
+      setSaveBanner(null);
+
+      const nextCatalogKey = mapTrojanCategoryToCatalog(nextCategory);
+      const nextGroups = groupProviderFields(buildProviderFieldSet(nextCatalogKey));
+      setActiveGroupId((prevGroupId) =>
+        nextGroups.some((g) => g.group.id === prevGroupId)
+          ? prevGroupId
+          : (nextGroups[0]?.group.id ?? 'identidad'),
+      );
+
+      // Hidrata valores persistidos de la nueva categoría sin pisar ediciones locales
+      try {
+        const snapshot = await loadPortalProviderProfileAction(providerSlug, nextCategory);
+        if (Object.keys(snapshot.values).length > 0) {
+          setInitialSnapshot((prev) => ({ ...snapshot.values, ...prev }));
+          setValues((prev) => ({ ...snapshot.values, ...prev }));
+        }
+      } catch {
+        // Si la BD local no responde o no tiene registros, mantenemos el estado local limpio
+      }
+    },
+    [providerSlug],
+  );
+
+  const handleSaveFields = useCallback(async () => {
+    if (!hasUnsavedChanges || isSaving) return;
     setIsSaving(true);
-    setSaveFeedback(null);
+    setSaveBanner(null);
+
+    const payloadToSave: Record<string, string> = {};
+    for (const key of dirtyKeys) {
+      payloadToSave[key] = values[key] ?? '';
+    }
+
+    // Si cambió la categoría, incluimos los campos válidos no vacíos de la
+    // nueva categoría para sincronizar su metadato `category` en PostgreSQL sin perder datos.
+    if (isCategoryDirty) {
+      const validKeys = new Set(fieldSet.map((def) => def.key));
+      for (const [key, val] of Object.entries(values)) {
+        if (validKeys.has(key) && val.trim().length > 0 && !(key in payloadToSave)) {
+          payloadToSave[key] = val;
+        }
+      }
+    }
+
     try {
-      const result = await savePortalProviderProfileAction(providerSlug, selectedCategory, values);
-      setInitialSnapshot({ ...values });
-      setSaveFeedback(`Guardado completado: ${result.written} campos guardados en PostgreSQL 16.`);
+      const result = await savePortalProviderProfileAction(
+        providerSlug,
+        selectedCategory,
+        payloadToSave,
+      );
+
+      setInitialSnapshot((prev) => {
+        const nextSnapshot: Record<string, string> = { ...prev };
+        for (const [key, rawVal] of Object.entries(payloadToSave)) {
+          if (rawVal.trim().length > 0) {
+            nextSnapshot[key] = rawVal;
+          } else {
+            delete nextSnapshot[key];
+          }
+        }
+        return nextSnapshot;
+      });
+      setTouchedKeys(new Set());
+      savedCategoryRef.current = selectedCategory;
+      setSavedCategory(selectedCategory);
+
+      const persistedCount = result.persistedKeys.length;
+      const clearedSuffix =
+        result.clearedKeys.length > 0 ? `, ${result.clearedKeys.length} limpiados` : '';
+      setSaveBanner({
+        kind: 'success',
+        title: 'Ficha guardada en PostgreSQL 16',
+        message: `${persistedCount} ${persistedCount === 1 ? 'campo persistido' : 'campos persistidos'} (${result.written} escritos${clearedSuffix}) · ${result.filled}/${result.total} campos completos en catálogo.`,
+        persistedCount,
+        persistedKeys: result.persistedKeys,
+        savedAtIso: result.savedAtIso,
+      });
     } catch (err: unknown) {
-      setSaveFeedback(err instanceof Error ? err.message : 'Error al guardar los datos.');
+      setSaveBanner({
+        kind: 'error',
+        title: 'Error al guardar en PostgreSQL',
+        message:
+          err instanceof Error
+            ? err.message
+            : 'No se pudieron persistir los cambios en la base de datos.',
+        savedAtIso: new Date().toISOString(),
+      });
     } finally {
       setIsSaving(false);
     }
-  };
+  }, [dirtyKeys, fieldSet, hasUnsavedChanges, isCategoryDirty, isSaving, providerSlug, selectedCategory, values]);
+
+  const handleImportFromUrl = useCallback(
+    async (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      const trimmedUrl = importUrl.trim();
+      if (trimmedUrl.length === 0 || isImportingUrl) return;
+
+      if (!/^https?:\/\//i.test(trimmedUrl)) {
+        setImportError('Introduce una URL válida que empiece por https:// (p. ej. https://www.bodas.net/...).');
+        return;
+      }
+
+      setIsImportingUrl(true);
+      setImportError(null);
+      setSaveBanner(null);
+
+      try {
+        const response = await fetch('/api/trojan/ingest-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: trimmedUrl }),
+        });
+
+        const payload = (await response.json()) as TrojanIngestUrlResponse;
+        if (!response.ok || !payload.success || !payload.data) {
+          const message =
+            payload.error ||
+            `Error HTTP ${response.status} al importar el escaparate desde la URL.`;
+          setImportError(message);
+          setSaveBanner({
+            kind: 'error',
+            title: 'Error en importación de escaparate',
+            message,
+            savedAtIso: new Date().toISOString(),
+          });
+          return;
+        }
+
+        const imported = payload.data;
+        const parsedCategory = ProviderProfileCategoryEnum.safeParse(imported.category);
+        const nextCategory: ProviderProfileCategory = parsedCategory.success
+          ? parsedCategory.data
+          : selectedCategory;
+
+        const incomingFields: Record<string, string> = { ...(imported.fieldValues ?? {}) };
+        const incomingKeys = Object.keys(incomingFields);
+        const isNewProviderSlug =
+          Boolean(imported.providerSlug) && imported.providerSlug !== providerSlug;
+
+        if (imported.providerSlug) {
+          setProviderSlug(imported.providerSlug);
+        }
+        if (imported.businessName) {
+          setBusinessName(imported.businessName);
+        }
+        setSelectedCategory(nextCategory);
+
+        const nextCatalogKey = mapTrojanCategoryToCatalog(nextCategory);
+        const nextGroups = groupProviderFields(buildProviderFieldSet(nextCatalogKey));
+        setActiveGroupId((prevGroupId) =>
+          nextGroups.some((g) => g.group.id === prevGroupId)
+            ? prevGroupId
+            : (nextGroups[0]?.group.id ?? 'identidad'),
+        );
+
+        if (isNewProviderSlug) {
+          setInitialSnapshot({});
+          setValues(incomingFields);
+        } else {
+          setValues((prev) => ({ ...prev, ...incomingFields }));
+        }
+
+        setTouchedKeys((prev) => {
+          const next = new Set(prev);
+          for (const key of incomingKeys) {
+            next.add(key);
+          }
+          return next;
+        });
+
+        setImportedPreview(imported);
+        setSaveBanner({
+          kind: 'info',
+          title: 'Escaparate Bodas.net importado — Listo para guardar en PostgreSQL',
+          message: `Se han cargado "${imported.businessName}" (${CATEGORY_METADATA[nextCategory].label}), ${incomingKeys.length} campos taxonómicos y ${imported.galleryUrls.length} fotografías. Pulsa «Guardar en PostgreSQL» para persistir la ficha.`,
+          persistedCount: incomingKeys.length,
+          persistedKeys: incomingKeys,
+          savedAtIso: new Date().toISOString(),
+        });
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : 'No se pudo conectar con /api/trojan/ingest-url.';
+        setImportError(message);
+        setSaveBanner({
+          kind: 'error',
+          title: 'Fallo de red al importar escaparate',
+          message,
+          savedAtIso: new Date().toISOString(),
+        });
+      } finally {
+        setIsImportingUrl(false);
+      }
+    },
+    [importUrl, isImportingUrl, providerSlug, selectedCategory],
+  );
+
+  const handleRemovePreviewPhoto = useCallback(
+    (indexToRemove: number) => {
+      setImportedPreview((prev) => {
+        if (!prev) return prev;
+        const nextGallery = prev.galleryUrls.filter((_, idx) => idx !== indexToRemove);
+        handleFieldChange('media.galeria_urls', nextGallery.join('\n'));
+        handleFieldChange('media.fotos_count', nextGallery.length > 0 ? String(nextGallery.length) : '');
+        return {
+          ...prev,
+          galleryUrls: nextGallery,
+        };
+      });
+    },
+    [handleFieldChange],
+  );
 
   // Filtrado de campos por texto de búsqueda
   const filteredGroups = useMemo(() => {
@@ -426,6 +721,219 @@ export function ProviderUniversalCockpit({
             </div>
           </div>
 
+          {/* PANEL: IMPORTAR ESCAPARATE BODAS.NET POR URL */}
+          <div className="border-t border-white/10 pt-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Globe size={15} className="text-[#ecb613]" />
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
+                  Importar Escaparate Bodas.net por URL
+                </span>
+              </div>
+              <span className="text-[11px] font-mono text-zinc-400">
+                Ingesta directa en la ficha de 380 campos + galería multimedia lista para guardar
+              </span>
+            </div>
+
+            <form
+              onSubmit={handleImportFromUrl}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+            >
+              <div className="relative flex-1">
+                <Globe size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+                <input
+                  type="url"
+                  value={importUrl}
+                  onChange={(e) => {
+                    setImportUrl(e.target.value);
+                    if (importError) setImportError(null);
+                  }}
+                  placeholder="https://www.bodas.net/..."
+                  aria-label="URL del escaparate en Bodas.net"
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs text-white placeholder:text-zinc-500 font-mono focus:outline-none focus:border-[#ecb613]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isImportingUrl || importUrl.trim().length === 0}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+              >
+                {isImportingUrl ? (
+                  <RefreshCw size={14} className="animate-spin" />
+                ) : (
+                  <Download size={14} />
+                )}
+                <span>{isImportingUrl ? 'Importando...' : 'Importar por URL'}</span>
+              </button>
+            </form>
+
+            {importError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 p-3 rounded-xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 text-xs font-mono text-[#FF2B44]"
+              >
+                <AlertCircle size={15} className="shrink-0 mt-0.5" />
+                <span>{importError}</span>
+              </div>
+            )}
+
+            {importedPreview && (
+              <div className="rounded-2xl border border-[#ecb613]/40 bg-black/70 p-4 sm:p-5 space-y-4">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#57d99a]/15 border border-[#57d99a]/40 text-[#57d99a] text-[10px] font-mono font-bold uppercase">
+                        <CheckCircle2 size={11} />
+                        Ficha Extraída · Lista para Guardar
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono font-bold uppercase">
+                        {CATEGORY_METADATA[selectedCategory].label}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[10px] font-mono">
+                        {Object.keys(importedPreview.fieldValues ?? {}).length} campos cargados
+                      </span>
+                    </div>
+                    <h2 className="text-base sm:text-lg font-bold text-white font-syne uppercase">
+                      {importedPreview.businessName}
+                    </h2>
+                    {importedPreview.description && (
+                      <p className="text-xs text-zinc-300 leading-relaxed line-clamp-3 max-w-3xl">
+                        {importedPreview.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => void handleSaveFields()}
+                      disabled={!hasUnsavedChanges || isSaving}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      {isSaving ? <RefreshCw size={13} className="animate-spin" /> : <Save size={13} />}
+                      <span>{isSaving ? 'Guardando...' : 'Guardar en PostgreSQL'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('campos')}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 text-xs font-mono uppercase tracking-wider transition-all"
+                    >
+                      <Layers size={13} className="text-[#ecb613]" />
+                      <span>Revisar Campos</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setImportedPreview(null)}
+                      aria-label="Cerrar vista previa de importación"
+                      className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white transition-all"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Metadatos clave extraídos */}
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                  {(importedPreview.metadata.city || importedPreview.metadata.address) && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
+                      <MapPin size={12} className="text-[#ecb613]" />
+                      {[importedPreview.metadata.city, importedPreview.metadata.address]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  )}
+                  {importedPreview.capacityMax !== null && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
+                      <Users size={12} className="text-[#ecb613]" />
+                      Hasta {importedPreview.capacityMax} pax
+                    </span>
+                  )}
+                  {importedPreview.metadata.priceRange && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
+                      <DollarSign size={12} className="text-[#57d99a]" />
+                      {importedPreview.metadata.priceRange}
+                    </span>
+                  )}
+                  {importedPreview.metadata.ratingValue !== null && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
+                      <Star size={12} className="text-[#ecb613]" />
+                      {importedPreview.metadata.ratingValue.toFixed(1)}
+                      {importedPreview.metadata.reviewCount !== null
+                        ? ` (${importedPreview.metadata.reviewCount} opiniones)`
+                        : ''}
+                    </span>
+                  )}
+                  {importedPreview.metadata.maskedPhone && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
+                      <PhoneCall size={12} className="text-[#ecb613]" />
+                      {importedPreview.metadata.maskedPhone}
+                    </span>
+                  )}
+                  {typeof importedPreview.metadata.latitude === 'number' &&
+                    typeof importedPreview.metadata.longitude === 'number' && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
+                        <Globe size={12} className="text-[#57d99a]" />
+                        {importedPreview.metadata.latitude.toFixed(4)}, {importedPreview.metadata.longitude.toFixed(4)}
+                      </span>
+                    )}
+                  {importedPreview.metadata.sourceUrl && (
+                    <a
+                      href={importedPreview.metadata.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#ecb613] transition-colors"
+                    >
+                      <ExternalLink size={12} />
+                      <span>Ver origen</span>
+                    </a>
+                  )}
+                </div>
+
+                {/* Vista previa de galería de fotos */}
+                {importedPreview.galleryUrls.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                      <span className="inline-flex items-center gap-1.5">
+                        <ImageIcon size={12} className="text-[#ecb613]" />
+                        Galería Extraída ({importedPreview.galleryUrls.length} imágenes)
+                      </span>
+                      {importedPreview.galleryUrls.length > 6 && (
+                        <span className="text-[#ecb613]">
+                          +{importedPreview.galleryUrls.length - 6} fotos adicionales
+                        </span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                      {importedPreview.galleryUrls.slice(0, 6).map((photoUrl, idx) => (
+                        <div
+                          key={`${photoUrl}-${idx}`}
+                          className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-white/10 bg-zinc-950"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={photoUrl}
+                            alt={`${importedPreview.businessName} - foto ${idx + 1}`}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="h-full w-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemovePreviewPhoto(idx)}
+                            aria-label={`Quitar foto ${idx + 1} de la galería`}
+                            className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-black/80 text-zinc-200 hover:bg-[#FF2B44] hover:text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all"
+                          >
+                            <X size={11} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
           {/* SELECTOR DE LAS 8 CATEGORÍAS DEL TRASLADO SOBERANO */}
           <div className="border-t border-white/10 pt-6 space-y-3">
             <div className="flex items-center justify-between text-xs font-mono text-zinc-400 uppercase tracking-wider">
@@ -442,8 +950,7 @@ export function ProviderUniversalCockpit({
                     key={catKey}
                     type="button"
                     onClick={() => {
-                      setSelectedCategory(catKey);
-                      setSaveFeedback(null);
+                      void handleCategoryChange(catKey);
                     }}
                     className={`flex flex-col items-center justify-center text-center p-2.5 rounded-xl border text-xs font-mono transition-all ${
                       isSelected
@@ -462,7 +969,98 @@ export function ProviderUniversalCockpit({
           </div>
         </header>
 
-        {/* 1.1 DESLIZADOR HITL (HUMAN-IN-THE-LOOP · DOCTRINA 5% ↔ 90% AGENTS.MD § 2) */}
+        {/* TOAST / BANNER PROMINENTE DE CONFIRMACIÓN Y ESTADO DE GUARDADO */}
+        {saveBanner && (
+          <div
+            role={saveBanner.kind === 'error' ? 'alert' : 'status'}
+            aria-live={saveBanner.kind === 'error' ? 'assertive' : 'polite'}
+            data-testid="portal-save-banner"
+            className={`rounded-2xl border p-4 sm:p-5 backdrop-blur-2xl shadow-2xl space-y-3 transition-all ${
+              saveBanner.kind === 'success'
+                ? 'border-[#57d99a]/50 bg-[#07070a]/95 shadow-[0_0_25px_rgba(87,217,154,0.12)]'
+                : saveBanner.kind === 'info'
+                ? 'border-[#ecb613]/50 bg-[#07070a]/95 shadow-[0_0_25px_rgba(236,182,19,0.12)]'
+                : 'border-[#FF2B44]/50 bg-[#14070a]/95 shadow-[0_0_25px_rgba(255,43,68,0.15)]'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <div
+                  className={`p-2 rounded-xl border shrink-0 ${
+                    saveBanner.kind === 'success'
+                      ? 'bg-[#57d99a]/15 border-[#57d99a]/40 text-[#57d99a]'
+                      : saveBanner.kind === 'info'
+                      ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
+                      : 'bg-[#FF2B44]/15 border-[#FF2B44]/40 text-[#FF2B44]'
+                  }`}
+                >
+                  {saveBanner.kind === 'error' ? (
+                    <AlertCircle size={18} />
+                  ) : saveBanner.kind === 'info' ? (
+                    <Sparkles size={18} />
+                  ) : (
+                    <CheckCircle2 size={18} />
+                  )}
+                </div>
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`text-xs sm:text-sm font-mono font-bold uppercase tracking-wider ${
+                        saveBanner.kind === 'success'
+                          ? 'text-[#57d99a]'
+                          : saveBanner.kind === 'info'
+                          ? 'text-[#ecb613]'
+                          : 'text-[#FF2B44]'
+                      }`}
+                    >
+                      {saveBanner.title}
+                    </span>
+                    {formatSavedTimeEs(saveBanner.savedAtIso) && (
+                      <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">
+                        {formatSavedTimeEs(saveBanner.savedAtIso)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs font-mono text-zinc-200 leading-relaxed">
+                    {saveBanner.message}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSaveBanner(null)}
+                aria-label="Cerrar notificación"
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors shrink-0"
+              >
+                <X size={14} />
+              </button>
+            </div>
+
+            {saveBanner.persistedKeys && saveBanner.persistedKeys.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10">
+                <span className="text-[10px] font-mono uppercase text-zinc-400 mr-1">
+                  Claves:
+                </span>
+                {saveBanner.persistedKeys.slice(0, 5).map((key) => (
+                  <span
+                    key={key}
+                    className="px-2 py-0.5 rounded-md bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono"
+                  >
+                    {key}
+                  </span>
+                ))}
+                {saveBanner.persistedKeys.length > 5 && (
+                  <span className="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-zinc-200 text-[10px] font-mono font-bold">
+                    +{saveBanner.persistedKeys.length - 5} más
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* 1.1 DESLIZADOR HITL (HUMAN-IN-THE-LOOP · DOCTRINA 5% a 90% AGENTS.MD § 2) */}
         <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 p-4 md:p-5 backdrop-blur-2xl space-y-3 shadow-xl [contain:layout_paint_style]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -579,9 +1177,9 @@ export function ProviderUniversalCockpit({
             >
               <Layers size={14} />
               <span>Ficha 380 Campos</span>
-              {dirtyKeys.length > 0 && (
+              {hasUnsavedChanges && (
                 <span className="ml-1 px-1.5 py-0.2 bg-[#FF2B44] text-white text-[9px] rounded-full font-bold">
-                  {dirtyKeys.length}
+                  {dirtyKeys.length > 0 ? dirtyKeys.length : 'CAT'}
                 </span>
               )}
             </button>
@@ -734,15 +1332,17 @@ export function ProviderUniversalCockpit({
               </div>
 
               <div className="flex items-center gap-3">
-                {dirtyKeys.length > 0 && (
+                {hasUnsavedChanges && (
                   <span className="text-xs font-mono text-[#FF2B44] font-bold">
-                    {dirtyKeys.length} campos sin guardar
+                    {dirtyKeys.length > 0
+                      ? `${dirtyKeys.length} ${dirtyKeys.length === 1 ? 'campo' : 'campos'} sin guardar`
+                      : 'Cambio de categoría pendiente'}
                   </span>
                 )}
                 <button
                   type="button"
-                  onClick={handleSaveFields}
-                  disabled={dirtyKeys.length === 0 || isSaving}
+                  onClick={() => void handleSaveFields()}
+                  disabled={!hasUnsavedChanges || isSaving}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {isSaving ? <RefreshCw size={13} className="animate-spin" /> : <Save size={13} />}
@@ -750,18 +1350,6 @@ export function ProviderUniversalCockpit({
                 </button>
               </div>
             </div>
-
-            {saveFeedback && (
-              <div
-                className={`p-4 rounded-xl border text-xs font-mono ${
-                  saveFeedback.includes('Guardado')
-                    ? 'border-[#57d99a]/40 bg-[#57d99a]/10 text-[#57d99a]'
-                    : 'border-[#FF2B44]/40 bg-[#FF2B44]/10 text-[#FF2B44]'
-                }`}
-              >
-                {saveFeedback}
-              </div>
-            )}
 
             {/* Layout dos columnas: navegación por grupos y campos */}
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
@@ -1154,7 +1742,12 @@ export function ProviderUniversalCockpit({
           setProviderSlug(newSlug);
           setBusinessName(newName);
           setSelectedCategory(newCategory);
-          setSaveFeedback(`Proveedor ${newName} registrado con éxito en modo Traslado Soberano.`);
+          setSaveBanner({
+            kind: 'success',
+            title: 'Proveedor registrado en Traslado Soberano',
+            message: `Proveedor ${newName} registrado con éxito en modo Traslado Soberano.`,
+            savedAtIso: new Date().toISOString(),
+          });
         }}
       />
     </div>

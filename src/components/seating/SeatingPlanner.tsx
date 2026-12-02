@@ -2,61 +2,81 @@
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * SEATING PLANNER PRO — ORQUESTADOR DEL LEAD MAGNET (T1)
+ * SEATING PLANNER PRO — ORQUESTADOR SUITE CAD 2D FIGMA-GRADE (6 CAPAS · 7 BIBS)
  * ════════════════════════════════════════════════════════════════════════════
- * Skill rectora: `.antigravity/skills/marketing-leadmagnet-seating.md`.
- * Resolución CEO 2026-11-11: HÍBRIDO SIN BD → `localStorage` + hash `#plan=`.
- *
- * Este componente NO calcula nada: es el pegamento entre el estado y el motor
- * puro `src/lib/seating/seating-plan.ts`. Toda mutación pasa por una función
- * del motor, así que la UI no puede inventarse un plano que el motor no valide.
- *
- * Piezas:
- *   · SeatingHeaderActions — las DOS acciones de cabecera (descarga / bloqueo).
- *   · Toolbar de alta       — mesas por tipología y zonas de evento.
- *   · SeatingBoard          — lienzo interactivo (drag + snap + sillas).
- *   · SeatToolbar           — rotación, escala, plazas y etiqueta del elemento.
- *   · SeatingGuestPanel     — lista retráctil con etiquetas y RSVP en vivo.
- *   · RoomSetupPanel        — medidas reales de sala, Ø canónicos de redonda,
- *                             pasillos de evacuación (< 1,20 m = alerta roja) y
- *                             dietas/alérgenos por asiento vinculados al RSVP.
- *   · SeatingPrintSheet     — hoja A4 (plano + lista alfabética), sólo al imprimir.
- *
- * Anti-fachada (AF-1): si `localStorage` no está disponible, la UI lo declara y
- * sigue en memoria. No se simula "guardado en la nube".
+ *   · Historial Undo/Redo inmutable con contador de pasos (`past`/`future`).
+ *   · Atajos: Ctrl/Cmd+Z, Ctrl+Y / Cmd+Shift+Z, Ctrl+D (duplicar), Delete/Backspace.
+ *   · Cuadrícula milimétrica conmutable: 10 cm, 25 cm, 50 cm y Libre (0 cm).
+ *   · Auditoría en vivo de pasillos < 60 cm entre mesas y obstáculos.
+ *   · Selección múltiple (marquee + Shift+Clic), Alt+Arrastrar y bloqueo `locked`.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Check, CircleDot, Copy, Link2, Plus, RotateCcw, Users } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  FIXTURE_KINDS,
+  AlertTriangle,
+  Check,
+  CircleDot,
+  Copy,
+  Grid3X3,
+  Link2,
+  Plus,
+  Redo2,
+  RotateCcw,
+  Undo2,
+  Users,
+} from 'lucide-react';
+import {
+  CLASSIC_FIXTURE_KINDS,
   FIXTURE_SPEC,
+  GRID_SNAP_OPTIONS_CM,
   addFixture,
   addGuest,
+  addPresetTable,
   addTable,
+  auditCorridorClearances,
   autoSeatGuests,
+  bringElementToFront,
   buildDefaultPlan,
+  canRedo,
+  canUndo,
+  createSeatingHistory,
+  duplicateSelection,
   moveElement,
   nudgeTableSeats,
-  removeFixture,
+  pushHistoryState,
+  redoHistory,
+  removeElements,
   removeGuest,
-  removeTable,
   renameTable,
+  resolveElementLayer,
+  resolveFixtureHeightCm,
   rotateElement,
   scaleElement,
   seatGuest,
+  sendElementToBack,
+  setElementLayer,
+  setTableChairStyle,
   setTableShape,
+  snapRotationDeg,
   tallyGuests,
+  toggleElementLocked,
+  undoHistory,
   unseatGuest,
   updateGuest,
   validatePlan,
+  type CanvasLayer,
+  type ChairStyle,
   type DietaryTag,
   type FixtureKind,
+  type GridSnapCm,
   type GuestTag,
+  type RotationSnapDeg,
+  type SeatingHistoryState,
   type SeatingPlan,
   type SeatingTable,
+  type TablePresetId,
   type TableShape,
 } from '@/lib/seating/seating-plan';
 import {
@@ -74,6 +94,7 @@ import {
   withRoomDimensions,
 } from '@/lib/seating/seating-room';
 
+import DecorPalettePanel from './DecorPalettePanel';
 import SeatingBoard from './SeatingBoard';
 import SeatingGuestPanel from './SeatingGuestPanel';
 import SeatingHeaderActions from './SeatingHeaderActions';
@@ -82,19 +103,12 @@ import RoomSetupPanel from './RoomSetupPanel';
 import SeatToolbar, { type SelectionDescriptor } from './SeatToolbar';
 
 export interface SeatingPlannerProps {
-  /** Aforo pre-rellenado desde el presupuesto sellado (`?pax=`). */
   readonly initialPax: number;
-  /** Aforo máximo del espacio desde la ficha de la finca (`?aforo=`). */
   readonly initialVenueCapacity: number;
-  /** Tipología inicial (`?tipo=`). */
   readonly initialShape: TableShape;
-  /** Nombre del evento: tipo de celebración, nunca dato personal (INV-14). */
   readonly initialEventName: string;
-  /** Valor de catálogo de la herramienta, formateado desde la ruta. */
   readonly catalogValueEur: string;
-  /** Depósito canónico del SSOT, formateado. */
   readonly depositEur: string;
-  /** Centralita oficial del SSOT (sin duplicar el literal). */
   readonly phoneE164: string;
 }
 
@@ -110,10 +124,6 @@ const SHAPE_HINT: Readonly<Record<TableShape, string>> = Object.freeze({
   presidential: 'Novios y familia directa, cara al salón',
 });
 
-/**
- * Hidratación: enlace compartido (`#plan=`) manda; si no, autoguardado; si no,
- * migración desde la clave v1. Devuelve el plano y el aviso que la UI declara.
- */
 function hydrateFromBrowser(fallback: SeatingPlan): { plan: SeatingPlan; notice: string | null } {
   try {
     const token = readTokenFromHash(window.location.hash);
@@ -129,7 +139,6 @@ function hydrateFromBrowser(fallback: SeatingPlan): { plan: SeatingPlan; notice:
     if (stored !== null) {
       return { plan: decodePlan(stored), notice: 'Plano restaurado de este navegador.' };
     }
-    // Migración silenciosa desde v1: el cliente conserva su trabajo anterior.
     const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (legacy !== null) {
       const migrated = decodePlan(legacy);
@@ -143,6 +152,14 @@ function hydrateFromBrowser(fallback: SeatingPlan): { plan: SeatingPlan; notice:
   return { plan: fallback, notice: null };
 }
 
+function isEditableEventTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (target.isContentEditable) return true;
+  return target.closest('[contenteditable="true"], [contenteditable=""]') !== null;
+}
+
 export default function SeatingPlanner({
   initialPax,
   initialVenueCapacity,
@@ -152,31 +169,46 @@ export default function SeatingPlanner({
   depositEur,
   phoneE164,
 }: SeatingPlannerProps) {
-  const [plan, setPlan] = useState<SeatingPlan>(() =>
-    buildDefaultPlan({
-      pax: initialPax,
-      venueCapacity: initialVenueCapacity,
-      eventName: initialEventName,
-      shape: initialShape,
-    }),
+  const [history, setHistory] = useState<SeatingHistoryState>(() =>
+    createSeatingHistory(
+      buildDefaultPlan({
+        pax: initialPax,
+        venueCapacity: initialVenueCapacity,
+        eventName: initialEventName,
+        shape: initialShape,
+      }),
+    ),
   );
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const plan = history.present;
+  const undoAvailable = canUndo(history);
+  const redoAvailable = canRedo(history);
+
+  const historyRef = useRef<SeatingHistoryState>(history);
+
+  const dragOriginRef = useRef<SeatingPlan | null>(null);
+  const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
+  const [snapCm, setSnapCm] = useState<GridSnapCm>(50);
+  const [rotationSnapDeg, setRotationSnapDeg] = useState<RotationSnapDeg>(15);
+  const [activeChairStyle, setActiveChairStyle] = useState<ChairStyle>('chiavari');
   const [guestPanelOpen, setGuestPanelOpen] = useState(true);
   const [storageState, setStorageState] = useState<'pending' | 'saved' | 'unavailable'>('pending');
   const [shareState, setShareState] = useState<'idle' | 'copied' | 'error'>('idle');
   const [hydrateNotice, setHydrateNotice] = useState<string | null>(null);
 
-  // Hidratación en el cliente: el SSR no puede leer el hash ni localStorage.
+  const primarySelectedId = selectedIds[selectedIds.length - 1] ?? null;
+
   useEffect(() => {
-    const hydrated = hydrateFromBrowser(plan);
-    setPlan(hydrated.plan);
+    historyRef.current = history;
+  }, [history]);
+
+  useEffect(() => {
+    const hydrated = hydrateFromBrowser(historyRef.current.present);
+    const nextHistory = createSeatingHistory(hydrated.plan);
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
     if (hydrated.notice !== null) setHydrateNotice(hydrated.notice);
-    // Se ejecuta UNA vez: `plan` es sólo el respaldo inicial.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Medidas de sala: clave PROPIA (`ROOM_SETTINGS_STORAGE_KEY`), no dentro del
-  // token `#plan=`. El códec está sellado con su arnés y no se migra por esto.
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(ROOM_SETTINGS_STORAGE_KEY);
@@ -184,18 +216,18 @@ export default function SeatingPlanner({
       const parsed: unknown = JSON.parse(raw);
       if (parsed === null || typeof parsed !== 'object') return;
       const source = parsed as { readonly widthM?: unknown; readonly lengthM?: unknown };
-      setPlan((current) =>
-        withRoomDimensions(current, {
-          widthM: Number(source.widthM),
-          lengthM: Number(source.lengthM),
-        }),
-      );
+      const nextPresent = withRoomDimensions(historyRef.current.present, {
+        widthM: Number(source.widthM),
+        lengthM: Number(source.lengthM),
+      });
+      const nextHistory: SeatingHistoryState = { ...historyRef.current, present: nextPresent };
+      historyRef.current = nextHistory;
+      setHistory(nextHistory);
     } catch {
-      // Medidas ilegibles: se mantienen las de partida, sin fingir restauración.
+      // Medidas ilegibles: se mantienen las de partida.
     }
   }, []);
 
-  // Autoguardado: cada cambio se persiste sin tocar la red.
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, encodePlan(plan));
@@ -208,19 +240,43 @@ export default function SeatingPlanner({
 
   const validation = useMemo(() => validatePlan(plan), [plan]);
   const tally = useMemo(() => tallyGuests(plan), [plan]);
+  const corridorAudit = useMemo(() => auditCorridorClearances(plan), [plan]);
 
-  /** Aplica una función PURA del motor al plano actual. */
   const apply = useCallback((mutate: (current: SeatingPlan) => SeatingPlan) => {
-    setPlan((current) => mutate(current));
+    const nextHistory = pushHistoryState(historyRef.current, mutate(historyRef.current.present));
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
+  }, []);
+
+  const handleUndo = useCallback(() => {
+    const nextHistory = undoHistory(historyRef.current);
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
+  }, []);
+
+  const handleRedo = useCallback(() => {
+    const nextHistory = redoHistory(historyRef.current);
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
   }, []);
 
   const selection = useMemo<SelectionDescriptor | null>(() => {
-    if (selectedId === null) return null;
-    const table = plan.tables.find((candidate) => candidate.id === selectedId);
+    if (primarySelectedId === null) return null;
+    const table = plan.tables.find((candidate) => candidate.id === primarySelectedId);
     if (table !== undefined) {
-      return { kind: 'table', id: table.id, label: table.label, rotation: table.rotation, scale: table.scale };
+      return {
+        kind: 'table',
+        id: table.id,
+        label: table.label,
+        rotation: table.rotation,
+        scale: table.scale,
+        layer: resolveElementLayer(table),
+        locked: table.locked === true,
+        heightCm: 76,
+        selectedCount: selectedIds.length,
+      };
     }
-    const fixture = plan.fixtures.find((candidate) => candidate.id === selectedId);
+    const fixture = plan.fixtures.find((candidate) => candidate.id === primarySelectedId);
     if (fixture !== undefined) {
       return {
         kind: 'fixture',
@@ -228,10 +284,14 @@ export default function SeatingPlanner({
         label: fixture.label,
         rotation: fixture.rotation,
         scale: fixture.scale,
+        layer: resolveElementLayer(fixture),
+        locked: fixture.locked === true,
+        heightCm: resolveFixtureHeightCm(fixture),
+        selectedCount: selectedIds.length,
       };
     }
     return null;
-  }, [plan.fixtures, plan.tables, selectedId]);
+  }, [plan.fixtures, plan.tables, primarySelectedId, selectedIds.length]);
 
   const selectedTable = useMemo<SeatingTable | null>(
     () => (selection?.kind === 'table' ? (plan.tables.find((t) => t.id === selection.id) ?? null) : null),
@@ -242,14 +302,94 @@ export default function SeatingPlanner({
     [plan.fixtures, selection],
   );
 
-  /* ── Handlers de elemento (todos delegan en el motor puro) ─────────────── */
+  /* ── Handlers de elemento ─────────────────────────────────────────────── */
 
   const handleAddTable = useCallback((shape: TableShape) => apply((current) => addTable(current, shape)), [apply]);
-  const handleAddFixture = useCallback((kind: FixtureKind) => apply((current) => addFixture(current, kind)), [apply]);
-  const handleMove = useCallback(
-    (id: string, x: number, y: number) => apply((current) => moveElement(current, id, x, y)),
+
+  const handleAddPresetTable = useCallback(
+    (presetId: TablePresetId) => {
+      const next = addPresetTable(historyRef.current.present, presetId, activeChairStyle);
+      const createdId = next.tables[next.tables.length - 1]?.id ?? null;
+      const nextHistory = pushHistoryState(historyRef.current, next);
+      historyRef.current = nextHistory;
+      setHistory(nextHistory);
+      if (createdId !== null) setSelectedIds([createdId]);
+    },
+    [activeChairStyle],
+  );
+
+  const handleAddFixture = useCallback((kind: FixtureKind) => {
+    const next = addFixture(historyRef.current.present, kind);
+    const createdId = next.fixtures[next.fixtures.length - 1]?.id ?? null;
+    const nextHistory = pushHistoryState(historyRef.current, next);
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
+    if (createdId !== null) setSelectedIds([createdId]);
+  }, []);
+
+  const handleDragStart = useCallback(() => {
+    if (dragOriginRef.current === null) {
+      dragOriginRef.current = historyRef.current.present;
+    }
+  }, []);
+
+  const handleDragEnd = useCallback(() => {
+    const origin = dragOriginRef.current;
+    dragOriginRef.current = null;
+    if (origin === null) return;
+    if (historyRef.current.present === origin) return;
+    const committed = pushHistoryState({ ...historyRef.current, present: origin }, historyRef.current.present);
+    historyRef.current = committed;
+    setHistory(committed);
+  }, []);
+
+  const handleMoveBatch = useCallback(
+    (positions: readonly { readonly id: string; readonly x: number; readonly y: number }[]) => {
+      const applyMoves = (basePlan: SeatingPlan): SeatingPlan => {
+        let next = basePlan;
+        for (const pos of positions) {
+          next = moveElement(next, pos.id, pos.x, pos.y);
+        }
+        return next;
+      };
+      if (dragOriginRef.current !== null) {
+        const moved = applyMoves(historyRef.current.present);
+        if (moved !== historyRef.current.present) {
+          const nextHistory: SeatingHistoryState = { ...historyRef.current, present: moved };
+          historyRef.current = nextHistory;
+          setHistory(nextHistory);
+        }
+        return;
+      }
+      apply(applyMoves);
+    },
     [apply],
   );
+
+  const handleDuplicateSelected = useCallback(() => {
+    if (selectedIds.length === 0) return;
+    const result = duplicateSelection(historyRef.current.present, selectedIds, 0.6);
+    if (result.duplicatedIds.length === 0) return;
+    const nextHistory = pushHistoryState(historyRef.current, result.plan);
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
+    setSelectedIds(result.duplicatedIds);
+  }, [selectedIds]);
+
+  const handleDuplicateForDrag = useCallback((ids: readonly string[]): readonly string[] => {
+    const beforeClone = historyRef.current.present;
+    const result = duplicateSelection(beforeClone, ids, 0);
+    if (result.duplicatedIds.length === 0) return [];
+    // Registra el estado previo al clon como origen del drag para que Alt+Arrastrar
+    // cierre como 1 solo paso atómico en Undo/Redo y devuelva los IDs síncronamente.
+    dragOriginRef.current = beforeClone;
+    const nextHistory: SeatingHistoryState = { ...historyRef.current, present: result.plan };
+    historyRef.current = nextHistory;
+    setHistory(nextHistory);
+    setSelectedIds(result.duplicatedIds);
+    return result.duplicatedIds;
+  }, []);
+
   const handleRotate = useCallback(
     (id: string, deg: number) => apply((current) => rotateElement(current, id, deg)),
     [apply],
@@ -266,8 +406,40 @@ export default function SeatingPlanner({
     (id: string, shape: TableShape) => apply((current) => setTableShape(current, id, shape)),
     [apply],
   );
+  const handleChangeChairStyle = useCallback(
+    (id: string, style: ChairStyle) => {
+      setActiveChairStyle(style);
+      apply((current) => setTableChairStyle(current, id, style));
+    },
+    [apply],
+  );
+  const handleSelectPaletteChairStyle = useCallback(
+    (style: ChairStyle) => {
+      setActiveChairStyle(style);
+      if (selectedTable !== null) {
+        apply((current) => setTableChairStyle(current, selectedTable.id, style));
+      }
+    },
+    [apply, selectedTable],
+  );
   const handleRename = useCallback(
     (id: string, label: string) => apply((current) => renameTable(current, id, label)),
+    [apply],
+  );
+  const handleBringToFront = useCallback(
+    (id: string) => apply((current) => bringElementToFront(current, id)),
+    [apply],
+  );
+  const handleSendToBack = useCallback(
+    (id: string) => apply((current) => sendElementToBack(current, id)),
+    [apply],
+  );
+  const handleSetLayer = useCallback(
+    (id: string, layer: CanvasLayer) => apply((current) => setElementLayer(current, id, layer)),
+    [apply],
+  );
+  const handleToggleLock = useCallback(
+    (id: string) => apply((current) => toggleElementLocked(current, id)),
     [apply],
   );
   const handleRoomChange = useCallback(
@@ -280,31 +452,63 @@ export default function SeatingPlanner({
     [apply],
   );
 
-  /**
-   * Giro relativo: se lee la rotación VIGENTE del plano (no de una copia
-   * capturada en el render) para que dos clics seguidos sumen 90° y no 45°.
-   */
   const handleRotateBy = useCallback(
     (id: string, delta: number) => {
       apply((current) => {
         const element =
           current.tables.find((table) => table.id === id) ?? current.fixtures.find((fixture) => fixture.id === id);
         if (element === undefined) return current;
-        return rotateElement(current, id, element.rotation + delta);
+        return rotateElement(current, id, snapRotationDeg(element.rotation + delta, rotationSnapDeg));
       });
     },
-    [apply],
+    [apply, rotationSnapDeg],
   );
 
   const handleRemoveSelected = useCallback(() => {
-    if (selectedId === null) return;
-    apply((current) =>
-      current.tables.some((table) => table.id === selectedId)
-        ? removeTable(current, selectedId)
-        : removeFixture(current, selectedId),
-    );
-    setSelectedId(null);
-  }, [apply, selectedId]);
+    if (selectedIds.length === 0) return;
+    apply((current) => removeElements(current, selectedIds));
+    setSelectedIds([]);
+  }, [apply, selectedIds]);
+
+  // Atajos globales CAD: Ctrl/Cmd+Z, Ctrl+Y / Cmd+Shift+Z, Ctrl+D, Delete / Backspace.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (isEditableEventTarget(event.target) || isEditableEventTarget(document.activeElement)) {
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if ((event.ctrlKey || event.metaKey) && !event.altKey) {
+        if (key === 'z' && !event.shiftKey) {
+          event.preventDefault();
+          handleUndo();
+          return;
+        }
+        if ((key === 'y' && !event.shiftKey) || (key === 'z' && event.shiftKey)) {
+          event.preventDefault();
+          handleRedo();
+          return;
+        }
+        if (key === 'd' && selectedIds.length > 0) {
+          event.preventDefault();
+          handleDuplicateSelected();
+          return;
+        }
+      }
+      if (
+        (event.key === 'Delete' || event.key === 'Backspace') &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        selectedIds.length > 0
+      ) {
+        event.preventDefault();
+        handleRemoveSelected();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleDuplicateSelected, handleRedo, handleRemoveSelected, handleUndo, selectedIds.length]);
 
   /* ── Handlers de invitados ─────────────────────────────────────────────── */
 
@@ -357,11 +561,6 @@ export default function SeatingPlanner({
       apply((current) => seatGuest(current, guestId, tableId, seatIndex)),
     [apply],
   );
-
-  /**
-   * Clic en una silla: si está ocupada se libera al invitado; si está libre se
-   * sienta al primero de la lista que no tenga mesa (el orden de alta manda).
-   */
   const handleSeatClick = useCallback(
     (tableId: string, seatIndex: number) => {
       apply((current) => {
@@ -378,16 +577,16 @@ export default function SeatingPlanner({
   );
 
   const resetPlan = useCallback(() => {
-    setPlan(
+    apply((current) =>
       buildDefaultPlan({
-        pax: plan.pax,
-        venueCapacity: plan.venueCapacity,
-        eventName: plan.eventName,
+        pax: current.pax,
+        venueCapacity: current.venueCapacity,
+        eventName: current.eventName,
         shape: initialShape,
       }),
     );
-    setSelectedId(null);
-  }, [initialShape, plan.eventName, plan.pax, plan.venueCapacity]);
+    setSelectedIds([]);
+  }, [apply, initialShape]);
 
   const share = useCallback(async () => {
     try {
@@ -397,8 +596,6 @@ export default function SeatingPlanner({
       setShareState('copied');
       window.setTimeout(() => setShareState('idle'), 4000);
     } catch {
-      // Sin portapapeles (permiso denegado o contexto no seguro) el usuario
-      // copia desde la barra: se declara, no se finge haber copiado.
       setShareState('error');
     }
   }, [plan]);
@@ -411,7 +608,6 @@ export default function SeatingPlanner({
 
   return (
     <div className="space-y-5">
-      {/* ── CABECERA: las DOS acciones + cortesía declarada al lado del CTA ── */}
       <SeatingHeaderActions
         plan={plan}
         toolValueEur={catalogValueEur}
@@ -419,11 +615,11 @@ export default function SeatingPlanner({
         downloadBaseName={downloadBaseName}
       />
 
-      {/* ── Barra de aforo en vivo: asientos montados vs pedido vs RSVP ────── */}
+      {/* ── Barra de aforo y pasillos en vivo ─────────────────────────────── */}
       <section
         aria-live="polite"
         className={`flex flex-wrap items-center gap-x-5 gap-y-2 rounded-card border p-4 text-xs shadow-inset-hairline ${
-          validation.ok
+          validation.ok && corridorAudit.ok
             ? 'border-[#57d99a]/30 bg-[#57d99a]/[0.05]'
             : 'border-[#FF2B44]/40 bg-[#FF2B44]/[0.05]'
         }`}
@@ -451,6 +647,17 @@ export default function SeatingPlanner({
           </span>
         )}
 
+        {!corridorAudit.ok ? (
+          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#FF2B44]">
+            <AlertTriangle size={14} aria-hidden="true" /> {corridorAudit.warnings.length} pasillo(s) &lt;{' '}
+            {corridorAudit.thresholdCm} cm (mín {corridorAudit.minClearanceCm ?? 0} cm)
+          </span>
+        ) : corridorAudit.minClearanceCm !== null ? (
+          <span className="flex items-center gap-1.5 tabular-nums text-[#57d99a]">
+            <Check size={13} aria-hidden="true" /> pasillos OK (mín {corridorAudit.minClearanceCm} cm)
+          </span>
+        ) : null}
+
         {validation.unseatedGuests > 0 ? (
           <span className="flex items-center gap-1.5 tabular-nums text-[#ecb613]">
             <AlertTriangle size={14} aria-hidden="true" /> {validation.unseatedGuests} invitados sin asiento
@@ -475,9 +682,73 @@ export default function SeatingPlanner({
 
       {hydrateNotice !== null ? <p className="text-xs text-[#8E8A80] print:hidden">{hydrateNotice}</p> : null}
 
-      {/* ── CAJA DE HERRAMIENTAS: barra flotante de cristal ───────────────── */}
+      {/* ── BARRA CAD FLOTANTE: Undo/Redo con contador · Snap 10/25/50/0 · Alta ── */}
       <section className="sticky top-[4.5rem] z-30 print:hidden">
         <div className="glass-panel-sclass flex flex-wrap items-center gap-2 p-2.5">
+          <div className="inline-flex items-center gap-1">
+            <button
+              type="button"
+              onClick={handleUndo}
+              disabled={!undoAvailable}
+              aria-label="Deshacer (Ctrl+Z)"
+              title="Deshacer (Ctrl+Z)"
+              data-testid="seating-undo"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#ecb613]/60 hover:bg-[#ecb613]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Undo2 size={14} strokeWidth={1.75} aria-hidden="true" />
+              <span className="hidden sm:inline">Deshacer</span>
+              <span
+                data-testid="seating-undo-count"
+                className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#ecb613]"
+              >
+                {history.past.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={handleRedo}
+              disabled={!redoAvailable}
+              aria-label="Rehacer (Ctrl+Y)"
+              title="Rehacer (Ctrl+Y)"
+              data-testid="seating-redo"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#ecb613]/60 hover:bg-[#ecb613]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Redo2 size={14} strokeWidth={1.75} aria-hidden="true" />
+              <span className="hidden sm:inline">Rehacer</span>
+              <span
+                data-testid="seating-redo-count"
+                className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#ecb613]"
+              >
+                {history.future.length}
+              </span>
+            </button>
+          </div>
+
+          <span className="mx-1 h-6 w-px bg-white/10" aria-hidden="true" />
+
+          {/* Selector de cuadrícula milimétrica (10 / 25 / 50 cm / Libre) */}
+          <div className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-[#07070a]/80 px-2 py-1">
+            <Grid3X3 size={13} className="mr-0.5 text-[#ecb613]" aria-hidden="true" />
+            {GRID_SNAP_OPTIONS_CM.map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setSnapCm(option)}
+                aria-pressed={snapCm === option}
+                data-testid={`seating-snap-${option}`}
+                className={`rounded-lg px-2 py-1 font-mono text-[10px] transition-colors ${
+                  snapCm === option
+                    ? 'bg-[#ecb613] font-bold text-[#120D00]'
+                    : 'text-[#C9C4B8] hover:text-white'
+                }`}
+              >
+                {option === 0 ? 'Libre' : `${option}cm`}
+              </button>
+            ))}
+          </div>
+
+          <span className="mx-1 h-6 w-px bg-white/10" aria-hidden="true" />
+
           {(['round', 'rectangular', 'presidential'] as const).map((shape) => (
             <button
               key={shape}
@@ -492,7 +763,7 @@ export default function SeatingPlanner({
 
           <span className="mx-1 h-6 w-px bg-white/10" aria-hidden="true" />
 
-          {FIXTURE_KINDS.map((kind) => (
+          {CLASSIC_FIXTURE_KINDS.map((kind) => (
             <button
               key={kind}
               type="button"
@@ -530,14 +801,27 @@ export default function SeatingPlanner({
         ) : null}
       </section>
 
-      {/* ── LIENZO + PANEL DE INVITADOS ───────────────────────────────────── */}
+      {/* ── PALETA TABULADA CON 7 BIBLIOTECAS VECTORIALES ─────────────────── */}
+      <DecorPalettePanel
+        onInsertFixture={handleAddFixture}
+        onInsertTablePreset={handleAddPresetTable}
+        activeChairStyle={activeChairStyle}
+        onSelectChairStyle={handleSelectPaletteChairStyle}
+      />
+
+      {/* ── LIENZO + INSPECTOR + PANEL DE INVITADOS ───────────────────────── */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start print:hidden">
         <div className="min-w-0 flex-1 space-y-4">
           <SeatingBoard
             plan={plan}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            onMove={handleMove}
+            selectedIds={selectedIds}
+            snapCm={snapCm}
+            corridorAudit={corridorAudit}
+            onSelectIds={setSelectedIds}
+            onMoveBatch={handleMoveBatch}
+            onDuplicateForDrag={handleDuplicateForDrag}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
             onSeatClick={handleSeatClick}
             onDropGuest={handleDropGuest}
           />
@@ -547,14 +831,22 @@ export default function SeatingPlanner({
             table={selectedTable}
             fixture={selectedFixture}
             shapeLabel={SHAPE_LABEL}
+            rotationSnapDeg={rotationSnapDeg}
+            onChangeRotationSnap={setRotationSnapDeg}
             onRotate={handleRotate}
             onRotateBy={handleRotateBy}
             onScale={handleScale}
             onChangeSeats={handleChangeSeats}
             onChangeShape={handleChangeShape}
+            onChangeChairStyle={handleChangeChairStyle}
             onRename={handleRename}
+            onBringToFront={handleBringToFront}
+            onSendToBack={handleSendToBack}
+            onSetLayer={handleSetLayer}
+            onToggleLock={handleToggleLock}
+            onDuplicate={handleDuplicateSelected}
             onRemove={handleRemoveSelected}
-            onDeselect={() => setSelectedId(null)}
+            onDeselect={() => setSelectedIds([])}
           />
 
           <RoomSetupPanel
@@ -580,7 +872,7 @@ export default function SeatingPlanner({
         />
       </div>
 
-      {/* ── Pie comercial: canal directo sin barrera económica ─────────────── */}
+      {/* ── Pie comercial ─────────────────────────────────────────────────── */}
       <section className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#1E1E26] bg-[#0A0A0E] p-5 print:hidden">
         <p className="max-w-[62ch] text-xs leading-relaxed text-[#C9C4B8]">
           El plano vive en tu navegador y en el enlace que generes. Guardarlo vinculado a tu fecha exige el depósito
@@ -595,7 +887,6 @@ export default function SeatingPlanner({
         </SovereignWhatsAppButton>
       </section>
 
-      {/* ── HOJA A4: sólo existe al imprimir (plano + lista alfabética) ────── */}
       <SeatingPrintSheet plan={plan} shapeLabel={SHAPE_LABEL} />
     </div>
   );

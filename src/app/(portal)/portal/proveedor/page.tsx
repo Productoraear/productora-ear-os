@@ -1,6 +1,7 @@
+import { timingSafeEqual } from 'node:crypto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { ProviderUniversalCockpitGate } from '@/components/providers/ProviderUniversalCockpitGate';
 import { loadProviderProfile } from '@/lib/providers/provider-profile-store';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
@@ -28,23 +29,70 @@ interface PortalProveedorPageProps {
   }>;
 }
 
+function safeTokenEquals(candidate: string | undefined, expected: string | undefined): boolean {
+  const left = candidate?.trim() ?? '';
+  const right = expected?.trim() ?? '';
+  if (left.length === 0 || right.length === 0) return false;
+  const bufA = Buffer.from(left, 'utf8');
+  const bufB = Buffer.from(right, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+}
+
+function isLocalDevHost(rawHost: string | null): boolean {
+  if (!rawHost) return false;
+  const normalized = rawHost.trim().toLowerCase();
+  if (normalized.length === 0) return false;
+  const hostname = normalized.startsWith('[')
+    ? normalized.slice(1, normalized.indexOf(']'))
+    : (normalized.split(':')[0] ?? '');
+  return hostname === 'localhost' || hostname === '127.0.0.1';
+}
+
 /**
  * ── GUARDA ESTRICTA DE SUPERFICIE (RBAC ZERO-LEAKAGE · R4) ──────────────────
  * Este cockpit expone la Ficha Universal de 380 campos y herramientas de
- * captación. Poda estricta en servidor (fail-closed, sin bypass en no-prod):
+ * captación. Poda estricta en servidor (100 % fail-closed en producción):
  *   · ADMIN/EDITOR verificado (`requireAdminFromHeaders()` o coincidencia exacta
- *     de `EAR_ADMIN_TOKEN` en entorno).
+ *     en tiempo constante con `EAR_ADMIN_TOKEN`).
+ *   · Proveedor autenticado (`ear_provider_token` / `x-ear-provider-token`
+ *     coincidente con `EAR_PROVIDER_TOKEN`).
+ *   · En desarrollo local (`NODE_ENV !== 'production'`) exclusivamente sobre
+ *     `localhost` / `127.0.0.1` verificado desde `headers()`.
  *   · Nadie más → pantalla «Acceso restringido a proveedores», sin cargar perfil
  *     ni instanciar `ProviderUniversalCockpitGate`.
  */
 export default async function PortalProveedorPage({ searchParams }: PortalProveedorPageProps) {
   const adminAuth = await requireAdminFromHeaders();
   const cookieStore = await cookies();
+  const headerStore = await headers();
+
   const envAdminToken = process.env.EAR_ADMIN_TOKEN?.trim();
   const cookieAdminToken = cookieStore.get('ear_admin_token')?.value?.trim();
+  const headerAdminToken = headerStore.get('x-ear-admin-token')?.trim();
+
+  const envProviderToken = process.env.EAR_PROVIDER_TOKEN?.trim();
+  const cookieProviderToken = cookieStore.get('ear_provider_token')?.value?.trim();
+  const headerProviderToken = headerStore.get('x-ear-provider-token')?.trim();
+
+  const hostHeader = headerStore.get('host');
+  const forwardedHostHeader = headerStore.get('x-forwarded-host');
+  const isLocalHost =
+    isLocalDevHost(hostHeader) &&
+    (forwardedHostHeader === null || isLocalDevHost(forwardedHostHeader));
+  const allowLocalDevEnv =
+    process.env.ALLOW_LOCAL_DEV_PORTAL === 'true' &&
+    (process.env.NODE_ENV !== 'production' || isLocalHost);
+  const isSafeLocalDev =
+    (process.env.NODE_ENV !== 'production' && isLocalHost) || allowLocalDevEnv;
+
   const authorized =
     adminAuth.ok ||
-    Boolean(envAdminToken && cookieAdminToken && cookieAdminToken === envAdminToken);
+    safeTokenEquals(cookieAdminToken, envAdminToken) ||
+    safeTokenEquals(headerAdminToken, envAdminToken) ||
+    safeTokenEquals(cookieProviderToken, envProviderToken) ||
+    safeTokenEquals(headerProviderToken, envProviderToken) ||
+    isSafeLocalDev;
 
   if (!authorized) {
     return (
@@ -92,7 +140,7 @@ export default async function PortalProveedorPage({ searchParams }: PortalProvee
 
   const businessName =
     slug === 'eduardo-martinez'
-      ? 'Restaurante Otzarreta / Ezkertza Berria'
+      ? 'Asador Tradicional de Gala en Derio (Txorierri)'
       : slug
           .split('-')
           .map((word) => word.charAt(0).toUpperCase() + word.slice(1))

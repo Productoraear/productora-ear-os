@@ -2,82 +2,102 @@
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * SEATING BOARD — PLANO INTERACTIVO (PATRÓN PULPETTI)
+ * SEATING BOARD — LIENZO CAD 2D FIGMA-GRADE (6 CAPAS · SNAP · MARQUEE · PASILLOS)
  * ════════════════════════════════════════════════════════════════════════════
- * El tablero es un lienzo métrico donde cada elemento se manipula por separado:
- *
- *   · ARRASTRE con Pointer Events (un solo código para ratón, dedo y lápiz) y
- *     `setPointerCapture`: el gesto no se pierde al salirse de la mesa.
- *   · SNAP a una rejilla de 0,5 m (sutil, no rígida: se suelta donde se quiera
- *     y el plano cierra a medio metro).
- *   · SELECCIÓN por clic: la mesa seleccionada se resalta y sus sillas pasan a
- *     ser clicables (asignar/liberar invitados sin salir del lienzo).
- *   · DROP de invitados: soltar un nombre sobre una mesa lo sienta en el primer
- *     hueco libre de esa mesa.
- *
- * Geometría fija (INV-18): el lienzo se dimensiona desde el propio estado, así
- * que mover o girar una mesa NUNCA reflota el layout de la página, y el
- * contenedor reserva un alto mínimo.
- *
- * Cero librerías de arrastre. Cero `any`. Cero emojis.
+ *   · Renderizado estricto en 6 capas: floor -> structure -> furniture -> seating -> decor -> overhead.
+ *   · Cuadrícula milimétrica conmutable: 10 cm, 25 cm, 50 cm y Libre (0 cm).
+ *   · Selección múltiple por Shift+Clic y área de arrastre (marquee).
+ *   · Movimiento en grupo, Alt+Arrastrar para duplicar, y respeto absoluto a `locked`.
+ *   · Marcadores visuales de pasillo < 60 cm calculados por `auditCorridorClearances`.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, Lock } from 'lucide-react';
 import {
+  CHAIR_STYLE_LABEL,
   effectiveMetrics,
   fixtureMetrics,
   guestAtSeat,
+  layerRank,
   rotatedBounds,
+  snapMeters,
+  sortRenderablesByLayer,
+  type CorridorAuditResult,
   type DietaryTag,
+  type GridSnapCm,
   type SeatingPlan,
 } from '@/lib/seating/seating-plan';
 import FixtureGlyph from './FixtureGlyph';
 import TableGlyph, { GLYPH_PAD_PX } from './TableGlyph';
 
-/** Rejilla de colocación en metros. 0,5 m = media losa del salón. */
+/** Rejilla por defecto en metros (50 cm). */
 export const SNAP_STEP_M = 0.5;
 /** Densidad del tablero: píxeles por metro. */
 export const METERS_TO_PX = 46;
 /** Margen de respiro del lienzo, en metros. */
 export const BOARD_PADDING_M = 2;
 /** Alto mínimo reservado: geometría fija aunque el plano esté vacío (INV-18). */
-const BOARD_MIN_HEIGHT_PX = 420;
+const BOARD_MIN_HEIGHT_PX = 440;
 /** Umbral de arrastre en píxeles: por debajo, el gesto es un clic. */
 const DRAG_THRESHOLD_PX = 4;
 
 export interface SeatingBoardProps {
   readonly plan: SeatingPlan;
-  readonly selectedId: string | null;
-  readonly onSelect: (id: string | null) => void;
-  /** Movimiento absoluto en metros (el snap ya lo aplica el tablero). */
-  readonly onMove: (id: string, x: number, y: number) => void;
-  /** Clic sobre una silla de la mesa seleccionada. */
+  readonly selectedIds: readonly string[];
+  readonly snapCm: GridSnapCm;
+  readonly corridorAudit: CorridorAuditResult;
+  readonly onSelectIds: (ids: readonly string[]) => void;
+  /** Movimiento absoluto en metros (un elemento o grupo). */
+  readonly onMoveBatch: (positions: readonly { readonly id: string; readonly x: number; readonly y: number }[]) => void;
+  /** Duplicación en vuelo al pulsar Alt+Arrastrar sobre un elemento; devuelve el id de la copia. */
+  readonly onDuplicateForDrag: (ids: readonly string[]) => readonly string[];
+  readonly onDragStart?: () => void;
+  readonly onDragEnd?: () => void;
   readonly onSeatClick: (tableId: string, seatIndex: number) => void;
-  /** Suelta un invitado sobre una mesa (arrastre desde la lista). */
   readonly onDropGuest: (guestId: string, tableId: string, seatIndex: number) => void;
 }
 
-/** Aplica snap a la rejilla. Función pura y exportada para el arnés. */
+/** Aplica snap a la rejilla. Función pura exportada para compatibilidad. */
 export function snapToGrid(valueM: number, step = SNAP_STEP_M): number {
+  if (step <= 0) return Math.round(Math.max(0, valueM) * 100) / 100;
   return Math.round(valueM / step) * step;
 }
 
-interface DragState {
+interface ElementOrigin {
   readonly id: string;
-  /** Desfase puntero↔esquina del elemento, en píxeles. */
-  readonly offsetX: number;
-  readonly offsetY: number;
-  readonly startX: number;
-  readonly startY: number;
+  readonly x: number;
+  readonly y: number;
+  readonly locked: boolean;
+}
+
+interface ElementDragState {
+  readonly mode: 'element';
+  readonly pointerStartM: { readonly x: number; readonly y: number };
+  readonly startPxX: number;
+  readonly startPxY: number;
+  readonly altClone: boolean;
+  origins: readonly ElementOrigin[];
   moved: boolean;
 }
 
-/**
- * Caja del lienzo en píxeles. Se calcula con la caja ENVOLVENTE de cada elemento
- * tras rotar: una mesa a 90° ocupa lo que antes era su alto y, sin esto, el
- * contenedor la recortaría por la derecha.
- */
+interface MarqueeDragState {
+  readonly mode: 'marquee';
+  readonly startPxX: number;
+  readonly startPxY: number;
+  readonly startM: { readonly x: number; readonly y: number };
+  moved: boolean;
+}
+
+type ActivePointerState = ElementDragState | MarqueeDragState;
+
+interface MarqueeRectPx {
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+}
+
 function boardExtent(plan: SeatingPlan): { readonly width: number; readonly height: number } {
   const boxes = [
     ...plan.tables.map((table) => {
@@ -89,27 +109,103 @@ function boardExtent(plan: SeatingPlan): { readonly width: number; readonly heig
       return { right: fixture.x + bounds.width, bottom: fixture.y + bounds.height };
     }),
   ];
-  const maxRight = Math.max(8, ...boxes.map((box) => box.right));
-  const maxBottom = Math.max(6, ...boxes.map((box) => box.bottom));
+  const maxRight = Math.max(10, ...boxes.map((box) => box.right));
+  const maxBottom = Math.max(8, ...boxes.map((box) => box.bottom));
   return {
     width: Math.round((maxRight + BOARD_PADDING_M) * METERS_TO_PX),
     height: Math.max(BOARD_MIN_HEIGHT_PX, Math.round((maxBottom + BOARD_PADDING_M) * METERS_TO_PX)),
   };
 }
 
+function buildGridBackground(snapCm: GridSnapCm): { readonly backgroundImage: string; readonly backgroundSize: string } {
+  const subStepPx = snapCm === 10 ? METERS_TO_PX / 10 : snapCm === 25 ? METERS_TO_PX / 4 : METERS_TO_PX / 2;
+  const finePx = METERS_TO_PX / 10;
+  return {
+    backgroundImage: [
+      'linear-gradient(to right, rgba(236,182,19,0.12) 1px, transparent 1px)',
+      'linear-gradient(to bottom, rgba(236,182,19,0.12) 1px, transparent 1px)',
+      'linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px)',
+      'linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px)',
+      'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px)',
+      'linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)',
+    ].join(', '),
+    backgroundSize: [
+      `${METERS_TO_PX}px ${METERS_TO_PX}px`,
+      `${METERS_TO_PX}px ${METERS_TO_PX}px`,
+      `${subStepPx}px ${subStepPx}px`,
+      `${subStepPx}px ${subStepPx}px`,
+      `${finePx}px ${finePx}px`,
+      `${finePx}px ${finePx}px`,
+    ].join(', '),
+  };
+}
+
+function collectOrigins(plan: SeatingPlan, ids: readonly string[]): readonly ElementOrigin[] {
+  const idSet = new Set(ids);
+  const origins: ElementOrigin[] = [];
+  for (const table of plan.tables) {
+    if (idSet.has(table.id)) {
+      origins.push({ id: table.id, x: table.x, y: table.y, locked: table.locked === true });
+    }
+  }
+  for (const fixture of plan.fixtures) {
+    if (idSet.has(fixture.id)) {
+      origins.push({ id: fixture.id, x: fixture.x, y: fixture.y, locked: fixture.locked === true });
+    }
+  }
+  return origins;
+}
+
+function selectElementsInBox(
+  plan: SeatingPlan,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+): readonly string[] {
+  const minX = Math.min(x1, x2);
+  const maxX = Math.max(x1, x2);
+  const minY = Math.min(y1, y2);
+  const maxY = Math.max(y1, y2);
+  const matched: string[] = [];
+
+  for (const table of plan.tables) {
+    const m = effectiveMetrics(table);
+    if (table.x + m.width >= minX && table.x <= maxX && table.y + m.height >= minY && table.y <= maxY) {
+      matched.push(table.id);
+    }
+  }
+  for (const fixture of plan.fixtures) {
+    const m = fixtureMetrics(fixture);
+    if (fixture.x + m.width >= minX && fixture.x <= maxX && fixture.y + m.height >= minY && fixture.y <= maxY) {
+      matched.push(fixture.id);
+    }
+  }
+  return matched;
+}
+
 export default function SeatingBoard({
   plan,
-  selectedId,
-  onSelect,
-  onMove,
+  selectedIds,
+  snapCm,
+  corridorAudit,
+  onSelectIds,
+  onMoveBatch,
+  onDuplicateForDrag,
+  onDragStart,
+  onDragEnd,
   onSeatClick,
   onDropGuest,
 }: SeatingBoardProps) {
   const boardRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<DragState | null>(null);
-  const extent = useMemo(() => boardExtent(plan), [plan]);
+  const pointerRef = useRef<ActivePointerState | null>(null);
+  const [marqueeRect, setMarqueeRect] = useState<MarqueeRectPx | null>(null);
 
-  /** Convierte coordenadas de puntero a metros absolutos del lienzo. */
+  const extent = useMemo(() => boardExtent(plan), [plan]);
+  const renderables = useMemo(() => sortRenderablesByLayer(plan), [plan]);
+  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+  const gridStyle = useMemo(() => buildGridBackground(snapCm), [snapCm]);
+
   const pointerToMeters = useCallback(
     (clientX: number, clientY: number): { x: number; y: number } | null => {
       const board = boardRef.current;
@@ -120,69 +216,142 @@ export default function SeatingBoard({
     [],
   );
 
-  const handlePointerDown = useCallback(
+  const handleElementPointerDown = useCallback(
     (event: React.PointerEvent<HTMLElement>, id: string) => {
+      event.stopPropagation();
       const board = boardRef.current;
       if (board === null) return;
       const spot = pointerToMeters(event.clientX, event.clientY);
       if (spot === null) return;
-      onSelect(id);
 
-      const table = plan.tables.find((candidate) => candidate.id === id);
-      const fixture = plan.fixtures.find((candidate) => candidate.id === id);
-      const originX = table?.x ?? fixture?.x ?? 0;
-      const originY = table?.y ?? fixture?.y ?? 0;
+      let activeSelection: readonly string[];
+      if (event.shiftKey) {
+        activeSelection = selectedSet.has(id)
+          ? selectedIds.filter((existing) => existing !== id)
+          : [...selectedIds, id];
+        onSelectIds(activeSelection);
+        return;
+      }
 
-      dragRef.current = {
-        id,
-        offsetX: spot.x - originX,
-        offsetY: spot.y - originY,
-        startX: event.clientX,
-        startY: event.clientY,
+      activeSelection = selectedSet.has(id) ? selectedIds : [id];
+      if (!selectedSet.has(id)) {
+        onSelectIds(activeSelection);
+      }
+
+      const origins = collectOrigins(plan, activeSelection);
+      pointerRef.current = {
+        mode: 'element',
+        pointerStartM: spot,
+        startPxX: event.clientX,
+        startPxY: event.clientY,
+        altClone: event.altKey,
+        origins,
         moved: false,
       };
       board.setPointerCapture(event.pointerId);
     },
-    [onSelect, plan.fixtures, plan.tables, pointerToMeters],
+    [onSelectIds, plan, pointerToMeters, selectedIds, selectedSet],
+  );
+
+  const handleBoardPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (event.target !== event.currentTarget) return;
+      const board = boardRef.current;
+      if (board === null) return;
+      const spot = pointerToMeters(event.clientX, event.clientY);
+      if (spot === null) return;
+      if (!event.shiftKey) onSelectIds([]);
+      pointerRef.current = {
+        mode: 'marquee',
+        startPxX: event.clientX,
+        startPxY: event.clientY,
+        startM: spot,
+        moved: false,
+      };
+      board.setPointerCapture(event.pointerId);
+    },
+    [onSelectIds, pointerToMeters],
   );
 
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current;
-      if (drag === null) return;
+      const state = pointerRef.current;
+      if (state === null) return;
 
-      // Umbral: un clic con temblor de 2 px no debe mover la mesa.
-      if (!drag.moved) {
-        const travelled = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+      if (!state.moved) {
+        const travelled = Math.hypot(event.clientX - state.startPxX, event.clientY - state.startPxY);
         if (travelled < DRAG_THRESHOLD_PX) return;
-        drag.moved = true;
+        state.moved = true;
+
+        if (state.mode === 'element') {
+          if (state.altClone) {
+            const sourceIds = state.origins.map((item) => item.id);
+            const clonedIds = onDuplicateForDrag(sourceIds);
+            if (clonedIds.length > 0) {
+              state.origins = clonedIds.map((cloneId, idx) => ({
+                id: cloneId,
+                x: state.origins[idx]?.x ?? 0,
+                y: state.origins[idx]?.y ?? 0,
+                locked: false,
+              }));
+            }
+          }
+          onDragStart?.();
+        }
       }
 
       const spot = pointerToMeters(event.clientX, event.clientY);
       if (spot === null) return;
-      // Snap en el propio tablero: el plano "cierra" a medio metro al soltar.
-      onMove(
-        drag.id,
-        Math.max(0, snapToGrid(spot.x - drag.offsetX)),
-        Math.max(0, snapToGrid(spot.y - drag.offsetY)),
-      );
+
+      if (state.mode === 'marquee') {
+        const x1 = Math.min(state.startM.x, spot.x) * METERS_TO_PX;
+        const y1 = Math.min(state.startM.y, spot.y) * METERS_TO_PX;
+        const w = Math.abs(spot.x - state.startM.x) * METERS_TO_PX;
+        const h = Math.abs(spot.y - state.startM.y) * METERS_TO_PX;
+        setMarqueeRect({ left: x1, top: y1, width: w, height: h });
+        return;
+      }
+
+      const dx = spot.x - state.pointerStartM.x;
+      const dy = spot.y - state.pointerStartM.y;
+      const updates = state.origins
+        .filter((origin) => !origin.locked)
+        .map((origin) => ({
+          id: origin.id,
+          x: snapMeters(origin.x + dx, snapCm),
+          y: snapMeters(origin.y + dy, snapCm),
+        }));
+      if (updates.length > 0) {
+        onMoveBatch(updates);
+      }
     },
-    [onMove, pointerToMeters],
+    [onDragStart, onDuplicateForDrag, onMoveBatch, pointerToMeters, snapCm],
   );
 
-  const handlePointerUp = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
-    const board = boardRef.current;
-    if (board !== null && board.hasPointerCapture(event.pointerId)) {
-      board.releasePointerCapture(event.pointerId);
-    }
-    dragRef.current = null;
-  }, []);
+  const handlePointerUp = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      const board = boardRef.current;
+      if (board !== null && board.hasPointerCapture(event.pointerId)) {
+        board.releasePointerCapture(event.pointerId);
+      }
+      const state = pointerRef.current;
+      pointerRef.current = null;
+      setMarqueeRect(null);
+      if (state === null || !state.moved) return;
 
-  /**
-   * Drop de invitado sobre una mesa: se sienta en el primer asiento libre. Si la
-   * mesa está completa, el motor no cambia nada y el invitado sigue en la lista
-   * (no se pierde, no se duplica).
-   */
+      if (state.mode === 'marquee') {
+        const spot = pointerToMeters(event.clientX, event.clientY);
+        if (spot !== null) {
+          const hits = selectElementsInBox(plan, state.startM.x, state.startM.y, spot.x, spot.y);
+          onSelectIds(hits);
+        }
+        return;
+      }
+      onDragEnd?.();
+    },
+    [onDragEnd, onSelectIds, plan, pointerToMeters],
+  );
+
   const handleDrop = useCallback(
     (event: React.DragEvent<HTMLDivElement>, tableId: string) => {
       event.preventDefault();
@@ -200,25 +369,41 @@ export default function SeatingBoard({
     [onDropGuest, plan],
   );
 
-
   return (
-    <section aria-label="Plano interactivo del salón" className="space-y-3 print:hidden">
+    <section aria-label="Plano interactivo CAD del salón" className="space-y-3 print:hidden">
       <div className="rounded-card border border-[#1E1E26] bg-[#0F0F16] p-3 shadow-inset-hairline sm:p-4">
-        {/* Regla superior: la escala real del lienzo, rotulada como un plano técnico. */}
-        <div className="mb-2 flex items-center justify-between px-1 text-xs text-[#8E8A80]">
-          <span>Lienzo de sala, rejilla de 1 m</span>
+        {/* Regla superior: escala real y resolución de cuadrícula activa */}
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#8E8A80]">
+          <span>
+            Lienzo CAD 2D · rejilla {snapCm === 0 ? 'libre (sin imán)' : `${snapCm} cm`} · 6 capas
+          </span>
           <span className="tabular-nums">
             {Math.round(extent.width / METERS_TO_PX)} × {Math.round(extent.height / METERS_TO_PX)} m
           </span>
         </div>
 
-        {/* Barra de herramientas flotante: cristal sobre el plano, no ocupa sitio. */}
+        {/* Barra de estado flotante sobre el lienzo */}
         <div className="pointer-events-none sticky top-20 z-20 mb-2 flex justify-center">
           <div className="glass-panel-sclass pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-1 rounded-pill px-5 py-2 text-xs text-[#C9C4B8]">
             <span className="tabular-nums">{plan.tables.length} mesas</span>
-            <span className="tabular-nums">{plan.fixtures.length} zonas</span>
+            <span className="tabular-nums">{plan.fixtures.length} elementos</span>
             <span className="tabular-nums">{plan.pax} pax objetivo</span>
-            {selectedId !== null ? <span className="text-[#ecb613]">elemento activo</span> : null}
+            {corridorAudit.minClearanceCm !== null ? (
+              <span
+                data-testid="seating-corridor-metric"
+                className={`inline-flex items-center gap-1 tabular-nums ${
+                  corridorAudit.ok ? 'text-[#57d99a]' : 'font-semibold text-[#FF2B44]'
+                }`}
+              >
+                {!corridorAudit.ok ? <AlertTriangle size={12} aria-hidden="true" /> : null}
+                Pasillo mín: {corridorAudit.minClearanceCm} cm
+              </span>
+            ) : null}
+            {selectedIds.length > 0 ? (
+              <span className="text-[#ecb613]">
+                {selectedIds.length === 1 ? '1 seleccionado' : `${selectedIds.length} seleccionados`}
+              </span>
+            ) : null}
           </div>
         </div>
 
@@ -229,109 +414,146 @@ export default function SeatingBoard({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            onPointerDown={(event) => {
-              // Clic en el vacío = deseleccionar (gesto esperado en un lienzo).
-              if (event.target === event.currentTarget) onSelect(null);
-            }}
-            className="relative mx-auto touch-none select-none rounded-lg border border-[#1E1E26] bg-[#0F0F16]"
+            onPointerDown={handleBoardPointerDown}
+            className="relative isolate mx-auto touch-none select-none rounded-lg border border-[#1E1E26] bg-[#0F0F16]"
             style={{ width: extent.width, height: extent.height }}
           >
-            {/* Rejilla blueprint: 1 m firme, 0,5 m tenue, 0,1 m apenas visible. */}
+            {/* Rejilla milimétrica conmutable */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage: [
-                  'linear-gradient(to right, rgba(236,182,19,0.10) 1px, transparent 1px)',
-                  'linear-gradient(to bottom, rgba(236,182,19,0.10) 1px, transparent 1px)',
-                  'linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px)',
-                  'linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px)',
-                  'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px)',
-                  'linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
-                ].join(', '),
-                backgroundSize: [
-                  `${METERS_TO_PX}px ${METERS_TO_PX}px`,
-                  `${METERS_TO_PX}px ${METERS_TO_PX}px`,
-                  `${METERS_TO_PX / 2}px ${METERS_TO_PX / 2}px`,
-                  `${METERS_TO_PX / 2}px ${METERS_TO_PX / 2}px`,
-                  `${METERS_TO_PX / 10}px ${METERS_TO_PX / 10}px`,
-                  `${METERS_TO_PX / 10}px ${METERS_TO_PX / 10}px`,
-                ].join(', '),
-              }}
+              style={gridStyle}
             />
 
+            {/* Orden estricto de 6 capas CAD: floor -> structure -> furniture -> seating -> decor -> overhead */}
+            {renderables.map((entry, renderIndex) => {
+              const zIndex = (layerRank(entry.layer) + 1) * 100 + renderIndex;
+              const isSelected = selectedSet.has(entry.id);
 
-          {/* Mobiliario primero: queda por debajo de las mesas. */}
-          {plan.fixtures.map((fixture) => (
-            <div
-              key={fixture.id}
-              className="absolute"
-              style={{ left: fixture.x * METERS_TO_PX - 4, top: fixture.y * METERS_TO_PX - 4 }}
-              data-fixture-id={fixture.id}
-              onPointerDown={(event) => handlePointerDown(event, fixture.id)}
-            >
-              <FixtureGlyph
-                fixture={fixture}
-                metersToPx={METERS_TO_PX}
-                selected={selectedId === fixture.id}
-                onSelect={onSelect}
-              />
-            </div>
-          ))}
+              if (entry.kind === 'fixture') {
+                const fixture = entry.element;
+                return (
+                  <div
+                    key={fixture.id}
+                    className="absolute"
+                    style={{
+                      left: fixture.x * METERS_TO_PX - 4,
+                      top: fixture.y * METERS_TO_PX - 4,
+                      zIndex,
+                    }}
+                    data-fixture-id={fixture.id}
+                    data-layer={entry.layer}
+                    data-locked={fixture.locked === true ? 'true' : 'false'}
+                    onPointerDown={(event) => handleElementPointerDown(event, fixture.id)}
+                  >
+                    <FixtureGlyph
+                      fixture={fixture}
+                      metersToPx={METERS_TO_PX}
+                      selected={isSelected}
+                      onSelect={(targetId) => onSelectIds([targetId])}
+                    />
+                  </div>
+                );
+              }
 
-          {plan.tables.map((table) => {
-            const occupants = Array.from({ length: table.seats }, (_unused, seat) =>
-              guestAtSeat(plan, table.id, seat),
-            );
-            // Dietas de la mesa, sin repetir: lo que la cocina necesita ver de un vistazo.
-            const tableDietary = Array.from(
-              new Set(
-                occupants.flatMap((guest) => (guest?.dietary ?? []) as readonly DietaryTag[]),
-              ),
-            );
-            return (
+              const table = entry.element;
+              const occupants = Array.from({ length: table.seats }, (_unused, seat) =>
+                guestAtSeat(plan, table.id, seat),
+              );
+              const tableDietary = Array.from(
+                new Set(occupants.flatMap((guest) => (guest?.dietary ?? []) as readonly DietaryTag[])),
+              );
+              return (
+                <div
+                  key={table.id}
+                  className="absolute"
+                  style={{
+                    left: table.x * METERS_TO_PX - GLYPH_PAD_PX,
+                    top: table.y * METERS_TO_PX - GLYPH_PAD_PX,
+                    zIndex,
+                  }}
+                  data-table-id={table.id}
+                  data-layer={entry.layer}
+                  data-locked={table.locked === true ? 'true' : 'false'}
+                  onPointerDown={(event) => handleElementPointerDown(event, table.id)}
+                  onDragOver={(event) => {
+                    event.preventDefault();
+                    event.dataTransfer.dropEffect = 'move';
+                  }}
+                  onDrop={(event) => handleDrop(event, table.id)}
+                >
+                  <TableGlyph
+                    table={table}
+                    metersToPx={METERS_TO_PX}
+                    selected={isSelected}
+                    occupants={occupants}
+                    dietary={tableDietary}
+                    onSelect={(targetId) => onSelectIds([targetId])}
+                    onSeatClick={onSeatClick}
+                  />
+                  {table.locked === true ? (
+                    <span
+                      title="Mesa bloqueada"
+                      className="pointer-events-none absolute right-2 top-2 inline-flex items-center rounded bg-[#07070a]/90 p-0.5 text-[#ecb613] ring-1 ring-[#ecb613]/40"
+                    >
+                      <Lock size={10} aria-hidden="true" />
+                    </span>
+                  ) : null}
+                  {table.chairStyle !== undefined ? (
+                    <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded bg-[#07070a]/85 px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#C9C4B8] ring-1 ring-white/10">
+                      {CHAIR_STYLE_LABEL[table.chairStyle]}
+                    </span>
+                  ) : null}
+                </div>
+              );
+            })}
+
+            {/* Alertas visuales de pasillo < 60 cm directamente en el punto estrecho */}
+            {corridorAudit.warnings.slice(0, 12).map((warning) => (
               <div
-                key={table.id}
-                className="absolute"
+                key={`${warning.aId}-${warning.bId}`}
+                data-testid="corridor-warning-marker"
+                title={`Pasillo estrecho entre ${warning.aLabel} y ${warning.bLabel}: ${warning.distanceCm} cm (< ${corridorAudit.thresholdCm} cm)`}
+                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FF2B44] bg-[#24060b]/95 px-1.5 py-0.5 font-mono text-[9px] font-bold tabular-nums text-[#FF6B7D]"
                 style={{
-                  left: table.x * METERS_TO_PX - GLYPH_PAD_PX,
-                  top: table.y * METERS_TO_PX - GLYPH_PAD_PX,
+                  left: warning.midX * METERS_TO_PX,
+                  top: warning.midY * METERS_TO_PX,
+                  zIndex: 850,
                 }}
-                data-table-id={table.id}
-                onPointerDown={(event) => handlePointerDown(event, table.id)}
-                onDragOver={(event) => {
-                  event.preventDefault();
-                  event.dataTransfer.dropEffect = 'move';
-                }}
-                onDrop={(event) => handleDrop(event, table.id)}
               >
-                <TableGlyph
-                  table={table}
-                  metersToPx={METERS_TO_PX}
-                  selected={selectedId === table.id}
-                  occupants={occupants}
-                  dietary={tableDietary}
-                  onSelect={onSelect}
-                  onSeatClick={onSeatClick}
-                />
+                {warning.distanceCm} cm
               </div>
-            );
-          })}
+            ))}
 
-          {plan.tables.length === 0 && plan.fixtures.length === 0 ? (
-            <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-[#8E8A80]">
-              Sin mesas. Añade una redonda, rectangular o presidencial, o una zona de evento.
-            </p>
-          ) : null}
+            {/* Rectángulo de selección múltiple (marquee) */}
+            {marqueeRect !== null ? (
+              <div
+                aria-hidden="true"
+                data-testid="seating-marquee"
+                className="pointer-events-none absolute border border-dashed border-[#ecb613] bg-[#ecb613]/15"
+                style={{
+                  left: marqueeRect.left,
+                  top: marqueeRect.top,
+                  width: marqueeRect.width,
+                  height: marqueeRect.height,
+                  zIndex: 900,
+                }}
+              />
+            ) : null}
+
+            {plan.tables.length === 0 && plan.fixtures.length === 0 ? (
+              <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-[#8E8A80]">
+                Sin elementos. Inserta mesas o piezas desde las 7 bibliotecas vectoriales CAD.
+              </p>
+            ) : null}
           </div>
         </div>
       </div>
 
       <p className="text-xs text-[#8E8A80]">
-        Arrastra para mover, el plano cierra a {SNAP_STEP_M} m. Selecciona una mesa para sentar invitados
-        en sus sillas.
+        Arrastra para mover (imán {snapCm === 0 ? 'libre' : `${snapCm} cm`}) · Arrastra en vacío o Shift+Clic
+        para selección múltiple · Alt+Arrastrar o Ctrl+D para duplicar · Bloquea carpas y muros para fijarlos.
       </p>
     </section>
   );
 }
-
