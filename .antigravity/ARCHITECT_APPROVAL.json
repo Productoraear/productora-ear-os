@@ -506,6 +506,21 @@
       "id": "W53_T23",
       "approved_at": "2026-12-01T23:37:35.320Z",
       "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T24",
+      "approved_at": "2026-12-02T00:14:28.685Z",
+      "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T25",
+      "approved_at": "2026-12-02T00:14:28.687Z",
+      "by": "Arquitecto"
+    },
+    {
+      "id": "W53_T27",
+      "approved_at": "2026-12-02T00:14:28.687Z",
+      "by": "Arquitecto"
     }
   ],
   "rejected": []

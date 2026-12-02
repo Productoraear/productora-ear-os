@@ -9484,3 +9484,51 @@ decision      : CONNECTIONS_HUB fuera de las 12 áreas, como entrada de plan de 
 riesgos       : Premortem: (1) nav pending honesto; (2) dependencia de CAREER_OWNER_ARTIST_ID; (3) presign SigV4 sin SDK validado solo por tipos, pendiente test HTTP contra bucket real; (4) sync devuelve CONNECTOR_NOT_REGISTERED hasta W53_T07..T11; (5) cero cambios de schema y cero migraciones
 hipotesis     : Node>=24 ejecuta scripts .ts (v26.12.1 verificado); Prisma Json nullable exige omitir null; MediaAsset.sizeBytes es Float de servidor (no dinero)
 siguiente_paso: Validación HTTP de rutas (dev server) + cierre de cola por el Arquitecto + firma ARCHITECT_APPROVAL.json (elevación)
+
+## W53_T24..T27 · Bloque Live, Social y Data (Career OS) · 2026-12-02
+
+SIGMA://CLOSE/v1 · bloque parcial (sin cierre de cola: worker_may_self_approve=false; el Arquitecto valida cierres)
+task_id        : W53_T24 → W53_T25 → W53_T27 (lote directiva maestra Tier 1)
+estado_bloque  : VERIFICADO (tsc --noEmit Exit 0 continuo tras cada hito y al cierre; lint Exit 0 sobre los 12 ficheros tocados)
+hecho          : 1) LIVE/Shows en /studio/artist/live: setlists vinculados a Track real del catálogo (ownership validado en servidor),
+                 rider técnico por plaza (por gigId, potencia en W enteros) y estados de prueba de sonido NOT_SCHEDULED/SCHEDULED/DONE,
+                 con ledger JSON declarado (.data/career_live_ledger_<artistId>.json, escritura atómica tmp+rename).
+                 2) Social Hub /studio/artist/social: calendario 30d determinista (UTC), preview de copys con conteos, estados de canal
+                 y acciones; contratos Zod compartidos en src/lib/career/social.ts con la API /api/career/posts (POST + nuevo PATCH).
+                 3) Data Takeout RGPD: /api/career/export (streaming CSV chunk a chunk + JSON, límites por sección, identity en servidor,
+                 Content-Disposition sin artistId) y vista /studio/artist/datos con descargas por sección y paquete completo.
+                 4) SSOT navegación: departments.ts pasa social→live y añade live y datos (14 departamentos, 0 clics muertos INV-09).
+evidence[]     :
+  { cmd: "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit", exit: 0, ts: "2026-12-02" }
+  { cmd: "node ./node_modules/eslint/bin/eslint.js <12 ficheros del lote>", exit: 0, nota: "warning pre-existente .eslintignore" }
+  { cmd: "Test-Path 12 ficheros del lote", exit: 0, G0: "12/12 OK" }
+cambios[]      :
+  - src/lib/career/live.ts        (dominio Zod: setlists, rider por plaza, soundcheck)
+  - src/app/studio/artist/live/{ledger,actions,page}.tsx
+  - src/lib/career/social.ts      (SSOT contratos compartidos API↔panel)
+  - src/app/api/career/posts/route.ts (PATCH + import del SSOT social)
+  - src/app/studio/artist/social/{actions,page}.tsx
+  - src/lib/career/export.ts      (serializadores CSV/JSON puros)
+  - src/app/api/career/export/route.ts (streaming seguro)
+  - src/app/studio/artist/datos/page.tsx
+  - src/lib/career/departments.ts (social→live; nuevos live y datos)
+gates          : { G0: PASS (12/12 en disco), G1: PASS (tsc exit 0), G2: PASS (lint exit 0),
+                   G3: SIN_EVIDENCIA (run_sv_protocol fuera de alcance de la orden), G4: SIN_EVIDENCIA,
+                   G5: SIN_EVIDENCIA, G6: SIN_EVIDENCIA, G7: SIN_EVIDENCIA, G8: PASS (premortem abajo) }
+omega_diamante : { score: "n/20", verdict: "SIN_EVIDENCIA", pendientes[]: ["npm run gate:prepush fuera del scope de la orden"] }
+premortem_g8   : 1. Objetivo exacto: las 3 tareas del lote aterrizan en rutas reales (/studio/artist/live, /social, /datos + /api/career/export),
+                    sin primo hermano cosmético; cada vista declara probed/source/mode/checkedAt (AF-1).
+                 2. Asunciones frágiles: (a) CAREER_OWNER_ARTIST_ID debe existir en producción o todo degrada a unavailable honesto;
+                    (b) el ledger JSON live depende del FS local (patrón declarado como merch, no tabla física);
+                    (c) los calendarios se calculan en UTC determinista (documentado en UI).
+                 3. Alternativa descartada: migración Prisma con modelos Setlist/SoundCheck — descartada por radio de impacto en
+                    producción (migración física) frente al patrón ledger JSON ya canónico en merch (0 cambio de schema, 0 riesgo BBDD).
+                 4. Bajo carga: /api/career/export acota filas por sección (SCOPE_LIMITS) y streamea; el SSE de métricas no se toca;
+                    las queries usan select quirúrgico y take acotado (INV-20).
+                 5. Riesgo aceptado: cero mutaciones a la Zona Cero (ear-os-ssot.ts) ni al schema Prisma; cero secretos nuevos en cliente;
+                    los datos personales (fans) solo salen en el fichero descargado (INV-14).
+reto_espejo    : Criterio más exigente aplicado: PUBLISHED exige publishedUrl real y SCHEDULED exige scheduledAt en AMBOS lados
+                 (API PATCH y server actions) con la misma función validateTransition — un solo SSOT, cero doble verdad.
+siguiente_paso : Validación HTTP de las rutas nuevas en dev server (localhost:3007) + cierre de cola por el Arquitecto +
+                 commit atómico del lote (CHG-4: revisar git status y tamaño de diff antes).
+

@@ -1,8 +1,8 @@
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * CAREER OS · SSOT DE DEPARTAMENTOS DEL SHELL (W53_T14)
+ * CAREER OS · SSOT DE DEPARTAMENTOS DEL SHELL (W53_T14 · ampliado W53_T24/T25/T27)
  * ════════════════════════════════════════════════════════════════════════════
- * Única fuente de verdad de las 12 secciones del panel del artista. El nav
+ * Única fuente de verdad de las secciones del panel del artista. El nav
  * (CareerNav) NO puede inventar rutas, iconos ni etiquetas: lee este módulo.
  *
  * Contrato:
@@ -23,16 +23,21 @@
  *   · /studio/artist/finanzas   → src/app/studio/artist/finanzas (W53_T21)
  *   · /studio/artist/legal      → src/app/studio/artist/legal (W53_T22)
  *   · /studio/artist/merch      → src/app/studio/artist/merch (W53_T23)
+ *   · /studio/artist/live       → src/app/studio/artist/live (W53_T24)
+ *   · /studio/artist/social     → src/app/studio/artist/social (W53_T25)
+ *   · /studio/artist/datos      → src/app/studio/artist/datos (W53_T27)
  * ════════════════════════════════════════════════════════════════════════════
  */
 import type { LucideIcon } from 'lucide-react';
 import {
   BarChart3,
   CalendarDays,
+  Download,
   LayoutDashboard,
   Library,
   Megaphone,
   Plug,
+  Radio,
   Scale,
   Share2,
   ShoppingBag,
@@ -54,7 +59,7 @@ export interface CareerDepartment {
   readonly buildStatus: DepartmentBuildStatus;
 }
 
-/** Los 12 departamentos canónicos del Career OS, en orden de prioridad. */
+/** Los departamentos canónicos del Career OS, en orden de prioridad. */
 export const DEPARTMENTS: readonly CareerDepartment[] = [
   {
     id: 'resumen',
@@ -93,8 +98,16 @@ export const DEPARTMENTS: readonly CareerDepartment[] = [
     label: 'Social Hub',
     href: '/studio/artist/social',
     icon: Share2,
-    description: 'Publicación y seguimiento en redes.',
-    buildStatus: 'pending',
+    description: 'Calendario, copys y canales de publicación.',
+    buildStatus: 'live',
+  },
+  {
+    id: 'live',
+    label: 'Live y Shows',
+    href: '/studio/artist/live',
+    icon: Radio,
+    description: 'Setlists, rider por plaza y prueba de sonido.',
+    buildStatus: 'live',
   },
   {
     id: 'giras',
@@ -152,11 +165,19 @@ export const DEPARTMENTS: readonly CareerDepartment[] = [
     description: 'Management, booking y roles.',
     buildStatus: 'pending',
   },
+  {
+    id: 'datos',
+    label: 'Datos y RGPD',
+    href: '/studio/artist/datos',
+    icon: Download,
+    description: 'Exporta catálogo, métricas, fans y contratos (CSV/JSON).',
+    buildStatus: 'live',
+  },
 ];
 
 /**
  * Hub de Conexiones (W53_T16): centro de integraciones. Vive FUERA de la lista
- * de 12 departamentos porque es el plano de mandos de las plataformas, no un
+ * de departamentos porque es el plano de mandos de las plataformas, no un
  * área de negocio. El nav lo renderiza siempre (su ruta ya resuelve en disco).
  */
 export const CONNECTIONS_HUB: CareerDepartment = {

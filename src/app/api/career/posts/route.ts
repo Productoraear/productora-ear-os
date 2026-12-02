@@ -11,9 +11,13 @@
  *      Fallo de BD → 503 con `source: unavailable`, jamás 200 con datos falsos.
  * ════════════════════════════════════════════════════════════════════════════
  */
-import { z } from 'zod';
-
 import { prisma } from '@/lib/prisma';
+import {
+  postInputSchema,
+  postTransitionSchema,
+  validateTransition,
+  type PostStatus,
+} from '@/lib/career/social';
 import type { Prisma } from '@prisma/client';
 
 export const dynamic = 'force-dynamic';
@@ -32,18 +36,6 @@ const POST_SELECT = {
 } satisfies Prisma.ContentPostSelect;
 
 type PostRow = Prisma.ContentPostGetPayload<{ select: typeof POST_SELECT }>;
-
-const STATUS_ENUM = ['DRAFT', 'SCHEDULED', 'PUBLISHED', 'ARCHIVED'] as const;
-type PostStatus = (typeof STATUS_ENUM)[number];
-
-const postInputSchema = z
-  .object({
-    title: z.string().trim().min(1).max(160).optional(),
-    body: z.string().trim().min(1).max(100_000),
-    status: z.enum(STATUS_ENUM).default('DRAFT'),
-    scheduledAt: z.string().datetime().nullable().optional(),
-  })
-  .strict();
 
 function resolveOwnerArtistId(): string | null {
   const raw = process.env.CAREER_OWNER_ARTIST_ID;
@@ -145,6 +137,87 @@ export async function POST(req: Request): Promise<Response> {
     return json(
       { ok: true, probed: true, source: 'live', mode: 'REAL', checkedAt, post: toView(row) },
       201,
+    );
+  } catch {
+    return json(
+      { ok: false, probed: false, source: 'unavailable', mode: 'SIMULADO', checkedAt, code: 'DB_UNAVAILABLE' },
+      503,
+    );
+  }
+}
+
+/**
+ * PATCH /api/career/posts?id=… — transición de estado de un post (W53_T25).
+ * Reglas AF-5 compartidas con el panel (`validateTransition`): PUBLICADO exige
+ * `publishedUrl` real; PROGRAMADO exige `scheduledAt`. Ownership verificado en
+ * servidor (SEC-1 default-deny): un id ajeno → 404 sin filtrar datos.
+ */
+export async function PATCH(req: Request): Promise<Response> {
+  const artistId = resolveOwnerArtistId();
+  const checkedAt = new Date().toISOString();
+  if (artistId === null) {
+    return json(
+      { ok: false, probed: false, source: 'unavailable', mode: 'SIMULADO', checkedAt, code: 'ARTIST_NOT_CONFIGURED' },
+      401,
+    );
+  }
+  let raw: unknown;
+  try {
+    raw = await req.json();
+  } catch {
+    return json(
+      { ok: false, probed: false, source: 'unavailable', mode: 'SIMULADO', checkedAt, code: 'BODY_INVALID' },
+      400,
+    );
+  }
+  const parsed = postTransitionSchema.safeParse(raw);
+  if (!parsed.success) {
+    const details = parsed.error.issues.map((issue) => ({
+      path: issue.path.join('.'),
+      message: issue.message,
+    }));
+    return json(
+      { ok: false, probed: false, source: 'unavailable', mode: 'SIMULADO', checkedAt, code: 'PAYLOAD_INVALID', details },
+      422,
+    );
+  }
+  const ruleError = validateTransition(parsed.data);
+  if (ruleError !== null) {
+    return json(
+      { ok: false, probed: false, source: 'unavailable', mode: 'SIMULADO', checkedAt, code: ruleError },
+      422,
+    );
+  }
+  try {
+    const ownership = await prisma.contentPost.findUnique({
+      where: { id: parsed.data.id },
+      select: { artistId: true },
+    });
+    if (ownership === null || ownership.artistId !== artistId) {
+      return json(
+        { ok: false, probed: false, source: 'unavailable', mode: 'SIMULADO', checkedAt, code: 'NOT_FOUND' },
+        404,
+      );
+    }
+    const status = parsed.data.status as PostStatus;
+    const scheduledAt =
+      parsed.data.scheduledAt === null || parsed.data.scheduledAt === undefined
+        ? null
+        : new Date(parsed.data.scheduledAt);
+    const publishedUrl = parsed.data.publishedUrl ?? null;
+    const row = await prisma.contentPost.update({
+      where: { id: parsed.data.id },
+      data: {
+        status,
+        scheduledAt,
+        publishedUrl,
+        publishedAt: status === 'PUBLISHED' ? new Date() : null,
+      },
+      select: POST_SELECT,
+    });
+    return json(
+      { ok: true, probed: true, source: 'live', mode: 'REAL', checkedAt, post: toView(row) },
+      200,
     );
   } catch {
     return json(
