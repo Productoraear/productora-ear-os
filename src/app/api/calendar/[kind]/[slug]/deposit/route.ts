@@ -21,6 +21,12 @@ import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-s
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { getStripe } from '@/lib/payments';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
+import {
+  IdempotencyLedger,
+  InMemoryIdempotencyStore,
+  deriveIdempotencyUuidV5,
+  type IdempotencyRequest,
+} from '@/lib/kernel/idempotency-ledger';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -32,29 +38,59 @@ interface RouteContext {
   params: Promise<{ kind: string; slug: string }>;
 }
 
-const DepositPayloadSchema = z.object({
-  eventDate: z
-    .string()
-    .trim()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato de fecha inválido (YYYY-MM-DD).'),
-  timeSlot: z.string().trim().max(16).optional(),
-  clientName: z
-    .string()
-    .trim()
-    .min(2, 'Indica nombre y apellidos (mínimo 2 caracteres).')
-    .max(120, 'Nombre demasiado largo.'),
-  clientEmail: z
-    .string()
-    .trim()
-    .email('Correo electrónico inválido.')
-    .max(160, 'Correo electrónico demasiado largo.'),
-  clientPhone: z.string().trim().max(32).optional(),
-  intent: z.enum(['bloquear', 'ver']).optional(),
-  idempotencyKey: z
-    .string()
-    .trim()
-    .regex(/^[A-Za-z0-9_-]{8,128}$/, 'Clave de idempotencia inválida.'),
-});
+const DepositPayloadSchema = z
+  .object({
+    eventDate: z
+      .string()
+      .trim()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato de fecha inválido (YYYY-MM-DD).'),
+    timeSlot: z.string().trim().max(16).optional(),
+    clientName: z
+      .string()
+      .trim()
+      .min(2, 'Indica nombre y apellidos (mínimo 2 caracteres).')
+      .max(120, 'Nombre demasiado largo.'),
+    clientEmail: z
+      .string()
+      .trim()
+      .email('Correo electrónico inválido.')
+      .max(160, 'Correo electrónico demasiado largo.'),
+    clientPhone: z.string().trim().max(32).optional(),
+    intent: z.enum(['bloquear', 'ver']).optional(),
+    idempotencyKey: z
+      .string()
+      .trim()
+      .regex(/^[A-Za-z0-9_-]{8,128}$/, 'Clave de idempotencia inválida.'),
+  })
+  .strict();
+
+interface CalendarDepositSuccessPayload {
+  readonly ok: true;
+  readonly url: string;
+  readonly sessionId: string;
+  readonly priceLockHash: string;
+  readonly idempotencyUuidV5: string;
+  readonly depositCents: number;
+  readonly entityKind: string;
+  readonly entitySlug: string;
+  readonly eventDate: string;
+  readonly timeSlot: string | null;
+}
+
+class CalendarDepositHttpError extends Error {
+  readonly status: number;
+  readonly payload: Record<string, unknown>;
+
+  constructor(status: number, payload: Record<string, unknown>) {
+    super(typeof payload.error === 'string' ? payload.error : `HTTP_${status}`);
+    this.status = status;
+    this.payload = payload;
+  }
+}
+
+const calendarDepositLedger = new IdempotencyLedger<CalendarDepositSuccessPayload>(
+  new InMemoryIdempotencyStore<CalendarDepositSuccessPayload>(),
+);
 
 function sanitizeText(value: string, maxLength: number): string {
   let clean = '';
@@ -207,200 +243,250 @@ export async function POST(req: NextRequest, context: RouteContext) {
     )
     .digest('hex');
 
-  try {
-    const calendarRecord = await getEntityCalendar(kind, entity.slug, entity.displayName);
-    const dayAvailability = getEntityDayAvailability(calendarRecord, eventDate, todayIso);
-
-    if (dayAvailability.status === 'PASADO') {
-      return NextResponse.json(
-        { ok: false, code: 'INVALID_DATE', error: 'No se puede bloquear una fecha pasada.' },
-        { status: 400, headers: NO_STORE_HEADERS },
-      );
-    }
-
-    if (
-      dayAvailability.status === 'BLOQUEADO' ||
-      (normalizedTimeSlot && dayAvailability.bookedSlots.includes(normalizedTimeSlot))
-    ) {
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'DATE_LOCK_CONTENTION',
-          error: 'La fecha o franja seleccionada ya está comprometida en esta agenda.',
-        },
-        { status: 409, headers: NO_STORE_HEADERS },
-      );
-    }
-
-    const scopeKey = kind === 'artista' ? entity.slug : `${kind}:${entity.slug}`;
-    const availability = await checkDateAvailability({
-      eventDate,
-      artistProfileId: scopeKey,
-      entityKind: kind,
-      entitySlug: entity.slug,
-      timeSlot: normalizedTimeSlot,
-    });
-
-    if (!availability.available) {
-      if (availability.reason === 'INVALID_DATE') {
-        return NextResponse.json(
-          { ok: false, code: 'INVALID_DATE', error: 'Fecha inválida en el motor de bloqueo.' },
-          { status: 400, headers: NO_STORE_HEADERS },
-        );
-      }
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'DATE_LOCK_CONTENTION',
-          reason: availability.reason,
-          error: 'La fecha solicitada acaba de ser comprometida. Elige otro día o franja.',
-        },
-        { status: 409, headers: NO_STORE_HEADERS },
-      );
-    }
-
-    const lockTicket = `cal_${priceLockHash.slice(0, 24)}_${crypto.randomUUID().slice(0, 8)}`;
-    const lockResult = await lockDateAtomically({
-      eventDate,
-      artistProfileId: scopeKey,
-      entityKind: kind,
-      entitySlug: entity.slug,
-      timeSlot: normalizedTimeSlot,
-      clientName,
-      clientEmail,
-      clientPhone,
-      stripeSessionId: lockTicket,
-      priceLockSha256: priceLockHash,
-      depositAmountEur: DEPOSITO_STRIPE_EUR,
-      status: 'PENDING_DEPOSIT',
-      location: `Agenda ${entity.displayName}`,
-    });
-
-    if (!lockResult.success) {
-      const isInvalid = lockResult.reason === 'INVALID_DATE';
-      return NextResponse.json(
-        {
-          ok: false,
-          code: isInvalid ? 'INVALID_DATE' : 'DATE_LOCK_CONTENTION',
-          reason: lockResult.reason,
-          error: isInvalid
-            ? 'Fecha inválida en el motor de bloqueo.'
-            : 'Otro cliente acaba de bloquear este tramo. Selecciona otra fecha o franja.',
-        },
-        { status: isInvalid ? 400 : 409, headers: NO_STORE_HEADERS },
-      );
-    }
-
-    const compensateLock = async (): Promise<void> => {
-      try {
-        await unlockDateAtomically({
-          lockId: lockResult.lockId,
-          stripeSessionId: lockTicket,
-        });
-      } catch (unlockError: unknown) {
-        console.error(
-          '[CALENDAR DEPOSIT] No se pudo liberar el candado tras fallo de Stripe:',
-          classifyDbFailure(unlockError),
-        );
-      }
-      if (normalizedTimeSlot) {
-        try {
-          await releaseEntitySlot(kind, entity.slug, eventDate, normalizedTimeSlot);
-        } catch (slotError: unknown) {
-          console.error('[CALENDAR DEPOSIT] No se pudo liberar la franja tras fallo:', slotError);
-        }
-      }
-    };
-
-    const baseUrl = resolveOrigin(req);
-    const calendarPath = `/calendario/${kind}/${encodeURIComponent(entity.slug)}`;
-
-    let session: Stripe.Checkout.Session;
-    try {
-      session = await stripe.checkout.sessions.create(
-        {
-          payment_method_types: ['card'],
-          mode: 'payment',
-          customer_email: clientEmail,
-          success_url: `${baseUrl}${calendarPath}?deposit=confirmado&date=${encodeURIComponent(eventDate)}&session_id={CHECKOUT_SESSION_ID}`,
-          cancel_url: `${baseUrl}${calendarPath}?deposit=cancelado&date=${encodeURIComponent(eventDate)}`,
-          line_items: [
-            {
-              price_data: {
-                currency: 'eur',
-                product_data: {
-                  name: `Depósito Deducible EAR OS — ${entity.displayName}`,
-                  description: `Bloqueo HMAC-SHA256 para el ${eventDate}${normalizedTimeSlot ? ` (${normalizedTimeSlot})` : ''}`,
-                },
-                unit_amount: DEPOSIT_CENTS,
-              },
-              quantity: 1,
-            },
-          ],
-          metadata: {
-            tipo: 'CALENDAR_ENTITY_DEPOSIT_100',
-            entityKind: kind,
-            entitySlug: entity.slug,
-            entityName: entity.displayName,
-            eventDate,
-            timeSlot: normalizedTimeSlot ?? '',
-            clientName,
-            clientEmail,
-            clientPhone: clientPhone ?? '',
-            intent: intent ?? 'bloquear',
-            priceLockHash,
-            quoteHash: priceLockHash,
-            lockTicket,
-            idempotencyKey,
-          },
-        },
-        { idempotencyKey: priceLockHash },
-      );
-    } catch (stripeError: unknown) {
-      await compensateLock();
-      throw stripeError;
-    }
-
-    if (!session.url) {
-      await compensateLock();
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'STRIPE_NO_CHECKOUT_URL',
-          error: `Stripe no devolvió enlace de pago. Contacta en ${CENTRALITA_EAR_OS}.`,
-        },
-        { status: 502, headers: NO_STORE_HEADERS },
-      );
-    }
-
-    fireAndForgetN8n('stripe-price-lock', {
-      event: 'calendar_deposit_session_created',
-      entityKind: kind,
-      entitySlug: entity.slug,
-      entityName: entity.displayName,
-      eventDate,
-      timeSlot: normalizedTimeSlot ?? null,
-      depositCents: DEPOSIT_CENTS,
+  const keyScopeHash = crypto.createHash('sha256').update(idempotencyKey).digest('hex').slice(0, 32);
+  const idempotencyRequest: IdempotencyRequest = {
+    domain: 'STRIPE_CHARGE',
+    entityId: `${kind}:${entity.slug}`,
+    operation: `calendar_deposit:${keyScopeHash}`,
+    eventDateIso: eventDate,
+    amountCents: DEPOSIT_CENTS,
+    currency: 'EUR',
+    metadata: {
+      timeSlot: normalizedTimeSlot ?? 'full_day',
+      intent: intent ?? 'bloquear',
       priceLockHash,
-      sessionId: session.id,
-      timestamp: new Date().toISOString(),
-    });
+    },
+  };
+  const expectedUuidV5 = deriveIdempotencyUuidV5(idempotencyRequest);
+
+  try {
+    const idempotentOutcome = await calendarDepositLedger.executeOnce(
+      idempotencyRequest,
+      async (stripeIdempotencyKey: string): Promise<CalendarDepositSuccessPayload> => {
+        const calendarRecord = await getEntityCalendar(kind, entity.slug, entity.displayName);
+        const dayAvailability = getEntityDayAvailability(calendarRecord, eventDate, todayIso);
+
+        if (dayAvailability.status === 'PASADO') {
+          throw new CalendarDepositHttpError(400, {
+            ok: false,
+            code: 'INVALID_DATE',
+            error: 'No se puede bloquear una fecha pasada.',
+          });
+        }
+
+        if (
+          dayAvailability.status === 'BLOQUEADO' ||
+          (normalizedTimeSlot && dayAvailability.bookedSlots.includes(normalizedTimeSlot))
+        ) {
+          throw new CalendarDepositHttpError(409, {
+            ok: false,
+            code: 'DATE_LOCK_CONTENTION',
+            error: 'La fecha o franja seleccionada ya está comprometida en esta agenda.',
+          });
+        }
+
+        const scopeKey = kind === 'artista' ? entity.slug : `${kind}:${entity.slug}`;
+        const availability = await checkDateAvailability({
+          eventDate,
+          artistProfileId: scopeKey,
+          entityKind: kind,
+          entitySlug: entity.slug,
+          timeSlot: normalizedTimeSlot,
+        });
+
+        if (!availability.available) {
+          if (availability.reason === 'INVALID_DATE') {
+            throw new CalendarDepositHttpError(400, {
+              ok: false,
+              code: 'INVALID_DATE',
+              error: 'Fecha inválida en el motor de bloqueo.',
+            });
+          }
+          throw new CalendarDepositHttpError(409, {
+            ok: false,
+            code: 'DATE_LOCK_CONTENTION',
+            reason: availability.reason,
+            error: 'La fecha solicitada acaba de ser comprometida. Elige otro día o franja.',
+          });
+        }
+
+        const lockTicket = `cal_${priceLockHash.slice(0, 24)}_${crypto.randomUUID().slice(0, 8)}`;
+        const lockResult = await lockDateAtomically({
+          eventDate,
+          artistProfileId: scopeKey,
+          entityKind: kind,
+          entitySlug: entity.slug,
+          timeSlot: normalizedTimeSlot,
+          clientName,
+          clientEmail,
+          clientPhone,
+          stripeSessionId: lockTicket,
+          priceLockSha256: priceLockHash,
+          depositAmountEur: DEPOSITO_STRIPE_EUR,
+          status: 'PENDING_DEPOSIT',
+          location: `Agenda ${entity.displayName}`,
+        });
+
+        if (!lockResult.success) {
+          const isInvalid = lockResult.reason === 'INVALID_DATE';
+          throw new CalendarDepositHttpError(isInvalid ? 400 : 409, {
+            ok: false,
+            code: isInvalid ? 'INVALID_DATE' : 'DATE_LOCK_CONTENTION',
+            reason: lockResult.reason,
+            error: isInvalid
+              ? 'Fecha inválida en el motor de bloqueo.'
+              : 'Otro cliente acaba de bloquear este tramo. Selecciona otra fecha o franja.',
+          });
+        }
+
+        const compensateLock = async (): Promise<void> => {
+          try {
+            await unlockDateAtomically({
+              lockId: lockResult.lockId,
+              stripeSessionId: lockTicket,
+            });
+          } catch (unlockError: unknown) {
+            console.error(
+              '[CALENDAR DEPOSIT] No se pudo liberar el candado tras fallo de Stripe:',
+              classifyDbFailure(unlockError),
+            );
+          }
+          if (normalizedTimeSlot) {
+            try {
+              await releaseEntitySlot(kind, entity.slug, eventDate, normalizedTimeSlot);
+            } catch (slotError: unknown) {
+              console.error('[CALENDAR DEPOSIT] No se pudo liberar la franja tras fallo:', slotError);
+            }
+          }
+        };
+
+        const baseUrl = resolveOrigin(req);
+        const calendarPath = `/calendario/${kind}/${encodeURIComponent(entity.slug)}`;
+
+        let session: Stripe.Checkout.Session;
+        try {
+          session = await stripe.checkout.sessions.create(
+            {
+              payment_method_types: ['card'],
+              mode: 'payment',
+              customer_email: clientEmail,
+              success_url: `${baseUrl}${calendarPath}?deposit=confirmado&date=${encodeURIComponent(eventDate)}&session_id={CHECKOUT_SESSION_ID}`,
+              cancel_url: `${baseUrl}${calendarPath}?deposit=cancelado&date=${encodeURIComponent(eventDate)}`,
+              line_items: [
+                {
+                  price_data: {
+                    currency: 'eur',
+                    product_data: {
+                      name: `Depósito Deducible EAR OS — ${entity.displayName}`,
+                      description: `Bloqueo HMAC-SHA256 para el ${eventDate}${normalizedTimeSlot ? ` (${normalizedTimeSlot})` : ''}`,
+                    },
+                    unit_amount: DEPOSIT_CENTS,
+                  },
+                  quantity: 1,
+                },
+              ],
+              metadata: {
+                tipo: 'CALENDAR_ENTITY_DEPOSIT_100',
+                entityKind: kind,
+                entitySlug: entity.slug,
+                entityName: entity.displayName,
+                eventDate,
+                timeSlot: normalizedTimeSlot ?? '',
+                clientName,
+                clientEmail,
+                clientPhone: clientPhone ?? '',
+                intent: intent ?? 'bloquear',
+                priceLockHash,
+                quoteHash: priceLockHash,
+                lockTicket,
+                idempotencyKey,
+                idempotencyUuidV5: stripeIdempotencyKey,
+              },
+            },
+            { idempotencyKey: stripeIdempotencyKey },
+          );
+        } catch (stripeError: unknown) {
+          await compensateLock();
+          throw stripeError;
+        }
+
+        if (!session.url) {
+          await compensateLock();
+          throw new CalendarDepositHttpError(502, {
+            ok: false,
+            code: 'STRIPE_NO_CHECKOUT_URL',
+            error: `Stripe no devolvió enlace de pago. Contacta en ${CENTRALITA_EAR_OS}.`,
+          });
+        }
+
+        fireAndForgetN8n('stripe-price-lock', {
+          event: 'calendar_deposit_session_created',
+          entityKind: kind,
+          entitySlug: entity.slug,
+          entityName: entity.displayName,
+          eventDate,
+          timeSlot: normalizedTimeSlot ?? null,
+          depositCents: DEPOSIT_CENTS,
+          priceLockHash,
+          idempotencyUuidV5: stripeIdempotencyKey,
+          sessionId: session.id,
+          timestamp: new Date().toISOString(),
+        });
+
+        return {
+          ok: true,
+          url: session.url,
+          sessionId: session.id,
+          priceLockHash,
+          idempotencyUuidV5: stripeIdempotencyKey,
+          depositCents: DEPOSIT_CENTS,
+          entityKind: kind,
+          entitySlug: entity.slug,
+          eventDate,
+          timeSlot: normalizedTimeSlot ?? null,
+        };
+      },
+    );
+
+    if (idempotentOutcome.outcome === 'CONFLICT_PAYLOAD_MISMATCH') {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: 'CONFLICT_PAYLOAD_MISMATCH',
+          idempotencyUuidV5: idempotentOutcome.idempotencyKey,
+          error: 'Clave de idempotencia reutilizada con parámetros distintos.',
+        },
+        { status: 409, headers: NO_STORE_HEADERS },
+      );
+    }
+
+    if (idempotentOutcome.outcome === 'IN_FLIGHT_LOCKED') {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: 'IDEMPOTENCY_IN_FLIGHT',
+          idempotencyUuidV5: idempotentOutcome.idempotencyKey,
+          error: 'Tu depósito de calendario ya está en curso. Espera unos segundos.',
+        },
+        { status: 409, headers: { ...NO_STORE_HEADERS, 'Retry-After': '5' } },
+      );
+    }
 
     return NextResponse.json(
       {
-        ok: true,
-        url: session.url,
-        sessionId: session.id,
-        priceLockHash,
-        depositCents: DEPOSIT_CENTS,
-        entityKind: kind,
-        entitySlug: entity.slug,
-        eventDate,
-        timeSlot: normalizedTimeSlot ?? null,
+        ...idempotentOutcome.result,
+        idempotencyUuidV5: expectedUuidV5,
+        replayed: idempotentOutcome.outcome === 'REPLAYED_DUPLICATE',
       },
       { status: 200, headers: NO_STORE_HEADERS },
     );
   } catch (error: unknown) {
+    if (error instanceof CalendarDepositHttpError) {
+      return NextResponse.json(error.payload, {
+        status: error.status,
+        headers: NO_STORE_HEADERS,
+      });
+    }
     const report = classifyDbFailure(error);
     const stripeError = asStripeError(error);
     const stripeType = stripeError?.type ?? '';

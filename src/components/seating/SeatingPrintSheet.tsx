@@ -21,15 +21,20 @@
 import React from 'react';
 import {
   DIETARY_INFO,
+  DIETARY_SUPPLEMENT_LABEL,
   DIETARY_TAGS,
   FIXTURE_SPEC,
   GUEST_TAG_STYLE,
   TABLE_METRICS,
+  clampSeats,
+  computeSeatPositions,
   effectiveMetrics,
+  guestAtSeat,
   guestsOfTable,
   rotatedBounds,
   tallyDietary,
   tallyDietaryByTable,
+  totalSeats,
   type DietaryTag,
   type SeatingPlan,
   type TableShape,
@@ -49,7 +54,7 @@ export function hasPrintableContent(plan: SeatingPlan): boolean {
   return plan.tables.length > 0 || plan.fixtures.length > 0 || plan.guests.length > 0;
 }
 
-function PlanDiagram({ plan }: { readonly plan: SeatingPlan }) {
+function PlanDiagram({ plan, shapeLabel }: SeatingPrintSheetProps) {
   const tableExtents = plan.tables.map((table) => {
     const bounds = rotatedBounds(effectiveMetrics(table), table.rotation);
     return { right: table.x + bounds.width, bottom: table.y + bounds.height };
@@ -70,6 +75,7 @@ function PlanDiagram({ plan }: { readonly plan: SeatingPlan }) {
 
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
       viewBox={`0 0 ${svgW} ${svgH}`}
       width="100%"
       role="img"
@@ -128,29 +134,57 @@ function PlanDiagram({ plan }: { readonly plan: SeatingPlan }) {
         );
       })}
 
-      {plan.tables.map((table) => {
+      {plan.tables.map((table, tableIdx) => {
         const metrics = TABLE_METRICS[table.shape];
+        const clampedSeats = clampSeats(table.shape, table.seats);
         const w = metrics.width * table.scale * PRINT_PX_PER_M;
         const h = metrics.height * table.scale * PRINT_PX_PER_M;
         const x = table.x * PRINT_PX_PER_M;
         const y = table.y * PRINT_PX_PER_M;
         const cx = x + w / 2;
         const cy = y + h / 2;
+        const occupants = Array.from({ length: clampedSeats }, (_unused, seatIdx) =>
+          guestAtSeat(plan, table.id, seatIdx),
+        );
+        const occupied = occupants.filter((guest) => guest !== null).length;
+        const seatCoords = computeSeatPositions(table.shape, clampedSeats, w, h, 3.2);
+        const tableDietary = Array.from(
+          new Set(occupants.flatMap((guest) => (guest?.dietary ?? []) as readonly DietaryTag[])),
+        );
         return (
           <g key={table.id}>
             <g transform={`rotate(${table.rotation} ${cx} ${cy})`}>
               {table.shape === 'round' ? (
-                <ellipse cx={cx} cy={cy} rx={w / 2} ry={h / 2} fill="none" stroke="#18181b" strokeWidth={1.5} />
+                <ellipse cx={cx} cy={cy} rx={w / 2} ry={h / 2} fill="#ffffff" stroke="#18181b" strokeWidth={1.25} />
               ) : (
-                <rect x={x} y={y} width={w} height={h} rx={2} fill="none" stroke="#18181b" strokeWidth={1.5} />
+                <rect x={x} y={y} width={w} height={h} rx={2} fill="#ffffff" stroke="#18181b" strokeWidth={1.25} />
               )}
+              {seatCoords.map((pt, seatIdx) => {
+                const guest = occupants[seatIdx] ?? null;
+                return (
+                  <circle
+                    key={`${table.id}-s-${seatIdx}`}
+                    cx={x + pt.cx}
+                    cy={y + pt.cy}
+                    r={1.9}
+                    fill={guest !== null ? '#fef3c7' : '#ffffff'}
+                    stroke={guest !== null ? '#18181b' : '#71717a'}
+                    strokeWidth={0.6}
+                  />
+                );
+              })}
             </g>
-            <text x={cx} y={cy - 1} textAnchor="middle" fontSize={7} fontWeight={700} fill="#18181b" fontFamily="monospace">
-              {table.label.length > 16 ? `${table.label.slice(0, 15)}…` : table.label}
+            <text x={cx} y={cy - 1.5} textAnchor="middle" fontSize={5.5} fontWeight={700} fill="#18181b" fontFamily="monospace">
+              #{tableIdx + 1} {table.label.length > 13 ? `${table.label.slice(0, 12)}…` : table.label}
             </text>
-            <text x={cx} y={cy + 7} textAnchor="middle" fontSize={6} fill="#52525b" fontFamily="monospace">
-              {table.seats} plazas
+            <text x={cx} y={cy + 4.5} textAnchor="middle" fontSize={4.8} fill="#52525b" fontFamily="monospace">
+              {shapeLabel[table.shape]} · {occupied}/{clampedSeats}
             </text>
+            {tableDietary.length > 0 ? (
+              <text x={cx} y={cy + 9.5} textAnchor="middle" fontSize={4.2} fontWeight={700} fill="#92400e" fontFamily="monospace">
+                [{tableDietary.map((tag) => DIETARY_INFO[tag].badge).join(',')}]
+              </text>
+            ) : null}
           </g>
         );
       })}
@@ -158,28 +192,33 @@ function PlanDiagram({ plan }: { readonly plan: SeatingPlan }) {
   );
 }
 
-/** Lista alfabética de mesas con sus comensales por número de asiento. */
+/** Lista alfabética de mesas con numeración, tipología, ocupación y comensales por asiento. */
 function TableIndex({ plan, shapeLabel }: SeatingPrintSheetProps) {
+  const indexById = new Map<string, number>();
+  plan.tables.forEach((table, idx) => indexById.set(table.id, idx + 1));
   const tables = [...plan.tables].sort((left, right) => left.label.localeCompare(right.label, 'es'));
   return (
     <table className="w-full border-collapse text-[9px] leading-snug text-black">
       <thead>
         <tr className="border-b border-black text-left">
+          <th className="py-1 pr-2 font-bold uppercase tracking-wider">N.º</th>
           <th className="py-1 pr-2 font-bold uppercase tracking-wider">Mesa</th>
           <th className="py-1 pr-2 font-bold uppercase tracking-wider">Tipo</th>
-          <th className="py-1 pr-2 text-right font-bold uppercase tracking-wider">Plazas</th>
+          <th className="py-1 pr-2 text-right font-bold uppercase tracking-wider">Ocupación</th>
           <th className="py-1 font-bold uppercase tracking-wider">Comensales (por asiento)</th>
         </tr>
       </thead>
       <tbody>
         {tables.map((table) => {
           const guests = guestsOfTable(plan, table.id);
+          const clampedSeats = clampSeats(table.shape, table.seats);
           return (
             <tr key={table.id} className="border-b border-neutral-300 align-top">
+              <td className="py-1 pr-2 font-mono font-bold">#{indexById.get(table.id) ?? 0}</td>
               <td className="py-1 pr-2 font-mono font-bold">{table.label}</td>
               <td className="py-1 pr-2">{shapeLabel[table.shape]}</td>
               <td className="py-1 pr-2 text-right font-mono">
-                {guests.length}/{table.seats}
+                {guests.length}/{clampedSeats}
               </td>
               <td className="py-1">
                 {guests.length === 0 ? (
@@ -192,7 +231,11 @@ function TableIndex({ plan, shapeLabel }: SeatingPrintSheetProps) {
                         guest.dietary && guest.dietary.length > 0
                           ? ` [${guest.dietary.map((d) => DIETARY_INFO[d].badge).join(',')}]`
                           : '';
-                      return `${(guest.seatIndex ?? 0) + 1}. ${guest.name}${rsvp}${diet}`;
+                      const notes =
+                        guest.dietaryNotes && guest.dietaryNotes.trim().length > 0
+                          ? ` (${guest.dietaryNotes.trim()})`
+                          : '';
+                      return `${(guest.seatIndex ?? 0) + 1}. ${guest.name}${rsvp}${diet}${notes}`;
                     })
                     .join(' · ')
                 )}
@@ -202,7 +245,7 @@ function TableIndex({ plan, shapeLabel }: SeatingPrintSheetProps) {
         })}
         {tables.length === 0 ? (
           <tr>
-            <td colSpan={4} className="py-2 italic text-neutral-700">
+            <td colSpan={5} className="py-2 italic text-neutral-700">
               El plano no tiene mesas.
             </td>
           </tr>
@@ -212,32 +255,35 @@ function TableIndex({ plan, shapeLabel }: SeatingPrintSheetProps) {
   );
 }
 
-/** Resumen de cocina: desglose de alergias e intolerancias para equipo de sala y banquetes. */
+/** Resumen de cocina: las 9 restricciones dietéticas y alérgenos a 0,00 € para sala y cocina. */
 function KitchenDietaryTable({ plan }: { readonly plan: SeatingPlan }) {
   const dietaryTally = tallyDietary(plan);
-  const totalSpecial = (Object.values(dietaryTally) as number[]).reduce((acc, count) => acc + count, 0);
-  if (totalSpecial === 0) return null;
-
+  const totalSpecial = DIETARY_TAGS.reduce((acc, tag) => acc + dietaryTally[tag], 0);
   const byTable = tallyDietaryByTable(plan);
 
   return (
     <section className="mt-6 border-t border-black pt-4">
-      <h2 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-black">
-        Resumen de Cocina · Alergias, Intolerancias y Menús Especiales ({totalSpecial})
-      </h2>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-[11px] font-bold uppercase tracking-wider text-black">
+          Resumen de Cocina · {DIETARY_TAGS.length} Dietas, Alérgenos y Menús Especiales ({totalSpecial})
+        </h2>
+        <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-neutral-800">
+          Suplemento: {DIETARY_SUPPLEMENT_LABEL} (incluido)
+        </span>
+      </div>
       <table className="w-full border-collapse text-[9px] leading-snug text-black">
         <thead>
           <tr className="border-b border-black text-left">
-            <th className="py-1 pr-2 font-bold uppercase tracking-wider">Tipo de Menú</th>
+            <th className="py-1 pr-2 font-bold uppercase tracking-wider">Tipo de Menú / Alérgeno</th>
             <th className="py-1 pr-2 font-bold uppercase tracking-wider">Código</th>
             <th className="py-1 pr-2 text-right font-bold uppercase tracking-wider">Total</th>
+            <th className="py-1 pr-2 text-right font-bold uppercase tracking-wider">Suplemento</th>
             <th className="py-1 font-bold uppercase tracking-wider">Distribución por Mesa</th>
           </tr>
         </thead>
         <tbody>
           {DIETARY_TAGS.map((tag) => {
             const count = dietaryTally[tag];
-            if (count === 0) return null;
             const tableList: string[] = [];
             for (const table of plan.tables) {
               const tableCount = byTable[table.id]?.[tag] ?? 0;
@@ -245,17 +291,28 @@ function KitchenDietaryTable({ plan }: { readonly plan: SeatingPlan }) {
                 tableList.push(`${table.label} (${tableCount})`);
               }
             }
+            const distribution =
+              count === 0
+                ? 'Sin incidencia (0)'
+                : tableList.length > 0
+                  ? tableList.join(' · ')
+                  : 'Sin mesa asignada';
             return (
               <tr key={tag} className="border-b border-neutral-300">
                 <td className="py-1 pr-2 font-bold">{DIETARY_INFO[tag].label}</td>
                 <td className="py-1 pr-2 font-mono font-bold">[{DIETARY_INFO[tag].badge}]</td>
                 <td className="py-1 pr-2 text-right font-mono font-bold">{count}</td>
-                <td className="py-1">{tableList.length > 0 ? tableList.join(' · ') : 'Sin mesa asignada'}</td>
+                <td className="py-1 pr-2 text-right font-mono font-bold">{DIETARY_SUPPLEMENT_LABEL}</td>
+                <td className="py-1">{distribution}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
+      <p className="mt-1.5 text-[9px] text-neutral-800">
+        Todas las restricciones dietéticas y alérgenos ({DIETARY_TAGS.length} categorías) se gestionan para sala y
+        cocina con suplemento {DIETARY_SUPPLEMENT_LABEL}.
+      </p>
     </section>
   );
 }
@@ -283,6 +340,8 @@ function UnseatedList({ plan }: { readonly plan: SeatingPlan }) {
 export default function SeatingPrintSheet({ plan, shapeLabel }: SeatingPrintSheetProps) {
   if (!hasPrintableContent(plan)) return null;
   const tally = plan.guests.length;
+  const seated = plan.guests.filter((guest) => guest.tableId !== null && guest.seatIndex !== null).length;
+  const seats = totalSeats(plan);
 
   return (
     <div className="seating-print-sheet hidden bg-white p-8 text-black print:block">
@@ -291,12 +350,12 @@ export default function SeatingPrintSheet({ plan, shapeLabel }: SeatingPrintShee
           Plano de mesas · {plan.eventName || 'Evento sin nombre'}
         </h1>
         <p className="mt-1 text-[10px] tracking-wider text-neutral-800">
-          {plan.tables.length} mesas · {plan.pax} pax previstos · {tally} invitados anotados ·{' '}
-          {plan.fixtures.length} zonas
+          {plan.tables.length} mesas · {seated}/{seats} plazas ocupadas · {plan.pax} pax previstos · {tally} invitados
+          anotados · {plan.fixtures.length} zonas · Dietas y alérgenos: {DIETARY_SUPPLEMENT_LABEL}
         </p>
       </header>
 
-      <PlanDiagram plan={plan} />
+      <PlanDiagram plan={plan} shapeLabel={shapeLabel} />
 
       <section className="mt-6">
         <h2 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-black">

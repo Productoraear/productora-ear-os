@@ -3,6 +3,10 @@
 import React, { useState } from 'react';
 import { Star, ShieldCheck, Heart, ArrowRight, Sparkles } from 'lucide-react';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+} from '@/lib/security/contact-gate-sanitizer';
 
 interface AirbnbVendorListingCardProps {
   vendor: ProviderItem;
@@ -26,6 +30,13 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
 
   const categoryName = (vendor.category || 'Servicio').toUpperCase();
   const locationName = vendor.province || 'España';
+  const safeName = sanitizeCommercialIdentity(vendor.name);
+  const safeDescription = maskContactInfo(
+    sanitizeCommercialIdentity(
+      vendor.description ||
+        'Proveedor homologado por Productora EAR con seguro de responsabilidad civil y estándar de calidad profesional.',
+    ),
+  );
 
   return (
     <article className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-[#EBEBEB] hover:border-[#DDDDDD] shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)] transition-all duration-300">
@@ -92,12 +103,12 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
         {vendor.customUrl ? (
           <a href={vendor.customUrl} className="block group/title">
             <h3 className="font-bold text-[#222222] text-base leading-snug line-clamp-1 mb-1 group-hover/title:text-[#FF385C] transition-colors">
-              {vendor.name}
+              {safeName}
             </h3>
           </a>
         ) : (
           <h3 className="font-bold text-[#222222] text-base leading-snug line-clamp-1 mb-1 group-hover:text-[#FF385C] transition-colors">
-            {vendor.name}
+            {safeName}
           </h3>
         )}
 
@@ -112,7 +123,7 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
 
         {/* LÍNEA 3: DESCRIPCIÓN CONCISA */}
         <p className="text-xs text-[#484848] line-clamp-2 leading-relaxed mb-3 flex-1 font-normal">
-          {vendor.description || 'Proveedor homologado por Productora EAR con seguro de responsabilidad civil y estándar de calidad profesional.'}
+          {safeDescription}
         </p>
 
         {/* LÍNEA 4: PRECIO Y RESERVA AIRBNB */}

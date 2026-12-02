@@ -67,6 +67,10 @@ import {
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
+import {
+  sanitizeCommercialIdentity,
+  toCentralitaTelHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 import {
   SCLASS_12_FINCAS_HOMOLOGADAS,
@@ -329,7 +333,7 @@ export default function FincaMenuSimulator2026({
                 className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#ecb613] outline-none font-sans cursor-pointer"
               >
                 <option value="ezkertza-berria-otzarreta">
-                  Restaurante Ezkertza Berria &amp; Otzarreta — Eduardo Martínez (Paciente Cero · Menús Oficiales 2026)
+                  {sanitizeCommercialIdentity('Restaurante Ezkertza Berria & Otzarreta')} — Eduardo Martínez (Paciente Cero · Menús Oficiales 2026)
                 </option>
                 {SCLASS_12_FINCAS_HOMOLOGADAS.map((finca) => (
                   <option key={finca.id} value={finca.id}>
@@ -339,8 +343,12 @@ export default function FincaMenuSimulator2026({
               </select>
               <p className="text-[11px] font-mono text-[#ecb613]/90 pt-1">
                 {isEduardoEzkertzaExclusive
-                  ? 'Ley del Paciente Cero activa: Los 7 menús de boda, comunión y grupos aquí desglosados pertenecen en exclusiva a Eduardo Martínez (Restaurante Ezkertza Berria & Otzarreta).'
-                  : 'Ley del Paciente Cero activa: Los menús de Eduardo Martínez (Ezkertza Berria) NO se atribuyen a otras fincas. Cada espacio edita y cotiza sus propios menús desde su ficha interna.'}
+                  ? sanitizeCommercialIdentity(
+                      'Ley del Paciente Cero activa: Los 7 menús de boda, comunión y grupos aquí desglosados pertenecen en exclusiva a Eduardo Martínez (Restaurante Ezkertza Berria & Otzarreta).',
+                    )
+                  : sanitizeCommercialIdentity(
+                      'Ley del Paciente Cero activa: Los menús de Eduardo Martínez (Ezkertza Berria) NO se atribuyen a otras fincas. Cada espacio edita y cotiza sus propios menús desde su ficha interna.',
+                    )}
               </p>
             </div>
           </section>
@@ -352,13 +360,17 @@ export default function FincaMenuSimulator2026({
                 <Utensils size={18} className="text-[#ecb613]" />
                 <span>
                   {isEduardoEzkertzaExclusive
-                    ? `2. Menús Oficiales 2026 de Eduardo Martínez · Ezkertza Berria (${categoryMenus.length} Disponibles)`
+                    ? sanitizeCommercialIdentity(
+                        `2. Menús Oficiales 2026 de Eduardo Martínez · Ezkertza Berria (${categoryMenus.length} Disponibles)`,
+                      )
                     : `2. Propuesta Gastronómica Propia de ${currentFinca?.name || 'la Finca'}`}
                 </span>
               </h3>
               <p className="font-mono text-xs text-white/50">
                 {isEduardoEzkertzaExclusive
-                  ? 'Carta gastronómica exclusiva de Eduardo Martínez (Ezkertza Berria & Otzarreta) en céntimos enteros'
+                  ? sanitizeCommercialIdentity(
+                      'Carta gastronómica exclusiva de Eduardo Martínez (Ezkertza Berria & Otzarreta) en céntimos enteros',
+                    )
                   : 'Cada finca o catering gestiona sus propios menús y precios desde su ficha interna (/admin/proveedores)'}
               </p>
             </div>
@@ -370,7 +382,9 @@ export default function FincaMenuSimulator2026({
                 </div>
                 <p className="text-white/80 font-sans leading-relaxed">
                   Los menús <em>Cantábrico, Paloma, Imperial, Ezkertza y Caserío Beko</em> son propiedad exclusiva de{' '}
-                  <strong className="text-white">Eduardo Martínez (Restaurante Ezkertza Berria &amp; Otzarreta)</strong>.
+                  <strong className="text-white">
+                    Eduardo Martínez ({sanitizeCommercialIdentity('Restaurante Ezkertza Berria & Otzarreta')})
+                  </strong>.
                   Para <strong className="text-white">{currentFinca?.name}</strong>, el responsable del espacio configura su
                   propia carta y tarifas directamente desde su panel interno o ficha homologada.
                 </p>
@@ -854,7 +868,7 @@ export default function FincaMenuSimulator2026({
               <span>•</span>
               <span>Despacho Inmediato n8n</span>
               <span>•</span>
-              <a href={`tel:${CENTRALITA_EAR_OS.replace(/\s+/g, '')}`} className="hover:text-white underline">
+              <a href={toCentralitaTelHref()} className="hover:text-white underline">
                 Centralita {CENTRALITA_EAR_OS}
               </a>
             </div>
@@ -1042,8 +1056,8 @@ export default function FincaMenuSimulator2026({
                   </div>
                   <div className="flex justify-between text-white/70">
                     <span>Centralita Directa:</span>
-                    <a href={`tel:${(orderResult.nextSteps?.coordinationPhone || CENTRALITA_EAR_OS).replace(/\s+/g, '')}`} className="text-[#ecb613] font-bold">
-                      {orderResult.nextSteps?.coordinationPhone || CENTRALITA_EAR_OS}
+                    <a href={toCentralitaTelHref()} className="text-[#ecb613] font-bold">
+                      {CENTRALITA_EAR_OS}
                     </a>
                   </div>
                   <div className="flex justify-between text-white/70 pt-2 border-t border-white/5">

@@ -18,10 +18,10 @@
  *   7. Doctrina de Contact-Gate y CTA a Centralita (+34 693 693 048).
  *
  * Directiva UNSLOP:
- *   · Fondo OLED #030305 / #050507.
+ *   · Fondo OLED #030305 / #07070a.
  *   · Acento único Oro #ecb613.
  *   · Cero emojis en interfaz: iconos SVG puros de lucide-react.
- *   · Cero w-screen (w-full overflow-x-hidden).
+ *   · Cero desbordamiento de viewport (w-full max-w-full overflow-x-hidden).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -327,17 +327,50 @@ export function ProviderUniversalCockpit({
 
   const iCalUrl = `/api/calendar/proveedor/${providerSlug}/ical`;
 
+  const dossierData: ProviderDossierData = useMemo(() => {
+    const parsedTarifa = Number(values.tarifaBaseEur || values.precioDesde);
+    return {
+      nombreComercial: businessName,
+      categoria: CATEGORY_METADATA[selectedCategory].label,
+      cifNif: values.cifNif || values.nif || 'En verificación documental',
+      provincia: values.provincia || 'Bizkaia',
+      municipioBase: values.municipio || 'Derio',
+      tarifaDesdeEur: Number.isFinite(parsedTarifa) && parsedTarifa > 0 ? parsedTarifa : DEPOSITO_STRIPE_EUR,
+      seguroResponsabilidadCivil: values.seguroRc || 'Póliza RC activa · Cobertura EAR OS',
+      potenciaAcusticaHomologadaDb: 75,
+      descripcionServicio: CATEGORY_METADATA[selectedCategory].description,
+      repertorioEquipamiento: [
+        `${fieldSet.length} campos taxonómicos verificados`,
+        'Agenda iCal RFC 5545 anti-overbooking',
+        `Depósito Price-Lock ${DEPOSITO_STRIPE_EUR.toFixed(2)} €`,
+        'Canal oficial Centralita EAR OS',
+      ],
+      contactoTelefono: CENTRALITA_EAR_OS,
+      fechaEmisionIso: new Date().toISOString(),
+      hashVerificacionSha256: `ear-os-${providerSlug}-${selectedCategory.toLowerCase()}`,
+    };
+  }, [businessName, selectedCategory, values, fieldSet.length, providerSlug]);
+
   const isVenueOrCatering =
     selectedCategory === 'FINCA_ALQUILER' ||
     selectedCategory === 'RESTAURANTE_BODA' ||
     selectedCategory === 'CATERING_BODA';
 
+  if (isDossierView) {
+    return (
+      <ProviderDossierPrintable
+        data={dossierData}
+        onBack={() => setIsDossierView(false)}
+      />
+    );
+  }
+
   return (
-    <div className="w-full overflow-x-hidden min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black">
+    <div className="w-full max-w-full overflow-x-hidden min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black">
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-32 space-y-8">
 
         {/* 1. CABECERA INSTITUCIONAL S-CLASS */}
-        <header className="rounded-3xl border border-white/10 bg-[#09090d]/90 p-6 md:p-8 backdrop-blur-xl shadow-2xl space-y-6">
+        <header className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 md:p-8 backdrop-blur-2xl shadow-2xl space-y-6 [contain:layout_paint_style]">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.2em] font-bold">
@@ -430,7 +463,7 @@ export function ProviderUniversalCockpit({
         </header>
 
         {/* 1.1 DESLIZADOR HITL (HUMAN-IN-THE-LOOP · DOCTRINA 5% ↔ 90% AGENTS.MD § 2) */}
-        <div className="rounded-2xl border border-white/10 bg-[#09090d]/80 p-4 md:p-5 backdrop-blur-md space-y-3 shadow-xl">
+        <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 p-4 md:p-5 backdrop-blur-2xl space-y-3 shadow-xl [contain:layout_paint_style]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div
@@ -520,7 +553,7 @@ export function ProviderUniversalCockpit({
         </div>
 
         {/* 2. BARRA DE NAVEGACIÓN PRINCIPAL */}
-        <nav aria-label="Secciones del Centro de Mando" className="p-1.5 bg-[#0b0c13] border border-white/10 rounded-2xl shadow-xl">
+        <nav aria-label="Secciones del Centro de Mando" className="p-1.5 bg-[#07070a]/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-xl [contain:layout_paint_style]">
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
             <button
               type="button"
@@ -603,7 +636,7 @@ export function ProviderUniversalCockpit({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
               {/* Tarjeta 1: Paridad 380 Campos */}
-              <div className="rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center justify-between">
                   <div className="p-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
                     <Layers size={18} />
@@ -621,7 +654,7 @@ export function ProviderUniversalCockpit({
               </div>
 
               {/* Tarjeta 2: Mediación Soberana & Cobro */}
-              <div className="rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center justify-between">
                   <div className="p-2 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF]">
                     <DollarSign size={18} />
@@ -639,7 +672,7 @@ export function ProviderUniversalCockpit({
               </div>
 
               {/* Tarjeta 3: Agente Autónomo & Handoff HITL */}
-              <div className="rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center justify-between">
                   <div className="p-2 rounded-xl bg-[#57d99a]/10 border border-[#57d99a]/30 text-[#57d99a]">
                     <ShieldCheck size={18} />
@@ -659,7 +692,7 @@ export function ProviderUniversalCockpit({
 
             {/* Banner de Seating Planner para Eduardo Martínez / Venues */}
             {isVenueOrCatering && (
-              <div className="rounded-3xl border border-[#ecb613]/30 bg-gradient-to-r from-[#0e0e14] to-[#141209] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-[#07070a] to-[#141209] backdrop-blur-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 [contain:layout_paint_style]">
                 <div className="space-y-2">
                   <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#ecb613] uppercase font-bold tracking-widest">
                     <UtensilsCrossed size={12} />
@@ -688,7 +721,7 @@ export function ProviderUniversalCockpit({
         {activeTab === 'campos' && (
           <div className="space-y-6">
             {/* Barra superior de control: búsqueda y guardado */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border border-white/10 bg-[#09090d]">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl [contain:layout_paint_style]">
               <div className="relative flex-1 max-w-md">
                 <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
                 <input
@@ -734,7 +767,7 @@ export function ProviderUniversalCockpit({
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
 
               {/* Columna lateral: Grupos de campos */}
-              <div className="rounded-2xl border border-white/10 bg-[#09090d] p-3 space-y-1 max-h-[70vh] overflow-y-auto">
+              <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-3 space-y-1 max-h-[70vh] overflow-y-auto [contain:layout_paint_style]">
                 <div className="px-3 py-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500 font-bold">
                   Grupos ({filteredGroups.length})
                 </div>
@@ -767,7 +800,7 @@ export function ProviderUniversalCockpit({
               </div>
 
               {/* Columna principal: Lista de campos del grupo activo */}
-              <div className="lg:col-span-3 rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+              <div className="lg:col-span-3 rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-6 max-h-[70vh] overflow-y-auto [contain:layout_paint_style]">
                 {activeGroup && (
                   <div className="border-b border-white/10 pb-4 space-y-1">
                     <h3 className="text-lg font-bold text-white font-syne uppercase">
@@ -888,7 +921,7 @@ export function ProviderUniversalCockpit({
         {activeTab === 'seating' && (
           <div className="space-y-6">
             {/* Presets para Eduardo Martínez */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border border-white/10 bg-[#09090d]">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl [contain:layout_paint_style]">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#ecb613] font-bold">
                   Presets Canónicos · Eduardo Martínez
@@ -940,7 +973,7 @@ export function ProviderUniversalCockpit({
             </div>
 
             {/* Montaje reactivo del SeatingPlanner */}
-            <div className="rounded-3xl border border-white/10 bg-[#060608] p-2 sm:p-4 overflow-hidden">
+            <div className="rounded-3xl border border-white/10 bg-[#030305] p-2 sm:p-4 overflow-hidden [contain:layout_paint_style]">
               <SeatingPlanner
                 key={`${seatingPreset.key}-${seatingPreset.pax}`}
                 initialPax={seatingPreset.pax}
@@ -961,7 +994,7 @@ export function ProviderUniversalCockpit({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
               {/* Feed iCal bidireccional */}
-              <div className="rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
                     <Calendar size={18} />
@@ -987,7 +1020,7 @@ export function ProviderUniversalCockpit({
               </div>
 
               {/* Depósito Price-Lock y Split Soberano */}
-              <div className="rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-[#57d99a]/10 border border-[#57d99a]/30 text-[#57d99a]">
                     <DollarSign size={18} />
@@ -1020,7 +1053,7 @@ export function ProviderUniversalCockpit({
             </div>
 
             {/* Política de Automatización y Handoff Humano */}
-            <div className="rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
               <h3 className="text-base font-bold text-white font-syne uppercase flex items-center gap-2">
                 <ShieldCheck size={16} className="text-[#ecb613]" />
                 Límites de Automatización Agéntica (WhatsApp & Concierge)
@@ -1073,7 +1106,7 @@ export function ProviderUniversalCockpit({
                     : { bg: 'bg-zinc-500/15 text-zinc-400 border-zinc-500/40', label: 'Sin API Pública' };
 
                 return (
-                  <div key={cap.platformId} className="rounded-2xl border border-white/10 bg-[#09090d] p-6 space-y-4 flex flex-col justify-between">
+                  <div key={cap.platformId} className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 flex flex-col justify-between [contain:layout_paint_style]">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-mono uppercase text-zinc-500 font-bold tracking-wider">

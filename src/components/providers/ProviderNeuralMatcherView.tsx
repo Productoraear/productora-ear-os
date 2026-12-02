@@ -2,9 +2,15 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { Loader2 } from 'lucide-react';
 import type { CanonicalProviderService } from './NeuralProviderTinderMatch';
 import type { CoupleCalibration } from '@/lib/matching/calibratorTypes';
 import { PROVIDER_SERVICE_CALIBRATION_DIMENSIONS } from '@/lib/matching/providerServiceCalibratorTypes';
+import {
+    maskContactInfo,
+    sanitizeCommercialIdentity,
+    toCentralitaTelHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 // Lazy loading del motor de matching 200D: se monta tras hidratar el dataset.
 const NeuralProviderTinderMatch = dynamic(
@@ -45,8 +51,19 @@ export const ProviderNeuralMatcherView: React.FC = () => {
             try {
                 const res = await fetch(CANONICAL_URL);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                if (alive) setProviders(Array.isArray(data) ? data : []);
+                const data: unknown = await res.json();
+                if (alive) {
+                    const sanitized: CanonicalProviderService[] = Array.isArray(data)
+                        ? (data as CanonicalProviderService[]).map((item) => ({
+                            ...item,
+                            name: sanitizeCommercialIdentity(item.name),
+                            description: maskContactInfo(sanitizeCommercialIdentity(item.description)),
+                            telephone: null,
+                            contactHref: toCentralitaTelHref(),
+                        }))
+                        : [];
+                    setProviders(sanitized);
+                }
             } catch (e) {
                 if (alive) setError(e instanceof Error ? e.message : 'Error de carga');
             } finally {
@@ -61,7 +78,7 @@ export const ProviderNeuralMatcherView: React.FC = () => {
     if (loading) {
         return (
             <div className="w-full py-20 text-center font-mono text-xs text-zinc-500">
-                <div className="inline-block animate-spin mr-2">⚙️</div>
+                <Loader2 className="w-4 h-4 inline-block animate-spin mr-2" aria-hidden="true" />
                 Cargando calibrador neural de proveedores B2B/B2G…
             </div>
         );

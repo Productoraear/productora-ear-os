@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { 
   PlayIcon, 
   PauseIcon, 
@@ -12,8 +12,7 @@ import {
   CheckBadgeIcon,
   ArrowUpTrayIcon,
   DocumentCheckIcon,
-  DocumentArrowDownIcon,
-  ClockIcon
+  DocumentArrowDownIcon
 } from '@heroicons/react/24/outline';
 import { UniversalCueBridge, CueSessionReport } from '@/lib/UniversalCueBridge';
 import { CueSheetGenerator, ProofOfPlayCertificate, VenueMetadata } from '@/lib/cue-sheet-generator';
@@ -82,6 +81,7 @@ export const VenueSoundtrackPlayer: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isSubscribing, setIsSubscribing] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const subscribeTimerRef = useRef<number | null>(null);
   
   // Cue Bridge State
   const [cueReport, setCueReport] = useState<CueSessionReport | null>(null);
@@ -89,8 +89,37 @@ export const VenueSoundtrackPlayer: React.FC = () => {
   const [isGeneratingCert, setIsGeneratingCert] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const pauseActiveAudio = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio && !audio.paused) {
+      audio.pause();
+    }
+    setIsPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        pauseActiveAudio();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      const audio = audioRef.current;
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+      if (subscribeTimerRef.current !== null) {
+        window.clearTimeout(subscribeTimerRef.current);
+        subscribeTimerRef.current = null;
+      }
+    };
+  }, [pauseActiveAudio]);
+
   const togglePlay = (track?: Track) => {
-    const selected = track || currentTrack;
     if (track && track.id !== currentTrack.id) {
       setCurrentTrack(track);
       setIsPlaying(true);
@@ -98,19 +127,24 @@ export const VenueSoundtrackPlayer: React.FC = () => {
         audioRef.current.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3';
         audioRef.current.volume = 1.0;
         audioRef.current.muted = false;
-        audioRef.current.play().catch(e => console.error("Audio playback error:", e));
+        audioRef.current.play().catch((e: unknown) => {
+          setIsPlaying(false);
+          console.error('Audio playback error:', e);
+        });
       }
     } else {
       if (isPlaying) {
-        audioRef.current?.pause();
-        setIsPlaying(false);
+        pauseActiveAudio();
       } else {
         if (audioRef.current) {
           audioRef.current.volume = 1.0;
           audioRef.current.muted = false;
           audioRef.current.play().then(() => {
             setIsPlaying(true);
-          }).catch(e => console.error("Audio playback error:", e));
+          }).catch((e: unknown) => {
+            setIsPlaying(false);
+            console.error('Audio playback error:', e);
+          });
         } else {
           setIsPlaying(true);
         }
@@ -120,9 +154,13 @@ export const VenueSoundtrackPlayer: React.FC = () => {
 
   const handleSubscribeStripe = () => {
     setIsSubscribing(true);
-    setTimeout(() => {
+    if (subscribeTimerRef.current !== null) {
+      window.clearTimeout(subscribeTimerRef.current);
+    }
+    subscribeTimerRef.current = window.setTimeout(() => {
       window.open('https://buy.stripe.com/test_subscription_placeholder', '_blank');
       setIsSubscribing(false);
+      subscribeTimerRef.current = null;
     }, 800);
   };
 
@@ -132,16 +170,19 @@ export const VenueSoundtrackPlayer: React.FC = () => {
 
     const reader = new FileReader();
     reader.onload = async (event) => {
-      const content = event.target?.result as string;
+      const content = typeof event.target?.result === 'string' ? event.target.result : '';
       if (content) {
         const report = UniversalCueBridge.parse(content, file.name);
         setCueReport(report);
         
         // Auto-generate Proof-of-Play Certificate
         setIsGeneratingCert(true);
-        const cert = await CueSheetGenerator.generateCertificate(report, DEFAULT_VENUE);
-        setCertificate(cert);
-        setIsGeneratingCert(false);
+        try {
+          const cert = await CueSheetGenerator.generateCertificate(report, DEFAULT_VENUE);
+          setCertificate(cert);
+        } finally {
+          setIsGeneratingCert(false);
+        }
       }
     };
     reader.readAsText(file);
@@ -247,7 +288,7 @@ export const VenueSoundtrackPlayer: React.FC = () => {
         </div>
       </div>
 
-      {/* 🎧 UNIVERSAL CUE BRIDGE MODULE (REKORDBOX, SERATO, TRAKTOR, VIRTUALDJ) */}
+      {/* UNIVERSAL CUE BRIDGE MODULE (REKORDBOX, SERATO, TRAKTOR, VIRTUALDJ) */}
       <div className="bg-gradient-to-r from-zinc-950 via-zinc-900 to-black border border-[#ecb613]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-5">
           <div>
@@ -273,10 +314,11 @@ export const VenueSoundtrackPlayer: React.FC = () => {
             />
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-5 py-3 bg-[#ecb613] hover:bg-[#d4a855] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/20 flex items-center gap-2 transition-all cursor-pointer"
+              disabled={isGeneratingCert}
+              className="px-5 py-3 bg-[#ecb613] hover:bg-[#d4a855] disabled:opacity-60 text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/20 flex items-center gap-2 transition-all cursor-pointer"
             >
               <ArrowUpTrayIcon className="w-4 h-4" />
-              Cargar Historial DJ
+              {isGeneratingCert ? 'Generando Acta SHA-256...' : 'Cargar Historial DJ'}
             </button>
           </div>
         </div>

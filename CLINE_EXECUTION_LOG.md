@@ -1,4 +1,30 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** SWARM_8_ROLES_DOMINANCIA_TOTAL_SCLASS
+- **Fecha:** 2026-12-02 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — *DIRECTIVA SUPREMA /swarm: ENJAMBRE ESPECIALIZADO DE DOMINANCIA TOTAL S-CLASS*
+- **Ejecutor:** Orquestador Supremo + 8 Subagentes Especializados (`vanguard-ui`, `spatial-canvas-v2`, `seating-planner-v2`, `b2g-lcsp`, `fleet-logistics-v2`, `contact-gate-v2`, `financial-reactor`, `qa-oracle`)
+- **estado_bloque:** VERIFICADO (8/8 Subagentes Completados · 22/22 Puertas SV-17 Exit 0 · Omega Rojo 20/20 VERDE · tsc Exit 0 · 0 `any` en Rutas Financieras · `ear-os-ssot.ts` Intacto · Árbol Git Limpio)
+- **matriz_subagentes[]:**
+  - **Subagente 1 (`vanguard-ui`):** Erradicación de `w-screen` en 6 vistas/componentes (`documentacion/page.tsx`, `estudio-diseno/page.tsx`, `SovereignCartDrawer.tsx`, `SovereignHorizonJourney.tsx`, `ProviderUniversalCockpit.tsx`, `EdwinEscaparateSClass.tsx`), tokens OLED `#030305`/`#07070a`/`#ecb613`/`border-white/10`/`backdrop-blur-2xl`, contención `[contain:layout_paint_style]`, 0 clics muertos y `audit:cls-budget` 5/5 PASS.
+  - **Subagente 2 (`spatial-canvas-v2`):** Nuevo Web Worker `src/components/sclass/acousticDispersion.worker.ts` con `OffscreenCanvas` (`transferControlToOffscreen` + fallback main-thread + `worker.terminate()`), preescucha Web Audio API con parada automática en `visibilitychange` (`AcousticSpatialSim.tsx`, `VenueSoundtrackPlayer.tsx`, `SovereignSpatialCanvas.tsx`, `AcousticAtlasSClassExperience.tsx`), 0 `any` y 0 emojis crudos.
+  - **Subagente 3 (`seating-planner-v2`):** Rango estricto `2..12` comensales en `round`/`rectangular`/`presidential` (incluidos impares `5/7/9/11` vía `computeSeatPositions`), gestión y visualización de las 9 `DIETARY_TAGS` con suplemento explícito `0,00 €`, y exportación vectorial SVG XML limpia para sala y cocina (`SeatingHeaderActions.tsx`, `SeatingPrintSheet.tsx`, `verify:seating-planner` 149 assertions PASS).
+  - **Subagente 4 (`b2g-lcsp`):** Guard fail-closed Art. 118 LCSP (`AJUSTE_PREVENTIVO_B2G_EUR = 14.250 €` < `15.000 €`), códigos CPV oficiales (`92312000-1`, `92312100-2`, `79952100-3`, `85312100-0`), memoria técnica `12 W/pax` (`< 75 dB SPL` Ley 37/2003) y retorno social VIMUME (10% Split Soberano) en `pliego-lcsp-compiler.ts`, `municipal-fast-track-engine.ts`, `VimumeB2GCompiler.tsx`, `/licitaciones/` y `/licitaciones/expediente/`.
+  - **Subagente 5 (`fleet-logistics-v2`):** Auditoría tarifaria SSOT (supremacía constitucional de `ear-os-ssot.ts`: `550 €` con `100 km`, `0,50 €/km` desde km 101, hotel `+80 €` si `> 200 km` o `>= 01:00 AM` frente a borrador legacy `1,50 €/km`/`+120 €`/`03:00 AM`) y endurecimiento Zod `.strict()` + firma SHA-256 de Waybills desde Hub Méntrida en `logistics-dispatcher.ts`, `api/fleet/waybills/generate/route.ts` y `api/fleet/waybills/[id]/route.ts`.
+  - **Subagente 6 (`contact-gate-v2`):** Creación de `src/lib/security/contact-gate-sanitizer.ts` (isomorfo 0 `any`), neutralización de fuga en vivo de `providers_canonical.json` en `NeuralProviderTinderMatch.tsx`/`ProviderNeuralMatcherView.tsx`, sanitización de HTML raspado en `proveedores/[slug]/page.tsx` y canalización 100% a Centralita `+34 693 693 048` en 22 archivos (`audit:phone` 1018 ficheros / 0 violaciones, `verify:leadgate` 34/34 PASS, `verify:catalog-isolation` 15/15 PASS).
+  - **Subagente 7 (`financial-reactor`):** Sutura de `idempotency-ledger.ts` (UUID v5 -> Stripe `{ idempotencyKey }`) en 6 entrypoints (`checkoutActions.ts`, `vipCheckoutActions.ts`, `mariachiCheckoutActions.ts`, `stripeBillingActions.ts`, `api/reservar/solista/deposit`, `api/calendar/[kind]/[slug]/deposit`), sellado eIDAS SHA-256 + UTC en `api/stripe/webhook/route.ts` para fianzas `100,00 €`, Split Soberano 80/10/10 por Mayor Resto (Hamilton) en `splitSettlementEngine.ts` (0 céntimos de deriva en 100 importes) y arnés `scripts/verify_financial_reactor_suture.ts` (18/18 PASS).
+  - **Subagente 8 (`qa-oracle`):** Auditoría de `any`, integridad SSOT SHA-256 `716493d4...` y certificación secuencial de todas las compuertas.
+- **evidence[]:**
+  - CLAIM-SW-01 :: cmd="node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-12-02T14:08Z
+  - CLAIM-SW-02 :: cmd="node scripts/audit_queue_counter_integrity.cjs" :: exit=0 :: verdict="QUEUE_COUNTERS=CONSISTENT" :: ts=2026-12-02T14:09Z
+  - CLAIM-SW-03 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_otzarreta_picaresca_fifo.ts && tests/military_golden_eval_suite.ts" :: exit=0 :: probes="6/6_PASS" :: golden="3/3_PASS" :: leaks=0 :: ts=2026-12-02T14:09Z
+  - CLAIM-SW-04 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_financial_reactor_suture.ts" :: exit=0 :: checks="18/18_PASS" :: splitDriftCents=0 :: ts=2026-12-02T14:09Z
+  - CLAIM-SW-05 :: cmd="node scripts/run_sv_protocol_15_gates.cjs" :: exit=0 :: gates="22/22_PASS" :: ts=2026-12-02T14:19Z
+  - CLAIM-SW-06 :: cmd="npm run audit:omega-rojo" :: exit=0 :: score="20/20" :: verdict="VERDE" :: ts=2026-12-02T14:19Z
+  - CLAIM-SW-07 :: cmd="npm run audit:ssot && npm run audit:phone && npm run audit:cls-budget && npm run audit:anti-titanic" :: exit=0 :: violations=0 :: ts=2026-12-02T14:15Z
+
+---
+
+# SIGMA://CLOSE/v1
 - **Task ID:** PICARESCA_ANTI_BYPASS_FIFO_CHIPS_INVULNERABLE_OTZARRETA_MAITRE
 - **Fecha:** 2026-12-02 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA S-CLASS: BLINDAJE CONTRA PICARESCA, SANITIZACIÓN ANTI-FUGAS, CHIPS DINÁMICOS FIFO Y MAÎTRE INVULNERABLE A FALTAS Y MALA FE (OTZARRETA)*

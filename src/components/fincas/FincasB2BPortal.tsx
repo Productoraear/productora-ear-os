@@ -42,6 +42,10 @@ import {
   type AutoInvoiceDraft
 } from '@/lib/b2b-billing-engine';
 import { CENTRALITA } from '@/lib/phone-constants';
+import {
+  toCentralitaTelHref,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 import FincasNationalCatalogClient from '@/app/fincas/FincasNationalCatalogClient';
 import type { B2BHomologacionResponse } from '@/app/api/b2b/homologacion/route';
 import {
@@ -392,9 +396,9 @@ export default function FincasB2BPortal() {
 
           <div className="hidden md:flex items-center gap-3">
             <a
-              href={`https://wa.me/${CENTRALITA.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                'Hola Edwin, deseo información técnica sobre el Pacto de los 100 Fundadores para mi finca.'
-              )}`}
+              href={toCentralitaWaHref(
+                'Hola Edwin, deseo información técnica sobre el Pacto de los 100 Fundadores para mi finca.',
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-mono text-white/70 hover:text-[#ecb613] flex items-center gap-1.5 transition-colors"
@@ -679,9 +683,9 @@ export default function FincasB2BPortal() {
                   </button>
 
                   <a
-                    href={`https://wa.me/${CENTRALITA.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                      `Hola Edwin, deseo solicitar la plaza de Fundador #${founderMatch.founderSlotNumber ?? 43} con cuota igualada a ${founderMatch.matchedMonthlyFeeEur.toFixed(0)} €/mes de ${previousPortal}.`
-                    )}`}
+                    href={toCentralitaWaHref(
+                      `Hola Edwin, deseo solicitar la plaza de Fundador #${founderMatch.founderSlotNumber ?? 43} con cuota igualada a ${founderMatch.matchedMonthlyFeeEur.toFixed(0)} €/mes de ${previousPortal}.`,
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
@@ -1420,8 +1424,8 @@ export default function FincasB2BPortal() {
               Roster de Artistas
             </Link>
             <span>•</span>
-            <a href="tel:+34693693048" className="text-[#ecb613]">
-              +34 693 693 048
+            <a href={toCentralitaTelHref()} className="text-[#ecb613]">
+              {CENTRALITA.display}
             </a>
           </div>
         </div>

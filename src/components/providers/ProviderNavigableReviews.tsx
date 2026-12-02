@@ -2,6 +2,10 @@
 
 import React, { useState, useMemo } from 'react';
 import { Star, ChevronLeft, ChevronRight, Filter, ShieldCheck, Quote, CheckCircle2 } from 'lucide-react';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+} from '@/lib/security/contact-gate-sanitizer';
 
 export interface ReviewItem {
   author: string;
@@ -177,7 +181,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
                 <div className="relative">
                   <Quote size={16} className="text-[#ecb613]/20 absolute -top-1 -left-1" />
                   <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light italic pl-4">
-                    "{rev.comment}"
+                    "{maskContactInfo(sanitizeCommercialIdentity(rev.comment))}"
                   </p>
                 </div>
               </div>
@@ -186,7 +190,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
                 <span className="flex items-center gap-1 text-emerald-400 font-bold">
                   <CheckCircle2 size={12} /> Boda Celebrada con Éxito
                 </span>
-                <span>{providerName}</span>
+                <span>{sanitizeCommercialIdentity(providerName)}</span>
               </div>
             </div>
           ))}

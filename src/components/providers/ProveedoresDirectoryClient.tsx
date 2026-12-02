@@ -56,6 +56,11 @@ import {
   normalizeBodasNetCategory,
 } from '@/lib/constants/spain-regions-and-categories';
 import { CENTRALITA } from '@/lib/phone-constants';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
 
 export interface ProveedoresDirectoryClientProps {
@@ -182,7 +187,7 @@ const SOVEREIGN_EDWIN_AGUDELO: ProviderItem = {
 
 const SOVEREIGN_OTZARRETA: ProviderItem = {
   id: 'v-32714',
-  name: `${OTZARRETA_ENTITY.commercialName} & Ezkertza Berria • Eduardo Martínez`,
+  name: sanitizeCommercialIdentity(`${OTZARRETA_ENTITY.commercialName} & Ezkertza Berria • Eduardo Martínez`),
   slug: OTZARRETA_ENTITY.slug,
   category: 'finca',
   province: OTZARRETA_ENTITY.provinceAlias,
@@ -502,8 +507,9 @@ function mapClientApiProviders(items: readonly ProviderItem[], selectedCategory:
 }
 
 function makeCentralitaWaLink(providerName: string, category?: string, province?: string): string {
-  const msg = `Hola Edwin, solicito asistencia VIP desde Productora EAR para coordinar con el proveedor "${providerName}" (${category || 'Servicio'} en ${province || 'España'}) y gestionar la reserva con el depósito deducible de 100 €.`;
-  return `${CENTRALITA.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const safeName = sanitizeCommercialIdentity(providerName);
+  const msg = `Hola Edwin, solicito asistencia VIP desde Productora EAR para coordinar con el proveedor "${safeName}" (${category || 'Servicio'} en ${province || 'España'}) y gestionar la reserva con el depósito deducible de 100 €.`;
+  return toCentralitaWaHref(msg);
 }
 
 function buildFilterKey(
@@ -1267,8 +1273,12 @@ export function ProveedoresDirectoryClient({
                             : 'Ficha Oficial, Menús y Reserva Directa'}
                         </p>
                         <p className="text-xs text-neutral-400 font-light mt-0.5 line-clamp-2">
-                          {activeModalProvider.description ||
-                            `${activeModalProvider.province || 'España'} · Proveedor homologado EAR OS con seguro de responsabilidad civil.`}
+                          {maskContactInfo(
+                            sanitizeCommercialIdentity(
+                              activeModalProvider.description ||
+                                `${activeModalProvider.province || 'España'} · Proveedor homologado EAR OS con seguro de responsabilidad civil.`,
+                            ),
+                          )}
                         </p>
                       </div>
                       <a
@@ -1347,9 +1357,13 @@ export function ProveedoresDirectoryClient({
                             Overview
                           </h4>
                           <p className="whitespace-pre-line text-lg font-light tracking-wide text-neutral-300">
-                            {activeModalProvider.description_full ||
-                              activeModalProvider.description ||
-                              'Este proveedor aún no ha publicado descripción en su ficha de origen. Solicita información verificada desde el directorio.'}
+                            {maskContactInfo(
+                              sanitizeCommercialIdentity(
+                                activeModalProvider.description_full ||
+                                  activeModalProvider.description ||
+                                  'Este proveedor aún no ha publicado descripción en su ficha de origen. Solicita información verificada desde el directorio.',
+                              ),
+                            )}
                           </p>
                         </div>
 
@@ -1406,10 +1420,10 @@ export function ProveedoresDirectoryClient({
                             >
                               <h5 className="text-white font-mono font-bold text-sm flex items-start gap-3">
                                 <span className="text-[#258DCD] shrink-0">Q:</span>{' '}
-                                <span className="pt-0.5">{pregunta}</span>
+                                <span className="pt-0.5">{maskContactInfo(sanitizeCommercialIdentity(pregunta))}</span>
                               </h5>
                               <p className="text-neutral-400 text-sm font-light leading-relaxed pl-6 whitespace-pre-line">
-                                {String(respuesta)}
+                                {maskContactInfo(sanitizeCommercialIdentity(String(respuesta)))}
                               </p>
                             </div>
                           ))

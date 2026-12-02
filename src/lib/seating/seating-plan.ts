@@ -40,12 +40,8 @@ export const MIN_TABLE_SEATS = 2;
 export const MAX_TABLE_SEATS = 12;
 
 /**
- * Plazas admitidas por la directiva: 2 a 12 en TODAS las tipologías.
- *
- * El mapa histórico (`MAX_SEATS_BY_SHAPE`) permitía 24 en la presidencial por
- * cálculo de perímetro, pero el CEO fijó el rango operativo en 2–12 para que el
- * operador no pueda componer una mesa que el montaje real no soporta. Gana la
- * cláusula más exigente (AMD-1): se mantiene el techo geométrico Y el rango.
+ * Plazas admitidas por la directiva: 2 a 12 en TODAS las tipologías
+ * (`round`, `rectangular`, `presidential`).
  */
 export function tableSeatRange(shape: TableShape): { readonly min: number; readonly max: number } {
   return { min: MIN_TABLE_SEATS, max: Math.min(MAX_TABLE_SEATS, MAX_SEATS_BY_SHAPE[shape]) };
@@ -124,6 +120,10 @@ export const DIETARY_TAGS: readonly DietaryTag[] = Object.freeze([
   'infantil',
   'otro',
 ]);
+
+/** Suplemento por gestión de menús especiales y alérgenos: 0 céntimos (incluido). */
+export const DIETARY_SUPPLEMENT_CENTS = 0;
+export const DIETARY_SUPPLEMENT_LABEL = '0,00 €';
 
 export interface DietaryTagInfo {
   readonly label: string;
@@ -207,11 +207,11 @@ export interface SeatingFixture {
 /** Ancho de servicio por comensal en metros (estándar de banquete). */
 export const GUEST_PITCH_M = 0.6;
 
-/** Capacidad máxima por tipología. Un aforo mayor exige dos mesas. */
+/** Capacidad máxima por tipología (2 a 12 en todas las tipologías). */
 export const MAX_SEATS_BY_SHAPE: Readonly<Record<TableShape, number>> = Object.freeze({
-  round: 12,
-  rectangular: 10,
-  presidential: 24,
+  round: MAX_TABLE_SEATS,
+  rectangular: MAX_TABLE_SEATS,
+  presidential: MAX_TABLE_SEATS,
 });
 
 /** Dimensiones nominales en metros: `width` × `height` del rectángulo del plano. */
@@ -630,6 +630,12 @@ export function addGuest(
   const name = input.name.replace(/\s+/g, ' ').trim().slice(0, MAX_GUEST_NAME);
   if (name.length === 0 || plan.guests.length >= MAX_GUESTS) return plan;
   if (plan.guests.some((guest) => guest.name.toLowerCase() === name.toLowerCase())) return plan;
+  const sanitizedDietary =
+    input.dietary !== undefined
+      ? Array.from(new Set(input.dietary.filter((tag) => isDietaryTag(tag))))
+      : undefined;
+  const sanitizedNotes =
+    input.dietaryNotes !== undefined ? input.dietaryNotes.replace(/\s+/g, ' ').trim().slice(0, 120) : undefined;
   const next: SeatingGuest = {
     id: nextGuestId(plan),
     name,
@@ -637,8 +643,8 @@ export function addGuest(
     rsvp: input.rsvp ?? 'pending',
     tableId: null,
     seatIndex: null,
-    ...(input.dietary ? { dietary: input.dietary } : {}),
-    ...(input.dietaryNotes ? { dietaryNotes: input.dietaryNotes } : {}),
+    ...(sanitizedDietary !== undefined && sanitizedDietary.length > 0 ? { dietary: sanitizedDietary } : {}),
+    ...(sanitizedNotes !== undefined && sanitizedNotes.length > 0 ? { dietaryNotes: sanitizedNotes } : {}),
   };
   return { ...plan, guests: [...plan.guests, next] };
 }
@@ -664,14 +670,21 @@ export function updateGuest(
   if (guest === undefined) return plan;
   const tag = patch.tag ?? guest.tag;
   const rsvp = patch.rsvp ?? guest.rsvp;
-  const dietary = patch.dietary !== undefined ? patch.dietary : guest.dietary;
-  const dietaryNotes = patch.dietaryNotes !== undefined ? patch.dietaryNotes : guest.dietaryNotes;
-  if (
-    tag === guest.tag &&
-    rsvp === guest.rsvp &&
-    dietary === guest.dietary &&
-    dietaryNotes === guest.dietaryNotes
-  ) {
+  const dietary =
+    patch.dietary !== undefined
+      ? Array.from(new Set(patch.dietary.filter((item) => isDietaryTag(item))))
+      : guest.dietary;
+  const dietaryNotes =
+    patch.dietaryNotes !== undefined
+      ? patch.dietaryNotes.replace(/\s+/g, ' ').trim().slice(0, 120)
+      : guest.dietaryNotes;
+  const sameDietary =
+    dietary === guest.dietary ||
+    (dietary !== undefined &&
+      guest.dietary !== undefined &&
+      dietary.length === guest.dietary.length &&
+      dietary.every((item, index) => item === guest.dietary?.[index]));
+  if (tag === guest.tag && rsvp === guest.rsvp && sameDietary && dietaryNotes === guest.dietaryNotes) {
     return plan;
   }
   return {
@@ -682,8 +695,10 @@ export function updateGuest(
             ...candidate,
             tag,
             rsvp,
-            ...(dietary !== undefined ? { dietary } : {}),
-            ...(dietaryNotes !== undefined ? { dietaryNotes } : {}),
+            ...(dietary !== undefined && dietary.length > 0 ? { dietary } : { dietary: undefined }),
+            ...(dietaryNotes !== undefined && dietaryNotes.length > 0
+              ? { dietaryNotes }
+              : { dietaryNotes: undefined }),
           }
         : candidate,
     ),
@@ -891,6 +906,60 @@ export function tallyDietaryByTable(plan: SeatingPlan): Record<string, Record<Di
     }
   }
   return byTable;
+}
+
+export interface SeatPoint {
+  readonly cx: number;
+  readonly cy: number;
+}
+
+/**
+ * Posición determinista de cada asiento alrededor de una mesa (sin rotación).
+ *
+ * Cubre estrictamente de 2 a 12 comensales en TODAS las tipologías (`round`,
+ * `rectangular`, `presidential`), incluidos los conteos impares 5, 7, 9 y 11:
+ *   · Redonda: reparto angular uniforme empezando arriba (−90°).
+ *   · Rectangular / Presidencial: `perSide = max(1, ceil((seats - 2) / 2))` en
+ *     los dos lados largos + 1 o 2 cabeceras según el resto (`0`, `1` o `2`).
+ */
+export function computeSeatPositions(
+  shape: TableShape,
+  seats: number,
+  width: number,
+  height: number,
+  seatGap = 11,
+): readonly SeatPoint[] {
+  const clamped = Math.max(0, Math.trunc(seats));
+  if (clamped <= 0) return [];
+  const halfW = width / 2;
+  const halfH = height / 2;
+
+  if (shape === 'round') {
+    const radius = halfW + seatGap;
+    return Array.from({ length: clamped }, (_unused, index) => {
+      // −90° = arriba; el reparto avanza en sentido horario.
+      const angle = (index / clamped) * Math.PI * 2 - Math.PI / 2;
+      return {
+        cx: round2(halfW + Math.cos(angle) * radius),
+        cy: round2(halfH + Math.sin(angle) * radius),
+      };
+    });
+  }
+
+  // Rectangular y presidencial: sillas por los dos lados largos + cabeceras.
+  const perSide = Math.max(1, Math.ceil((clamped - 2) / 2));
+  const remaining = clamped - perSide * 2;
+  const hasHead = remaining >= 1;
+  const hasFoot = remaining >= 2;
+  const points: SeatPoint[] = [];
+  for (let index = 0; index < perSide; index += 1) {
+    const x = round2(((index + 0.5) / perSide) * width);
+    points.push({ cx: x, cy: round2(-seatGap) });
+    points.push({ cx: x, cy: round2(height + seatGap) });
+  }
+  if (hasHead) points.push({ cx: round2(-seatGap), cy: round2(halfH) });
+  if (hasFoot) points.push({ cx: round2(width + seatGap), cy: round2(halfH) });
+  return points.slice(0, clamped);
 }
 
 function round2(value: number): number {

@@ -4,16 +4,19 @@ import { z } from "zod";
 import { headers } from "next/headers";
 import { isRateLimited } from "@/lib/security/shield";
 import { logger } from "@/lib/logger";
-import { createCheckoutSession } from "@/lib/payments";
+import { getStripe } from "@/lib/payments";
 import {
     calculateMariachiQuote,
     MARIACHI_FORMATS,
     MariachiFormatId,
 } from "@/lib/mariachi/mariachiDispatchCore";
+import { DEPOSITO_STRIPE_EUR } from "@/lib/constants/ear-os-ssot";
 import {
-    DEPOSITO_STRIPE_EUR,
-    SPLIT_SOBERANO as SSOT_SPLIT_RATIOS,
-} from "@/lib/constants/ear-os-ssot";
+    IdempotencyLedger,
+    InMemoryIdempotencyStore,
+    deriveIdempotencyUuidV5,
+    type IdempotencyRequest,
+} from "@/lib/kernel/idempotency-ledger";
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
@@ -30,24 +33,40 @@ import {
 
 const DEPOSIT_LOCK_WINDOW_MS = 86_400_000; // 24 h
 
-const DepositSchema = z.object({
-    formatId: z.enum(["solista", "cuarteto", "gala", "monumental"]),
-    destinationLat: z.number().finite(),
-    destinationLng: z.number().finite(),
-    destinationName: z.string().min(1).max(200),
-    endHour: z.number().int().min(0).max(6).default(2),
-    overrideHubId: z.string().optional(),
-    repertoireSongs: z.number().int().min(0).max(40).default(0),
-    clientHash: z
-        .string()
-        .regex(/^[a-f0-9]{64}$/, "El hash Price-Lock debe ser un SHA-256 válido"),
-    issuedAt: z.number().int().positive(),
-});
+const DepositSchema = z
+    .object({
+        formatId: z.enum(["solista", "cuarteto", "gala", "monumental"]),
+        destinationLat: z.number().finite(),
+        destinationLng: z.number().finite(),
+        destinationName: z.string().min(1).max(200),
+        endHour: z.number().int().min(0).max(6).default(2),
+        overrideHubId: z.string().optional(),
+        repertoireSongs: z.number().int().min(0).max(40).default(0),
+        clientHash: z
+            .string()
+            .regex(/^[a-f0-9]{64}$/, "El hash Price-Lock debe ser un SHA-256 válido"),
+        issuedAt: z.number().int().positive(),
+    })
+    .strict();
 
-const AuthorProductSchema = z.object({
-    productId: z.enum(["cancion_estudio_180", "video_dedicatoria_120"]),
-    amount: z.number().positive().int(),
-});
+const AuthorProductSchema = z
+    .object({
+        productId: z.enum(["cancion_estudio_180", "video_dedicatoria_120"]),
+        amount: z.number().positive().int(),
+    })
+    .strict();
+
+interface CreatedStripeSession {
+    readonly id: string;
+    readonly url: string;
+}
+
+const mariachiDepositLedger = new IdempotencyLedger<CreatedStripeSession>(
+    new InMemoryIdempotencyStore<CreatedStripeSession>(),
+);
+const mariachiAuthorLedger = new IdempotencyLedger<CreatedStripeSession>(
+    new InMemoryIdempotencyStore<CreatedStripeSession>(),
+);
 
 export type MariachiDepositResult =
     | {
@@ -134,33 +153,97 @@ export async function checkoutMariachiDeposit(
         return { ok: false, error: "SPLIT_INVARIANT_VIOLATION: El desglose 80/10/10 no cuadra." };
     }
 
-    try {
-        const session = await createCheckoutSession({
-            amount: quote.depositRequired, // 100 € (SSOT)
-            concept: `Price-Lock Mariachi EAR OS — ${showcaseFormat.name} (${destinationName})`,
-            metadata: {
-                type: "RESERVA_MARIACHI",
-                artistName: "Edwin Agudelo (Mariachi Imperial)",
-                formatId,
-                formatName: showcaseFormat.name,
-                members: String(showcaseFormat.members),
-                destination: destinationName,
-                distanceKm: String(Math.round(quote.distanceKm)),
-                totalGrossPrice: String(quote.totalGrossPrice),
-                subtotal: String(quote.subtotal),
-                depositAmount: String(quote.depositRequired),
-                repertoireSongs: String(repertoireSongs),
-                priceLockHash: quote.priceLockHash,
-                artistSplit: String(split.artist80),
-                earOsSplit: String(split.earOs10),
-                vimumeSplit: String(split.vimume10),
-            },
-        });
+    const depositCents = Math.round(DEPOSITO_STRIPE_EUR * 100);
+    if (Math.round(quote.depositRequired * 100) !== depositCents) {
+        logger.error({ event: "MARIACHI_DEPOSIT_SSOT_MISMATCH", ip, formatId });
+        return { ok: false, error: "SSOT_VIOLATION: El depósito calculado diverge del canónico (100,00 €)." };
+    }
 
+    const idempotencyRequest: IdempotencyRequest = {
+        domain: "STRIPE_CHARGE",
+        entityId: `mariachi:${formatId}`,
+        operation: `deposit_${quote.priceLockHash.slice(0, 32)}`,
+        eventDateIso: new Date(issuedAt).toISOString().slice(0, 10),
+        amountCents: depositCents,
+        currency: "EUR",
+        metadata: {
+            priceLockHash: quote.priceLockHash,
+            repertoireSongs,
+            totalGrossCents: Math.round(quote.totalGrossPrice * 100),
+        },
+    };
+    const expectedUuidV5 = deriveIdempotencyUuidV5(idempotencyRequest);
+
+    try {
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://productoraear.com";
+        const outcome = await mariachiDepositLedger.executeOnce(
+            idempotencyRequest,
+            async (stripeIdempotencyKey: string): Promise<CreatedStripeSession> => {
+                const client = getStripe();
+                const created = await client.checkout.sessions.create(
+                    {
+                        payment_method_types: ["card"],
+                        mode: "payment",
+                        line_items: [
+                            {
+                                price_data: {
+                                    currency: "eur",
+                                    product_data: {
+                                        name: `Price-Lock Mariachi EAR OS — ${showcaseFormat.name} (${destinationName})`,
+                                    },
+                                    unit_amount: depositCents,
+                                },
+                                quantity: 1,
+                            },
+                        ],
+                        metadata: {
+                            type: "RESERVA_MARIACHI",
+                            artistName: "Edwin Agudelo (Mariachi Imperial)",
+                            formatId,
+                            formatName: showcaseFormat.name,
+                            members: String(showcaseFormat.members),
+                            destination: destinationName,
+                            distanceKm: String(Math.round(quote.distanceKm)),
+                            totalGrossPrice: String(quote.totalGrossPrice),
+                            subtotal: String(quote.subtotal),
+                            depositAmount: String(quote.depositRequired),
+                            repertoireSongs: String(repertoireSongs),
+                            priceLockHash: quote.priceLockHash,
+                            artistSplit: String(split.artist80),
+                            earOsSplit: String(split.earOs10),
+                            vimumeSplit: String(split.vimume10),
+                            idempotencyKey: stripeIdempotencyKey,
+                        },
+                        success_url: `${baseUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
+                        cancel_url: `${baseUrl}/dashboard`,
+                    },
+                    { idempotencyKey: stripeIdempotencyKey },
+                );
+
+                if (!created.url) {
+                    throw new Error("No se pudo generar la URL de Stripe");
+                }
+
+                return { id: created.id, url: created.url };
+            },
+        );
+
+        if (outcome.outcome === "CONFLICT_PAYLOAD_MISMATCH") {
+            logger.error({ event: "MARIACHI_IDEMPOTENCY_CONFLICT", idempotencyKey: expectedUuidV5, ip });
+            return { ok: false, error: "CONFLICT_PAYLOAD_MISMATCH: Conflicto de integridad en clave de idempotencia." };
+        }
+        if (outcome.outcome === "IN_FLIGHT_LOCKED") {
+            return { ok: false, error: "IN_FLIGHT_LOCKED: Ya hay una reserva idéntica en proceso." };
+        }
+
+        const session = outcome.result;
         logger.info({
-            event: "MARIACHI_CHECKOUT_SESSION_CREATED",
+            event: outcome.outcome === "REPLAYED_DUPLICATE"
+                ? "MARIACHI_CHECKOUT_SESSION_REPLAYED"
+                : "MARIACHI_CHECKOUT_SESSION_CREATED",
             sessionId: session.id,
             priceLockHash: quote.priceLockHash,
+            idempotencyKey: outcome.idempotencyKey,
             ip,
         });
 
@@ -206,25 +289,81 @@ export async function checkoutMariachiAuthorProduct(
     } as const;
 
     const productName = productNames[productId];
+    const amountCents = amount * 100;
+    const idempotencyRequest: IdempotencyRequest = {
+        domain: "STRIPE_CHARGE",
+        entityId: `mariachi-author:${productId}`,
+        operation: `author_product_${productId}`,
+        eventDateIso: new Date().toISOString().slice(0, 10),
+        amountCents,
+        currency: "EUR",
+        metadata: {
+            productId,
+        },
+    };
+    const expectedUuidV5 = deriveIdempotencyUuidV5(idempotencyRequest);
 
     try {
-        const session = await createCheckoutSession({
-            amount,
-            concept: productName,
-            metadata: {
-                type: "PRODUCTO_AUTOR_MARIACHI",
-                productId,
-                productName,
-                artistName: "Edwin Agudelo (Mariachi Imperial)",
-                amount: String(amount),
-                currency: "eur",
-            },
-        });
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://productoraear.com";
+        const outcome = await mariachiAuthorLedger.executeOnce(
+            idempotencyRequest,
+            async (stripeIdempotencyKey: string): Promise<CreatedStripeSession> => {
+                const client = getStripe();
+                const created = await client.checkout.sessions.create(
+                    {
+                        payment_method_types: ["card"],
+                        mode: "payment",
+                        line_items: [
+                            {
+                                price_data: {
+                                    currency: "eur",
+                                    product_data: {
+                                        name: productName,
+                                    },
+                                    unit_amount: amountCents,
+                                },
+                                quantity: 1,
+                            },
+                        ],
+                        metadata: {
+                            type: "PRODUCTO_AUTOR_MARIACHI",
+                            productId,
+                            productName,
+                            artistName: "Edwin Agudelo (Mariachi Imperial)",
+                            amount: String(amount),
+                            currency: "eur",
+                            idempotencyKey: stripeIdempotencyKey,
+                        },
+                        success_url: `${baseUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
+                        cancel_url: `${baseUrl}/dashboard`,
+                    },
+                    { idempotencyKey: stripeIdempotencyKey },
+                );
 
+                if (!created.url) {
+                    throw new Error("No se pudo generar la URL de Stripe");
+                }
+
+                return { id: created.id, url: created.url };
+            },
+        );
+
+        if (outcome.outcome === "CONFLICT_PAYLOAD_MISMATCH") {
+            logger.error({ event: "MARIACHI_AUTHOR_IDEMPOTENCY_CONFLICT", idempotencyKey: expectedUuidV5, ip });
+            return { ok: false, error: "CONFLICT_PAYLOAD_MISMATCH: Importe distinto para la misma clave de producto." };
+        }
+        if (outcome.outcome === "IN_FLIGHT_LOCKED") {
+            return { ok: false, error: "IN_FLIGHT_LOCKED: Pago del producto de autor ya en curso." };
+        }
+
+        const session = outcome.result;
         logger.info({
-            event: "MARIACHI_AUTHOR_PRODUCT_SESSION_CREATED",
+            event: outcome.outcome === "REPLAYED_DUPLICATE"
+                ? "MARIACHI_AUTHOR_PRODUCT_SESSION_REPLAYED"
+                : "MARIACHI_AUTHOR_PRODUCT_SESSION_CREATED",
             sessionId: session.id,
             productId,
+            idempotencyKey: outcome.idempotencyKey,
         });
 
         return { ok: true, url: session.url, sessionId: session.id };

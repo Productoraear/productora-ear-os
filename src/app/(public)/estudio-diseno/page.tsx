@@ -21,10 +21,12 @@ import {
   MousePointer, 
   Activity, 
   FileText, 
+  ArrowLeft,
   ArrowRight,
   RefreshCw,
   Cpu,
-  Zap
+  Zap,
+  XCircle
 } from 'lucide-react';
 import libraryData from '@/data/impecable-design-library.json';
 
@@ -63,7 +65,7 @@ export default function EstudioDisenoPage() {
   const [builderReferencia, setBuilderReferencia] = useState<string>('Instrumentación analógica Bang & Olufsen con fluidez tipo Linear');
   const [builderIntencion, setBuilderIntencion] = useState<string>('Para ayuntamientos y particulares que buscan contratación con presupuesto cerrado');
   const [builderSiempre, setBuilderSiempre] = useState<string>('Split 80/10/10, Rider 12 W/pax Bose, Price-Lock SHA-256, 100% responsive sin desbordamientos');
-  const [builderNunca, setBuilderNunca] = useState<string>('Degradados violetas de IA, w-screen 100vw, fuentes genéricas por defecto, fotos de stock crudas');
+  const [builderNunca, setBuilderNunca] = useState<string>('Degradados violetas de IA, ancho 100vw desbordante, fuentes genéricas por defecto, fotos de stock crudas');
 
   const selectedFamily = libraryData.design_families.find(f => f.id === selectedFamilyId) || libraryData.design_families[0];
 
@@ -93,13 +95,13 @@ NUNCA (FILTRO ANTI-SLOP):
     <div className="relative w-full max-w-full min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black overflow-x-hidden">
       
       {/* ── HEADER SUPERIOR CON NAVEGACIÓN Y TELEMETRÍA ── */}
-      <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-2xl border-b border-white/10 px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-[#030305]/90 backdrop-blur-2xl border-b border-white/10 px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4 [contain:layout_paint_style]">
         <div className="flex items-center gap-3">
           <Link 
             href="/" 
             className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono transition-colors"
           >
-            <span className="text-[#FF2B44] font-bold">←</span>
+            <ArrowLeft size={13} className="text-[#FF2B44]" aria-hidden="true" />
             <span>VOLVER AL NÚCLEO</span>
           </Link>
           <div className="h-4 w-px bg-white/20 hidden sm:block" />
@@ -144,7 +146,7 @@ NUNCA (FILTRO ANTI-SLOP):
         </p>
 
         {/* ── SELECTOR DE PESTAÑAS PRINCIPALES ── */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 p-1.5 max-w-2xl mx-auto bg-black/60 border border-white/15 rounded-2xl backdrop-blur-xl">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 p-1.5 max-w-2xl mx-auto bg-[#07070a]/90 border border-white/10 rounded-2xl backdrop-blur-2xl [contain:layout_paint_style]">
           <button
             type="button"
             onClick={() => setActiveTab('biblioteca')}
@@ -229,14 +231,23 @@ NUNCA (FILTRO ANTI-SLOP):
                 return (
                   <div
                     key={family.id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => {
                       setSelectedFamilyId(family.id);
                       setBuilderEstetica(`${family.name} (${family.vocabulary.slice(0, 3).join(', ')})`);
                     }}
-                    className={`p-5 rounded-3xl border transition-all duration-300 cursor-pointer flex flex-col justify-between text-left group relative overflow-hidden ${
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedFamilyId(family.id);
+                        setBuilderEstetica(`${family.name} (${family.vocabulary.slice(0, 3).join(', ')})`);
+                      }
+                    }}
+                    className={`p-5 rounded-3xl border transition-all duration-300 cursor-pointer flex flex-col justify-between text-left group relative overflow-hidden [contain:layout_paint_style] ${
                       isSelected
                         ? 'bg-white/10 border-white shadow-[0_0_30px_rgba(255,255,255,0.15)] scale-[1.02]'
-                        : 'bg-black/50 hover:bg-white/5 border-white/10 hover:border-white/20'
+                        : 'bg-[#07070a]/80 hover:bg-white/5 border-white/10 hover:border-white/20'
                     }`}
                     style={{
                       borderColor: isSelected ? family.accent_color : undefined,
@@ -274,7 +285,7 @@ NUNCA (FILTRO ANTI-SLOP):
             </div>
 
             {/* Ficha Detallada de la Familia Seleccionada */}
-            <div className="mt-8 p-6 sm:p-8 rounded-3xl bg-[#08090d] border border-white/15 shadow-2xl relative overflow-hidden">
+            <div className="mt-8 p-6 sm:p-8 rounded-3xl bg-[#07070a]/95 border border-white/10 backdrop-blur-2xl shadow-2xl relative overflow-hidden [contain:layout_paint_style]">
               <div 
                 className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-10 pointer-events-none"
                 style={{ backgroundColor: selectedFamily.accent_color }}
@@ -392,7 +403,7 @@ NUNCA (FILTRO ANTI-SLOP):
         {activeTab === 'auditor' && (
           <div className="space-y-8 animate-in fade-in duration-300">
             {/* Control Interactivo: Slop Simulado vs Impecable */}
-            <div className="p-6 rounded-3xl bg-black/70 border border-white/15 flex flex-wrap items-center justify-between gap-4">
+            <div className="p-6 rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl flex flex-wrap items-center justify-between gap-4 [contain:layout_paint_style]">
               <div>
                 <h3 className="text-lg font-black font-syne uppercase text-white flex items-center gap-2">
                   <ShieldCheck size={20} className="text-emerald-400" />
@@ -405,20 +416,24 @@ NUNCA (FILTRO ANTI-SLOP):
 
               {/* Toggle de Simulación */}
               <div className="flex items-center gap-3 bg-white/5 p-1.5 rounded-2xl border border-white/10">
-                <span className={`text-xs font-mono px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
-                  !slopSimulated ? 'bg-emerald-500 text-black font-bold' : 'text-zinc-400'
-                }`}
-                onClick={() => setSlopSimulated(false)}
+                <button
+                  type="button"
+                  onClick={() => setSlopSimulated(false)}
+                  className={`text-xs font-mono px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
+                    !slopSimulated ? 'bg-emerald-500 text-black font-bold' : 'text-zinc-400 hover:text-white'
+                  }`}
                 >
                   IMPECABLE S-CLASS
-                </span>
-                <span className={`text-xs font-mono px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
-                  slopSimulated ? 'bg-[#FF2B44] text-white font-bold' : 'text-zinc-400'
-                }`}
-                onClick={() => setSlopSimulated(true)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSlopSimulated(true)}
+                  className={`text-xs font-mono px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
+                    slopSimulated ? 'bg-[#FF2B44] text-white font-bold' : 'text-zinc-400 hover:text-white'
+                  }`}
                 >
                   AI SLOP CLICHÉ
-                </span>
+                </button>
               </div>
             </div>
 
@@ -426,21 +441,31 @@ NUNCA (FILTRO ANTI-SLOP):
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
               {/* Componente Renderizado en Vivo según estado */}
-              <div className="p-6 sm:p-8 rounded-3xl border transition-all duration-500 relative overflow-hidden"
+              <div className="p-6 sm:p-8 rounded-3xl border transition-all duration-500 relative overflow-hidden [contain:layout_paint_style]"
                 style={{
                   backgroundColor: slopSimulated ? '#1e1b4b' : '#030305',
-                  borderColor: slopSimulated ? '#a855f7' : 'rgba(255,255,255,0.15)',
+                  borderColor: slopSimulated ? '#a855f7' : 'rgba(255,255,255,0.1)',
                   backgroundImage: slopSimulated ? 'linear-gradient(135deg, #3b0764 0%, #1e1b4b 50%, #1e3a8a 100%)' : undefined
                 }}
               >
-                <div className="text-[10px] font-mono px-2.5 py-1 rounded-full uppercase tracking-wider inline-block mb-4"
+                <div className="text-[10px] font-mono px-2.5 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 mb-4"
                   style={{
                     backgroundColor: slopSimulated ? 'rgba(255,255,255,0.2)' : 'rgba(255,43,68,0.15)',
                     color: slopSimulated ? '#fff' : '#FF2B44',
                     border: slopSimulated ? '1px solid rgba(255,255,255,0.3)' : '1px solid rgba(255,43,68,0.3)'
                   }}
                 >
-                  {slopSimulated ? '⚠️ PATRÓN SLOP DETECTADO' : '✨ CERTIFICADO S-CLASS'}
+                  {slopSimulated ? (
+                    <>
+                      <AlertTriangle size={12} aria-hidden="true" />
+                      <span>PATRÓN SLOP DETECTADO</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles size={12} aria-hidden="true" />
+                      <span>CERTIFICADO S-CLASS</span>
+                    </>
+                  )}
                 </div>
 
                 {slopSimulated ? (
@@ -453,8 +478,13 @@ NUNCA (FILTRO ANTI-SLOP):
                       Nuestra plataforma de última generación te ofrece soluciones innovadoras para tus eventos. Descubre el poder de la música sin fricción.
                     </p>
                     <div className="pt-2">
-                      <button type="button" className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ecb613] to-amber-500 text-white font-medium shadow-lg hover:opacity-90">
-                        Comenzar Ahora →
+                      <button
+                        type="button"
+                        onClick={() => setSlopSimulated(false)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ecb613] to-amber-500 text-black font-bold shadow-lg hover:opacity-90 cursor-pointer"
+                      >
+                        <span>Cambiar a Estándar S-Class</span>
+                        <ArrowRight size={14} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -472,7 +502,14 @@ NUNCA (FILTRO ANTI-SLOP):
                       Split inmutable del 80% al artista. Auditoría de presión sonora &lt;75 dB SPL en residencias y Price-Lock criptográfico garantizado por 72 horas.
                     </p>
                     <div className="pt-2 flex items-center gap-3">
-                      <button type="button" className="px-4 py-2 rounded-xl bg-[#ecb613] text-black font-mono font-bold text-xs hover:bg-amber-400 transition-transform active:scale-95 shadow-[0_0_20px_rgba(236,182,19,0.3)]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBuilderIntencion('Expediente Art. 118 LCSP (< 14.250 €) para contratación municipal');
+                          setActiveTab('prompt-builder');
+                        }}
+                        className="px-4 py-2 rounded-xl bg-[#ecb613] text-black font-mono font-bold text-xs hover:bg-amber-400 transition-transform active:scale-95 shadow-[0_0_20px_rgba(236,182,19,0.3)] cursor-pointer"
+                      >
                         AUDITAR EXPEDIENTE (ART. 118 LCSP)
                       </button>
                       <span className="text-[10px] font-mono text-zinc-500">
@@ -484,7 +521,7 @@ NUNCA (FILTRO ANTI-SLOP):
               </div>
 
               {/* Diagnóstico de las 7 Dimensiones */}
-              <div className="p-6 rounded-3xl bg-[#08090d] border border-white/10 flex flex-col justify-between">
+              <div className="p-6 rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl flex flex-col justify-between [contain:layout_paint_style]">
                 <div>
                   <h4 className="text-xs font-mono font-bold uppercase text-zinc-400 tracking-wider mb-4">
                     DESGLOSE DE LAS 7 DIMENSIONES DEL SLOP
@@ -492,13 +529,14 @@ NUNCA (FILTRO ANTI-SLOP):
 
                   <div className="space-y-2">
                     {libraryData.anti_slop_checklist_7_dimensions.map((dim, idx) => (
-                      <div
+                      <button
+                        type="button"
                         key={idx}
                         onClick={() => setActiveDimension(idx)}
-                        className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                        className={`w-full text-left p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                           activeDimension === idx 
                             ? 'bg-white/10 border-white/30 shadow-md' 
-                            : 'bg-black/40 border-white/5 hover:border-white/15'
+                            : 'bg-[#030305]/80 border-white/10 hover:border-white/20'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
@@ -514,22 +552,24 @@ NUNCA (FILTRO ANTI-SLOP):
                         <span className="text-[10px] font-mono text-zinc-400">
                           {slopSimulated ? 'Falla detectada' : 'Pasa filtro'}
                         </span>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 </div>
 
                 {/* Detalle de la dimensión seleccionada */}
                 <div className="mt-4 pt-4 border-t border-white/10">
-                  <div className="p-3 rounded-xl bg-black/60 border border-white/10 text-xs font-mono">
-                    <span className="text-[10px] text-zinc-500 uppercase block mb-1">
+                  <div className="p-3 rounded-xl bg-[#030305] border border-white/10 text-xs font-mono space-y-1.5">
+                    <span className="text-[10px] text-zinc-500 uppercase block">
                       {libraryData.anti_slop_checklist_7_dimensions[activeDimension].dimension} // DIAGNÓSTICO:
                     </span>
-                    <p className="text-red-400/90 mb-1">
-                      ❌ Slop: {libraryData.anti_slop_checklist_7_dimensions[activeDimension].slop_indicator}
+                    <p className="text-red-400/90 flex items-start gap-1.5">
+                      <XCircle size={13} className="shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>Slop: {libraryData.anti_slop_checklist_7_dimensions[activeDimension].slop_indicator}</span>
                     </p>
-                    <p className="text-emerald-400/90">
-                      ✅ Estándar Impecable: {libraryData.anti_slop_checklist_7_dimensions[activeDimension].impeccable_standard}
+                    <p className="text-emerald-400/90 flex items-start gap-1.5">
+                      <CheckCircle2 size={13} className="shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>Estándar Impecable: {libraryData.anti_slop_checklist_7_dimensions[activeDimension].impeccable_standard}</span>
                     </p>
                   </div>
                 </div>
@@ -543,7 +583,7 @@ NUNCA (FILTRO ANTI-SLOP):
         {/* ═════════ TAB 3: PROMPT BUILDER DE 4 PARTES ═════════ */}
         {activeTab === 'prompt-builder' && (
           <div className="space-y-8 animate-in fade-in duration-300">
-            <div className="p-6 rounded-3xl bg-black/70 border border-white/15">
+            <div className="p-6 rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl [contain:layout_paint_style]">
               <h3 className="text-lg font-black font-syne uppercase text-white flex items-center gap-2">
                 <Terminal size={20} className="text-[#00E5FF]" />
                 GENERADOR DEL PROMPT DE 4 PARTES PARA AGENTES LOCALES
@@ -639,7 +679,7 @@ NUNCA (FILTRO ANTI-SLOP):
               </div>
 
               {/* Salida Compilada lista para Copiar */}
-              <div className="p-6 rounded-3xl bg-[#08090d] border border-white/15 flex flex-col justify-between">
+              <div className="p-6 rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl flex flex-col justify-between [contain:layout_paint_style]">
                 <div>
                   <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
                     <div className="flex items-center gap-2">
@@ -687,7 +727,7 @@ NUNCA (FILTRO ANTI-SLOP):
         {/* ═════════ TAB 4: TOOLBELT DE 23 COMANDOS ═════════ */}
         {activeTab === 'toolbelt' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="p-6 rounded-3xl bg-black/70 border border-white/15 flex flex-wrap items-center justify-between gap-4">
+            <div className="p-6 rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl flex flex-wrap items-center justify-between gap-4 [contain:layout_paint_style]">
               <div>
                 <h3 className="text-lg font-black font-syne uppercase text-white flex items-center gap-2">
                   <Sliders size={20} className="text-[#ecb613]" />
@@ -703,7 +743,7 @@ NUNCA (FILTRO ANTI-SLOP):
               {libraryData.toolbelt_commands.map((t, idx) => (
                 <div 
                   key={idx}
-                  className="p-4 rounded-2xl bg-black/60 border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
+                  className="p-4 rounded-2xl bg-[#07070a]/80 border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between [contain:layout_paint_style]"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">

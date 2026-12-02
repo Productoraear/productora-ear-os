@@ -3,6 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { ShieldCheck, KeyRound, CheckCircle2, Sparkles, TrendingUp, DollarSign, MessageCircle } from 'lucide-react';
+import {
+  sanitizeCommercialIdentity,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 // Lazy loading del modal de reclamación 2FA (pesado, solo se monta bajo demanda).
 const ClaimProviderModal = dynamic(
@@ -99,14 +103,11 @@ export const ClaimProfileTrigger: React.FC<ClaimProfileTriggerProps> = ({ provid
     setIsModalOpen(true);
   };
 
-  const cleanProviderName = (provider.name || '')
-    .replace(/Restáaurante/gi, 'Restaurante')
-    .replace(/Restáurante/gi, 'Restaurante');
+  const cleanProviderName = sanitizeCommercialIdentity(provider.name);
 
-  const whatsappDirectMsg = encodeURIComponent(
-    `Hola, soy el titular de ${cleanProviderName} (${provider.province || 'España'}). He visto mi ficha pública en EAR OS y quiero reclamar mi perfil oficial con el Split 80/10/10 [Ref: VAR-${variant}].`
+  const whatsappDirectUrl = toCentralitaWaHref(
+    `Hola, soy el titular de ${cleanProviderName} (${provider.province || 'España'}). He visto mi ficha pública en EAR OS y quiero reclamar mi perfil oficial con el Split 80/10/10 [Ref: VAR-${variant}].`,
   );
-  const whatsappDirectUrl = `https://wa.me/34693693048?text=${whatsappDirectMsg}`;
 
   return (
     <>

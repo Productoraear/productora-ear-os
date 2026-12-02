@@ -3,6 +3,10 @@
 import React from 'react';
 import { ShieldCheck, Sparkles, CheckCircle2, ArrowRight, Lock, Award, TrendingUp, HeartHandshake, Target, Zap, Volume2, ShieldAlert, AwardIcon } from 'lucide-react';
 import { ClaimProfileTrigger } from './ClaimProfileTrigger';
+import {
+  sanitizeCommercialIdentity,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 interface VendorClaimProposalCardProps {
   provider: {
@@ -16,15 +20,12 @@ interface VendorClaimProposalCardProps {
 }
 
 export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = ({ provider }) => {
-  const cleanName = (provider.name || '')
-    .replace(/Restáaurante/gi, 'Restaurante')
-    .replace(/Restáurante/gi, 'Restaurante');
+  const cleanName = sanitizeCommercialIdentity(provider.name);
 
-  const whatsappText = encodeURIComponent(
-    `¡Hola Concierge de Productora EAR! Soy Eduardo / Dirección de ${cleanName}. ` +
-    `Deseo activar la propuesta executive con las 6 garantías de aceleración en ${provider.province} y solicitar el Dossier 2026.`
+  const whatsappUrl = toCentralitaWaHref(
+    `Hola Concierge de Productora EAR, soy la dirección de ${cleanName}. ` +
+    `Deseo activar la propuesta executive con las 6 garantías de aceleración en ${provider.province} y solicitar el Dossier 2026.`,
   );
-  const whatsappUrl = `https://wa.me/34693693048?text=${whatsappText}`;
 
   const PROMISES = [
     {
@@ -104,7 +105,7 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
       <div className="space-y-5 relative z-10 pt-2">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-[#ecb613] font-bold flex items-center gap-2">
-            <Target size={16} /> Las 6 Promesas Garantizadas para Restaurante Ezkertza Berria
+            <Target size={16} /> Las 6 Promesas Garantizadas para {cleanName}
           </h4>
           <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-500/30 px-3 py-1 rounded-full">
             100% Garantizadas por Contrato

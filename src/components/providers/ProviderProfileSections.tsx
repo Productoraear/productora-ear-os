@@ -3,6 +3,10 @@ import {
   loadPublicProviderProfile,
   type PublicProfileSection,
 } from '@/lib/providers/provider-profile-store';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+} from '@/lib/security/contact-gate-sanitizer';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
@@ -52,13 +56,13 @@ function SectionField({
           {items.map((item, index) => (
             <li key={`${label}-${index}`} className="text-xs sm:text-sm text-zinc-300 font-light flex gap-2">
               <span aria-hidden="true" className="text-[#ecb613]/70 shrink-0">▸</span>
-              <span className="whitespace-pre-line">{item}</span>
+              <span className="whitespace-pre-line">{maskContactInfo(sanitizeCommercialIdentity(item))}</span>
             </li>
           ))}
         </ul>
       ) : (
         <p className="mt-1.5 text-xs sm:text-sm text-zinc-300 leading-relaxed font-light whitespace-pre-line">
-          {value}
+          {maskContactInfo(sanitizeCommercialIdentity(value))}
         </p>
       )}
     </div>
@@ -100,11 +104,11 @@ export async function ProviderProfileSections({
                   className="group p-4 rounded-2xl bg-[#09090e] border border-white/10 hover:border-[#ecb613]/40 transition-all duration-300"
                 >
                   <summary className="cursor-pointer list-none text-sm font-bold text-white font-syne flex items-start justify-between gap-3">
-                    <span>{pair.question}</span>
+                    <span>{maskContactInfo(sanitizeCommercialIdentity(pair.question))}</span>
                     <span aria-hidden="true" className="text-[#ecb613] text-xs mt-0.5 shrink-0 transition-transform duration-300 group-open:rotate-45">+</span>
                   </summary>
                   <p className="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed font-light whitespace-pre-line">
-                    {pair.answer}
+                    {maskContactInfo(sanitizeCommercialIdentity(pair.answer))}
                   </p>
                 </details>
               ))}

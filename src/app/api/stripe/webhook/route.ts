@@ -28,6 +28,14 @@ import {
   getB2bOrder,
   recordB2bEscrowPayment,
 } from '@/lib/booking/b2b-orchestration';
+import { LIMITE_SPL_DB, UNIVERSAL_VERTICALS, type UniversalVertical } from '@/lib/constants/ear-os-ssot';
+import { allocateSovereignSplitCents } from '@/lib/finance/splitSettlementEngine';
+import {
+  createEidasAuditEntry,
+  verifyEidasAuditEntry,
+  type EidasAuditEntry,
+  type EidasContractTerms,
+} from '@/lib/security/eidas-audit-trail';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -46,6 +54,88 @@ interface ServiceLine {
  */
 function demandCountLabel(count: number): string {
   return count === 1 ? '1 prioridad' : `${count} prioridades`;
+}
+
+function normalizeEidasVertical(raw: string | undefined): UniversalVertical {
+  const candidate = raw?.trim().toLowerCase() ?? '';
+  if ((UNIVERSAL_VERTICALS as readonly string[]).includes(candidate)) {
+    return candidate as UniversalVertical;
+  }
+  return 'bodas';
+}
+
+function normalizeEidasCurrency(raw: string | null | undefined): 'EUR' | 'USD' | 'MXN' | 'COP' {
+  const upper = raw?.trim().toUpperCase();
+  if (upper === 'USD' || upper === 'MXN' || upper === 'COP') {
+    return upper;
+  }
+  return 'EUR';
+}
+
+function normalizeProviderSlugForEidas(raw: string | undefined): string {
+  const candidate = (raw ?? '').trim().toLowerCase().slice(0, 128);
+  return candidate.length >= 2 ? candidate : 'edwin-agudelo';
+}
+
+function sealDepositWithEidasAudit(params: {
+  readonly sessionId: string;
+  readonly metadata: Record<string, string>;
+  readonly signerIdentifier: string;
+  readonly clientIpOrUserAgent: string;
+  readonly totalCents: number;
+  readonly depositCents: number;
+  readonly currency: 'EUR' | 'USD' | 'MXN' | 'COP';
+  readonly splitCents: {
+    readonly artistaCents: number;
+    readonly earOsCents: number;
+    readonly vimumeCents: number;
+  };
+  readonly sealSecret: string;
+}): EidasAuditEntry {
+  const contractId = (params.metadata.orderId || params.metadata.b2bOrderId || params.sessionId).slice(0, 128);
+  const eventDateIso = (
+    params.metadata.eventDate ||
+    params.metadata.fecha ||
+    new Date().toISOString().slice(0, 10)
+  ).slice(0, 40);
+  const providerSlug = normalizeProviderSlugForEidas(
+    params.metadata.entitySlug || params.metadata.artistProfileId || params.metadata.providerId,
+  );
+  const vertical = normalizeEidasVertical(params.metadata.vertical);
+  const quoteHash = params.metadata.quoteHash || params.metadata.priceLockHash || 'DIRECT_DEPOSIT';
+
+  const terms: EidasContractTerms = {
+    contractId: contractId.length >= 3 ? contractId : `ear-${params.sessionId}`.slice(0, 128),
+    vertical,
+    providerSlug,
+    eventDateIso: eventDateIso.length >= 4 ? eventDateIso : new Date().toISOString().slice(0, 10),
+    totalCents: params.totalCents,
+    depositCents: params.depositCents,
+    currency: params.currency,
+    splitCents: {
+      artistaCents: params.splitCents.artistaCents,
+      earOsCents: params.splitCents.earOsCents,
+      vimumeCents: params.splitCents.vimumeCents,
+    },
+    acousticMaxSplDb: LIMITE_SPL_DB,
+    termsVersion: 'EAR-OS-SSOT-v14.1',
+    termsText: `Confirmación de fianza EAR OS Price-Lock SHA-256 · Sesión ${params.sessionId} · Quote ${quoteHash} · Depósito ${params.depositCents} cts · Total ${params.totalCents} cts · Split 80/10/10.`,
+  };
+
+  const entry = createEidasAuditEntry({
+    terms,
+    signerIdentifier: params.signerIdentifier,
+    clientIpOrUserAgent: params.clientIpOrUserAgent,
+    signatureLevel: 'AdES',
+    sealSecret: params.sealSecret,
+  });
+
+  const verification = verifyEidasAuditEntry(entry, terms, params.sealSecret);
+  if (!verification.valid) {
+    throw new Error(`EIDAS_SELF_VERIFICATION_FAILED: ${verification.reasons.join(' | ')}`);
+  }
+
+  return entry;
 }
 
 // 🔒 FAIL-CLOSED STRIPE (BLINDAJE SESSION_SECRET P0) — PEREZOSO.
@@ -178,13 +268,42 @@ export async function POST(req: NextRequest) {
         const quoteHash = metadata.quoteHash || 'DIRECT_DEPOSIT';
         const parsedTotalShow = metadata.totalEstimado ? Number(metadata.totalEstimado) : 0;
         const splitBase = Number.isFinite(parsedTotalShow) && parsedTotalShow > 0 ? parsedTotalShow : amountTotal;
-        const splitBaseCents = Math.round(splitBase * 100);
-        const providerCents = Math.round(splitBaseCents * LEDGER_SSOT.SPLIT_ARTIST_PCT);
-        const platformCents = Math.round(splitBaseCents * LEDGER_SSOT.SPLIT_EAR_PCT);
-        const reserveCents = splitBaseCents - providerCents - platformCents;
+        const splitBaseCents = Math.max(1, Math.round(splitBase * 100));
+        const hamiltonSplit = allocateSovereignSplitCents(splitBaseCents);
+        const providerCents = hamiltonSplit.artistaCents;
+        const platformCents = hamiltonSplit.earOsCents;
+        const reserveCents = hamiltonSplit.vimumeCents;
         const providerAmount = providerCents / 100;
         const platformFee = platformCents / 100;
         const reserveFund = reserveCents / 100;
+
+        let eidasAuditEntry: EidasAuditEntry | null = null;
+        try {
+          const clientContext =
+            req.headers.get('user-agent') || req.headers.get('x-forwarded-for') || 'stripe-webhook-v1';
+          eidasAuditEntry = sealDepositWithEidasAudit({
+            sessionId: session.id,
+            metadata,
+            signerIdentifier: clientEmail,
+            clientIpOrUserAgent: clientContext,
+            totalCents: splitBaseCents,
+            depositCents: Math.max(0, Math.round(amountCents)),
+            currency: normalizeEidasCurrency(session.currency),
+            splitCents: {
+              artistaCents: providerCents,
+              earOsCents: platformCents,
+              vimumeCents: reserveCents,
+            },
+            sealSecret: webhookSecret,
+          });
+          // INV-14: cero PII cruda en logs — solo identificadores y hashes SHA-256 seudonimizados.
+          console.log(
+            `🛡️ [eIDAS SEAL VERIFIED] entryId=${eidasAuditEntry.entryId} | termsSha256=${eidasAuditEntry.termsSha256.slice(0, 16)} | chain=${eidasAuditEntry.evidenceChainHash.slice(0, 16)} | utc=${eidasAuditEntry.timestampUtc} | depositCents=${amountCents}`,
+          );
+        } catch (eidasError: unknown) {
+          const eidasMessage = eidasError instanceof Error ? eidasError.message : String(eidasError);
+          console.error(`❌ [eIDAS SEAL ERROR] sessionId=${session.id} | reason=${eidasMessage}`);
+        }
 
         let vimumeCertificate = null;
         if (metadata.affiliateCode) {
@@ -198,18 +317,22 @@ export async function POST(req: NextRequest) {
         }
 
         if (process.env.POSTGRES_PRISMA_URL) {
+          const ledgerNotes = JSON.stringify({
+            split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
+            splitCents: hamiltonSplit,
+            depositCollected: amountTotal,
+            depositCents: amountCents,
+            metadata,
+            customerEmail: clientEmail,
+            vimumeCertificate,
+            eidasAuditEntry,
+          });
           const ledgerWrite = prisma.commissionLedger.upsert({
             where: { reference: session.id },
             update: {
               status: 'PAID',
               amount: splitBase,
-              notes: JSON.stringify({
-                split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
-                depositCollected: amountTotal,
-                metadata,
-                customerEmail: clientEmail,
-                vimumeCertificate
-              })
+              notes: ledgerNotes,
             },
             create: {
               amount: splitBase,
@@ -218,13 +341,7 @@ export async function POST(req: NextRequest) {
               reference: session.id,
               sourceEvent: `STRIPE_CHECKOUT_PRICE_LOCK_${quoteHash}`,
               description: `Depósito de Reserva EAR OS (Price-Lock) - Quote ${quoteHash}`,
-              notes: JSON.stringify({
-                split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
-                depositCollected: amountTotal,
-                metadata,
-                customerEmail: clientEmail,
-                vimumeCertificate
-              })
+              notes: ledgerNotes,
             }
           }).then(() => console.log(`📜 [LEDGER COMMITTED] Entrada 80/10/10 idempotente para ${session.id}`))
             .catch(err => console.warn('⚠️ [LEDGER DB NOTICE] Registro en fallback resiliente:', err.message));

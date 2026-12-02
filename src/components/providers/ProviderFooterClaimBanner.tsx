@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Sparkles, ShieldCheck, ArrowRight, KeyRound } from 'lucide-react';
 import { VendorClaimProposalModal } from './VendorClaimProposalModal';
+import { sanitizeCommercialIdentity } from '@/lib/security/contact-gate-sanitizer';
 
 interface ProviderFooterClaimBannerProps {
   provider: {
@@ -18,9 +19,7 @@ interface ProviderFooterClaimBannerProps {
 export const ProviderFooterClaimBanner: React.FC<ProviderFooterClaimBannerProps> = ({ provider }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const cleanName = (provider.name || '')
-    .replace(/Restáaurante/gi, 'Restaurante')
-    .replace(/Restáurante/gi, 'Restaurante');
+  const cleanName = sanitizeCommercialIdentity(provider.name);
 
   const locationName = (provider.province || 'España').split(',')[0];
 

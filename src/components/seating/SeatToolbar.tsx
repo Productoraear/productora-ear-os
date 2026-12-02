@@ -26,7 +26,9 @@ import { Minus, Plus, RotateCcw, RotateCw, Trash2 } from 'lucide-react';
 import {
   ELEMENT_SCALE_STEP,
   MAX_ELEMENT_SCALE,
+  MAX_TABLE_SEATS,
   MIN_ELEMENT_SCALE,
+  MIN_TABLE_SEATS,
   type SeatingFixture,
   type SeatingTable,
   type TableShape,
@@ -198,7 +200,7 @@ function ScaleControls({
   );
 }
 
-/** Bloque de plazas: +/− acotado al rango del elemento (2–12). */
+/** Bloque de plazas: +/− y selector directo acotado estrictamente a 2–12 en todas las tipologías. */
 function SeatControls({
   table,
   onChangeSeats,
@@ -207,20 +209,40 @@ function SeatControls({
   readonly onChangeSeats: (id: string, delta: number) => void;
 }) {
   const range = tableSeatRange(table.shape);
+  const minSeats = Math.max(MIN_TABLE_SEATS, range.min);
+  const maxSeats = Math.min(MAX_TABLE_SEATS, range.max);
+  const seatOptions = Array.from({ length: maxSeats - minSeats + 1 }, (_unused, index) => minSeats + index);
+
   return (
-    <ControlGroup title={`Plazas · ${range.min}–${range.max}`}>
+    <ControlGroup title={`Plazas · ${minSeats}–${maxSeats}`}>
       <IconButton
         label={`Quitar una plaza a ${table.label}`}
         onClick={() => onChangeSeats(table.id, -1)}
-        disabled={table.seats <= range.min}
+        disabled={table.seats <= minSeats}
       >
         <Minus size={12} strokeWidth={1.75} />
       </IconButton>
-      <span className="w-8 text-center font-mono text-[13px] font-bold text-white">{table.seats}</span>
+      <select
+        aria-label={`Número de plazas de ${table.label} (${minSeats} a ${maxSeats})`}
+        value={table.seats}
+        onChange={(event) => {
+          const next = Number.parseInt(event.target.value, 10);
+          if (Number.isFinite(next) && next !== table.seats) {
+            onChangeSeats(table.id, next - table.seats);
+          }
+        }}
+        className="w-14 rounded-md border border-white/[0.14] bg-black/60 px-1.5 py-1 text-center font-mono text-[12px] font-bold tabular-nums text-white outline-none focus:border-[#00E5FF]"
+      >
+        {seatOptions.map((count) => (
+          <option key={count} value={count}>
+            {count}
+          </option>
+        ))}
+      </select>
       <IconButton
         label={`Añadir una plaza a ${table.label}`}
         onClick={() => onChangeSeats(table.id, 1)}
-        disabled={table.seats >= range.max}
+        disabled={table.seats >= maxSeats}
       >
         <Plus size={12} strokeWidth={1.75} />
       </IconButton>

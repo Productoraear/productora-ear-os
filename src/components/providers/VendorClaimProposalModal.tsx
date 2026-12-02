@@ -16,6 +16,10 @@ import {
   KeyRound
 } from 'lucide-react';
 import { ClaimProviderModal } from './ClaimProviderModal';
+import {
+  sanitizeCommercialIdentity,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 interface VendorClaimProposalModalProps {
   isOpen: boolean;
@@ -39,18 +43,15 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
 
   if (!isOpen || !provider) return null;
 
-  const cleanName = (provider.name || '')
-    .replace(/Restáaurante/gi, 'Restaurante')
-    .replace(/Restáurante/gi, 'Restaurante');
+  const cleanName = sanitizeCommercialIdentity(provider.name);
 
   const categoryTitle = provider.category || 'Servicios Homologados S-Class';
   const locationTitle = (provider.province || 'España').split(',')[0];
 
-  const whatsappText = encodeURIComponent(
-    `¡Hola Concierge de Productora EAR! Soy el titular / dirección de ${cleanName} (${locationTitle}). ` +
-    `Deseo acreditar mi tarifa histórica actual y activar la propuesta executive de 126 Landings con Garantía ROI.`
+  const whatsappUrl = toCentralitaWaHref(
+    `Hola Concierge de Productora EAR, soy el titular / dirección de ${cleanName} (${locationTitle}). ` +
+    `Deseo acreditar mi tarifa histórica actual y activar la propuesta executive de 126 Landings con Garantía ROI.`,
   );
-  const whatsappUrl = `https://wa.me/34693693048?text=${whatsappText}`;
 
   const PROMISES = [
     {

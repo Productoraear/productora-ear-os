@@ -30,6 +30,7 @@ import {
     CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { calcularRiderAcustico } from '@/lib/fincas/fincaMetricsEngine';
+import { toCentralitaWaHref } from '@/lib/security/contact-gate-sanitizer';
 
 /* ─── Tipos estrictos (cero any) ─── */
 
@@ -184,9 +185,9 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
         return null;
     }
 
-    const whatsappUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
-        `Hola 👋 Busco finca para mi boda · ${pax} pax · ${entorno} · ${presupuesto.watts} W (${presupuesto.sistema})`,
-    )}`;
+    const whatsappUrl = toCentralitaWaHref(
+        `Hola, busco finca para mi boda · ${pax} pax · ${entorno} · ${presupuesto.watts} W (${presupuesto.sistema})`,
+    );
 
     return (
         <div

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { toCentralitaWaHref } from "@/lib/security/contact-gate-sanitizer";
 import {
   Star,
   MessageSquare,
@@ -112,16 +113,13 @@ export function ProReviewsTab() {
 
   const handleGenerateWhatsAppLink = () => {
     const name = coupleName.trim() || "pareja";
-    const message = encodeURIComponent(
-      `¡Hola ${name}! 🎶 Esperamos que estéis disfrutando al máximo vuestros primeros días de casados. ` +
+    const refTag = couplePhone.trim().length > 0 ? " [Solicitud de reseña gestionada vía Centralita EAR]" : "";
+    const message =
+      `Hola ${name}, esperamos que estéis disfrutando al máximo vuestros primeros días de casados. ` +
       `Para nosotros fue un honor absoluto acompañaros en vuestro gran día. ` +
       `¿Nos dedicaríais 1 minuto para dejarnos una reseña de 5 estrellas en nuestro portal oficial? ` +
-      `Vuestra opinión nos ayuda enormemente: https://productoraear.com/opiniones`
-    );
-    const cleanPhone = couplePhone.replace(/[^0-9]/g, "");
-    const url = cleanPhone
-      ? `https://wa.me/${cleanPhone}?text=${message}`
-      : `https://wa.me/?text=${message}`;
+      `Vuestra opinión nos ayuda enormemente: https://productoraear.com/opiniones${refTag}`;
+    const url = toCentralitaWaHref(message);
 
     if (typeof window !== "undefined") {
       window.open(url, "_blank");

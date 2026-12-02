@@ -19,7 +19,7 @@
  */
 
 import React from 'react';
-import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, UtensilsCrossed } from 'lucide-react';
 import {
   DEFAULT_SEATING_TARIFF,
   auditPlanElements,
@@ -31,7 +31,14 @@ import {
   type SeatingTariff,
   type SeatingValuation,
 } from '@/lib/seating/seating-pricing';
-import type { SeatingPlan } from '@/lib/seating/seating-plan';
+import {
+  DIETARY_INFO,
+  DIETARY_SUPPLEMENT_CENTS,
+  DIETARY_SUPPLEMENT_LABEL,
+  DIETARY_TAGS,
+  tallyDietary,
+  type SeatingPlan,
+} from '@/lib/seating/seating-plan';
 
 export interface SeatingValuePanelProps {
   readonly plan: SeatingPlan;
@@ -112,8 +119,14 @@ function PlanWarnings({ plan, valuation }: { readonly plan: SeatingPlan; readonl
   );
 }
 
-/** Tabla del desglose: una fila por concepto cobrado. */
-function BreakdownTable({ valuation }: { readonly valuation: SeatingValuation }) {
+/** Tabla del desglose: una fila por concepto cobrado + gestión dietética a 0,00 €. */
+function BreakdownTable({
+  valuation,
+  dietaryTotal,
+}: {
+  readonly valuation: SeatingValuation;
+  readonly dietaryTotal: number;
+}) {
   const { breakdown } = valuation;
   const headings = ['Concepto', 'Ud.', 'Precio', 'Importe'] as const;
   return (
@@ -141,13 +154,25 @@ function BreakdownTable({ valuation }: { readonly valuation: SeatingValuation })
               </th>
               <td className="py-2 text-right font-mono text-[11px] text-[#8E8A80]">{line.quantity}</td>
               <td className="py-2 text-right font-mono text-[11px] text-[#8E8A80]">
-                {formatCents(line.unitCents)}
+                {formatCents(line.unitCents)} €
               </td>
               <td className="py-2 text-right font-mono text-[11px] text-white">
-                {formatCents(line.amountCents)}
+                {formatCents(line.amountCents)} €
               </td>
             </tr>
           ))}
+          <tr className="border-b border-white/5">
+            <th scope="row" className="py-2 pr-3 text-[11px] font-medium text-[#57d99a]">
+              Gestión de dietas y alérgenos ({DIETARY_TAGS.length} categorías)
+            </th>
+            <td className="py-2 text-right font-mono text-[11px] text-[#8E8A80]">{dietaryTotal}</td>
+            <td className="py-2 text-right font-mono text-[11px] text-[#57d99a]">
+              {formatCents(DIETARY_SUPPLEMENT_CENTS)} €
+            </td>
+            <td className="py-2 text-right font-mono text-[11px] font-bold text-[#57d99a]">
+              {formatCents(DIETARY_SUPPLEMENT_CENTS)} €
+            </td>
+          </tr>
           {breakdown.lines.length === 0 ? (
             <tr>
               <td colSpan={4} className="py-3 text-center text-[11px] text-[#8E8A80]">
@@ -161,11 +186,60 @@ function BreakdownTable({ valuation }: { readonly valuation: SeatingValuation })
   );
 }
 
+/** Matriz visible de las 9 restricciones dietéticas con suplemento explícito 0,00 €. */
+function DietarySupplementMatrix({ plan }: { readonly plan: SeatingPlan }) {
+  const dietaryTally = tallyDietary(plan);
+  const dietaryTotal = DIETARY_TAGS.reduce((acc, tag) => acc + dietaryTally[tag], 0);
+
+  return (
+    <div className="space-y-2 rounded-xl border border-white/[0.10] bg-black/40 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#ecb613]">
+          <UtensilsCrossed size={11} aria-hidden="true" />
+          Restricciones dietéticas y alérgenos ({DIETARY_TAGS.length})
+        </p>
+        <span className="font-mono text-[10px] font-bold text-[#57d99a]">
+          Suplemento {DIETARY_SUPPLEMENT_LABEL} · {dietaryTotal} declaradas
+        </span>
+      </div>
+      <div className="grid gap-1.5 sm:grid-cols-3">
+        {DIETARY_TAGS.map((tag) => {
+          const count = dietaryTally[tag];
+          return (
+            <div
+              key={tag}
+              data-testid={`value-panel-dietary-${tag}`}
+              className={`flex items-center justify-between gap-2 rounded-lg border px-2 py-1 font-mono text-[10px] ${
+                count > 0
+                  ? 'border-[#ecb613]/40 bg-[#ecb613]/10 text-white'
+                  : 'border-white/[0.08] bg-white/[0.02] text-[#8E8A80]'
+              }`}
+            >
+              <span className="min-w-0 truncate">
+                <span className={count > 0 ? 'mr-1 font-bold text-[#ecb613]' : 'mr-1 text-[#6F6B62]'}>
+                  [{DIETARY_INFO[tag].badge}]
+                </span>
+                {DIETARY_INFO[tag].label}
+              </span>
+              <span className="shrink-0 tabular-nums">
+                <span className={count > 0 ? 'font-bold text-[#ecb613]' : 'text-[#6F6B62]'}>{count}</span>
+                <span className="ml-1.5 text-[#57d99a]">{DIETARY_SUPPLEMENT_LABEL}</span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 
 export default function SeatingValuePanel({ plan, print, payer, tariff, depositEur }: SeatingValuePanelProps) {
   const activeTariff = tariff ?? DEFAULT_SEATING_TARIFF;
   const valuation = valuateSeating({ plan, print, tariff: activeTariff, payer });
   const { breakdown } = valuation;
+  const dietaryTally = tallyDietary(plan);
+  const dietaryTotal = DIETARY_TAGS.reduce((acc, tag) => acc + dietaryTally[tag], 0);
 
   return (
     <section
@@ -190,7 +264,8 @@ export default function SeatingValuePanel({ plan, print, payer, tariff, depositE
       </header>
 
       <OwnershipNotice payer={payer} depositEur={depositEur} tariff={activeTariff} />
-      <BreakdownTable valuation={valuation} />
+      <BreakdownTable valuation={valuation} dietaryTotal={dietaryTotal} />
+      <DietarySupplementMatrix plan={plan} />
 
       <dl className="space-y-1.5 border-t border-white/[0.10] pt-3">
         <div className="flex items-center justify-between text-[11px]">

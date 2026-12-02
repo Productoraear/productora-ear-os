@@ -24,6 +24,7 @@ import {
   GUEST_TAGS,
   GUEST_TAG_STYLE,
   DIETARY_INFO,
+  DIETARY_SUPPLEMENT_LABEL,
   DIETARY_TAGS,
   tallyDietary,
   type DietaryTag,
@@ -44,9 +45,10 @@ export interface SeatingGuestPanelProps {
   };
   readonly open: boolean;
   readonly onToggle: () => void;
-  readonly onAddGuest: (name: string, tag: GuestTag) => void;
+  readonly onAddGuest: (name: string, tag: GuestTag, dietary?: readonly DietaryTag[]) => void;
   readonly onRemoveGuest: (id: string) => void;
   readonly onToggleRsvp: (guest: SeatingGuest) => void;
+  readonly onToggleDietary?: (guestId: string, dietaryTag: DietaryTag) => void;
   readonly onUnseat: (id: string) => void;
   readonly onAutoSeat: () => void;
   /** Sentar al invitado en el primer hueco libre de la mesa indicada. */
@@ -84,16 +86,28 @@ function TallyBar({ tally }: { readonly tally: SeatingGuestPanelProps['tally'] }
   );
 }
 
-/** Formulario de alta rápida: nombre + etiqueta, Enter para añadir. */
-function QuickAddForm({ onAddGuest }: { readonly onAddGuest: (name: string, tag: GuestTag) => void }) {
+/** Formulario de alta rápida: nombre, etiqueta y selección de las 9 dietas (0,00 €). */
+function QuickAddForm({
+  onAddGuest,
+}: {
+  readonly onAddGuest: (name: string, tag: GuestTag, dietary?: readonly DietaryTag[]) => void;
+}) {
   const [name, setName] = useState('');
   const [tag, setTag] = useState<GuestTag>('amigos');
+  const [dietary, setDietary] = useState<readonly DietaryTag[]>([]);
+
+  const toggleDraftDietary = (candidate: DietaryTag): void => {
+    setDietary((current) =>
+      current.includes(candidate) ? current.filter((item) => item !== candidate) : [...current, candidate],
+    );
+  };
 
   const submit = (event: React.FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
     if (name.trim().length === 0) return;
-    onAddGuest(name, tag);
+    onAddGuest(name, tag, dietary);
     setName('');
+    setDietary([]);
   };
 
   return (
@@ -132,16 +146,46 @@ function QuickAddForm({ onAddGuest }: { readonly onAddGuest: (name: string, tag:
           </button>
         ))}
       </div>
+      <div className="space-y-1 rounded-lg border border-white/[0.08] bg-black/30 p-2">
+        <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#8E8A80]">
+          <span>Dietas y alérgenos ({DIETARY_TAGS.length})</span>
+          <span className="text-[#57d99a]">Suplemento {DIETARY_SUPPLEMENT_LABEL}</span>
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {DIETARY_TAGS.map((dTag) => {
+            const active = dietary.includes(dTag);
+            return (
+              <button
+                key={dTag}
+                type="button"
+                onClick={() => toggleDraftDietary(dTag)}
+                aria-pressed={active}
+                title={`${DIETARY_INFO[dTag].label} · Suplemento ${DIETARY_SUPPLEMENT_LABEL}`}
+                data-testid={`quick-dietary-${dTag}`}
+                className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[8px] transition-colors ${
+                  active
+                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                    : 'border-white/[0.10] text-[#8E8A80] hover:border-white/30 hover:text-zinc-200'
+                }`}
+              >
+                <span className="font-bold">{DIETARY_INFO[dTag].badge}</span>
+                <span>{DIETARY_INFO[dTag].label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
     </form>
   );
 }
 
-/** Fila de invitado: etiqueta, RSVP, asiento actual y asignación directa. */
+/** Fila de invitado: etiqueta, dietas editables, RSVP, asiento actual y asignación directa. */
 function GuestRow({
   guest,
   tables,
   onRemoveGuest,
   onToggleRsvp,
+  onToggleDietary,
   onUnseat,
   onSeatInFirstFree,
 }: {
@@ -149,11 +193,14 @@ function GuestRow({
   readonly tables: readonly SeatingTable[];
   readonly onRemoveGuest: (id: string) => void;
   readonly onToggleRsvp: (guest: SeatingGuest) => void;
+  readonly onToggleDietary?: (guestId: string, dietaryTag: DietaryTag) => void;
   readonly onUnseat: (id: string) => void;
   readonly onSeatInFirstFree: (guestId: string, tableId: string) => void;
 }) {
+  const [editingDietary, setEditingDietary] = useState(false);
   const seatedTable = tables.find((table) => table.id === guest.tableId) ?? null;
   const isConfirmed = guest.rsvp === 'confirmed';
+  const activeDietary = guest.dietary ?? [];
 
   return (
     <li
@@ -163,73 +210,123 @@ function GuestRow({
         event.dataTransfer.setData('text/ear-guest-id', guest.id);
         event.dataTransfer.effectAllowed = 'move';
       }}
-      className="flex cursor-grab flex-wrap items-center gap-1.5 rounded-lg border border-white/5 bg-white/[0.02] px-2 py-1.5 active:cursor-grabbing"
+      className="space-y-1.5 rounded-lg border border-white/5 bg-white/[0.02] px-2 py-1.5"
     >
-      <TagDot tag={guest.tag} />
-      <span className="min-w-0 flex-1 truncate text-[11px] text-white">{guest.name}</span>
+      <div className="flex cursor-grab flex-wrap items-center gap-1.5 active:cursor-grabbing">
+        <TagDot tag={guest.tag} />
+        <span className="min-w-0 flex-1 truncate text-[11px] text-white">{guest.name}</span>
 
-      {guest.dietary && guest.dietary.length > 0 && (
-        <span className="inline-flex items-center gap-0.5">
-          {guest.dietary.map((dTag) => (
-            <span
-              key={dTag}
-              title={DIETARY_INFO[dTag].label}
-              className="rounded border border-[#ecb613]/40 bg-[#ecb613]/10 px-1 py-0.2 font-mono text-[8px] font-bold text-[#ecb613]"
-            >
-              {DIETARY_INFO[dTag].badge}
-            </span>
-          ))}
-        </span>
-      )}
+        {activeDietary.length > 0 && (
+          <span className="inline-flex items-center gap-0.5">
+            {activeDietary.map((dTag) => (
+              <span
+                key={dTag}
+                title={`${DIETARY_INFO[dTag].label} (${DIETARY_SUPPLEMENT_LABEL})`}
+                className="rounded border border-[#ecb613]/40 bg-[#ecb613]/10 px-1 py-0.2 font-mono text-[8px] font-bold text-[#ecb613]"
+              >
+                {DIETARY_INFO[dTag].badge}
+              </span>
+            ))}
+          </span>
+        )}
 
-      <button
-        type="button"
-        onClick={() => onToggleRsvp(guest)}
-        aria-label={`Marcar RSVP de ${guest.name} como ${isConfirmed ? 'pendiente' : 'confirmado'}`}
-        aria-pressed={isConfirmed}
-        className={`rounded border px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-colors ${
-          isConfirmed ? 'border-[#57d99a] text-[#57d99a]' : 'border-white/[0.14] text-[#8E8A80] hover:text-zinc-300'
-        }`}
-      >
-        {isConfirmed ? 'RSVP' : 'Pend.'}
-      </button>
+        {onToggleDietary !== undefined ? (
+          <button
+            type="button"
+            onClick={() => setEditingDietary((open) => !open)}
+            aria-expanded={editingDietary}
+            aria-label={`Gestionar dietas y alérgenos de ${guest.name} (suplemento ${DIETARY_SUPPLEMENT_LABEL})`}
+            className={`inline-flex items-center gap-0.5 rounded border px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-colors ${
+              editingDietary || activeDietary.length > 0
+                ? 'border-[#ecb613]/50 text-[#ecb613]'
+                : 'border-white/[0.14] text-[#8E8A80] hover:text-zinc-300'
+            }`}
+          >
+            <UtensilsCrossed size={8} strokeWidth={1.75} aria-hidden="true" />
+            Dietas
+          </button>
+        ) : null}
 
-      {seatedTable !== null ? (
         <button
           type="button"
-          onClick={() => onUnseat(guest.id)}
-          aria-label={`Liberar el asiento de ${guest.name} en ${seatedTable.label}`}
-          className="inline-flex items-center gap-1 rounded border border-[#00E5FF]/40 px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#00E5FF] transition-colors hover:border-[#00E5FF]"
+          onClick={() => onToggleRsvp(guest)}
+          aria-label={`Marcar RSVP de ${guest.name} como ${isConfirmed ? 'pendiente' : 'confirmado'}`}
+          aria-pressed={isConfirmed}
+          className={`rounded border px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-colors ${
+            isConfirmed ? 'border-[#57d99a] text-[#57d99a]' : 'border-white/[0.14] text-[#8E8A80] hover:text-zinc-300'
+          }`}
         >
-          {seatedTable.label}
-          <X size={8} strokeWidth={2} />
+          {isConfirmed ? 'RSVP' : 'Pend.'}
         </button>
-      ) : (
-        <select
-          aria-label={`Sentar a ${guest.name} en la primera plaza libre`}
-          value=""
-          onChange={(event) => {
-            if (event.target.value !== '') onSeatInFirstFree(guest.id, event.target.value);
-          }}
-          className="rounded border border-white/[0.14] bg-black/60 px-1 py-0.5 font-mono text-[9px] text-white outline-none focus:border-[#00E5FF]"
-        >
-          <option value="">Sentar en…</option>
-          {tables.map((table) => (
-            <option key={table.id} value={table.id}>
-              {table.label}
-            </option>
-          ))}
-        </select>
-      )}
 
-      <button
-        type="button"
-        onClick={() => onRemoveGuest(guest.id)}
-        aria-label={`Quitar a ${guest.name} de la lista`}
-        className="rounded p-0.5 text-[#6F6B62] transition-colors hover:text-[#FF2B44]"
-      >
-        <Trash2 size={10} strokeWidth={1.75} />
-      </button>
+        {seatedTable !== null ? (
+          <button
+            type="button"
+            onClick={() => onUnseat(guest.id)}
+            aria-label={`Liberar el asiento de ${guest.name} en ${seatedTable.label}`}
+            className="inline-flex items-center gap-1 rounded border border-[#00E5FF]/40 px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#00E5FF] transition-colors hover:border-[#00E5FF]"
+          >
+            {seatedTable.label}
+            <X size={8} strokeWidth={2} />
+          </button>
+        ) : (
+          <select
+            aria-label={`Sentar a ${guest.name} en la primera plaza libre`}
+            value=""
+            onChange={(event) => {
+              if (event.target.value !== '') onSeatInFirstFree(guest.id, event.target.value);
+            }}
+            className="rounded border border-white/[0.14] bg-black/60 px-1 py-0.5 font-mono text-[9px] text-white outline-none focus:border-[#00E5FF]"
+          >
+            <option value="">Sentar en…</option>
+            {tables.map((table) => (
+              <option key={table.id} value={table.id}>
+                {table.label}
+              </option>
+            ))}
+          </select>
+        )}
+
+        <button
+          type="button"
+          onClick={() => onRemoveGuest(guest.id)}
+          aria-label={`Quitar a ${guest.name} de la lista`}
+          className="rounded p-0.5 text-[#6F6B62] transition-colors hover:text-[#FF2B44]"
+        >
+          <Trash2 size={10} strokeWidth={1.75} />
+        </button>
+      </div>
+
+      {editingDietary && onToggleDietary !== undefined ? (
+        <div className="space-y-1 border-t border-white/[0.08] pt-1.5">
+          <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-wider text-[#8E8A80]">
+            <span>Menú adaptado · 9 categorías</span>
+            <span className="text-[#57d99a]">Suplemento {DIETARY_SUPPLEMENT_LABEL}</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {DIETARY_TAGS.map((dTag) => {
+              const active = activeDietary.includes(dTag);
+              return (
+                <button
+                  key={dTag}
+                  type="button"
+                  onClick={() => onToggleDietary(guest.id, dTag)}
+                  aria-pressed={active}
+                  title={`${DIETARY_INFO[dTag].label} · Suplemento ${DIETARY_SUPPLEMENT_LABEL}`}
+                  className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[8px] transition-colors ${
+                    active
+                      ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                      : 'border-white/[0.10] text-[#8E8A80] hover:border-white/30 hover:text-zinc-200'
+                  }`}
+                >
+                  <span className="font-bold">{DIETARY_INFO[dTag].badge}</span>
+                  <span>{DIETARY_INFO[dTag].label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
     </li>
   );
 }
@@ -246,35 +343,45 @@ function PanelBody(props: SeatingGuestPanelProps) {
     <div className="space-y-3">
       <TallyBar tally={tally} />
 
-      {/* Resumen de Cocina: Alergias e Intolerancias */}
-      <div className="rounded-xl border border-white/[0.10] bg-black/40 p-2.5 space-y-1.5">
-        <div className="flex items-center justify-between text-[10px]">
+      {/* Resumen de Cocina: las 9 restricciones dietéticas y alérgenos a 0,00 € */}
+      <div className="space-y-2 rounded-xl border border-white/[0.10] bg-black/40 p-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[10px]">
           <span className="flex items-center gap-1.5 font-mono uppercase tracking-wider text-[#C9C4B8]">
-            <UtensilsCrossed size={11} className="text-[#ecb613]" />
-            Cocina & Alergias
+            <UtensilsCrossed size={11} className="text-[#ecb613]" aria-hidden="true" />
+            Cocina y Alergias ({DIETARY_TAGS.length})
           </span>
-          <span className="font-mono font-bold text-[#ecb613]">{dietaryTotal} dietas especiales</span>
+          <span className="font-mono font-bold tabular-nums text-[#ecb613]">{dietaryTotal} declaradas</span>
         </div>
-        {dietaryTotal > 0 ? (
-          <div className="flex flex-wrap gap-1 pt-1">
-            {DIETARY_TAGS.map((tag) => {
-              const count = dietaryTally[tag];
-              if (count === 0) return null;
-              return (
-                <span
-                  key={tag}
-                  title={DIETARY_INFO[tag].label}
-                  className="inline-flex items-center gap-1 rounded bg-white/5 border border-white/[0.10] px-1.5 py-0.5 font-mono text-[9px] text-zinc-300"
-                >
-                  <span className="text-[#ecb613] font-bold">{count}x</span>
-                  <span>{DIETARY_INFO[tag].badge}</span>
+        <div className="grid grid-cols-1 gap-1 pt-0.5">
+          {DIETARY_TAGS.map((tag) => {
+            const count = dietaryTally[tag];
+            return (
+              <div
+                key={tag}
+                data-testid={`guest-panel-dietary-${tag}`}
+                className={`flex items-center justify-between gap-1.5 rounded border px-1.5 py-0.5 font-mono text-[9px] ${
+                  count > 0
+                    ? 'border-[#ecb613]/40 bg-[#ecb613]/10 text-zinc-100'
+                    : 'border-white/[0.06] bg-white/[0.02] text-[#8E8A80]'
+                }`}
+              >
+                <span className="min-w-0 truncate">
+                  <span className={`mr-1 font-bold ${count > 0 ? 'text-[#ecb613]' : 'text-[#6F6B62]'}`}>
+                    [{DIETARY_INFO[tag].badge}]
+                  </span>
+                  {DIETARY_INFO[tag].label}
                 </span>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="font-mono text-[9px] text-[#6F6B62]">0 restricciones declaradas</p>
-        )}
+                <span className="shrink-0 tabular-nums">
+                  <span className={count > 0 ? 'font-bold text-[#ecb613]' : 'text-[#6F6B62]'}>{count}x</span>
+                  <span className="ml-1.5 text-[#57d99a]">{DIETARY_SUPPLEMENT_LABEL}</span>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <p className="font-mono text-[9px] text-[#57d99a]">
+          Suplemento por gestión de dietas y alérgenos: {DIETARY_SUPPLEMENT_LABEL} (incluido)
+        </p>
       </div>
 
       <QuickAddForm onAddGuest={props.onAddGuest} />
@@ -305,6 +412,7 @@ function PanelBody(props: SeatingGuestPanelProps) {
             tables={plan.tables}
             onRemoveGuest={props.onRemoveGuest}
             onToggleRsvp={props.onToggleRsvp}
+            onToggleDietary={props.onToggleDietary}
             onUnseat={props.onUnseat}
             onSeatInFirstFree={props.onSeatInFirstFree}
           />

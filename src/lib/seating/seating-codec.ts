@@ -19,11 +19,15 @@
  */
 
 import {
+  DIETARY_TAGS,
   GUEST_TAGS,
   FIXTURE_KINDS,
-  normalizeRotation,
+  clampSeats,
   clampScale,
   isGuestSeated,
+  normalizeRotation,
+  tableSeatRange,
+  type DietaryTag,
   type FixtureKind,
   type GuestTag,
   type RsvpState,
@@ -56,6 +60,19 @@ const TAG_CODE: Readonly<Record<GuestTag, string>> = Object.freeze({
   vip: 'v',
 });
 const RSVP_CODE: Readonly<Record<RsvpState, string>> = Object.freeze({ pending: '0', confirmed: '1' });
+
+/** Códigos compactos de las 9 restricciones dietéticas (exhaustivo). */
+const DIETARY_CODE: Readonly<Record<DietaryTag, string>> = Object.freeze({
+  celiaco: 'c',
+  vegano: 'g',
+  vegetariano: 'v',
+  'sin-lactosa': 'l',
+  'alergia-marisco': 'm',
+  'alergia-frutos-secos': 'f',
+  embarazada: 'e',
+  infantil: 'n',
+  otro: 'o',
+});
 
 const MAX_HASH_LENGTH = 24000;
 const MAX_TABLES = 200;
@@ -139,8 +156,12 @@ function decodeRow(row: string, context: DecodeContext): SeatingTable {
   const seats = Number.parseInt(cells[2] ?? '', 10);
   const x = cellNumber(cells[3]);
   const y = cellNumber(cells[4]);
-  if (!Number.isFinite(seats) || seats < 0) {
-    throw new SeatingPlanError('INVALID_SEATS', `asientos no válidos en fila ${context.position + 1}`);
+  const range = tableSeatRange(shape);
+  if (!Number.isFinite(seats) || seats < range.min || seats > range.max) {
+    throw new SeatingPlanError(
+      'INVALID_SEATS',
+      `asientos fuera de rango (${range.min}–${range.max}) en fila ${context.position + 1}`,
+    );
   }
   if (!Number.isFinite(x) || !Number.isFinite(y)) {
     throw new SeatingPlanError('UNKNOWN_SCHEMA', `coordenadas no válidas en fila ${context.position + 1}`);
@@ -190,9 +211,28 @@ function decodeFixtureRow(row: string, context: DecodeContext): SeatingFixture {
  * El asiento se referencia por ÍNDICE de mesa (no por id) para que el token no
  * repita cadenas: `mesa-7` ocupa 6 caracteres en cada invitado sentado.
  */
+function decodeDietaryCell(cell: string | undefined): readonly DietaryTag[] | undefined {
+  if (cell === undefined || cell === '' || cell === '-') return undefined;
+  const parsed: DietaryTag[] = [];
+  for (const code of cell.split('.')) {
+    const matched = DIETARY_TAGS.find((candidate) => DIETARY_CODE[candidate] === code);
+    if (matched === undefined) {
+      throw new SeatingPlanError('UNKNOWN_SCHEMA', `restricción dietética desconocida: ${code}`);
+    }
+    if (!parsed.includes(matched)) parsed.push(matched);
+  }
+  return parsed.length > 0 ? parsed : undefined;
+}
+
+function decodeNotesCell(cell: string | undefined, context: DecodeContext): string | undefined {
+  if (cell === undefined || cell === '' || cell === '-') return undefined;
+  const note = readValue(context, cell).slice(0, 120);
+  return note.length > 0 ? note : undefined;
+}
+
 function decodeGuestRow(row: string, context: DecodeContext, tables: readonly SeatingTable[]): SeatingGuest {
   const cells = row.split(',');
-  if (cells.length !== 5) {
+  if (cells.length < 5 || cells.length > 7) {
     throw new SeatingPlanError('UNKNOWN_SCHEMA', `invitado ${context.position + 1} inválido`);
   }
   const tag = GUEST_TAGS.find((candidate) => TAG_CODE[candidate] === cells[1]);
@@ -217,6 +257,9 @@ function decodeGuestRow(row: string, context: DecodeContext, tables: readonly Se
     }
   }
 
+  const dietary = decodeDietaryCell(cells[5]);
+  const dietaryNotes = decodeNotesCell(cells[6], context);
+
   return {
     id: `invitado-${context.position + 1}`,
     name: readValue(context, cells[0] ?? '').slice(0, 40),
@@ -224,6 +267,8 @@ function decodeGuestRow(row: string, context: DecodeContext, tables: readonly Se
     rsvp,
     tableId,
     seatIndex,
+    ...(dietary !== undefined ? { dietary } : {}),
+    ...(dietaryNotes !== undefined ? { dietaryNotes } : {}),
   };
 }
 
@@ -261,7 +306,7 @@ export function encodePlan(plan: SeatingPlan): string {
     [
       indexOf(table.label),
       SHAPE_CODE[table.shape],
-      String(table.seats),
+      String(clampSeats(table.shape, table.seats)),
       String(table.x),
       String(table.y),
       String(table.rotation),
@@ -285,7 +330,13 @@ export function encodePlan(plan: SeatingPlan): string {
     const seatRef =
       tableSpot === undefined || guest.seatIndex === null ? '-' : tableSpot.toString(36);
     const seatNumber = tableSpot === undefined || guest.seatIndex === null ? '-' : String(guest.seatIndex);
-    return [indexOf(guest.name), TAG_CODE[guest.tag], RSVP_CODE[guest.rsvp], seatRef, seatNumber].join(',');
+    const base = [indexOf(guest.name), TAG_CODE[guest.tag], RSVP_CODE[guest.rsvp], seatRef, seatNumber];
+    const hasDietary = guest.dietary !== undefined && guest.dietary.length > 0;
+    const hasNotes = guest.dietaryNotes !== undefined && guest.dietaryNotes.trim().length > 0;
+    if (!hasDietary && !hasNotes) return base.join(',');
+    const dietaryCell = hasDietary ? guest.dietary!.map((tag) => DIETARY_CODE[tag]).join('.') : '-';
+    if (!hasNotes) return [...base, dietaryCell].join(',');
+    return [...base, dietaryCell, indexOf(guest.dietaryNotes!.trim())].join(',');
   });
 
   // Los bloques vacíos se emiten como cadena vacía: `a|b||` es más corto que `a|b|-|-`.
@@ -455,7 +506,10 @@ export function hashSeatingIntent(plan: SeatingPlan): string {
     plan.tables.map((table) => `${table.id}|${table.shape}|${table.seats}`).join(';'),
     plan.fixtures.map((fixture) => fixture.kind).sort().join(';'),
     plan.guests
-      .map((guest) => `${guest.name}|${guest.tag}|${guest.rsvp}|${guest.tableId}|${guest.seatIndex}`)
+      .map(
+        (guest) =>
+          `${guest.name}|${guest.tag}|${guest.rsvp}|${guest.tableId}|${guest.seatIndex}|${(guest.dietary ?? []).join('.')}`,
+      )
       .join(';'),
   ].join('~');
   return `${fnv1a32(canonical, 0x811c9dc5).toString(36)}${fnv1a32(canonical, 0x01000193).toString(36)}`;

@@ -3,6 +3,10 @@
 import React from 'react';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { ShieldCheck, Award, FileCheck2, Printer, ArrowLeft } from 'lucide-react';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+} from '@/lib/security/contact-gate-sanitizer';
 
 export interface ProviderDossierData {
   nombreComercial: string;
@@ -68,7 +72,7 @@ export function ProviderDossierPrintable({
               Proveedor Homologado · Protocolo S-Class
             </div>
             <h1 className="text-3xl font-extrabold text-white print:text-black tracking-tight font-syne">
-              {data.nombreComercial}
+              {sanitizeCommercialIdentity(data.nombreComercial)}
             </h1>
             <p className="text-sm text-zinc-400 print:text-zinc-600 mt-1">
               Ficha Técnica Oficial · Especialidad: <span className="font-semibold text-zinc-200 print:text-zinc-800">{data.categoria}</span>
@@ -113,7 +117,7 @@ export function ProviderDossierPrintable({
               1. Memoria Descriptiva y Alcance de Servicio
             </h2>
             <p className="text-zinc-300 print:text-zinc-700 leading-relaxed text-justify">
-              {data.descripcionServicio}
+              {maskContactInfo(sanitizeCommercialIdentity(data.descripcionServicio))}
             </p>
           </section>
 
@@ -126,7 +130,7 @@ export function ProviderDossierPrintable({
               {data.repertorioEquipamiento.map((item, index) => (
                 <div key={index} className="flex items-center gap-2 text-zinc-300 print:text-zinc-800">
                   <FileCheck2 className="w-4 h-4 text-amber-500 print:text-amber-700 flex-shrink-0" />
-                  <span>{item}</span>
+                  <span>{maskContactInfo(sanitizeCommercialIdentity(item))}</span>
                 </div>
               ))}
             </div>

@@ -3,15 +3,15 @@
   "source": "static",
   "mode": "SIMULADO",
   "disclaimer": "Complejidad ciclomática aproximada por densidad de ramificación. No sustituye a un certificado CISQ: mide el presupuesto que exige la directiva §5.4.",
-  "checkedAt": "2026-11-11T23:28:49.869Z",
+  "checkedAt": "2026-12-02T13:46:34.610Z",
   "thresholds": {
     "maxCyclomaticComplexity": 15,
     "maxFunctionLines": 200
   },
-  "files": 593,
-  "functions": 2209,
-  "maxComplexity": 206,
-  "worstFunction": "src/app/api/agents/chat/route.ts:85 POST",
+  "files": 766,
+  "functions": 3113,
+  "maxComplexity": 371,
+  "worstFunction": "src/lib/rag/provider-context.ts:196 resolveOtzarretaQueryCore",
   "violations": [
     {
       "code": "CC_EXCEEDED",
@@ -28,14 +28,86 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/agents/chatGuard.ts",
-      "line": 262,
+      "line": 263,
       "detail": "buildHardenedSystemPrompt CC=41"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/context/provider-context.ts",
+      "line": 74,
+      "detail": "triageWhatsAppVerticalContext CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/international-voice-gateway.ts",
+      "line": 75,
+      "detail": "detectInternationalEventType CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/orchestration/sovereign-saga-fsm.ts",
+      "line": 191,
+      "detail": "calculateMultiProviderBasketCents CC=17"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/orchestration/sovereign-saga-fsm.ts",
+      "line": 270,
+      "detail": "executeSovereignSagaIntakeAndPrepare CC=29"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/agents/orchestration/sovereign-saga-fsm.ts",
+      "line": 270,
+      "detail": "executeSovereignSagaIntakeAndPrepare 278 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/pageContext.ts",
+      "line": 244,
+      "detail": "resolveByPathname CC=16"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/agents/pageContext.ts",
       "line": 325,
-      "detail": "resolvePageContext CC=24"
+      "detail": "resolvePageContext CC=27"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/panic-button-router.ts",
+      "line": 48,
+      "detail": "evaluatePanicButton CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/pricing.ts",
+      "line": 266,
+      "detail": "computeCombinedQuote CC=26"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/sovereign-agentic-orchestrator.ts",
+      "line": 77,
+      "detail": "processSovereignAgentTurn CC=75"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/agents/sovereign-agentic-orchestrator.ts",
+      "line": 77,
+      "detail": "processSovereignAgentTurn 256 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "line": 93,
+      "detail": "getStorefrontData CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "line": 357,
+      "detail": "calculateSovereignQuote CC=18"
     },
     {
       "code": "CC_EXCEEDED",
@@ -72,6 +144,12 @@
       "file": "src/lib/audio/symphonicRiderEngine.ts",
       "line": 377,
       "detail": "generateOrchestra CC=20"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/audio/universal-cue-bridge-global.ts",
+      "line": 82,
+      "detail": "parseDjSessionPlaylist CC=21"
     },
     {
       "code": "CC_EXCEEDED",
@@ -124,8 +202,62 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/booking/acceptance-token.ts",
-      "line": 35,
-      "detail": "verifyAcceptanceToken CC=18"
+      "line": 73,
+      "detail": "verifyAcceptanceToken CC=36"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 381,
+      "detail": "acknowledgeBookingLine CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 489,
+      "detail": "applyBuyBoxFallbackToOrder CC=21"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 608,
+      "detail": "createMultiProviderOrder CC=39"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 933,
+      "detail": "persistB2bOrderUpdate CC=55"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 1066,
+      "detail": "saveB2bCheckoutSession CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 1261,
+      "detail": "failoverAndPersistB2bLine CC=46"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 1261,
+      "detail": "failoverAndPersistB2bLine 241 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 1602,
+      "detail": "recordB2bEscrowPayment CC=20"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/booking/b2b-orchestration.ts",
+      "line": 1829,
+      "detail": "markBookingRequestRejected CC=20"
     },
     {
       "code": "CC_EXCEEDED",
@@ -171,9 +303,27 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/career/fan-crud.ts",
+      "line": 316,
+      "detail": "parseFanCsv CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/career/importers/csv-importer.ts",
+      "line": 129,
+      "detail": "parseCareerCsv CC=22"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/career/oauth-flow.ts",
       "line": 222,
       "detail": "verifyOAuthState CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/catalog/asin-standard.ts",
+      "line": 44,
+      "detail": "resolveCategoryCode CC=33"
     },
     {
       "code": "CC_EXCEEDED",
@@ -192,6 +342,36 @@
       "file": "src/lib/compiler/master-guide.ts",
       "line": 664,
       "detail": "resolveMasterGuide CC=22"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/compiler/metacompiler-emitter.ts",
+      "line": 147,
+      "detail": "auditArtifactAst CC=26"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/compiler/metacompiler-engine.ts",
+      "line": 272,
+      "detail": "compileMetaSpec CC=32"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/compiler/metacompiler-mcp.ts",
+      "line": 460,
+      "detail": "dispatch CC=33"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/compiler/metacompiler-mcp.ts",
+      "line": 460,
+      "detail": "dispatch 261 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/compiler/metacompiler-spec.ts",
+      "line": 237,
+      "detail": "verifySpecDesignTime CC=29"
     },
     {
       "code": "CC_EXCEEDED",
@@ -243,15 +423,45 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/concierge/generic-agent.ts",
+      "line": 238,
+      "detail": "hydrateProviderAgentContext CC=29"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/config/mobile-experience-store.tsx",
+      "line": 110,
+      "detail": "MobileExperienceProvider CC=17"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/constants/global-ssot.ts",
+      "line": 254,
+      "detail": "calculateGlobalTerritorialQuote CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/constants/spain-regions-and-categories.ts",
       "line": 469,
       "detail": "normalizeBodasNetCategory CC=75"
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/contracts/smartContractEngine.ts",
+      "line": 243,
+      "detail": "generateSmartContract CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/engines/semantic-intent-matrix.ts",
       "line": 199,
       "detail": "evaluateIntent CC=18"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/entities/asin.ts",
+      "line": 73,
+      "detail": "resolveEntityAsin CC=18"
     },
     {
       "code": "CC_EXCEEDED",
@@ -273,9 +483,111 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/graph/blast-radius.ts",
+      "line": 163,
+      "detail": "computeBlastRadius CC=23"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/infrastructure/hostinger-dual-engine.ts",
       "line": 104,
       "detail": "getVpsTelemetry CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/adapter-contract.ts",
+      "line": 250,
+      "detail": "isPrivateOrReservedIpv4 CC=21"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/adapter-contract.ts",
+      "line": 411,
+      "detail": "evaluateHitlPolicyGate CC=50"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/capabilities-registry.ts",
+      "line": 125,
+      "detail": "getCapabilitiesRegistrySnapshot CC=43"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/integrations/capabilities-registry.ts",
+      "line": 125,
+      "detail": "getCapabilitiesRegistrySnapshot 256 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/gws-adapter.ts",
+      "line": 167,
+      "detail": "defaultCommandExists CC=28"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/gws-adapter.ts",
+      "line": 284,
+      "detail": "resolveGwsMode CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/gws-adapter.ts",
+      "line": 360,
+      "detail": "evaluateGwsHitlGate CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/gws-adapter.ts",
+      "line": 407,
+      "detail": "runDefaultGwsCli CC=17"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/gws-adapter.ts",
+      "line": 600,
+      "detail": "executeGwsAction CC=41"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/integrations/gws-adapter.ts",
+      "line": 600,
+      "detail": "executeGwsAction 236 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/kling-fal-adapter.ts",
+      "line": 321,
+      "detail": "submitKlingFalVideoJob CC=47"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/integrations/kling-fal-adapter.ts",
+      "line": 321,
+      "detail": "submitKlingFalVideoJob 248 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/integrations/zapier-mcp-adapter.ts",
+      "line": 197,
+      "detail": "parseStreamableHttpJsonRpc CC=18"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/journey/couple-journey-engine.ts",
+      "line": 464,
+      "detail": "evaluateVenue CC=35"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/journey/couple-journey-engine.ts",
+      "line": 464,
+      "detail": "evaluateVenue 238 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/mariachi/centralita-call-to-cash.ts",
+      "line": 303,
+      "detail": "evaluateExpressMariachiQuote CC=19"
     },
     {
       "code": "CC_EXCEEDED",
@@ -328,14 +640,14 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/mcp/concierge-tools.ts",
-      "line": 871,
+      "line": 1127,
       "detail": "handleJsonRpc CC=16"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/mcp/concierge-tools.ts",
-      "line": 983,
-      "detail": "describeToolCall CC=23"
+      "line": 1239,
+      "detail": "describeToolCall CC=27"
     },
     {
       "code": "CC_EXCEEDED",
@@ -346,8 +658,26 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/mcp/fichas-tools.ts",
-      "line": 502,
+      "line": 588,
       "detail": "handleFichasJsonRpc CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/oraculo/entity-resolver.ts",
+      "line": 100,
+      "detail": "resolveEntityContext CC=20"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/oraculo/oracle-refiner.ts",
+      "line": 107,
+      "detail": "refineWithVelocityOracle CC=41"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/oraculo/oracle-refiner.ts",
+      "line": 107,
+      "detail": "refineWithVelocityOracle 294 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -375,6 +705,24 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/providers/contact-gate.ts",
+      "line": 208,
+      "detail": "isSovereignOrPayingBrand CC=23"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/providers/directory-search-server.ts",
+      "line": 903,
+      "detail": "searchProvidersServer CC=50"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/providers/directory-search-server.ts",
+      "line": 1109,
+      "detail": "sanitizePublicDirectoryProviders CC=36"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/providers/fichaProvider.ts",
       "line": 78,
       "detail": "loadStore CC=17"
@@ -382,14 +730,14 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/providers/fichaProvider.ts",
-      "line": 216,
+      "line": 241,
       "detail": "searchFichasInMemory CC=23"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/providers/provider-media-engine.ts",
-      "line": 230,
-      "detail": "collectProviderMedia CC=19"
+      "line": 319,
+      "detail": "collectProviderMedia CC=39"
     },
     {
       "code": "CC_EXCEEDED",
@@ -441,15 +789,57 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/rag/multi-vault-aggregator.ts",
+      "line": 133,
+      "detail": "queryArsenalCatalog CC=17"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/rag/provider-context.ts",
+      "line": 196,
+      "detail": "resolveOtzarretaQueryCore CC=371"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/rag/provider-context.ts",
+      "line": 196,
+      "detail": "resolveOtzarretaQueryCore 902 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/scoring/leadScoreEngine.ts",
       "line": 32,
       "detail": "calculateLeadScore CC=25"
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/seating/seating-codec.ts",
+      "line": 214,
+      "detail": "decodeGuestRow CC=28"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/seating/seating-codec.ts",
+      "line": 357,
+      "detail": "decodePlan CC=27"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/seating/seating-plan.ts",
+      "line": 659,
+      "detail": "updateGuest CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/security/adminGuard.ts",
       "line": 32,
       "detail": "requireAdmin CC=22"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/security/ssotIntegrityGuard.ts",
+      "line": 131,
+      "detail": "validateSsotInvariants CC=21"
     },
     {
       "code": "CC_EXCEEDED",
@@ -502,8 +892,20 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/seo/otzarreta-dominance-engine.ts",
-      "line": 1003,
+      "line": 1045,
       "detail": "buildFaqs CC=22"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/seo/schemaOrgGenerator.ts",
+      "line": 173,
+      "detail": "buildDynamicArtistSchema CC=16"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/seo/schemaOrgGenerator.ts",
+      "line": 173,
+      "detail": "buildDynamicArtistSchema 214 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -522,6 +924,30 @@
       "file": "src/lib/seo/spainMunicipalityCoverage.ts",
       "line": 170,
       "detail": "buildCoverage CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/seo/spainMunicipalityCoverage.ts",
+      "line": 379,
+      "detail": "findMunicipalityByQuery CC=20"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/services/marketplace/buybox-matching-engine.ts",
+      "line": 105,
+      "detail": "scoreMarketplaceEntity CC=28"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/services/marketplace/buybox-matching-engine.ts",
+      "line": 393,
+      "detail": "resolveNearest3pProvider CC=53"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/lib/services/marketplace/buybox-matching-engine.ts",
+      "line": 393,
+      "detail": "resolveNearest3pProvider 202 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -567,6 +993,18 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/taxonomy/universal-taxonomy-router.ts",
+      "line": 438,
+      "detail": "inferVerticalFromPathOrQuery CC=21"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/taxonomy/universal-taxonomy-router.ts",
+      "line": 487,
+      "detail": "deriveSupportedVerticals CC=18"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/venues/venueLiveAuditor.ts",
       "line": 50,
       "detail": "auditVenueLive CC=32"
@@ -597,6 +1035,12 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/lib/voice/voice-profile-engine.ts",
+      "line": 106,
+      "detail": "resolveVoiceProfile CC=18"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/lib/voice/voiceEngine.ts",
       "line": 163,
       "detail": "synthesizeSpeech CC=18"
@@ -604,20 +1048,26 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/whatsapp/whatsapp-concierge.ts",
-      "line": 212,
+      "line": 308,
       "detail": "parseInboundEvent CC=31"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/whatsapp/whatsapp-concierge.ts",
-      "line": 343,
-      "detail": "extractIntent CC=16"
+      "line": 442,
+      "detail": "extractIntent CC=27"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/lib/whatsapp/whatsapp-concierge.ts",
-      "line": 585,
-      "detail": "renderWhatsAppReply CC=18"
+      "line": 730,
+      "detail": "renderWhatsAppReply CC=23"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/lib/whatsapp/whatsapp-concierge.ts",
+      "line": 816,
+      "detail": "planConciergeReply CC=24"
     },
     {
       "code": "CC_EXCEEDED",
@@ -634,14 +1084,26 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/admin/compile-intent/route.ts",
-      "line": 97,
+      "line": 102,
       "detail": "POST CC=25"
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/app/api/admin/compiler/seal/route.ts",
+      "line": 84,
+      "detail": "POST CC=20"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/app/api/admin/dispatch/lock/route.ts",
-      "line": 28,
+      "line": 32,
       "detail": "POST CC=23"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/admin/dispatch/lock/route.ts",
+      "line": 139,
+      "detail": "DELETE CC=21"
     },
     {
       "code": "CC_EXCEEDED",
@@ -652,7 +1114,7 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/admin/managed-vendors/route.ts",
-      "line": 215,
+      "line": 216,
       "detail": "POST CC=23"
     },
     {
@@ -672,6 +1134,12 @@
       "file": "src/app/api/admin/providers/route.ts",
       "line": 113,
       "detail": "GET CC=22"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/admin/skills/route.ts",
+      "line": 148,
+      "detail": "POST CC=19"
     },
     {
       "code": "CC_EXCEEDED",
@@ -736,14 +1204,14 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/agents/chat/route.ts",
-      "line": 85,
-      "detail": "POST CC=206"
+      "line": 91,
+      "detail": "POST CC=221"
     },
     {
       "code": "FUNCTION_TOO_LONG",
       "file": "src/app/api/agents/chat/route.ts",
-      "line": 85,
-      "detail": "POST 611 líneas"
+      "line": 91,
+      "detail": "POST 672 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -779,25 +1247,25 @@
       "code": "CC_EXCEEDED",
       "file": "src/app/api/auth/admin-verify/route.ts",
       "line": 15,
-      "detail": "POST CC=43"
+      "detail": "POST CC=53"
     },
     {
       "code": "FUNCTION_TOO_LONG",
       "file": "src/app/api/auth/admin-verify/route.ts",
       "line": 15,
-      "detail": "POST 215 líneas"
+      "detail": "POST 233 líneas"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/auth/recovery-3phase/route.ts",
       "line": 61,
-      "detail": "POST CC=43"
+      "detail": "POST CC=50"
     },
     {
       "code": "FUNCTION_TOO_LONG",
       "file": "src/app/api/auth/recovery-3phase/route.ts",
       "line": 61,
-      "detail": "POST 274 líneas"
+      "detail": "POST 282 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -808,8 +1276,20 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/booking/accept/route.ts",
-      "line": 103,
-      "detail": "POST CC=17"
+      "line": 36,
+      "detail": "GET CC=36"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/booking/accept/route.ts",
+      "line": 210,
+      "detail": "POST CC=60"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/app/api/booking/accept/route.ts",
+      "line": 210,
+      "detail": "POST 358 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -831,15 +1311,39 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/app/api/booking/reject/route.ts",
+      "line": 30,
+      "detail": "POST CC=62"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/app/api/booking/reject/route.ts",
+      "line": 30,
+      "detail": "POST 320 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/app/api/booking/request/route.ts",
-      "line": 56,
-      "detail": "validateBookingRequest CC=37"
+      "line": 68,
+      "detail": "validateBookingRequest CC=43"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/booking/settlement/route.ts",
       "line": 34,
       "detail": "POST CC=23"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/calendar/[kind]/[slug]/deposit/route.ts",
+      "line": 131,
+      "detail": "POST CC=65"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/app/api/calendar/[kind]/[slug]/deposit/route.ts",
+      "line": 131,
+      "detail": "POST 440 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -855,9 +1359,27 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/app/api/career/import/route.ts",
+      "line": 16,
+      "detail": "POST CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/career/releases/route.ts",
+      "line": 279,
+      "detail": "PATCH CC=26"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/app/api/chat/concierge/route.ts",
-      "line": 96,
-      "detail": "POST CC=41"
+      "line": 145,
+      "detail": "POST CC=104"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/app/api/chat/concierge/route.ts",
+      "line": 145,
+      "detail": "POST 356 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -873,9 +1395,57 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/app/api/concierge/chat/route.ts",
+      "line": 279,
+      "detail": "extractThreadMemory CC=17"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/concierge/chat/route.ts",
+      "line": 337,
+      "detail": "buildCartItemFromMemory CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/concierge/chat/route.ts",
+      "line": 384,
+      "detail": "generateNeuralConciergeResponse CC=20"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/concierge/chat/route.ts",
+      "line": 510,
+      "detail": "determineActionForQuery CC=39"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/concierge/chat/route.ts",
+      "line": 622,
+      "detail": "resolveDeterministicFallback CC=121"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/app/api/concierge/chat/route.ts",
+      "line": 622,
+      "detail": "resolveDeterministicFallback 369 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/concierge/chat/route.ts",
+      "line": 992,
+      "detail": "POST CC=19"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/app/api/contracts/generate/route.ts",
-      "line": 46,
-      "detail": "POST CC=20"
+      "line": 61,
+      "detail": "POST CC=57"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/app/api/contracts/generate/route.ts",
+      "line": 61,
+      "detail": "POST 304 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -915,8 +1485,14 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/app/api/fleet/waybills/[id]/route.ts",
+      "line": 51,
+      "detail": "GET CC=23"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/app/api/geo/acoustic-calculate/route.ts",
-      "line": 18,
+      "line": 19,
       "detail": "isVenueAcousticInput CC=19"
     },
     {
@@ -946,13 +1522,13 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/oracle/chat/route.ts",
-      "line": 66,
-      "detail": "buildDeterministicExecutiveReply CC=22"
+      "line": 68,
+      "detail": "buildDeterministicExecutiveReply CC=30"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/oracle/chat/route.ts",
-      "line": 125,
+      "line": 150,
       "detail": "POST CC=26"
     },
     {
@@ -960,24 +1536,6 @@
       "file": "src/app/api/outreach/intake/route.ts",
       "line": 242,
       "detail": "POST CC=24"
-    },
-    {
-      "code": "CC_EXCEEDED",
-      "file": "src/app/api/profiles/search/route.ts",
-      "line": 402,
-      "detail": "queryStaticProviders CC=141"
-    },
-    {
-      "code": "FUNCTION_TOO_LONG",
-      "file": "src/app/api/profiles/search/route.ts",
-      "line": 402,
-      "detail": "queryStaticProviders 283 líneas"
-    },
-    {
-      "code": "CC_EXCEEDED",
-      "file": "src/app/api/profiles/search/route.ts",
-      "line": 686,
-      "detail": "GET CC=45"
     },
     {
       "code": "CC_EXCEEDED",
@@ -1005,6 +1563,18 @@
     },
     {
       "code": "CC_EXCEEDED",
+      "file": "src/app/api/quote/generate-lock/route.ts",
+      "line": 32,
+      "detail": "POST CC=21"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/quote/smoke-test-lock/route.ts",
+      "line": 69,
+      "detail": "POST CC=16"
+    },
+    {
+      "code": "CC_EXCEEDED",
       "file": "src/app/api/rag/query/route.ts",
       "line": 15,
       "detail": "sanitizeRagNode CC=18"
@@ -1024,20 +1594,26 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/reservar/solista/deposit/route.ts",
-      "line": 120,
+      "line": 126,
       "detail": "parseDepositRequest CC=16"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/reservar/solista/deposit/route.ts",
-      "line": 200,
-      "detail": "POST CC=48"
+      "line": 238,
+      "detail": "POST CC=52"
     },
     {
       "code": "FUNCTION_TOO_LONG",
       "file": "src/app/api/reservar/solista/deposit/route.ts",
-      "line": 200,
-      "detail": "POST 350 líneas"
+      "line": 238,
+      "detail": "POST 416 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/app/api/reservar/test-1eur/route.ts",
+      "line": 12,
+      "detail": "POST CC=16"
     },
     {
       "code": "CC_EXCEEDED",
@@ -1048,14 +1624,14 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/stripe/webhook/route.ts",
-      "line": 41,
-      "detail": "POST CC=48"
+      "line": 158,
+      "detail": "POST CC=118"
     },
     {
       "code": "FUNCTION_TOO_LONG",
       "file": "src/app/api/stripe/webhook/route.ts",
-      "line": 41,
-      "detail": "POST 246 líneas"
+      "line": 158,
+      "detail": "POST 551 líneas"
     },
     {
       "code": "CC_EXCEEDED",
@@ -1120,7 +1696,7 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/vendor/crm/leads/route.ts",
-      "line": 167,
+      "line": 168,
       "detail": "POST CC=16"
     },
     {
@@ -1168,20 +1744,68 @@
     {
       "code": "CC_EXCEEDED",
       "file": "src/app/api/webhooks/whatsapp-concierge/route.ts",
-      "line": 129,
-      "detail": "POST CC=19"
+      "line": 138,
+      "detail": "POST CC=37"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/app/api/webhooks/whatsapp-concierge/route.ts",
+      "line": 138,
+      "detail": "POST 322 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/components/seating/RoomSetupPanel.tsx",
+      "line": 116,
+      "detail": "RoomSetupPanel CC=21"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/components/seating/RoomSetupPanel.tsx",
+      "line": 116,
+      "detail": "RoomSetupPanel 224 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/components/seating/SeatingBoard.tsx",
+      "line": 100,
+      "detail": "SeatingBoard CC=23"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/components/seating/SeatingBoard.tsx",
+      "line": 100,
+      "detail": "SeatingBoard 237 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/components/seating/SeatingHeaderActions.tsx",
+      "line": 98,
+      "detail": "buildPlanSvg CC=34"
+    },
+    {
+      "code": "FUNCTION_TOO_LONG",
+      "file": "src/components/seating/SeatingHeaderActions.tsx",
+      "line": 98,
+      "detail": "buildPlanSvg 234 líneas"
     },
     {
       "code": "CC_EXCEEDED",
       "file": "src/components/seating/SeatingPlanner.tsx",
-      "line": 83,
-      "detail": "SeatingPlanner CC=20"
+      "line": 146,
+      "detail": "SeatingPlanner CC=42"
     },
     {
       "code": "FUNCTION_TOO_LONG",
       "file": "src/components/seating/SeatingPlanner.tsx",
-      "line": 83,
-      "detail": "SeatingPlanner 297 líneas"
+      "line": 146,
+      "detail": "SeatingPlanner 457 líneas"
+    },
+    {
+      "code": "CC_EXCEEDED",
+      "file": "src/components/seating/TableGlyph.tsx",
+      "line": 80,
+      "detail": "TableGlyph CC=18"
     }
   ],
   "verdict": "FAIL"

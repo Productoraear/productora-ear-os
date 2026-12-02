@@ -9,7 +9,7 @@
  *  - Viaje cinemático en scrollytelling por las 4 verticales de EAR OS.
  *  - Transición de paleta soberana (Oro #ecb613 -> Cyan #00E5FF -> Rubí #FF2B44).
  *  - Sintetizador de audio procedural (Web Audio API) con pulso a 40 Hz y feedback háptico.
- *  - Estética OLED pura (#030305, #050507, sin w-screen).
+ *  - Estética OLED pura (#030305, #07070a, w-full max-w-full overflow-x-hidden).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -313,17 +313,17 @@ export default function SovereignHorizonJourney() {
   }, [activeStation]);
 
   return (
-    <section className="relative w-full min-h-[750px] lg:min-h-[820px] bg-[#030305] text-white overflow-hidden border-b border-white/10 flex flex-col justify-between">
-      {/* 🌌 KINETIC CANVAS HORIZON (ESTILO VIGIL HORIZONX) */}
+    <section className="relative w-full max-w-full min-h-[750px] lg:min-h-[820px] bg-[#030305] text-white overflow-hidden overflow-x-hidden border-b border-white/10 flex flex-col justify-between [contain:layout_paint_style]">
+      {/* KINETIC CANVAS HORIZON (ESTILO VIGIL HORIZONX) */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full pointer-events-none z-0"
       />
 
-      {/* 🎛️ BARRA DE ESTADO TÁCTICA & AUDIO PROCEDURAL */}
+      {/* BARRA DE ESTADO TÁCTICA & AUDIO PROCEDURAL */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-white/15 backdrop-blur-md">
+          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#07070a]/80 border border-white/10 backdrop-blur-2xl">
             <span
               className="w-2 h-2 rounded-full animate-ping"
               style={{ backgroundColor: activeStation.accent }}
@@ -341,7 +341,7 @@ export default function SovereignHorizonJourney() {
         <button
           type="button"
           onClick={toggleSound}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 hover:border-[#ecb613]/50 backdrop-blur-md transition-all cursor-pointer text-xs font-mono text-zinc-300 hover:text-white"
+          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#07070a]/80 border border-white/10 hover:border-[#ecb613]/50 backdrop-blur-2xl transition-all cursor-pointer text-xs font-mono text-zinc-300 hover:text-white"
           title={soundEnabled ? 'Silenciar síntesis procedural' : 'Activar síntesis de frecuencia 40Hz'}
         >
           {soundEnabled ? (
@@ -358,7 +358,7 @@ export default function SovereignHorizonJourney() {
         </button>
       </div>
 
-      {/* 🚀 ESCENARIO PRINCIPAL DEL VIAJE (SCROLLYTELLING VIEWPORT) */}
+      {/* ESCENARIO PRINCIPAL DEL VIAJE (SCROLLYTELLING VIEWPORT) */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Lado Izquierdo: Estación Activa & Copys Cinemáticos */}
         <div className="lg:col-span-7 space-y-6">
@@ -397,7 +397,7 @@ export default function SovereignHorizonJourney() {
             {activeStation.specs.map((spec, i) => (
               <div
                 key={i}
-                className="p-3.5 rounded-xl bg-black/60 border border-white/10 backdrop-blur-md"
+                className="p-3.5 rounded-xl bg-[#07070a]/80 border border-white/10 backdrop-blur-2xl [contain:layout_paint_style]"
               >
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block">
                   {spec.label}
@@ -434,7 +434,7 @@ export default function SovereignHorizonJourney() {
         {/* Lado Derecho: HUD Holográfico de Telemetría Dinámica */}
         <div className="lg:col-span-5">
           <div
-            className="rounded-3xl bg-[#09090d]/90 border p-6 sm:p-8 backdrop-blur-xl relative overflow-hidden shadow-2xl transition-all"
+            className="rounded-3xl bg-[#07070a]/90 border p-6 sm:p-8 backdrop-blur-2xl relative overflow-hidden shadow-2xl transition-all [contain:layout_paint_style]"
             style={{ borderColor: `rgba(${activeStation.accentRgb}, 0.35)` }}
           >
             {/* Halo de Neón Soberano */}
@@ -493,8 +493,8 @@ export default function SovereignHorizonJourney() {
         </div>
       </div>
 
-      {/* 🧭 SELECTOR DE ESTACIONES HORIZONTALES (VIGIL NAVIGATION DOCK) */}
-      <div className="relative z-10 w-full border-t border-white/10 bg-black/60 backdrop-blur-md py-4 px-4 sm:px-6 lg:px-8">
+      {/* SELECTOR DE ESTACIONES HORIZONTALES (VIGIL NAVIGATION DOCK) */}
+      <div className="relative z-10 w-full border-t border-white/10 bg-[#030305]/85 backdrop-blur-2xl py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 hidden md:inline-block">
             Selector de Vertical Soberana:

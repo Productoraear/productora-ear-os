@@ -26,6 +26,12 @@ import type {
 import type { CoupleCalibration } from '@/lib/matching/calibratorTypes';
 import { buildEntityCalendarHref } from '@/lib/calendar/entity-calendar-engine';
 import { inferCalendarKindFromCategory } from '@/lib/calendar/entity-calendar-types';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import {
+    maskContactInfo,
+    sanitizeCommercialIdentity,
+    toCentralitaTelHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 /**
  * 📦 B1.04B — NEURAL PROVIDER TINDER MATCH (200 DIMENSIONES BILATERALES)
@@ -295,7 +301,9 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             </div>
 
                             <div>
-                                <h4 className="text-lg font-bold font-syne text-white">{activeSwipeProvider.name}</h4>
+                                <h4 className="text-lg font-bold font-syne text-white">
+                                    {sanitizeCommercialIdentity(activeSwipeProvider.name)}
+                                </h4>
                                 <p className="text-xs text-zinc-400 flex items-center gap-1 mt-1 font-mono">
                                     <MapPin size={12} className="text-zinc-500" />
                                     <span>{activeSwipeProvider.province}</span>
@@ -309,7 +317,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             </div>
 
                             <p className="text-xs text-zinc-300 line-clamp-3 leading-relaxed">
-                                {activeSwipeProvider.description}
+                                {maskContactInfo(sanitizeCommercialIdentity(activeSwipeProvider.description))}
                             </p>
 
                             <div className="flex gap-3 pt-2">
@@ -382,7 +390,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     <div className="p-5 space-y-3">
                                         <div className="space-y-1">
                                             <h4 className="text-base font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
-                                                {p.name}
+                                                {sanitizeCommercialIdentity(p.name)}
                                             </h4>
                                             <p className="text-xs text-zinc-400 flex items-center gap-1.5 font-mono">
                                                 <MapPin size={12} className="text-zinc-500" />
@@ -394,7 +402,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                         </div>
 
                                         <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
-                                            {p.description}
+                                            {maskContactInfo(sanitizeCommercialIdentity(p.description))}
                                         </p>
 
                                         {/* Fortalezas de Match Bilateral */}
@@ -457,7 +465,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     Auditoría Bilateral 200D
                                 </span>
                                 <h3 className="text-lg font-bold font-syne text-white">
-                                    {inspectedProvider.provider.name}
+                                    {sanitizeCommercialIdentity(inspectedProvider.provider.name)}
                                 </h3>
                                 <p className="text-xs text-zinc-400 font-mono">
                                     {inspectedProvider.provider.category} · {inspectedProvider.provider.province}
@@ -548,11 +556,11 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                 Ver agenda y bloquear fecha
                             </a>
                             <a
-                                href={inspectedProvider.provider.contactHref || 'tel:+34693693048'}
+                                href={toCentralitaTelHref()}
                                 className="w-full py-2.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-mono text-[11px] flex items-center justify-center gap-2"
                             >
                                 <PhoneCall size={13} />
-                                Llamar a {inspectedProvider.provider.name}
+                                Llamar a Centralita EAR ({CENTRALITA_EAR_OS})
                             </a>
                         </div>
                     </div>

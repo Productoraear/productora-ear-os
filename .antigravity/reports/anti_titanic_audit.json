@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-23T11:09:54.117Z",
+  "timestamp": "2026-12-02T14:09:30.098Z",
   "staticChecks": {
     "success": true
   },
@@ -31,8 +31,7 @@
     ]
   },
   "ssotCheck": {
-    "success": false,
-    "error": "Command failed: npm run audit:ssot"
+    "success": true
   },
   "exitCode": 0
 }

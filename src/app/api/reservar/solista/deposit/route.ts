@@ -6,6 +6,12 @@ import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import { DEPOSITO_STRIPE_EUR, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { LANDING_CLUSTERS, sanitizeLandingSlug } from '@/lib/reservar/landing-attribution';
+import {
+  IdempotencyLedger,
+  InMemoryIdempotencyStore,
+  deriveIdempotencyUuidV5,
+  type IdempotencyRequest,
+} from '@/lib/kernel/idempotency-ledger';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -187,6 +193,38 @@ interface StripeErrorView {
   readonly code: string;
 }
 
+interface SolistaDepositSuccessPayload {
+  readonly url: string;
+  readonly orderId: string;
+  readonly priceLockHash: string;
+  readonly idempotencyUuidV5: string;
+  readonly depositCents: number;
+  readonly fecha: string;
+  readonly landingSlug: string;
+  readonly landingCluster: string;
+}
+
+class SolistaDepositHttpError extends Error {
+  readonly status: number;
+  readonly payload: Record<string, unknown>;
+  readonly responseHeaders: Record<string, string>;
+
+  constructor(
+    status: number,
+    payload: Record<string, unknown>,
+    responseHeaders: Record<string, string> = { 'Cache-Control': 'no-store' },
+  ) {
+    super(typeof payload.error === 'string' ? payload.error : `HTTP_${status}`);
+    this.status = status;
+    this.payload = payload;
+    this.responseHeaders = responseHeaders;
+  }
+}
+
+const solistaDepositLedger = new IdempotencyLedger<SolistaDepositSuccessPayload>(
+  new InMemoryIdempotencyStore<SolistaDepositSuccessPayload>(),
+);
+
 /** Extrae la vista tipada de un error de Stripe; `null` si no lo es. */
 function asStripeError(error: unknown): StripeErrorView | null {
   if (typeof error !== 'object' || error === null) return null;
@@ -252,211 +290,264 @@ export async function POST(req: NextRequest) {
     const attributionSlug = landingSlug ?? '';
     const attributionCluster = landingCluster ?? '';
     const attributionFormatId = landingFormatId ?? '';
-
-    // ── W06-001 · GUARDIÁN ANTI-COLISIÓN ACID ──────────────────────────────
-    // Verificación atómica de disponibilidad ANTES de materializar la sesión
-    // Stripe. Impide que dos clientes reserven el mismo sábado.
-    const availability = await checkDateAvailability({
-      eventDate: fecha,
-      artistProfileId,
-      // Aislamiento por entidad: la agenda del artista evaluado, no la global.
-      entityKind: 'artista',
-      entitySlug: artistProfileId,
-    });
-
-    if (!availability.available) {
-      // La fecha inválida es un error de cliente (400), no una colisión (409).
-      if (availability.reason === 'INVALID_DATE') {
-        return NextResponse.json(
-          {
-            ok: false,
-            error: 'Fecha inválida: el motor de disponibilidad no pudo interpretar el día solicitado.',
-            reason: availability.reason,
-          },
-          { status: 400, headers: { 'Cache-Control': 'no-store' } }
-        );
-      }
-
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'DATE_LOCK_CONTENTION',
-          error:
-            'La fecha solicitada ya está comprometida por una reserva activa. Selecciona otro día o contacta por WhatsApp para la lista de espera prioritaria.',
-          reason: availability.reason,
-          conflictingBlockId: availability.conflictingBlockId,
-          conflictingProductionId: availability.conflictingProductionId,
-        },
-        { status: 409, headers: { 'Cache-Control': 'no-store' } }
-      );
-    }
-
-    // ── P0-3 · ESCRITURA DEL CANDADO (reserva pesimista, no sólo lectura) ───
-    // La comprobación anterior es un `SELECT`: con 100 compradores simultáneos,
-    // todos ven la fecha libre y reciben checkout (sobreventa MEDIDA: 82/100).
-    // El candado se MATERIALIZA aquí: el primero que escribe gana y los demás
-    // reciben 409. El writer es serializable (cola en proceso + transacción
-    // interactiva en PostgreSQL), de ahí la exclusión mutua.
     const lockHolder = artistProfileId ?? 'edwin-agudelo';
-    const lockTicket = `${idempotencyKey ?? crypto.randomUUID()}-${Date.now()}`;
-    const lockSha256 = crypto
-      .createHash('sha256')
-      .update(`${lockHolder}::${fecha}::${lockTicket}`)
-      .digest('hex');
-
-    const dateLock = await lockDateAtomically({
-      eventDate: fecha,
-      artistProfileId: lockHolder,
-      entityKind: 'artista',
-      entitySlug: lockHolder,
-      // Sin franja declarada, la agenda es exclusiva: un evento por artista/día.
-      clientName: 'Depósito Price-Lock pendiente',
-      stripeSessionId: lockTicket,
-      priceLockSha256: lockSha256,
-      totalAmountEur: totalEstimado > 0 ? totalEstimado : undefined,
-      depositAmountEur: DEPOSITO_STRIPE_EUR,
-      status: 'PENDING_DEPOSIT',
-      location: `Reserva ${formato} · ${distanciaKm} km`,
-    });
-
-    if (!dateLock.success) {
-      const isInvalidDate = dateLock.reason === 'INVALID_DATE';
-      return NextResponse.json(
-        {
-          ok: false,
-          code: 'DATE_LOCK_CONTENTION',
-          reason: dateLock.reason,
-          error: isInvalidDate
-            ? 'Fecha inválida: el motor de bloqueo no pudo interpretar el día solicitado.'
-            : 'Otro comprador acaba de bloquear ese día con este artista. Selecciona otra fecha o entra en la lista de espera por WhatsApp en el +34 693 693 048.',
-          conflictingProductionId: dateLock.productionId,
-          conflictingBlockId: dateLock.blockId,
-        },
-        { status: isInvalidDate ? 400 : 409, headers: { 'Cache-Control': 'no-store' } }
-      );
-    }
 
     // Idempotencia de orden: si el cliente aporta una clave estable, dos reintentos
-    // del mismo intento producen el MISMO orderId, el MISMO priceLockHash y, por
-    // tanto, EXACTAMENTE una sesión Stripe (SCORECARD Ω-DIAMANTE §19).
+    // del mismo intento producen el MISMO orderId, el MISMO priceLockHash y el MISMO
+    // UUID v5 determinista RFC 4122 (SCORECARD Ω-DIAMANTE §19).
     const orderId = `EAR-SOLISTA-${idempotencyKey ?? Date.now()}`;
     const priceLockHash = crypto
       .createHash('sha256')
       .update(`${orderId}-${DEPOSIT_CENTS}-${fecha}-${stripeSecret}`)
       .digest('hex');
+    const priceLockRef = { idempotencyKey: priceLockHash };
 
-    // Si Stripe no emite enlace de pago, el candado se LIBERA: una caída de la
-    // pasarela no puede congelar la agenda del artista (compensación explícita).
-    const releaseDateLock = async (): Promise<void> => {
-      try {
-        await unlockDateAtomically({
-          stripeSessionId: lockTicket,
+    const operationScopeToken = idempotencyKey
+      ? crypto.createHash('sha256').update(idempotencyKey).digest('hex').slice(0, 32)
+      : crypto.randomUUID().replace(/-/g, '');
+
+    const idempotencyRequest: IdempotencyRequest = {
+      domain: 'STRIPE_CHARGE',
+      entityId: lockHolder,
+      operation: `solista_deposit:${operationScopeToken}`,
+      eventDateIso: fecha,
+      amountCents: DEPOSIT_CENTS,
+      currency: 'EUR',
+      metadata: {
+        formato,
+        distanciaKm,
+        horaFin,
+        totalEstimadoCents: Math.round(totalEstimado * 100),
+      },
+    };
+    const expectedUuidV5 = deriveIdempotencyUuidV5(idempotencyRequest);
+    const stripeClient = stripe;
+
+    const idempotentOutcome = await solistaDepositLedger.executeOnce(
+      idempotencyRequest,
+      async (stripeIdempotencyKey: string): Promise<SolistaDepositSuccessPayload> => {
+        // ── W06-001 · GUARDIÁN ANTI-COLISIÓN ACID ──────────────────────────────
+        // Verificación atómica de disponibilidad ANTES de materializar la sesión
+        // Stripe. Impide que dos clientes reserven el mismo sábado.
+        const availability = await checkDateAvailability({
+          eventDate: fecha,
+          artistProfileId,
+          // Aislamiento por entidad: la agenda del artista evaluado, no la global.
+          entityKind: 'artista',
+          entitySlug: artistProfileId,
+        });
+
+        if (!availability.available) {
+          // La fecha inválida es un error de cliente (400), no una colisión (409).
+          if (availability.reason === 'INVALID_DATE') {
+            throw new SolistaDepositHttpError(400, {
+              ok: false,
+              error: 'Fecha inválida: el motor de disponibilidad no pudo interpretar el día solicitado.',
+              reason: availability.reason,
+            });
+          }
+
+          throw new SolistaDepositHttpError(409, {
+            ok: false,
+            code: 'DATE_LOCK_CONTENTION',
+            error:
+              'La fecha solicitada ya está comprometida por una reserva activa. Selecciona otro día o contacta por WhatsApp para la lista de espera prioritaria.',
+            reason: availability.reason,
+            conflictingBlockId: availability.conflictingBlockId,
+            conflictingProductionId: availability.conflictingProductionId,
+          });
+        }
+
+        // ── P0-3 · ESCRITURA DEL CANDADO (reserva pesimista, no sólo lectura) ───
+        const lockTicket = `${idempotencyKey ?? crypto.randomUUID()}-${Date.now()}`;
+        const lockSha256 = crypto
+          .createHash('sha256')
+          .update(`${lockHolder}::${fecha}::${lockTicket}`)
+          .digest('hex');
+
+        const dateLock = await lockDateAtomically({
           eventDate: fecha,
           artistProfileId: lockHolder,
           entityKind: 'artista',
           entitySlug: lockHolder,
+          // Sin franja declarada, la agenda es exclusiva: un evento por artista/día.
+          clientName: 'Depósito Price-Lock pendiente',
+          stripeSessionId: lockTicket,
+          priceLockSha256: lockSha256,
+          totalAmountEur: totalEstimado > 0 ? totalEstimado : undefined,
+          depositAmountEur: DEPOSITO_STRIPE_EUR,
+          status: 'PENDING_DEPOSIT',
+          location: `Reserva ${formato} · ${distanciaKm} km`,
         });
-      } catch (unlockError: unknown) {
-        console.error('[SOLISTA DEPOSIT] No se pudo liberar el candado de fecha', classifyDbFailure(unlockError));
-      }
-    };
 
-    let session: Stripe.Checkout.Session;
-    try {
-      session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
-      mode: 'payment',
-      success_url: `${BASE_URL}/reservar/solista?deposit=confirmado&order_id=${orderId}&lock=${priceLockHash.slice(0, 16)}&session_id={CHECKOUT_SESSION_ID}${attributionSlug ? `&landing=${encodeURIComponent(attributionSlug)}&cluster=${encodeURIComponent(attributionCluster)}` : ''}`,
-      cancel_url: `${BASE_URL}/reservar/solista?deposit=cancelado`,
-      line_items: [
-        {
-          price_data: {
-            currency: 'eur',
-            product_data: {
-              name: `Depósito Vinculante de Reserva — ${formato === 'mariachi' ? 'Mariachi de Gala' : 'Solista S-Class'}`,
-              description: `Bloqueo inmutable de fecha ${fecha} · Distancia ${distanciaKm} km · Fin ~${horaFin || 'N/D'} · Presupuesto total ${totalEstimado || 0} €`,
+        if (!dateLock.success) {
+          const isInvalidDate = dateLock.reason === 'INVALID_DATE';
+          throw new SolistaDepositHttpError(isInvalidDate ? 400 : 409, {
+            ok: false,
+            code: 'DATE_LOCK_CONTENTION',
+            reason: dateLock.reason,
+            error: isInvalidDate
+              ? 'Fecha inválida: el motor de bloqueo no pudo interpretar el día solicitado.'
+              : 'Otro comprador acaba de bloquear ese día con este artista. Selecciona otra fecha o entra en la lista de espera por WhatsApp en el +34 693 693 048.',
+            conflictingProductionId: dateLock.productionId,
+            conflictingBlockId: dateLock.blockId,
+          });
+        }
+
+        // Si Stripe no emite enlace de pago, el candado se LIBERA: una caída de la
+        // pasarela no puede congelar la agenda del artista (compensación explícita).
+        const releaseDateLock = async (): Promise<void> => {
+          try {
+            await unlockDateAtomically({
+              stripeSessionId: lockTicket,
+              eventDate: fecha,
+              artistProfileId: lockHolder,
+              entityKind: 'artista',
+              entitySlug: lockHolder,
+            });
+          } catch (unlockError: unknown) {
+            console.error('[SOLISTA DEPOSIT] No se pudo liberar el candado de fecha', classifyDbFailure(unlockError));
+          }
+        };
+
+        let session: Stripe.Checkout.Session;
+        try {
+          session = await stripeClient.checkout.sessions.create(
+            {
+              payment_method_types: ['card'],
+              mode: 'payment',
+              success_url: `${BASE_URL}/reservar/solista?deposit=confirmado&order_id=${orderId}&lock=${priceLockHash.slice(0, 16)}&session_id={CHECKOUT_SESSION_ID}${attributionSlug ? `&landing=${encodeURIComponent(attributionSlug)}&cluster=${encodeURIComponent(attributionCluster)}` : ''}`,
+              cancel_url: `${BASE_URL}/reservar/solista?deposit=cancelado`,
+              line_items: [
+                {
+                  price_data: {
+                    currency: 'eur',
+                    product_data: {
+                      name: `Depósito Vinculante de Reserva — ${formato === 'mariachi' ? 'Mariachi de Gala' : 'Solista S-Class'}`,
+                      description: `Bloqueo inmutable de fecha ${fecha} · Distancia ${distanciaKm} km · Fin ~${horaFin || 'N/D'} · Presupuesto total ${totalEstimado || 0} €`,
+                    },
+                    unit_amount: DEPOSIT_CENTS,
+                  },
+                  quantity: 1,
+                },
+              ],
+              metadata: {
+                orderId,
+                tipo: 'DEPOSITO_SOLISTA_S_CLASS',
+                fecha,
+                formato,
+                distanciaKm: String(distanciaKm),
+                horaFin,
+                totalEstimado: String(totalEstimado),
+                artistProfileId: artistProfileId ?? '',
+                depositCents: String(DEPOSIT_CENTS),
+                idempotencyKey: idempotencyKey ?? '',
+                idempotencyUuidV5: stripeIdempotencyKey,
+                priceLockIdempotencyRef: priceLockRef.idempotencyKey,
+                // Atribución comercial: la landing que originó el depósito.
+                landingSlug: attributionSlug,
+                landingCluster: attributionCluster,
+                landingFormatId: attributionFormatId,
+                priceLockHash,
+              },
             },
-            unit_amount: DEPOSIT_CENTS,
-          },
-          quantity: 1,
-        },
-      ],
-      metadata: {
-        orderId,
-        tipo: 'DEPOSITO_SOLISTA_S_CLASS',
-        fecha,
-        formato,
-        distanciaKm: String(distanciaKm),
-        horaFin,
-        totalEstimado: String(totalEstimado),
-        artistProfileId: artistProfileId ?? '',
-        depositCents: String(DEPOSIT_CENTS),
-        idempotencyKey: idempotencyKey ?? '',
-        // Atribución comercial: la landing que originó el depósito.
-        landingSlug: attributionSlug,
-        landingCluster: attributionCluster,
-        landingFormatId: attributionFormatId,
-        priceLockHash,
+            { idempotencyKey: stripeIdempotencyKey },
+          );
+        } catch (stripeFailure: unknown) {
+          await releaseDateLock();
+          throw stripeFailure;
+        }
+
+        // Despacho asíncrono al workflow n8n de Stripe Price-Lock (no bloqueante).
+        fireAndForgetN8n('stripe-price-lock', {
+          event: 'deposit_session_created',
+          orderId,
+          priceLockHash,
+          priceLockIdempotencyRef: priceLockRef.idempotencyKey,
+          idempotencyUuidV5: stripeIdempotencyKey,
+          fecha,
+          formato,
+          distanciaKm,
+          horaFin,
+          totalEstimado,
+          depositCents: DEPOSIT_CENTS,
+          artistProfileId: artistProfileId ?? '',
+          idempotencyKey: idempotencyKey ?? '',
+          // Atribución: n8n recibe de qué landing vino el dinero (cero leads huérfanos).
+          landingSlug: attributionSlug,
+          landingCluster: attributionCluster,
+          landingFormatId: attributionFormatId,
+          sessionId: session.id,
+          timestamp: new Date().toISOString(),
+        });
+
+        // Sin URL de checkout no hay pago posible: fallar explícito, nunca devolver null.
+        if (!session.url) {
+          console.error('[SOLISTA DEPOSIT] Stripe devolvió una sesión sin URL de checkout', session.id);
+          await releaseDateLock();
+          throw new SolistaDepositHttpError(502, {
+            ok: false,
+            code: 'STRIPE_NO_CHECKOUT_URL',
+            error:
+              'Stripe no generó el enlace de pago. Reintenta en unos segundos o contacta por WhatsApp al +34 693 693 048.',
+            orderId,
+            priceLockHash,
+          });
+        }
+
+        return {
+          url: session.url,
+          orderId,
+          priceLockHash,
+          idempotencyUuidV5: stripeIdempotencyKey,
+          depositCents: DEPOSIT_CENTS,
+          fecha,
+          landingSlug: attributionSlug,
+          landingCluster: attributionCluster,
+        };
       },
-    }, idempotencyKey ? { idempotencyKey: priceLockHash } : undefined);
-    } catch (stripeFailure: unknown) {
-      await releaseDateLock();
-      throw stripeFailure;
-    }
+    );
 
-    // Despacho asíncrono al workflow n8n de Stripe Price-Lock (no bloqueante).
-    // `fireAndForgetN8n` delega en `dispatchToN8n`, que reintenta con backoff y
-    // encola en DLQ si n8n cae: jamás retrasa ni tumba esta respuesta.
-    fireAndForgetN8n('stripe-price-lock', {
-      event: 'deposit_session_created',
-      orderId,
-      priceLockHash,
-      fecha,
-      formato,
-      distanciaKm,
-      horaFin,
-      totalEstimado,
-      depositCents: DEPOSIT_CENTS,
-      artistProfileId: artistProfileId ?? '',
-      idempotencyKey: idempotencyKey ?? '',
-      // Atribución: n8n recibe de qué landing vino el dinero (cero leads huérfanos).
-      landingSlug: attributionSlug,
-      landingCluster: attributionCluster,
-      landingFormatId: attributionFormatId,
-      sessionId: session.id,
-      timestamp: new Date().toISOString()
-    });
-
-    // Sin URL de checkout no hay pago posible: fallar explícito, nunca devolver null.
-    if (!session.url) {
-      console.error('[SOLISTA DEPOSIT] Stripe devolvió una sesión sin URL de checkout', session.id);
-      await releaseDateLock();
+    if (idempotentOutcome.outcome === 'CONFLICT_PAYLOAD_MISMATCH') {
       return NextResponse.json(
         {
           ok: false,
-          code: 'STRIPE_NO_CHECKOUT_URL',
+          code: 'CONFLICT_PAYLOAD_MISMATCH',
+          idempotencyUuidV5: idempotentOutcome.idempotencyKey,
           error:
-            'Stripe no generó el enlace de pago. Reintenta en unos segundos o contacta por WhatsApp al +34 693 693 048.',
-          orderId,
-          priceLockHash,
+            'La clave de idempotencia ya fue utilizada con parámetros distintos. Recalcula la reserva para emitir una nueva clave.',
         },
-        { status: 502, headers: { 'Cache-Control': 'no-store' } }
+        { status: 409, headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+
+    if (idempotentOutcome.outcome === 'IN_FLIGHT_LOCKED') {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: 'IDEMPOTENCY_IN_FLIGHT',
+          idempotencyUuidV5: idempotentOutcome.idempotencyKey,
+          error: 'Tu solicitud de fianza ya está siendo procesada. Espera unos segundos.',
+        },
+        { status: 409, headers: { 'Cache-Control': 'no-store', 'Retry-After': '5' } },
       );
     }
 
     return NextResponse.json(
       {
-        url: session.url,
-        orderId,
-        priceLockHash,
-        depositCents: DEPOSIT_CENTS,
-        fecha,
-        landingSlug: attributionSlug,
-        landingCluster: attributionCluster,
+        ...idempotentOutcome.result,
+        idempotencyUuidV5: expectedUuidV5,
+        replayed: idempotentOutcome.outcome === 'REPLAYED_DUPLICATE',
       },
-      { headers: { 'Cache-Control': 'no-store' } }
+      { headers: { 'Cache-Control': 'no-store' } },
     );
   } catch (error: unknown) {
+    if (error instanceof SolistaDepositHttpError) {
+      return NextResponse.json(error.payload, {
+        status: error.status,
+        headers: error.responseHeaders,
+      });
+    }
     // ════════════════════════════════════════════════════════════════════════
     // P0-1 · CLASIFICADOR DE FALLO (cero 500 mudo en la ruta del dinero)
     // ════════════════════════════════════════════════════════════════════════

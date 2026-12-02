@@ -81,6 +81,12 @@ import {
   CENTRALITA_EAR_OS,
   SPLIT_SOBERANO,
 } from '@/lib/constants/ear-os-ssot';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+  toCentralitaTelHref,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 export const dynamic = 'force-dynamic';
 
@@ -854,7 +860,11 @@ export default async function ProviderDetailPage({ params, searchParams }: PageP
   const priceDisplay = rawProvider.atomic_specs?.price || `Precio desde ${rawProvider.basePrice || 900}€`;
   const description = isBlacklisted
     ? `Servicio profesional homologado de ${category} para bodas y eventos en ${location}. Gestión centralizada vía Productora EAR con Split Soberano 80/10/10, fianza protegida Stripe de 100€ y garantía de ejecución S-Class.`
-    : cleanText(rawProvider.atomic_specs?.description || rawProvider.description_full || rawProvider.description);
+    : maskContactInfo(
+        sanitizeCommercialIdentity(
+          cleanText(rawProvider.atomic_specs?.description || rawProvider.description_full || rawProvider.description),
+        ),
+      );
 
   /**
    * 📸 DOCTRINA DE MEDIA VERIFICADA (W48 + Ley del Paciente Cero):
@@ -922,8 +932,14 @@ export default async function ProviderDetailPage({ params, searchParams }: PageP
     .slice(0, publicPreviewLimit)
     .filter((g: string) => /^https?:\/\//.test(g) && g !== NEUTRAL_COVER);
 
-  // FAQs
-  const faqs = getCategoryFAQs(rawProvider, category, location);
+  // FAQs (sanitizadas anti-bypass: 0 teléfonos locales ni identidades repetitivas)
+  const rawFaqs = getCategoryFAQs(rawProvider, category, location);
+  const faqs: Record<string, string> = Object.fromEntries(
+    Object.entries(rawFaqs).map(([q, a]) => [
+      maskContactInfo(sanitizeCommercialIdentity(q)),
+      maskContactInfo(sanitizeCommercialIdentity(String(a))),
+    ]),
+  );
 
   const servicesList = rawProvider.services_list || [
     'Atención Personalizada y Asesoría Musical',
@@ -1157,7 +1173,11 @@ export default async function ProviderDetailPage({ params, searchParams }: PageP
                     className="text-sm text-zinc-300 leading-relaxed font-light space-y-3 prose prose-invert max-w-none [&_a]:text-[#ecb613] [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
                     dangerouslySetInnerHTML={{
                       __html: sanitizeHtml(
-                        stripOriginLinksFromHtml(cleanText(rawProvider.raw_html || rawProvider.scraped_content)),
+                        maskContactInfo(
+                          sanitizeCommercialIdentity(
+                            stripOriginLinksFromHtml(cleanText(rawProvider.raw_html || rawProvider.scraped_content)),
+                          ),
+                        ),
                         {
                           allowedTags: ['b', 'i', 'em', 'strong', 'a', 'p', 'ul', 'ol', 'li', 'br', 'span', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
                           allowedAttributes: {
@@ -1460,11 +1480,11 @@ export default async function ProviderDetailPage({ params, searchParams }: PageP
                 />
 
                 <a
-                  href={CENTRALITA.tel}
+                  href={toCentralitaTelHref()}
                   className="w-full py-3.5 px-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                 >
                   <Phone size={14} className="text-[#ecb613]" />
-                  <span>Llamar a Centralita ({CENTRALITA.display})</span>
+                  <span>Llamar a Centralita ({CENTRALITA_EAR_OS})</span>
                 </a>
 
                 <a
@@ -1528,12 +1548,22 @@ export default async function ProviderDetailPage({ params, searchParams }: PageP
                   </div>
                 ) : (
                   <>
-                    <p className="text-[11px] text-zinc-400 leading-relaxed">
+                      <p className="text-[11px] text-zinc-400 leading-relaxed">
                       El teléfono y el WhatsApp de esta entidad están protegidos. Se liberan al
                       abonar el desbloqueo de <strong className="text-white">1,00 €</strong>{' '}
                       (100 % descontable de la reserva) o de forma permanente si el proveedor
                       reclama su ficha.
                     </p>
+                    <a
+                      href={toCentralitaWaHref(
+                        `Hola, solicito coordinación con ${displayName} (${category}) en ${location.split(',')[0]}.`,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-2.5 px-4 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    >
+                      <MessageCircle size={13} /> Canalizar por Centralita ({CENTRALITA_EAR_OS})
+                    </a>
                     <SupplierBlurLock
                       supplierId={providerId}
                       supplierName={displayName}

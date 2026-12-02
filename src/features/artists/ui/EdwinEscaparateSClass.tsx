@@ -46,7 +46,7 @@ import {
  *  · Condiciones canónicas (100 € · 0,50 €/km desde km 50 · 12 W/pax · RC)
  *  · Oficina de representación con canal único (centralita SSOT)
  *
- * Reglas duras: sin `any`, sin `w-screen`, sin precios literales, sin teléfonos
+ * Reglas duras: sin `any`, sin desbordamiento horizontal, sin precios literales, sin teléfonos
  * huérfanos. Todos los importes provienen de `edwin-showcase-catalog`.
  * ════════════════════════════════════════════════════════════════════════════
  */
@@ -67,7 +67,7 @@ const WHATSAPP_ESCAPARATE: string = `${CENTRALITA.whatsapp}?text=${encodeURIComp
 )}`;
 
 const CARD_CLASS: string =
-  'group relative flex h-full flex-col justify-between rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:bg-[#0d0d12] hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)]';
+  'group relative flex h-full flex-col justify-between rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:bg-[#0d0d12] hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)] [contain:layout_paint_style]';
 
 
 /* 1 · Cabecera del escaparate */
@@ -171,7 +171,7 @@ function EscaparateVentajas(): React.JSX.Element {
         {EDWIN_SHOWCASE_ADVANTAGES.map((advantage, index) => (
           <article
             key={advantage.id}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)]"
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)] [contain:layout_paint_style]"
           >
             <span className="font-mono text-[10px] font-black tracking-[0.3em] text-[#ecb613]/60">
               0{index + 1}
@@ -203,7 +203,7 @@ function EscaparatePacks(): React.JSX.Element {
         {EDWIN_SHOWCASE_PACKS.map((pack) => (
           <article
             key={pack.id}
-            className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)] sm:p-8"
+            className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)] sm:p-8 [contain:layout_paint_style]"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -253,7 +253,7 @@ function EscaparateEscalones(): React.JSX.Element {
         {EDWIN_SHOWCASE_TIERS.map((tier) => (
           <article
             key={tier.id}
-            className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)]"
+            className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)] [contain:layout_paint_style]"
           >
             <div className="space-y-2">
               <span className="font-mono text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500">
@@ -299,7 +299,7 @@ function EscaparateCondiciones(): React.JSX.Element {
   ];
 
   return (
-    <div className="rounded-3xl border border-[#ecb613]/20 bg-[#09090d]/80 p-6 backdrop-blur-md sm:p-8">
+    <div className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl sm:p-8 [contain:layout_paint_style]">
       <div className="flex flex-wrap items-center gap-2">
         <Lock size={14} className="text-[#ecb613]" aria-hidden="true" />
         <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
@@ -322,7 +322,7 @@ function EscaparateCondiciones(): React.JSX.Element {
 /* 7 · Oficina de representación con canal único (cero leads huérfanos) */
 function EscaparateOficina(): React.JSX.Element {
   return (
-    <div className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md sm:p-8">
+    <div className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl sm:p-8 [contain:layout_paint_style]">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-4 lg:max-w-xl">
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
@@ -415,7 +415,7 @@ function EscaparateRepertorio(): React.JSX.Element {
         {MUNDO_DEL_MARIACHI_REPERTOIRE.slice(0, 12).map((song) => (
           <li
             key={song.id}
-            className="rounded-2xl border border-white/10 bg-[#09090d]/80 p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#ecb613]/40"
+            className="rounded-2xl border border-white/10 bg-[#07070a]/90 p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#ecb613]/40 [contain:layout_paint_style]"
           >
             <span className="block truncate font-syne text-xs font-bold text-white">{song.title}</span>
             <span className="block truncate font-mono text-[9px] uppercase tracking-wider text-zinc-500">
@@ -429,7 +429,7 @@ function EscaparateRepertorio(): React.JSX.Element {
         {MUNDO_DEL_MARIACHI_CHAPTERS.map((chapter) => (
           <article
             key={chapter.id}
-            className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#ecb613]/30"
+            className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-5 backdrop-blur-2xl transition-all duration-300 ease-out hover:border-[#ecb613]/30 [contain:layout_paint_style]"
           >
             <h4 className="font-syne text-sm font-black uppercase tracking-tight text-white">
               {chapter.title}
@@ -454,7 +454,7 @@ export function EdwinEscaparateSClass(): React.JSX.Element {
     <section
       id="escaparate"
       aria-labelledby="escaparate-edwin-title"
-      className="relative w-full overflow-x-hidden bg-[#030305] py-20"
+      className="relative w-full max-w-full overflow-x-hidden bg-[#030305] py-20 [contain:layout_paint_style]"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(236,182,19,0.10),transparent_70%)]"

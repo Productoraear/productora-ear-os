@@ -1,15 +1,30 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  Compass, MapPin, Calendar, Heart, ShieldCheck,
-  Sparkles, Award, Music, Building2, Zap, ArrowRight,
-  CheckCircle2, Volume2, Globe, Clock, ChevronRight,
-  Share2, Lock, Play, Pause, ArrowUpRight, BarChart3, Users
+  Calendar, Heart, Sparkles, ArrowRight,
+  CheckCircle2, Globe, ChevronRight,
+  Lock, ArrowUpRight, BarChart3
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
+
+type AtlasTabId = 'atlas' | 'timeline' | 'catalog' | 'stats';
+
+interface AtlasTabItem {
+  readonly id: AtlasTabId;
+  readonly label: string;
+  readonly icon: LucideIcon;
+}
+
+const ATLAS_TABS: readonly AtlasTabItem[] = [
+  { id: 'atlas', label: 'Atlas', icon: Globe },
+  { id: 'timeline', label: 'Trayectoria', icon: Calendar },
+  { id: 'catalog', label: 'Verticales', icon: Sparkles },
+  { id: 'stats', label: 'Garantías', icon: BarChart3 },
+];
 
 interface TourMilestone {
   year: string;
@@ -91,9 +106,21 @@ const CURATED_VERTICALS = [
 ];
 
 export default function AcousticAtlasSClassExperience({ isSimulator = false }: { isSimulator?: boolean }) {
-  const [activeTab, setActiveTab] = useState<'atlas' | 'timeline' | 'catalog' | 'stats'>('atlas');
+  const [activeTab, setActiveTab] = useState<AtlasTabId>('atlas');
   const [likedCards, setLikedCards] = useState<Record<string, boolean>>({});
   const [locked, setLocked] = useState(false);
+  const [isDocumentVisible, setIsDocumentVisible] = useState(true);
+
+  useEffect(() => {
+    const syncVisibility = () => {
+      setIsDocumentVisible(!document.hidden);
+    };
+    syncVisibility();
+    document.addEventListener('visibilitychange', syncVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', syncVisibility);
+    };
+  }, []);
 
   const toggleLike = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -106,21 +133,17 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
       {/* Dynamic Ambient Background */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[700px] h-[350px] rounded-full blur-[130px] bg-[#ecb613]/15 pointer-events-none" />
 
-      {/* 🧭 TOP S-CLASS NAVIGATION PILLS */}
+      {/* TOP S-CLASS NAVIGATION PILLS */}
       <div className="w-full max-w-md mx-auto mb-4 relative z-20">
         <div className="grid grid-cols-4 bg-[#111118] p-1 rounded-2xl border border-white/10 shadow-xl">
-          {[
-            { id: 'atlas', label: 'Atlas', icon: Globe },
-            { id: 'timeline', label: 'Trayectoria', icon: Calendar },
-            { id: 'catalog', label: 'Verticales', icon: Sparkles },
-            { id: 'stats', label: 'Garantías', icon: BarChart3 }
-          ].map(tab => {
+          {ATLAS_TABS.map(tab => {
             const isSelected = activeTab === tab.id;
             const Icon = tab.icon;
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
                 className={`py-2 px-1.5 rounded-xl text-[10px] font-mono font-bold transition-all flex flex-col items-center justify-center gap-0.5 ${isSelected
                     ? 'bg-[#ecb613] text-black shadow-md scale-[1.02]'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
@@ -150,7 +173,8 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                 PACIENTE CERO // ATLAS S-CLASS
               </span>
               <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
-                ● 100% Cero Fallos
+                <CheckCircle2 size={11} />
+                <span>100% Cero Fallos</span>
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white font-syne">
@@ -165,7 +189,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           <div className="relative rounded-3xl bg-gradient-to-b from-[#161622] via-[#0e0e15] to-[#07070a] border border-white/15 p-4 shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+                <div className={`w-2.5 h-2.5 rounded-full bg-emerald-400 ${isDocumentVisible ? 'animate-ping' : ''}`} />
                 <span className="text-xs font-mono font-bold text-white uppercase">
                   Madrid Central · Despacho Activo
                 </span>
@@ -432,8 +456,8 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                 }`}
             >
               <div className="flex items-center gap-2">
-                <Lock size={16} />
-                <span>{locked ? '✓ FECHA BLOQUEADA 72H' : 'DESLIZAR PARA BLOQUEAR'}</span>
+                {locked ? <CheckCircle2 size={16} /> : <Lock size={16} />}
+                <span>{locked ? 'FECHA BLOQUEADA 72H' : 'DESLIZAR PARA BLOQUEAR'}</span>
               </div>
               <span className="font-mono font-black text-sm">100 €</span>
             </div>

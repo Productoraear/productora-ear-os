@@ -15,10 +15,13 @@ import {
 } from 'lucide-react';
 import {
   resolveContactAccess,
-  gatedWhatsappNumber,
   type ProviderContactTier,
 } from '@/lib/providers/contact-gate';
-import { CENTRALITA } from '@/lib/phone-constants';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 
 export interface ProviderItem {
   id: string | number;
@@ -185,24 +188,24 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
   const provinceDisplay = provider.province && provider.province !== 'None' ? provider.province.toUpperCase() : 'ESPAÑA';
   const categoryDisplay = provider.category ? provider.category.toUpperCase() : 'EVENTOS';
 
-  const reservationUrl = provider.customUrl
-    ? provider.customUrl
-    : `/checkout/presupuesto?format=Solista&base=350&venue=${encodeURIComponent(provider.name)}`;
-
-  /**
-   * ANTI-PICARESCA: el WhatsApp solo apunta al número de la entidad si es
-   * línea propia o cliente de pago (o el visitante ya pagó el desbloqueo).
-   * En cualquier otro caso cae a la centralita oficial.
-   */
-  const contactAccess = resolveContactAccess({ tier: contactTier, paidUnlock });
-  const whatsappTarget = gatedWhatsappNumber(
-    provider.phone ?? provider.telephone ?? null,
-    contactAccess,
-    CENTRALITA.raw,
+  const safeName = sanitizeCommercialIdentity(provider.name);
+  const safeDescription = maskContactInfo(
+    sanitizeCommercialIdentity(
+      provider.description || `${safeName} homologado bajo el SLA de acústica y producción técnica Productora EAR.`,
+    ),
   );
 
-  const whatsappMessage = encodeURIComponent(
-    `Hola, solicito disponibilidad y tarifa para ${provider.name} (${provinceDisplay}) a través de Productora EAR.`
+  const reservationUrl = provider.customUrl
+    ? provider.customUrl
+    : `/checkout/presupuesto?format=Solista&base=350&venue=${encodeURIComponent(safeName)}`;
+
+  /**
+   * ANTI-BYPASS CONTACT-GATE: en tarjetas de catálogo previas a fianza Price-Lock,
+   * el contacto se canaliza exclusivamente hacia la Centralita EAR OS (+34 693 693 048).
+   */
+  const contactAccess = resolveContactAccess({ tier: contactTier, paidUnlock });
+  const centralitaWaHref = toCentralitaWaHref(
+    `Hola, solicito disponibilidad y tarifa para ${safeName} (${provinceDisplay}) a través de Productora EAR.`,
   );
 
   return (
@@ -277,14 +280,14 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
         <div>
           <h3 className="text-sm font-bold text-white group-hover:text-[#258DCD] transition-colors leading-snug line-clamp-1 font-syne flex items-center gap-1.5">
-            <span>{provider.name}</span>
+            <span>{safeName}</span>
             {provider.isPreferred && (
               <Sparkles className="w-3 h-3 text-[#258DCD] shrink-0" />
             )}
           </h3>
 
           <p className="text-[11px] text-neutral-400 mt-1.5 line-clamp-2 leading-relaxed font-light font-sans">
-            {provider.description || `${provider.name} homologado bajo el SLA de acústica y producción técnica Productora EAR.`}
+            {safeDescription}
           </p>
         </div>
 
@@ -342,21 +345,17 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
         </button>
 
         <a
-          href={`https://wa.me/${whatsappTarget}?text=${whatsappMessage}`}
+          href={centralitaWaHref}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           className="p-2 rounded-lg bg-[#111115] hover:bg-emerald-500/10 text-neutral-400 hover:text-emerald-400 border border-[#22222a] transition-colors"
           title={
             contactAccess.canRevealWhatsapp
-              ? 'Consulta directa verificada con el proveedor'
-              : 'Contacto protegido · Concierge EAR (el número se libera tras el desbloqueo de 1 €)'
+              ? 'Coordinar consulta vía Centralita EAR OS'
+              : 'Contacto protegido · Centralita EAR OS (el número directo se libera tras la fianza Price-Lock)'
           }
-          aria-label={
-            contactAccess.canRevealWhatsapp
-              ? 'Abrir WhatsApp del proveedor'
-              : 'Abrir WhatsApp del Concierge EAR'
-          }
+          aria-label="Abrir WhatsApp de la Centralita EAR OS"
         >
           <PhoneCall className="w-3.5 h-3.5" />
         </a>

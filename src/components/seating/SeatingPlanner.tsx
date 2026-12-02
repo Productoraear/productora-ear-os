@@ -52,6 +52,7 @@ import {
   unseatGuest,
   updateGuest,
   validatePlan,
+  type DietaryTag,
   type FixtureKind,
   type GuestTag,
   type SeatingPlan,
@@ -308,7 +309,23 @@ export default function SeatingPlanner({
   /* ── Handlers de invitados ─────────────────────────────────────────────── */
 
   const handleAddGuest = useCallback(
-    (name: string, tag: GuestTag) => apply((current) => addGuest(current, { name, tag })),
+    (name: string, tag: GuestTag, dietary?: readonly DietaryTag[]) =>
+      apply((current) =>
+        addGuest(current, { name, tag, ...(dietary !== undefined && dietary.length > 0 ? { dietary } : {}) }),
+      ),
+    [apply],
+  );
+  const handleToggleDietary = useCallback(
+    (guestId: string, dietaryTag: DietaryTag) =>
+      apply((current) => {
+        const guest = current.guests.find((candidate) => candidate.id === guestId);
+        if (guest === undefined) return current;
+        const existing = guest.dietary ?? [];
+        const next = existing.includes(dietaryTag)
+          ? existing.filter((item) => item !== dietaryTag)
+          : [...existing, dietaryTag];
+        return updateGuest(current, guestId, { dietary: next });
+      }),
     [apply],
   );
   const handleRemoveGuest = useCallback((id: string) => apply((current) => removeGuest(current, id)), [apply]);
@@ -556,6 +573,7 @@ export default function SeatingPlanner({
           onAddGuest={handleAddGuest}
           onRemoveGuest={handleRemoveGuest}
           onToggleRsvp={handleToggleRsvp}
+          onToggleDietary={handleToggleDietary}
           onUnseat={handleUnseat}
           onAutoSeat={handleAutoSeat}
           onSeatInFirstFree={handleSeatInFirstFree}

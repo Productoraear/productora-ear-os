@@ -2,6 +2,11 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import {
+  toCentralitaTelHref,
+  toCentralitaWaHref,
+} from '@/lib/security/contact-gate-sanitizer';
 import {
   Calendar,
   Clock,
@@ -187,10 +192,9 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
         const datesText = activeMode === 'WEEKEND'
           ? `Fin de semana (${selectedSlot?.label}) por 4.500€`
           : `Estancia de ${customCalculation?.totalNights} noches (${customCheckIn} al ${customCheckOut}) por ${customCalculation?.totalPriceEur}€`;
-        const text = encodeURIComponent(
-          `Hola Edwin, deseo confirmar el bloqueo en Villa Escorial Park.\n\nModalidad: ${datesText}\nNombre: ${clientName}\nTeléfono: ${clientPhone}\nEmail: ${clientEmail}`
-        );
-        window.open(`https://wa.me/34693693048?text=${text}`, '_blank');
+        const inquiryText =
+          `Hola Edwin, deseo confirmar el bloqueo en Villa Escorial Park.\n\nModalidad: ${datesText}\nNombre: ${clientName}\nTeléfono: ${clientPhone}\nEmail: ${clientEmail}`;
+        window.open(toCentralitaWaHref(inquiryText), '_blank');
         setBookingModalOpen(false);
       } else {
         alert(data.error || 'Error al procesar la reserva');
@@ -203,12 +207,12 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
     }
   };
 
-  const whatsappInquiryMessage = encodeURIComponent(
+  const whatsappInquiryUrl = toCentralitaWaHref(
     activeMode === 'WEEKEND' && selectedSlot
       ? `Hola Edwin, deseo consultar disponibilidad para el fin de semana (${selectedSlot.label}) en Villa Escorial Park (4.500€ de Viernes 14:00h a Domingo 14:00h).`
       : customCheckIn && customCheckOut && customCalculation
         ? `Hola Edwin, deseo reservar Villa Escorial Park para las fechas del ${customCheckIn} al ${customCheckOut} (${customCalculation.totalNights} noches, ${customCalculation.totalPriceEur}€).`
-        : `Hola Edwin, deseo consultar fechas para alquilar Villa Escorial Park durante el año.`
+        : `Hola Edwin, deseo consultar fechas para alquilar Villa Escorial Park durante el año.`,
   );
 
   return (
@@ -262,13 +266,13 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
             {/* Acceso Rápido Directo con Edwin Agudelo */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="https://wa.me/34693693048?text=Hola%20Edwin%2C%20deseo%20informaci%C3%B3n%20para%20alquilar%20Villa%20Escorial%20Park"
+                href={toCentralitaWaHref('Hola Edwin, deseo información para alquilar Villa Escorial Park')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold flex items-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                WhatsApp Directo: +34 693 693 048
+                WhatsApp Directo: {CENTRALITA_EAR_OS}
               </a>
               <a
                 href="mailto:productoraear@gmail.com"
@@ -464,7 +468,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                 </button>
 
                 <a
-                  href={`https://wa.me/34693693048?text=${whatsappInquiryMessage}`}
+                  href={whatsappInquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 transition-all"
@@ -474,11 +478,11 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                 </a>
 
                 <a
-                  href="tel:+34693693048"
+                  href={toCentralitaTelHref()}
                   className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-mono text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-[#ecb613]" />
-                  Llamar a Centralita (+34 693 693 048)
+                  Llamar a Centralita ({CENTRALITA_EAR_OS})
                 </a>
 
                 <a
@@ -629,7 +633,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                 </button>
 
                 <a
-                  href={`https://wa.me/34693693048?text=${whatsappInquiryMessage}`}
+                  href={whatsappInquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 transition-all"
@@ -639,11 +643,11 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                 </a>
 
                 <a
-                  href="tel:+34693693048"
+                  href={toCentralitaTelHref()}
                   className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-mono text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-[#ecb613]" />
-                  Llamar a Centralita (+34 693 693 048)
+                  Llamar a Centralita ({CENTRALITA_EAR_OS})
                 </a>
 
                 <a
@@ -847,7 +851,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
               <a
-                href="https://wa.me/34693693048?text=Hola%20Edwin%2C%20deseo%20informaci%C3%B3n%20para%20alquilar%20Villa%20Escorial%20Park"
+                href={toCentralitaWaHref('Hola Edwin, deseo información para alquilar Villa Escorial Park')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-5 rounded-2xl bg-[#08080c] border border-emerald-500/30 hover:border-emerald-500 flex items-center gap-4 transition-all group cursor-pointer"
@@ -860,7 +864,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                     WHATSAPP DIRECTO
                   </span>
                   <span className="text-base font-bold font-mono text-white">
-                    +34 693 693 048
+                    {CENTRALITA_EAR_OS}
                   </span>
                   <span className="text-[10px] text-emerald-400 font-mono block">
                     Edwin Agudelo • Respuesta inmediata

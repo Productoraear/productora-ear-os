@@ -17,6 +17,12 @@ import {
 } from "@/lib/pricing/logistics-origin";
 import type { LogisticsOrigin, LogisticsOriginSubject } from "@/lib/pricing/logistics-origin";
 import type { SovereignQuoteInput, FormatType } from "@/lib/pricing/sovereign-pricing";
+import {
+  IdempotencyLedger,
+  InMemoryIdempotencyStore,
+  deriveIdempotencyUuidV5,
+  type IdempotencyRequest,
+} from "@/lib/kernel/idempotency-ledger";
 
 export interface EliteCheckoutInput {
   artistId: string;    // ID del ArtistProfile o ProviderProfile verificado
@@ -28,14 +34,32 @@ export interface EliteCheckoutInput {
 }
 
 // 🛡️ SCHEMA DE VALIDACIÓN ESTRICTO CON ZOD
-const EliteCheckoutSchema = z.object({
-  artistId: z.string().min(1, "El ID del artista es obligatorio"),
-  clientId: z.string().nullable().optional(),
-  origin: z.string().min(1, "El origen es obligatorio"),
-  destination: z.string().min(1, "El destino es obligatorio"),
-  eventDate: z.string().min(1, "La fecha de evento es obligatoria"),
-  formation: z.enum(['solista', 'duo', 'cuarteto', 'gran_show']).optional().default('solista'),
-});
+const EliteCheckoutSchema = z
+  .object({
+    artistId: z.string().min(1, "El ID del artista es obligatorio"),
+    clientId: z.string().nullable().optional(),
+    origin: z.string().min(1, "El origen es obligatorio"),
+    destination: z.string().min(1, "El destino es obligatorio"),
+    eventDate: z.string().min(1, "La fecha de evento es obligatoria"),
+    formation: z.enum(['solista', 'duo', 'cuarteto', 'gran_show']).optional().default('solista'),
+  })
+  .strict();
+
+export interface EliteCheckoutResult {
+  readonly sessionId: string;
+  readonly url: string | null;
+  readonly totalAmount: number;
+  readonly distanceKm: number;
+  readonly billableKm: number;
+  readonly franchiseKm: number;
+  readonly logisticsOrigin: string;
+  readonly priceLockHash: string;
+  readonly depositAmount: number;
+  readonly idempotencyKey: string;
+}
+
+const eliteCheckoutStore = new InMemoryIdempotencyStore<EliteCheckoutResult>();
+const eliteCheckoutLedger = new IdempotencyLedger<EliteCheckoutResult>(eliteCheckoutStore);
 
 type CheckoutFormation = NonNullable<EliteCheckoutInput["formation"]>;
 
@@ -301,61 +325,125 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
     throw new Error("PRICE_LOCK_REJECTED: ENGINE_DIVERGENCE. El total firmado no coincide con el recálculo soberano server-side.");
   }
 
-  // 7. Creación de la sesión de Stripe Checkout con metadatos firmados SHA-256
+  // 7. Creación idempotente (UUID v5) de la sesión de Stripe Checkout con metadatos firmados SHA-256
   const cookieStore = await cookies();
   const affiliateCode = cookieStore.get('ear_affiliate_code')?.value;
+  const unitAmountCents = Math.round(stripeMetadata.totalBudget * 100);
 
-  const session = await stripe.checkout.sessions.create({
-    payment_method_types: ["card"],
-    mode: "payment",
-    line_items: [
-      {
-        price_data: {
-          currency: "eur",
-          product_data: {
-            name: `Reserva Roster Oficial Elite - ${artistName}`,
-            description: `Actuación oficial programada para el ${eventDate}. Base: ${originLabel} -> ${destination} (${pricing.distanceKm} km · franquicia ${pricing.franchiseKm} km)`,
-          },
-          unit_amount: Math.round(stripeMetadata.totalBudget * 100), // Stripe procesa en céntimos
-        },
-        quantity: 1,
-      },
-    ],
+  const idempotencyRequest: IdempotencyRequest = {
+    domain: "STRIPE_CHARGE",
+    entityId: artist?.slug ?? artistId,
+    operation: `elite_checkout_${formation}_${resolvedClientId ?? "guest"}`,
+    eventDateIso: eventDate.trim().slice(0, 40),
+    amountCents: unitAmountCents,
+    currency: "EUR",
     metadata: {
-      artistId: artistId,
-      clientId: resolvedClientId || "GUEST",
-      calculatedDistance: String(pricing.distanceKm),
-      billableDistance: String(pricing.billableKm),
-      franchiseKm: String(pricing.franchiseKm),
-      logisticsOrigin: logisticsOrigin?.kind ?? "UNRESOLVED",
-      logisticsOriginLabel: originLabel,
-      totalAmount: String(stripeMetadata.totalBudget),
-      eventDate: eventDate,
-      origin: originLabel,
-      destination: destination,
       priceLockHash: stripeMetadata.priceLockHash,
-      artistSplit: String(stripeMetadata.artistSplit),
-      earOsSplit: String(stripeMetadata.earOsSplit),
-      vimumeSplit: String(stripeMetadata.vimumeSplit),
-      depositAmount: String(stripeMetadata.depositAmount),
-      verifiedAt: String(stripeMetadata.verifiedAt),
-      ...(affiliateCode ? { affiliateCode } : {})
+      formation,
+      franchiseKm: pricing.franchiseKm,
     },
-    success_url: `${process.env.NEXT_PUBLIC_BASE_URL || "https://productoraear.com"}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL || "https://productoraear.com"}/contacto`,
-  });
-
-  logger.info({ event: "CHECKOUT_SESSION_CREATED", sessionId: session.id, priceLockHash: stripeMetadata.priceLockHash, ip });
-
-  return {
-    sessionId: session.id,
-    url: session.url,
-    totalAmount: stripeMetadata.totalBudget,
-    distanceKm: pricing.distanceKm,
-    billableKm: pricing.billableKm,
-    franchiseKm: pricing.franchiseKm,
-    logisticsOrigin: logisticsOrigin?.kind ?? "UNRESOLVED",
-    priceLockHash: stripeMetadata.priceLockHash,
-    depositAmount: stripeMetadata.depositAmount,
   };
+
+  const expectedUuidV5 = deriveIdempotencyUuidV5(idempotencyRequest);
+
+  const idempotentOutcome = await eliteCheckoutLedger.executeOnce(
+    idempotencyRequest,
+    async (stripeIdempotencyKey: string): Promise<EliteCheckoutResult> => {
+      const session = await stripe.checkout.sessions.create(
+        {
+          payment_method_types: ["card"],
+          mode: "payment",
+          line_items: [
+            {
+              price_data: {
+                currency: "eur",
+                product_data: {
+                  name: `Reserva Roster Oficial Elite - ${artistName}`,
+                  description: `Actuación oficial programada para el ${eventDate}. Base: ${originLabel} -> ${destination} (${pricing.distanceKm} km · franquicia ${pricing.franchiseKm} km)`,
+                },
+                unit_amount: unitAmountCents, // Stripe procesa en céntimos enteros
+              },
+              quantity: 1,
+            },
+          ],
+          metadata: {
+            artistId: artistId,
+            clientId: resolvedClientId || "GUEST",
+            calculatedDistance: String(pricing.distanceKm),
+            billableDistance: String(pricing.billableKm),
+            franchiseKm: String(pricing.franchiseKm),
+            logisticsOrigin: logisticsOrigin?.kind ?? "UNRESOLVED",
+            logisticsOriginLabel: originLabel,
+            totalAmount: String(stripeMetadata.totalBudget),
+            eventDate: eventDate,
+            origin: originLabel,
+            destination: destination,
+            priceLockHash: stripeMetadata.priceLockHash,
+            artistSplit: String(stripeMetadata.artistSplit),
+            earOsSplit: String(stripeMetadata.earOsSplit),
+            vimumeSplit: String(stripeMetadata.vimumeSplit),
+            depositAmount: String(stripeMetadata.depositAmount),
+            verifiedAt: String(stripeMetadata.verifiedAt),
+            idempotencyKey: stripeIdempotencyKey,
+            ...(affiliateCode ? { affiliateCode } : {}),
+          },
+          success_url: `${process.env.NEXT_PUBLIC_BASE_URL || "https://productoraear.com"}/success?session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL || "https://productoraear.com"}/contacto`,
+        },
+        { idempotencyKey: stripeIdempotencyKey },
+      );
+
+      logger.info({
+        event: "CHECKOUT_SESSION_CREATED",
+        sessionId: session.id,
+        priceLockHash: stripeMetadata.priceLockHash,
+        idempotencyKey: stripeIdempotencyKey,
+        ip,
+      });
+
+      return {
+        sessionId: session.id,
+        url: session.url,
+        totalAmount: stripeMetadata.totalBudget,
+        distanceKm: pricing.distanceKm,
+        billableKm: pricing.billableKm,
+        franchiseKm: pricing.franchiseKm,
+        logisticsOrigin: logisticsOrigin?.kind ?? "UNRESOLVED",
+        priceLockHash: stripeMetadata.priceLockHash,
+        depositAmount: stripeMetadata.depositAmount,
+        idempotencyKey: stripeIdempotencyKey,
+      };
+    },
+  );
+
+  if (idempotentOutcome.outcome === "CONFLICT_PAYLOAD_MISMATCH") {
+    logger.error({
+      event: "CHECKOUT_IDEMPOTENCY_CONFLICT",
+      idempotencyKey: idempotentOutcome.idempotencyKey,
+      artistId,
+      ip,
+    });
+    throw new Error("CONFLICT_PAYLOAD_MISMATCH: La clave de idempotencia ya fue utilizada con parámetros económicos distintos.");
+  }
+
+  if (idempotentOutcome.outcome === "IN_FLIGHT_LOCKED") {
+    logger.warn({
+      event: "CHECKOUT_IDEMPOTENCY_IN_FLIGHT",
+      idempotencyKey: idempotentOutcome.idempotencyKey,
+      artistId,
+      ip,
+    });
+    throw new Error("IN_FLIGHT_LOCKED: Existe una sesión de pago en curso para esta misma reserva. Espera unos segundos.");
+  }
+
+  if (idempotentOutcome.outcome === "REPLAYED_DUPLICATE") {
+    logger.info({
+      event: "CHECKOUT_SESSION_REPLAYED_IDEMPOTENT",
+      sessionId: idempotentOutcome.result.sessionId,
+      idempotencyKey: expectedUuidV5,
+      ip,
+    });
+  }
+
+  return idempotentOutcome.result;
 }

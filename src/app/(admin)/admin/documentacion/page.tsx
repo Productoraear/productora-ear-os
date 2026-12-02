@@ -89,7 +89,7 @@ export default function DocumentacionForensePage() {
   };
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto font-sans pb-24 text-white">
+    <div className="w-full max-w-7xl mx-auto space-y-8 font-sans pb-24 text-white overflow-x-hidden">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
         <Link href="/admin" className="hover:text-zinc-300 transition-colors">Admin</Link>
@@ -100,7 +100,7 @@ export default function DocumentacionForensePage() {
       </div>
 
       {/* HEADER DE GOBERNANZA */}
-      <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 sm:p-8 backdrop-blur-xl space-y-4">
+      <div className="rounded-3xl bg-[#07070a]/90 border border-white/10 p-6 sm:p-8 backdrop-blur-2xl space-y-4 [contain:layout_paint_style]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.2em] font-bold">
@@ -117,6 +117,7 @@ export default function DocumentacionForensePage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <button
+              type="button"
               onClick={handleTriggerMegaprompt}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/40 text-emerald-300 font-mono font-bold text-xs uppercase tracking-wider hover:bg-emerald-900/60 transition-all cursor-pointer"
             >
@@ -124,6 +125,7 @@ export default function DocumentacionForensePage() {
               <span>Megaprompt Obrero</span>
             </button>
             <button
+              type="button"
               onClick={handleTriggerN8n}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-500/40 bg-amber-950/40 text-amber-300 font-mono font-bold text-xs uppercase tracking-wider hover:bg-amber-900/60 transition-all cursor-pointer"
             >
@@ -142,28 +144,28 @@ export default function DocumentacionForensePage() {
         </div>
 
         {/* METRICS BAR */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 pt-4 border-t border-white/10 text-xs font-mono">
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 pt-4 border-t border-white/10 text-xs font-mono [contain:layout_paint_style]">
+          <div className="p-3 rounded-2xl bg-[#030305]/80 border border-white/10">
             <span className="text-zinc-500 text-[10px] block">COMMITS TOTALES</span>
             <strong className="text-lg text-white font-bold font-syne">1.007</strong>
           </div>
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5">
+          <div className="p-3 rounded-2xl bg-[#030305]/80 border border-white/10">
             <span className="text-zinc-500 text-[10px] block">MODELOS PRISMA</span>
             <strong className="text-lg text-[#ecb613] font-bold font-syne">73 Modelos</strong>
           </div>
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5">
+          <div className="p-3 rounded-2xl bg-[#030305]/80 border border-white/10">
             <span className="text-zinc-500 text-[10px] block">RUTAS NEXT.JS</span>
             <strong className="text-lg text-cyan-400 font-bold font-syne">521 Rutas</strong>
           </div>
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5">
+          <div className="p-3 rounded-2xl bg-[#030305]/80 border border-white/10">
             <span className="text-zinc-500 text-[10px] block">CAMPOS ZOD TROJAN</span>
             <strong className="text-lg text-emerald-400 font-bold font-syne">380 Tipados</strong>
           </div>
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5">
+          <div className="p-3 rounded-2xl bg-[#030305]/80 border border-white/10">
             <span className="text-zinc-500 text-[10px] block">ARNÉS RELEASES</span>
             <strong className="text-lg text-white font-bold font-syne">17/17 Gates</strong>
           </div>
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/5">
+          <div className="p-3 rounded-2xl bg-[#030305]/80 border border-white/10">
             <span className="text-zinc-500 text-[10px] block">ESTADO ZONA CERO</span>
             <strong className="text-lg text-emerald-400 font-bold font-syne">SHA-256 OK</strong>
           </div>
@@ -171,9 +173,10 @@ export default function DocumentacionForensePage() {
       </div>
 
       {/* SELECTOR DE PESTAÑAS */}
-      <div className="p-1.5 bg-[#0b0c13] border border-white/10 rounded-2xl max-w-4xl shadow-xl overflow-x-auto">
+      <div className="p-1.5 bg-[#07070a]/90 backdrop-blur-2xl border border-white/10 rounded-2xl max-w-4xl shadow-xl overflow-x-auto [contain:layout_paint_style]">
         <div className="flex items-center gap-1.5 min-w-max text-xs font-mono uppercase tracking-wider">
           <button
+            type="button"
             onClick={() => setActiveTab('cronologia')}
             className={`px-3 py-2 rounded-xl transition-all flex items-center gap-2 ${
               activeTab === 'cronologia'
@@ -186,6 +189,7 @@ export default function DocumentacionForensePage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('arquitectura')}
             className={`px-3 py-2 rounded-xl transition-all flex items-center gap-2 ${
               activeTab === 'arquitectura'
@@ -198,6 +202,7 @@ export default function DocumentacionForensePage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('modelos')}
             className={`px-3 py-2 rounded-xl transition-all flex items-center gap-2 ${
               activeTab === 'modelos'
@@ -210,6 +215,7 @@ export default function DocumentacionForensePage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('trojan')}
             className={`px-3 py-2 rounded-xl transition-all flex items-center gap-2 ${
               activeTab === 'trojan'
@@ -222,6 +228,7 @@ export default function DocumentacionForensePage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('seating')}
             className={`px-3 py-2 rounded-xl transition-all flex items-center gap-2 ${
               activeTab === 'seating'
@@ -234,6 +241,7 @@ export default function DocumentacionForensePage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('gates')}
             className={`px-3 py-2 rounded-xl transition-all flex items-center gap-2 ${
               activeTab === 'gates'
@@ -246,6 +254,7 @@ export default function DocumentacionForensePage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('legal')}
             className={`px-3 py-2 rounded-xl transition-all flex items-center gap-2 ${
               activeTab === 'legal'
@@ -260,7 +269,7 @@ export default function DocumentacionForensePage() {
       </div>
 
       {/* CONTENIDO INTERACTIVO SEGÚN PESTAÑA */}
-      <div className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+      <div className="bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 space-y-6 [contain:layout_paint_style]">
 
         {/* 1. CRONOLOGÍA */}
         {activeTab === 'cronologia' && (
@@ -601,8 +610,9 @@ export default function DocumentacionForensePage() {
       </div>
 
       {/* VISTA PLEGABLE: REPORTES AUXILIARES & SALVAGUARDAS ARQUITECTÓNICAS */}
-      <div className="rounded-3xl bg-[#09090d]/60 border border-white/10 overflow-hidden">
+      <div className="rounded-3xl bg-[#07070a]/80 backdrop-blur-2xl border border-white/10 overflow-hidden [contain:layout_paint_style]">
         <button
+          type="button"
           onClick={() => setShowAuxiliary(!showAuxiliary)}
           className="w-full p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
         >
@@ -645,8 +655,8 @@ export default function DocumentacionForensePage() {
 
       {/* MODAL DE RESULTADO MULTI-RAIL */}
       {activeResult && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-[#09090d] border border-white/20 rounded-3xl p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-2xl flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl bg-[#07070a] border border-white/10 rounded-3xl p-6 shadow-2xl space-y-4 [contain:layout_paint_style]">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400" />

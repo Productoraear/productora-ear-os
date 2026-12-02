@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { MessageCircle, ClipboardList, MapPin } from "lucide-react";
+import { CENTRALITA_EAR_OS } from "@/lib/constants/ear-os-ssot";
+import { toCentralitaWaHref } from "@/lib/security/contact-gate-sanitizer";
 
 export default function ProveedorDashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(true); // Simulación activa para prueba
-  const [providerPhone, setProviderPhone] = useState("+34693693048");
+  const [providerPhone] = useState(CENTRALITA_EAR_OS);
 
   // Lista de bolos asignados de prueba
   const [gigs, setGigs] = useState([
@@ -92,12 +94,13 @@ export default function ProveedorDashboardPage() {
           </div>
           <div className="flex items-center gap-3">
             <a
-              href={`[suspicious link removed]`}
+              href={toCentralitaWaHref("Hola Centralita EAR OS, contacto desde el Centro de Mando del Artista.")}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-xl bg-emerald-500 text-black font-extrabold text-xs uppercase hover:bg-emerald-400 transition inline-flex items-center gap-2"
             >
-              <span>💬</span> WhatsApp Centralita
+              <MessageCircle size={14} aria-hidden="true" />
+              <span>WhatsApp Centralita</span>
             </a>
             <button
               onClick={() => setIsAuthenticated(false)}
@@ -130,8 +133,9 @@ export default function ProveedorDashboardPage() {
         {/* Lista de Actuaciones Asignadas */}
         <div className="p-6 rounded-3xl bg-zinc-950 border border-zinc-800 space-y-4">
           <div className="flex justify-between items-center">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-amber-400">
-              📋 Próxima Actuación Asignada
+            <h2 className="text-sm font-bold uppercase tracking-wider text-amber-400 inline-flex items-center gap-2">
+              <ClipboardList size={15} aria-hidden="true" />
+              <span>Próxima Actuación Asignada</span>
             </h2>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
               Confirmado y Pagado
@@ -156,12 +160,13 @@ export default function ProveedorDashboardPage() {
                   <span className="text-[10px] text-zinc-500 uppercase font-bold block">Dirección del Evento</span>
                   <p className="font-semibold text-white mt-0.5">{gig.direccion}, {gig.municipio}</p>
                   <a
-                    href={`[suspicious link removed]{encodeURIComponent(gig.direccion + " " + gig.municipio)}`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(gig.direccion + " " + gig.municipio)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-2 text-[11px] text-amber-400 hover:underline font-bold"
+                    className="inline-flex items-center gap-1.5 mt-2 text-[11px] text-amber-400 hover:underline font-bold"
                   >
-                    🗺️ Abrir en Google Maps / GPS
+                    <MapPin size={13} aria-hidden="true" />
+                    <span>Abrir en Google Maps / GPS</span>
                   </a>
                 </div>
 
@@ -177,12 +182,13 @@ export default function ProveedorDashboardPage() {
                   ¿Incidencia en carretera o cambio de hora?
                 </span>
                 <a
-                  href={`[suspicious link removed]{gig.id}%20en%20${gig.municipio}`}
+                  href={toCentralitaWaHref(`Incidencia o aviso sobre actuación ${gig.id} en ${gig.municipio}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition inline-flex items-center gap-2"
                 >
-                  <span>💬</span> Notificar a Centralita vía WhatsApp (+34693693048)
+                  <MessageCircle size={14} aria-hidden="true" />
+                  <span>Notificar a Centralita vía WhatsApp ({CENTRALITA_EAR_OS})</span>
                 </a>
               </div>
             </div>

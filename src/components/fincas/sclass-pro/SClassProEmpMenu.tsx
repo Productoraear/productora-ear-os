@@ -22,6 +22,8 @@ import { ProEscaparateTab } from "./ProEscaparateTab";
 import { ProReviewsTab } from "./ProReviewsTab";
 import { ProCampusTab } from "./ProCampusTab";
 import { ProBillingTab } from "./ProBillingTab";
+import { CENTRALITA_EAR_OS } from "@/lib/constants/ear-os-ssot";
+import { toCentralitaTelHref } from "@/lib/security/contact-gate-sanitizer";
 
 export type ProTabId = "dashboard" | "solicitudes" | "escaparate" | "reviews" | "campus" | "billing";
 
@@ -79,8 +81,8 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
             <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300">
               <Phone className="w-3.5 h-3.5 text-[#ecb613]" />
               <span>Soporte Directo:</span>
-              <a href="tel:+34693693048" className="text-white hover:text-[#ecb613] transition font-bold">
-                +34 693 693 048
+              <a href={toCentralitaTelHref()} className="text-white hover:text-[#ecb613] transition font-bold">
+                {CENTRALITA_EAR_OS}
               </a>
             </div>
 

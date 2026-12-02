@@ -23,6 +23,7 @@
 import {
   GUEST_PITCH_M,
   MAX_SEATS_BY_SHAPE,
+  MIN_TABLE_SEATS,
   TABLE_METRICS,
   totalSeats,
   type SeatingPlan,
@@ -289,11 +290,11 @@ export function auditPlanElements(plan: SeatingPlan): readonly ElementIssue[] {
   const issues: ElementIssue[] = [];
   for (const table of plan.tables) {
     const limit = maxSeatsForShape(table.shape);
-    if (table.seats > limit) {
+    if (table.seats < MIN_TABLE_SEATS || table.seats > limit) {
       issues.push({
         code: 'SEATS_EXCEED_GEOMETRY',
         tableId: table.id,
-        detail: `${table.seats} asientos > ${limit} que admite la tipología ${table.shape}`,
+        detail: `${table.seats} asientos fuera del rango operativo (${MIN_TABLE_SEATS}–${limit}) para tipología ${table.shape}`,
       });
     }
     if (table.x < 0 || table.y < 0) {

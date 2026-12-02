@@ -3,6 +3,10 @@
 import React, { useState } from 'react';
 import { MapPin, Star, ShieldCheck, ArrowRight, Sparkles, BadgeCheck } from 'lucide-react';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
+import {
+  maskContactInfo,
+  sanitizeCommercialIdentity,
+} from '@/lib/security/contact-gate-sanitizer';
 
 interface SClassVendorBodasCardProps {
   vendor: ProviderItem;
@@ -54,6 +58,8 @@ export default function SClassVendorBodasCard({
     vendor.badge || (isVerified ? 'VERIFICADO S-CLASS' : 'FICHA DEL DIRECTORIO');
 
   const location = vendor.province || 'España';
+  const safeName = sanitizeCommercialIdentity(vendor.name);
+  const safeDescription = maskContactInfo(sanitizeCommercialIdentity(vendor.description));
   const rawPrice =
     typeof vendor.price === 'number' ? `${vendor.price} €` : (vendor.price || '').trim();
   const hasPrice = rawPrice.length > 0;
@@ -101,7 +107,7 @@ export default function SClassVendorBodasCard({
 
       {/* Contenido */}
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <h3 className="font-syne text-lg font-bold leading-snug text-white">{vendor.name}</h3>
+        <h3 className="font-syne text-lg font-bold leading-snug text-white">{safeName}</h3>
 
         {/* Ubicación con pin geográfico */}
         <div className="flex items-center justify-between text-xs text-neutral-300 font-medium">
@@ -118,7 +124,7 @@ export default function SClassVendorBodasCard({
 
         {/* Descripción */}
         <p className="line-clamp-2 text-sm font-normal leading-relaxed text-neutral-200">
-          {vendor.description}
+          {safeDescription}
         </p>
 
         {/* Precio SSOT + Split 80/10/10 */}

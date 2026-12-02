@@ -21,7 +21,10 @@ import {
   DIETARY_INFO,
   GUEST_TAG_STYLE,
   TABLE_METRICS,
+  clampSeats,
+  computeSeatPositions,
   type DietaryTag,
+  type SeatPoint,
   type SeatingGuest,
   type SeatingTable,
   type TableShape,
@@ -60,48 +63,18 @@ const SEAT_GAP_PX = 11;
 /** Aire extra del viewBox para que ninguna silueta quede recortada. */
 export const GLYPH_PAD_PX = SEAT_GAP_PX + SEAT_RADIUS_PX;
 
-interface SeatGeometry {
-  readonly cx: number;
-  readonly cy: number;
-}
-
 /**
  * Posición de cada asiento dentro del viewBox de la mesa (sin rotación).
- * Determinista y simétrico: la redonda reparte por ángulo empezando arriba.
+ * Determinista y simétrico: admite estrictamente de 2 a 12 plazas en todas las
+ * tipologías (`round`, `rectangular`, `presidential`), incluidos impares 5/7/9/11.
  */
 export function seatPositions(
   shape: TableShape,
   seats: number,
   width: number,
   height: number,
-): readonly SeatGeometry[] {
-  if (seats <= 0) return [];
-  const halfW = width / 2;
-  const halfH = height / 2;
-
-  if (shape === 'round') {
-    const radius = halfW + SEAT_GAP_PX;
-    return Array.from({ length: seats }, (_unused, index) => {
-      // −90° = arriba; el reparto avanza en sentido horario.
-      const angle = (index / seats) * Math.PI * 2 - Math.PI / 2;
-      return { cx: halfW + Math.cos(angle) * radius, cy: halfH + Math.sin(angle) * radius };
-    });
-  }
-
-  // Rectangular y presidencial: sillas por los dos lados largos + cabeceras.
-  const perSide = Math.max(1, Math.floor((seats - 2) / 2));
-  const hasHead = seats - perSide * 2 >= 1;
-  const hasFoot = seats - perSide * 2 >= 2;
-  const points: SeatGeometry[] = [];
-  for (let index = 0; index < perSide; index += 1) {
-    const x = ((index + 0.5) / perSide) * width;
-    points.push({ cx: x, cy: -SEAT_GAP_PX });
-    points.push({ cx: x, cy: height + SEAT_GAP_PX });
-  }
-  if (hasHead) points.push({ cx: -SEAT_GAP_PX, cy: halfH });
-  if (hasFoot) points.push({ cx: width + SEAT_GAP_PX, cy: halfH });
-  // Recorte defensivo: nunca más siluetas que plazas declaradas.
-  return points.slice(0, seats);
+): readonly SeatPoint[] {
+  return computeSeatPositions(shape, seats, width, height, SEAT_GAP_PX);
 }
 
 export default function TableGlyph({
@@ -118,7 +91,8 @@ export default function TableGlyph({
   const boxH = Math.round(metrics.height * table.scale * metersToPx);
   const viewW = boxW + GLYPH_PAD_PX * 2;
   const viewH = boxH + GLYPH_PAD_PX * 2;
-  const seats = seatPositions(table.shape, table.seats, boxW, boxH);
+  const clampedSeats = clampSeats(table.shape, table.seats);
+  const seats = seatPositions(table.shape, clampedSeats, boxW, boxH);
 
   const occupied = occupants.filter((guest) => guest !== null).length;
   const stroke = selected ? '#ecb613' : 'rgba(236,182,19,0.55)';
@@ -174,6 +148,17 @@ export default function TableGlyph({
                 strokeWidth={1.25}
                 opacity={selected ? 1 : 0.8}
               />
+              <text
+                x={seat.cx}
+                y={seat.cy + 2.2}
+                textAnchor="middle"
+                fontSize={6.5}
+                fontWeight={700}
+                fill={guest === null ? '#8E8A80' : '#F4F1EA'}
+                className="pointer-events-none tabular-nums"
+              >
+                {index + 1}
+              </text>
               {selected ? (
                 <circle
                   cx={seat.cx}
@@ -240,7 +225,7 @@ export default function TableGlyph({
         fontSize={Math.max(7, Math.min(9, labelRoom))}
         fill="#ecb613"
       >
-        {table.seats} pax, {occupied} sentados
+        {clampedSeats} pax, {occupied} sentados
       </text>
 
       {/* Badges de cocina: dietas especiales de esta mesa, en columna a la izquierda. */}
