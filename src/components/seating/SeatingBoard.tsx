@@ -12,7 +12,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, Lock } from 'lucide-react';
 import {
   CHAIR_STYLE_LABEL,
@@ -42,11 +42,40 @@ const BOARD_MIN_HEIGHT_PX = 440;
 /** Umbral de arrastre en píxeles: por debajo, el gesto es un clic. */
 const DRAG_THRESHOLD_PX = 4;
 
+export interface BlueprintUnderlay {
+  /** data-URL de la imagen del plano (PNG/JPEG/WebP). */
+  readonly dataUrl: string;
+  /** Nombre original del fichero subido. */
+  readonly name: string;
+  /** Opacidad del calco (0..1). */
+  readonly opacity: number;
+  /** Factor de escala uniforme aplicado al plano (salida del calibrador métrico). */
+  readonly scale: number;
+  /** Punto de origen (px de tablero) del calibrador métrico: ahí se ancla la escala. */
+  readonly originX: number;
+  readonly originY: number;
+  /** Tamaño natural en píxeles de la imagen subida. */
+  readonly naturalWidth: number;
+  readonly naturalHeight: number;
+  /** Escala declarada resultante en píxeles de plano por metro real (métrico). */
+  readonly pxPerMeter: number | null;
+  /** Bloquea el calco: congela la opacidad e impide recalibrar. */
+  readonly locked?: boolean;
+}
+
 export interface SeatingBoardProps {
   readonly plan: SeatingPlan;
   readonly selectedIds: readonly string[];
   readonly snapCm: GridSnapCm;
   readonly corridorAudit: CorridorAuditResult;
+  /** Calco de plano arquitectónico subido por el proveedor (opcional). */
+  readonly underlay?: BlueprintUnderlay | null;
+  /** Activa la Cinta Métrica Libre: dos clics sobre el lienzo miden una distancia. */
+  readonly rulerEnabled?: boolean;
+  /** Callback al cerrar una medición de la cinta métrica (metros, 2 decimales). */
+  readonly onRulerComplete?: (meters: number) => void;
+  /** Callback de los puntos (px de tablero) de la cinta métrica: lo usa el calibrador métrico. */
+  readonly onRulerPointsChange?: (points: readonly { readonly x: number; readonly y: number }[]) => void;
   readonly onSelectIds: (ids: readonly string[]) => void;
   /** Movimiento absoluto en metros (un elemento o grupo). */
   readonly onMoveBatch: (positions: readonly { readonly id: string; readonly x: number; readonly y: number }[]) => void;
@@ -189,6 +218,10 @@ export default function SeatingBoard({
   selectedIds,
   snapCm,
   corridorAudit,
+  underlay = null,
+  rulerEnabled = false,
+  onRulerComplete,
+  onRulerPointsChange,
   onSelectIds,
   onMoveBatch,
   onDuplicateForDrag,
@@ -200,6 +233,17 @@ export default function SeatingBoard({
   const boardRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef<ActivePointerState | null>(null);
   const [marqueeRect, setMarqueeRect] = useState<MarqueeRectPx | null>(null);
+  // Cinta Métrica Libre: dos puntos en px de tablero y la distancia cerrada.
+  const [rulerPoints, setRulerPoints] = useState<readonly { readonly x: number; readonly y: number }[]>([]);
+  const [rulerDistanceM, setRulerDistanceM] = useState<number | null>(null);
+
+  // Al desactivar la cinta métrica se limpian los puntos para no dejar restos.
+  useEffect(() => {
+    if (!rulerEnabled) {
+      setRulerPoints([]);
+      setRulerDistanceM(null);
+    }
+  }, [rulerEnabled]);
 
   const extent = useMemo(() => boardExtent(plan), [plan]);
   const renderables = useMemo(() => sortRenderablesByLayer(plan), [plan]);
@@ -219,6 +263,8 @@ export default function SeatingBoard({
   const handleElementPointerDown = useCallback(
     (event: React.PointerEvent<HTMLElement>, id: string) => {
       event.stopPropagation();
+      // En modo Cinta Métrica los clics miden, no arrastran elementos.
+      if (rulerEnabled) return;
       const board = boardRef.current;
       if (board === null) return;
       const spot = pointerToMeters(event.clientX, event.clientY);
@@ -250,7 +296,7 @@ export default function SeatingBoard({
       };
       board.setPointerCapture(event.pointerId);
     },
-    [onSelectIds, plan, pointerToMeters, selectedIds, selectedSet],
+    [onSelectIds, plan, pointerToMeters, rulerEnabled, selectedIds, selectedSet],
   );
 
   const handleBoardPointerDown = useCallback(
@@ -260,6 +306,29 @@ export default function SeatingBoard({
       if (board === null) return;
       const spot = pointerToMeters(event.clientX, event.clientY);
       if (spot === null) return;
+
+      // Cinta Métrica Libre: primer clic fija el origen, segundo cierra la medición.
+      if (rulerEnabled) {
+        const px = { x: spot.x * METERS_TO_PX, y: spot.y * METERS_TO_PX };
+        if (rulerPoints.length === 1) {
+          const origin = rulerPoints[0]!;
+          const distPx = Math.hypot(px.x - origin.x, px.y - origin.y);
+          const distM = Math.round((distPx / METERS_TO_PX) * 100) / 100;
+          const nextPoints: readonly { readonly x: number; readonly y: number }[] = [origin, px];
+          setRulerPoints(nextPoints);
+          setRulerDistanceM(distM);
+          onRulerComplete?.(distM);
+          onRulerPointsChange?.(nextPoints);
+        } else {
+          const nextPoints: readonly { readonly x: number; readonly y: number }[] = [px];
+          setRulerPoints(nextPoints);
+          setRulerDistanceM(null);
+          onRulerComplete?.(0);
+          onRulerPointsChange?.(nextPoints);
+        }
+        return;
+      }
+
       if (!event.shiftKey) onSelectIds([]);
       pointerRef.current = {
         mode: 'marquee',
@@ -270,7 +339,7 @@ export default function SeatingBoard({
       };
       board.setPointerCapture(event.pointerId);
     },
-    [onSelectIds, pointerToMeters],
+    [onRulerComplete, onRulerPointsChange, onSelectIds, pointerToMeters, rulerEnabled, rulerPoints],
   );
 
   const handlePointerMove = useCallback(
@@ -404,6 +473,12 @@ export default function SeatingBoard({
                 {selectedIds.length === 1 ? '1 seleccionado' : `${selectedIds.length} seleccionados`}
               </span>
             ) : null}
+            {rulerEnabled ? (
+              <span className="inline-flex items-center gap-1.5 font-mono text-[#ecb613]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ecb613] animate-pulse" aria-hidden="true" />
+                Cinta métrica: {rulerPoints.length === 0 ? 'clic en el origen' : 'clic en el segundo punto'}
+              </span>
+            ) : null}
           </div>
         </div>
 
@@ -424,6 +499,24 @@ export default function SeatingBoard({
               className="pointer-events-none absolute inset-0"
               style={gridStyle}
             />
+
+            {/* CALCO DE PLANO ARQUITECTÓNICO (Blueprint Underlay) bajo el mobiliario */}
+            {underlay !== null ? (
+              <img
+                src={underlay.dataUrl}
+                alt={`Plano de sala: ${underlay.name}`}
+                draggable={false}
+                className="pointer-events-none absolute left-0 top-0 select-none"
+                style={{
+                  width: underlay.naturalWidth,
+                  height: underlay.naturalHeight,
+                  opacity: underlay.opacity,
+                  transform: `scale(${underlay.scale})`,
+                  transformOrigin: `${underlay.originX}px ${underlay.originY}px`,
+                  zIndex: 0,
+                }}
+              />
+            ) : null}
 
             {/* Orden estricto de 6 capas CAD: floor -> structure -> furniture -> seating -> decor -> overhead */}
             {renderables.map((entry, renderIndex) => {
@@ -539,6 +632,54 @@ export default function SeatingBoard({
                   zIndex: 900,
                 }}
               />
+            ) : null}
+
+            {/* Cinta Métrica Libre: línea + cota de distancia entre dos clics */}
+            {rulerEnabled && rulerPoints.length === 1 ? (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute"
+                style={{ left: rulerPoints[0]!.x, top: rulerPoints[0]!.y, zIndex: 950 }}
+              >
+                <span className="inline-flex h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ecb613] bg-[#ecb613]/30" />
+              </div>
+            ) : null}
+            {rulerEnabled && rulerPoints.length === 2 && rulerDistanceM !== null ? (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0"
+                style={{ zIndex: 950 }}
+              >
+                <svg
+                  width={extent.width}
+                  height={extent.height}
+                  className="absolute left-0 top-0"
+                  style={{ overflow: 'visible' }}
+                >
+                  <line
+                    x1={rulerPoints[0]!.x}
+                    y1={rulerPoints[0]!.y}
+                    x2={rulerPoints[1]!.x}
+                    y2={rulerPoints[1]!.y}
+                    stroke="#ecb613"
+                    strokeWidth={1.5}
+                    strokeDasharray="4 3"
+                  />
+                  <circle cx={rulerPoints[0]!.x} cy={rulerPoints[0]!.y} r={3} fill="#ecb613" />
+                  <circle cx={rulerPoints[1]!.x} cy={rulerPoints[1]!.y} r={3} fill="#ecb613" />
+                </svg>
+                <div
+                  className="absolute -translate-x-1/2 -translate-y-full rounded-md border border-[#ecb613]/50 bg-[#07070a]/95 px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums text-[#ecb613]"
+                  style={{
+                    left: (rulerPoints[0]!.x + rulerPoints[1]!.x) / 2,
+                    top: (rulerPoints[0]!.y + rulerPoints[1]!.y) / 2 - 8,
+                  }}
+                >
+                  {rulerDistanceM >= 1
+                    ? `${rulerDistanceM.toFixed(2)} m`
+                    : `${Math.round(rulerDistanceM * 100)} cm`}
+                </div>
+              </div>
             ) : null}
 
             {plan.tables.length === 0 && plan.fixtures.length === 0 ? (

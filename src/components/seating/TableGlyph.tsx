@@ -96,7 +96,6 @@ export default function TableGlyph({
 
   const occupied = occupants.filter((guest) => guest !== null).length;
   const stroke = selected ? '#ecb613' : 'rgba(236,182,19,0.55)';
-  const fill = selected ? 'rgba(236,182,19,0.14)' : 'rgba(236,182,19,0.05)';
   const labelRoom = boxW / 9;
   // Número de mesa: el ordinal de la etiqueta si lo tiene, si no el aforo.
   const tableNumber = table.label.match(/\d+/)?.[0] ?? null;
@@ -111,13 +110,54 @@ export default function TableGlyph({
       aria-label={`${table.label}: ${table.seats} plazas, giro ${table.rotation} grados, escala ${table.scale}`}
     >
       <g transform={`rotate(${table.rotation} ${boxW / 2} ${boxH / 2})`}>
+        {/* Definiciones de material: sombra proyectada, caída de luz radial/lineal */}
+        <defs>
+          <filter id={`table-shadow-${table.id}`} x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#000000" floodOpacity="0.55" />
+          </filter>
+          <radialGradient id={`table-grad-${table.id}`} cx="50%" cy="40%" r="78%">
+            <stop offset="0%" stopColor="#3b3424" />
+            <stop offset="55%" stopColor="#2b261b" />
+            <stop offset="100%" stopColor="#1b1710" />
+          </radialGradient>
+          <linearGradient id={`table-lin-${table.id}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#33302a" />
+            <stop offset="100%" stopColor="#1c1913" />
+          </linearGradient>
+        </defs>
+
+        {/* 1. Oclusión ambiental: sombra proyectada real del tablero */}
         {table.shape === 'round' ? (
           <ellipse
             cx={boxW / 2}
             cy={boxH / 2}
             rx={boxW / 2}
             ry={boxH / 2}
-            fill={fill}
+            fill="#000000"
+            opacity={0.6}
+            filter={`url(#table-shadow-${table.id})`}
+          />
+        ) : (
+          <rect
+            x={0}
+            y={0}
+            width={boxW}
+            height={boxH}
+            rx={table.shape === 'presidential' ? 2 : 5}
+            fill="#000000"
+            opacity={0.6}
+            filter={`url(#table-shadow-${table.id})`}
+          />
+        )}
+
+        {/* 2. Superficie principal con material (lino nupcial, no alambre) */}
+        {table.shape === 'round' ? (
+          <ellipse
+            cx={boxW / 2}
+            cy={boxH / 2}
+            rx={boxW / 2}
+            ry={boxH / 2}
+            fill={`url(#table-grad-${table.id})`}
             stroke={stroke}
             strokeWidth={1.5}
           />
@@ -128,11 +168,97 @@ export default function TableGlyph({
             width={boxW}
             height={boxH}
             rx={table.shape === 'presidential' ? 2 : 5}
-            fill={fill}
+            fill={`url(#table-lin-${table.id})`}
             stroke={stroke}
             strokeWidth={1.5}
           />
         )}
+
+        {/* 3. Detalle de mantelería y montaje de banquete */}
+        {table.shape === 'round' ? (
+          <>
+            {/* Aro de bajoplato / mantelería interior */}
+            <ellipse
+              cx={boxW / 2}
+              cy={boxH / 2}
+              rx={boxW * 0.42}
+              ry={boxH * 0.42}
+              fill="rgba(244,241,234,0.05)"
+              stroke="rgba(236,182,19,0.35)"
+              strokeWidth={0.75}
+              strokeDasharray="2 2"
+            />
+            {/* Centro floral vectorial detallado */}
+            <circle cx={boxW / 2} cy={boxH / 2} r={Math.max(4, boxW * 0.055)} fill="#5d4026" opacity={0.95} />
+            <circle cx={boxW / 2} cy={boxH / 2} r={Math.max(2.5, boxW * 0.03)} fill="#e8b34b" opacity={0.9} />
+            <circle cx={boxW / 2} cy={boxH / 2} r={Math.max(1.2, boxW * 0.015)} fill="#f7cb45" />
+            {/* Copas de cristal en vectores finos (4 puntos a 45°) */}
+            {[0.25, 0.75, 1.25, 1.75].map((offset) => {
+              const angle = offset * Math.PI;
+              const gx = boxW / 2 + Math.cos(angle) * boxW * 0.16;
+              const gy = boxH / 2 + Math.sin(angle) * boxH * 0.16;
+              return (
+                <g key={`glass-${offset}`}>
+                  <circle cx={gx} cy={gy} r={1.1} fill="rgba(210,232,245,0.55)" />
+                  <circle cx={gx} cy={gy} r={2.1} fill="none" stroke="rgba(210,232,245,0.28)" strokeWidth={0.5} />
+                </g>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            {/* Camino de mesa central (runner) */}
+            <rect
+              x={boxW * 0.28}
+              y={boxH * 0.06}
+              width={boxW * 0.44}
+              height={boxH * 0.88}
+              rx={2}
+              fill="rgba(244,241,234,0.045)"
+            />
+            {/* Centro floral alargado */}
+            <ellipse cx={boxW / 2} cy={boxH / 2} rx={Math.max(3, boxW * 0.05)} ry={Math.max(1.5, boxH * 0.02)} fill="#5d4026" opacity={0.95} />
+            <ellipse cx={boxW / 2} cy={boxH / 2} rx={Math.max(1.6, boxW * 0.026)} ry={Math.max(1, boxH * 0.012)} fill="#e8b34b" opacity={0.9} />
+          </>
+        )}
+
+        {/* 4. Halo cálido de selección (encendido dorado, no borde frío) */}
+        {selected ? (
+          <>
+            {table.shape === 'round' ? (
+              <ellipse
+                cx={boxW / 2}
+                cy={boxH / 2}
+                rx={boxW / 2 + 5}
+                ry={boxH / 2 + 5}
+                fill="none"
+                stroke="#ecb613"
+                strokeWidth={2}
+                strokeOpacity={0.95}
+              />
+            ) : (
+              <rect
+                x={-5}
+                y={-5}
+                width={boxW + 10}
+                height={boxH + 10}
+                rx={table.shape === 'presidential' ? 6 : 9}
+                fill="none"
+                stroke="#ecb613"
+                strokeWidth={2}
+                strokeOpacity={0.95}
+              />
+            )}
+            <ellipse
+              cx={boxW / 2}
+              cy={boxH / 2}
+              rx={boxW / 2 + 12}
+              ry={boxH / 2 + 12}
+              fill="rgba(236,182,19,0.08)"
+              stroke="none"
+            />
+          </>
+        ) : null}
 
         {seats.map((seat, index) => {
           const guest = occupants[index] ?? null;

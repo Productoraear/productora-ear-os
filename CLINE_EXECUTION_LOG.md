@@ -8337,6 +8337,24 @@ siguiente_paso : medir CLS/INP en navegador y resolver audit:http antes de commi
      - Líneas 1514-1516 (`T2_F7_05`)
   2. Ejecutar `node ./node_modules/tsx/dist/cli.mjs scripts/e2e_tier1_p0_suite.ts` -> Verificar 123/123 PASS.
   3. Ejecutar `npm run gate:prepush` -> Verificar 38/38 PASS.
+
+---
+## SIGMA://CAD_VANGUARD_2D/v1 · 2026-12-02 · Cline (Obrero)
+task_id        : DIRECTIVA_SUPREMA_CAD_2D (Portal + Motor CAD Vanguardia)
+estado_bloque  : VERIFICADO
+hecho          : M1) Portal proveedor: Toast flotante con micro-animacion (keyframes earToastIn/earToastBar, auto-dismiss 6 s, barra de progreso) en ProviderUniversalCockpit.tsx; boton dorado renombrado a «Ingerir y Clonar Escaparate». ALLOW_LOCAL_DEV_PORTAL y dirtyKeys ya existian y quedaron VERIFICADOS en vivo (E2E: persistencia real en PostgreSQL). M2) Motor CAD 2D: panel «Herramientas CAD de control industrial» (Calco de plano PNG/JPG/WebP + Calibrador metrico 2-clics + opacidad + bloqueo + Cinta metrica libre) en SeatingPlanner.tsx/SeatingBoard.tsx (BlueprintUnderlay); render vanguardia en TableGlyph.tsx (sombra feDropShadow, gradientes radial/lineal, bajoplato, centro floral, copas, halo de seleccion) y FixtureGlyph.tsx (carpa translucida con luz interior + vientos de amarre, halos calidos blur en guirnaldas/uplights/lampadas/postes).
+evidence[]     :
+  { cmd: "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit", exit: 0, resultado: "TSC2_EXIT=0 · stderr 0 lineas" }
+  { cmd: "eslint src/components/seating/*.tsx + ProviderUniversalCockpit.tsx", exit: 0, resultado: "LINT_EXIT=0 (solo warning preexistente .eslintignore)" }
+  { cmd: "npm run verify:seating-planner", exit: 0, resultado: "SEATING_PLANNER_VERIFY=PASS assertions=281 mesas=14 pax=120" }
+  { cmd: "node scripts/verify_live_portal_and_seating_cad.mjs", exit: 0, resultado: "SIGMA://CAD_DECORATOR/v1 PORTAL_SAVE:DB_PERSISTED SEATING_CAD:7_TABS_CTRL_D_CTRL_Z_PASS CONSOLE_ERRORS:0 EXIT:0" }
+  { cmd: "playwright smoke /seating-planner", exit: 0, resultado: "cadTools/calibrator/upload/ruler/opacity/quitar = true · pageErrors []" }
+cambios[]      : src/components/providers/ProviderUniversalCockpit.tsx · src/components/seating/SeatingBoard.tsx · src/components/seating/SeatingPlanner.tsx · src/components/seating/TableGlyph.tsx · src/components/seating/FixtureGlyph.tsx
+gates          : { G0: PASS (5/5 ficheros Test-Path), G1: PASS (tsc exit 0), G2: PASS (eslint exit 0), G3: SIN_EVIDENCIA (arnes 15 gates no ejecutado en esta sesion; verify:seating-planner + E2E en verde), G4: SIN_EVIDENCIA (SSOT intacto, no tocado), G8: PASS (premortem abajo) }
+premortem_g8   : 1. Objetivo exacto: Toast flotante + boton ingesta + herramientas CAD (calco/regla) + render vanguardia; entregado y verificado en vivo (E2E exit 0), no primo cosmetico. 2. Asuncion fragil: el dev server localhost:3007 ya corria con hot-reload; el E2E depende de Postgres local + canal chrome/msedge del sistema. 3. Alternativa descartada: reescribir todo el motor CAD desde cero — descartada por riesgo (el motor sellado ya pasa 281 aserciones); se eligio extension aditiva backward-compatible. 4. Bajo carga: los defs SVG por id de fixture son por-instancia (no colisionan); ruler/underlay son estado local de componente, sin red. 5. Riesgo aceptado: cambios solo en 5 ficheros de UI, ningun SSOT financiero tocado; rollback por git en < 1 min.
+reto_espejo    : criterio mas exigente aplicado: la cinta metrica reporta metros Y centimetros y el calibrador aplica escala con transform-origin en el punto ancla; verificacion E2E en vivo sobre la ruta real (no solo typecheck).
+siguiente_paso : nueva sesion Cline: `node .antigravity/omega.js next` (Pacto ZTM WF-4).
+
   4. Ejecutar git commit y push a `origin/main`.
 
 ---

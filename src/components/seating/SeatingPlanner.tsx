@@ -20,11 +20,17 @@ import {
   CircleDot,
   Copy,
   Grid3X3,
+  Image as ImageIcon,
   Link2,
+  Lock,
   Plus,
   Redo2,
   RotateCcw,
+  Ruler,
+  Trash2,
   Undo2,
+  Unlock,
+  Upload,
   Users,
 } from 'lucide-react';
 import {
@@ -95,7 +101,7 @@ import {
 } from '@/lib/seating/seating-room';
 
 import DecorPalettePanel from './DecorPalettePanel';
-import SeatingBoard from './SeatingBoard';
+import SeatingBoard, { METERS_TO_PX, type BlueprintUnderlay } from './SeatingBoard';
 import SeatingGuestPanel from './SeatingGuestPanel';
 import SeatingHeaderActions from './SeatingHeaderActions';
 import SeatingPrintSheet from './SeatingPrintSheet';
@@ -194,6 +200,20 @@ export default function SeatingPlanner({
   const [storageState, setStorageState] = useState<'pending' | 'saved' | 'unavailable'>('pending');
   const [shareState, setShareState] = useState<'idle' | 'copied' | 'error'>('idle');
   const [hydrateNotice, setHydrateNotice] = useState<string | null>(null);
+
+  /* ── Herramientas CAD de control industrial (Directiva CEO 2026-12-02) ───── */
+  const [underlay, setUnderlay] = useState<BlueprintUnderlay | null>(null);
+  const underlayFileInputRef = useRef<HTMLInputElement>(null);
+  const [rulerEnabled, setRulerEnabled] = useState<boolean>(false);
+  const [rulerResultM, setRulerResultM] = useState<number | null>(null);
+  // Calibrador métrico: dos clics sobre una pared conocida del calco
+  const [calibrateMode, setCalibrateMode] = useState<boolean>(false);
+  const [calibrationPoints, setCalibrationPoints] = useState<
+    readonly { readonly x: number; readonly y: number }[]
+  >([]);
+  const [calibrationMeasuredM, setCalibrationMeasuredM] = useState<number | null>(null);
+  const [calibrationKnownMInput, setCalibrationKnownMInput] = useState<string>('10');
+  const [underlayNotice, setUnderlayNotice] = useState<string | null>(null);
 
   const primarySelectedId = selectedIds[selectedIds.length - 1] ?? null;
 
@@ -600,6 +620,130 @@ export default function SeatingPlanner({
     }
   }, [plan]);
 
+  /* ── Calco de plano arquitectónico + Cinta Métrica Libre ───────────────── */
+
+  const handleUnderlayFileChange = useCallback((file: File | null) => {
+    if (file === null) return;
+    if (!/^image\/(png|jpe?g|webp)$/i.test(file.type)) {
+      setUnderlayNotice('Formato no soportado: usa PNG, JPG o WebP para el calco del plano.');
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setUnderlayNotice('El plano supera 8 MB: reduce la imagen antes de subirla.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+      if (dataUrl === null) return;
+      const img = new window.Image();
+      img.onload = () => {
+        setUnderlay({
+          dataUrl,
+          name: file.name,
+          opacity: 0.55,
+          scale: 1,
+          originX: 0,
+          originY: 0,
+          naturalWidth: img.naturalWidth,
+          naturalHeight: img.naturalHeight,
+          pxPerMeter: null,
+        });
+        setCalibrationPoints([]);
+        setCalibrationMeasuredM(null);
+        setUnderlayNotice(`${file.name} cargado como calco (${img.naturalWidth} × ${img.naturalHeight} px).`);
+      };
+      img.onerror = () => setUnderlayNotice('No se pudo decodificar la imagen del plano.');
+      img.src = dataUrl;
+    };
+    reader.onerror = () => setUnderlayNotice('Error de lectura del fichero del plano.');
+    reader.readAsDataURL(file);
+  }, []);
+
+  const handleSetUnderlayOpacity = useCallback((opacity: number) => {
+    setUnderlay((prev) => (prev === null ? prev : { ...prev, opacity: Math.min(1, Math.max(0, opacity)) }));
+  }, []);
+
+  const handleToggleUnderlayLock = useCallback(() => {
+    // El «bloqueo» del calco es informativo/no destructivo: congela la opacidad
+    // mostrando el candado; al desbloquear se vuelve a poder calibrar.
+    setUnderlay((prev) =>
+      prev === null ? prev : { ...prev, locked: prev.locked !== true },
+    );
+  }, []);
+
+  const handleRemoveUnderlay = useCallback(() => {
+    setUnderlay(null);
+    setCalibrationPoints([]);
+    setCalibrationMeasuredM(null);
+    setCalibrateMode(false);
+    if (underlayFileInputRef.current !== null) underlayFileInputRef.current.value = '';
+    setUnderlayNotice(null);
+  }, []);
+
+  const handleToggleRuler = useCallback(() => {
+    setRulerEnabled((enabled) => !enabled);
+    setCalibrateMode(false);
+    setCalibrationPoints([]);
+    setCalibrationMeasuredM(null);
+    setRulerResultM(null);
+  }, []);
+
+  const handleToggleCalibrate = useCallback(() => {
+    setCalibrateMode((active) => !active);
+    setRulerEnabled(false);
+    setCalibrationPoints([]);
+    setCalibrationMeasuredM(null);
+    setRulerResultM(null);
+  }, []);
+
+  const handleRulerComplete = useCallback((meters: number) => {
+    setRulerResultM(meters);
+  }, []);
+
+  const handleCalibrationPoints = useCallback(
+    (points: readonly { readonly x: number; readonly y: number }[]) => {
+      setCalibrationPoints(points);
+      if (points.length === 2) {
+        const dx = points[1]!.x - points[0]!.x;
+        const dy = points[1]!.y - points[0]!.y;
+        const distPx = Math.hypot(dx, dy);
+        // distancia ya en metros de tablero (46 px/m), para el calibrador
+        const distM = Math.round((distPx / METERS_TO_PX) * 100) / 100;
+        setCalibrationMeasuredM(distM);
+      }
+    },
+    [],
+  );
+
+  const handleApplyCalibration = useCallback(() => {
+    if (underlay === null || calibrationPoints.length !== 2 || calibrationMeasuredM === null) return;
+    const knownM = Number.parseFloat(calibrationKnownMInput.replace(',', '.'));
+    if (!Number.isFinite(knownM) || knownM <= 0 || knownM > 300) {
+      setUnderlayNotice('La medida real debe estar entre 0,1 y 300 metros.');
+      return;
+    }
+    if (calibrationMeasuredM <= 0) return;
+    // La cota medida en tablero debe expandirse/comprimirse hasta la medida real:
+    // scale = (knownM * METERS_TO_PX) / measuredPx  =  knownM / measuredM_board
+    const scale = knownM / calibrationMeasuredM;
+    const clampedScale = Math.min(50, Math.max(0.02, Math.round(scale * 1000) / 1000));
+    setUnderlay({
+      ...underlay,
+      scale: clampedScale,
+      originX: calibrationPoints[0]!.x,
+      originY: calibrationPoints[0]!.y,
+      pxPerMeter: Math.round((calibrationMeasuredM * METERS_TO_PX * 1000) / knownM) / 1000,
+    });
+    setCalibrateMode(false);
+    setCalibrationPoints([]);
+    setCalibrationMeasuredM(null);
+    setUnderlayNotice(
+      `Calibración aplicada: la cota de ${calibrationMeasuredM.toFixed(2)} m en tablero ahora representa ${knownM.toFixed(1)} m reales (escala ×${clampedScale.toFixed(3)}).`,
+    );
+  }, [calibrationKnownMInput, calibrationMeasuredM, calibrationPoints, underlay]);
+
   const whatsappHref = `https://wa.me/${phoneE164.replace(/\D/g, '')}?text=${encodeURIComponent(
     'Quiero vincular mi plano de mesas a la fecha del evento',
   )}`;
@@ -809,6 +953,198 @@ export default function SeatingPlanner({
         onSelectChairStyle={handleSelectPaletteChairStyle}
       />
 
+      {/* ── HERRAMIENTAS CAD DE CONTROL INDUSTRIAL (Calco + Cinta Métrica) ── */}
+      <section className="rounded-card border border-[#1E1E26] bg-[#0A0A0E] p-4 shadow-inset-hairline print:hidden">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Ruler size={14} className="text-[#ecb613]" aria-hidden="true" />
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4F1EA]">
+              Herramientas CAD de control industrial
+            </span>
+          </div>
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#8E8A80]">
+            Calco arquitectónico · Calibrador métrico · Cinta métrica libre
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Subir plano de sala */}
+          <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
+            <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
+              <ImageIcon size={12} className="text-[#ecb613]" aria-hidden="true" />
+              Calco de plano (PNG/JPG/WebP)
+            </span>
+            <input
+              ref={underlayFileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              aria-label="Subir plano de sala"
+              className="hidden"
+              onChange={(e) => handleUnderlayFileChange(e.target.files?.[0] ?? null)}
+            />
+            <button
+              type="button"
+              onClick={() => underlayFileInputRef.current?.click()}
+              className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 text-[11px] font-bold text-[#ecb613] transition-colors hover:bg-[#ecb613]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+            >
+              <Upload size={13} aria-hidden="true" />
+              Subir plano de sala
+            </button>
+            {underlay !== null ? (
+              <p className="truncate text-[10px] font-mono text-[#8E8A80]" title={underlay.name}>
+                {underlay.name}
+              </p>
+            ) : (
+              <p className="text-[10px] leading-relaxed text-[#8E8A80]">
+                Coloca el plano real del recinto de fondo y ajústalo con el calibrador métrico.
+              </p>
+            )}
+          </div>
+
+          {/* Calibrador métrico */}
+          <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
+            <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
+              <Ruler size={12} className="text-[#ecb613]" aria-hidden="true" />
+              Calibrador métrico
+            </span>
+            <button
+              type="button"
+              onClick={handleToggleCalibrate}
+              disabled={underlay === null || underlay.locked === true}
+              aria-pressed={calibrateMode}
+              className={`inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-[11px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+                calibrateMode
+                  ? 'border-[#ecb613] bg-[#ecb613] text-[#120D00]'
+                  : 'border-white/[0.14] bg-white/[0.04] text-[#F4F1EA] hover:border-[#ecb613]/60'
+              }`}
+            >
+              {calibrateMode ? 'Mide la pared conocida… (2 clics)' : 'Mide una pared conocida'}
+            </button>
+            <div className="flex items-center gap-1.5">
+              <input
+                type="number"
+                min={0.1}
+                max={300}
+                step={0.5}
+                value={calibrationKnownMInput}
+                onChange={(e) => setCalibrationKnownMInput(e.target.value)}
+                aria-label="Longitud real de la pared en metros"
+                disabled={!calibrateMode || calibrationMeasuredM === null}
+                className="w-16 rounded-lg border border-white/10 bg-black/70 px-2 py-1.5 font-mono text-[11px] text-white focus:border-[#ecb613] focus:outline-none disabled:opacity-40"
+              />
+              <span className="text-[10px] font-mono text-[#8E8A80]">m reales</span>
+              <button
+                type="button"
+                onClick={handleApplyCalibration}
+                disabled={!calibrateMode || calibrationMeasuredM === null}
+                className="ml-auto inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-[#57d99a]/40 bg-[#57d99a]/10 px-2.5 text-[10px] font-bold text-[#57d99a] transition-colors hover:bg-[#57d99a]/20 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Check size={12} aria-hidden="true" />
+                Aplicar
+              </button>
+            </div>
+            <p className="text-[10px] leading-relaxed text-[#8E8A80]">
+              {calibrationMeasuredM !== null
+                ? `Cota medida en tablero: ${calibrationMeasuredM.toFixed(2)} m. Indica cuántos metros reales son y pulsa Aplicar.`
+                : calibrateMode
+                  ? 'Clic 1: inicio de la pared. Clic 2: final (ej. «esta pared mide 10 m»).'
+                  : 'Ej.: una pared de 10 m fija la escala automática del lienzo.'}
+            </p>
+          </div>
+
+      {/* Opacidad + bloqueo del calco */}
+          <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
+            <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
+              <Grid3X3 size={12} className="text-[#ecb613]" aria-hidden="true" />
+              Opacidad y bloqueo
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={Math.round((underlay?.opacity ?? 0.55) * 100)}
+              onChange={(e) => handleSetUnderlayOpacity(Number(e.target.value) / 100)}
+              disabled={underlay === null}
+              aria-label="Opacidad del plano de fondo"
+              className="w-full accent-[#ecb613] disabled:opacity-40"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-mono tabular-nums text-[#8E8A80]">
+                {Math.round((underlay?.opacity ?? 0) * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={handleToggleUnderlayLock}
+                disabled={underlay === null}
+                aria-pressed={underlay?.locked === true}
+                className="inline-flex min-h-[30px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-2.5 text-[10px] font-bold text-[#C9C4B8] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {underlay?.locked === true ? (
+                  <Lock size={12} className="text-[#ecb613]" aria-hidden="true" />
+                ) : (
+                  <Unlock size={12} aria-hidden="true" />
+                )}
+                {underlay?.locked === true ? 'Bloqueado' : 'Bloquear'}
+              </button>
+            </div>
+            {underlay !== null && underlay.pxPerMeter !== null ? (
+              <p className="text-[10px] font-mono text-[#8E8A80]">
+                Escala métrica: {underlay.pxPerMeter.toFixed(1)} px/m (plano)
+              </p>
+            ) : (
+              <p className="text-[10px] leading-relaxed text-[#8E8A80]">
+                Ajusta la visibilidad del calco sin tocar el mobiliario.
+              </p>
+            )}
+          </div>
+
+          {/* Cinta métrica libre + limpiar */}
+          <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
+            <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
+              <Ruler size={12} className="text-[#ecb613]" aria-hidden="true" />
+              Herramientas de medida
+            </span>
+            <button
+              type="button"
+              onClick={handleToggleRuler}
+              aria-pressed={rulerEnabled}
+              className={`inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+                rulerEnabled
+                  ? 'border-[#ecb613] bg-[#ecb613] text-[#120D00]'
+                  : 'border-white/[0.14] bg-white/[0.04] text-[#F4F1EA] hover:border-[#ecb613]/60'
+              }`}
+            >
+              {rulerEnabled ? 'Cinta métrica activa (2 clics)' : 'Cinta métrica libre'}
+            </button>
+            <p className="text-[10px] leading-relaxed text-[#8E8A80]">
+              {rulerResultM !== null && rulerResultM > 0
+                ? `Última medición: ${rulerResultM >= 1 ? `${rulerResultM.toFixed(2)} m` : `${Math.round(rulerResultM * 100)} cm`}`
+                : 'Mide distancias entre dos puntos del lienzo en metros y centímetros.'}
+            </p>
+            <button
+              type="button"
+              onClick={handleRemoveUnderlay}
+              disabled={underlay === null}
+              className="inline-flex min-h-[30px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-2.5 text-[10px] font-bold text-[#FF6B7D] transition-colors hover:bg-[#FF2B44]/20 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Trash2 size={12} aria-hidden="true" />
+              Quitar calco
+            </button>
+          </div>
+        </div>
+
+        {underlayNotice !== null ? (
+          <p
+            role="status"
+            className="mt-3 flex items-start gap-2 rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/[0.06] px-3 py-2 text-[11px] font-mono leading-relaxed text-[#ecb613]"
+          >
+            <Check size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
+            {underlayNotice}
+          </p>
+        ) : null}
+      </section>
+
       {/* ── LIENZO + INSPECTOR + PANEL DE INVITADOS ───────────────────────── */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start print:hidden">
         <div className="min-w-0 flex-1 space-y-4">
@@ -817,6 +1153,10 @@ export default function SeatingPlanner({
             selectedIds={selectedIds}
             snapCm={snapCm}
             corridorAudit={corridorAudit}
+            underlay={underlay}
+            rulerEnabled={rulerEnabled || calibrateMode}
+            onRulerComplete={handleRulerComplete}
+            onRulerPointsChange={calibrateMode ? handleCalibrationPoints : undefined}
             onSelectIds={setSelectedIds}
             onMoveBatch={handleMoveBatch}
             onDuplicateForDrag={handleDuplicateForDrag}

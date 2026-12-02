@@ -25,7 +25,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -283,6 +283,22 @@ export function ProviderUniversalCockpit({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [saveBanner, setSaveBanner] = useState<SaveBannerState | null>(null);
+  const saveBannerTimerRef = useRef<number | null>(null);
+
+  // Auto-dismiss del Toast flotante: el éxito y la info se cierran solos a los
+  // 6 s (los errores permanecen hasta que el proveedor los descarta).
+  useEffect(() => {
+    if (saveBanner === null) return;
+    if (saveBanner.kind === 'error') return;
+    if (saveBannerTimerRef.current !== null) window.clearTimeout(saveBannerTimerRef.current);
+    saveBannerTimerRef.current = window.setTimeout(() => {
+      setSaveBanner(null);
+      saveBannerTimerRef.current = null;
+    }, 6000);
+    return () => {
+      if (saveBannerTimerRef.current !== null) window.clearTimeout(saveBannerTimerRef.current);
+    };
+  }, [saveBanner]);
 
   // Estado del panel «Importar Escaparate Bodas.net por URL»
   const [importUrl, setImportUrl] = useState<string>('');
@@ -763,7 +779,7 @@ export function ProviderUniversalCockpit({
                 ) : (
                   <Download size={14} />
                 )}
-                <span>{isImportingUrl ? 'Importando...' : 'Importar por URL'}</span>
+                <span>{isImportingUrl ? 'Ingiriendo escaparate...' : 'Ingerir y Clonar Escaparate'}</span>
               </button>
             </form>
 
@@ -969,93 +985,130 @@ export function ProviderUniversalCockpit({
           </div>
         </header>
 
-        {/* TOAST / BANNER PROMINENTE DE CONFIRMACIÓN Y ESTADO DE GUARDADO */}
+        {/* TOAST FLOTANTE DE CONFIRMACIÓN (micro-animación + auto-dismiss 6 s) */}
+        <style>{`
+          @keyframes earToastIn {
+            from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+          }
+          @keyframes earToastBar {
+            from { width: 100%; }
+            to   { width: 0%; }
+          }
+        `}</style>
         {saveBanner && (
           <div
             role={saveBanner.kind === 'error' ? 'alert' : 'status'}
             aria-live={saveBanner.kind === 'error' ? 'assertive' : 'polite'}
             data-testid="portal-save-banner"
-            className={`rounded-2xl border p-4 sm:p-5 backdrop-blur-2xl shadow-2xl space-y-3 transition-all ${
-              saveBanner.kind === 'success'
-                ? 'border-[#57d99a]/50 bg-[#07070a]/95 shadow-[0_0_25px_rgba(87,217,154,0.12)]'
-                : saveBanner.kind === 'info'
-                ? 'border-[#ecb613]/50 bg-[#07070a]/95 shadow-[0_0_25px_rgba(236,182,19,0.12)]'
-                : 'border-[#FF2B44]/50 bg-[#14070a]/95 shadow-[0_0_25px_rgba(255,43,68,0.15)]'
-            }`}
+            className="fixed top-4 right-4 z-[110] w-[min(92vw,420px)] overflow-hidden rounded-2xl border backdrop-blur-2xl shadow-2xl"
+            style={{
+              animation: 'earToastIn 0.32s cubic-bezier(0.16, 1, 0.3, 1)',
+              borderColor:
+                saveBanner.kind === 'success'
+                  ? 'rgba(87,217,154,0.5)'
+                  : saveBanner.kind === 'info'
+                  ? 'rgba(236,182,19,0.5)'
+                  : 'rgba(255,43,68,0.5)',
+              background:
+                saveBanner.kind === 'error' ? 'rgba(20,7,10,0.95)' : 'rgba(7,7,10,0.95)',
+              boxShadow:
+                saveBanner.kind === 'success'
+                  ? '0 0 25px rgba(87,217,154,0.12)'
+                  : saveBanner.kind === 'info'
+                  ? '0 0 25px rgba(236,182,19,0.12)'
+                  : '0 0 25px rgba(255,43,68,0.15)',
+            }}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <div
-                  className={`p-2 rounded-xl border shrink-0 ${
-                    saveBanner.kind === 'success'
-                      ? 'bg-[#57d99a]/15 border-[#57d99a]/40 text-[#57d99a]'
-                      : saveBanner.kind === 'info'
-                      ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
-                      : 'bg-[#FF2B44]/15 border-[#FF2B44]/40 text-[#FF2B44]'
-                  }`}
-                >
-                  {saveBanner.kind === 'error' ? (
-                    <AlertCircle size={18} />
-                  ) : saveBanner.kind === 'info' ? (
-                    <Sparkles size={18} />
-                  ) : (
-                    <CheckCircle2 size={18} />
-                  )}
-                </div>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`text-xs sm:text-sm font-mono font-bold uppercase tracking-wider ${
-                        saveBanner.kind === 'success'
-                          ? 'text-[#57d99a]'
-                          : saveBanner.kind === 'info'
-                          ? 'text-[#ecb613]'
-                          : 'text-[#FF2B44]'
-                      }`}
-                    >
-                      {saveBanner.title}
-                    </span>
-                    {formatSavedTimeEs(saveBanner.savedAtIso) && (
-                      <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">
-                        {formatSavedTimeEs(saveBanner.savedAtIso)}
-                      </span>
+            <div className="p-4 space-y-3">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3">
+                  <div
+                    className={`p-2 rounded-xl border shrink-0 ${
+                      saveBanner.kind === 'success'
+                        ? 'bg-[#57d99a]/15 border-[#57d99a]/40 text-[#57d99a]'
+                        : saveBanner.kind === 'info'
+                        ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
+                        : 'bg-[#FF2B44]/15 border-[#FF2B44]/40 text-[#FF2B44]'
+                    }`}
+                  >
+                    {saveBanner.kind === 'error' ? (
+                      <AlertCircle size={18} />
+                    ) : saveBanner.kind === 'info' ? (
+                      <Sparkles size={18} />
+                    ) : (
+                      <CheckCircle2 size={18} />
                     )}
                   </div>
-                  <p className="text-xs font-mono text-zinc-200 leading-relaxed">
-                    {saveBanner.message}
-                  </p>
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`text-xs sm:text-sm font-mono font-bold uppercase tracking-wider ${
+                          saveBanner.kind === 'success'
+                            ? 'text-[#57d99a]'
+                            : saveBanner.kind === 'info'
+                            ? 'text-[#ecb613]'
+                            : 'text-[#FF2B44]'
+                        }`}
+                      >
+                        {saveBanner.title}
+                      </span>
+                      {formatSavedTimeEs(saveBanner.savedAtIso) && (
+                        <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-300">
+                          {formatSavedTimeEs(saveBanner.savedAtIso)}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs font-mono text-zinc-200 leading-relaxed">
+                      {saveBanner.message}
+                    </p>
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSaveBanner(null)}
+                  aria-label="Cerrar notificación"
+                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors shrink-0"
+                >
+                  <X size={14} />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSaveBanner(null)}
-                aria-label="Cerrar notificación"
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors shrink-0"
-              >
-                <X size={14} />
-              </button>
+              {saveBanner.persistedKeys && saveBanner.persistedKeys.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10">
+                  <span className="text-[10px] font-mono uppercase text-zinc-400 mr-1">
+                    Claves:
+                  </span>
+                  {saveBanner.persistedKeys.slice(0, 5).map((key) => (
+                    <span
+                      key={key}
+                      className="px-2 py-0.5 rounded-md bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono"
+                    >
+                      {key}
+                    </span>
+                  ))}
+                  {saveBanner.persistedKeys.length > 5 && (
+                    <span className="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-zinc-200 text-[10px] font-mono font-bold">
+                      +{saveBanner.persistedKeys.length - 5} más
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
-            {saveBanner.persistedKeys && saveBanner.persistedKeys.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10">
-                <span className="text-[10px] font-mono uppercase text-zinc-400 mr-1">
-                  Claves:
-                </span>
-                {saveBanner.persistedKeys.slice(0, 5).map((key) => (
-                  <span
-                    key={key}
-                    className="px-2 py-0.5 rounded-md bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono"
-                  >
-                    {key}
-                  </span>
-                ))}
-                {saveBanner.persistedKeys.length > 5 && (
-                  <span className="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-zinc-200 text-[10px] font-mono font-bold">
-                    +{saveBanner.persistedKeys.length - 5} más
-                  </span>
-                )}
-              </div>
+            {saveBanner.kind !== 'error' && (
+              <div
+                aria-hidden="true"
+                className="h-0.5"
+                style={{
+                  animation: 'earToastBar 6s linear forwards',
+                  background:
+                    saveBanner.kind === 'success'
+                      ? 'linear-gradient(90deg, #57d99a, #2f8f63)'
+                      : 'linear-gradient(90deg, #ecb613, #f7cb45)',
+                }}
+              />
             )}
           </div>
         )}

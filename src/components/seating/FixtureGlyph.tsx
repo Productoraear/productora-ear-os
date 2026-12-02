@@ -226,10 +226,33 @@ function renderBedouin(poles: number): FixtureArtRenderer {
 function renderTentGable({ w, h, accent, stroke, strokeWidth }: ArtContext): React.ReactNode {
   return (
     <>
-      <rect x={0} y={0} width={w} height={h} rx={2} fill="rgba(203,176,120,0.08)" stroke={stroke} strokeWidth={strokeWidth} />
+      {/* Sombra proyectada del volumen */}
+      <rect x={1.5} y={2} width={w} height={h} rx={2} fill="rgba(0,0,0,0.42)" filter="url(#fixture-soft-shadow)" />
+      {/* Tejido elástico tensado translúcido a dos aguas */}
+      <rect x={0} y={0} width={w} height={h} rx={2} fill="rgba(203,176,120,0.16)" stroke={stroke} strokeWidth={strokeWidth} />
+      {/* Luz interior filtrando por la lona */}
+      <rect x={0} y={0} width={w} height={h} rx={2} fill="url(#fixture-tent-glow)" />
       <line x1={0} y1={h / 2} x2={w} y2={h / 2} stroke={accent} strokeWidth={1.4} />
       {[0.2, 0.4, 0.6, 0.8].map((t) => (
         <line key={t} x1={w * t} y1={0} x2={w * t} y2={h} stroke={accent} strokeWidth={0.75} strokeOpacity={0.5} />
+      ))}
+      {/* Vientos de amarre perimetrales */}
+      {[
+        [0, 0],
+        [w, 0],
+        [0, h],
+        [w, h],
+      ].map(([px, py]) => (
+        <line
+          key={`${px}-${py}`}
+          x1={px}
+          y1={py}
+          x2={px + (px === 0 ? -3 : 3)}
+          y2={py + (py === 0 ? -3 : 3)}
+          stroke="#ffffff"
+          strokeWidth={0.7}
+          strokeOpacity={0.45}
+        />
       ))}
     </>
   );
@@ -238,7 +261,12 @@ function renderTentGable({ w, h, accent, stroke, strokeWidth }: ArtContext): Rea
 function renderTent(detailed: boolean): FixtureArtRenderer {
   return ({ w, h, accent, stroke, strokeWidth }: ArtContext) => (
     <>
-      <rect x={0} y={0} width={w} height={h} rx={2} fill="rgba(212,180,106,0.09)" stroke={stroke} strokeWidth={strokeWidth} />
+      {/* Sombra proyectada del volumen */}
+      <rect x={1.5} y={2} width={w} height={h} rx={2} fill="rgba(0,0,0,0.42)" filter="url(#fixture-soft-shadow)" />
+      {/* Tejido elástico tensado translúcido (opacidad 0.85: la lona deja pasar la luz) */}
+      <rect x={0} y={0} width={w} height={h} rx={2} fill="rgba(212,180,106,0.15)" stroke={stroke} strokeWidth={strokeWidth} />
+      {/* Luz cálida interior filtrando por la lona */}
+      <rect x={0} y={0} width={w} height={h} rx={2} fill="url(#fixture-tent-glow)" />
       <line x1={0} y1={0} x2={w} y2={h} stroke={accent} strokeWidth={1} strokeOpacity={0.7} />
       <line x1={w} y1={0} x2={0} y2={h} stroke={accent} strokeWidth={1} strokeOpacity={0.7} />
       {detailed ? (
@@ -248,6 +276,24 @@ function renderTent(detailed: boolean): FixtureArtRenderer {
         </>
       ) : null}
       <circle cx={w / 2} cy={h / 2} r={Math.max(2.5, Math.min(w, h) * 0.05)} fill={accent} />
+      {/* Vientos de amarre perimetrales */}
+      {[
+        [0, 0],
+        [w, 0],
+        [0, h],
+        [w, h],
+      ].map(([px, py]) => (
+        <line
+          key={`${px}-${py}`}
+          x1={px}
+          y1={py}
+          x2={px + (px === 0 ? -3 : 3)}
+          y2={py + (py === 0 ? -3 : 3)}
+          stroke="#ffffff"
+          strokeWidth={0.7}
+          strokeOpacity={0.45}
+        />
+      ))}
     </>
   );
 }
@@ -642,7 +688,11 @@ function renderStringLights({ w, h, accent, stroke, strokeWidth }: ArtContext): 
       <rect x={0} y={0} width={w} height={h} rx={3} fill="rgba(250,204,21,0.04)" stroke={stroke} strokeWidth={strokeWidth * 0.75} strokeDasharray="3 4" />
       <path d={`M ${pr + 2} ${h * 0.5} Q ${w * 0.25} ${h * 0.18} ${w * 0.5} ${h * 0.5} T ${w - pr - 2} ${h * 0.5}`} fill="none" stroke={accent} strokeWidth={1.2} />
       {[0.18, 0.34, 0.5, 0.66, 0.82].map((t, idx) => (
-        <circle key={t} cx={w * t} cy={idx % 2 === 0 ? h * 0.38 : h * 0.62} r={Math.max(2, h * 0.09)} fill={accent} />
+        <g key={t}>
+          {/* Halo cálido dorado: guirnalda encendida en la noche */}
+          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.38 : h * 0.62} r={Math.max(5, h * 0.18)} fill="#ecb613" opacity={0.4} filter="url(#fixture-light-halo)" />
+          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.38 : h * 0.62} r={Math.max(2, h * 0.09)} fill={accent} />
+        </g>
       ))}
     </>
   );
@@ -655,7 +705,10 @@ function renderStringLightsZigzag({ w, h, accent, stroke, strokeWidth }: ArtCont
       <rect x={0} y={0} width={w} height={h} rx={3} fill="rgba(250,204,21,0.03)" stroke={stroke} strokeWidth={strokeWidth * 0.7} strokeDasharray="3 4" />
       <polyline points={pts} fill="none" stroke={accent} strokeWidth={1.2} />
       {[0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88].map((t, idx) => (
-        <circle key={t} cx={w * t} cy={idx % 2 === 0 ? h * 0.35 : h * 0.68} r={Math.max(2, Math.min(w, h) * 0.06)} fill={accent} />
+        <g key={t}>
+          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.35 : h * 0.68} r={Math.max(5, Math.min(w, h) * 0.13)} fill="#ecb613" opacity={0.4} filter="url(#fixture-light-halo)" />
+          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.35 : h * 0.68} r={Math.max(2, Math.min(w, h) * 0.06)} fill={accent} />
+        </g>
       ))}
     </>
   );
@@ -667,6 +720,8 @@ function renderLedUplight({ w, h, accent, stroke, strokeWidth }: ArtContext): Re
   const r = Math.min(w, h) * 0.42;
   return (
     <>
+      {/* Halo de luz emitida hacia el muro/árbol */}
+      <circle cx={cx} cy={cy} r={Math.max(8, r * 1.6)} fill="#38bdf8" opacity={0.28} filter="url(#fixture-light-halo)" />
       <circle cx={cx} cy={cy} r={r} fill="rgba(56,189,248,0.14)" stroke={stroke} strokeWidth={strokeWidth} strokeDasharray="2 2" />
       <circle cx={cx} cy={cy} r={r * 0.48} fill={accent} fillOpacity={0.75} />
     </>
@@ -698,6 +753,8 @@ function renderHangingLamps({ w, h, accent, stroke, strokeWidth }: ArtContext): 
       <line x1={w * 0.15} y1={h * 0.5} x2={w * 0.85} y2={h * 0.5} stroke={accent} strokeWidth={1} strokeDasharray="3 2" />
       {[0.2, 0.5, 0.8].map((t) => (
         <g key={t}>
+          {/* Halo cálido de la lámpara colgante */}
+          <circle cx={w * t} cy={h * 0.5} r={Math.max(6, r * 1.8)} fill="#facc15" opacity={0.35} filter="url(#fixture-light-halo)" />
           <circle cx={w * t} cy={h * 0.5} r={r} fill="rgba(250,204,21,0.18)" stroke={stroke} strokeWidth={strokeWidth} />
           <circle cx={w * t} cy={h * 0.5} r={r * 0.34} fill={accent} />
         </g>
@@ -712,6 +769,8 @@ function renderWoodLightPost({ w, h, accent, stroke, strokeWidth }: ArtContext):
   const r = Math.min(w, h) * 0.42;
   return (
     <>
+      {/* Halo cálido de la catenaria de microbombillas */}
+      <circle cx={cx} cy={cy} r={Math.max(8, r * 1.7)} fill="#eab308" opacity={0.32} filter="url(#fixture-light-halo)" />
       <circle cx={cx} cy={cy} r={r} fill="rgba(234,179,8,0.12)" stroke={stroke} strokeWidth={strokeWidth} strokeDasharray="3 2" />
       <rect x={cx - r * 0.34} y={cy - r * 0.34} width={r * 0.68} height={r * 0.68} fill={accent} />
     </>
@@ -933,6 +992,20 @@ export default function FixtureGlyph({ fixture, metersToPx, selected, onSelect }
     >
       <defs>
         <PatternDefs kind={fixture.kind} patternId={patternId} />
+        {/* Vanguardia cenital: sombra proyectada suave para estructuras */}
+        <filter id="fixture-soft-shadow" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" floodColor="#000000" floodOpacity="0.5" />
+        </filter>
+        {/* Halo cálido difuminado para fuentes de luz (guirnaldas, uplights, postes) */}
+        <filter id="fixture-light-halo" x="-300%" y="-300%" width="700%" height="700%">
+          <feGaussianBlur stdDeviation="3.2" />
+        </filter>
+        {/* Lona tensada: luz cálida interior filtrando por el tejido translúcido */}
+        <radialGradient id="fixture-tent-glow" cx="50%" cy="45%" r="78%">
+          <stop offset="0%" stopColor="#f7cb45" stopOpacity="0.30" />
+          <stop offset="60%" stopColor="#d4b46a" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#d4b46a" stopOpacity="0.04" />
+        </radialGradient>
       </defs>
 
       <g transform={`rotate(${fixture.rotation} ${boxW / 2} ${boxH / 2})`}>
