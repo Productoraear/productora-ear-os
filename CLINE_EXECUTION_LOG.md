@@ -1,4 +1,22 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** NEURAL_BRAIN_OTZARRETA_AND_SEMANTIC_MAITRE_REFACTOR
+- **Fecha:** 2026-12-02 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA: ERRADICACIÓN DEL FALLBACK PLANO & CEREBRO NEURAL OTZARRETA*
+- **Ejecutor:** Orquestador Supremo `/swarm` + 3 Subagentes (`neural-pipeline`, `maitre-semantic`, `concierge-verifier`)
+- **estado_bloque:** VERIFICADO (Inferencia Neural Real Activa vía OpenRouter `anthropic/claude-haiku-4.5` · Fallback Semántico Vasco Fluido 18/18 Sondas · 0 Fugas Contact-Gate · Chips FIFO 3/3 · tsc Exit 0 · Árbol Git Limpio)
+- **archivos_intervenidos:**
+  - `src/app/api/concierge/chat/route.ts`: Eliminado el cortocircuito determinista previo al LLM en `/otzarreta`; cascada resiliente multi-proveedor (`openrouter` `anthropic/claude-haiku-4.5` 200 OK ~1060 ms -> `deepseek` -> `gemini`, 0 `any`, timeout 7500 ms) exponiendo `inferenceEngine` en JSON; `buildOtzarretaSystemPrompt()` dedicado con psicología de alta hostelería vasca / Eduardo Martínez, aislamiento total de tenant (sin bloque Edwin Agudelo), Contact-Gate (`+34 693 693 048` + Stripe Price-Lock `100,00 €`) y chips FIFO.
+  - `src/lib/rag/provider-context.ts`: Sustitución del fallback plano por analizador semántico ponderado (`scoreOtzarretaIntents`, normalización NFD + Levenshtein acotado distancia 1 + `extractOtzarretaContext`) y banco dinámico de respuestas de alta hostelería vasca (3 variantes × 3 cierres FNV-1a sobre las 9 intenciones), 0 `any` y Contact-Gate total en todas las salidas.
+  - `scripts/verify_neural_maitre_fluidity.ts`: Arnés verificable de doble batería (Batería A: inferencia neural real sobre 6 preguntas informales complejas; Batería B: fallback semántico sin claves LLM sobre 6 categorías × 3 paráfrasis = 18 sondas) validando prosa fluida, 0 fugas y rotación FIFO.
+- **evidence[]:**
+  - CLAIM-NM-01 :: cmd="node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-12-02T15:11Z
+  - CLAIM-NM-02 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_neural_maitre_fluidity.ts" :: exit=0 :: engines="[openrouter]" :: batteryA="6/6_PASS" :: batteryB="6/6_PAIRS_PASS" :: leaks=0 :: ts=2026-12-02T15:11Z
+  - CLAIM-NM-03 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_otzarreta_picaresca_fifo.ts" :: exit=0 :: probes="6/6_PASS" :: fifoStages="3/3" :: leaks=0 :: ts=2026-12-02T15:11Z
+  - CLAIM-NM-04 :: cmd="node ./node_modules/tsx/dist/cli.mjs tests/military_golden_eval_suite.ts && npm run verify:concierge-chips && npm run audit:phone" :: exit=0 :: golden="3/3" :: chips="7/7" :: phoneViolations=0 :: ts=2026-12-02T15:11Z
+
+---
+
+# SIGMA://CLOSE/v1
 - **Task ID:** SWARM_8_ROLES_DOMINANCIA_TOTAL_SCLASS
 - **Fecha:** 2026-12-02 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — *DIRECTIVA SUPREMA /swarm: ENJAMBRE ESPECIALIZADO DE DOMINANCIA TOTAL S-CLASS*

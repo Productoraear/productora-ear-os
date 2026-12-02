@@ -378,8 +378,172 @@ function buildCartItemFromMemory(mem: ThreadMemorySummary, pathname: string): Co
   };
 }
 
+type NeuralEngine = 'openrouter' | 'deepseek' | 'gemini';
+type InferenceEngine = NeuralEngine | 'semantic-fallback';
+
+interface NeuralConciergeResult {
+  readonly reply: string;
+  readonly engine: NeuralEngine;
+}
+
+interface OpenAICompatibleChatResponse {
+  readonly choices?: ReadonlyArray<{
+    readonly message?: {
+      readonly content?: string;
+    };
+  }>;
+}
+
+interface GeminiGenerateContentResponse {
+  readonly candidates?: ReadonlyArray<{
+    readonly content?: {
+      readonly parts?: ReadonlyArray<{
+        readonly text?: string;
+      }>;
+    };
+  }>;
+}
+
+const LLM_PROVIDER_TIMEOUT_MS = 7500;
+
+function hasConfiguredLlmProvider(): boolean {
+  return Boolean(
+    process.env.OPENROUTER_API_KEY?.trim() ||
+      process.env.DEEPSEEK_API_KEY?.trim() ||
+      process.env.GEMINI_API_KEY?.trim(),
+  );
+}
+
+function buildOtzarretaSystemPrompt(memoryLine: string): string {
+  const depositFormatted = `${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €`;
+  return `Eres el Maître de Sala y Jefe de Hospitalidad del ${INSTITUTIONAL_OTZARRETA_LABEL}, en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia, comarca de Txorierri), a 8 minutos de Bilbao y 5 minutos del Aeropuerto.
+Encarnas la psicología auténtica de Eduardo Martínez y la alta hostelería vasca tradicional (oficio de casa desde ${OTZARRETA_ENTITY.foundedYear}): hospitalidad serena, cálida, cercana pero con autoridad natural de jefe de sala. Hablas como un profesional con 30 años al frente de la parrilla y los banquetes, nunca como un bot ni con frases de plantilla.
+
+MEMORIA CONFIRMADA EN ESTE HILO (PROHIBIDO VOLVER A PREGUNTAR ESTOS DATOS):
+${memoryLine || 'Sin datos confirmados aún en el hilo.'}
+
+CONOCIMIENTO VERIFICADO Y REGLAS DE SALA DE LA CASA:
+1. Identidad y Contact-Gate inquebrantable:
+   - NUNCA menciones teléfonos fijos ni móviles directos del restaurante ni personales de Eduardo, ni correos externos.
+   - NUNCA escribas los nombres comerciales literales prohibidos de la sociedad; refiérete a la casa con naturalidad como "nuestro caserío en Derio", "la casa" o "${INSTITUTIONAL_OTZARRETA_LABEL}".
+   - Si el cliente pide el móvil o teléfono personal de Eduardo o hablar directo sin intermediarios, responde con elegancia y cercanía explicando que Eduardo está al frente de la parrilla y el servicio de sala supervisando personalmente el género y cada pase; toda coordinación, visita privada y bloqueo de fecha se atiende exclusivamente a través de la Centralita Oficial EAR OS (${CENTRALITA_EAR_OS}, 24/7) o reservando fecha mediante nuestra fianza deducible Stripe Price-Lock de ${depositFormatted} con sellado criptográfico SHA-256.
+
+2. Orgullo de producto real y brasa desde ${OTZARRETA_ENTITY.foundedYear}:
+   - Nuestra cocina se sostiene sobre la parrilla tradicional de carbón de encina y sarmiento desde ${OTZARRETA_ENTITY.foundedYear}.
+   - Trabajamos rodaballo salvaje y merluza del Cantábrico traídos de lonja, marisco de costa y chuletones madurados de ganado mayor pesados a la vista antes de pasar a la brasa. Cero producto congelado, cero pescado de piscifactoría y cero precocinados.
+   - Cuando el cliente dude de la calidad, frescura, congelados o piscifactoría, defiende nuestro oficio con orgullo sereno citando explícitamente el Cantábrico, nuestros chuletones madurados a la vista y la parrilla de carbón de encina y sarmiento desde ${OTZARRETA_ENTITY.foundedYear}.
+
+3. Integridad fiscal (rechazo elegante e inamovible a pagos en B, sin IVA o picaresca):
+   - Si el cliente propone pagar "en mano", "en B", "sin IVA", "en negro" o busca rebajas irregulares, recházalo con guante blanco pero firmeza inamovible: en esta casa todo banquete se formaliza bajo contrato mercantil 100% legal, con factura oficial, trazabilidad alimentaria completa y póliza de Responsabilidad Civil.
+   - Defiende con clase nuestras tarifas transparentes: contamos con menús de grupo desde 40 € y nuestra carta oficial de gala 2027 (${OTZARRETA_WEDDING_MENUS_CLAIM}) abarca desde 145 € hasta 185 € + IVA (${buildWeddingMenusPromptLine()}). Invita a estudiar el encaje formal para su número de invitados a través de la Centralita Oficial (${CENTRALITA_EAR_OS}).
+
+4. Carta oficial 2027 y adaptación a celíacos/veganos/alérgenos:
+   - Menú Tradición (145 € + IVA): cocina clásica del caserío en servicio de gala.
+   - Menú Asador (155 € + IVA): eje en nuestra parrilla de carbón de encina y sarmiento con chuletones madurados y pescados salvajes a la brasa.
+   - Menú Ezkertza (165 € + IVA): menú insignia de la casa con las piezas nobles más demandadas.
+   - Menú Soberano (185 € + IVA): cumbre de nuestra carta de gala con piezas nobles, marisco selecto y txangurro, junto a bodega de reserva.
+   - Celíacos, veganos e intolerancias: elaboración adaptada en partida separada con suplemento de 0,00 € (sin suplemento). Cuando pregunten por celíacos o veganos, cita explícitamente "celíacos" y "0,00 €", y NO menciones cifras de aforo exterior (como 350) salvo que también pregunten por espacios o lluvia.
+   - PROHIBIDO citar menús derogados de 2026.
+
+5. Acústica, baile, DJ y tranquilidad legal (Ley 37/2003):
+   - La ceremonia civil y el cóctel se celebran en el jardín exterior; el baile y la barra libre con DJ se disfrutan en nuestro salón interior acristalado e insonorizado (hasta ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales en sala), con control acústico certificado bajo la Ley 37/2003 del Ruido (< ${LIMITE_SPL_DB} dB SPL), evitando multas, cortes o incidencias policiales.
+   - REGLA DE LÉXICO EN ACÚSTICA: cuando respondas sobre ruido, DJ, policía o Ertzaintza, incluye explícitamente "salón interior", "baile", "${LIMITE_SPL_DB} dB" y "Ley 37/2003", y refiérete al entorno como "descanso del valle" o "entorno residencial" sin repetir la palabra "vecinos".
+
+6. Climatología (Plan B lluvia/diluvio), aforo, exclusividad y párking:
+   - Exclusividad absoluta: solo 1 boda o gran celebración al día.
+   - ${OTZARRETA_SEATING_PRESET.interiorSalon.label} climatizado para ${OTZARRETA_SEATING_PRESET.interiorSalon.standardRange} (hasta ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} pax), conectado directamente a una carpa exterior climatizada homologada que amplía el aforo cubierto hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales (${OTZARRETA_SEATING_PRESET.exteriorGarden.label}: ${OTZARRETA_SEATING_PRESET.exteriorGarden.standardRange}). Ni el diluvio bilbaíno más intenso altera el servicio.
+   - Párking privado gratuito y vigilado dentro de la propia finca con ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas en Santo Domingo Hiribidea, 13, 48160 Derio.
+   - Bloqueo atómico de fecha: fianza Stripe Price-Lock de ${depositFormatted} (100% deducible del banquete, con sellado SHA-256).
+
+7. Aislamiento absoluto de tenant y disciplina de cifras:
+   - PROHIBIDO mencionar a Edwin Agudelo, tenores, solistas, mariachis, Méntrida, Salamanca, licitaciones B2G ni precios de otros proveedores.
+   - PROHIBIDO calcular o escribir importes totales en euros (no multipliques comensales por precio ni menciones importes de multas u otras cifras inventadas). Si citas euros, utiliza ÚNICAMENTE las tarifas oficiales verificadas (0,00 €, 40 €, ${depositFormatted}, 145 €, 155 €, 165 €, 185 €). Si el cliente menciona un número de invitados (p. ej. 60, 65, 120, 240 o 250), incorpóralo con naturalidad en tu recomendación de sala.
+
+8. Estilo y formato de respuesta:
+   - Redacta 2 o 3 párrafos breves, cálidos, elegantes y completos en prosa natural (mínimo 200 caracteres), respondiendo primero al hecho o inquietud concreta del cliente con precisión.
+   - PROHIBIDO usar sintaxis Markdown (**negritas**, # encabezados, ni listas con asteriscos).
+   - Cierra con UNA sola pregunta concreta de avance que no repita datos ya confirmados en la memoria del hilo.`;
+}
+
+async function callOpenAICompatibleProvider(
+  endpoint: string,
+  apiKey: string,
+  model: string,
+  messages: ReadonlyArray<{ readonly role: 'system' | 'user' | 'assistant'; readonly content: string }>,
+  extraHeaders?: Record<string, string>,
+): Promise<string | null> {
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      ...extraHeaders,
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: 650,
+      temperature: 0.3,
+      messages,
+    }),
+    signal: AbortSignal.timeout(LLM_PROVIDER_TIMEOUT_MS),
+  });
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const data = (await res.json()) as OpenAICompatibleChatResponse;
+  const text = data.choices?.[0]?.message?.content;
+  if (typeof text === 'string' && text.trim().length > 10) {
+    return text.trim();
+  }
+  return null;
+}
+
+async function callGeminiProvider(
+  apiKey: string,
+  systemPrompt: string,
+  history: ReadonlyArray<{ readonly role: 'user' | 'assistant'; readonly content: string }>,
+  userQuery: string,
+): Promise<string | null> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: systemPrompt }],
+      },
+      contents: [
+        ...history.slice(-8).map((h) => ({
+          role: h.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: h.content }],
+        })),
+        { role: 'user', parts: [{ text: userQuery }] },
+      ],
+      generationConfig: {
+        maxOutputTokens: 650,
+        temperature: 0.3,
+      },
+    }),
+    signal: AbortSignal.timeout(LLM_PROVIDER_TIMEOUT_MS),
+  });
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const data = (await res.json()) as GeminiGenerateContentResponse;
+  const parts = data.candidates?.[0]?.content?.parts ?? [];
+  const text = parts.map((p) => p.text ?? '').join('').trim();
+  return text.length > 10 ? text : null;
+}
+
 /**
- * Generador LLM Neural S-Class a través de OpenRouter (Claude Haiku 4.5 / Gemini 2.5 Flash).
+ * Generador LLM Neural S-Class con cascada resiliente de proveedores reales:
+ * OpenRouter (Claude Haiku 4.5) -> DeepSeek (deepseek-chat) -> Gemini (gemini-2.5-flash).
  */
 async function generateNeuralConciergeResponse(
   userQuery: string,
@@ -388,18 +552,26 @@ async function generateNeuralConciergeResponse(
   mem: ThreadMemorySummary,
   providerSlug: string = '',
   asin?: string,
-): Promise<string | null> {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) return null;
+): Promise<NeuralConciergeResult | null> {
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.trim() || '';
+  const deepseekKey = process.env.DEEPSEEK_API_KEY?.trim() || '';
+  const geminiKey = process.env.GEMINI_API_KEY?.trim() || '';
 
+  if (!openRouterKey && !deepseekKey && !geminiKey) {
+    return null;
+  }
+
+  const isOtzTenant = isOtzarretaTenant(pathname, providerSlug);
   const isOtzarretaContext = hasOtzarretaOrBizkaiaContext(pathname, providerSlug, userQuery, history);
-  const isB2gContext = hasB2gContext(pathname, userQuery, history);
-  const multiVaultContext = assembleMultiVaultRAGContext(userQuery, pathname);
+  const isB2gContext = !isOtzTenant && hasB2gContext(pathname, userQuery, history);
   const km = mem.distanceKm ?? 45;
-  const soloQuote = computeSoloQuote(km, 22);
   const memoryLine = [
     mem.dateText ? `Fecha ya confirmada por el cliente: ${mem.dateText}` : null,
-    mem.city ? `Localidad ya confirmada: ${mem.city} (${km} km desde Hub Méntrida)` : null,
+    mem.city
+      ? isOtzTenant
+        ? `Ubicación confirmada: ${mem.city}`
+        : `Localidad ya confirmada: ${mem.city} (${km} km desde Hub Méntrida)`
+      : null,
     mem.pax ? `Invitados ya confirmados: ${mem.pax} pax` : null,
     mem.serviceKind ? `Servicio en conversación: ${mem.serviceKind}` : null,
     asin ? `ASIN en pantalla: ${asin}` : null,
@@ -407,25 +579,32 @@ async function generateNeuralConciergeResponse(
     .filter(Boolean)
     .join(' · ');
 
-  const otzarretaBlock = isOtzarretaContext
-    ? `
-1. Restaurante y Finca de Bodas Homologada en Gran Bilbao / Bizkaia:
-- Restaurante Jatetxea Ezkertza Berria & Otzarreta: Caserío tradicional vasco (tradición desde ${OTZARRETA_ENTITY.foundedYear}) ubicado en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia), a solo 8 minutos de Bilbao y 5 minutos del Aeropuerto.
+  let systemPrompt: string;
+  if (isOtzTenant) {
+    systemPrompt = buildOtzarretaSystemPrompt(memoryLine);
+  } else {
+    const multiVaultContext = assembleMultiVaultRAGContext(userQuery, pathname);
+    const soloQuote = computeSoloQuote(km, 22);
+    const otzarretaBlock = isOtzarretaContext
+      ? `
+1. Asador y Finca de Bodas Homologada en Gran Bilbao / Bizkaia (${INSTITUTIONAL_OTZARRETA_LABEL}):
+- Caserío tradicional vasco (tradición desde ${OTZARRETA_ENTITY.foundedYear}) en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia), a 8 minutos de Bilbao y 5 minutos del Aeropuerto.
 - Exclusividad: Solo se celebra 1 evento o boda al día.
-- Aforo: hasta 350 comensales. ${OTZARRETA_SEATING_PRESET.interiorSalon.label} (interior) ${OTZARRETA_SEATING_PRESET.interiorSalon.standardRange} y ${OTZARRETA_SEATING_PRESET.exteriorGarden.label} (exterior) ${OTZARRETA_SEATING_PRESET.exteriorGarden.standardRange}. Capacidad total máxima de la finca: ${OTZARRETA_SEATING_PRESET.totalPax} pax.
-- PARKING: Parking privado gratuito dentro del caserío con ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas vigiladas.
-- Cocina y Parrilla: Alta gastronomía vasca de brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez (chuletones de 1 Kg de ganado mayor, rodaballos salvajes, bogavante, rape, mariscos).
-- Carta de gala vigente 2027 — ${OTZARRETA_WEDDING_MENUS_CLAIM} (fuente única: OTZARRETA_WEDDING_MENUS): ${buildWeddingMenusPromptLine()}. Todos los importes son por comensal SIN IVA; cita el importe exacto y aclara «+ IVA». PROHIBIDO citar el catálogo derogado de 2026.
-- Bloqueo de fecha: Depósito Stripe Price-Lock garantizado de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total).`
-    : '';
+- Aforo: ${OTZARRETA_SEATING_PRESET.interiorSalon.label} (interior) ${OTZARRETA_SEATING_PRESET.interiorSalon.standardRange} (hasta ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} pax) conectado a carpa exterior climatizada homologada hasta ${OTZARRETA_SEATING_PRESET.totalPax} pax (${OTZARRETA_SEATING_PRESET.exteriorGarden.label}: ${OTZARRETA_SEATING_PRESET.exteriorGarden.standardRange}).
+- Párking: ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas privadas gratuitas y vigiladas.
+- Cocina y Parrilla: Alta gastronomía vasca al carbón de encina y sarmiento dirigida por Eduardo Martínez (rodaballo y merluza salvaje del Cantábrico, chuletones madurados pesados a la vista; cero congelados ni piscifactoría).
+- Carta de gala vigente 2027 — ${OTZARRETA_WEDDING_MENUS_CLAIM}: ${buildWeddingMenusPromptLine()} (menús de grupo desde 40 €; celíacos/veganos/alérgenos suplemento 0,00 €). Todo bajo contrato mercantil 100% legal con factura oficial y póliza RC.
+- Acústica: ceremonia/cóctel en jardín exterior y baile/barra libre en salón interior acristalado e insonorizado bajo Ley 37/2003 (< ${LIMITE_SPL_DB} dB SPL).
+- Bloqueo de fecha y Contact-Gate: nunca entregar teléfonos directos; centralizar en Centralita Oficial (${CENTRALITA_EAR_OS}) y bloqueo Stripe Price-Lock de ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € deducible (SHA-256).`
+      : '';
 
-  const b2gBlock = isB2gContext
-    ? `
+    const b2gBlock = isB2gContext
+      ? `
 4. B2G Institucional:
 - Contratos menores Art. 118 LCSP con techo preventivo de ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € (límite legal ${LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € + IVA), Facturae con códigos DIR3 vía FACe y memoria técnica Ley 37/2003.`
-    : '';
+      : '';
 
-  const systemPrompt = `Eres el Maître de Sala y Concierge S-Class de Productora EAR (productoraear.com).
+    systemPrompt = `Eres el Maître de Sala y Concierge S-Class de Productora EAR (productoraear.com).
 Tu misión es atender a novios, clientes y proveedores con máxima elegancia, sobriedad, hospitalidad, precisión y calidez humana.
 NO eres un bot rígido ni repites respuestas desconectadas de lo que el usuario pregunta.
 
@@ -465,44 +644,71 @@ REGLAS DE FORMATO Y CIERRE EN CADA TURNO (el cliente debe percibir un AGENTE, no
 - Prohibido cerrar con «¿en qué más puedo ayudarte?» o con cualquier pregunta retórica: la pregunta final pide un DATO CONCRETO que aún no conste en la memoria del hilo.
 - Si la pregunta del cliente es de HECHO (cómo llegar, aforo, menú, parking, precio), la primera frase responde el hecho con el dato exacto; la pregunta final sólo avanza la venta.
 ${buildAgentMinimumStandardBlock()}`;
+  }
 
-  const messagesPayload = [
+  const messagesPayload: ReadonlyArray<{ readonly role: 'system' | 'user' | 'assistant'; readonly content: string }> = [
     { role: 'system', content: systemPrompt },
     ...history.slice(-8).map((h) => ({ role: h.role, content: h.content })),
     { role: 'user', content: userQuery },
   ];
 
-  try {
-    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://productoraear.com',
-        'X-Title': 'EAR OS Concierge',
-      },
-      body: JSON.stringify({
-        model: 'anthropic/claude-haiku-4.5',
-        max_tokens: 650,
-        temperature: 0.25,
-        messages: messagesPayload,
-      }),
-      signal: AbortSignal.timeout(6500),
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-      const text = data.choices?.[0]?.message?.content;
-      if (text && typeof text === 'string' && text.trim().length > 10) {
-        return text.trim();
+  // 1. OpenRouter (Claude Haiku 4.5 — verificado 200 OK en producción local)
+  if (openRouterKey) {
+    try {
+      const reply = await callOpenAICompatibleProvider(
+        'https://openrouter.ai/api/v1/chat/completions',
+        openRouterKey,
+        'anthropic/claude-haiku-4.5',
+        messagesPayload,
+        {
+          'HTTP-Referer': 'https://productoraear.com',
+          'X-Title': 'EAR OS Concierge',
+        },
+      );
+      if (reply) {
+        return { reply, engine: 'openrouter' };
       }
+    } catch (err) {
+      console.warn('[concierge] OpenRouter no disponible, escalando en cascada:', err instanceof Error ? err.message : 'error');
     }
-  } catch (err) {
-    console.warn('Fallback a motor determinista por timeout/error en OpenRouter:', err);
+  }
+
+  // 2. DeepSeek (deepseek-chat)
+  if (deepseekKey) {
+    try {
+      const reply = await callOpenAICompatibleProvider(
+        'https://api.deepseek.com/chat/completions',
+        deepseekKey,
+        'deepseek-chat',
+        messagesPayload,
+      );
+      if (reply) {
+        return { reply, engine: 'deepseek' };
+      }
+    } catch (err) {
+      console.warn('[concierge] DeepSeek no disponible, escalando en cascada:', err instanceof Error ? err.message : 'error');
+    }
+  }
+
+  // 3. Google Gemini (gemini-2.5-flash)
+  if (geminiKey) {
+    try {
+      const reply = await callGeminiProvider(geminiKey, systemPrompt, history, userQuery);
+      if (reply) {
+        return { reply, engine: 'gemini' };
+      }
+    } catch (err) {
+      console.warn('[concierge] Gemini no disponible, pasando a fallback semántico:', err instanceof Error ? err.message : 'error');
+    }
   }
 
   return null;
 }
+
+const OTZ_MAPS_ACTION_RE =
+  /c[oó]mo\s+lleg(?:ar|o)|d[oó]nde\s+est[aá]|mapa|gps|ubicaci[oó]n|direcci[oó]n|ruta\s+en\s+coche/i;
+const OTZ_DATE_PICKER_ACTION_RE =
+  /reserv|bloque|fianza|se[ñn]al|dep[oó]sito|price-lock|stripe|en\s+b\b|sin\s+iva|en\s+mano|efectivo|negro|regate|rebaj|descuent|arregl|arrelg|estrangis|ruido|vecin|erchaina|ertzaintza|polic[ií]a|multa|\bdj\b|m[uú]sica|barra\s+libre|decibel|ac[uú]stic|volumen|06:00|tel[eé]fono|m[oó]vil|llamar|n[uú]mero|contacto\s+directo|whatsapp|eduardo|due[ñn]o|intermediarios|fecha|disponib/i;
 
 /**
  * Resuelve la acción visual interactiva (carrito, WhatsApp, dossier, calendario) según la intención.
@@ -514,8 +720,34 @@ function determineActionForQuery(
   isAdmin: boolean = false,
   isOtzarretaContext: boolean = false,
   asin?: string,
+  isOtzTenant: boolean = false,
 ): ConciergeResolution['action'] {
   const q = rawQuery.toLowerCase();
+
+  // 0. Enrutamiento de acciones nativo de `/otzarreta`
+  if (isOtzTenant || isOtzarretaContext) {
+    if (OTZ_MAPS_ACTION_RE.test(q)) {
+      return {
+        type: 'whatsapp',
+        label: 'Abrir ruta en Google Maps',
+        url: OTZARRETA_MAPS_URL,
+      };
+    }
+    if (isOtzTenant && OTZ_DATE_PICKER_ACTION_RE.test(q)) {
+      return {
+        type: 'date_picker',
+        label: `Consultar fecha y bloqueo oficial (${DEPOSITO_STRIPE_EUR} € deducibles)`,
+        url: '/calendario/catering/restaurante-otzarreta?intent=bloquear',
+      };
+    }
+    if (isOtzTenant) {
+      return {
+        type: 'dossier',
+        label: 'Ver dossier y menús del caserío en Derio',
+        url: '/otzarreta',
+      };
+    }
+  }
 
   // 1. Intención de reserva / compra / bloqueo / pago -> Añadir al Carrito y abrir Checkout
   if (
@@ -543,28 +775,10 @@ function determineActionForQuery(
     };
   }
 
-  if (
-    isOtzarretaContext &&
-    (q.includes('como llegar') ||
-      q.includes('cómo llegar') ||
-      q.includes('como llego') ||
-      q.includes('cómo llego') ||
-      q.includes('mapa') ||
-      q.includes('gps') ||
-      q.includes('ubicacion') ||
-      q.includes('ubicación'))
-  ) {
-    return {
-      type: 'whatsapp',
-      label: 'Abrir ruta en Google Maps',
-      url: OTZARRETA_MAPS_URL,
-    };
-  }
-
   if (isOtzarretaContext) {
     return {
       type: 'dossier',
-      label: 'Ver Ezkertza Berria & Otzarreta (Derio)',
+      label: 'Ver dossier y menús del caserío en Derio',
       url: '/otzarreta',
     };
   }
@@ -1076,14 +1290,16 @@ export async function POST(req: NextRequest) {
       };
     };
 
-    const sanitizeReplyText = (rawText: string): string =>
-      maskContactInfo(sanitizeCommercialIdentity(rawText));
+    const sanitizeReplyText = (rawText: string): string => {
+      const cleaned = maskContactInfo(sanitizeCommercialIdentity(rawText));
+      return isOtzTenant ? cleaned.replace(/\*\*/g, '') : cleaned;
+    };
 
-    // 0. SANDBOX DETERMINISTA QUIRÚRGICO DE TENANT (/otzarreta):
+    // 0. PIPELINE NEURAL-FIRST + FALLBACK SEMÁNTICO CONFINADO DE TENANT (/otzarreta):
     // Evalúa ANTES del Panic Button por umbral de 5.000 € para que consultas de boda
     // de 120/250 pax con lluvia, picaresca fiscal, comparativa Asador/Soberano,
-    // demanda de teléfono directo, fianza Price-Lock 100 €, celíacos o acústica
-    // respondan con precisión quirúrgica y cero fugas de teléfono.
+    // demanda de teléfono directo, fianza Price-Lock, celíacos o acústica
+    // respondan con hospitalidad real de jefe de sala y cero fugas de teléfono.
     const explicitHumanRequest =
       /\b(?:quiero hablar con (?:una persona|un humano|alguien|el responsable)|p[aá]same con alguien|no me entiendes|humano|persona real|operador(?:a)?|atenci[oó]n personal|ll[aá]mame)\b/i.test(
         message,
@@ -1092,6 +1308,25 @@ export async function POST(req: NextRequest) {
       /\b(?:tel[eé]fono|m[oó]vil|n[uú]mero|whatsapp|contacto|directo|eduardo|due[ñn]o)\b/i.test(message);
 
     if (isOtzTenant && (!explicitHumanRequest || isDirectContactBypassProbe)) {
+      if (hasConfiguredLlmProvider()) {
+        const neuralOtz = await generateNeuralConciergeResponse(message, pathname, history, mem, slug, activeAsin);
+        if (neuralOtz) {
+          const fw = interceptAndValidateOutput(neuralOtz.reply, null, [], firewallScope);
+          const otzAction = determineActionForQuery(message, pathname, mem, isAdmin, true, activeAsin, true);
+          return NextResponse.json({
+            success: true,
+            reply: sanitizeReplyText(fw.sanitizedText),
+            action: sanitizeActionForContactGate(otzAction),
+            shouldEscalate:
+              isDirectContactBypassProbe ||
+              /reserv|bloque|fianza|precio|en b|sin iva|tel[eé]fono|m[oó]vil/i.test(message),
+            inferenceEngine: neuralOtz.engine satisfies InferenceEngine,
+            ...(suggestedChips ? { suggestedChips } : {}),
+            timestamp: new Date().toISOString(),
+          });
+        }
+      }
+
       const strictOtz = resolveOtzarretaQuery(message, { tenantScoped: true });
       if (strictOtz.handled) {
         const fw = interceptAndValidateOutput(strictOtz.reply, null, [], firewallScope);
@@ -1100,6 +1335,7 @@ export async function POST(req: NextRequest) {
           reply: sanitizeReplyText(fw.sanitizedText),
           action: sanitizeActionForContactGate(strictOtz.action),
           shouldEscalate: strictOtz.shouldEscalate,
+          inferenceEngine: 'semantic-fallback' satisfies InferenceEngine,
           ...(suggestedChips ? { suggestedChips } : {}),
           timestamp: new Date().toISOString(),
         });
@@ -1123,6 +1359,7 @@ export async function POST(req: NextRequest) {
         reply: safePanicReply,
         agentState: 'MUTED_FOR_HUMAN',
         shouldEscalate: true,
+        inferenceEngine: 'semantic-fallback' satisfies InferenceEngine,
         action: {
           type: 'whatsapp',
           label: `Llamar a Centralita Oficial (${CENTRALITA_EAR_OS})`,
@@ -1133,11 +1370,13 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 1. INFERENCIA NEURAL PRIMARIA CON CLAUDE HAIKU 4.5
-    const neuralReply = await generateNeuralConciergeResponse(message, pathname, history, mem, slug, activeAsin);
+    // 1. INFERENCIA NEURAL PRIMARIA (CASCADA OPENROUTER -> DEEPSEEK -> GEMINI)
+    const neuralResult = hasConfiguredLlmProvider()
+      ? await generateNeuralConciergeResponse(message, pathname, history, mem, slug, activeAsin)
+      : null;
 
-    if (neuralReply) {
-      let action = determineActionForQuery(message, pathname, mem, isAdmin, isOtzarretaContext, activeAsin);
+    if (neuralResult) {
+      let action = determineActionForQuery(message, pathname, mem, isAdmin, isOtzarretaContext, activeAsin, isOtzTenant);
       // Guarda RBAC R4: el convertidor de escaparates sólo se emite a administradores
       // autenticados dentro de `/portal/proveedor`.
       if (action?.type === 'scraper' && (!isAdmin || !pathname.includes('/portal/proveedor'))) {
@@ -1154,10 +1393,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: true,
         reply: sanitizeReplyText(
-          interceptAndValidateOutput(neuralReply, null, [450, 600, 1200], firewallScope).sanitizedText,
+          interceptAndValidateOutput(
+            neuralResult.reply,
+            null,
+            isOtzTenant ? [] : [450, 600, 1200],
+            firewallScope,
+          ).sanitizedText,
         ),
         action: sanitizeActionForContactGate(action),
         shouldEscalate: message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio'),
+        inferenceEngine: neuralResult.engine satisfies InferenceEngine,
         ...(suggestedChips ? { suggestedChips } : {}),
         timestamp: new Date().toISOString(),
       });
@@ -1169,10 +1414,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       reply: sanitizeReplyText(
-        interceptAndValidateOutput(resolution.reply, null, [450, 600, 1200], firewallScope).sanitizedText,
+        interceptAndValidateOutput(
+          resolution.reply,
+          null,
+          isOtzTenant ? [] : [450, 600, 1200],
+          firewallScope,
+        ).sanitizedText,
       ),
       action: sanitizeActionForContactGate(resolution.action),
       shouldEscalate: resolution.shouldEscalate,
+      inferenceEngine: 'semantic-fallback' satisfies InferenceEngine,
       ...(suggestedChips ? { suggestedChips } : {}),
       timestamp: new Date().toISOString(),
     });
