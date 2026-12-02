@@ -1,4 +1,25 @@
 # SIGMA://CLOSE/v1
+- **Task ID:** PICARESCA_ANTI_BYPASS_FIFO_CHIPS_INVULNERABLE_OTZARRETA_MAITRE
+- **Fecha:** 2026-12-02 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA S-CLASS: BLINDAJE CONTRA PICARESCA, SANITIZACIÓN ANTI-FUGAS, CHIPS DINÁMICOS FIFO Y MAÎTRE INVULNERABLE A FALTAS Y MALA FE (OTZARRETA)*
+- **Ejecutor:** Antigravity (Arquitecto Orquestador)
+- **estado_bloque:** VERIFICADO (6/6 Sondas Hostiles PASS · Embudo FIFO 3/3 Etapas sin Repetición · 0 Fugas Telefónicas · tsc Exit 0 · W53_T20 Exit 0 · Golden Eval 3/3 PASS · Chips 7/7 PASS · Audit Phone 0 Violaciones · Árbol Git Limpio)
+- **archivos_intervenidos:**
+  - `src/lib/rag/concierge-chips-fifo.ts`: Motor puro (zero-`any`, client/server-safe) de chips dinámicos FIFO en 3 etapas (`DESCUBRIMIENTO` -> `PROFUNDIZACION` -> `CIERRE`) con memoria de descarte y detección de tópicos cubiertos.
+  - `src/lib/rag/provider-context.ts`: Actualización de `INSTITUTIONAL_OTZARRETA_LABEL` a `Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR` y blindaje del Maître contra picaresca fiscal (pagos en B / sin IVA), demanda de teléfono directo de Eduardo, acústica/Ertzaintza (`< 75 dB SPL` Ley 37/2003), sospechas de calidad (rodaballo/merluza salvaje del Cantábrico y chuletones madurados) y diluvio con 250–350 comensales (salón 50–200 + carpa exterior climatizada homologada).
+  - `src/app/api/concierge/chat/route.ts`: Recepción de `dismissedTopics`, emisión de `suggestedChips` FIFO en todas las ramas de respuesta para el tenant `/otzarreta`, y enrutado prioritario de sondas de contacto directo (`isDirectContactBypassProbe`) hacia el handler quirúrgico anti-bypass sin secuestro por Panic Button.
+  - `src/lib/agents/anti-hallucination-firewall.ts`: Inclusión de tarifa oficial de menú de grupo (`40 €`) en `OTZARRETA_AUTHORIZED_AMOUNTS` y alineación del fallback institucional con `Centralita Oficial EAR OS (+34 693 693 048)`.
+  - `src/components/concierge/SovereignConciergeWidget.tsx`: Integración de barra de chips FIFO sin repetición (`dismissedTopics` + `serverChips`), icono `Lock` de `lucide-react` para CTA Price-Lock (cero emojis crudos), persistencia ampliada del historial (`historyPayload` hasta 40 turnos) y marca institucional actualizada.
+  - `scripts/verify_otzarreta_picaresca_fifo.ts`: Arnés forense ejecutable contra `POST /api/concierge/chat` verificando las 6 sondas hostiles, la rotación FIFO de 3 etapas y 0 fugas de contacto.
+- **evidence[]:**
+  - CLAIM-PF-01 :: cmd="node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-12-02T11:43Z
+  - CLAIM-PF-02 :: cmd="node scripts/audit_elevation_task_harness.cjs --task=W53_T20" :: exit=0 :: verdict="PASS" :: findings=0 :: ts=2026-12-02T11:40Z
+  - CLAIM-PF-03 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_otzarreta_picaresca_fifo.ts" :: exit=0 :: probes="6/6_PASS" :: fifoStages="3/3" :: leaks=0 :: ts=2026-12-02T11:42Z
+  - CLAIM-PF-04 :: cmd="node ./node_modules/tsx/dist/cli.mjs tests/military_golden_eval_suite.ts && npm run verify:concierge-chips && npm run audit:phone" :: exit=0 :: golden="3/3" :: chips="7/7" :: phoneViolations=0 :: ts=2026-12-02T11:42Z
+
+---
+
+# SIGMA://CLOSE/v1
 - **Task ID:** ANTI_LEAK_CONTACT_GATE_AND_SURGICAL_OTZARRETA_MAITRE
 - **Fecha:** 2026-12-02 (CET)
 - **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA: SANITIZACIÓN ANTI-FUGAS, CONTACT-GATE & AGENTE QUIRÚRGICO*

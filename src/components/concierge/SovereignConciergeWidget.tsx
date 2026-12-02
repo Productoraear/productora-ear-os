@@ -22,6 +22,7 @@ import {
   ChevronDown,
   ChevronUp,
   ShoppingCart,
+  Lock,
 } from 'lucide-react';
 import {
   CENTRALITA_EAR_OS,
@@ -30,10 +31,13 @@ import {
   TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import {
-  OTZARRETA_ENTITY,
   OTZARRETA_WEDDING_MENUS_CLAIM,
 } from '@/lib/constants/otzarreta-entity';
 import { resolveQuickActions } from '@/lib/concierge/quick-actions';
+import {
+  computeNextFifoChips,
+  type ConciergeFifoChip,
+} from '@/lib/rag/concierge-chips-fifo';
 import { buildClientWhatsAppHandoffUrl } from '@/lib/whatsapp/client-handoff';
 import { resolveVoiceProfile, type VoiceProfile } from '@/lib/voice/voice-profile-engine';
 import { primeSpeechSynthesis, speakNatural, stopSpeaking } from '@/lib/voice/naturalVoice';
@@ -162,12 +166,12 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   }
   if (isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
     return {
-      title: 'Asador de Gala en Derio (Txorierri)',
+      title: 'Asador Tradicional de Gala en Derio (Txorierri)',
       badge: OTZARRETA_WEDDING_MENUS_CLAIM,
-      greeting: `Bienvenido al Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR. Alta brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez, salón acristalado de 50 a 200 comensales (carpa exterior hasta 350 pax) y menús de gala desde 145 € hasta 185 € + IVA. ¿Qué deseas consultar?`,
+      greeting: `Bienvenido al Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR. Alta brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez, salón acristalado de 50 a 200 comensales (carpa climatizada exterior hasta 350 pax) y menús de gala desde 145 € hasta 185 € + IVA. ¿Qué deseas consultar?`,
       category: 'Fincas',
-      providerName: 'Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR',
-      suggestedWa: 'Hola Centralita Oficial EAR OS, deseo consultar disponibilidad y menús en el Asador de Gala en Derio (Txorierri).',
+      providerName: 'Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR',
+      suggestedWa: 'Hola Centralita Oficial EAR OS, deseo consultar disponibilidad y menús en el Asador Tradicional de Gala en Derio (Txorierri).',
     };
   }
   if (pathname.includes('/fincas')) {
@@ -230,6 +234,9 @@ export function SovereignConciergeWidget({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const messagesRef = useRef<ChatMessage[]>([]);
   const lastGreetingRouteRef = useRef<string | null>(null);
+  const [dismissedTopics, setDismissedTopics] = useState<string[]>([]);
+  const dismissedTopicsRef = useRef<string[]>([]);
+  const [serverChips, setServerChips] = useState<readonly ConciergeFifoChip[] | null>(null);
   const [inputQuery, setInputQuery] = useState('');
   const [isSending, setIsSending] = useState(false);
 
@@ -246,9 +253,21 @@ export function SovereignConciergeWidget({
   const handleSendMessageRef = useRef<(textOverride?: string) => Promise<void>>(async () => {});
 
   const routeContext = useMemo(() => getContextForRoute(pathname), [pathname]);
-  const isOtzarretaSurface = useMemo(() => isOtzarretaSurfaceRoute(pathname), [pathname]);
+  const isOtzarretaSurface = useMemo(
+    () => isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez'),
+    [pathname]
+  );
   const activeVoiceProfile: VoiceProfile = useMemo(() => resolveVoiceProfile(pathname), [pathname]);
   const quickActions = useMemo(() => resolveQuickActions(pathname), [pathname]);
+  const activeOtzarretaChips = useMemo(() => {
+    if (!isOtzarretaSurface) return [];
+    const userTexts = messages.filter((m) => m.role === 'user').map((m) => m.text);
+    if (serverChips) {
+      const filtered = serverChips.filter((c) => !dismissedTopics.includes(c.topic));
+      if (filtered.length > 0) return filtered.slice(0, 3);
+    }
+    return computeNextFifoChips(userTexts, dismissedTopics, 3);
+  }, [isOtzarretaSurface, messages, serverChips, dismissedTopics]);
   const [activeEntityContext, setActiveEntityContext] = useState<DomEntityContext>({
     asin: null,
     entityName: null,
@@ -513,9 +532,16 @@ export function SovereignConciergeWidget({
 
   // Send message to conversational API
   const handleSendMessage = useCallback(
-    async (textOverride?: string) => {
+    async (textOverride?: string, dismissedTopicOverride?: string) => {
       const q = (textOverride || inputQuery).trim();
       if (!q || isSending) return;
+
+      let nextDismissed = dismissedTopicsRef.current;
+      if (dismissedTopicOverride && !nextDismissed.includes(dismissedTopicOverride)) {
+        nextDismissed = [...nextDismissed, dismissedTopicOverride];
+        dismissedTopicsRef.current = nextDismissed;
+        setDismissedTopics(nextDismissed);
+      }
 
       if (ttsEnabled) {
         primeSpeechSynthesis();
@@ -540,7 +566,7 @@ export function SovereignConciergeWidget({
         const detectedSlug = isOtzarretaSurface ? 'otzarreta' : '';
         const historyPayload = messagesRef.current
           .filter((m) => m.id !== 'initial-greeting' && m.id !== userMsg.id)
-          .slice(-12)
+          .slice(-40)
           .map((m) => ({
             role: m.role,
             content: m.text,
@@ -559,6 +585,7 @@ export function SovereignConciergeWidget({
             providerSlug: detectedSlug,
             asin: activeAsin,
             history: historyPayload,
+            dismissedTopics: nextDismissed,
             routeContext: {
               pathname,
               providerName: activeEntityName,
@@ -570,6 +597,9 @@ export function SovereignConciergeWidget({
 
         if (res.ok) {
           const data = await res.json();
+          if (Array.isArray(data.suggestedChips)) {
+            setServerChips(data.suggestedChips as ConciergeFifoChip[]);
+          }
           if (data.success && data.reply) {
             const assistantMsg: ChatMessage = {
               id: `assistant-${Date.now()}`,
@@ -578,7 +608,11 @@ export function SovereignConciergeWidget({
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
               action: data.action,
             };
-            setMessages((prev) => [...prev, assistantMsg]);
+            setMessages((prev) => {
+              const next = [...prev, assistantMsg];
+              messagesRef.current = next;
+              return next;
+            });
             speakText(data.reply);
 
             // Si la respuesta incluye un ítem de reserva y el usuario expresó intención de reservar/carrito, lo añadimos al Carrito Soberano de inmediato
@@ -609,7 +643,7 @@ export function SovereignConciergeWidget({
         setIsSending(false);
       }
     },
-    [inputQuery, isSending, messages, pathname, routeContext, speakText, addItem, isOtzarretaSurface, pushRecoveryMessage, ttsEnabled, activeEntityContext]
+    [inputQuery, isSending, pathname, routeContext, speakText, addItem, isOtzarretaSurface, pushRecoveryMessage, ttsEnabled, activeEntityContext]
   );
 
   useEffect(() => {
@@ -727,25 +761,53 @@ export function SovereignConciergeWidget({
             </div>
           </div>
 
-          {/* Quick Prompts Bar (<= 3 chips, contextual por arquetipo) */}
+          {/* Quick Prompts Bar (<= 3 chips, embudo FIFO dinámico sin repetición en Otzarreta) */}
           <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#0A0A0E] px-3 py-2 text-xs">
-            {quickActions.slice(0, 3).map((action) => (
-              <button
-                key={action.id}
-                type="button"
-                onClick={() => {
-                  if (action.href) {
-                    setIsOpen(false);
-                    router.push(action.href);
-                  } else if (action.prompt) {
-                    void handleSendMessage(action.prompt);
-                  }
-                }}
-                className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-              >
-                {action.label}
-              </button>
-            ))}
+            {isOtzarretaSurface
+              ? activeOtzarretaChips.map((chip) => (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => {
+                      if (chip.href) {
+                        const nextDismissed = dismissedTopicsRef.current.includes(chip.topic)
+                          ? dismissedTopicsRef.current
+                          : [...dismissedTopicsRef.current, chip.topic];
+                        dismissedTopicsRef.current = nextDismissed;
+                        setDismissedTopics(nextDismissed);
+                        setIsOpen(false);
+                        router.push(chip.href);
+                      } else if (chip.prompt) {
+                        void handleSendMessage(chip.prompt, chip.topic);
+                      }
+                    }}
+                    className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+                      chip.isLockCta
+                        ? 'border-[#ecb613]/50 bg-[#ecb613]/10 text-[#F4F1EA] hover:border-[#ecb613] hover:bg-[#ecb613]/20'
+                        : 'border-white/[0.10] text-[#C9C4B8] hover:border-[#ecb613]/50 hover:text-[#F4F1EA]'
+                    }`}
+                  >
+                    {chip.isLockCta && <Lock size={12} aria-hidden="true" className="text-[#ecb613]" />}
+                    <span>{chip.label}</span>
+                  </button>
+                ))
+              : quickActions.slice(0, 3).map((action) => (
+                  <button
+                    key={action.id}
+                    type="button"
+                    onClick={() => {
+                      if (action.href) {
+                        setIsOpen(false);
+                        router.push(action.href);
+                      } else if (action.prompt) {
+                        void handleSendMessage(action.prompt);
+                      }
+                    }}
+                    className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                  >
+                    {action.label}
+                  </button>
+                ))}
           </div>
 
 

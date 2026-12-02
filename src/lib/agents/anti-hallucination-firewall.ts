@@ -11,7 +11,7 @@
  *    145, 155, 165, 173, 185 y menús oficiales del dossier de Derio).
  *  - PROHIBICIÓN ABSOLUTA: si el cortafuegos purga una respuesta en `/otzarreta`,
  *    el fallback JAMÁS menciona a Edwin Agudelo, mariachis ni tarifas 350 €/550 €;
- *    emite el fallback oficial de sala con derivación a Eduardo Martínez (+34 619 455 396).
+ *    emite el fallback oficial de sala con derivación a Centralita Oficial EAR OS (+34 693 693 048).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -58,6 +58,7 @@ const OTZARRETA_AUTHORIZED_AMOUNTS = new Set<number>([
   0,
   0.0,
   2.5,
+  40,
   DEPOSITO_STRIPE_EUR, // 100
   145,
   155,
@@ -184,7 +185,7 @@ export function interceptAndValidateOutput(
       `Aviso de Cortafuegos: Respuesta recalculada con cero margen de error sobre los contratos oficiales de la casa.`;
   } else if (isOtzarretaScope) {
     deterministicReplacement =
-      `En el Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR nuestras tarifas oficiales verificadas son:\n` +
+      `En el Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR nuestras tarifas oficiales verificadas son:\n` +
       `  · Menús de Gala dirigidos por Eduardo Martínez: desde 145,00 € hasta 185,00 € (+10% IVA).\n` +
       `  · Adaptación para celíacos, alérgenos y menú vegano: suplemento 0,00 € (pan sin gluten en carta 2,50 €).\n` +
       `  · Bloqueo oficial de fecha en exclusiva (1 boda/día): depósito Price-Lock de ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € en Stripe con sello SHA-256 (100% deducible).\n` +

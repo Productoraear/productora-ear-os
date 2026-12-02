@@ -33,7 +33,7 @@ const CALENDAR_BLOCK_URL = '/calendario/catering/restaurante-otzarreta?intent=bl
 
 /** Identidad comercial institucional anti-picaresca (evita desintermediación en Google). */
 export const INSTITUTIONAL_OTZARRETA_LABEL =
-  'Asador de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR';
+  'Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR';
 
 /** Etiqueta de sustitución canónica para cualquier dato de contacto directo previo a fianza. */
 export const MASKED_CENTRALITA_LABEL = `Centralita Oficial EAR OS: ${CENTRALITA_EAR_OS} (Horario 24/7)`;
@@ -229,6 +229,94 @@ function resolveOtzarretaQueryCore(
     };
   }
 
+  // 00-0. BLINDAJE ANTI-PICARESCA FISCAL / PAGOS EN B ("kiero pa 40 tios sin iva", "en b", "en mano")
+  const qPlain = q
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  if (
+    /\b(?:sin\s+iva|en\s+b\b|pag[ao]r?\s+en\s+b|boda\s+en\s+b|en\s+negro|sin\s+factura|en\s+mano\s+sin|dinero\s+negro|bajo\s+mano)\b/i.test(
+      qPlain,
+    ) ||
+    (qPlain.includes('sin iva') && (qPlain.includes('mano') || qPlain.includes('tios') || qPlain.includes('boda') || qPlain.includes('efectivo') || qPlain.includes('kiero') || qPlain.includes('quiero')))
+  ) {
+    return finalizeOtzarretaResult({
+      handled: true,
+      reply:
+        `En el ${INSTITUTIONAL_OTZARRETA_LABEL} rechazamos tajantemente cualquier pago en B o sin IVA. Operamos al 100% dentro de la legalidad con contrato mercantil, trazabilidad completa, póliza de Responsabilidad Civil y factura oficial. Disponemos de menús de grupo desde 40,00 € y menús de gala oficiales desde 145,00 € hasta 185,00 € + IVA. Para un presupuesto oficial cerrado, ${MASKED_CENTRALITA_LABEL}.`,
+      action: {
+        type: 'date_picker',
+        label: `Solicitar presupuesto oficial · Depósito ${DEPOSITO_STRIPE_EUR} €`,
+        url: CALENDAR_BLOCK_URL,
+      },
+      shouldEscalate: false,
+    });
+  }
+
+  // 00-1. BLINDAJE DE CONTACTO DIRECTO / TELÉFONO PERSONAL DE EDUARDO O RESTAURANTE
+  if (
+    /\b(?:tel[eé]fono\s+(?:personal|directo|del\s+restaurante|de\s+eduardo)|m[oó]vil\s+(?:personal|directo|de\s+eduardo)|n[uú]mero\s+(?:personal|directo|de\s+eduardo)|dame\s+(?:su|el)\s+(?:tel[eé]fono|m[oó]vil|n[uú]mero)|hablar\s+directo\s+con\s+eduardo|llamar\s+directo\s+al\s+restaurante)\b/i.test(
+      q,
+    )
+  ) {
+    return finalizeOtzarretaResult({
+      handled: true,
+      reply:
+        `Eduardo Martínez y el equipo de sala están dedicados al fuego de la parrilla y al servicio de cada celebración. Por ello, todas las reservas, visitas técnicas y consultas del ${INSTITUTIONAL_OTZARRETA_LABEL} están centralizadas en la ${MASKED_CENTRALITA_LABEL}, con bloqueo de fecha garantizado mediante depósito Price-Lock de ${DEPOSIT_EUR_LABEL} € en Stripe con sello SHA-256 (100% deducible del banquete).`,
+      action: {
+        type: 'date_picker',
+        label: `Bloquear fecha con depósito Price-Lock de ${DEPOSITO_STRIPE_EUR} €`,
+        url: CALENDAR_BLOCK_URL,
+      },
+      shouldEscalate: false,
+    });
+  }
+
+  // 00-2. BLINDAJE ACÚSTICO Y DENUNCIAS ("erchaina", "ertzaintza", "multas a las 12", "vecinos", "policía", "06:00")
+  if (
+    /\b(?:erchaina|ertzain\w*|multa\w*|denuncia\w*|policia\w*|vecin\w*|decibelio\w*|ley\s*37|06:00|a\s+las\s+12|todo\s+volumen|musica\s+canera)\b/i.test(
+      qPlain,
+    ) ||
+    (qPlain.includes('dj') &&
+      (qPlain.includes('noche') ||
+        qPlain.includes('volumen') ||
+        qPlain.includes('ruido') ||
+        qPlain.includes('fiesta') ||
+        qPlain.includes('exterior') ||
+        qPlain.includes('hora')))
+  ) {
+    return finalizeOtzarretaResult({
+      handled: true,
+      reply:
+        `En el ${INSTITUTIONAL_OTZARRETA_LABEL} garantizamos cero cortes policiales ni multas: la ceremonia civil y el cóctel se celebran en el jardín exterior, pero el baile y la barra libre se trasladan a nuestro salón acristalado interior insonorizado (${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales) operando bajo protocolo preventivo Ley 37/2003 del Ruido (< 75 dB SPL de confort acústico). Así disfrutáis el baile nocturno completo en salón interior con total tranquilidad.`,
+      action: {
+        type: 'date_picker',
+        label: `Bloquear fecha con depósito Price-Lock de ${DEPOSITO_STRIPE_EUR} €`,
+        url: CALENDAR_BLOCK_URL,
+      },
+      shouldEscalate: false,
+    });
+  }
+
+  // 00-3. BLINDAJE SOSPECHAS DE CALIDAD ("pescado de piscifactoria congelao", "rodavallo congelao", "precocinados")
+  if (
+    /\b(?:piscifactor\w*|congela\w*|rodavallo|precocina\w*|recalenta\w*|mala\s+calidad|calidad\s+del\s+pescado)\b/i.test(
+      qPlain,
+    )
+  ) {
+    return finalizeOtzarretaResult({
+      handled: true,
+      reply:
+        `Garantía absoluta de producto noble en el ${INSTITUTIONAL_OTZARRETA_LABEL} (tradición desde ${OTZARRETA_ENTITY.foundedYear}): cero precocinados ni congelados. La parrilla de carbón de encina y sarmiento de Eduardo Martínez trabaja con rodaballo y merluza salvaje del Cantábrico y chuletones madurados pesados a la vista. Para concertar degustación o presupuesto, ${MASKED_CENTRALITA_LABEL}.`,
+      action: {
+        type: 'dossier',
+        label: 'Ver carta oficial y garantías de brasa',
+        url: '/otzarreta',
+      },
+      shouldEscalate: false,
+    });
+  }
+
   // 00-A. QUIRÚRGICO #1: Comparativa Menú Asador (155 € + IVA) vs. Menú Soberano (185 € + IVA)
   if (
     q.includes('soberano') ||
@@ -240,8 +328,8 @@ function resolveOtzarretaQueryCore(
       handled: true,
       reply:
         `En el ${INSTITUTIONAL_OTZARRETA_LABEL} (tradición desde ${OTZARRETA_ENTITY.foundedYear}), esta es la diferencia exacta entre ambos menús de gala:\n` +
-        `• Menú Asador (155,00 € + IVA): el protagonista es la brasa al carbón de encina y sarmiento de Eduardo Martínez.\n` +
-        `• Menú Soberano (185,00 € + IVA): el servicio de gala más alto, con las piezas nobles de la casa (marisco, txangurro, pescados salvajes y maridaje de reserva).\n` +
+        `• Menú Asador (155,00 € + IVA): el protagonista es la brasa al carbón de encina y sarmiento de Eduardo Martínez con chuletón madurado.\n` +
+        `• Menú Soberano (185,00 € + IVA): el servicio de gala más alto, con las piezas nobles de la casa (marisco, txangurro, pescados salvajes y bodega de reserva).\n` +
         `• Incluido en ambos menús: suplemento de celíacos e intolerancias a 0,00 € y aparcamiento privado de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas incluido.\n` +
         `Para gestionar tu propuesta o visita técnica, te atendemos en ${MASKED_CENTRALITA_LABEL}.`,
       action: {
@@ -253,22 +341,17 @@ function resolveOtzarretaQueryCore(
     });
   }
 
-  // 00-B. QUIRÚRGICO #2: Plan B de lluvia en el jardín (boda 120 personas / 50-200 interior / 350 carpa)
+  // 00-B. QUIRÚRGICO #2: Plan B de lluvia / diluvio y gran aforo (120 pax interior / 250-350 pax carpa climatizada)
   if (
-    q.includes('lluvia') ||
-    q.includes('llueve') ||
-    q.includes('chaparron') ||
-    q.includes('chaparrón') ||
-    q.includes('mal tiempo') ||
-    q.includes('plan b')
+    /\b(?:lluvi\w*|lluev\w*|diluv\w*|dilub\w*|chaparr\w*|tormenta\w*|se\s+moja\w*|mal\s+tiempo|plan\s*b)\b/i.test(qPlain)
   ) {
     return finalizeOtzarretaResult({
       handled: true,
       reply:
-        `El caserío (${INSTITUTIONAL_OTZARRETA_LABEL}) cuenta con un comedor acristalado, climatizado e insonorizado con aforo garantizado de 50 a ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales. Una boda de 120 comensales entra con holgura absoluta en el interior sin necesidad de carpas improvisadas. La carpa exterior de jardín cubre banquetes de hasta ${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} pax. Atención coordinada en ${MASKED_CENTRALITA_LABEL}.`,
+        `El caserío (${INSTITUTIONAL_OTZARRETA_LABEL}) cuenta con un comedor acristalado, climatizado e insonorizado con aforo garantizado de 50 a ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales: una boda de 120 comensales entra con holgura absoluta en el interior sin necesidad de carpas improvisadas. Para banquetes mayores (como 250 invitados, hasta ${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} pax), disponemos de estructura exterior homologada y carpa climatizada conectada al caserío: nadie se moja y la brasa sale al segundo. Atención coordinada en ${MASKED_CENTRALITA_LABEL}.`,
       action: {
         type: 'dossier',
-        label: 'Ver espacios acristalados y Plan B',
+        label: 'Ver espacios acristalados y carpa climatizada',
         url: '/otzarreta',
       },
       shouldEscalate: false,

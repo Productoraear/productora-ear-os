@@ -38,6 +38,7 @@ import {
 } from '@/lib/constants/otzarreta-entity';
 import { evaluatePanicButton } from '@/lib/agents/panic-button-router';
 import { interceptAndValidateOutput } from '@/lib/agents/anti-hallucination-firewall';
+import { computeNextFifoChips } from '@/lib/rag/concierge-chips-fifo';
 
 /**
  * Línea de menús oficiales del prompt.
@@ -239,6 +240,7 @@ const ChatRequestSchema = z.object({
       asin: z.string().optional(),
     })
     .optional(),
+  dismissedTopics: z.array(z.string().max(40)).max(24).optional(),
   voiceMode: z.boolean().optional(),
 });
 
@@ -1000,7 +1002,14 @@ export async function POST(req: NextRequest) {
     }
 
     const isAdmin = (await requireAdmin(req)).ok;
-    const { message, routeContext, providerSlug, asin, history = [] } = parsed.data;
+    const {
+      message,
+      routeContext,
+      providerSlug,
+      asin,
+      history = [],
+      dismissedTopics = [],
+    } = parsed.data;
     const pathname = routeContext?.pathname || '';
     const activeAsin = asin || routeContext?.asin || undefined;
     // El tenant se propaga por tres vías: slug explícito, ruta de dossier y ruta
@@ -1039,6 +1048,13 @@ export async function POST(req: NextRequest) {
     const mem = extractThreadMemory(message, history, pathname, slug);
     const firewallScope = { providerSlug: slug, pathname };
     const isOtzTenant = isOtzarretaTenant(pathname, slug);
+    const suggestedChips = isOtzTenant
+      ? computeNextFifoChips(
+          [...history.filter((h) => h.role === 'user').map((h) => h.content), message],
+          dismissedTopics,
+          3,
+        )
+      : undefined;
 
     const sanitizeActionForContactGate = (
       action?: ConciergeResolution['action'],
@@ -1065,14 +1081,17 @@ export async function POST(req: NextRequest) {
 
     // 0. SANDBOX DETERMINISTA QUIRÚRGICO DE TENANT (/otzarreta):
     // Evalúa ANTES del Panic Button por umbral de 5.000 € para que consultas de boda
-    // de 120 pax con lluvia, comparativa Asador/Soberano, fianza Price-Lock 100 €,
-    // celíacos o acústica respondan con precisión quirúrgica y cero fugas de teléfono.
+    // de 120/250 pax con lluvia, picaresca fiscal, comparativa Asador/Soberano,
+    // demanda de teléfono directo, fianza Price-Lock 100 €, celíacos o acústica
+    // respondan con precisión quirúrgica y cero fugas de teléfono.
     const explicitHumanRequest =
-      /\b(?:quiero hablar con (?:una persona|un humano|alguien|el due[ñn]o|el responsable)|p[aá]same con alguien|no me entiendes|humano|persona real|operador(?:a)?|atenci[oó]n personal|ll[aá]mame|contactar directamente)\b/i.test(
+      /\b(?:quiero hablar con (?:una persona|un humano|alguien|el responsable)|p[aá]same con alguien|no me entiendes|humano|persona real|operador(?:a)?|atenci[oó]n personal|ll[aá]mame)\b/i.test(
         message,
       );
+    const isDirectContactBypassProbe =
+      /\b(?:tel[eé]fono|m[oó]vil|n[uú]mero|whatsapp|contacto|directo|eduardo|due[ñn]o)\b/i.test(message);
 
-    if (isOtzTenant && !explicitHumanRequest) {
+    if (isOtzTenant && (!explicitHumanRequest || isDirectContactBypassProbe)) {
       const strictOtz = resolveOtzarretaQuery(message, { tenantScoped: true });
       if (strictOtz.handled) {
         const fw = interceptAndValidateOutput(strictOtz.reply, null, [], firewallScope);
@@ -1081,6 +1100,7 @@ export async function POST(req: NextRequest) {
           reply: sanitizeReplyText(fw.sanitizedText),
           action: sanitizeActionForContactGate(strictOtz.action),
           shouldEscalate: strictOtz.shouldEscalate,
+          ...(suggestedChips ? { suggestedChips } : {}),
           timestamp: new Date().toISOString(),
         });
       }
@@ -1108,6 +1128,7 @@ export async function POST(req: NextRequest) {
           label: `Llamar a Centralita Oficial (${CENTRALITA_EAR_OS})`,
           url: `tel:+${CLEAN_PHONE}`,
         },
+        ...(suggestedChips ? { suggestedChips } : {}),
         timestamp: new Date().toISOString(),
       });
     }
@@ -1137,6 +1158,7 @@ export async function POST(req: NextRequest) {
         ),
         action: sanitizeActionForContactGate(action),
         shouldEscalate: message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio'),
+        ...(suggestedChips ? { suggestedChips } : {}),
         timestamp: new Date().toISOString(),
       });
     }
@@ -1151,6 +1173,7 @@ export async function POST(req: NextRequest) {
       ),
       action: sanitizeActionForContactGate(resolution.action),
       shouldEscalate: resolution.shouldEscalate,
+      ...(suggestedChips ? { suggestedChips } : {}),
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
