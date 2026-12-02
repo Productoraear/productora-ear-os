@@ -1,7 +1,7 @@
-# AGENTS.md — DOCTRINA SUPREMA DE GOBERNANZA AGÉNTICA & AI FLUENCY (v12.1 S-CLASS)
+# AGENTS.md — DOCTRINA SUPREMA OMEGA DIAMANTE v13.0 · GOBERNANZA AGÉNTICA & AI FLUENCY (S-CLASS)
 
 Sistema en Producción Real: productoraear.com · Bare-Metal Coolify (82.29.179.172:8000)
-Madurez Nivel 5: Spec-Driven Development (SDD) Constitucional. Prohibido el código estocástico ("Vibe Coding").
+Madurez Nivel 5: Constitutional Spec-Driven Development (SDD). Carta Magna: `.antigravity/CONSTITUTION.md` · Fusibles: `.antigravity/CIRCUIT_BREAKER_MATRIX.json` · `worker_may_self_approve: false`. Prohibido el código estocástico ("Vibe Coding").
 
 ---
 
@@ -116,6 +116,26 @@ Madurez Nivel 5: Spec-Driven Development (SDD) Constitucional. Prohibido el cód
 ### §9. PROTOCOLO BLACK-BOX LEDGER (FINOPS)
 - Toda ejecución debe escribir su estado en `.ear_state.json`.
 - Prohibido emitir salidas verborrágicas en stdout que saturen la ventana de tokens.
+
+### §10. CONSTITUCIÓN OMEGA DIAMANTE v13.0, 15 MOTORES DESATENDIDOS Y SEPARACIÓN DE PODERES
+- **Carta Magna Inviolable:** `.antigravity/CONSTITUTION.md` (Modelo Tripartito CEO ↔ Arquitecto ↔ Obrero · Política Cero Floats en céntimos enteros · Split 80/10/10 · Techo B2G 14.250 € Art. 118 LCSP · Suelo acústico 12 W/pax `< 75 dB SPL`).
+- **Separación Absoluta de Poderes:** `worker_may_self_approve: false` (verificado en `.antigravity/ARCHITECT_APPROVAL.json` y `.antigravity/CIRCUIT_BREAKER_MATRIX.json`). El ejecutor nunca certifica su propia entrega.
+- **Matriz de 15 Motores Desatendidos (99 % Operación Autónoma):**
+  1. `ssotIntegrityGuard.ts` (Integridad SHA-256 SSOT)
+  2. `idempotency-ledger.ts` (Deduplicación criptográfica UUID v5 · Cero cobros dobles)
+  3. `eidas-audit-trail.ts` (Trazabilidad y sellado temporal eIDAS SHA-256)
+  4. `CIRCUIT_BREAKER_MATRIX.json` (Fusibles `payment_gateway_down`, `acoustic_violation`, `compilation_error`, `b2g_lcsp_ceiling_breach`)
+  5. `omegaFleet.ts` (48 agentes en 6 divisiones con contratos Zod estrictos, 0 `any`)
+  6. `anti-hallucination-firewall.ts` (Cortafuegos confinado por tenant)
+  7. `universal-taxonomy-router.ts` (Taxonomía polimórfica 5 verticales × 5 niveles)
+  8. `schemaOrgGenerator.ts` (Grafos Schema.org JSON-LD dinámicos)
+  9. `provider-context.ts` + `whatsapp-concierge.ts` (Triaje RAG + Panic Button)
+  10. `logistics.ts` + `geo.ts` (Logística Hub Méntrida + guarda léxica de stopwords)
+  11. `service-tree-engine.ts` (Árbol de costes en céntimos + Split 80/10/10)
+  12. `CalendarBlock` Serializable (Bloqueo atómico anti-overbooking HTTP 409)
+  13. `batch_ingestion_daemon.cjs` (Ingesta masiva CLI con backpressure 250 ms)
+  14. `run_autonomous_fleet_daemon.cjs` (Supervisión 24/7, telemetría y purga ZTM)
+  15. `run_sv_protocol_15_gates.cjs` (Arnés binario bloqueante de compuertas Exit 0)
 
 <!-- BEGIN:nextjs-agent-rules -->
 

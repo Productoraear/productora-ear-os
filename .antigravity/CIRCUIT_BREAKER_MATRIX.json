@@ -1,0 +1,146 @@
+{
+  "$schema": "ear-os/circuit-breaker-matrix/v1",
+  "version": "13.0.0",
+  "doctrine": "OMEGA_DIAMANTE_V13 · NIVEL_5_CONSTITUTIONAL_SDD",
+  "constitution_ref": ".antigravity/CONSTITUTION.md",
+  "worker_may_self_approve": false,
+  "updated_at": "2026-12-02T09:20:00.000Z",
+  "global_defaults": {
+    "external_http_timeout_ms": 8000,
+    "backpressure_batch_delay_ms": 250,
+    "fail_closed": true,
+    "telemetry_ledger": ".ear_state.json"
+  },
+  "circuit_breakers": {
+    "payment_gateway_down": {
+      "id": "CB-01",
+      "severity": "P0_FINANCIAL",
+      "trigger": {
+        "condition": "stripe_api_timeout_or_5xx",
+        "consecutive_failures": 3,
+        "window_seconds": 60,
+        "timeout_ms": 8000
+      },
+      "on_trip": {
+        "status": "payment_deferred",
+        "action": "HOLD_RESERVATION_AND_DEFER_CAPTURE",
+        "idempotency_required": true,
+        "idempotency_module": "src/lib/kernel/idempotency-ledger.ts",
+        "deposit_cents": 10000,
+        "hold_ttl_hours": 72,
+        "escalate_channel": "+34 693 693 048",
+        "notify_admin": true
+      },
+      "recovery": {
+        "half_open_after_seconds": 120,
+        "success_probes_to_close": 2
+      }
+    },
+    "acoustic_violation": {
+      "id": "CB-02",
+      "severity": "P0_LEGAL_LEY_37_2003",
+      "trigger": {
+        "condition": "projected_or_measured_spl_db > 75",
+        "max_spl_db": 75,
+        "min_watts_per_pax": 12
+      },
+      "on_trip": {
+        "status": "quote_aborted",
+        "action": "ABORT_BUDGET_AUTOMATICALLY",
+        "error_code": "ACOUSTIC_VIOLATION_EXCEEDS_75_DB_SPL",
+        "http_status": 400,
+        "allow_silent_clamp": false,
+        "require_acoustic_limiter_certification": true
+      },
+      "recovery": {
+        "auto_recover": false,
+        "requires_compliant_rider_recalculation": true
+      }
+    },
+    "compilation_error": {
+      "id": "CB-03",
+      "severity": "P0_BUILD_INTEGRITY",
+      "trigger": {
+        "condition": "tsc_noemit_or_next_build_nonzero_exit",
+        "max_surgical_attempts": 1
+      },
+      "on_trip": {
+        "status": "hard_stop",
+        "action": "HALT_AUTONOMOUS_EXECUTION_IMMEDIATELY",
+        "max_retries": 1,
+        "allow_force_push": false,
+        "worker_may_self_approve": false,
+        "escalate_to": "ARCHITECT"
+      },
+      "recovery": {
+        "requires_exit_zero_command": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit"
+      }
+    },
+    "b2g_lcsp_ceiling_breach": {
+      "id": "CB-04",
+      "severity": "P0_LEGAL_LCSP_ART_118",
+      "trigger": {
+        "condition": "b2g_net_amount_cents > 1425000",
+        "preventive_ceiling_cents": 1425000,
+        "statutory_ceiling_cents": 1500000
+      },
+      "on_trip": {
+        "status": "rejected_exceeds_legal_ceiling",
+        "action": "RETURN_HTTP_400_NO_SILENT_CAP",
+        "error_code": "PRESUPUESTO_EXCEDE_MAXIMO_LEGAL",
+        "http_status": 400
+      },
+      "recovery": {
+        "requires_public_tender_procedure": true
+      }
+    },
+    "ssot_integrity_drift": {
+      "id": "CB-05",
+      "severity": "P0_CONSTITUTIONAL",
+      "trigger": {
+        "condition": "ssot_sha256_mismatch_or_invariant_violation",
+        "guard_module": "src/lib/security/ssotIntegrityGuard.ts"
+      },
+      "on_trip": {
+        "status": "constitutional_lockdown",
+        "action": "BLOCK_DEPLOY_AND_CHECKOUT",
+        "escalate_to": "CEO_EDWIN_AGUDELO"
+      },
+      "recovery": {
+        "requires_ceo_authorization": true
+      }
+    },
+    "overbooking_race_condition": {
+      "id": "CB-06",
+      "severity": "P0_CONCURRENCY",
+      "trigger": {
+        "condition": "concurrent_calendar_lock_collision"
+      },
+      "on_trip": {
+        "status": "slot_conflict_blocked",
+        "action": "RETURN_HTTP_409_SERIALIZABLE_WINNER_ONLY",
+        "http_status": 409,
+        "error_code": "ALREADY_RESERVED"
+      },
+      "recovery": {
+        "requires_alternative_date_selection": true
+      }
+    },
+    "hitl_clinical_vimume_gate": {
+      "id": "CB-07",
+      "severity": "P0_CLINICAL_HITL",
+      "trigger": {
+        "condition": "vimume_clinical_report_or_litigation_or_cancellation",
+        "max_autonomous_pct": 5
+      },
+      "on_trip": {
+        "status": "hitl_mandatory_pause",
+        "action": "ESCALATE_TO_HUMAN_SUPERVISOR",
+        "escalate_channel": "+34 693 693 048"
+      },
+      "recovery": {
+        "requires_human_signoff": true
+      }
+    }
+  }
+}

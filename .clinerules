@@ -218,6 +218,14 @@ BBL-1. Al ejecutar comandos de verificación, redirigir salidas secundarias a lo
        Consultar siempre `.ear_state.json` antes de iniciar cualquier razonamiento complejo.
 BBL-2. Salida permitida en terminal: línea única de control `SIGMA://ACK` o `SIGMA://STATE_V1`.
 
+## §16 · CONSTITUCIÓN OMEGA DIAMANTE v13.0 & SEPARACIÓN DE PODERES
+
+CONST-1. Carta Magna vinculante: `.antigravity/CONSTITUTION.md` y matriz de fusibles `.antigravity/CIRCUIT_BREAKER_MATRIX.json`.
+CONST-2. `worker_may_self_approve: false` — El obrero jamás aprueba su propia entrega ni altera `.antigravity/ARCHITECT_APPROVAL.json`.
+CONST-3. Operación sobre 15 motores desatendidos (incluidos `src/lib/kernel/idempotency-ledger.ts` UUID v5, `src/lib/security/eidas-audit-trail.ts` eIDAS, `src/lib/agents/omegaFleet.ts` con Zod estricto y `scripts/run_autonomous_fleet_daemon.cjs`).
+CONST-4. Fusible `compilation_error`: máximo 1 intento quirúrgico de corrección antes de parada en seco y escalado al Arquitecto.
+CONST-5. Fusible `acoustic_violation` (> 75 dB SPL) y `payment_gateway_down` (`status: "payment_deferred"`): cumplimiento binario obligatorio.
+
 # ════════════════════════════════════════════════════════════════════════════════
-# FIN OMEGA://DOCTRINE/V11_SIGMA_AI_FLUENCY · v11.0 · 2026-11-05
+# FIN OMEGA://DOCTRINE/V13_DIAMANTE_SIGMA · v13.0 · 2026-12-02
 # ════════════════════════════════════════════════════════════════════════════════

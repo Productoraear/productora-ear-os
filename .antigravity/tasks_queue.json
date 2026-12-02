@@ -4,12 +4,12 @@
     "doctrine_v51": "WAVE 51 · FASE 1 DE LA DIRECTIVA DAVID HURTADO (4 D + PREMORTEM) CON EL ORDEN CORREGIDO POR EVIDENCIA: 1) omega.js tiene UN SOLO SLOT (MISSION_ACTIVE.json): los Nodos A y B no pueden correr en paralelo, corren en serie por mandato del arnés. Se descarta el paralelismo declarado y se documenta por qué. 2) El Reto 29 YA TIENE ARNÉS en disco (scripts/verify_budget_allocator.ts, W45_T01): se ENDURECE, no se duplica. 3) El Reto 31 NO tiene instrumento: scripts/audit_cls_budget.cjs devuelve ENOENT hoy (sonda read_files 2026-11-05). Por la Ley del Auditor Real se construye primero el instrumento y después se corrige la ruta; arreglar a ciegas un CLS sin medidor es una fachada. 4) El Reto 35 (cero clics muertos) ya está instrumentado (audit:cta-matrix) y en verde: no es tarea, es puerta. 5) El 15º ítem del scorecard se activa con scripts/audit_omega_rojo_scorecard.cjs (npm run audit:omega-rojo) para que nunca vuelva a firmarse un 20/20 sin comando (SIG-2).",
     "doctrine": "WAVE 50 (DOMINANCIA DE MERCADO Y ESCALA MULTIDOMINIO): 1) El Agente Concierge IA y el Simulador Universal (W47_T04) y la Calculadora de los 100 Fundadores Vitalicios (W49_T03) ya están sellados y desplegados en producción. 2) La cola queda blindada con las 6 misiones estratégicas restantes para que el Obrero Local ejecute con precisión quirúrgica, cero fachadas, cero menciones de marcas de terceros (JUR-4) y detección activa de ventanas de oportunidad.",
     "wave": 55,
-    "total_tasks": 18,
+    "total_tasks": 4,
     "total_completed_real": 0,
-    "total_pending": 14,
+    "total_pending": 0,
     "total_not_started": 0,
     "total_blocked_ceo": 0,
-    "total_w53_career_os": 14,
+    "total_w53_career_os": 0,
     "counter_integrity": "RECALCULADO POR AUDITORÍA (2026-11-09). Los contadores anteriores (total_tasks:6, total_pending:3) eran FALSOS: contaban solo las 6 tareas de WAVE 52 e ignoraban las 34 tareas W53_T01..W53_T34 (Career OS), que llevan status PENDING desde 2026-11-07T18:37:51Z sin que nadie las ejecutara. Error de 11x en la cifra que lee el CEO (violación AF-5 'verde por defecto' y SIG-2). Inventario medido leyendo el array tasks completo, línea a línea.",
     "counter_breakdown": {
       "completed_real": "Archivadas en completed[] con evidencia completa (W54_T01, W54_T02, W52_T02). El contador total_completed_real mide tareas[] con status COMPLETED_REAL, que ahora es 0 porque ya estan archivadas; el historico real se lee en completed[] (27 entradas).",
@@ -27,11 +27,11 @@
       "historic_completed_in_completed_array": 10
     },
     "counter_arithmetic_proof": "Recuento definitivo por estado sobre el array tasks: 3 COMPLETED_REAL (W54_T01, W54_T02, W52_T02) + 34 PENDING (W53_T01..W53_T34) + 1 CODE_PRESENT_PENDING_GATE (W52_T04) + 1 QUEUED (W52_T05) + 1 BLOCKED_CEO (W52_T06) = 40. total_tasks = 40. Cifra accionable para dirección: 35 tareas pendientes de EJECUCIÓN (34 PENDING + 1 QUEUED). Nota de honestidad: una primera versión de este campo declaró total_tasks: 41 dentro de la misma sesión de auditoría; se corrige a 40 porque la suma por estado da 40 y la cifra 41 era un error de recuento, no una entrada inexistente.",
-    "last_updated": "2026-12-02T08:09:48.516Z",
+    "last_updated": "2026-12-02T09:01:57.809Z",
     "whatsapp_concierge_2026_11_11": "W55_T02 no existía en la cola: la orden directiva la citaba como PENDING pero el array tasks[] no contenía ninguna entrada con ese id (verificado leyendo el JSON completo). Se CREA como QUEUED al frente del array con files/action/test/elevation_contract, y omega.js next la emite como única misión activa. Se declara el hueco en vez de fingir una promoción sobre una tarea inexistente.",
     "forensic_correction_2026_11_09": "AUDITORÍA FORENSE CLINE: el informe de cierre de Antigravity afirmaba 3 hitos 'en producción' con la cola cerrada. Medido en disco: los 4 commits (9df38f79, 949ce3bd, cdbfbd5c, 7b536593) EXISTEN y están en origin/main (refs/remotes/origin/main = 7b536593, idéntico a refs/heads/main). PERO .antigravity/tasks_queue.json seguía con status QUEUED en las tres tareas: nunca se ejecutó `node .antigravity/omega.js complete`. Se corrigen a COMPLETED_REAL con su evidencia de commit. [REFUTADO 19:10Z] La frase final de esta misma entrada, 'W52_T04 pasa a NOT_STARTED: sus 4 ficheros no existen en disco', es FALSA: los 5 ficheros existen (214/257/276/278 líneas) y el dashboard los monta en page.tsx:33-34 y :520-523. Ver counter_integrity y la entrada del log de 19:10Z. Se deja el texto original para no reescribir historia (regla R1), pero queda marcado como refutado.",
     "doctrine_v52": "WAVE 52 · ARTISTA SOBERANO: formación desbloqueada solo por mérito verificable (66/99 días), logros sincronizados con la ficha, banco Diamante Rojo con procedencia y cockpit honesto sobre qué plataformas tienen API pública. RETO_ESPEJO: el compilador propuso tocar SovereignNavbar, admin/layout y FincasB2BPortal; se descarta porque no corresponden a la intención (artistas) y romperían el aislamiento entre verticales.",
-    "meta_reconciled_at": "2026-12-02T08:09:48.516Z",
+    "meta_reconciled_at": "2026-12-02T09:01:57.809Z",
     "meta_measurement": "omega.js · recuento por estado sobre el array tasks (fuente única de verdad)",
     "omega_contract_wave53": {
       "ts": "2026-11-10T19:01:17.912Z",
@@ -80,7 +80,9 @@
       "arnes": "17/17 PASS",
       "scorecard": "20/20 VERDE",
       "tree": "CLEAN"
-    }
+    },
+    "constitution_v13_sealed_at": "2026-12-02T09:28:28.028Z",
+    "worker_may_self_approve": false
   },
   "_instructions_for_worker": "PRIORIDAD ABSOLUTA DIRECTIVA CEO: Ejecuta TIER1_P0_FINAL_SEAL_E2E_AND_GATE_PREPUSH antes de cualquier otra tarea. Valida tsc --noEmit (Exit 0), scripts/e2e_tier1_p0_suite.ts (123/123 PASS) y npm run gate:prepush (38/38 PASS).",
   "tasks": [
@@ -243,509 +245,20 @@
       "parked_at": "2026-11-11T11:50:00.000Z",
       "parked_by": "Edwin Agudelo (CEO)",
       "park_reason": "PIVOTE TACTICO A CONVERSION (ORDEN DIRECTIVA 2026-11-11): la serie de conectores secundarios de streaming se congela; la capacidad se reasigna a la Wave 55 (Agente Soberano + catalogo dinamico de 2150 fichas)."
-    },
-    {
-      "id": "W53_T20",
-      "title": "Departamento Analítica: comparador y exportes",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/analitica/page.tsx"
-      ],
-      "action": "Filtros plataforma/métrica/rango, series temporales, top países si disponible, exportar CSV. Gráficos SVG ligeros sin librerías pesadas. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T20",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T21",
-      "title": "Social Hub: calendario de contenido y programación",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/social/page.tsx",
-        "src/app/api/career/posts/route.ts"
-      ],
-      "action": "ContentPost con plataforma, copy, media, fecha, estado (borrador/aprobado/publicado). Vista calendario mensual. Publicación real sólo si el conector la soporta; si no, estado manual_publish. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T21",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T22",
-      "title": "Giras y Bookings integrados con EAR OS",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/giras/page.tsx"
-      ],
-      "action": "Gig con venue, cachet, logística 1,50 €/km desde km 50 (importar del SSOT, no duplicar), rider, hoja de ruta, estado. Reusar motores existentes sin modificar Zona Cero. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T22",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T23",
-      "title": "Finanzas y Royalties",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/finanzas/page.tsx",
-        "src/lib/career/royalty-splitter.ts"
-      ],
-      "action": "Ingesta de RoyaltyStatement, reparto por splits en bps con redondeo que conserve el total exacto (céntimos), P&L mensual, previsión. Test: suma de partes == total siempre. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 + scripts/verify_royalty_splitter.ts Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T23",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T24",
-      "title": "Legal y Contratos",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/legal/page.tsx"
-      ],
-      "action": "Repositorio de contratos con vencimientos y alertas, plantillas (split sheet, management, licencia de sincronización), estado de firma. Adjuntos vía storage. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T24",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T25",
-      "title": "Marketing, prensa y EPK",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/marketing/page.tsx"
-      ],
-      "action": "Campañas con presupuesto y KPIs, generador de press kit a partir del perfil, base de contactos de prensa. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T25",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T27",
-      "title": "Merch y ventas directas",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/merch/page.tsx"
-      ],
-      "action": "Panel de ventas desde Shopify/Bandcamp, stock manual, margen por producto en céntimos. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T27",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T28",
-      "title": "Equipo y permisos por rol",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/equipo/page.tsx",
-        "src/lib/career/rbac.ts"
-      ],
-      "action": "Matriz de permisos por rol y departamento; invitaciones; guard server-side en cada API career. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 + test de matriz | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T28",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T29",
-      "title": "Asistente IA del manager (con datos reales del artista)",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/studio/artist/asistente/page.tsx",
-        "src/app/api/career/assistant/route.ts"
-      ],
-      "action": "Chat que responde sólo con datos de BD del artista, cita la fuente de cada cifra, rechaza inventar. Timeout 8s. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T29",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T30",
-      "title": "Alertas y notificaciones (conexión caída, vencimiento, pico de métrica)",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/lib/career/alerts.ts"
-      ],
-      "action": "Reglas declarativas y envío a n8n webhook existente de forma no bloqueante. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T30",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T31",
-      "title": "Seed de demostración etiquetado",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "scripts/seed_career_demo.ts"
-      ],
-      "action": "Crear un artista demo con 90 días de MetricSnapshot source:\"demo\", releases, gigs, contratos. Idempotente. NUNCA mezclar con datos reales. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "npx tsx scripts/seed_career_demo.ts Exit 0 dos veces | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T31",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T32",
-      "title": "Viaje inmersivo: Descubrir → Reservar → Studio",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/app/neural-journey/page.tsx",
-        "src/app/studio/artist/onboarding/page.tsx"
-      ],
-      "action": "Onboarding del artista en 5 pasos (perfil, conectar redes, importar catálogo, equipo, primera analítica) con progreso persistido y transiciones continuas. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T32",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
-    {
-      "id": "W53_T33",
-      "title": "Seguridad y cumplimiento",
-      "status": "PENDING",
-      "priority": "P1",
-      "files": [
-        "src/lib/career/audit-log.ts",
-        "docs/CAREER_SECURITY.md"
-      ],
-      "action": "Audit log append-only de accesos a datos y tokens, rate limit por IP en rutas career, headers, borrado de cuenta y exportación de datos (RGPD). REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "tsc Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T33",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
-      "elevation_contract": {
-        "mark": "SOTA_2026_ELEVATION",
-        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
-        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
-        "elevated_at": "2026-11-10T20:45:50.328Z",
-        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
-        "assertions": {
-          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
-          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
-          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
-          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
-          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
-        },
-        "gates": [
-          "npm run typecheck (Exit 0)",
-          "arnés declarado en `test` (Exit 0)",
-          "npm run audit:queue-counters (CONSISTENT)"
-        ],
-        "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    },
+    }
+  ],
+  "completed": [
     {
       "id": "W53_T34",
       "title": "Puerta final Career OS",
-      "status": "PENDING",
-      "priority": "P1",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T34",
+      "completed_at": "2026-12-02T09:01:48.523Z",
       "files": [
         "scripts/audit_career_os.cjs",
         "package.json"
       ],
-      "action": "Script que verifica: 0 páginas placeholder bajo studio/artist, 0 any, cada platformId del registro tiene conector o importador, rutas del nav resuelven. Añadir npm run audit:career. REGLAS: leer src/lib/career/platform-registry.ts (SSOT, no inventar plataformas). Dinero en céntimos enteros. Sin any. Server Components por defecto. fetch externo con AbortSignal.timeout(8000). Prisma con select explícito. Fondos #030305, un acento por vista, skeletons con geometría fija. Estado honesto: sin OAuth real => source:\"demo\"|\"manual\", nunca fingir datos reales. Cero marcas de terceros en copy público salvo nombres de plataformas en el panel de conexiones.",
-      "scaffold": "src/lib/career/platform-registry.ts",
-      "done_when": "npm run audit:career Exit 0 | SOTA_2026_ELEVATION: cero any + persistencia durable real (mode:REAL / source:live / persisted:true) + arnés falsable Exit 0 + firma del Arquitecto en .antigravity/ARCHITECT_APPROVAL.json",
-      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T34",
-      "created_at": "2026-11-07T18:37:51.077Z",
-      "test_previous": "node ./node_modules/typescript/bin/tsc --noEmit",
       "elevation_contract": {
         "mark": "SOTA_2026_ELEVATION",
         "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
@@ -765,12 +278,417 @@
           "npm run audit:queue-counters (CONSISTENT)"
         ],
         "worker_may_self_approve": false
-      },
-      "elevation_applied_at": "2026-11-10T20:45:50.328Z",
-      "elevation_source": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md"
-    }
-  ],
-  "completed": [
+      }
+    },
+    {
+      "id": "W53_T33",
+      "title": "Seguridad y cumplimiento",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T33",
+      "completed_at": "2026-12-02T08:55:35.073Z",
+      "files": [
+        "src/lib/career/audit-log.ts",
+        "docs/CAREER_SECURITY.md"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T32",
+      "title": "Viaje inmersivo: Descubrir → Reservar → Studio",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T32",
+      "completed_at": "2026-12-02T08:52:54.820Z",
+      "files": [
+        "src/app/neural-journey/page.tsx",
+        "src/app/studio/artist/onboarding/page.tsx"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T31",
+      "title": "Seed de demostración etiquetado",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T31",
+      "completed_at": "2026-12-02T08:49:05.926Z",
+      "files": [
+        "scripts/seed_career_demo.ts"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T30",
+      "title": "Alertas y notificaciones (conexión caída, vencimiento, pico de métrica)",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T30",
+      "completed_at": "2026-12-02T08:40:52.959Z",
+      "files": [
+        "src/lib/career/alerts.ts"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T29",
+      "title": "Asistente IA del manager (con datos reales del artista)",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T29",
+      "completed_at": "2026-12-02T08:34:22.007Z",
+      "files": [
+        "src/app/studio/artist/asistente/page.tsx",
+        "src/app/api/career/assistant/route.ts"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T28",
+      "title": "Equipo y permisos por rol",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T28",
+      "completed_at": "2026-12-02T08:28:39.023Z",
+      "files": [
+        "src/app/studio/artist/equipo/page.tsx",
+        "src/lib/career/rbac.ts"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T27",
+      "title": "Merch y ventas directas",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T27",
+      "completed_at": "2026-12-02T08:21:19.639Z",
+      "files": [
+        "src/app/studio/artist/merch/page.tsx"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T25",
+      "title": "Marketing, prensa y EPK",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T25",
+      "completed_at": "2026-12-02T08:20:23.622Z",
+      "files": [
+        "src/app/studio/artist/marketing/page.tsx"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T24",
+      "title": "Legal y Contratos",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T24",
+      "completed_at": "2026-12-02T08:19:28.365Z",
+      "files": [
+        "src/app/studio/artist/legal/page.tsx"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T23",
+      "title": "Finanzas y Royalties",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T23",
+      "completed_at": "2026-12-02T08:18:33.494Z",
+      "files": [
+        "src/app/studio/artist/finanzas/page.tsx",
+        "src/lib/career/royalty-splitter.ts"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T22",
+      "title": "Giras y Bookings integrados con EAR OS",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T22",
+      "completed_at": "2026-12-02T08:17:27.273Z",
+      "files": [
+        "src/app/studio/artist/giras/page.tsx"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T21",
+      "title": "Social Hub: calendario de contenido y programación",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T21",
+      "completed_at": "2026-12-02T08:16:36.757Z",
+      "files": [
+        "src/app/studio/artist/social/page.tsx",
+        "src/app/api/career/posts/route.ts"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
+    {
+      "id": "W53_T20",
+      "title": "Departamento Analítica: comparador y exportes",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "test": "node ./node_modules/typescript/bin/tsc --noEmit && node scripts/audit_elevation_task_harness.cjs --task=W53_T20",
+      "completed_at": "2026-12-02T08:15:45.701Z",
+      "files": [
+        "src/app/studio/artist/analitica/page.tsx"
+      ],
+      "elevation_contract": {
+        "mark": "SOTA_2026_ELEVATION",
+        "spec": ".antigravity/specs/ARCHITECT_DIRECTIVE_SOTA_2026.md",
+        "spec_sha256": "2cf5e2c396da25faca9a08dec75a85ba9d44f16e25e710d4d84b41d1acdb31cb",
+        "elevated_at": "2026-11-10T20:45:50.328Z",
+        "authority": "El Arquitecto valida · Cline ejecuta sin autoaprobación",
+        "assertions": {
+          "zero_any": "Cero tipos `any` en el diff: ruta de dinero, esquemas Prisma y utilidades del dominio.",
+          "durable_persistence": "Todo endpoint nuevo certifica modo real contra base de datos DURADERA: mode:\"REAL\", source:\"live\", persisted:true. Prohibido capturar el error de BD y devolver estáticos.",
+          "falsifiable_harness": "Arnés propio falsable declarado en `test` (su Exit Code 1 prueba el fallo). La compilación no se acepta como única prueba.",
+          "quintupla": "Quíntupla EP-1 sellada en el ledger al cerrar (cmd · exit=0 · sha256 · ts · url).",
+          "batch_size": "Máximo 5 archivos por commit (CHG-4)."
+        },
+        "gates": [
+          "npm run typecheck (Exit 0)",
+          "arnés declarado en `test` (Exit 0)",
+          "npm run audit:queue-counters (CONSISTENT)"
+        ],
+        "worker_may_self_approve": false
+      }
+    },
     {
       "id": "W53_T19",
       "title": "Departamento Distribución: pipeline de lanzamiento",
@@ -1923,18 +1841,18 @@
     }
   ],
   "metadata": {
-    "last_updated": "2026-12-02T08:09:48.516Z",
-    "total_pending": 14,
+    "last_updated": "2026-12-02T09:01:57.811Z",
+    "total_pending": 0,
     "current_sprint": "WAVE_52_ARTISTA_SOBERANO_MERITO",
     "orden_ejecutivo": ".antigravity/ORDEN_EJECUTIVO_OMEGA_ROJO_FASE_1.md",
     "regla_de_serie": "UN SOLO SLOT: omega.js next escribe MISSION_ACTIVE.json y solo admite una mision viva. Los Nodos A y B se ejecutan en sesiones de Cline SEPARADAS y en el orden de la cola (T01 -> T02 -> T03). Prohibido abrir dos sesiones en paralelo sobre el mismo repo: se pisarian MISSION_ACTIVE.json y el cierre de una purgaria la tarea de la otra.",
     "ceo_mandate": "1) Agente Concierge IA 100% conectado a las fichas verificadas (Ezkertza/Derio, Otzarreta/Zarautz y 2.150 fichas en memoria) sin sesgo de solista. 2) 6 misiones atómicas encoladas para el obrero local con tácticas de dominancia y eliminación de cuellos de botella.",
     "total_completed_real": 0,
     "total_blocked_ceo": 0,
-    "total_w53_career_os": 14,
-    "meta_reconciled_at": "2026-12-02T08:09:48.516Z",
+    "total_w53_career_os": 0,
+    "meta_reconciled_at": "2026-12-02T09:01:57.811Z",
     "meta_measurement": "omega.js · recuento por estado sobre el array tasks (fuente única de verdad)",
-    "total_tasks": 18
+    "total_tasks": 4
   },
   "project": "EAR_OS_V2_INDUSTRIAL_REFACTOR",
   "opus_canonical": {

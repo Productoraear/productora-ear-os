@@ -153,5 +153,39 @@
     "postgresHdMediaAssetsCount": 3914,
     "newFieldsInserted": 21472,
     "newMediaInserted": 3517
+  },
+  "autonomousFleetDaemon": {
+    "probed": true,
+    "source": "live",
+    "mode": "REAL",
+    "checkedAt": "2026-12-02T09:32:50.594Z",
+    "status": "OK",
+    "localHeadSha": "660085d2c6cd",
+    "prodFreshness": "FRESH",
+    "prodProbe": {
+      "probed": true,
+      "source": "live",
+      "mode": "REAL",
+      "url": "https://www.productoraear.com/api/health",
+      "httpStatus": 200,
+      "ok": true,
+      "latencyMs": 449,
+      "buildSha": "660085d2c6cd90748e9483c30c8c7ea01f85b4ba",
+      "checkedAt": "2026-12-02T09:32:51.286Z"
+    },
+    "localProbe": {
+      "ok": false,
+      "httpStatus": 0,
+      "latencyMs": 15
+    },
+    "constitution": {
+      "constitutionExists": true,
+      "matrixValid": true,
+      "breakerCount": 7
+    },
+    "ztmPurge": {
+      "purgedFiles": 0,
+      "freedBytes": 0
+    }
   }
 }
