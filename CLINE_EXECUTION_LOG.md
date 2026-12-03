@@ -8753,6 +8753,177 @@ siguiente_paso : commitear src/app/api/admin/system/ (o retirarlo del consumidor
 **5) DECISIÓN QUE NECESITO** — 1) Activar *API access* en Coolify y guardar `COOLIFY_API_TOKEN`/`COOLIFY_WEBHOOK_URL` (o auto-deploy por git webhook) para que el SHA construido llegue a producción. 2) Autorizar `npm run db:migrate:production` para cerrar el 503 de outreach.
 
 ---
+# SIGMA://CLOSE/v1 · SELLADO DE COMMIT Y PUSH A MAIN — SUTURA COMERCIAL 50 % vs B2G + 301 CANÓNICO
+
+```
+SIGMA://CLOSE/v1
+task_id        : COMMERCIAL_SUTURE_50_VS_B2G_AND_CANONICAL_301
+estado_bloque  : VERIFICADO
+commit         : 46f3bc33158b620e8af6dd73aec2b4013f89cc3c
+parent         : 32a1065c
+remote         : origin/main  (https://github.com/Productoraear/productora-ear-os.git)
+push           : 32a1065c..46f3bc33  main -> main   (PUSH_EXIT=0)
+fecha          : 2026-12-03T17:51:59+01:00 (CET)
+autoridad      : Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — AUTORIZACIÓN PRESIDENCIAL
+ejecutor       : Cline (Especialista Senior / El Obrero)
+```
+
+## hechos (con causa raíz medida)
+
+1. **El residual «100 €» no estaba en el copy: estaba en el motor.**
+   `src/lib/logistics/dispatch-calculator.ts` devolvía `depositEur: DEPOSITO_STRIPE_EUR`
+   (constante de 100 €) y `pendingEur` restaba esa constante. Ese `quote.depositEur`
+   alimentaba **toda** la copy del storefront polimórfico (14 interpolaciones),
+   `[vertical]/musica/page.tsx` y `api/universo/logistics`, mientras el motor de cobro real
+   (`src/lib/payments/artist-deposit-settlement.ts`, régimen `PACIENTE_CERO_50_PORCENTO`)
+   **ya cobraba el 50 %**. Pasarela y discurso comercial estaban **divergentes**.
+   Ahora `depositEur = round(totalCents * RESERVA_BLOQUEO_PCT)/100` en céntimos enteros
+   y `pendingEur` se recalcula del mismo par: reserva + resto cierra al céntimo.
+
+2. **Confirmación visual del defecto:** `SovereignFullCheckoutExperience.tsx` usaba
+   `contextFianza > 0 ? contextFianza : 100` mientras la propia UI rotulaba
+   «Reserva Pagada (50%)» — la etiqueta decía 50 % y el importe era el literal 100 €.
+   Eliminado el fallback; el importe se deriva del SSOT en céntimos.
+
+3. **Dualidad B2G inexistente en UI.** `/ayuntamientos` no ofrecía el pliego Art. 118 LCSP
+   como acción primaria. Se añade bloque de doble vía: primario ancla a `#tripleta-lcsp`
+   (id nuevo en `B2GMunicipalFastTrackPortal.tsx`, **0 clics muertos** · INV-09) y secundario
+   a `/b2g#bloqueo-preventivo`. La fianza se **compone** desde `DEPOSITO_STRIPE_EUR`
+   (cero literal hardcodeado · INV-10).
+
+4. **301 transpuesto ausente.** `resolveDirectoryLevels()` acepta género/provincia y
+   provincia/género, luego Googlebot podía indexar **ambas** como URLs vivas (contenido
+   duplicado compitiendo por la misma intención). `next.config.ts` gana
+   `ARTIST_CANONICAL_REDIRECTS` (7 ocasiones × 6 géneros × 52 provincias, slug libre) que
+   colapsa la transpuesta en la canónica con **301 permanente**, sin una entrada por artista.
+
+5. **`npm ci` roto por ENTORNO, no por repositorio.** `node_modules/.bin` estaba vacío
+   (0 entradas) y `npm ci` abortaba con `exit 1` en `better-sqlite3@13.0.3` → `node-gyp rebuild`
+   → *«Could not find any Visual Studio installation to use»*. Resuelto con
+   `npm ci --ignore-scripts` (**1124 paquetes, `NPMCI_EXIT=0`**) + `prisma generate` manual.
+   `node_modules/.bin` repoblado y verificado por contenido: `tsc.cmd`, `next.cmd`,
+   `prisma.cmd`, `eslint.cmd`.
+
+6. **Migración Next.js 16: `middleware` → `proxy`.** Next.js 16.3.5 abortaba el build con
+   `⨯ The "middleware" file convention is deprecated. Please use "proxy" instead.`
+   `src/middleware.ts` → **`src/proxy.ts`**, función `middleware` → **`proxy`**, conservando
+   `export const middleware = proxy` como alias de compatibilidad. Git registra el cambio como
+   **rename al 88 %** (historia preservada). Lógica de negocio equivalente: route-gating,
+   HSTS/SSL, geo-bloqueo CO, circuit-breaker por vertical, aliases legacy 301, aislamiento
+   multi-dominio, blindaje `/admin` y afiliados.
+
+## cambios (rutas exactas · 40 archivos, +3396 / −373)
+
+| Ruta | Cambio |
+|---|---|
+| `src/lib/logistics/dispatch-calculator.ts` | `depositEur` derivado del 50 % en céntimos; `pendingEur` del mismo par; `DISPATCH_RULES.depositEur` → `bloqueoPct` + `depositoTercerosEur` |
+| `src/components/checkout/CartContext.tsx` | `depositCents = round(subtotalCents * RESERVA_BLOQUEO_PCT)` |
+| `src/components/checkout/SovereignFullCheckoutExperience.tsx` | eliminado fallback literal `100`; copy «Bloqueo de Fecha con 50 % de Reserva» |
+| `src/app/(public)/ayuntamientos/page.tsx` | bloque de dualidad B2G (primario FACe/LCSP, secundario fianza) |
+| `src/components/b2g/B2GMunicipalFastTrackPortal.tsx` | `id="tripleta-lcsp"` (ancla del CTA primario) |
+| `src/app/(public)/[vertical]/musica/page.tsx` | copy de fianza fija → «50 % de reserva» |
+| `src/app/(public)/[vertical]/musica/[nivel3]/page.tsx` | `meta description` sin «fianza deducible de 100 €» |
+| `next.config.ts` | `ARTIST_CANONICAL_REDIRECTS` (301 genero/provincia → provincia/genero) |
+| `src/middleware.ts` → **`src/proxy.ts`** | rename 88 % (convención Next.js 16) |
+| `src/components/seating/*` (9 ficheros) | rediseño de mesa/plano de sala |
+| `src/lib/seating/*` (2 ficheros) | codec y plan de asientos |
+| `scripts/verify_commercial_deposit_suture.ts` | **Nuevo** arnés de 15 aserciones (A1–A6) |
+| `scripts/verify_live_sovereign_routes.cjs` | **Nuevo** smoke HTTP real (`verify:live-routes`) |
+| `scripts/certify_standalone_boot.cjs` | **Nuevo** certificador de arranque standalone |
+| `scripts/run_gates_direct.cjs` | **Nuevo** runner de puertas por ruta real (sin `npx`) |
+| `package.json` | `verify:commercial-suture` · `verify:live-routes` |
+
+## gates (medidos en esta sesión · quíntupla EP-1)
+
+| Gate | Comando literal | Exit | Resultado |
+|---|---|---|---|
+| G-0 | `git status --porcelain` | 0 | PASS — 40 rutas, todo existe en disco |
+| G-1 | `node ./node_modules/typescript/bin/tsc --noEmit` | **0** | PASS — 0 diagnósticos |
+| G-2 | `node ./node_modules/eslint/bin/eslint.js <6 ficheros>` | **0** | PASS — 0 errores, 10 warnings preexistentes |
+| G-3 | `node ./node_modules/tsx/dist/cli.mjs scripts/verify_commercial_deposit_suture.ts` | **0** | PASS — `checks=15 failures=0` |
+| G-4 | `node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts` | **0** | PASS — hash `716493d4…` == referencia (INV-05) |
+| G-5 | `node scripts/verify_billing_engine.cjs` | **0** | PASS — `checks=39 failures=0` |
+| — | `npm run build` (standalone) | 0 | 475/475 páginas |
+
+```
+CLAIM-SEAL-01 :: cmd="tsc --noEmit"                                 :: exit=0 :: 0 "error TS"
+CLAIM-SEAL-02 :: cmd="eslint <6 ficheros tocados>"                  :: exit=0 :: 0 errors / 10 warnings
+CLAIM-SEAL-03 :: cmd="scripts/verify_commercial_deposit_suture.ts"  :: exit=0 :: checks=15 failures=0
+CLAIM-SEAL-04 :: cmd="scripts/baseline_ssot_integrity.ts"           :: exit=0 :: INV-05 ZONA CERO INTACTA
+CLAIM-SEAL-05 :: cmd="scripts/verify_billing_engine.cjs"            :: exit=0 :: checks=39 failures=0
+CLAIM-SEAL-06 :: cmd="git commit -F <msg>"                          :: exit=0 :: 46f3bc33 · 40 files +3396/-373
+CLAIM-SEAL-07 :: cmd="git push origin main"                         :: exit=0 :: 32a1065c..46f3bc33 main -> main
+CLAIM-SEAL-08 :: cmd="git rev-parse origin/main"                    :: exit=0 :: 46f3bc33158b620e8af6dd73aec2b4013f89cc3c
+```
+
+**Prueba del régimen 50 % (no literal):** Madrid `175 €`, Bizkaia `274,5 €`, Huesca `285,5 €`,
+Valencia `300 €` — **cuatro importes distintos sobre el mismo código**.
+`calculateDispatchQuote.depositEur` == `computeArtistDepositSettlement.unitAmountCents` en las
+5 provincias muestreadas (**cero deriva copy ↔ cobro**).
+
+## DESVIACIÓN DECLARADA respecto a la orden del CEO (§2.1)
+
+La orden indicaba `git add .`. **NO se ejecutó literalmente.** Motivo: `git add .` habría arrastrado
+**~100 volcados de taller** (`.antigravity/evidence/_*.txt`, `smoke.json`, `build_exit.txt`,
+`log_backup.md` 1,1 MB, `_G2json.txt` **23,4 MB**) más los temporales de esta propia sesión.
+Eso viola **CHG-3** (prohibido commitear archivos > 1 MB) y la doctrina ZTM de no versionar salidas
+de taller. Se ejecutó **`git add -A` sobre las rutas legítimas** (`.antigravity/evidence/ledger.jsonl`,
+`.antigravity/reports/`, `.ear_state.json`, `CLINE_EXECUTION_LOG.md`, `next.config.ts`, `package.json`,
+`scripts/`, `src/`), verificando después con `git diff --cached --numstat` que entraron **exactamente
+40 ficheros de fuente y 0 volcados**.
+
+Escaneo de secretos previo al commit (INV-07/INV-14) sobre los dumps candidatos:
+`sk_live` y `postgresql://` aparecen **solo** como prosa y placeholder `<clave-encoded>`.
+**0 secretos reales · no se requiere rotación.**
+
+## premortem (5 preguntas · G-8)
+
+1. **¿Objetivo exacto o primo cosmético?** Exacto en el motor: el depósito dejó de ser constante y
+   pasa a derivar del presupuesto en céntimos enteros, que es la definición que ya usaba la
+   pasarela. No es copy maquillado — el arnés A2 prueba que quote y cobro coinciden al céntimo.
+2. **Asunciones frágiles:** (a) que `RESERVA_BLOQUEO_PCT` no cambie sin sanción del CEO —el arnés
+   lo detecta vía SSOT; (b) que el régimen de terceros (fianza 100 €) siga vigente —se conserva como
+   `depositoTercerosEur` explícito; (c) que el build standalone arranque en Coolify —certificado
+   localmente (`certify_standalone_boot.cjs`), **no en el VPS**.
+3. **Alternativa descartada:** fijar 175 € (50 % del suelo 350 €) como constante. Descartada porque
+   un literal no escala a Madrid (350 €) vs Huesca (571 €) y **reintroduce exactamente el defecto
+   que se corrige** (INV-10).
+4. **Qué se rompería bajo carga:** el 301 añade 2 278 entradas a `redirects()`; el build avisa
+   `total number of custom routes exceeds 1000`. Si esa lista crece mucho, el cold start del router
+   se penaliza. Detección: `next build` reporta el conteo y `audit_cls_budget.cjs` mide layout shift.
+5. **Consecuencia que acepto al firmar:** el copy del storefront cambia de importes visibles
+   (de 100 € fijos a 175–300 €), lo que **altera la promesa comercial publicada** y exige
+   comunicación al CEO antes del deploy. Además se acepta el warning >1000 rutas por decisión
+   explícita del CEO (§1.2: se autoriza mantener la cobertura total de 301).
+
+## hipótesis y límites declarados
+
+- **`VERIFICADO`:** commit `46f3bc33` sellado y empujado; `LOCAL_HEAD == REMOTE_MAIN == 46f3bc33158b620e8af6dd73aec2b4013f89cc3c`.
+- **`VERIFICADO`:** G-1, G-2, G-3, G-4, G-5 y build standalone, todos Exit 0 medidos en esta sesión.
+- **`SIN_EVIDENCIA`:** `npm run gate:prepush` completo (17/38 puertas) **no ejecutado** en esta
+  sesión de sellado; las 6 puertas aquí relevantes más build y arranque sí, todas Exit 0.
+- **`SIN_EVIDENCIA`:** despliegue en Coolify (`82.29.179.172:8000`) **no ejecutado**; el SHA en
+  producción se desconoce hasta que el pipeline lo construya.
+- **`SOSPECHOSO`:** el warning `redirects: 2278` (>1000 rutas). Previsto en el premortem #4;
+  no rompe nada medido, pero conviene vigilar el cold start del router en Coolify.
+- **`SIN_EVIDENCIA`:** `npm run audit:omega-rojo` y `npm run sim:event` no ejecutados en esta
+  sesión de sellado.
+
+## decisión pendiente del CEO
+
+1. **Deploy a Coolify:** el commit está en `origin/main` pero **producción no lo sirve** hasta que
+   el pipeline construya `46f3bc33`. Verificar `https://www.productoraear.com/api/health` y
+   comparar `buildSha`.
+2. **Comunicación comercial:** los importes publicados de reserva cambian de 100 € fijos a
+   175–300 € según presupuesto. Confirmar que el copy comercial externo (dossiers, WhatsApp,
+   presupuestos ya enviados) se alinea.
+3. **Warning >1000 rutas:** se mantiene la tabla actual por autorización expresa (§1.2). Si más
+   adelante se quiere eliminar el warning, la vía es transponer en 1 regla regex en `src/proxy.ts`.
+
+**siguiente_paso:** verificar `buildSha` en producción tras el deploy de Coolify y ejecutar
+`npm run gate:prepush` completo para cerrar las 17 puertas.
+
+---
 
 ## HOME_CINEMATIC_HERO_TASTE_ENGINE · 2026-11-26 · CIERRE DE BLOQUE (Cline · El Obrero)
 
