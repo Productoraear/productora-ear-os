@@ -1,0 +1,174 @@
+{
+  "name": "WF-02 · Stripe 50% Settlement → Facturación EAR-2027 + Split 80/10/10 (S-Class)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wf02-payment-dispatched",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wf02-webhook-stripe",
+      "name": "Stripe checkout.session.completed",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "ear-wf02-payment-dispatched-v1",
+      "notes": "Sólo se procesa si la sesión está pagada y su firma Stripe fue validada antes de entrar aquí."
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · WF-02 · Liquidación Stripe · CÉNTIMOS ENTEROS, CERO floats.\n// SSOT espejo declarado (src/lib/constants/ear-os-ssot.ts). Si cambia el SSOT,\n// este bloque y src/lib/automation/n8n-workflow-contracts.ts se actualizan juntos.\nconst SSOT = { depositoCents: 10000, sueloSolistaCents: 35000, pacienteCero: 'edwin-agudelo', fianzaPacienteCeroPct: 50, serie: 'EAR-2027-', artista: 0.8, earOs: 0.1 };\nconst body = $input.first().json.body ?? $input.first().json;\nconst session = body.data?.object ?? body.session ?? {};\nconst eventoId = String(body.id ?? '');\nconst sessionId = String(session.id ?? '');\nif (!sessionId || !eventoId.startsWith('evt_')) return [{ json: { ok: false, motivo: 'EVENTO_STRIPE_NO_RECONOCIDO' } }];\nif (String(session.payment_status ?? '') !== 'paid') return [{ json: { ok: false, motivo: 'SESION_NO_PAGADA' } }];\nconst meta = session.metadata ?? {};\nconst artistSlug = String(meta.artistSlug ?? meta.artist_slug ?? '').trim().toLowerCase();\nif (!artistSlug) return [{ json: { ok: false, motivo: 'METADATA_ARTIST_SLUG_AUSENTE' } }];\nconst totalCents = Number(session.amount_total);\nif (!Number.isInteger(totalCents) || totalCents <= 0) return [{ json: { ok: false, motivo: 'AMOUNT_TOTAL_NO_ENTERO' } }];\nconst esPacienteCero = artistSlug === SSOT.pacienteCero;\nif (esPacienteCero && totalCents < SSOT.sueloSolistaCents) return [{ json: { ok: false, motivo: 'SUELO_SOLISTA_VULNERADO', totalCents, sueloCents: SSOT.sueloSolistaCents } }];\nconst depositPct = esPacienteCero ? SSOT.fianzaPacienteCeroPct : 100;\nconst depositCents = esPacienteCero ? SSOT.depositoCents : totalCents;\nconst artistaCents = Math.round(totalCents * SSOT.artista);\nconst earOsCents = Math.round(totalCents * SSOT.earOs);\nconst vimumeCents = totalCents - artistaCents - earOsCents;\nconst vatRatePct = Number(meta.vatRatePct ?? 21) === 10 ? 10 : 21;\nconst invoiceNumber = SSOT.serie + String(meta.invoiceSeq ?? '0001').padStart(4, '0');\nconst cliente = session.customer_details ?? {};\nreturn [{\n  json: {\n    ok: true,\n    ficha: 'Sesion ' + sessionId + ' · ' + artistSlug + ' · fianza ' + (depositCents / 100).toFixed(2) + ' EUR',\n    payload: {\n      workflowId: 'WF-02',\n      executionId: $execution.id,\n      emittedAt: $now.toISO(),\n      stripeSessionId: sessionId,\n      stripeEventId: eventoId,\n      artistSlug: artistSlug,\n      totalCents: totalCents,\n      depositCents: depositCents,\n      depositPct: depositPct,\n      currency: 'EUR',\n      split: { artistaCents: artistaCents, earOsCents: earOsCents, vimumeCents: vimumeCents },\n      invoiceNumber: invoiceNumber,\n      vatRatePct: vatRatePct,\n      clientName: String(meta.clientName ?? cliente.name ?? 'Cliente').slice(0, 160),\n      clientEmail: String(meta.clientEmail ?? cliente.email ?? session.customer_email ?? '').toLowerCase(),\n      eventDate: String(meta.eventDate ?? '').slice(0, 10),\n      repertoireTrackCount: Number(meta.repertoireTrackCount ?? 35),\n      contractSha256: String(meta.contractSha256 ?? '')\n    }\n  }\n}];"
+      },
+      "id": "wf02-liquidar",
+      "name": "Desglosar split 80/10/10 (céntimos)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "wf02-cond-ok",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true" }
+            }
+          ]
+        }
+      },
+      "id": "wf02-if-valido",
+      "name": "¿Liquidación conforme?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [520, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · FIRMA HMAC-SHA256 (contrato compartido con src/lib/security/n8nHmacBridge.ts)\n// firma = HMAC_SHA256(secreto, timestamp + '.' + cuerpoJSON)\nconst crypto = require('crypto');\nconst secret = $env.N8N_DISPATCH_SECRET;\nif (!secret || String(secret).length < 16) {\n  throw new Error('N8N_DISPATCH_SECRET ausente: WF-02 no firma y se detiene antes de facturar.');\n}\nconst timestamp = String(Math.floor(Date.now() / 1000));\nconst cuerpo = JSON.stringify($json.payload);\nconst hmacSignature = crypto.createHmac('sha256', String(secret)).update(timestamp + '.' + cuerpo, 'utf8').digest('hex');\nreturn [{ json: { hmacTimestamp: timestamp, hmacSignature } }];"
+      },
+      "id": "wf02-firmar",
+      "name": "Firmar sobre (HMAC-SHA256)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [760, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n/workflow-intake' }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-ear-signature", "value": "={{ $json.hmacSignature }}" },
+            { "name": "x-ear-timestamp", "value": "={{ $json.hmacTimestamp }}" },
+            { "name": "x-ear-workflow-id", "value": "WF-02" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf02-intake",
+      "name": "Intake firmado → EAR OS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TELEGRAM_SEND_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: $env.TELEGRAM_CHAT_ID, text: 'WF-02 · LIQUIDACION CONFORME\\n' + $('Desglosar split 80/10/10 (céntimos)').first().json.ficha + '\\nFactura ' + $('Desglosar split 80/10/10 (céntimos)').first().json.payload.invoiceNumber + ' · IVA ' + $('Desglosar split 80/10/10 (céntimos)').first().json.payload.vatRatePct + '%\\nArtista ' + ($('Desglosar split 80/10/10 (céntimos)').first().json.payload.split.artistaCents / 100).toFixed(2) + ' · EAR OS ' + ($('Desglosar split 80/10/10 (céntimos)').first().json.payload.split.earOsCents / 100).toFixed(2) + ' · VIMUME ' + ($('Desglosar split 80/10/10 (céntimos)').first().json.payload.split.vimumeCents / 100).toFixed(2), disable_web_page_preview: true }) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf02-aviso-ceo",
+      "name": "Avisar CEO (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, -380],
+      "notes": "Token y chat se resuelven por entorno. El nodo no contiene credenciales."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n-dispatch' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'STRIPE_PRICE_LOCK_CONFIRMED', payload: { reason: 'WF02_LIQUIDACION_RECHAZADA', motivo: $json.motivo, stripeSessionId: $json.stripeSessionId ?? null } }) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf02-alerta-rechazo",
+      "name": "Alertar liquidación rechazada",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 240],
+      "notes": "Una liquidación que no cuadra al céntimo NUNCA se factura: escala a HITL."
+    },
+    {
+      "parameters": {
+        "content": "## WF-02 · STRIPE 50% SETTLEMENT\n\n**Promesa:** el dinero que entra por Stripe se reparte al céntimo y se factura con número correlativo.\n\n**Cadena:** webhook Stripe → desglose en **céntimos enteros** → sobre HMAC → `/api/webhooks/n8n/workflow-intake` → aviso al CEO.\n\n**Reglas duras:**\n- `edwin-agudelo` ⇒ fianza **50 %** y depósito **100,00 €**.\n- Split **80 / 10 / 10** que suma **exactamente** el total.\n- Factura `EAR-2027-XXXX` con IVA **21 %** o **10 %** cultural.\n- Cualquier desviación de un céntimo ⇒ no se factura, se escala.",
+        "color": 5,
+        "width": 420,
+        "height": 380
+      },
+      "id": "wf02-nota-que-hace",
+      "name": "Nota: qué hace",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-480, -440]
+    },
+    {
+      "parameters": {
+        "content": "### Variables de entorno obligatorias (n8n)\n\n| Variable | Uso |\n|---|---|\n| `EAR_OS_API_URL` | Base de la API. **Nunca** localhost en producción. |\n| `N8N_DISPATCH_SECRET` | Secreto HMAC-SHA256 compartido. |\n| `TELEGRAM_SEND_URL` | `https://api.telegram.org/bot<TOKEN>/sendMessage`. |\n| `TELEGRAM_CHAT_ID` | Chat del CEO. |\n\n### Metadata Stripe obligatoria\n\nLa sesión debe llevar: `artistSlug`, `clientName`, `clientEmail`, `eventDate`, `contractSha256`, `invoiceSeq`, `vatRatePct`.",
+        "color": 4,
+        "width": 420,
+        "height": 380
+      },
+      "id": "wf02-nota-config",
+      "name": "Nota: configuración",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-480, -40]
+    }
+  ],
+  "connections": {
+    "Stripe checkout.session.completed": {
+      "main": [[{ "node": "Desglosar split 80/10/10 (céntimos)", "type": "main", "index": 0 }]]
+    },
+    "Desglosar split 80/10/10 (céntimos)": {
+      "main": [[{ "node": "¿Liquidación conforme?", "type": "main", "index": 0 }]]
+    },
+    "¿Liquidación conforme?": {
+      "main": [
+        [{ "node": "Firmar sobre (HMAC-SHA256)", "type": "main", "index": 0 }],
+        [{ "node": "Alertar liquidación rechazada", "type": "main", "index": 0 }]
+      ]
+    },
+    "Firmar sobre (HMAC-SHA256)": {
+      "main": [[{ "node": "Intake firmado → EAR OS", "type": "main", "index": 0 }]]
+    },
+    "Intake firmado → EAR OS": {
+      "main": [[{ "node": "Avisar CEO (Telegram)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "earOs": {
+      "workflowId": "WF-02",
+      "purpose": "Liquidación Stripe con fianza 50 % del Paciente Cero, split 80/10/10 en céntimos y numeración EAR-2027.",
+      "envRequired": ["EAR_OS_API_URL", "N8N_DISPATCH_SECRET", "TELEGRAM_SEND_URL", "TELEGRAM_CHAT_ID"],
+      "intakePath": "/api/webhooks/n8n/workflow-intake"
+    }
+  }
+}

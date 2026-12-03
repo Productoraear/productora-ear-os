@@ -1,0 +1,177 @@
+{
+  "name": "WF-04 · Centinela Price-Lock 72 h (purga y desbloqueo) (S-Class)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 1, "triggerAtMinute": 5 }] }
+      },
+      "id": "wf04-cron",
+      "name": "Cron horario (:05)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "notes": "Barrido horario. La fuente de verdad es PostgreSQL: n8n pide candidatos, no los inventa."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/admin/orders' }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "status", "value": "PENDING_PRICE_LOCK" },
+            { "name": "olderThanHours", "value": "72" }
+          ]
+        },
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf04-buscar",
+      "name": "Órdenes PENDING_PRICE_LOCK > 72 h",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "notes": "End point resuelto por entorno. Si la API no responde, el cron reintenta en la siguiente hora."
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · WF-04 · Centinela de expiración (72 h) · CERO liberaciones antes de tiempo.\n// Una orden sólo se libera si la API confirma que supera 72 horas.\nconst respuesta = $input.first().json;\nconst ordenes = Array.isArray(respuesta.orders) ? respuesta.orders : (Array.isArray(respuesta) ? respuesta : []);\nconst UMBRAL_HORAS = 72;\nconst ahora = Date.now();\nconst candidatas = [];\nfor (const orden of ordenes) {\n  const creada = Date.parse(String(orden.createdAt ?? ''));\n  if (!Number.isFinite(creada)) continue;\n  const ageHours = Math.round(((ahora - creada) / 3600000) * 100) / 100;\n  if (ageHours < UMBRAL_HORAS) continue;\n  candidatas.push({\n    orderId: String(orden.id ?? ''),\n    eventDate: String(orden.eventDate ?? '').slice(0, 10),\n    artistSlug: String(orden.artistSlug ?? orden.artist_slug ?? 'edwin-agudelo'),\n    ageHours: ageHours,\n    clientPhone: orden.clientPhone ? String(orden.clientPhone) : undefined,\n    clientEmail: orden.clientEmail ? String(orden.clientEmail).toLowerCase() : undefined\n  });\n}\nif (candidatas.length === 0) return [{ json: { vacio: true, emitidas: 0 } }];\nreturn candidatas.map((c) => ({ json: { vacio: false, ...c } }));"
+      },
+      "id": "wf04-filtrar",
+      "name": "Calcular antigüedad exacta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "wf04-cond-hay",
+              "leftValue": "={{ $json.vacio }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "false" }
+            }
+          ]
+        }
+      },
+      "id": "wf04-if-hay",
+      "name": "¿Hay órdenes expiradas?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · FIRMA HMAC-SHA256 (contrato compartido con src/lib/security/n8nHmacBridge.ts)\nconst crypto = require('crypto');\nconst secret = $env.N8N_DISPATCH_SECRET;\nif (!secret || String(secret).length < 16) {\n  throw new Error('N8N_DISPATCH_SECRET ausente: WF-04 no firma y no libera agenda.');\n}\nconst timestamp = String(Math.floor(Date.now() / 1000));\nconst payload = {\n  workflowId: 'WF-04',\n  executionId: $execution.id,\n  emittedAt: $now.toISO(),\n  orderId: $json.orderId,\n  previousState: 'PENDING_PRICE_LOCK',\n  nextState: 'EXPIRED_RELEASED',\n  eventDate: $json.eventDate,\n  artistSlug: $json.artistSlug,\n  ageHours: $json.ageHours,\n  releasedCalendarBlock: true,\n  notifyClient: true\n};\nif ($json.clientPhone) payload.clientPhone = $json.clientPhone;\nif ($json.clientEmail) payload.clientEmail = $json.clientEmail;\nconst cuerpo = JSON.stringify(payload);\nconst hmacSignature = crypto.createHmac('sha256', String(secret)).update(timestamp + '.' + cuerpo, 'utf8').digest('hex');\nreturn [{ json: { hmacTimestamp: timestamp, hmacSignature, payload: payload } }];"
+      },
+      "id": "wf04-firmar",
+      "name": "Firmar sobre (HMAC-SHA256)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n/workflow-intake' }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-ear-signature", "value": "={{ $json.hmacSignature }}" },
+            { "name": "x-ear-timestamp", "value": "={{ $json.hmacTimestamp }}" },
+            { "name": "x-ear-workflow-id", "value": "WF-04" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf04-intake",
+      "name": "Intake firmado → EAR OS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n-dispatch' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'WHATSAPP_CENTRALITA_ALERT', payload: { reason: 'WF04_PRICE_LOCK_EXPIRED', orderId: $json.payload.orderId, eventDate: $json.payload.eventDate, ageHours: $json.payload.ageHours } }) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf04-avisar",
+      "name": "Avisar liberación de agenda",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1440, -160],
+      "notes": "Aviso a la Centralita: agenda liberada y cliente notificado."
+    },
+    {
+      "parameters": {
+        "content": "## WF-04 · CENTINELA PRICE-LOCK 72 h\n\n**Promesa:** ninguna fecha se queda retenida de forma ficticia. A las 72 h se libera y se avisa.\n\n**Cadena:** cron horario → consulta de órdenes `PENDING_PRICE_LOCK` → cálculo de antigüedad exacta → sobre HMAC → intake → aviso de liberación.\n\n**Reglas duras:**\n- **Ninguna** orden se libera antes de **72 h** (guarda doble: aquí y en EAR OS).\n- La antigüedad se calcula desde `createdAt` real de PostgreSQL.\n- `releasedCalendarBlock: true` ⇒ la fecha vuelve al calendario disponible.",
+        "color": 5,
+        "width": 440,
+        "height": 360
+      },
+      "id": "wf04-nota-que-hace",
+      "name": "Nota: qué hace",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-500, -420]
+    },
+    {
+      "parameters": {
+        "content": "### Variables de entorno obligatorias (n8n)\n\n| Variable | Uso |\n|---|---|\n| `EAR_OS_API_URL` | Base de la API. **Nunca** localhost en producción. |\n| `N8N_DISPATCH_SECRET` | Secreto HMAC-SHA256 compartido. |\n\n### Zona horaria\n\nAjusta **Settings → Timezone** a `Europe/Madrid`. El cálculo de 72 h es absoluto (epoch), pero el aviso al cliente debe salir en hora local.",
+        "color": 4,
+        "width": 440,
+        "height": 320
+      },
+      "id": "wf04-nota-config",
+      "name": "Nota: configuración",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-500, -20]
+    }
+  ],
+  "connections": {
+    "Cron horario (:05)": {
+      "main": [[{ "node": "Órdenes PENDING_PRICE_LOCK > 72 h", "type": "main", "index": 0 }]]
+    },
+    "Órdenes PENDING_PRICE_LOCK > 72 h": {
+      "main": [[{ "node": "Calcular antigüedad exacta", "type": "main", "index": 0 }]]
+    },
+    "Calcular antigüedad exacta": {
+      "main": [[{ "node": "¿Hay órdenes expiradas?", "type": "main", "index": 0 }]]
+    },
+    "¿Hay órdenes expiradas?": {
+      "main": [
+        [{ "node": "Firmar sobre (HMAC-SHA256)", "type": "main", "index": 0 }],
+        []
+      ]
+    },
+    "Firmar sobre (HMAC-SHA256)": {
+      "main": [[{ "node": "Intake firmado → EAR OS", "type": "main", "index": 0 }]]
+    },
+    "Intake firmado → EAR OS": {
+      "main": [[{ "node": "Avisar liberación de agenda", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Madrid" },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "earOs": {
+      "workflowId": "WF-04",
+      "purpose": "Purga horaria de órdenes Price-Lock con más de 72 h y liberación de la fecha retenida.",
+      "envRequired": ["EAR_OS_API_URL", "N8N_DISPATCH_SECRET"],
+      "intakePath": "/api/webhooks/n8n/workflow-intake"
+    }
+  }
+}

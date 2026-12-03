@@ -1,0 +1,193 @@
+{
+  "name": "WF-03 · Expedientes B2G Art. 118 LCSP + DIR3/FACe (S-Class)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wf03-b2g-dossier",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wf03-webhook",
+      "name": "Clic: Tramitar Pliego Menor Art. 118",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "ear-wf03-b2g-dossier-v1",
+      "notes": "Disparado por el botón municipal. El techo lo impone el SSOT, no el formulario."
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · WF-03 · Expediente B2G Art. 118 LCSP · CÉNTIMOS ENTEROS.\n// Techo preventivo del SSOT: 14.250,00 EUR = 1425000 céntimos. Techo legal: 1500000.\n// Si el presupuesto lo supera se BLOQUEA. Jamás recorte silencioso.\nconst TECHO_PREVENTIVO_CENTS = 1425000;\nconst body = $input.first().json.body ?? $input.first().json;\nconst euros = Number(body.presupuestoMax ?? body.budgetEur);\nif (!Number.isFinite(euros) || euros <= 0) return [{ json: { ok: false, motivo: 'PRESUPUESTO_NO_INFORMADO' } }];\nconst budgetCents = Math.round(euros * 100);\nif (budgetCents > TECHO_PREVENTIVO_CENTS) {\n  return [{ json: { ok: false, motivo: 'PRESUPUESTO_EXCEDE_MAXIMO_LEGAL', budgetCents: budgetCents, techoCents: TECHO_PREVENTIVO_CENTS } }];\n}\nconst dir3Raw = body.dir3 ?? null;\nconst dir3 = dir3Raw && dir3Raw.oficinaContable && dir3Raw.organoGestor && dir3Raw.unidadTramitadora\n  ? { oficinaContable: String(dir3Raw.oficinaContable), organoGestor: String(dir3Raw.organoGestor), unidadTramitadora: String(dir3Raw.unidadTramitadora) }\n  : null;\nconst crypto = require('crypto');\nconst sha256 = (valor) => (valor ? crypto.createHash('sha256').update(String(valor), 'utf8').digest('hex') : null);\nconst ods = Array.isArray(body.odsAligned) ? body.odsAligned.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 17) : [3, 8, 11];\nreturn [{\n  json: {\n    ok: true,\n    ficha: 'Expediente ' + String(body.dossierId ?? 'B2G') + ' · ' + (budgetCents / 100).toFixed(2) + ' EUR · DIR3 ' + (dir3 ? 'OK' : 'PENDIENTE'),\n    payload: {\n      workflowId: 'WF-03',\n      executionId: $execution.id,\n      emittedAt: $now.toISO(),\n      dossierId: String(body.dossierId ?? ('EXP-B2G-' + $now.toFormat('yyyyMMdd-HHmmss'))),\n      state: dir3 === null ? 'DIR3_MISSING' : 'READY_TO_FILE',\n      municipalBody: String(body.municipio ?? 'Ayuntamiento').slice(0, 200),\n      cif: String(body.cif ?? '').toUpperCase(),\n      budgetCents: budgetCents,\n      cpvCode: String(body.cpv ?? '92300000-4'),\n      objectDescription: String(body.objeto ?? 'Circuito municipal de actuaciones musicales').slice(0, 400),\n      dir3: dir3,\n      memoriaJustificativaSha256: sha256(body.memoriaJustificativa),\n      exclusividadSha256: sha256(body.certificadoExclusividad),\n      odsAligned: ods\n    }\n  }\n}];"
+      },
+      "id": "wf03-preparar",
+      "name": "Validar techo 14.250 € + DIR3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "wf03-cond-ok",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true" }
+            }
+          ]
+        }
+      },
+      "id": "wf03-if-valido",
+      "name": "¿Bajo techo preventivo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [540, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · FIRMA HMAC-SHA256 (contrato compartido con src/lib/security/n8nHmacBridge.ts)\nconst crypto = require('crypto');\nconst secret = $env.N8N_DISPATCH_SECRET;\nif (!secret || String(secret).length < 16) {\n  throw new Error('N8N_DISPATCH_SECRET ausente: WF-03 no firma y no emite expediente.');\n}\nconst timestamp = String(Math.floor(Date.now() / 1000));\nconst cuerpo = JSON.stringify($json.payload);\nconst hmacSignature = crypto.createHmac('sha256', String(secret)).update(timestamp + '.' + cuerpo, 'utf8').digest('hex');\nreturn [{ json: { hmacTimestamp: timestamp, hmacSignature } }];"
+      },
+      "id": "wf03-firmar",
+      "name": "Firmar sobre (HMAC-SHA256)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n/workflow-intake' }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-ear-signature", "value": "={{ $json.hmacSignature }}" },
+            { "name": "x-ear-timestamp", "value": "={{ $json.hmacTimestamp }}" },
+            { "name": "x-ear-workflow-id", "value": "WF-03" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf03-intake",
+      "name": "Intake firmado → EAR OS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/b2g/dossier-generate' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ municipio: $json.payload.municipalBody, presupuestoMax: $json.payload.budgetCents / 100, cpv: $json.payload.cpvCode, objeto: $json.payload.objectDescription, codigoDIR3: $json.payload.dir3 ? $json.payload.dir3.oficinaContable : null }) }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "wf03-dossier",
+      "name": "Memoria + Certificado (motor LCSP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1260, -160],
+      "notes": "Reutiliza el motor LCSP ya existente en EAR OS: cero lógica duplicada en n8n."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/b2g/facturae' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ entidad: $('Validar techo 14.250 € + DIR3').first().json.payload.municipalBody, cif: $('Validar techo 14.250 € + DIR3').first().json.payload.cif, dir3: $('Validar techo 14.250 € + DIR3').first().json.payload.dir3, items: [{ id: 'srv-b2g-wf03', name: $('Validar techo 14.250 € + DIR3').first().json.payload.objectDescription, unitPrice: $('Validar techo 14.250 € + DIR3').first().json.payload.budgetCents / 100, quantity: 1, category: 'CULTURA_FESTEJOS', description: $('Validar techo 14.250 € + DIR3').first().json.payload.cpvCode }] }) }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "wf03-facturae",
+      "name": "XML Facturae + DIR3 (FACe)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1500, -160],
+      "notes": "Facturae v3.2.2 con validación del trío DIR3 ya implementada en el backend."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n-dispatch' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'WHATSAPP_CENTRALITA_ALERT', payload: { reason: 'WF03_TECHO_LCSP_EXCEDIDO', motivo: $json.motivo, budgetCents: $json.budgetCents ?? null, techoCents: $json.techoCents ?? null } }) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf03-alerta-techo",
+      "name": "Alertar techo LCSP excedido",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 240],
+      "notes": "El techo del SSOT no se negocia en n8n: se bloquea y se alerta."
+    },
+    {
+      "parameters": {
+        "content": "## WF-03 · EXPEDIENTES B2G ART. 118 LCSP\n\n**Promesa:** un ayuntamiento que pulsa el botón obtiene un expediente trazable con memoria, certificado de exclusividad y Facturae, **siempre** por debajo del techo.\n\n**Cadena:** webhook → guarda de techo → sobre HMAC → intake → motor LCSP (`/api/b2g/dossier-generate`) → Facturae + DIR3 (`/api/b2g/facturae`).\n\n**Reglas duras:**\n- Techo preventivo **14.250,00 €**; techo legal **15.000,00 €** (Art. 118 LCSP).\n- Sin trío DIR3 ⇒ estado `DIR3_MISSING` (no se presenta en FACe).\n- Superar el techo ⇒ `PRESUPUESTO_EXCEDE_MAXIMO_LEGAL` y bloqueo.",
+        "color": 5,
+        "width": 440,
+        "height": 380
+      },
+      "id": "wf03-nota-que-hace",
+      "name": "Nota: qué hace",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-500, -440]
+    },
+    {
+      "parameters": {
+        "content": "### Variables de entorno obligatorias (n8n)\n\n| Variable | Uso |\n|---|---|\n| `EAR_OS_API_URL` | Base de la API. **Nunca** localhost en producción. |\n| `N8N_DISPATCH_SECRET` | Secreto HMAC-SHA256 compartido. |\n\n### Payload de entrada\n\n`{ \"municipio\": \"Ayuntamiento de Toledo\", \"cif\": \"P4516800E\", \"presupuestoMax\": 12500, \"cpv\": \"92300000-4\", \"objeto\": \"...\", \"dir3\": { \"oficinaContable\": \"L01451688\", \"organoGestor\": \"L01451688\", \"unidadTramitadora\": \"L01451688\" } }`",
+        "color": 4,
+        "width": 440,
+        "height": 400
+      },
+      "id": "wf03-nota-config",
+      "name": "Nota: configuración",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-500, -20]
+    }
+  ],
+  "connections": {
+    "Clic: Tramitar Pliego Menor Art. 118": {
+      "main": [[{ "node": "Validar techo 14.250 € + DIR3", "type": "main", "index": 0 }]]
+    },
+    "Validar techo 14.250 € + DIR3": {
+      "main": [[{ "node": "¿Bajo techo preventivo?", "type": "main", "index": 0 }]]
+    },
+    "¿Bajo techo preventivo?": {
+      "main": [
+        [{ "node": "Firmar sobre (HMAC-SHA256)", "type": "main", "index": 0 }],
+        [{ "node": "Alertar techo LCSP excedido", "type": "main", "index": 0 }]
+      ]
+    },
+    "Firmar sobre (HMAC-SHA256)": {
+      "main": [[{ "node": "Intake firmado → EAR OS", "type": "main", "index": 0 }]]
+    },
+    "Intake firmado → EAR OS": {
+      "main": [[{ "node": "Memoria + Certificado (motor LCSP)", "type": "main", "index": 0 }]]
+    },
+    "Memoria + Certificado (motor LCSP)": {
+      "main": [[{ "node": "XML Facturae + DIR3 (FACe)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "earOs": {
+      "workflowId": "WF-03",
+      "purpose": "Expedientes B2G Art. 118 LCSP con guarda de techo, memoria justificativa y Facturae con DIR3.",
+      "envRequired": ["EAR_OS_API_URL", "N8N_DISPATCH_SECRET"],
+      "intakePath": "/api/webhooks/n8n/workflow-intake"
+    }
+  }
+}

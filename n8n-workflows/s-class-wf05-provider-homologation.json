@@ -1,0 +1,155 @@
+{
+  "name": "WF-05 · Homologación de Proveedores (peaje 100 € + radios) (S-Class)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wf05-provider-homologation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wf05-webhook",
+      "name": "Solicitud de alta en el directorio",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "ear-wf05-provider-homologation-v1",
+      "notes": "Alta de terceros. No toca NUNCA los parámetros sagrados de Edwin Agudelo."
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · WF-05 · Homologación de proveedor · CÉNTIMOS ENTEROS.\n// Exige CIF/NIF válido, peaje de 100,00 EUR (10000 céntimos) y radio declarado.\nconst PEAJE_CENTS = 10000;\nconst RADIO_MAX_KM = 1000;\nconst WATTS_MAX_PAX = 75;\nconst body = $input.first().json.body ?? $input.first().json;\nconst cif = String(body.cif ?? '').trim().toUpperCase();\nconst cifValido = /^[A-Z]\\d{7}[0-9A-J]$/.test(cif);\nconst peajeEuros = Number(body.peajeEuros ?? 0);\nconst peajePaidCents = Number.isInteger(Number(body.peajePaidCents)) ? Number(body.peajePaidCents) : Math.round(peajeEuros * 100);\nconst radiusKm = Number(body.coverageRadiusKm);\nconst watts = body.acousticWattsPerPax === undefined ? undefined : Number(body.acousticWattsPerPax);\nconst peajeOk = peajePaidCents === PEAJE_CENTS;\nconst radioOk = Number.isInteger(radiusKm) && radiusKm >= 1 && radiusKm <= RADIO_MAX_KM;\nconst wattsOk = watts === undefined || (Number.isFinite(watts) && watts > 0 && watts <= WATTS_MAX_PAX);\nif (!cifValido) return [{ json: { ok: false, motivo: 'CIF_INVALIDO' } }];\nif (!peajeOk) return [{ json: { ok: false, motivo: 'PEAJE_HOMOLOGACION_IMPAGADO', esperadoCents: PEAJE_CENTS, recibidoCents: peajePaidCents } }];\nif (!radioOk) return [{ json: { ok: false, motivo: 'RADIO_COBERTURA_INVALIDO' } }];\nif (!wattsOk) return [{ json: { ok: false, motivo: 'RIDER_ACUSTICO_FUERA_DE_LIMITE', limiteWattsPax: WATTS_MAX_PAX } }];\nconst payload = {\n  workflowId: 'WF-05',\n  executionId: $execution.id,\n  emittedAt: $now.toISO(),\n  providerId: String(body.providerId ?? '').trim(),\n  state: 'HOMOLOGATED',\n  legalName: String(body.legalName ?? '').trim().slice(0, 200),\n  cif: cif,\n  peajePaidCents: peajePaidCents,\n  peajeStripeSessionId: body.peajeStripeSessionId ? String(body.peajeStripeSessionId) : null,\n  category: String(body.category ?? 'sin_categoria').trim().slice(0, 80),\n  baseMunicipality: String(body.baseMunicipality ?? 'sin_municipio').trim().slice(0, 120),\n  coverageRadiusKm: radiusKm\n};\nif (watts !== undefined) payload.acousticWattsPerPax = watts;\nreturn [{ json: { ok: true, ficha: 'Proveedor ' + payload.legalName + ' (' + cif + ') · ' + payload.category + ' · radio ' + radiusKm + ' km · peaje 100 EUR OK', payload: payload } }];"
+      },
+      "id": "wf05-validar",
+      "name": "Validar CIF + peaje 100 € + radio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "wf05-cond-ok",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true" }
+            }
+          ]
+        }
+      },
+      "id": "wf05-if-valido",
+      "name": "¿Homologable?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [540, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · FIRMA HMAC-SHA256 (contrato compartido con src/lib/security/n8nHmacBridge.ts)\nconst crypto = require('crypto');\nconst secret = $env.N8N_DISPATCH_SECRET;\nif (!secret || String(secret).length < 16) {\n  throw new Error('N8N_DISPATCH_SECRET ausente: WF-05 no firma y no homologa.');\n}\nconst timestamp = String(Math.floor(Date.now() / 1000));\nconst cuerpo = JSON.stringify($json.payload);\nconst hmacSignature = crypto.createHmac('sha256', String(secret)).update(timestamp + '.' + cuerpo, 'utf8').digest('hex');\nreturn [{ json: { hmacTimestamp: timestamp, hmacSignature } }];"
+      },
+      "id": "wf05-firmar",
+      "name": "Firmar sobre (HMAC-SHA256)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n/workflow-intake' }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-ear-signature", "value": "={{ $json.hmacSignature }}" },
+            { "name": "x-ear-timestamp", "value": "={{ $json.hmacTimestamp }}" },
+            { "name": "x-ear-workflow-id", "value": "WF-05" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf05-intake",
+      "name": "Intake firmado → EAR OS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, -160]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n-dispatch' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'WHATSAPP_CENTRALITA_ALERT', payload: { reason: 'WF05_HOMOLOGACION_RECHAZADA', motivo: $json.motivo, esperadoCents: $json.esperadoCents ?? null, recibidoCents: $json.recibidoCents ?? null } }) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf05-alerta-rechazo",
+      "name": "Alertar homologación rechazada",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 240],
+      "notes": "Un proveedor sin CIF válido o sin peaje NUNCA entra al directorio de pago."
+    },
+    {
+      "parameters": {
+        "content": "## WF-05 · HOMOLOGACIÓN DE PROVEEDORES\n\n**Promesa:** sólo entra al directorio quien acredita CIF/NIF, paga el peaje de **100,00 €** y declara radio logístico real.\n\n**Cadena:** webhook → validación CIF + peaje + radio + rider → sobre HMAC → intake.\n\n**Reglas duras:**\n- CIF/NIF con dígito de control obligatorio.\n- Peaje exacto **10.000 céntimos** (100,00 €). Ni 99 € ni 101 €.\n- Rider acústico ≤ **75 W/pax** (Ley 37/2003).\n- **Jamás** hereda la tarifa 350 €/550 € de Edwin Agudelo: su tarifa es suya y sólo suya.",
+        "color": 5,
+        "width": 440,
+        "height": 380
+      },
+      "id": "wf05-nota-que-hace",
+      "name": "Nota: qué hace",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-500, -440]
+    },
+    {
+      "parameters": {
+        "content": "### Variables de entorno obligatorias (n8n)\n\n| Variable | Uso |\n|---|---|\n| `EAR_OS_API_URL` | Base de la API. **Nunca** localhost en producción. |\n| `N8N_DISPATCH_SECRET` | Secreto HMAC-SHA256 compartido. |\n\n### Payload de entrada\n\n`{ \"providerId\": \"prov-1\", \"legalName\": \"Bodegas Ejemplo SL\", \"cif\": \"B12345678\", \"peajeEuros\": 100, \"category\": \"catering\", \"baseMunicipality\": \"Méntrida\", \"coverageRadiusKm\": 120, \"acousticWattsPerPax\": 12 }`",
+        "color": 4,
+        "width": 440,
+        "height": 340
+      },
+      "id": "wf05-nota-config",
+      "name": "Nota: configuración",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-500, -20]
+    }
+  ],
+  "connections": {
+    "Solicitud de alta en el directorio": {
+      "main": [[{ "node": "Validar CIF + peaje 100 € + radio", "type": "main", "index": 0 }]]
+    },
+    "Validar CIF + peaje 100 € + radio": {
+      "main": [[{ "node": "¿Homologable?", "type": "main", "index": 0 }]]
+    },
+    "¿Homologable?": {
+      "main": [
+        [{ "node": "Firmar sobre (HMAC-SHA256)", "type": "main", "index": 0 }],
+        [{ "node": "Alertar homologación rechazada", "type": "main", "index": 0 }]
+      ]
+    },
+    "Firmar sobre (HMAC-SHA256)": {
+      "main": [[{ "node": "Intake firmado → EAR OS", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "earOs": {
+      "workflowId": "WF-05",
+      "purpose": "Homologación de proveedores con CIF validado, peaje de 100 EUR y radio de cobertura declarado.",
+      "envRequired": ["EAR_OS_API_URL", "N8N_DISPATCH_SECRET"],
+      "intakePath": "/api/webhooks/n8n/workflow-intake"
+    }
+  }
+}

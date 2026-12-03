@@ -8899,6 +8899,76 @@ Escaneo de secretos previo al commit (INV-07/INV-14) sobre los dumps candidatos:
 ## hipótesis y límites declarados
 
 - **`VERIFICADO`:** commit `46f3bc33` sellado y empujado; `LOCAL_HEAD == REMOTE_MAIN == 46f3bc33158b620e8af6dd73aec2b4013f89cc3c`.
+## 2026-12-03 · INGESTA, ELEVACIÓN Y DESPLIEGUE DE AUTOMATIZACIONES n8n (WF-01 … WF-05)
+
+**Directiva:** CEO Edwin Agudelo + Arquitecto Supremo · Constitutional SDD Nivel 5 · Base `304a671e`.
+
+### Qué se construyó (rutas exactas comprobadas en esta sesión)
+
+| Fichero | Función |
+|---|---|
+| `src/lib/automation/n8n-workflow-contracts.ts` | Contrato Zod estricto de los 5 workflows + guardas SSOT en céntimos enteros. |
+| `src/app/api/webhooks/n8n/workflow-intake/route.ts` | Receptor único: firma HMAC → Zod → guardas SSOT → sobre AF-1. Default-deny. |
+| `n8n-workflows/s-class-wf01-concierge-dual-tunnel.json` | Lead → Centralita Oficial (+34 693 693 048). |
+| `n8n-workflows/s-class-wf02-stripe-settlement.json` | Fianza 50 % Paciente Cero + split 80/10/10 + factura EAR-2027. |
+| `n8n-workflows/s-class-wf03-b2g-lcsp-dossier.json` | Techo 14.250 € + DIR3 + Facturae (Art. 118 LCSP). |
+| `n8n-workflows/s-class-wf04-price-lock-expiry.json` | Purga de `PENDING_PRICE_LOCK` con más de 72 h. |
+| `n8n-workflows/s-class-wf05-provider-homologation.json` | CIF + peaje 100 € + radios + rider ≤ 75 W/pax. |
+| `scripts/verify_n8n_workflows.cjs` | Arnés de 10 puertas (G0–G10), zero-token, sonda opcional. |
+| `scripts/verify_n8n_contract_guards.ts` | Ejecuta las guardas reales del contrato TS. |
+| `package.json` (`verify:workflows`) | Puerta npm del arnés. |
+
+### Purga de lógica genérica aplicada
+
+Las plantillas PYME entregadas (`03-llamada-perdida`, `04-seguimiento-cotizaciones`,
+`07-agente-ia-whatsapp`) usaban `n8n-nodes-base.dataTable` propio, Telegram genérico y
+`url_n8n: https://TU-N8N.ejemplo.com`. **Ningún nodo se reutiliza**: el transporte pasa a ser
+el bus firmado de EAR OS. El arnés lo comprueba mecánicamente (G2: cero Airtable/HubSpot/Sheets;
+G3: cero localhost e IP privada; G6: todo endpoint desde `EAR_OS_API_URL`).
+
+### Evidencia de ejecución (medida en esta sesión)
+
+```
+CLAIM{n8n-workflows-01} :: cmd="npm run verify:workflows" :: exit=0
+  → WORKFLOWS VALIDADOS : 5/5 · PASS : 141 · FAIL : 0 · RESULTADO : PASS 5/5
+
+CLAIM{typecheck-01} :: cmd="node ./node_modules/typescript/bin/tsc --noEmit" :: exit=0
+  → total_diagnostics=0 · ours=0
+
+CLAIM{lint-01} :: cmd="eslint src/lib/automation/n8n-workflow-contracts.ts
+                        src/app/api/webhooks/n8n/workflow-intake/route.ts" :: exit=0
+
+CLAIM{ssot-01} :: cmd="npm run audit:ssot" :: exit=0
+  → hash=716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9 (== referencia)
+  → invariantes OK · ZONA CERO INALTERADA
+```
+
+### Premortem obligatorio (G-8)
+
+1. **¿Objetivo exacto o primo cosmético?** Los 5 workflows existen, parsean, firman HMAC con el
+   mismo algoritmo que verifica el servidor, y el receptor rechaza sin firma (401/503). El arnés
+   ejecuta las guardas reales del contrato TS, no coincidencias de texto.
+2. **Asunciones frágiles.** (a) n8n dispondrá de `N8N_DISPATCH_SECRET` y `EAR_OS_API_URL` con el
+   MISMO secreto que el runtime de EAR OS. (b) WF-03/WF-04 asumen que `/api/b2g/dossier-generate`,
+   `/api/b2g/facturae` y `/api/admin/orders` responden con el contrato esperado; esto **NO** se ha
+   sondeado en vivo. (c) Stripe envía `metadata.artistSlug`/`invoiceSeq`/`contractSha256`.
+3. **Alternativa descartada.** Reutilizar los `dataTable` de las plantillas para persistir leads en
+   n8n. Descartada por JUR-1/INV-14: duplicaría PII en un tercer almacén sin retención auditada.
+4. **Qué se rompe bajo carga.** WF-04 con miles de órdenes encadena llamadas HTTP en serie; el nodo
+   filtra en memoria antes de firmar, pero conviene paginar si supera ~500 órdenes por barrido.
+   Se detecta por el conteo de "Calcular antigüedad exacta".
+5. **Consecuencia al firmar.** Los 5 workflows nacen con `"active": false`: no se activan solos en
+   producción. El riesgo aceptado es de configuración (variables ausentes), no de cobro: sin secreto
+   el workflow lanza excepción y se detiene antes de facturar.
+
+### Estado de bloque
+
+`VERIFICADO` para el código en disco (Exit 0 en las 4 puertas ejecutadas).
+`SIN_EVIDENCIA` para la conectividad n8n ↔ EAR OS en vivo: no hay instancia n8n accesible desde esta
+sesión ni `EAR_OS_API_URL` configurado, por lo que la sonda `--probe` se omite honestamente.
+
+---
+
 - **`VERIFICADO`:** G-1, G-2, G-3, G-4, G-5 y build standalone, todos Exit 0 medidos en esta sesión.
 - **`SIN_EVIDENCIA`:** `npm run gate:prepush` completo (17/38 puertas) **no ejecutado** en esta
   sesión de sellado; las 6 puertas aquí relevantes más build y arranque sí, todas Exit 0.
@@ -10389,3 +10459,4 @@ siguiente_paso : decisión CEO sobre despliegue del commit sellado a origin/main
 1) `npm ci` para regenerar `node_modules/.bin` y re-medir `npm run build` por el script
 npm. 2) Alinear el arranque de producción a `node .next/standalone/server.js`.
 3) Decidir si la ficha B2G publica el 50 % (`RESERVA_BLOQUEO_PCT`) o mantiene la fianza
+

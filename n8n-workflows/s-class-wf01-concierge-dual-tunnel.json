@@ -1,0 +1,175 @@
+{
+  "name": "WF-01 · Concierge Dual-Tunnel → Centralita Oficial (S-Class)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wf01-concierge-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wf01-webhook-lead",
+      "name": "Túnel A + Túnel B (lead entrante)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "ear-wf01-concierge-lead-v1",
+      "notes": "Recibe el lead cualificado por /api/concierge/chat o por los chips de ocasión. NO calcula precios: el SSOT manda."
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · WF-01 · Normalización del lead (CERO precios, CERO floats).\n// El cerebro del concierge ya decidió ocasión, formato y municipio. Aquí sólo\n// se extrae, se valida el E.164 y se prepara el payload firmado.\nconst body = $input.first().json.body ?? $input.first().json;\nconst CENTRALITA = 'https://wa.me/34693693048';\nconst required = ['contactName', 'contactPhone', 'occasionSlug', 'municipality', 'format', 'tunnel'];\nconst faltan = required.filter((campo) => body[campo] === undefined || body[campo] === null || String(body[campo]).trim() === '');\nif (faltan.length > 0) {\n  return [{ json: { ok: false, motivo: 'CAMPOS_OBLIGATORIOS_FALTANTES', campos: faltan } }];\n}\nconst soloDigitos = (valor) => String(valor ?? '').replace(/\\D/g, '');\nconst telefonoCrudo = String(body.contactPhone ?? '').trim();\nconst telefono = telefonoCrudo.startsWith('+') ? telefonoCrudo : '+' + soloDigitos(telefonoCrudo);\nif (!/^\\+[1-9]\\d{7,14}$/.test(telefono)) {\n  return [{ json: { ok: false, motivo: 'TELEFONO_NO_E164' } }];\n}\nconst tunnel = String(body.tunnel).toUpperCase() === 'B_CHIPS' ? 'B_CHIPS' : 'A_CONVERSATIONAL';\nconst distancia = Number(body.distanceKmFromHub);\nconst score = Number(body.qualificationScore);\nconst payload = {\n  workflowId: 'WF-01',\n  executionId: $execution.id,\n  emittedAt: $now.toISO(),\n  leadId: String(body.leadId ?? '').trim() || ('LEAD-' + $now.toFormat('yyyyMMdd-HHmmss')),\n  tunnel,\n  state: 'LEAD_INGESTED_AWAITING_CONCIERGE',\n  contactName: String(body.contactName).trim().slice(0, 160),\n  contactPhone: telefono,\n  occasionSlug: String(body.occasionSlug).trim().toLowerCase().slice(0, 64),\n  municipality: String(body.municipality).trim().slice(0, 120),\n  format: String(body.format).trim().slice(0, 120),\n  distanceKmFromHub: Number.isFinite(distancia) && distancia >= 0 ? Math.round(distancia * 10) / 10 : 0,\n  centralitaUrl: CENTRALITA,\n  requiresHuman: tunnel === 'A_CONVERSATIONAL'\n};\nif (body.contactEmail) payload.contactEmail = String(body.contactEmail).trim().toLowerCase();\nif (body.province) payload.province = String(body.province).trim().slice(0, 120);\nif (Number.isFinite(score)) payload.qualificationScore = Math.max(0, Math.min(100, Math.round(score)));\nreturn [{ json: { ok: true, payload } }];"
+      },
+      "id": "wf01-normalizar-lead",
+      "name": "Normalizar lead (E.164 + ocasión)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// EAR OS · FIRMA HMAC-SHA256 (la MISMA que verifica src/lib/security/n8nHmacBridge.ts)\n// firma = HMAC_SHA256(secreto, timestamp + '.' + cuerpoJSON)  en hex minúsculas\nconst crypto = require('crypto');\nconst secret = $env.N8N_DISPATCH_SECRET;\nif (!secret || String(secret).length < 16) {\n  throw new Error('N8N_DISPATCH_SECRET ausente o demasiado corto: el workflow no firma, se detiene.');\n}\nconst timestamp = String(Math.floor(Date.now() / 1000));\nconst cuerpo = JSON.stringify($json.payload);\nconst hmacSignature = crypto.createHmac('sha256', String(secret)).update(timestamp + '.' + cuerpo, 'utf8').digest('hex');\nreturn [{ json: { hmacTimestamp: timestamp, hmacSignature } }];"
+      },
+      "id": "wf01-firmar",
+      "name": "Firmar sobre (HMAC-SHA256)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, -160]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "wf01-cond-ok",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true" }
+            }
+          ]
+        }
+      },
+      "id": "wf01-if-valido",
+      "name": "¿Lead completo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [480, 80]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n/workflow-intake' }}",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-ear-signature", "value": "={{ $json.hmacSignature }}" },
+            { "name": "x-ear-timestamp", "value": "={{ $json.hmacTimestamp }}" },
+            { "name": "x-ear-workflow-id", "value": "WF-01" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payload) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf01-intake",
+      "name": "Intake firmado → EAR OS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 0],
+      "notes": "Todo endpoint se resuelve desde EAR_OS_API_URL. Cero localhost cableado."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CENTRALITA_WHATSAPP_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ centralita: 'OFICIAL', leadId: $('Normalizar lead (E.164 + ocasión)').first().json.payload.leadId, occasion: $('Normalizar lead (E.164 + ocasión)').first().json.payload.occasionSlug, municipality: $('Normalizar lead (E.164 + ocasión)').first().json.payload.municipality, format: $('Normalizar lead (E.164 + ocasión)').first().json.payload.format, distanceKmFromHub: $('Normalizar lead (E.164 + ocasión)').first().json.payload.distanceKmFromHub }) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf01-centralita",
+      "name": "Handoff Centralita (+34 693 693 048)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, -140],
+      "notes": "La Centralita oficial se resuelve por entorno, jamás cableada en el nodo."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.EAR_OS_API_URL + '/api/webhooks/n8n-dispatch' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ reason: 'WF01_LEAD_INCOMPLETE', motivo: $json.motivo, campos: $json.campos ?? [] }) }}",
+        "options": { "timeout": 8000 }
+      },
+      "id": "wf01-alerta-incompleto",
+      "name": "Alertar lead incompleto",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 240],
+      "notes": "Un lead sin teléfono E.164 no se pierde en silencio: entra al radar HITL."
+    },
+    {
+      "parameters": {
+        "content": "## WF-01 · CONCIERGE DUAL-TUNNEL\n\n**Promesa:** ningún lead de Túnel A (conversacional) ni Túnel B (chips) se queda sin dueño humano.\n\n**Cadena:** webhook → normalización E.164 → **sobre HMAC-SHA256** → `/api/webhooks/n8n/workflow-intake` → handoff a la Centralita Oficial.\n\n**Estado en BD:** `LEAD_INGESTED_AWAITING_CONCIERGE`.\n\n**Prohibido aquí:** precios, descuentos, fechas bloqueadas. Todo eso lo manda el SSOT desde EAR OS.",
+        "color": 5,
+        "width": 420,
+        "height": 320
+      },
+      "id": "wf01-nota-que-hace",
+      "name": "Nota: qué hace",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-480, -420]
+    },
+    {
+      "parameters": {
+        "content": "### Variables de entorno obligatorias (n8n)\n\n| Variable | Uso |\n|---|---|\n| `EAR_OS_API_URL` | Base de la API (`https://productoraear.com`). En producción **nunca** localhost. |\n| `N8N_DISPATCH_SECRET` | Secreto HMAC-SHA256 compartido con EAR OS. |\n| `CENTRALITA_WHATSAPP_URL` | `https://wa.me/34693693048` (Centralita Oficial). |\n\n### Firma\n\n`firma = HMAC_SHA256(N8N_DISPATCH_SECRET, timestamp + '.' + cuerpoJSON)`\n\nTimestamp Unix en segundos. Ventana anti-replay: **300 s**.",
+        "color": 4,
+        "width": 420,
+        "height": 400
+      },
+      "id": "wf01-nota-config",
+      "name": "Nota: configuración",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-480, -80]
+    }
+  ],
+  "connections": {
+    "Túnel A + Túnel B (lead entrante)": {
+      "main": [[{ "node": "Normalizar lead (E.164 + ocasión)", "type": "main", "index": 0 }]]
+    },
+    "Normalizar lead (E.164 + ocasión)": {
+      "main": [[{ "node": "¿Lead completo?", "type": "main", "index": 0 }]]
+    },
+    "¿Lead completo?": {
+      "main": [
+        [{ "node": "Firmar sobre (HMAC-SHA256)", "type": "main", "index": 0 }],
+        [{ "node": "Alertar lead incompleto", "type": "main", "index": 0 }]
+      ]
+    },
+    "Firmar sobre (HMAC-SHA256)": {
+      "main": [[{ "node": "Intake firmado → EAR OS", "type": "main", "index": 0 }]]
+    },
+    "Intake firmado → EAR OS": {
+      "main": [[{ "node": "Handoff Centralita (+34 693 693 048)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "earOs": {
+      "workflowId": "WF-01",
+      "purpose": "Enrutador Concierge Dual-Tunnel hacia la Centralita Oficial con firma HMAC.",
+      "envRequired": ["EAR_OS_API_URL", "N8N_DISPATCH_SECRET", "CENTRALITA_WHATSAPP_URL"],
+      "intakePath": "/api/webhooks/n8n/workflow-intake"
+    }
+  }
+}
