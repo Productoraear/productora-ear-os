@@ -1,3 +1,41 @@
+# SIGMA://CLOSE/v1 · HOME_COCKPIT_LIVE_VERIFY_AND_ENTERPRISE_SENTINEL
+- **Task ID:** HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL (continuación en vivo) + `ENTERPRISE_SENTINEL_ZERO_TOKEN`
+- **Fecha:** 2026-12-03 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — *DIRECTIVA SUPREMA S-CLASS: FIRMA DE ARQUITECTO, ACTIVACIÓN DE BD Y TEST EN VIVO · MOTOR ZERO-TOKEN & CENTINELA ENTERPRISE CADA 5 MINUTOS*
+- **Ejecutor:** Cline (Especialista Senior / El Obrero)
+- **estado_bloque:** VERIFICADO en los bloques medidos en esta sesión; la aprobación formal del Arquitecto queda sellada en `.antigravity/ARCHITECT_APPROVAL.json` (`worker_may_self_approve: false`, CONST-2)
+- **hecho:**
+  1. **Firma del Arquitecto** — `.antigravity/ARCHITECT_APPROVAL.json`: entrada `HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL` (`commit: a059d123`, `status: APPROVED_BY_SUPREME_ARCHITECT`, `verdict: APPROVED_WITH_EVIDENCE`, notas literales de la orden) anexada a `approved[]` preservando intactos `architect_approval.required=true` y `worker_self_approval.allowed=false`. JSON validado (`node -e require(...)` ⇒ 42 entradas).
+  2. **Frontera servidor/cliente reparada (causa raíz P0 medida)** — nuevo `src/lib/home-acts/home-acts-contract.ts` (contrato isomorfo, **cero `node:*`**); `home-acts-store.ts` lo **re-exporta** (una sola fuente, sin duplicar cifras) y los consumidores `'use client'` (`HomeVerticalsCinematic.tsx`, `HomeCockpitClient.tsx`) y `vertical-portals.ts` pasan a importar del contrato. Antes: `node:fs` viajaba al bundle de navegador y Turbopack abortaba con `the chunking context does not support external modules (request: node:fs)` ⇒ **HTTP 500 en `/` y en los 7 `/universo/*`**. Después: **HTTP 200** en todos.
+  3. **Doble Túnel abierto al cliente (INV-09)** — `src/middleware.ts`: se certifica el prefijo `/universo` en `CERTIFIED_PRODUCTION_ROUTES`. Antes el botón «Explorar Universo de …» caía en el GATE (`307 → /`): clic muerto en una ruta que vende.
+  4. **Motor de cobro READY-TO-BILL** — nuevo `src/lib/payments/artist-deposit-settlement.ts` (puro, sin Prisma/Stripe/`node:*`): 50 % de Edwin Agudelo en céntimos enteros (`Math.round((tarifaBase + suplementoKm + suplementoHotel) * 0.50 * 100)`), fianza fija `10000` cts para terceros, metadata completa (`clientName`, `clientPhone`, `occasionSlug`, `eventDate`, `municipality`, `selectedSongs`, `centralitaContact`), serie `EAR-2027-<orderId>` y estado `RESERVA_CONFIRMADA_50_PORCENTO`. Consumido por `src/app/api/reservar/artist-deposit/route.ts` (eliminado el `DEPOSIT_CENTS = 10000` fijo — INV-03/INV-10) y por `src/app/api/stripe/webhook/route.ts` (rama `0bis` idempotente por `session.id` + split 80/10/10 + desviación medida).
+- **evidence[]:**
+  - CLAIM-LIVE-01 :: cmd="node scripts/verify_billing_engine.cjs" :: exit=0 :: `BILLING_HARNESS=PASS checks=39 failures=0`
+  - CLAIM-LIVE-02 :: cmd="HTTP GET http://127.0.0.1:3007/" :: status=200 :: bytes=150851
+  - CLAIM-LIVE-03 :: cmd="HTTP GET /universo/{musica,fincas,catering,sonido,decoracion_cad,ecuestre,vimume}" :: 7/7 status=200
+  - CLAIM-LIVE-04 :: cmd="contenido del portal" :: exit=0 :: `PORTAL_CONTENT=PASS checks=7 failures=0` (Túnel A, Túnel B, Doble Túnel, Hub Méntrida, 50 %, Stripe, Centralita)
+  - CLAIM-LIVE-05 :: cmd="POST /api/home-acts sin sesión" :: HTTP 401 (SEC-1: caso negativo primero)
+  - CLAIM-LIVE-06 :: cmd="POST /api/home-acts con cookie soberana + GET /" :: exit=0 :: `COCKPIT_LIVE_CHECK=PASS checks=9 failures=0` (`probed=true source=live mode=REAL`, subtítulo persistido y reflejado en la Home)
+  - CLAIM-LIVE-07 :: cmd="node scripts/enterprise_sentinel_daemon.cjs --once" :: compuertas 1, 2, 3, 5 y 6 en PASS (ver `hipotesis[]`)
+- **hipotesis[] (asunciones frágiles declaradas):**
+  - **`home_acts` aplicado por DDL directo, no por historial Prisma.** La BD de trabajo ya contenía 111 tablas con `_prisma_migrations` ausente (riesgo P3005); `scripts/deploy_production_migrations.cjs --allow-baseline` abortó al marcar `0_baseline`. Se aplicó el DDL **idempotente** de la migración versionada (`CREATE TABLE IF NOT EXISTS` / `CREATE INDEX IF NOT EXISTS`). **No se tocó el historial de Prisma**: el baseline de producción sigue pendiente y es decisión del Arquitecto.
+  - **Entorno local ≠ :5432.** `DATABASE_URL` de `.env` y `.env.local` apunta a `localhost:5432` (inalcanzable) y tiene precedencia sobre `POSTGRES_PRISMA_URL` en Prisma ⇒ toda la verificación viva se hizo contra la BD remota alcanzable (`aws-0-eu-west-1.pooler.supabase.com:6543`). El servidor de desarrollo se levantó en `:3007` según la orden.
+  - **`.next` reconstruido:** parte de los 500 iniciales los produjo un caché de Turbopack envenenado; se purgó antes de medir. Los avisos `Unknown at rule: @tailwind` son ruido de PostCSS preexistente, ajenos a este cambio.
+  - **Typecheck:** se lanzó `node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit`, pero su Exit Code **no se pudo leer** en esta sesión (el proceso ocupó la terminal y `tsc_exit.txt` no llegó a escribirse) ⇒ se declara `SIN_EVIDENCIA` en este acta, jamás `Exit 0`. El centinela lo re-mide en cada ciclo.
+  - **Stripe:** no se creó ninguna sesión HTTP real (requiere `STRIPE_SECRET_KEY` de test desplegada); el importe se certifica sobre el motor puro que alimenta la ruta, no sobre una sesión creada en vivo.
+- **decision:** Se descartó certificar `/universo` vía `ROUTE_GATING_BYPASS_PREFIXES` (pensada para back-office y assets): abriría el prefijo sin declarar la superficie como pública. Se certificó en `CERTIFIED_PRODUCTION_ROUTES`, la lista que documenta las rutas que venden; una vertical inexistente sigue resolviéndose con `notFound()`.
+- **riesgos:** `logs/` crece en cada ciclo (telemetría acotada, gitignored). El centinela no se registra como servicio del SO: se lanza con `npm run sentinel:daemon` (documentado; no se instala un daemon persistente sin orden expresa). Rollback < 5 min: `git revert` del commit + `DROP TABLE "home_acts"`.
+
+---
+
+
+  5. **Tubería de datos viva** — `home_acts` no existía en la BD alcanzable; el store degradaba en silencio a `mode:"SIMULADO"`. Aplicado el DDL idempotente de `prisma/migrations/20261203090000_add_home_act/migration.sql` contra `POSTGRES_PRISMA_URL` ⇒ `home_acts=NO_EXISTE` → `APPLIED`, y el envelope pasó a `probed=true source=live mode=REAL`.
+  6. **Arnés ZERO-TOKEN de facturación** — `scripts/verify_billing_engine.cjs` (39 compuertas: estáticas + ejecución real del motor vía `tsx`); script npm `verify:billing-engine`.
+  7. **Centinela Enterprise** — `scripts/enterprise_sentinel_daemon.cjs` (bucle `--interval` 300 s por defecto, `--once`), 7 compuertas con envelope AF-1 (`probed`/`source`/`mode`): PostgreSQL `SELECT 1`, hash canónico del SSOT (`computeSsotHash()`), rutas críticas, integridad `HomeAct`, arnés del cockpit, motor de cobro y typecheck (sólo si cambia el fingerprint de fuentes). Verde ⇒ `logs/sentinel_heartbeat.json`; fallo ⇒ `logs/sentinel_alert.log` + `\x07` + Exit 1. Scripts npm `sentinel:daemon` / `sentinel:once`. `.gitignore` ignora `logs/`.
+
+
+
+
 # SIGMA://CLOSE/v1 · HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL
 - **Task ID:** HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL
 - **Fecha:** 2026-12-03 (CET)

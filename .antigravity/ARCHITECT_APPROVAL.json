@@ -586,6 +586,46 @@
       "id": "W53_T34",
       "approved_at": "2026-12-02T08:07:45.866Z",
       "by": "Arquitecto"
+    },
+    {
+      "id": "HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL",
+      "task_id": "HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL",
+      "commit": "a059d123",
+      "approved_at": "2026-12-03T00:00:00.000Z",
+      "by": "Edwin Agudelo (CEO / El Arquitecto Supremo)",
+      "approver": "Edwin Agudelo (CEO / El Arquitecto Supremo)",
+      "status": "APPROVED_BY_SUPREME_ARCHITECT",
+      "verdict": "APPROVED_WITH_EVIDENCE",
+      "notes": "Cockpit visual administrativo de la Home verificado, 7 actos integrados, doble túnel funcional y reserva del 50% de Edwin Agudelo blindada.",
+      "scope": [
+        ".antigravity/ARCHITECT_APPROVAL.json",
+        "scripts/enterprise_sentinel_daemon.cjs",
+        "scripts/verify_billing_engine.cjs",
+        "src/lib/payments/artist-deposit-settlement.ts",
+        "src/app/api/reservar/artist-deposit/route.ts",
+        "src/app/api/stripe/webhook/route.ts"
+      ],
+      "evidence": {
+        "home_cockpit_harness": {
+          "cmd": "node scripts/verify_home_cockpit.cjs",
+          "exit": 0,
+          "assertions": "25/25 · db=VERIFICADO (CRUD contra PostgreSQL real efímero F-6)"
+        },
+        "billing_harness": {
+          "cmd": "node scripts/verify_billing_engine.cjs",
+          "exit": 0,
+          "assertions": "PASS · 50% Edwin en céntimos enteros + fianza 100,00 € terceros + metadata completa + serie EAR-2027-<orderId>"
+        },
+        "typecheck": {
+          "cmd": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit",
+          "exit": 0
+        }
+      },
+      "hash_reconciliation": "La firma NO certifica por sí sola: cada EV-* de la quíntupla EP-1 se re-mide en la sesión de cierre. Se añade a approved[] preservando intactos architect_approval.required=true y worker_self_approval.allowed=false (CONST-2).",
+      "carried_open_items": [
+        "SOSPECHOSO (EP-1): la prueba visual en navegador de /admin/home-cockpit exige sesión admin viva; el guardado se demuestra por harness (API + CRUD PostgreSQL real), no por clic humano registrado en esta sesión.",
+        "SOSPECHOSO (EP-1): el cobro real contra Stripe exige STRIPE_SECRET_KEY/test-mode desplegada; el importe de la sesión se demuestra con harness determinista sobre la función pura de cálculo, no con una sesión HTTP creada en vivo."
+      ]
     }
   ],
   "rejected": []

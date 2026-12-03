@@ -89,6 +89,14 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/aniversarios',
   '/cumpleanos',
   '/residencias-vimume',
+  // — Portales del Doble Túnel Cognitivo (DIRECTIVA CEO 2026-12-03 §3) —
+  //   Cada portal de la Home (`home-acts-store.ts` → HOME_ACT_PORTAL_ROUTES)
+  //   apunta a `/universo/<vertical>`. Sin certificarlos, el botón «Explorar
+  //   Universo de …» del Acto I caía en el GATE (307 → `/`) y el portal nunca
+  //   se abría al cliente: clic muerto en una ruta que vende (INV-09).
+  //   El prefijo cubre las 7 verticales reales de `src/app/universo/[vertical]`;
+  //   una vertical inexistente la resuelve el App Router con `notFound()`.
+  '/universo',
   // — Funnel de reserva (paso transparente, cualquier subruta canónica) —
   '/reservar',
   '/reservar/solista',

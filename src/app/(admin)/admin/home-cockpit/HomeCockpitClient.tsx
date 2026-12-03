@@ -23,11 +23,11 @@ import {
   HOME_ACT_VERTICALS,
   HOME_ACT_VERTICAL_LABELS,
   type HomeAct,
-  type HomeActInput,
   type HomeActKpiMetric,
   type HomeActVertical,
   type HomeActsSnapshot,
-} from '@/lib/home-acts/home-acts-store';
+} from '@/lib/home-acts/home-acts-contract';
+import type { HomeActInput } from '@/lib/home-acts/home-acts-store';
 
 /**
  * 🏠 HOME COCKPIT CLIENT — GESTOR VISUAL DE ACTOS (DIRECTIVA CEO §1)

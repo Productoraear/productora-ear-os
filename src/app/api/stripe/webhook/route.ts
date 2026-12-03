@@ -31,6 +31,12 @@ import {
 import { LIMITE_SPL_DB, UNIVERSAL_VERTICALS, type UniversalVertical } from '@/lib/constants/ear-os-ssot';
 import { allocateSovereignSplitCents } from '@/lib/finance/splitSettlementEngine';
 import {
+  RESERVA_CONFIRMADA_50_ESTADO,
+  buildInvoiceSeries,
+  expectedDepositFromMetadata,
+  isPacienteCero,
+} from '@/lib/payments/artist-deposit-settlement';
+import {
   createEidasAuditEntry,
   verifyEidasAuditEntry,
   type EidasAuditEntry,
@@ -233,6 +239,86 @@ export async function POST(req: NextRequest) {
           sessionId: session.id,
           amountCents,
         });
+      }
+
+      // 0bis. RESERVA DE ARTISTA LIQUIDADA (READY-TO-BILL · DIRECTIVA §3.2)
+      // Paciente Cero (edwin-agudelo): 50 % del presupuesto cobrado en Stripe.
+      // Terceros del directorio: fianza fija 100,00 €.
+      // Se sella la orden `RESERVA_CONFIRMADA_50_PORCENTO` con su serie de
+      // factura mercantil correlativa `EAR-2027-<orderId>`. Idempotente por
+      // `stripeSessionId` (INV-08: N reintentos ⇒ 1 fila).
+      const esReservaArtista =
+        metadata.tipo === 'RESERVA_ARTISTA_50_PORCENTO' ||
+        metadata.tipo === 'DEPOSITO_ARTISTA_TRAMO' ||
+        Boolean(metadata.reservaRegimen);
+
+      if (esReservaArtista) {
+        const orderId = (metadata.orderId || session.id).slice(0, 120);
+        const invoiceSeries = metadata.invoiceSeries || buildInvoiceSeries(orderId);
+        const esperadoCents = expectedDepositFromMetadata(metadata);
+        // FALSABILIDAD (AF-1): se mide la desviación, no se maquilla.
+        const desviacionCents = amountCents - esperadoCents;
+        const pacienteCero = isPacienteCero(metadata.artistId) || metadata.reservaRegimen === 'PACIENTE_CERO_50_PORCENTO';
+        const totalPresupuestoCents = Number(metadata.totalPresupuestoCents ?? 0);
+        const baseSplitCents =
+          Number.isFinite(totalPresupuestoCents) && totalPresupuestoCents > 0
+            ? totalPresupuestoCents
+            : amountCents * 2;
+        const splitSoberano = allocateSovereignSplitCents(baseSplitCents);
+
+        console.log(
+          `🧾 [READY-TO-BILL] ${invoiceSeries} | regimen=${metadata.reservaRegimen ?? 'TERCEROS_FIANZA_100'} | cobrado=${amountCents}cts | esperado=${esperadoCents}cts | desviacion=${desviacionCents}cts | estado=${RESERVA_CONFIRMADA_50_ESTADO}`,
+        );
+
+        const readyToBillTask = async () => {
+          const reference = session.id;
+          const ledgerNotes = JSON.stringify({
+            reservaEstado: RESERVA_CONFIRMADA_50_ESTADO,
+            invoiceSeries,
+            orderId,
+            regimen: pacienteCero ? 'PACIENTE_CERO_50_PORCENTO' : 'TERCEROS_FIANZA_100',
+            reservaCents: amountCents,
+            reservaEsperadaCents: esperadoCents,
+            desviacionCents,
+            totalPresupuestoCents: baseSplitCents,
+            splitCents: splitSoberano,
+            metadata,
+            customerEmail: clientEmail,
+          });
+
+          await prisma.commissionLedger.upsert({
+            where: { reference },
+            update: {
+              status: 'PAID',
+              amount: baseSplitCents / 100,
+              notes: ledgerNotes,
+            },
+            create: {
+              amount: baseSplitCents / 100,
+              currency: session.currency?.toUpperCase() || 'EUR',
+              status: 'PAID',
+              reference,
+              sourceEvent: `STRIPE_ARTIST_RESERVA_${RESERVA_CONFIRMADA_50_ESTADO}`,
+              description: `Reserva de artista ${invoiceSeries} (${RESERVA_CONFIRMADA_50_ESTADO})`,
+              notes: ledgerNotes,
+            },
+          });
+
+          console.log(
+            `📜 [READY-TO-BILL LEDGER] ${invoiceSeries} · split 80/10/10 sobre ${baseSplitCents}cts → artista=${splitSoberano.artistaCents} earOs=${splitSoberano.earOsCents} vimume=${splitSoberano.vimumeCents}`,
+          );
+        };
+
+        if (process.env.POSTGRES_PRISMA_URL) {
+          tasks.push(
+            readyToBillTask().catch((err: unknown) =>
+              console.warn(
+                '[READY-TO-BILL] Ledger no persistido:',
+                err instanceof Error ? err.message : String(err),
+              ),
+            ),
+          );
+        }
       }
 
       // 1. FLUJO SMARTLOCK (Price-Lock 72h)

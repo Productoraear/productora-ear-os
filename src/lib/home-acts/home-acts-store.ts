@@ -31,73 +31,33 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
+import {
+  HOME_ACT_PORTAL_ROUTES,
+  HOME_ACT_VERTICALS,
+  HOME_ACT_VERTICAL_LABELS,
+  eur,
+  type HomeAct,
+  type HomeActKpiMetric,
+  type HomeActVertical,
+  type HomeActsSnapshot,
+} from '@/lib/home-acts/home-acts-contract';
 
-/** Las 7 verticales / gremios soberanos del scroll (cerradas, SEC-4). */
-export const HOME_ACT_VERTICALS = [
-  'musica',
-  'fincas',
-  'catering',
-  'sonido',
-  'decoracion_cad',
-  'ecuestre',
-  'vimume',
-] as const;
-
-export type HomeActVertical = (typeof HOME_ACT_VERTICALS)[number];
-
-/** Rótulos en español de cada vertical (UI cockpit + portales). */
-export const HOME_ACT_VERTICAL_LABELS: Record<HomeActVertical, string> = {
-  musica: 'Música & Espectáculos',
-  fincas: 'Fincas, Asadores & Espacios',
-  catering: 'Catering & Gastronomía',
-  sonido: 'Ingeniería Acústica & Luz',
-  decoracion_cad: 'Arquitectura Efímera & Seating CAD',
-  ecuestre: 'Alta Escuela Ecuestre',
-  vimume: 'VIMUME & Neuroacústica',
+/**
+ * CONTRATO ISOMORFO: los tipos, rótulos, rutas de portal y `eur()` viven en
+ * `home-acts-contract.ts` (cero `node:*`) para que los componentes `'use client'`
+ * puedan consumirlos sin arrastrar `node:fs` al bundle de navegador.
+ * Se re-exportan aquí para no romper a ningún consumidor existente.
+ */
+export {
+  HOME_ACT_PORTAL_ROUTES,
+  HOME_ACT_VERTICALS,
+  HOME_ACT_VERTICAL_LABELS,
+  eur,
+  type HomeAct,
+  type HomeActKpiMetric,
+  type HomeActVertical,
+  type HomeActsSnapshot,
 };
-
-/** Ruta del portal canónico de cada vertical (0 clics muertos, INV-09). */
-export const HOME_ACT_PORTAL_ROUTES: Record<HomeActVertical, string> = {
-  musica: '/universo/musica',
-  fincas: '/universo/fincas',
-  catering: '/universo/catering',
-  sonido: '/universo/sonido',
-  decoracion_cad: '/universo/decoracion_cad',
-  ecuestre: '/universo/ecuestre',
-  vimume: '/universo/vimume',
-};
-
-export interface HomeActKpiMetric {
-  readonly label: string;
-  readonly value: string;
-}
-
-export interface HomeAct {
-  readonly id: string;
-  readonly orderIndex: number;
-  readonly verticalKey: HomeActVertical;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly badgeText: string | null;
-  readonly imageUrl: string;
-  readonly destinationUrl: string;
-  readonly kpiMetrics: HomeActKpiMetric[];
-  readonly isActive: boolean;
-}
-
-/** Envelope AF-1: toda lectura declara la verdad de lo sondeado. */
-export interface HomeActsSnapshot {
-  readonly acts: HomeAct[];
-  readonly probed: boolean;
-  readonly source: 'live' | 'static';
-  readonly mode: 'REAL' | 'SIMULADO';
-  readonly checkedAt: string;
-}
-
-/** Formatea euros de forma determinista (idéntica en Node/SSR y navegador). */
-export function eur(value: number): string {
-  return `${String(Math.round(value)).replace(/\B(?=(?:\d{3})+(?!\d))/g, '.')},00 €`;
-}
 
 /** Split Soberano formateado desde el SSOT (80/10/10). */
 const SPLIT_LABEL: string = [

@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import { ArrowRight, MoveDown, TriangleAlert } from 'lucide-react';
-import { HOME_ACT_VERTICAL_LABELS, type HomeAct } from '@/lib/home-acts/home-acts-store';
+import { HOME_ACT_VERTICAL_LABELS, type HomeAct } from '@/lib/home-acts/home-acts-contract';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════

@@ -5,7 +5,7 @@ import {
   RESERVA_BLOQUEO_PCT,
   WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
-import { HOME_ACT_VERTICAL_LABELS, type HomeActVertical } from '@/lib/home-acts/home-acts-store';
+import { HOME_ACT_VERTICAL_LABELS, type HomeActVertical } from '@/lib/home-acts/home-acts-contract';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════

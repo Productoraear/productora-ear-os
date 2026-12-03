@@ -48,17 +48,32 @@ if (exists('prisma/migrations/20261203090000_add_home_act/migration.sql')) {
 }
 
 const storePath = 'src/lib/home-acts/home-acts-store.ts';
+const contractPath = 'src/lib/home-acts/home-acts-contract.ts';
 check(G, 'A3 store existe', exists(storePath), storePath);
-if (exists(storePath)) {
+check(G, 'A3-contract contrato isomorfo existe', exists(contractPath), contractPath);
+if (exists(storePath) && exists(contractPath)) {
   const storeSource = read(storePath);
+  const contractSource = read(contractPath);
   const verticalKeys = ['musica', 'fincas', 'catering', 'sonido', 'decoracion_cad', 'ecuestre', 'vimume'];
-  // Los actos canónicos se derivan de HOME_ACT_VERTICALS (array literal, no
-  // `verticalKey: 'x'` suelto). Se exige el array completo + la siembra por mapa.
+  // El contrato canónico es ISOMORFO (cero `node:*`) para que los componentes
+  // `'use client'` puedan importarlo sin arrastrar el filesystem al navegador.
+  // Los 7 actos canónicos se derivan de HOME_ACT_VERTICALS (array literal).
+  check(G, 'A3-cliente cero node:fs en el contrato', !/from 'node:/.test(contractSource), 'isomorfo: sin node:*');
   const verticalOk =
-    /HOME_ACT_VERTICALS\s*=\s*\[([\s\S]*?)\]\s*as const/.test(storeSource) &&
-    verticalKeys.every((key) => new RegExp(`'${key}',`).test(storeSource)) &&
+    /HOME_ACT_VERTICALS\s*=\s*\[([\s\S]*?)\]\s*as const/.test(contractSource) &&
+    verticalKeys.every((key) => new RegExp(`'${key}',`).test(contractSource)) &&
     /HOME_ACTS_FALLBACK_COPY\[verticalKey\]/.test(storeSource);
   check(G, 'A3a 7 verticalKeys en fallback', verticalOk, verticalKeys.join(','));
+
+  // Una sola fuente: el store RE-EXPORTA el contrato (cero duplicación).
+  check(
+    G,
+    'A3a2 store re-exporta el contrato',
+    storeSource.includes("from '@/lib/home-acts/home-acts-contract'") &&
+      storeSource.includes('HOME_ACT_VERTICALS') &&
+      storeSource.includes('HOME_ACT_PORTAL_ROUTES'),
+    'home-acts-contract.ts',
+  );
 
   const imageUrls = [
     '/images/banana/mariachi_gala_sunset.jpg',
@@ -74,11 +89,11 @@ if (exists(storePath)) {
   const imagesOnDisk = imageUrls.every((url) => exists(`public${url}`));
   check(G, 'A3c imágenes existen en disco', imagesOnDisk, 'public/images/*');
 
-  // Los destinos viven en HOME_ACT_PORTAL_ROUTES (mapa clave → ruta canónica).
-  // Se extrae la entrada exacta `key: '/universo/key'` de cada vertical dentro
-  // del mapa HOME_ACT_PORTAL_ROUTES (regex estricta, sin comodines).
+  // Los destinos viven en HOME_ACT_PORTAL_ROUTES (mapa clave → ruta canónica)
+  // dentro del contrato isomorfo. Se extrae la entrada exacta
+  // `key: '/universo/key'` de cada vertical (regex estricta, sin comodines).
   const portalRoutesOk = verticalKeys.every((key) =>
-    storeSource.includes(`${key}: '/universo/${key}'`),
+    contractSource.includes(`${key}: '/universo/${key}'`),
   );
   check(
     G,

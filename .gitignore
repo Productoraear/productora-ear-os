@@ -210,6 +210,10 @@ reports/outreach/
 reports/event_simulation_report.json
 .tsc-out*.txt
 
+# Telemetría runtime del Centinela Enterprise (ZERO-TOKEN · 0 LLM).
+# Latido/alertas de salud son salida de taller, no fuente (CHG-3).
+logs/
+
 # Efímeros de control y wrappers locales
 gate_codes.txt
 .gate_codes.txt
