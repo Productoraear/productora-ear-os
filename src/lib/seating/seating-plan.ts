@@ -5,7 +5,8 @@
  * Skill rectora: `.antigravity/skills/marketing-leadmagnet-seating.md`
  *   · El plano organiza, NO cotiza (FASE 3.4). Cero importes aquí.
  *   · 6 capas CAD estrictas: floor -> structure -> furniture -> seating -> decor -> overhead.
- *   · 7 bibliotecas vectoriales (60 FixtureKind + presets de mesas Ø150/180/200 e Imperial).
+ *   · 7 bibliotecas vectoriales (66 FixtureKind + 4 presets de mesas = 70 elementos vectoriales).
+ *   · 7 pavimentos arquitectónicos (FloorMaterial) y ergonomía cenital 45 cm + 15 cm.
  *   · Historial Undo/Redo inmutable, snap 10/25/50/0 cm, pasillos < 60 cm,
  *     duplicación (Ctrl+D), rotación imantada 15°/45°/90° y bloqueo (`locked`).
  *
@@ -171,8 +172,92 @@ export function isGuestSeated(guest: SeatingGuest): boolean {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * 3 · 6 CAPAS CAD, SILLERÍA Y 7 BIBLIOTECAS VECTORIALES (60 FIXTURE KINDS)
+ * 3 · 6 CAPAS CAD, PAVIMENTOS, SILLERÍA Y 7 BIBLIOTECAS VECTORIALES (66 FIXTURES)
  * ───────────────────────────────────────────────────────────────────────────── */
+
+/** 7 pavimentos arquitectónicos seleccionables para el lienzo CAD. */
+export type FloorMaterial =
+  | 'obsidian-cad'
+  | 'oak-deck'
+  | 'walnut-deck'
+  | 'lawn-grass'
+  | 'microcement'
+  | 'wedding-carpet'
+  | 'caserio-stone';
+
+export interface FloorMaterialSpec {
+  readonly id: FloorMaterial;
+  readonly label: string;
+  readonly baseHex: string;
+  readonly accentHex: string;
+  readonly strokeHex: string;
+}
+
+export const FLOOR_MATERIALS: readonly FloorMaterial[] = Object.freeze([
+  'obsidian-cad',
+  'oak-deck',
+  'walnut-deck',
+  'lawn-grass',
+  'microcement',
+  'wedding-carpet',
+  'caserio-stone',
+]);
+
+export const FLOOR_MATERIAL_SPECS: Readonly<Record<FloorMaterial, FloorMaterialSpec>> = Object.freeze({
+  'obsidian-cad': {
+    id: 'obsidian-cad',
+    label: 'Obsidiana CAD',
+    baseHex: '#07070a',
+    accentHex: '#13131b',
+    strokeHex: '#252534',
+  },
+  'oak-deck': {
+    id: 'oak-deck',
+    label: 'Tarima de Roble',
+    baseHex: '#3b2b1d',
+    accentHex: '#4f3a27',
+    strokeHex: '#241910',
+  },
+  'walnut-deck': {
+    id: 'walnut-deck',
+    label: 'Tarima de Nogal',
+    baseHex: '#261a14',
+    accentHex: '#37261d',
+    strokeHex: '#170f0b',
+  },
+  'lawn-grass': {
+    id: 'lawn-grass',
+    label: 'Césped Jardín',
+    baseHex: '#16281b',
+    accentHex: '#1e3625',
+    strokeHex: '#0f1c13',
+  },
+  microcement: {
+    id: 'microcement',
+    label: 'Microcemento',
+    baseHex: '#2a2b30',
+    accentHex: '#383a41',
+    strokeHex: '#1d1e22',
+  },
+  'wedding-carpet': {
+    id: 'wedding-carpet',
+    label: 'Moqueta Nupcial',
+    baseHex: '#2d1c24',
+    accentHex: '#412834',
+    strokeHex: '#1d1117',
+  },
+  'caserio-stone': {
+    id: 'caserio-stone',
+    label: 'Piedra de Caserío',
+    baseHex: '#2d2b27',
+    accentHex: '#3e3b35',
+    strokeHex: '#1f1d1a',
+  },
+});
+
+export function isFloorMaterial(value: unknown): value is FloorMaterial {
+  return typeof value === 'string' && (FLOOR_MATERIALS as readonly string[]).includes(value);
+}
 
 /** Las 6 capas estrictas del plano CAD 2D. */
 export type CanvasLayer = 'floor' | 'structure' | 'furniture' | 'seating' | 'decor' | 'overhead';
@@ -372,7 +457,14 @@ export type FixtureKind =
   | 'sofa-pallet'
   | 'coffee-table'
   | 'olive-tree'
-  | 'hedge-planter';
+  | 'hedge-planter'
+  // Vanguardia §2.B (índices 60..65 fijos al final de FIXTURE_KINDS)
+  | 'tent-transparent'
+  | 'entry-portico'
+  | 'masonry-wall'
+  | 'stone-column'
+  | 'moving-head'
+  | 'esparto-pouf';
 
 /** Los 4 objetos clásicos conservan índices 0..3 para retrocompatibilidad `#plan=`. */
 export const CLASSIC_FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze([
@@ -413,6 +505,10 @@ export const DECOR_PALETTE_CATALOG: readonly DecorCategorySpec[] = Object.freeze
       'door-swing',
       'stairs',
       'stage-modular',
+      'tent-transparent',
+      'entry-portico',
+      'masonry-wall',
+      'stone-column',
     ]),
   },
   {
@@ -478,6 +574,7 @@ export const DECOR_PALETTE_CATALOG: readonly DecorCategorySpec[] = Object.freeze
       'hanging-lamps',
       'wood-light-post',
       'stage-dj',
+      'moving-head',
     ]),
   },
   {
@@ -489,20 +586,38 @@ export const DECOR_PALETTE_CATALOG: readonly DecorCategorySpec[] = Object.freeze
       'coffee-table',
       'olive-tree',
       'hedge-planter',
+      'esparto-pouf',
     ]),
   },
 ]);
 
-/** Los 50 objetos vectoriales de las 7 bibliotecas del panel lateral. */
+/** 6 elementos vectoriales vanguardistas añadidos al final (índices 60..65) para no desplazar `#plan=`. */
+export const VANGUARD_FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze([
+  'tent-transparent',
+  'entry-portico',
+  'masonry-wall',
+  'stone-column',
+  'moving-head',
+  'esparto-pouf',
+]);
+
+const VANGUARD_FIXTURE_SET = new Set<FixtureKind>(VANGUARD_FIXTURE_KINDS);
+
+/** Los 56 objetos vectoriales de las 7 bibliotecas del panel lateral. */
 export const DECOR_FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze(
   DECOR_PALETTE_CATALOG.flatMap((category) => category.items),
 );
 
-/** Registro completo y ordenado (60 `FixtureKind` en total; 0..3 fijos). */
+const LEGACY_DECOR_FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze(
+  DECOR_FIXTURE_KINDS.filter((kind) => !VANGUARD_FIXTURE_SET.has(kind)),
+);
+
+/** Registro completo y ordenado (66 `FixtureKind` en total; 0..59 fijos, 60..65 nuevos al final). */
 export const FIXTURE_KINDS: readonly FixtureKind[] = Object.freeze([
   ...CLASSIC_FIXTURE_KINDS,
   ...COMPAT_FIXTURE_KINDS,
-  ...DECOR_FIXTURE_KINDS,
+  ...LEGACY_DECOR_FIXTURE_KINDS,
+  ...VANGUARD_FIXTURE_KINDS,
 ]);
 
 export interface FixtureSpec {
@@ -592,12 +707,20 @@ export const FIXTURE_SPEC: Readonly<Record<FixtureKind, FixtureSpec>> = Object.f
   'wood-light-post': { label: 'Poste madera luz ext.', width: 0.6, height: 0.6, heightCm: 300, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
   'stage-dj': { label: 'Tarima música / DJ', width: 4.0, height: 2.2, heightCm: 60, defaultLayer: 'structure', category: 'iluminacion', blocksCorridor: true },
 
-  // 7 · Paisajismo & Chill-out (5)
+  // 7 · Paisajismo & Chill-out (6)
   'sofa-chester': { label: 'Sofá Chester', width: 2.3, height: 1.0, heightCm: 78, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
   'sofa-pallet': { label: 'Sofá de palets', width: 2.2, height: 1.0, heightCm: 70, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
   'coffee-table': { label: 'Mesa de centro baja', width: 1.2, height: 0.7, heightCm: 42, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
   'olive-tree': { label: 'Olivo en maceta', width: 1.0, height: 1.0, heightCm: 210, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
   'hedge-planter': { label: 'Jardinera de seto', width: 1.8, height: 0.5, heightCm: 140, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
+
+  // Vanguardia §2.B (índices 60..65)
+  'tent-transparent': { label: 'Carpa transparente dos aguas', width: 10.0, height: 8.0, heightCm: 420, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: false },
+  'entry-portico': { label: 'Pórtico de entrada ceremonial', width: 3.6, height: 1.4, heightCm: 320, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: false },
+  'masonry-wall': { label: 'Muro de mampostería', width: 4.0, height: 0.45, heightCm: 280, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+  'stone-column': { label: 'Columna de sillería', width: 0.7, height: 0.7, heightCm: 350, defaultLayer: 'structure', category: 'arquitectura', blocksCorridor: true },
+  'moving-head': { label: 'Cabeza móvil LED', width: 0.5, height: 0.5, heightCm: 320, defaultLayer: 'overhead', category: 'iluminacion', blocksCorridor: false },
+  'esparto-pouf': { label: 'Puf de esparto trenzado', width: 0.65, height: 0.65, heightCm: 42, defaultLayer: 'furniture', category: 'paisajismo', blocksCorridor: true },
 });
 
 /** Zonas espaciales del recinto para clasificación de mesas y montaje. */
@@ -619,7 +742,11 @@ export interface SeatingFixture {
   readonly locked?: boolean;
 }
 
-/** Ancho de servicio por comensal en metros (estándar de banquete). */
+/** Ancho ergonómico estándar de silla cenital en metros (45 cm). */
+export const ERGONOMIC_SEAT_WIDTH_M = 0.45;
+/** Margen ergonómico de holgura lateral entre sillas en metros (15 cm). */
+export const ERGONOMIC_SEAT_CLEARANCE_M = 0.15;
+/** Ancho de servicio por comensal en metros (estándar de banquete: 45 cm + 15 cm). */
 export const GUEST_PITCH_M = 0.6;
 
 /** Capacidad máxima por tipología (2 a 12 en todas las tipologías). */
@@ -660,6 +787,7 @@ export interface SeatingPlan {
   readonly pax: number;
   readonly venueCapacity: number;
   readonly roomDimensions?: { readonly widthM: number; readonly lengthM: number };
+  readonly floorMaterial?: FloorMaterial;
   readonly tables: readonly SeatingTable[];
   readonly fixtures: readonly SeatingFixture[];
   readonly guests: readonly SeatingGuest[];
@@ -813,6 +941,14 @@ function mapTables(plan: SeatingPlan, mutate: (table: SeatingTable) => SeatingTa
 
 export function isElementLocked(element: SeatingTable | SeatingFixture): boolean {
   return element.locked === true;
+}
+
+/** Cambia el pavimento arquitectónico del lienzo CAD (idempotente). */
+export function setFloorMaterial(plan: SeatingPlan, material: FloorMaterial): SeatingPlan {
+  if (!isFloorMaterial(material)) return plan;
+  const current: FloorMaterial = plan.floorMaterial ?? 'obsidian-cad';
+  if (current === material) return plan;
+  return { ...plan, floorMaterial: material };
 }
 
 /** Mueve una mesa u objeto (bloqueado ⇒ no se mueve; idempotente). */

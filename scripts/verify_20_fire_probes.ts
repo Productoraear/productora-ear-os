@@ -660,7 +660,7 @@ async function runUniversalFireProbes(): Promise<void> {
   // 19. CLOUDFLARE EDGE PERIMETER (HSTS FORZADO Y PROTECCIÓN DE CABECERAS)
   // ───────────────────────────────────────────────────────────────────────────
   try {
-    const middlewareContent = await fs.readFile(path.join(process.cwd(), 'src', 'middleware.ts'), 'utf8');
+    const middlewareContent = await fs.readFile(path.join(process.cwd(), 'src', 'proxy.ts'), 'utf8');
 
     const hasHsts = middlewareContent.includes('Strict-Transport-Security') && middlewareContent.includes('63072000');
     const hasNosniff = middlewareContent.includes('X-Content-Type-Options') && middlewareContent.includes('nosniff');

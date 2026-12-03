@@ -4,13 +4,15 @@
  * ════════════════════════════════════════════════════════════════════════════
  * DECOR PALETTE PANEL — 7 BIBLIOTECAS VECTORIALES CAD (FIGMA-GRADE)
  * ════════════════════════════════════════════════════════════════════════════
- * 1. Arquitectura (10)
+ * 1. Arquitectura (14)
  * 2. Mesas y Banquete (4 presets Ø150/180/200 e Imperial + 5 mobiliarios)
  * 3. Sillería (selector de estilo de silla + 5 piezas vectoriales)
  * 4. Ceremonia y Flores (11)
  * 5. Puntos WOW (8)
- * 6. Iluminación y Sonido (6)
- * 7. Paisajismo y Chill-out (5)
+ * 6. Iluminación y Sonido (7)
+ * 7. Paisajismo y Chill-out (6)
+ *
+ * Total: 66 FixtureKind + 4 presets de mesa = 70 elementos vectoriales insertables.
  *
  * Estética OLED `#07070a` + `#ecb613` + `border-white/10`. Cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
@@ -75,7 +77,10 @@ function TablePresetPreviewSvg({ preset }: { readonly preset: TablePresetSpec })
     const r = preset.diameterCm === 200 ? 11 : preset.diameterCm === 180 ? 9.5 : 8;
     const seatDots = Array.from({ length: preset.seats }, (_u, idx) => {
       const a = (idx / preset.seats) * Math.PI * 2 - Math.PI / 2;
-      return { cx: 24 + Math.cos(a) * (r + 3.2), cy: 18 + Math.sin(a) * (r + 3.2) };
+      return {
+        cx: Math.round((24 + Math.cos(a) * (r + 3.2)) * 100) / 100,
+        cy: Math.round((18 + Math.sin(a) * (r + 3.2)) * 100) / 100,
+      };
     });
     return (
       <svg viewBox="0 0 48 36" className="h-9 w-12" aria-hidden="true">
@@ -126,7 +131,7 @@ export default function DecorPalettePanel({
           </h2>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
-          1 clic inserta con cota H (cm) y capa automática
+          70 elementos vectoriales · 1 clic inserta con cota H (cm) y capa automática
         </span>
       </header>
 

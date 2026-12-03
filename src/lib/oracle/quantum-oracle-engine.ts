@@ -138,7 +138,7 @@ export const DOCTRINA_CTO_ARQUITECTO = {
   archivosRecomendados: [
     'src/lib/constants/ear-os-ssot.ts',
     'scripts/run_sv_protocol_15_gates.cjs',
-    'src/middleware.ts',
+    'src/proxy.ts',
     'src/lib/security/adminGuard.ts'
   ]
 };

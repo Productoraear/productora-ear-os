@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   DEPOSITO_STRIPE_EUR,
+  RESERVA_BLOQUEO_PCT,
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { CONDICIONES_CONTRATO_SOLISTA } from '@/lib/pricing/solista-pricing';
@@ -31,17 +32,17 @@ const CLAUSULAS_RESUMEN: ReadonlyArray<{ titulo: string; texto: string }> = [
 ];
 
 /**
- * Nota de pasarela: el depósito histórico de 100,00 € sigue vigente para los
- * packs cerrados; la reserva del 50% aplica al Solista bajo la directiva del
- * CEO. Se declara el importe mínimo de pasarela para que el cliente sepa que
- * ningún cargo puede quedar por debajo de esa cifra.
+ * Nota de pasarela. El importe real de la reserva (50 % del presupuesto) lo
+ * calcula el motor único `computeArtistDepositSettlement` /
+ * `calculateDispatchQuote`; aquí solo se declara el suelo técnico de Stripe
+ * para que ninguna sesión quede por debajo del mínimo de la pasarela.
  */
-const NOTA_PASARELA = `Depósito mínimo de pasarela: ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €. Los cargos por debajo de esa cifra corresponden únicamente a pruebas privadas de pasarela.`;
+const NOTA_PASARELA = `El importe de la reserva se calcula siempre como el porcentaje canónico del presupuesto (nunca una cifra fija). Suelo técnico de pasarela: ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €, aplicable únicamente a los packs cerrados y a las pruebas privadas de pasarela.`;
 
 console.log('CLIENT SCRIPT EXECUTED: SovereignFullCheckoutExperience');
 
 export function SovereignFullCheckoutExperience() {
-  const { items: contextItems, fianzaStripeEur: contextFianza } = useCart();
+  const { items: contextItems } = useCart();
   const [items, setItems] = useState<CartItem[]>(contextItems);
 
   useEffect(() => {
@@ -77,8 +78,20 @@ export function SovereignFullCheckoutExperience() {
     (acc, i) => acc + (i.unitPriceEur ?? i.priceEur ?? 0) * (i.quantity ?? 1),
     0
   );
-  const fianzaStripeEur = contextFianza > 0 ? contextFianza : 100;
-  const liquidacionEventoEur = Math.max(0, subtotalEur - fianzaStripeEur);
+
+  // ── MOTOR ÚNICO DE RESERVA (DIRECTIVA CEO §1.1) ────────────────────────────
+  // Eventos privados: "Bloqueo de Fecha con 50 % de Reserva".
+  // Cálculo en CÉNTIMOS ENTEROS sobre el presupuesto real del carrito para
+  // eliminar deriva flotante y coincidir con `computeArtistDepositSettlement`
+  // (mismo régimen `PACIENTE_CERO_50_PORCENTO`). Prohibido el literal «100 €».
+  const presupuestoTotalEur = Math.round(subtotalEur * 100) / 100;
+  const reservaCents = Math.round(Math.round(presupuestoTotalEur * 100) * RESERVA_BLOQUEO_PCT);
+  const fianzaStripeEur = reservaCents / 100;
+  const liquidacionEventoEur = Math.max(
+    0,
+    (Math.round(presupuestoTotalEur * 100) - reservaCents) / 100
+  );
+  const fianzaStripeLabel = fianzaStripeEur.toFixed(2).replace('.', ',');
 
   // Estados de los Pasos de Pago (Step-by-Step Flow)
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
@@ -267,10 +280,12 @@ export function SovereignFullCheckoutExperience() {
             {currentStep === 2 && (
               <div className="p-6 sm:p-8 rounded-3xl border border-white/10 bg-zinc-950/80 backdrop-blur-xl">
                 <h3 className="text-xl font-bold font-display text-white mb-2">
-                  2. Selección de Pasarela y Fianza
+                  2. Bloqueo de Fecha con 50 % de Reserva
                 </h3>
                 <p className="text-xs text-zinc-400 mb-6 font-sans">
-                  Pagas únicamente la fianza deducible de {fianzaStripeEur.toFixed(2)} € para fijar el Price-Lock.
+                  Pagas únicamente la reserva del {Math.round(RESERVA_BLOQUEO_PCT * 100)} % (
+                  {fianzaStripeLabel} €) para fijar el Price-Lock. El importe es el{' '}
+                  {Math.round(RESERVA_BLOQUEO_PCT * 100)} % exacto de tu presupuesto y es 100 % deducible.
                 </p>
 
                 {/* Métodos de Pago Disponibles */}
@@ -336,7 +351,7 @@ export function SovereignFullCheckoutExperience() {
                     <span>
                       {isConfirmed
                         ? 'Reserva Confirmada'
-                        : `Confirmar Fianza (${fianzaStripeEur.toFixed(2)} €)`}
+                        : `Confirmar Reserva ${Math.round(RESERVA_BLOQUEO_PCT * 100)} % (${fianzaStripeLabel} €)`}
                     </span>
                   </button>
                 </div>
@@ -355,8 +370,9 @@ export function SovereignFullCheckoutExperience() {
                 </h3>
 
                 <p className="text-xs sm:text-sm text-zinc-300 max-w-md mx-auto font-sans leading-relaxed">
-                  Se ha generado tu recibo oficial y contrato digital con cifrado SHA-256. El depósito de{' '}
-                  <strong className="text-emerald-400">{fianzaStripeEur.toFixed(2)} €</strong> se ha deducido
+                  Se ha generado tu recibo oficial y contrato digital con cifrado SHA-256. La reserva del{' '}
+                  {Math.round(RESERVA_BLOQUEO_PCT * 100)} % de{' '}
+                  <strong className="text-emerald-400">{fianzaStripeLabel} €</strong> se ha deducido
                   automáticamente de tu liquidación final.
                 </p>
 
@@ -379,8 +395,8 @@ export function SovereignFullCheckoutExperience() {
                     <span className="text-white">{clientData.localidad}</span>
                   </div>
                   <div className="flex justify-between text-emerald-400 pt-2 border-t border-white/5 font-bold">
-                    <span>Reserva Pagada (50%):</span>
-                    <span>{fianzaStripeEur.toFixed(2)} € Deducible</span>
+                    <span>Reserva Pagada ({Math.round(RESERVA_BLOQUEO_PCT * 100)} %):</span>
+                    <span>{fianzaStripeLabel} € Deducible</span>
                   </div>
                 </div>
 
@@ -445,8 +461,8 @@ export function SovereignFullCheckoutExperience() {
                 <span>{(subtotalEur + (hasAddedUpsell ? 90 : 0)).toFixed(2)} €</span>
               </div>
               <div className="flex justify-between text-emerald-400 font-bold">
-                <span>Reserva de fecha (50%):</span>
-                <span>-{fianzaStripeEur.toFixed(2)} €</span>
+                <span>Reserva de fecha ({Math.round(RESERVA_BLOQUEO_PCT * 100)} %):</span>
+                <span>-{fianzaStripeLabel} €</span>
               </div>
               <div className="flex justify-between text-white text-sm font-bold pt-2 border-t border-white/5">
                 <span>Restante en Evento:</span>

@@ -40,6 +40,7 @@ import {
 } from '@/lib/artists/artist-occasions';
 import {
   DEPOSITO_STRIPE_EUR,
+  RESERVA_BLOQUEO_PCT,
   SPLIT_SOBERANO,
   TARIFA_BASE_SOLISTA_EUR,
   LOGISTICA_KM_EXENTOS,
@@ -62,6 +63,7 @@ assert('GEO_HUESCA_CANONICO', huesca.slug === 'huesca' && huesca.distanceFromHub
   `Huesca resuelve a ${huesca.slug} con ${huesca.distanceFromHubKm} km (canónico PROVINCIAS_52_GRAPH).`);
 
 const huescaQuote = calculateDispatchQuote({ destination: 'huesca', endHour: 23 });
+const madridQuote = calculateDispatchQuote({ destination: 'madrid', endHour: 23 });
 const expectedTravel = Math.round((381 - LOGISTICA_KM_EXENTOS) * LOGISTICA_EUR_PER_KM); // round(281*0.5)=141 (redondeo canónico a euro entero)
 const expectedHotel = 381 > LOGISTICA_KM_HOTEL ? SUPLEMENTO_HOTEL_EUR : 0; // 80
 const expectedTotal = TARIFA_BASE_SOLISTA_EUR + expectedTravel + expectedHotel; // 571
@@ -77,13 +79,26 @@ assert('GEO_HOTEL_HUESCA', huescaQuote.requiresHotel && approx(huescaQuote.hotel
   `Hotel Huesca = ${huescaQuote.hotelEur} € (distancia > ${LOGISTICA_KM_HOTEL} km).`);
 assert('GEO_TOTAL_HUESCA', approx(huescaQuote.totalEur, expectedTotal),
   `Total Huesca = ${huescaQuote.totalEur} € (esperado ${expectedTotal} €).`);
-assert('GEO_DEPOSITO', approx(huescaQuote.depositEur, DEPOSITO_STRIPE_EUR) && approx(huescaQuote.pendingEur, expectedTotal - DEPOSITO_STRIPE_EUR),
-  `Depósito ${huescaQuote.depositEur} € · resto ${huescaQuote.pendingEur} € (SSOT).`);
+// DIRECTIVA SUPREMA S-CLASS 2026-12-03 §1.1: el bloqueo de fecha en eventos
+// privados es el 50 % del presupuesto (RESERVA_BLOQUEO_PCT), calculado en
+// céntimos enteros. El viejo aserto exigía una fianza fija de 100 €: era el
+// residual que mantenía el copy desincronizado del motor de cobro.
+const expectedHuescaDepositCents = Math.round(Math.round(expectedTotal * 100) * RESERVA_BLOQUEO_PCT);
+assert('GEO_DEPOSITO',
+  huescaQuote.depositEur === expectedHuescaDepositCents / 100 &&
+    approx(huescaQuote.pendingEur, (Math.round(expectedTotal * 100) - expectedHuescaDepositCents) / 100) &&
+    approx(huescaQuote.depositEur + huescaQuote.pendingEur, huescaQuote.totalEur),
+  `Bloqueo 50 % ${huescaQuote.depositEur} € + resto ${huescaQuote.pendingEur} € = ${huescaQuote.totalEur} € (cierra al céntimo).`);
+assert('GEO_DEPOSITO_NO_ES_CIFRA_FIJA',
+  huescaQuote.depositEur !== DEPOSITO_STRIPE_EUR || expectedTotal === DEPOSITO_STRIPE_EUR * 2,
+  `El depósito (${huescaQuote.depositEur} €) deriva del presupuesto, no es el literal de terceros (${DEPOSITO_STRIPE_EUR} €).`);
+assert('GEO_DEPOSITO_ESCALA_CON_PRESUPUESTO',
+  madridQuote.depositEur < huescaQuote.depositEur,
+  `Madrid ${madridQuote.depositEur} € < Huesca ${huescaQuote.depositEur} €: el 50 % escala con el total.`);
 assert('GEO_SPLIT_CIERRA', approx(huescaQuote.split80 + huescaQuote.splitEarOs10 + huescaQuote.splitVimume10, huescaQuote.totalEur) &&
   approx(huescaQuote.split80 / huescaQuote.totalEur, SPLIT_SOBERANO.artista),
   `Split 80/10/10 cierra al céntimo (${huescaQuote.split80}/${huescaQuote.splitEarOs10}/${huescaQuote.splitVimume10}).`);
 
-const madridQuote = calculateDispatchQuote({ destination: 'madrid', endHour: 23 });
 assert('GEO_MADRID_FRANQUICIA_CERO', madridQuote.travelEur === 0 && madridQuote.hotelEur === 0 && approx(madridQuote.totalEur, TARIFA_BASE_SOLISTA_EUR),
   `Madrid (60 km) sin coste logístico: total ${madridQuote.totalEur} €.`);
 

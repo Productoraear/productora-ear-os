@@ -3,6 +3,38 @@ import type { NextConfig } from "next";
 import { PROVINCIAS_52_GRAPH } from "./src/lib/constants/seo-data-hydrated";
 
 /**
+ * SSOT canónico del subdirectorio de artistas.
+ * ────────────────────────────────────────────────────────────────────────────
+ * MEDIDO 2026-12-03: `next.config.ts` NO puede importar
+ * `./src/lib/taxonomy/universal-taxonomy-router` porque ese módulo importa a su
+ * vez `@/lib/constants/...`; el transpilador de la config (`next.config.compiled.js`)
+ * no resuelve el alias `@/` y el build aborta con
+ * «Cannot find module './src/lib/constants/seo-data-hydrated'».
+ * Por eso las dos listas que necesita la regla 301 se declaran aquí, y un test
+ * de contrato (`scripts/verify_commercial_deposit_suture.ts`, asertos A5_*)
+ * verifica que siguen siendo idénticas a los SSOT reales. Así la config queda
+ * autocontenida sin convertirse en una segunda fuente de verdad silenciosa.
+ */
+const ARTIST_SUBCATEGORIES_SSOT = [
+  'solistas',
+  'mariachis',
+  'orquestas',
+  'cuartetos-cuerda',
+  'djs',
+  'shows-ecuestres',
+] as const;
+
+const ARTIST_OCCASIONS_SSOT = [
+  'bodas',
+  'ayuntamientos',
+  'aniversarios',
+  'cumpleanos',
+  'residencias-vimume',
+  'corporativo',
+  'fiestas-patronales',
+] as const;
+
+/**
  * 301 de CONTINUIDAD SEO · LISTADO PROVINCIAL DE FINCAS
  * ────────────────────────────────────────────────────────────────────────────
  * El listado provincial de fincas se movió de `/fincas/{provincia}` a
@@ -17,6 +49,33 @@ const FINCAS_PROVINCIA_REDIRECTS = Object.keys(PROVINCIAS_52_GRAPH).map((provinc
   destination: `/fincas/p/${provincia}`,
   permanent: true,
 }));
+
+/**
+ * 301 CANÓNICO · ÁRBOL DE ARTISTAS `/[vertical]/musica/[provincia]/[genero]/[slug]`
+ * ────────────────────────────────────────────────────────────────────────────
+ * La estructura OFICIAL de indexación es provincia-antes-que-género:
+ *   /ayuntamientos/musica/huesca/mariachis/edwin-agudelo      ← CANÓNICA
+ *   /ayuntamientos/musica/mariachis/huesca/edwin-agudelo      ← TRANSPUESTA
+ *
+ * `resolveDirectoryLevels()` acepta ambos órdenes semánticamente (para no
+ * romper enlaces internos), pero eso significa que Googlebot puede rastrear e
+ * indexar la variante transpuesta como página independiente: contenido
+ * duplicado con dos URLs vivas compitiendo por la misma intención. Esta regla
+ * colapsa la variante transpuesta en la canónica con un 301 permanente.
+ *
+ * Implementación genérica: el slug del artista viaja como parámetro libre, de
+ * modo que la regla cubre TODO el roster sin una entrada por artista. La
+ * lista de provincias y géneros se deriva del SSOT (cero duplicación).
+ */
+const ARTIST_CANONICAL_REDIRECTS = ARTIST_OCCASIONS_SSOT.flatMap((vertical) =>
+  ARTIST_SUBCATEGORIES_SSOT.flatMap((genero) =>
+    Object.keys(PROVINCIAS_52_GRAPH).map((provincia) => ({
+      source: `/${vertical}/musica/${genero}/${provincia}/:slug`,
+      destination: `/${vertical}/musica/${provincia}/${genero}/:slug`,
+      permanent: true,
+    })),
+  ),
+);
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -186,6 +245,10 @@ const nextConfig: NextConfig = {
       },
       // 301 SEO · listado provincial de fincas: /fincas/{provincia} -> /fincas/p/{provincia}
       ...FINCAS_PROVINCIA_REDIRECTS,
+      // 301 CANÓNICO · árbol de artistas: colapsa la variante transpuesta
+      // (genero/provincia) en la estructura oficial (provincia/genero) para
+      // impedir duplicidad de indexación en Googlebot.
+      ...ARTIST_CANONICAL_REDIRECTS,
       // ORDEN DIRECTIVA 2026-11-11 · UNIFICACIÓN DE CALCULADORA:
       // `/presupuesto` es la ruta CANÓNICA del cotizador. `/calculadora` (y su
       // alias histórico `/cotizador`, al que apuntaba el conmutador de la propia

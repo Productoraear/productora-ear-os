@@ -22,9 +22,14 @@ import {
   CLASSIC_FIXTURE_KINDS,
   DECOR_FIXTURE_KINDS,
   DECOR_PALETTE_CATALOG,
+  ERGONOMIC_SEAT_CLEARANCE_M,
+  ERGONOMIC_SEAT_WIDTH_M,
   FIXTURE_KINDS,
   FIXTURE_SPEC,
+  FLOOR_MATERIALS,
+  FLOOR_MATERIAL_SPECS,
   GRID_SNAP_OPTIONS_CM,
+  GUEST_PITCH_M,
   GUEST_TAGS,
   LAYER_ORDER,
   MAX_ELEMENT_SCALE,
@@ -36,6 +41,7 @@ import {
   ROTATION_SNAP_OPTIONS_DEG,
   SeatingPlanError,
   TABLE_PRESETS,
+  VANGUARD_FIXTURE_KINDS,
   addFixture,
   addGuest,
   addPresetTable,
@@ -69,6 +75,7 @@ import {
   sendElementToBack,
   setElementLayer,
   setElementLocked,
+  setFloorMaterial,
   setTableChairStyle,
   setTableSeats,
   setTableShape,
@@ -84,6 +91,7 @@ import {
   unseatedGuests,
   updateGuest,
   validatePlan,
+  type FloorMaterial,
 } from '../src/lib/seating/seating-plan.ts';
 import {
   buildBudgetHrefWithPlan,
@@ -773,7 +781,7 @@ assert(
 );
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * 28 · 7 BIBLIOTECAS VECTORIALES (60 FIXTURE KINDS + 4 PRESETS DE MESA + 5 SILLAS)
+ * 28 · 7 BIBLIOTECAS VECTORIALES (66 FIXTURE KINDS + 4 PRESETS DE MESA = 70)
  * ═══════════════════════════════════════════════════════════════════════════ */
 assert(DECOR_PALETTE_CATALOG.length === 7, 'bibliotecas CAD: exactamente 7 pestañas');
 assert(
@@ -787,8 +795,12 @@ assert(
 );
 assert(TABLE_PRESETS.length === 4, 'mesas: 4 presets directos (Ø150, Ø180, Ø200, Imperial 200×100)');
 assert(CHAIR_STYLES.length === 5, 'sillería: 5 estilos seleccionables (chiavari, crossback, tiffany, medallion, rustic-bench)');
-assert(DECOR_FIXTURE_KINDS.length === 50, 'bibliotecas CAD: 50 elementos vectoriales repartidos en las 7 pestañas');
-assert(FIXTURE_KINDS.length === 60, 'bibliotecas CAD: 60 FixtureKind totales (4 clásicos + 6 compat + 50 de 7 bibliotecas)');
+assert(DECOR_FIXTURE_KINDS.length === 56, 'bibliotecas CAD: 56 elementos vectoriales repartidos en las 7 pestañas');
+assert(FIXTURE_KINDS.length === 66, 'bibliotecas CAD: 66 FixtureKind totales (4 clásicos + 6 compat + 56 de 7 bibliotecas)');
+assert(
+  FIXTURE_KINDS.length + TABLE_PRESETS.length === 70,
+  'bibliotecas CAD: 70 elementos vectoriales insertables totales (66 FixtureKind + 4 presets de mesa)',
+);
 
 const withPreset200 = addPresetTable(base, 'round-200', 'tiffany');
 const presetTable = withPreset200.tables[withPreset200.tables.length - 1]!;
@@ -797,27 +809,129 @@ assert(
   'mesas: preset Redonda Ø200 cm inserta 12 sillas con estilo Tiffany',
 );
 
-let allSixtyPlan = buildDefaultPlan({ pax: 16, venueCapacity: 200, eventName: 'Suite 60 CAD' });
+let allSixtySixPlan = buildDefaultPlan({ pax: 16, venueCapacity: 200, eventName: 'Suite 66 CAD' });
 for (const kind of FIXTURE_KINDS) {
   const spec = FIXTURE_SPEC[kind];
   assert(
     spec.width > 0 && spec.height > 0 && spec.heightCm > 0 && spec.label.length > 0 && LAYER_ORDER.includes(spec.defaultLayer),
     `catálogo CAD: ${kind} tiene dimensiones, heightCm (${spec.heightCm}), etiqueta y capa válida`,
   );
-  allSixtyPlan = addFixture(allSixtyPlan, kind);
+  allSixtySixPlan = addFixture(allSixtySixPlan, kind);
 }
-assert(allSixtyPlan.fixtures.length === 60, 'catálogo CAD: los 60 FixtureKind se insertan en el plano');
+assert(allSixtySixPlan.fixtures.length === 66, 'catálogo CAD: los 66 FixtureKind se insertan en el plano');
 
-const allSixtyRoundTrip = decodePlan(encodePlan(allSixtyPlan));
+const allSixtySixRoundTrip = decodePlan(encodePlan(allSixtySixPlan));
 assert(
-  allSixtyRoundTrip.fixtures.length === 60 &&
-    allSixtyRoundTrip.fixtures.every(
+  allSixtySixRoundTrip.fixtures.length === 66 &&
+    allSixtySixRoundTrip.fixtures.every(
       (fixture, idx) =>
         fixture.kind === FIXTURE_KINDS[idx] &&
         resolveElementLayer(fixture) === FIXTURE_SPEC[FIXTURE_KINDS[idx]!].defaultLayer &&
         resolveFixtureHeightCm(fixture) === FIXTURE_SPEC[FIXTURE_KINDS[idx]!].heightCm,
     ),
-  'catálogo CAD: los 60 elementos, sus 6 capas y sus heightCm sobreviven al códec #plan=',
+  'catálogo CAD: los 66 elementos, sus 6 capas y sus heightCm sobreviven al códec #plan=',
+);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * 29 · SUITE VANGUARDISTA §2.B · 7 PAVIMENTOS · ERGONOMÍA · TOKEN BASE=378
+ * ═══════════════════════════════════════════════════════════════════════════ */
+assert(
+  VANGUARD_FIXTURE_KINDS.join(',') === 'tent-transparent,entry-portico,masonry-wall,stone-column,moving-head,esparto-pouf',
+  'vanguardia §2.B: los 6 nuevos FixtureKind están registrados en orden canónico',
+);
+assert(
+  VANGUARD_FIXTURE_KINDS.every((kind, idx) => FIXTURE_KINDS[60 + idx] === kind),
+  'vanguardia §2.B: los 6 nuevos FixtureKind ocupan índices 60..65 al final sin desplazar índices históricos 0..59',
+);
+assert(
+  FIXTURE_KINDS[10] === 'bedouin-10x15' && FIXTURE_KINDS[20] === 'u-table' && FIXTURE_KINDS[59] === 'hedge-planter',
+  'retrocompatibilidad #plan=: índices históricos 10, 20 y 59 intactos',
+);
+assert(
+  FIXTURE_SPEC['tent-transparent'].defaultLayer === 'structure' && FIXTURE_SPEC['tent-transparent'].heightCm === 420,
+  'vanguardia: tent-transparent (structure, H 420 cm)',
+);
+assert(
+  FIXTURE_SPEC['entry-portico'].defaultLayer === 'structure' && FIXTURE_SPEC['entry-portico'].heightCm === 320,
+  'vanguardia: entry-portico (structure, H 320 cm)',
+);
+assert(
+  FIXTURE_SPEC['masonry-wall'].defaultLayer === 'structure' && FIXTURE_SPEC['masonry-wall'].heightCm === 280,
+  'vanguardia: masonry-wall (structure, H 280 cm)',
+);
+assert(
+  FIXTURE_SPEC['stone-column'].defaultLayer === 'structure' && FIXTURE_SPEC['stone-column'].heightCm === 350,
+  'vanguardia: stone-column (structure, H 350 cm)',
+);
+assert(
+  FIXTURE_SPEC['moving-head'].defaultLayer === 'overhead' && FIXTURE_SPEC['moving-head'].heightCm === 320,
+  'vanguardia: moving-head (overhead, H 320 cm)',
+);
+assert(
+  FIXTURE_SPEC['esparto-pouf'].defaultLayer === 'furniture' && FIXTURE_SPEC['esparto-pouf'].heightCm === 42,
+  'vanguardia: esparto-pouf (furniture, H 42 cm)',
+);
+
+/* 7 Pavimentos arquitectónicos + setFloorMaterial + serialización sin penalizar plano base */
+assert(
+  FLOOR_MATERIALS.length === 7 &&
+    FLOOR_MATERIALS.join(',') ===
+      'obsidian-cad,oak-deck,walnut-deck,lawn-grass,microcement,wedding-carpet,caserio-stone',
+  'pavimentos: exactamente 7 FloorMaterial canónicos',
+);
+for (const mat of FLOOR_MATERIALS) {
+  const spec = FLOOR_MATERIAL_SPECS[mat];
+  assert(
+    spec.id === mat &&
+      spec.label.length > 0 &&
+      spec.baseHex.startsWith('#') &&
+      spec.accentHex.startsWith('#') &&
+      spec.strokeHex.startsWith('#'),
+    `pavimentos: spec completo y válido para ${mat}`,
+  );
+}
+assert(
+  setFloorMaterial(base, 'obsidian-cad') === base,
+  'pavimentos: setFloorMaterial con obsidian-cad sobre plano base es idempotente',
+);
+assert(
+  encodePlan(a).length === 378,
+  `códec retrocompatibilidad: token_chars base intacto en 378 (actual=${encodePlan(a).length})`,
+);
+
+for (const mat of FLOOR_MATERIALS) {
+  const withMat = setFloorMaterial(base, mat);
+  assert(
+    setFloorMaterial(withMat, mat) === withMat,
+    `pavimentos: setFloorMaterial(${mat}) es idempotente`,
+  );
+  const decodedMat = decodePlan(encodePlan(withMat));
+  const expectedMat = mat === 'obsidian-cad' ? undefined : mat;
+  assert(
+    decodedMat.floorMaterial === expectedMat,
+    `pavimentos: códec round-trip preserva ${mat}`,
+  );
+  assert(
+    encodePlan(decodedMat) === encodePlan(withMat),
+    `pavimentos: encode→decode→encode estable para ${mat}`,
+  );
+}
+const switchedAndReset = setFloorMaterial(setFloorMaterial(base, 'oak-deck'), 'obsidian-cad');
+assert(
+  encodePlan(switchedAndReset) === encodePlan(base),
+  'pavimentos: volver a obsidian-cad omite el campo y produce token idéntico al base',
+);
+assert(
+  setFloorMaterial(base, 'invalido' as FloorMaterial) === base,
+  'pavimentos: ignora valor desconocido sin mutar',
+);
+
+/* Ergonomía cenital de sillería (45 cm + 15 cm = 60 cm pitch de banquete) */
+assert(ERGONOMIC_SEAT_WIDTH_M === 0.45, 'ergonomía: ancho de silla estándar 0.45 m (45 cm)');
+assert(ERGONOMIC_SEAT_CLEARANCE_M === 0.15, 'ergonomía: holgura lateral estándar 0.15 m (15 cm)');
+assert(
+  Math.round((ERGONOMIC_SEAT_WIDTH_M + ERGONOMIC_SEAT_CLEARANCE_M) * 100) / 100 === GUEST_PITCH_M,
+  'ergonomía: 45 cm + 15 cm equivale exactamente al pitch de servicio (0.60 m)',
 );
 
 /* Informe */

@@ -330,9 +330,51 @@ const PRINT_FIXTURE_RENDERERS: Readonly<Record<FixtureKind, PrintFixtureRenderer
   'sofa-pallet': ({ x, y, w, h }) => <rect x={x} y={y} width={w} height={h} rx={1} fill="#fafafa" stroke="#18181b" strokeWidth={0.85} />,
   'coffee-table': ({ x, y, w, h }) => <rect x={x} y={y} width={w} height={h} rx={1.5} fill="#ffffff" stroke="#18181b" strokeWidth={0.8} />,
   'olive-tree': ({ x, y, w, h }) => (
-    <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) * 0.42} fill="#fafafa" stroke="#18181b" strokeWidth={0.8} strokeDasharray="3 2" />
+    <>
+      <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) * 0.42} fill="#fafafa" stroke="#b85d38" strokeWidth={1.1} />
+      <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) * 0.3} fill="#ffffff" stroke="#18181b" strokeWidth={0.7} strokeDasharray="3 2" />
+    </>
   ),
   'hedge-planter': ({ x, y, w, h }) => <rect x={x} y={y} width={w} height={h} rx={1} fill="#f4f4f5" stroke="#18181b" strokeWidth={0.85} />,
+  'tent-transparent': ({ x, y, w, h }) => (
+    <>
+      <rect x={x} y={y} width={w} height={h} fill="none" stroke="#18181b" strokeWidth={1} />
+      <line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} stroke="#18181b" strokeWidth={0.85} />
+      <line x1={x + w * 0.33} y1={y} x2={x + w * 0.33} y2={y + h} stroke="#71717a" strokeWidth={0.5} />
+      <line x1={x + w * 0.66} y1={y} x2={x + w * 0.66} y2={y + h} stroke="#71717a" strokeWidth={0.5} />
+    </>
+  ),
+  'entry-portico': ({ x, y, w, h }) => (
+    <>
+      <rect x={x + w * 0.06} y={y + h * 0.2} width={w * 0.16} height={h * 0.6} fill="#e4e4e7" stroke="#18181b" strokeWidth={0.8} />
+      <rect x={x + w * 0.78} y={y + h * 0.2} width={w * 0.16} height={h * 0.6} fill="#e4e4e7" stroke="#18181b" strokeWidth={0.8} />
+      <path d={`M ${x + w * 0.14} ${y + h * 0.56} Q ${x + w * 0.5} ${y + h * 0.08} ${x + w * 0.86} ${y + h * 0.56}`} fill="none" stroke="#18181b" strokeWidth={1} />
+    </>
+  ),
+  'masonry-wall': ({ x, y, w, h }) => (
+    <>
+      <rect x={x} y={y} width={w} height={h} fill="#d4d4d8" stroke="#18181b" strokeWidth={0.95} />
+      <line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} stroke="#52525b" strokeWidth={0.5} />
+    </>
+  ),
+  'stone-column': ({ x, y, w, h }) => (
+    <>
+      <rect x={x + 1} y={y + 1} width={Math.max(1, w - 2)} height={Math.max(1, h - 2)} fill="#e4e4e7" stroke="#18181b" strokeWidth={0.9} />
+      <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) * 0.3} fill="#ffffff" stroke="#18181b" strokeWidth={0.7} />
+    </>
+  ),
+  'moving-head': ({ x, y, w, h }) => (
+    <>
+      <rect x={x + 1} y={y + 1} width={Math.max(1, w - 2)} height={Math.max(1, h - 2)} rx={1} fill="#fafafa" stroke="#18181b" strokeWidth={0.8} />
+      <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) * 0.26} fill="#52525b" />
+    </>
+  ),
+  'esparto-pouf': ({ x, y, w, h }) => (
+    <>
+      <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) * 0.42} fill="#fafaf9" stroke="#18181b" strokeWidth={0.85} />
+      <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) * 0.24} fill="none" stroke="#71717a" strokeWidth={0.6} strokeDasharray="2 1" />
+    </>
+  ),
 });
 
 function PlanDiagram({ plan, shapeLabel }: SeatingPrintSheetProps) {

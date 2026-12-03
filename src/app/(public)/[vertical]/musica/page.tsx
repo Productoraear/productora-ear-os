@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description:
       `Directorio global de artistas para ${profile.label.toLowerCase()}: mariachis, solistas, orquestas, cuartetos de cuerda y DJs ` +
       `con despacho geodésico desde el Hub Central Méntrida (${DISPATCH_RULES.franchiseKm} km incluidos, ` +
-      `${DISPATCH_RULES.kmRateEur.toFixed(2).replace('.', ',')} €/km) y fianza Stripe Price-Lock de ${DISPATCH_RULES.depositEur} €.`,
+      `${DISPATCH_RULES.kmRateEur.toFixed(2).replace('.', ',')} €/km) y bloqueo de fecha con el ${Math.round(DISPATCH_RULES.bloqueoPct * 100)} % de reserva.`,
     alternates: { canonical: `https://productoraear.com/${occasion}/musica` },
   };
 }
@@ -67,7 +67,7 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
           <p className="text-lg text-zinc-300 font-light leading-relaxed">
             Directorio global de artistas con matriz de 5 dimensiones (ocasión / categoría / geografía /
             género / artista). Despacho geodésico desde el Hub Central Méntrida y bloqueo de fecha con
-            fianza deducible de {DISPATCH_RULES.depositEur} € (Centralita {CENTRALITA_EAR_OS}).
+            el {Math.round(DISPATCH_RULES.bloqueoPct * 100)} % de reserva (Centralita {CENTRALITA_EAR_OS}).
           </p>
         </header>
 

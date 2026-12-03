@@ -18,7 +18,7 @@
  */
 
 import { NextRequest } from 'next/server';
-import { middleware } from '../src/middleware';
+import { middleware, proxy } from '../src/proxy';
 
 const DEFAULT_HOST = 'www.productoraear.com';
 
@@ -120,6 +120,15 @@ const CASES: readonly ProbeCase[] = [
 ];
 
 let failures = 0;
+
+// El alias `middleware` debe ser la MISMA función que la convención `proxy`.
+// Si divergen, este arnés estaría certificando una lógica que Next.js no ejecuta.
+if (middleware !== proxy) {
+  failures++;
+  console.log('  [FAIL] alias `middleware` no coincide con la función `proxy` exportada');
+} else {
+  console.log('  [OK  ] alias `middleware` === `proxy` (convención Next.js 16)');
+}
 
 for (const testCase of CASES) {
   const host = testCase.host ?? DEFAULT_HOST;

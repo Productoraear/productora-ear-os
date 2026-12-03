@@ -74,6 +74,7 @@
 | artistStudioActions.ts | SIN GUARD | sí |
 | contractSignActions.ts | SIN GUARD | sí |
 | mariachiNetworkActions.ts | SIN GUARD | sí |
+| portal-provider-actions.ts | requireAdmin | no |
 | smartLockActions.ts | SIN GUARD | sí |
 | spaceActions.ts | SIN GUARD | sí |
 | stripeConnectActions.ts | SIN GUARD | sí |

@@ -19,6 +19,7 @@ import {
   Check,
   CircleDot,
   Copy,
+  FileText,
   Grid3X3,
   Image as ImageIcon,
   Link2,
@@ -63,6 +64,7 @@ import {
   seatGuest,
   sendElementToBack,
   setElementLayer,
+  setFloorMaterial,
   setTableChairStyle,
   setTableShape,
   snapRotationDeg,
@@ -76,6 +78,7 @@ import {
   type ChairStyle,
   type DietaryTag,
   type FixtureKind,
+  type FloorMaterial,
   type GridSnapCm,
   type GuestTag,
   type RotationSnapDeg,
@@ -203,6 +206,7 @@ export default function SeatingPlanner({
 
   /* ── Herramientas CAD de control industrial (Directiva CEO 2026-12-02) ───── */
   const [underlay, setUnderlay] = useState<BlueprintUnderlay | null>(null);
+  const underlayBlobUrlRef = useRef<string | null>(null);
   const underlayFileInputRef = useRef<HTMLInputElement>(null);
   const [rulerEnabled, setRulerEnabled] = useState<boolean>(false);
   const [rulerResultM, setRulerResultM] = useState<number | null>(null);
@@ -471,6 +475,10 @@ export default function SeatingPlanner({
     (diameterM: number) => apply((current) => applyRoundDiameter(current, diameterM)),
     [apply],
   );
+  const handleFloorMaterialChange = useCallback(
+    (material: FloorMaterial) => apply((current) => setFloorMaterial(current, material)),
+    [apply],
+  );
 
   const handleRotateBy = useCallback(
     (id: string, delta: number) => {
@@ -620,49 +628,95 @@ export default function SeatingPlanner({
     }
   }, [plan]);
 
-  /* ── Calco de plano arquitectónico + Cinta Métrica Libre ───────────────── */
+  /* ── Calco de plano arquitectónico (PNG/JPG/WebP + PDF) + Cinta Métrica ── */
 
-  const handleUnderlayFileChange = useCallback((file: File | null) => {
-    if (file === null) return;
-    if (!/^image\/(png|jpe?g|webp)$/i.test(file.type)) {
-      setUnderlayNotice('Formato no soportado: usa PNG, JPG o WebP para el calco del plano.');
-      return;
+  const revokeUnderlayBlobUrl = useCallback(() => {
+    if (underlayBlobUrlRef.current !== null) {
+      URL.revokeObjectURL(underlayBlobUrlRef.current);
+      underlayBlobUrlRef.current = null;
     }
-    if (file.size > 8 * 1024 * 1024) {
-      setUnderlayNotice('El plano supera 8 MB: reduce la imagen antes de subirla.');
-      return;
-    }
+  }, []);
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
-      if (dataUrl === null) return;
-      const img = new window.Image();
-      img.onload = () => {
+  useEffect(() => {
+    return () => {
+      revokeUnderlayBlobUrl();
+    };
+  }, [revokeUnderlayBlobUrl]);
+
+  const handleUnderlayFileChange = useCallback(
+    (file: File | null) => {
+      if (file === null) return;
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      const isImage = /^image\/(png|jpe?g|webp)$/i.test(file.type);
+      if (!isPdf && !isImage) {
+        setUnderlayNotice('Formato no soportado: usa PNG, JPG, WebP o PDF para el calco del plano.');
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        setUnderlayNotice('El plano supera 8 MB: reduce el archivo antes de subirlo.');
+        return;
+      }
+
+      if (isPdf) {
+        revokeUnderlayBlobUrl();
+        const blobUrl = URL.createObjectURL(file);
+        underlayBlobUrlRef.current = blobUrl;
         setUnderlay({
-          dataUrl,
+          dataUrl: blobUrl,
+          kind: 'pdf',
           name: file.name,
-          opacity: 0.55,
+          opacity: 0.65,
           scale: 1,
           originX: 0,
           originY: 0,
-          naturalWidth: img.naturalWidth,
-          naturalHeight: img.naturalHeight,
+          naturalWidth: 1122,
+          naturalHeight: 794,
           pxPerMeter: null,
         });
         setCalibrationPoints([]);
         setCalibrationMeasuredM(null);
-        setUnderlayNotice(`${file.name} cargado como calco (${img.naturalWidth} × ${img.naturalHeight} px).`);
+        setUnderlayNotice(
+          `PDF ${file.name} cargado como calco vectorial. Usa el calibrador métrico (2 clics) para ajustar su escala real.`,
+        );
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+        if (dataUrl === null) return;
+        const img = new window.Image();
+        img.onload = () => {
+          revokeUnderlayBlobUrl();
+          setUnderlay({
+            dataUrl,
+            kind: 'image',
+            name: file.name,
+            opacity: 0.55,
+            scale: 1,
+            originX: 0,
+            originY: 0,
+            naturalWidth: img.naturalWidth,
+            naturalHeight: img.naturalHeight,
+            pxPerMeter: null,
+          });
+          setCalibrationPoints([]);
+          setCalibrationMeasuredM(null);
+          setUnderlayNotice(`${file.name} cargado como calco (${img.naturalWidth} × ${img.naturalHeight} px).`);
+        };
+        img.onerror = () => setUnderlayNotice('No se pudo decodificar la imagen del plano.');
+        img.src = dataUrl;
       };
-      img.onerror = () => setUnderlayNotice('No se pudo decodificar la imagen del plano.');
-      img.src = dataUrl;
-    };
-    reader.onerror = () => setUnderlayNotice('Error de lectura del fichero del plano.');
-    reader.readAsDataURL(file);
-  }, []);
+      reader.onerror = () => setUnderlayNotice('Error de lectura del fichero del plano.');
+      reader.readAsDataURL(file);
+    },
+    [revokeUnderlayBlobUrl],
+  );
 
   const handleSetUnderlayOpacity = useCallback((opacity: number) => {
-    setUnderlay((prev) => (prev === null ? prev : { ...prev, opacity: Math.min(1, Math.max(0, opacity)) }));
+    setUnderlay((prev) =>
+      prev === null || prev.locked === true ? prev : { ...prev, opacity: Math.min(1, Math.max(0, opacity)) },
+    );
   }, []);
 
   const handleToggleUnderlayLock = useCallback(() => {
@@ -674,13 +728,14 @@ export default function SeatingPlanner({
   }, []);
 
   const handleRemoveUnderlay = useCallback(() => {
+    revokeUnderlayBlobUrl();
     setUnderlay(null);
     setCalibrationPoints([]);
     setCalibrationMeasuredM(null);
     setCalibrateMode(false);
     if (underlayFileInputRef.current !== null) underlayFileInputRef.current.value = '';
     setUnderlayNotice(null);
-  }, []);
+  }, [revokeUnderlayBlobUrl]);
 
   const handleToggleRuler = useCallback(() => {
     setRulerEnabled((enabled) => !enabled);
@@ -972,31 +1027,44 @@ export default function SeatingPlanner({
           <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
             <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
               <ImageIcon size={12} className="text-[#ecb613]" aria-hidden="true" />
-              Calco de plano (PNG/JPG/WebP)
+              Calco de plano (PNG/JPG/WebP/PDF)
             </span>
             <input
               ref={underlayFileInputRef}
               type="file"
-              accept="image/png,image/jpeg,image/webp"
+              accept="image/png,image/jpeg,image/webp,application/pdf"
               aria-label="Subir plano de sala"
+              data-testid="underlay-file-input"
               className="hidden"
               onChange={(e) => handleUnderlayFileChange(e.target.files?.[0] ?? null)}
             />
             <button
               type="button"
               onClick={() => underlayFileInputRef.current?.click()}
+              data-testid="underlay-upload-button"
               className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 text-[11px] font-bold text-[#ecb613] transition-colors hover:bg-[#ecb613]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
             >
               <Upload size={13} aria-hidden="true" />
               Subir plano de sala
             </button>
             {underlay !== null ? (
-              <p className="truncate text-[10px] font-mono text-[#8E8A80]" title={underlay.name}>
-                {underlay.name}
-              </p>
+              <div className="flex items-center gap-1.5">
+                {underlay.kind === 'pdf' ? (
+                  <span
+                    data-testid="underlay-format-badge"
+                    className="inline-flex shrink-0 items-center gap-1 rounded border border-[#ecb613]/50 bg-[#ecb613]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#ecb613]"
+                  >
+                    <FileText size={10} aria-hidden="true" />
+                    PDF
+                  </span>
+                ) : null}
+                <p className="truncate text-[10px] font-mono text-[#8E8A80]" title={underlay.name}>
+                  {underlay.name}
+                </p>
+              </div>
             ) : (
               <p className="text-[10px] leading-relaxed text-[#8E8A80]">
-                Coloca el plano real del recinto de fondo y ajústalo con el calibrador métrico.
+                Sube PNG, JPG, WebP o PDF (≤ 8 MB) del recinto y ajústalo con el calibrador métrico.
               </p>
             )}
           </div>
@@ -1065,7 +1133,7 @@ export default function SeatingPlanner({
               step={5}
               value={Math.round((underlay?.opacity ?? 0.55) * 100)}
               onChange={(e) => handleSetUnderlayOpacity(Number(e.target.value) / 100)}
-              disabled={underlay === null}
+              disabled={underlay === null || underlay.locked === true}
               aria-label="Opacidad del plano de fondo"
               className="w-full accent-[#ecb613] disabled:opacity-40"
             />
@@ -1193,6 +1261,7 @@ export default function SeatingPlanner({
             plan={plan}
             onRoomChange={handleRoomChange}
             onRoundDiameter={handleRoundDiameter}
+            onFloorMaterialChange={handleFloorMaterialChange}
             onToggleRsvp={handleToggleRsvp}
           />
         </div>

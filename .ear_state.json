@@ -239,5 +239,16 @@
       "depositEur": 100,
       "pendingEur": 471
     }
+  },
+  "sentinel": {
+    "status": "ALL_SYSTEMS_OPERATIONAL_S_CLASS",
+    "cycle": 1,
+    "timestamp": "2026-12-03T13:24:32.407Z",
+    "gatesTotal": 7,
+    "gatesPass": 7,
+    "gatesFail": 0,
+    "gatesSinEvidencia": 0,
+    "heartbeat": "logs\\sentinel_heartbeat.json",
+    "alertLog": "logs\\sentinel_alert.log"
   }
 }

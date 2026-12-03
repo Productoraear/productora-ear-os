@@ -1,3 +1,26 @@
+/**
+ * ════════════════════════════════════════════════════════════════════════════
+ * EAR OS · PROXY GLOBAL (convención Next.js 16) — antes `src/middleware.ts`
+ * ════════════════════════════════════════════════════════════════════════════
+ * MIGRACIÓN 2026-12-03 (bloqueante de compilación, medido en esta sesión):
+ *   Next.js 16.3.5 renombró la convención `middleware.ts` → `proxy.ts` y
+ *   `npm run build` abortaba con Exit 1:
+ *     "⨯ The "middleware" file convention is deprecated.
+ *        Please use "proxy" instead."
+ *   Guía oficial (node_modules/next/dist/docs, convención `proxy`):
+ *     admite export por defecto o export nombrado `proxy`, y `config.matcher`
+ *     conserva idéntica semántica.
+ *   Se conserva el alias `export const middleware = proxy` para no romper
+ *   `scripts/verify_middleware_reachability.ts:21`, que lo importa por nombre.
+ *
+ * Cambio de runtime declarado (mismo documento de migración, v16.0.0):
+ *   `proxy` corre por defecto en Node.js (antes Edge). Este módulo sólo usa
+ *   APIs isomorfas (`NextResponse`, `NextRequest`, `URL`, `URLSearchParams`),
+ *   por lo que es válido en ambos runtimes.
+ *
+ * LÓGICA DE NEGOCIO: SIN CAMBIOS respecto al `middleware` anterior.
+ * ════════════════════════════════════════════════════════════════════════════
+ */
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import {
@@ -8,7 +31,7 @@ import {
 import { resolveLegacyRouteAlias } from '@/lib/routing/legacy-route-aliases';
 
 /**
- * EAR OS Edge Middleware (S-Class)
+ * EAR OS Proxy (S-Class)
  * - P0: Aislamiento y enrutamiento Multi-Dominio (W49_T02)
  *   Inyecta x-ear-vertical y x-ear-vertical-name, valida rutas permitidas por vertical
  *   y gestiona el circuit-breaker independiente sin tumbar el resto del ecosistema.
@@ -151,7 +174,7 @@ function matchesCertifiedDynamicRoute(pathname: string): boolean {
  * Guarda estructural (P0 2026-11-21): `startsWith(prefix)` certificaba también
  * URLs hijas inexistentes (`/proveedores/loquesea`), que el cliente veía como
  * 404 dentro de una superficie que se declara certificada. Se mantiene una
- * lista explícita por razones de coste en Edge (sin fs): sólo los segmentos
+ * lista explícita por razones de coste (sin fs): sólo los segmentos
  * que existen en disco como páginas públicas y que queremos abrir al cliente.
  */
 function isKnownPublicSegment(pathname: string): boolean {
@@ -199,58 +222,9 @@ function hasValidAdminSession(request: NextRequest): boolean {
   return Boolean(token) && (role === 'admin' || role === 'editor');
 }
 
-export function middleware(request: NextRequest) {
-  const url = request.nextUrl;
-  const rawHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || url.host;
-
-  // 0. CANDADO DE SEGURIDAD SSL (HSTS & HTTPS Enforcement)
-  // En producción, forzar redirección 301 inmediata si el tráfico entra sin cifrar (HTTP)
-  const proto = request.headers.get('x-forwarded-proto');
-  const isLocalhost =
-    rawHost.includes('localhost') ||
-    rawHost.includes('127.0.0.1') ||
-    rawHost.includes(':3007') ||
-    rawHost.startsWith('82.29.179.172:8000');
-  if (proto === 'http' && !isLocalhost) {
-    const httpsUrl = new URL(request.url);
-    httpsUrl.protocol = 'https:';
-    httpsUrl.host = rawHost;
-    const sslRedirect = NextResponse.redirect(httpsUrl, 301);
-    sslRedirect.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
-    sslRedirect.headers.set('X-Content-Type-Options', 'nosniff');
-    return sslRedirect;
-  }
-
-  // 0.5. GEO-BLOQUEO ADVERSARIAL S-CLASS: RESTRICCIÓN DE TRÁFICO DESDE COLOMBIA (CO)
-  const clientCountry =
-    request.headers.get('cf-ipcountry') ||
-    request.headers.get('x-vercel-ip-country') ||
-    request.headers.get('x-country-code') ||
-    request.headers.get('geoip-country-code') ||
-    request.headers.get('x-geo-country');
-
-  if (clientCountry && clientCountry.trim().toUpperCase() === 'CO') {
-    if (url.pathname.startsWith('/api/')) {
-      return NextResponse.json(
-        {
-          error: 'GEO_RESTRICTED',
-          message: 'Acceso restringido para el territorio de Colombia (CO). Operativa exclusiva en España y UE.',
-          country: 'CO',
-        },
-        {
-          status: 403,
-          headers: {
-            'x-ear-geoblock': 'restricted-territory-CO',
-            'x-robots-tag': 'noindex, nofollow',
-            'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
-            'X-Content-Type-Options': 'nosniff',
-          },
-        }
-      );
-    }
-
-    return new NextResponse(
-      `<!DOCTYPE html>
+/** Página de geo-restricción (CO) — endurecida y sin dependencias externas. */
+function buildGeoBlockHtml(): string {
+  return `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8"/>
@@ -340,7 +314,7 @@ export function middleware(request: NextRequest) {
 <body>
   <div class="card">
     <div class="badge">
-      <span>🛡️ Geo-Restricción Activa · CO (Colombia)</span>
+      Geo-Restricción Activa · CO (Colombia)
     </div>
     <h1>Acceso No Disponible en su Territorio</h1>
     <p>
@@ -355,18 +329,69 @@ export function middleware(request: NextRequest) {
     </a>
   </div>
 </body>
-</html>`,
-      {
-        status: 403,
-        headers: {
-          'content-type': 'text/html; charset=utf-8',
-          'x-ear-geoblock': 'restricted-territory-CO',
-          'x-robots-tag': 'noindex, nofollow',
-          'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
-          'X-Content-Type-Options': 'nosniff',
+</html>`;
+}
+
+export function proxy(request: NextRequest) {
+  const url = request.nextUrl;
+  const rawHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || url.host;
+
+  // 0. CANDADO DE SEGURIDAD SSL (HSTS & HTTPS Enforcement)
+  // En producción, forzar redirección 301 inmediata si el tráfico entra sin cifrar (HTTP)
+  const proto = request.headers.get('x-forwarded-proto');
+  const isLocalhost =
+    rawHost.includes('localhost') ||
+    rawHost.includes('127.0.0.1') ||
+    rawHost.includes(':3007') ||
+    rawHost.startsWith('82.29.179.172:8000');
+  if (proto === 'http' && !isLocalhost) {
+    const httpsUrl = new URL(request.url);
+    httpsUrl.protocol = 'https:';
+    httpsUrl.host = rawHost;
+    const sslRedirect = NextResponse.redirect(httpsUrl, 301);
+    sslRedirect.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+    sslRedirect.headers.set('X-Content-Type-Options', 'nosniff');
+    return sslRedirect;
+  }
+
+  // 0.5. GEO-BLOQUEO ADVERSARIAL S-CLASS: RESTRICCIÓN DE TRÁFICO DESDE COLOMBIA (CO)
+  const clientCountry =
+    request.headers.get('cf-ipcountry') ||
+    request.headers.get('x-vercel-ip-country') ||
+    request.headers.get('x-country-code') ||
+    request.headers.get('geoip-country-code') ||
+    request.headers.get('x-geo-country');
+
+  if (clientCountry && clientCountry.trim().toUpperCase() === 'CO') {
+    if (url.pathname.startsWith('/api/')) {
+      return NextResponse.json(
+        {
+          error: 'GEO_RESTRICTED',
+          message: 'Acceso restringido para el territorio de Colombia (CO). Operativa exclusiva en España y UE.',
+          country: 'CO',
         },
-      }
-    );
+        {
+          status: 403,
+          headers: {
+            'x-ear-geoblock': 'restricted-territory-CO',
+            'x-robots-tag': 'noindex, nofollow',
+            'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+            'X-Content-Type-Options': 'nosniff',
+          },
+        }
+      );
+    }
+
+    return new NextResponse(buildGeoBlockHtml(), {
+      status: 403,
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'x-ear-geoblock': 'restricted-territory-CO',
+        'x-robots-tag': 'noindex, nofollow',
+        'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
   }
 
   // 1. Resolución de la unidad de negocio soberana por Host (W49_T02)
@@ -396,7 +421,7 @@ export function middleware(request: NextRequest) {
   //      (`/checkout/presupuesto`, `/arsenal/iluminacion-dmx`). Se desvian con
   //      301 PERMANENTE a una superficie certificada, preservando los parametros
   //      del visitante (utm_*, gclid, ref) sin pisar el destino.
-  //      · El mapa de ids opacos (`prov-3446`) es ESTATICO: el Edge no lee disco,
+  //      · El mapa de ids opacos (`prov-3446`) es ESTATICO: el Proxy no lee disco,
   //        asi que se genero desde `src/data/all_providers_database.json` y se
   //        congela en `@/lib/routing/legacy-route-aliases`. Un id sin ficha
   //        conocida cae al directorio (`/proveedores`), nunca a un 404.
@@ -511,6 +536,13 @@ export function middleware(request: NextRequest) {
   return response;
 }
 
+/**
+ * Alias de compatibilidad: `scripts/verify_middleware_reachability.ts:21`
+ * importa `{ middleware }` para ejecutar sus sondas sintéticas.
+ * Next.js sólo consume el export `proxy` como convención de fichero.
+ */
+export const middleware = proxy;
+
 export const config = {
   matcher: [
     /*
@@ -522,3 +554,6 @@ export const config = {
     '/((?!_next/static|_next/image|favicon.ico).*)',
   ],
 };
+
+
+

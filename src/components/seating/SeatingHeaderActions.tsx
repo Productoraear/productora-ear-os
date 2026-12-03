@@ -300,11 +300,35 @@ const FIXTURE_XML_RENDERERS: Readonly<Record<FixtureKind, FixtureXmlRenderer>> =
   'olive-tree': ({ x, y, w, h }) => {
     const cx = x + w / 2;
     const cy = y + h / 2;
-    const r = Math.min(w, h) * 0.42;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ecfdf5" stroke="#15803d" stroke-width="1.1" stroke-dasharray="4 2"/><circle cx="${cx}" cy="${cy}" r="${r * 0.22}" fill="#78350f"/>`;
+    const r = Math.min(w, h) * 0.44;
+    return `<circle cx="${cx}" cy="${cy}" r="${r * 0.88}" fill="#f5e6df" stroke="#b85d38" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${r * 0.68}" fill="#ecfdf5" stroke="#15803d" stroke-width="1" stroke-dasharray="3 2"/><circle cx="${cx}" cy="${cy}" r="${r * 0.22}" fill="#78350f"/>`;
   },
   'hedge-planter': ({ x, y, w, h }) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#ecfdf5" stroke="#15803d" stroke-width="1.1"/><line x1="${x + 3}" y1="${y + h / 2}" x2="${x + w - 3}" y2="${y + h / 2}" stroke="#16a34a" stroke-width="0.8" stroke-dasharray="3 2"/>`,
+  'tent-transparent': ({ x, y, w, h }) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f0f9ff" fill-opacity="0.65" stroke="#0369a1" stroke-width="1.3"/><line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#0369a1" stroke-width="1.3"/><line x1="${x + w * 0.25}" y1="${y}" x2="${x + w * 0.25}" y2="${y + h}" stroke="#38bdf8" stroke-width="0.7"/><line x1="${x + w * 0.5}" y1="${y}" x2="${x + w * 0.5}" y2="${y + h}" stroke="#38bdf8" stroke-width="0.7"/><line x1="${x + w * 0.75}" y1="${y}" x2="${x + w * 0.75}" y2="${y + h}" stroke="#38bdf8" stroke-width="0.7"/>`,
+  'entry-portico': ({ x, y, w, h }) =>
+    `<rect x="${x + w * 0.06}" y="${y + h * 0.2}" width="${w * 0.16}" height="${h * 0.6}" fill="#e7e5e4" stroke="#18181b" stroke-width="1.1"/><rect x="${x + w * 0.78}" y="${y + h * 0.2}" width="${w * 0.16}" height="${h * 0.6}" fill="#e7e5e4" stroke="#18181b" stroke-width="1.1"/><path d="M ${x + w * 0.14} ${y + h * 0.56} Q ${x + w * 0.5} ${y + h * 0.06} ${x + w * 0.86} ${y + h * 0.56}" fill="none" stroke="#18181b" stroke-width="1.4"/>`,
+  'masonry-wall': ({ x, y, w, h }) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d6d3d1" stroke="#18181b" stroke-width="1.3"/><line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#57534e" stroke-width="0.7"/><line x1="${x + w * 0.25}" y1="${y}" x2="${x + w * 0.25}" y2="${y + h / 2}" stroke="#57534e" stroke-width="0.7"/><line x1="${x + w * 0.5}" y1="${y + h / 2}" x2="${x + w * 0.5}" y2="${y + h}" stroke="#57534e" stroke-width="0.7"/><line x1="${x + w * 0.75}" y1="${y}" x2="${x + w * 0.75}" y2="${y + h / 2}" stroke="#57534e" stroke-width="0.7"/>`,
+  'stone-column': ({ x, y, w, h }) => {
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    const r = Math.min(w, h) * 0.31;
+    return `<rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" fill="#e7e5e4" stroke="#18181b" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#18181b" stroke-width="1"/>`;
+  },
+  'moving-head': ({ x, y, w, h }) => {
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    const r = Math.min(w, h) * 0.34;
+    return `<rect x="${cx - r}" y="${cy - r * 0.85}" width="${r * 2}" height="${r * 1.7}" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="${r * 0.55}" fill="#ecb613" stroke="#713f12" stroke-width="0.9"/>`;
+  },
+  'esparto-pouf': ({ x, y, w, h }) => {
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    const r = Math.min(w, h) * 0.42;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fef3c7" stroke="#92400e" stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="${r * 0.65}" fill="none" stroke="#92400e" stroke-width="0.8" stroke-dasharray="3 2"/><circle cx="${cx}" cy="${cy}" r="${r * 0.3}" fill="none" stroke="#92400e" stroke-width="0.7"/>`;
+  },
 });
 
 function buildSingleFixtureSvgMarkup(

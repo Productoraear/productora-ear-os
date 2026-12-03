@@ -19,7 +19,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, Check, Ruler } from 'lucide-react';
+import { AlertTriangle, Check, Layers, Ruler } from 'lucide-react';
 import {
   CANONICAL_ROUND_DIAMETERS_M,
   MAX_ROOM_M,
@@ -35,12 +35,21 @@ import {
   roundDiameterM,
   squareMetersPerGuest,
 } from '@/lib/seating/seating-room';
-import { DIETARY_INFO, DIETARY_TAGS, type DietaryTag, type SeatingPlan } from '@/lib/seating/seating-plan';
+import {
+  DIETARY_INFO,
+  DIETARY_TAGS,
+  FLOOR_MATERIALS,
+  FLOOR_MATERIAL_SPECS,
+  type DietaryTag,
+  type FloorMaterial,
+  type SeatingPlan,
+} from '@/lib/seating/seating-plan';
 
 export interface RoomSetupPanelProps {
   readonly plan: SeatingPlan;
   readonly onRoomChange: (dimensions: { readonly widthM: number; readonly lengthM: number }) => void;
   readonly onRoundDiameter: (diameterM: number) => void;
+  readonly onFloorMaterialChange?: (material: FloorMaterial) => void;
   readonly onToggleRsvp: (guest: { readonly id: string; readonly rsvp: 'pending' | 'confirmed' }) => void;
 }
 
@@ -117,10 +126,12 @@ export default function RoomSetupPanel({
   plan,
   onRoomChange,
   onRoundDiameter,
+  onFloorMaterialChange,
   onToggleRsvp,
 }: RoomSetupPanelProps) {
   const room = roomDimensionsOf(plan);
   const aisles = auditAisles(plan);
+  const activeFloorMaterial: FloorMaterial = plan.floorMaterial ?? 'obsidian-cad';
   const [dietTag, setDietTag] = useState<'all' | DietaryTag>('all');
   const [onlyConfirmed, setOnlyConfirmed] = useState(false);
 
@@ -197,6 +208,60 @@ export default function RoomSetupPanel({
               actual Ø {metersLabel(currentDiameter)} m · separación 0,60 m/pax
             </span>
           </div>
+        </div>
+      </div>
+
+      {/* 2B · PAVIMENTO / SUELO DE SALA (7 MATERIALES PARAMÉTRICOS) --------- */}
+      <div className="space-y-2 border-t border-white/[0.10] pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[#ecb613]">
+            <Layers size={12} strokeWidth={1.75} aria-hidden="true" /> Pavimento / Suelo de sala
+          </p>
+          <span className="font-mono text-[10px] text-[#8E8A80]">
+            activo: {FLOOR_MATERIAL_SPECS[activeFloorMaterial].label} · deshacible con Ctrl+Z
+          </span>
+        </div>
+        <div
+          data-testid="floor-material-selector"
+          role="group"
+          aria-label="Selector de pavimento de sala"
+          className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7"
+        >
+          {FLOOR_MATERIALS.map((mat) => {
+            const spec = FLOOR_MATERIAL_SPECS[mat];
+            const isActive = activeFloorMaterial === mat;
+            return (
+              <button
+                key={mat}
+                type="button"
+                onClick={() => onFloorMaterialChange?.(mat)}
+                aria-pressed={isActive}
+                data-testid={`floor-material-${mat}`}
+                className={`group flex min-h-[44px] items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
+                  isActive
+                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#F4F1EA]'
+                    : 'border-white/[0.12] bg-[#0F0F16] text-[#C9C4B8] hover:border-white/35 hover:text-white'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="relative h-5 w-5 shrink-0 overflow-hidden rounded-md border"
+                  style={{
+                    backgroundColor: spec.baseHex,
+                    borderColor: spec.strokeHex,
+                  }}
+                >
+                  <span
+                    className="absolute inset-x-0 bottom-0 h-2"
+                    style={{ backgroundColor: spec.accentHex, opacity: 0.78 }}
+                  />
+                </span>
+                <span className="truncate font-mono text-[10px] font-semibold leading-tight">
+                  {spec.label}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

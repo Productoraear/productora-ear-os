@@ -23,6 +23,7 @@ import {
   DIETARY_TAGS,
   FIXTURE_KINDS,
   FIXTURE_SPEC,
+  FLOOR_MATERIALS,
   GUEST_TAGS,
   LAYER_ORDER,
   clampSeats,
@@ -36,6 +37,7 @@ import {
   type ChairStyle,
   type DietaryTag,
   type FixtureKind,
+  type FloorMaterial,
   type GuestTag,
   type RsvpState,
   type SeatingFixture,
@@ -98,6 +100,17 @@ const CHAIR_STYLE_CODE: Readonly<Record<ChairStyle, string>> = Object.freeze({
   tiffany: 't',
   medallion: 'm',
   'rustic-bench': 'b',
+});
+
+/** Códigos compactos de los 7 pavimentos arquitectónicos (se omite 'obsidian-cad' por defecto). */
+const FLOOR_MATERIAL_CODE: Readonly<Record<FloorMaterial, string>> = Object.freeze({
+  'obsidian-cad': 'o',
+  'oak-deck': 'k',
+  'walnut-deck': 'w',
+  'lawn-grass': 'g',
+  microcement: 'm',
+  'wedding-carpet': 'c',
+  'caserio-stone': 's',
 });
 
 const MAX_HASH_LENGTH = 32000;
@@ -201,6 +214,15 @@ function decodeChairStyleCell(cell: string | undefined): ChairStyle | undefined 
     throw new SeatingPlanError('UNKNOWN_SCHEMA', `estilo de silla desconocido: ${cell}`);
   }
   return matched;
+}
+
+function decodeFloorMaterialCell(cell: string | undefined): FloorMaterial | undefined {
+  if (cell === undefined || cell === '' || cell === '-') return undefined;
+  const matched = FLOOR_MATERIALS.find((candidate) => FLOOR_MATERIAL_CODE[candidate] === cell);
+  if (matched === undefined) {
+    throw new SeatingPlanError('UNKNOWN_SCHEMA', `pavimento desconocido: ${cell}`);
+  }
+  return matched === 'obsidian-cad' ? undefined : matched;
 }
 
 function decodePositiveCmCell(cell: string | undefined): number | undefined {
@@ -389,11 +411,17 @@ export function encodePlan(plan: SeatingPlan): string {
   const tableIndexById = new Map<string, number>();
   plan.tables.forEach((table, index) => tableIndexById.set(table.id, index));
 
+  const floorCode =
+    plan.floorMaterial !== undefined && plan.floorMaterial !== 'obsidian-cad'
+      ? FLOOR_MATERIAL_CODE[plan.floorMaterial]
+      : undefined;
+
   const header = [
     indexOf(plan.eventName),
     String(plan.pax),
     String(plan.venueCapacity),
     String(SCHEMA_VERSION),
+    ...(floorCode !== undefined ? [floorCode] : []),
   ].join(',');
 
   const rows = plan.tables.map((table) => {
@@ -483,10 +511,11 @@ export function decodePlan(token: string): SeatingPlan {
   const values = (valuesRaw ?? '').length === 0 ? [] : (valuesRaw ?? '').split('~');
 
   const header = headerRaw.split(',');
-  const isV2 = header.length === 4 && header[3] === String(SCHEMA_VERSION);
+  const isV2 = (header.length === 4 || header.length === 5) && header[3] === String(SCHEMA_VERSION);
   if (!isV2 && header.length !== 3) {
     throw new SeatingPlanError('UNKNOWN_SCHEMA', 'cabecera inválida');
   }
+  const floorMaterial = isV2 ? decodeFloorMaterialCell(header[4]) : undefined;
 
   const pax = Number.parseInt(header[1] ?? '', 10);
   const venueCapacity = Number.parseInt(header[2] ?? '', 10);
@@ -522,6 +551,7 @@ export function decodePlan(token: string): SeatingPlan {
     eventName: readValue({ values, position: 0 }, header[0] ?? '').slice(0, 80),
     pax,
     venueCapacity: Number.isFinite(venueCapacity) ? Math.max(0, venueCapacity) : 0,
+    ...(floorMaterial !== undefined ? { floorMaterial } : {}),
     tables,
     fixtures,
     guests,

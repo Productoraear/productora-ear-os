@@ -9,6 +9,7 @@ import {
   type ArtistCanonicalSubcategory,
 } from '@/lib/taxonomy/universal-taxonomy-router';
 import { OCCASION_PROFILES, resolveOccasion } from '@/lib/artists/artist-occasions';
+import { RESERVA_BLOQUEO_PCT } from '@/lib/constants/ear-os-ssot';
 
 interface Props {
   params: Promise<{ vertical: string; nivel3: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (occasion && isProv) {
     return {
       title: `Música para ${OCCASION_PROFILES[occasion].label} en ${prov.name} · Directorio de Artistas | Productora EAR`,
-      description: `Artistas para ${OCCASION_PROFILES[occasion].label.toLowerCase()} en ${prov.name} (${prov.distanceFromHubKm} km desde Hub Méntrida): mariachis, solistas, orquestas, cuartetos y DJs con fianza deducible de 100 €.`,
+      description: `Artistas para ${OCCASION_PROFILES[occasion].label.toLowerCase()} en ${prov.name} (${prov.distanceFromHubKm} km desde Hub Méntrida): mariachis, solistas, orquestas, cuartetos y DJs con bloqueo de fecha del ${Math.round(RESERVA_BLOQUEO_PCT * 100)} % de reserva.`,
     };
   }
   if (occasion) {

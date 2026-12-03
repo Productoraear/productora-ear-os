@@ -22,10 +22,17 @@ import { useNeuralTunnelStore } from '@/store/useNeuralTunnelStore';
 import {
   CENTRALITA_EAR_OS,
   AJUSTE_PREVENTIVO_B2G_EUR,
-  LIMITE_B2G_LCSP_EUR
+  LIMITE_B2G_LCSP_EUR,
+  DEPOSITO_STRIPE_EUR
 } from '@/lib/constants/ear-os-ssot';
 
 type InstType = 'gobiernos' | 'ayuntamientos' | 'fundaciones';
+
+/** Destino del expediente administrativo (tripleta documental del portal). */
+const FACe_TRIPLETA_HREF = '#tripleta-lcsp';
+/** Destino del bloqueo preventivo institucional (fianza Stripe deducible). */
+const FIANZA_HREF = '/b2g#bloqueo-preventivo';
+const FIANZA_100_LABEL = `${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €`;
 
 export default function AyuntamientosB2GPage() {
   const [selectedInst, setSelectedInst] = useState<InstType>('ayuntamientos');
@@ -195,6 +202,46 @@ export default function AyuntamientosB2GPage() {
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/5 space-y-2">
                   <div className="font-bold text-white uppercase font-mono text-[#06b6d4]">Pacto Dual Social VIMUME</div>
                   <p>Jornada gratuita de estimulación cognitiva para la residencia municipal de mayores con cada festejo.</p>
+                </div>
+              </div>
+
+              {/* DUALIDAD DE COBRO B2G (DIRECTIVA CEO §1.2) */}
+              <div className="pt-5 border-t border-white/10 space-y-3">
+                <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+                  Vía de formalización · elige el régimen de tu expediente
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {/* BOTÓN PRIMARIO · EXPEDIENTE LCSP SIN TARJETA */}
+                  <a
+                    href={FACe_TRIPLETA_HREF}
+                    onClick={() => setSelectedInst('ayuntamientos')}
+                    className="group flex flex-col gap-1.5 p-4 rounded-2xl bg-[#06b6d4] hover:bg-cyan-400 text-black transition-all shadow-[0_0_24px_rgba(6,182,212,0.28)] hover:scale-[1.01] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] font-black uppercase tracking-wider">
+                      <FileText size={14} />
+                      <span>Tramitar Pliego Menor Art. 118 LCSP (Facturación FACe / DIR3)</span>
+                    </span>
+                    <span className="text-[10px] leading-snug opacity-80 font-sans">
+                      Genera la orden de expediente administrativo. Sin tarjeta: se emite memoria
+                      justificativa, Facturae v3.2.2 y certificado de RC para Secretaría e Intervención.
+                    </span>
+                  </a>
+
+                  {/* BOTÓN SECUNDARIO · BLOQUEO PREVENTIVO CON FIANZA */}
+                  <a
+                    href={FIANZA_HREF}
+                    className="group flex flex-col gap-1.5 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-[#06b6d4]/35 text-white transition-all hover:border-[#06b6d4] cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#06b6d4]">
+                      <ShieldCheck size={14} />
+                      <span>Bloqueo Preventivo Institucional (Fianza {FIANZA_100_LABEL})</span>
+                    </span>
+                    <span className="text-[10px] leading-snug text-zinc-400 font-sans">
+                      Para comisiones de fiestas o pagos de retención que necesitan inmovilizar la
+                      fecha antes de la apertura del expediente. Importe deducible del contrato menor.
+                    </span>
+                  </a>
                 </div>
               </div>
             </div>

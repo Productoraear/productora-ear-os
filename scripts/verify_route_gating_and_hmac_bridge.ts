@@ -41,9 +41,10 @@ function assert(label: string, condition: boolean, detail?: string): void {
 
 /* ── BLOQUE 1 · ROUTE-GATING ─────────────────────────────────────────────── */
 
-console.log('── BLOQUE 1 · ROUTE-GATING (middleware) ──');
+console.log('── BLOQUE 1 · ROUTE-GATING (proxy, convención Next.js 16) ──');
 
-const middlewareSource: string = readFileSync(path.join(repoRoot, 'src', 'middleware.ts'), 'utf8');
+// Next.js 16 renombró `middleware.ts` → `proxy.ts`. El arnés lee la ruta viva.
+const middlewareSource: string = readFileSync(path.join(repoRoot, 'src', 'proxy.ts'), 'utf8');
 
 const EXPECTED_CERTIFIED: readonly string[] = [
   '/',

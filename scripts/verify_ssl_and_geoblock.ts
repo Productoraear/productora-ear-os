@@ -13,7 +13,7 @@
  */
 
 import { NextRequest } from 'next/server';
-import { middleware } from '../src/middleware';
+import { middleware } from '../src/proxy';
 
 function assert(condition: boolean, message: string) {
   if (!condition) {

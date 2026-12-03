@@ -461,7 +461,7 @@ Expedido a petición del Ayuntamiento de ${municipio} a fecha ${new Date().toLoc
         </div>
 
         {/* PASO 4: DESCARGA DE LA TRIPLETA DOCUMENTAL INMEDIATA */}
-        <div className="space-y-4 pt-2">
+        <div id="tripleta-lcsp" className="space-y-4 pt-2 scroll-mt-24">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-[#06b6d4] text-black font-bold text-xs flex items-center justify-center font-mono">

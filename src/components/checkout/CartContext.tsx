@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useRef, useMemo,
 import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
+  RESERVA_BLOQUEO_PCT,
   SPLIT_SOBERANO,
 } from '@/lib/constants/ear-os-ssot';
 
@@ -75,7 +76,7 @@ export interface SovereignSettlementSplit {
   providersTotalCents: number; // 80%
   earOsCents: number; // 10%
   vimumeCents: number; // 10%
-  depositDeductedCents: number; // 10,000 cents = 100.00 €
+  depositDeductedCents: number; // Bloqueo de fecha = 50 % del total (céntimos enteros)
   pendingFinalSettlementCents: number; // totalCents - depositDeductedCents
   providersBreakdown: ProviderBreakdown[];
   priceLockSha256: string;
@@ -487,8 +488,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const subtotalEur = subtotalCents / 100;
 
-  // Depósito Stripe 100 € deducible (10.000 cts)
-  const depositCents = items.length > 0 ? Math.round(DEPOSITO_STRIPE_EUR * 100) : 0;
+  // ── BLOQUEO DE FECHA · 50 % DE RESERVA (DIRECTIVA CEO §1.1) ─────────────────
+  // El depósito del carrito privado es el PORCENTAJE CANÓNICO del presupuesto
+  // (RESERVA_BLOQUEO_PCT = 0,5) en céntimos enteros, jamás una cifra fija.
+  // Mismo régimen que `computeArtistDepositSettlement` y `calculateDispatchQuote`.
+  const depositCents = items.length > 0 ? Math.round(subtotalCents * RESERVA_BLOQUEO_PCT) : 0;
   const fianzaStripeEur = depositCents / 100;
 
   const pendingBalanceCents = Math.max(0, subtotalCents - depositCents);

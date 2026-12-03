@@ -29,6 +29,7 @@ import {
   SUPLEMENTO_HOTEL_EUR,
   HORA_FIN_HOTEL,
   DEPOSITO_STRIPE_EUR,
+  RESERVA_BLOQUEO_PCT,
   SPLIT_SOBERANO,
   LIMITE_SPL_DB,
   WATTS_PER_PAX,
@@ -118,7 +119,10 @@ export function resolveProvinceDispatch(destination: string): ProvinceDispatchRe
  * Cotiza el despacho completo de un artista desde el Hub Méntrida:
  *  - Base artística (suelo SSOT 350 € o caché explícito, jamás por debajo).
  *  - Franquicia logística + tarifa km + suplemento hotel (SSOT).
- *  - Split Soberano 80/10/10 y depósito Price-Lock 100 % deducible.
+ *  - Bloqueo de Fecha con el 50 % de Reserva (RESERVA_BLOQUEO_PCT), en céntimos
+ *    enteros, idéntico al motor de cobro `computeArtistDepositSettlement`
+ *    (DIRECTIVA SUPREMA S-CLASS 2026-12-03 §1.1 · INV-03 · INV-10).
+ *  - Split Soberano 80/10/10.
  *  - Rider acústico Ley 37/2003 (12 W/pax, < 75 dB SPL).
  */
 export function calculateDispatchQuote(input: DispatchQuoteInput): DispatchQuote {
@@ -135,7 +139,14 @@ export function calculateDispatchQuote(input: DispatchQuoteInput): DispatchQuote
   const baseEur = Math.max(requestedBase, TARIFA_BASE_SOLISTA_EUR);
 
   const totalEur = roundEur(baseEur + logistics.travelCost + logistics.hotelSupplement);
-  const pendingEur = Math.max(0, roundEur(totalEur - DEPOSITO_STRIPE_EUR));
+
+  // BLOQUEO DE FECHA · 50 % DE RESERVA (Eventos Privados, Edwin Agudelo "Paciente Cero").
+  // Aritmética en céntimos enteros para eliminar deriva flotante y coincidir
+  // exactamente con `computeArtistDepositSettlement` (motor único de cobro).
+  const totalCents = Math.round(totalEur * 100);
+  const depositCents = Math.round(totalCents * RESERVA_BLOQUEO_PCT);
+  const depositEur = depositCents / 100;
+  const pendingEur = Math.max(0, (totalCents - depositCents) / 100);
 
   const rawPax = input.audiencePax;
   const pax = Number.isFinite(rawPax) && (rawPax as number) > 0 ? Math.round(rawPax as number) : 120;
@@ -159,7 +170,7 @@ export function calculateDispatchQuote(input: DispatchQuoteInput): DispatchQuote
     logisticsEur: logistics.totalLogistics,
     baseEur,
     totalEur,
-    depositEur: DEPOSITO_STRIPE_EUR,
+    depositEur,
     pendingEur,
     endHour,
     split80,
@@ -185,7 +196,13 @@ export const DISPATCH_RULES = Object.freeze({
   hotelThresholdKm: LOGISTICA_KM_HOTEL,
   hotelEur: SUPLEMENTO_HOTEL_EUR,
   hotelEndHour: HORA_FIN_HOTEL,
-  depositEur: DEPOSITO_STRIPE_EUR,
+  /**
+   * Porcentaje canónico de reserva de bloqueo de fecha (50 %).
+   * El importe en euros NUNCA es una constante: se calcula por presupuesto.
+   */
+  bloqueoPct: RESERVA_BLOQUEO_PCT,
+  /** Fianza fija de terceros del directorio (Paciente Cero exento). */
+  depositoTercerosEur: DEPOSITO_STRIPE_EUR,
   baseEur: TARIFA_BASE_SOLISTA_EUR,
   wattsPerPax: WATTS_PER_PAX,
   splLimitDb: LIMITE_SPL_DB,

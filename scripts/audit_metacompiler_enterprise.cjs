@@ -99,15 +99,15 @@ function record({ id, severity, area, claim, state, evidence, detail }) {
 // A. MIDDLEWARE · GATING Y CANIBALIZACIÓN DE URLs
 // ───────────────────────────────────────────────────────────────────────────
 function auditMiddleware() {
-  const src = readSource('src/middleware.ts');
+  const src = readSource('src/proxy.ts');
   if (!src) {
     return record({
       id: 'MC-A1',
       severity: 'P0',
       area: 'middleware',
-      claim: 'Existe src/middleware.ts con el route-gating',
+      claim: 'Existe src/proxy.ts (convención Next.js 16) con el route-gating',
       state: 'SIN_EVIDENCIA',
-      evidence: { file: 'src/middleware.ts', exists: false },
+      evidence: { file: 'src/proxy.ts', exists: false },
     });
   }
 
@@ -131,7 +131,7 @@ function auditMiddleware() {
         ? 'VERIFICADO'
         : 'SIN_EVIDENCIA',
     evidence: {
-      file: 'src/middleware.ts',
+      file: 'src/proxy.ts',
       line: lineOf(src, 'redirected-to-certified-route'),
       certifiedRoutes: certified,
     },
@@ -153,7 +153,7 @@ function auditMiddleware() {
       area: 'middleware',
       claim: `Ruta de conversión ${route} certificada (${why})`,
       state: isListed ? 'VERIFICADO' : 'FACHADA',
-      evidence: { file: 'src/middleware.ts', certifiedRoutes: certified, expected: route },
+      evidence: { file: 'src/proxy.ts', certifiedRoutes: certified, expected: route },
       detail: isListed
         ? 'Ruta presente en la lista blanca de producción.'
         : 'Ruta ausente: el middleware la refluye a /celebraciones en producción.',
@@ -169,7 +169,7 @@ function auditMiddleware() {
     claim: 'Las rutas dinámicas de agenda se validan con patrón, no con plantilla literal',
     state: /CERTIFIED_DYNAMIC_ROUTE_PATTERNS/.test(src) ? 'VERIFICADO' : 'SOSPECHOSO',
     evidence: {
-      file: 'src/middleware.ts',
+      file: 'src/proxy.ts',
       line: lineOf(src, 'CERTIFIED_DYNAMIC_ROUTE_PATTERNS'),
     },
     detail:
@@ -184,7 +184,7 @@ function auditMiddleware() {
     area: 'middleware',
     claim: 'El gate emite cabecera con la ruta que absorbió (diagnóstico)',
     state: /x-ear-route-gating-sank/.test(src) ? 'VERIFICADO' : 'SOSPECHOSO',
-    evidence: { file: 'src/middleware.ts', line: lineOf(src, 'x-ear-route-gating-sank') },
+    evidence: { file: 'src/proxy.ts', line: lineOf(src, 'x-ear-route-gating-sank') },
     detail: 'Sin esta cabecera, un 307 no dice a qué URL se comió el gate.',
   });
 }

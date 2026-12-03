@@ -1,3 +1,263 @@
+# SIGMA://CLOSE/v1 · SUTURA DE DISCURSO COMERCIAL (50 % PRIVADO vs B2G), SANEAMIENTO NPM CI Y 301 CANÓNICO
+- **Task ID:** `COMMERCIAL_SUTURE_50_VS_B2G_AND_CANONICAL_301`
+- **Fecha:** 2026-12-03 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — *DIRECTIVA SUPREMA S-CLASS: SUTURA DE DISCURSO COMERCIAL (50 % VS B2G), SANEAMIENTO NPM CI Y ARRANQUE STANDALONE*
+- **Ejecutor:** Cline (Especialista Senior / El Obrero)
+- **estado_bloque:** VERIFICADO en código y arnés; `SIN_EVIDENCIA` en arranque standalone sobre Coolify. Aprobación formal del Arquitecto pendiente (`worker_may_self_approve: false`)
+
+## hechos (con causa raíz medida)
+
+1. **El residual «100 €» no estaba en el copy: estaba en el motor.**
+   `src/lib/logistics/dispatch-calculator.ts:162` devolvía `depositEur: DEPOSITO_STRIPE_EUR` (constante de 100 €)
+   y `:138` calculaba `pendingEur` restando esa constante. Ese `quote.depositEur` alimentaba **toda** la copy del
+   storefront polimórfico (`[vertical]/musica/[nivel3]/[nivel4]/[slug]/page.tsx`, 14 interpolaciones), el índice
+   `[vertical]/musica/page.tsx` y `api/universo/logistics`. El motor de cobro real
+   (`src/lib/payments/artist-deposit-settlement.ts`, régimen `PACIENTE_CERO_50_PORCENTO`) **ya cobraba el 50 %**:
+   la pasarela y el discurso comercial estaban divergentes. Ahora `depositEur` =
+   `round(totalCents * RESERVA_BLOQUEO_PCT) / 100` en céntimos enteros y `pendingEur` se recalcula del mismo par,
+   de modo que reserva + resto cierra al céntimo.
+2. **Confirmación visual del defecto (antes del parche):** `SovereignFullCheckoutExperience.tsx:80` usaba
+   `contextFianza > 0 ? contextFianza : 100` mientras la propia UI rotulaba «Reserva Pagada (50%)» — la etiqueta
+   decía 50 % y el importe era un literal de 100 €.
+3. **Literales de fianza eliminados:** `src/app/(public)/[vertical]/musica/[nivel3]/page.tsx:31` anunciaba en su
+   `meta description` «fianza deducible de 100 €» (texto fijo, indexable por Googlebot).
+4. **Dualidad B2G inexistente en UI:** `/ayuntamientos` no ofrecía el pliego Art. 118 LCSP como acción primaria.
+   Se añade bloque de doble vía; el botón primario ancla a `#tripleta-lcsp` (id nuevo en
+   `B2GMunicipalFastTrackPortal.tsx`) y el secundario a `/b2g#bloqueo-preventivo`. La fianza se compone desde
+   `DEPOSITO_STRIPE_EUR` (cero literal).
+5. **301 transpuesto ausente:** `resolveDirectoryLevels()` acepta género/provincia y provincia/género, luego
+   Googlebot podía indexar ambas como URLs vivas. `next.config.ts` gana `ARTIST_CANONICAL_REDIRECTS`
+   (7 ocasiones × 6 géneros × 52 provincias, slug libre) que colapsa la transpuesta en la canónica con 301.
+6. **`npm ci` roto por ENTORNO, no por repositorio.** `node_modules/.bin` estaba vacío (0 entradas) y
+   `npm ci` aborta con `exit 1` en `better-sqlite3@13.0.3` → `node-gyp rebuild` →
+   *«Could not find any Visual Studio installation to use»*. No hay VS C++ Build Tools en la estación.
+   Resuelto con `npm ci --ignore-scripts` (**1124 paquetes, `NPMCI_EXIT=0`, 13 min**) + `prisma generate` manual.
+   `node_modules/.bin` repoblado y verificado por contenido: `tsc.cmd`, `next.cmd`, `prisma.cmd`, `eslint.cmd`.
+7. **Build abortado por import cruzado en la config (defecto propio, corregido).**
+   `next.config.ts` importaba `./src/lib/taxonomy/universal-taxonomy-router`, que a su vez importa `@/lib/constants/...`.
+   El transpilador de la config (`next.config.compiled.js`) no resuelve el alias `@/` y `next build` aborta con
+   `Error: Cannot find module './src/lib/constants/seo-data-hydrated'`. Se sustituyeron esos imports por dos listas
+   `as const` locales y se añadieron los asertos `A5_GENEROS_SINCRONIZADOS_SSOT` / `A5_OCASIONES_SINCRONIZADAS_SSOT`
+   que fallan si la copia local se desvía del SSOT real.
+
+---
+
+# SIGMA://CLOSE/v1 · CERTIFICACIÓN EN VIVO DE RUTAS, SMOKE TEST Y CIERRE
+- **Task ID:** `LIVE_ROUTE_SMOKE_AND_PROXY_MIGRATION`
+- **Fecha:** 2026-12-03 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — *DIRECTIVA SUPREMA S-CLASS: CERTIFICACIÓN EN VIVO DE RUTAS, SMOKE TEST Y CIERRE*
+- **Ejecutor:** Cline (Especialista Senior / El Obrero)
+
+## cambios (rutas exactas)
+
+| Ruta | Cambio |
+|---|---|
+| `src/lib/logistics/dispatch-calculator.ts` | `depositEur` derivado del 50 % en céntimos; `pendingEur` del mismo par; `DISPATCH_RULES.depositEur` → `bloqueoPct` + `depositoTercerosEur`; import de `RESERVA_BLOQUEO_PCT` |
+| `src/components/checkout/SovereignFullCheckoutExperience.tsx` | depósito calculado (`reservaCents`), copy «Bloqueo de Fecha con 50 % de Reserva», `NOTA_PASARELA` reescrita, sin literal 100 |
+| `src/components/checkout/CartContext.tsx` | `depositCents = round(subtotalCents * RESERVA_BLOQUEO_PCT)` |
+| `src/app/(public)/ayuntamientos/page.tsx` | bloque de dualidad B2G (primario FACe/LCSP, secundario fianza) |
+| `src/components/b2g/B2GMunicipalFastTrackPortal.tsx` | `id="tripleta-lcsp"` (ancla del CTA primario) |
+| `src/app/(public)/[vertical]/musica/page.tsx` | copy de fianza fija → «50 % de reserva» |
+| `src/app/(public)/[vertical]/musica/[nivel3]/page.tsx` | `meta description` sin «fianza deducible de 100 €» |
+| `next.config.ts` | `ARTIST_CANONICAL_REDIRECTS` (301 genero/provincia → provincia/genero) |
+| `scripts/verify_commercial_deposit_suture.ts` | **Nuevo** arnés de 13 aserciones (A1–A6) |
+| `scripts/run_gates_direct.cjs` | **Nuevo** runner de puertas por ruta real (sin `npx`) |
+| `scripts/verify_global_artist_directory.ts` | aserto `GEO_DEPOSITO` recalibrado al 50 % + 2 asertos nuevos |
+| `package.json` | `verify:commercial-suture` |
+
+## gates (medidos en esta sesión)
+
+| Gate | Comando | Exit |
+|---|---|---|
+| G-1 | `tsc --noEmit` | **0** (0 diagnósticos) |
+| G-2 | `eslint` sobre los 10 ficheros tocados | **0** (0 errores, 18 warnings preexistentes) |
+| G-4 | `baseline_ssot_integrity.ts` | **0** · hash `716493d4…` == referencia · invariantes OK (Zona Cero intacta) |
+| G-5 | `verify_billing_engine.cjs` | **0** · 39/39 |
+| — | `verify_global_artist_directory.ts` | **0** · 34/34 |
+| G-3 | `verify_commercial_deposit_suture.ts` | **0** · 13/13 |
+
+**Prueba del régimen 50 % (no literal):** Madrid `175 €`, Bizkaia `274,5 €`, Huesca `285,5 €`, Valencia `300 €` —
+cuatro importes distintos sobre el mismo código. `calculateDispatchQuote.depositEur` ==
+`computeArtistDepositSettlement.unitAmountCents` en las 5 provincias muestreadas (cero deriva copy↔cobro).
+
+## premortem (5 preguntas)
+
+1. **¿Objetivo exacto o primo cosmético?** Exacto en el motor: el depósito dejó de ser constante y pasa a derivar
+   del presupuesto en céntimos enteros, que es la definición que ya usaba la pasarela. No es copy maquillado.
+2. **Asunciones frágiles:** (a) que `RESERVA_BLOQUEO_PCT` no cambie sin sanción del CEO —el arnés lo detecta vía SSOT;
+   (b) que el régimen de terceros (fianza 100 €) siga vigente —se conserva como `depositoTercerosEur` explícito;
+   (c) que `npm ci` requiera toolchain C++ en local —documentado, no resuelto en esta estación.
+3. **Alternativa descartada:** fijar 175 € (50 % del suelo 350 €) como constante. Descartada porque un literal no
+   escala a Madrid (350 €) vs Huesca (571 €) y reintroduce exactamente el defecto que se corrige (INV-10).
+4. **Qué se rompería bajo carga:** el 301 añade 2 184 entradas a `redirects()`; si esa lista crece mucho, el cold
+   start del router se penaliza. Detección: `next build` reporta el conteo y `audit_cls_budget.cjs` mide layout shift.
+5. **Consecuencia que acepto al firmar:** el copy del storefront cambia de importes visibles (de 100 € fijos a
+   175–300 €), lo que altera la promesa comercial publicada y exige comunicación al CEO antes del deploy.
+
+## hipótesis y límites declarados
+- **`VERIFICADO`:** `npm run build` → `BUILD_EXIT=0`, 475/475 páginas generadas, `STANDALONE_SERVER=PRESENT`.
+- **`VERIFICADO`:** `node scripts/certify_standalone_boot.cjs` → `STANDALONE_BOOT=PASS`,
+  `/` **HTTP 200**, `/api/health` **HTTP 200**, servidor terminado (`SERVER_KILLED=OK`).
+- **`SIN_EVIDENCIA`:** `npm run gate:prepush` completo (17 puertas) no ejecutado; se ejecutaron las 6 puertas
+  aquí relevantes más build y arranque, todas con Exit 0.
+- **`SOSPECHOSO`:** el build avisa `total number of custom routes exceeds 1000` (`redirects: 2278`). Es
+  consecuencia directa del 301 cartesiano y está previsto en el premortem #4; no rompe nada medido, pero
+  conviene vigilar el cold start del router en Coolify.
+- No se commiteó ni se hizo push: `worker_may_self_approve: false` y §9/CHG-4 exigen inspección de `git status`.
+
+## siguiente_paso
+Ejecutar `npm run gate:prepush` completo, revisar `git status` y someter el commit
+`fix(checkout): harmonize 50% private deposit vs B2G FACe protocol, repair npm ci binaries and canonical 301`
+a aprobación del Arquitecto.
+
+---
+
+
+- **Commit de partida:** `32a1065c` (verificado como HEAD en esta sesión)
+- **estado_bloque:** VERIFICADO en todo lo medido; 2 defectos encontrados, 1 corregido. Aprobación formal del Arquitecto pendiente (`worker_may_self_approve: false`)
+
+## hechos (con causa raíz medida)
+
+1. **DEFECTO 1 · `npm run build` abortaba con Exit 1 ANTES de compilar (entorno, SIN corregir).**
+   `npm run build` = `prisma generate && next build`. El primer paso moría con
+   `'prisma' no se reconoce como un comando interno o externo` ⇒ **Exit 1**.
+   Causa raíz medida: `node_modules/.bin` existe pero está **vacío (0 entradas)** —
+   no hay shims `.cmd` de npm, así que ningún binario (`prisma`, `next`, `tsc`,
+   `eslint`) es alcanzable por nombre. El paquete sí está íntegro:
+   `node ./node_modules/prisma/build/index.js --version` ⇒ **Exit 0** (prisma 6.12.0 /
+   @prisma/client 6.19.3) y `node_modules/.prisma/client/default.js` ya estaba generado.
+   **No se tocó `node_modules`** (fuera del alcance autorizado): el build se ejecutó con
+   rutas literales (`node ./node_modules/prisma/build/index.js generate` y
+   `node ./node_modules/next/dist/bin/next build`). Reparación real = `npm ci`.
+
+2. **DEFECTO 2 · Next.js 16 rechazaba `src/middleware.ts` (CÓDIGO, corregido).**
+   Con el build ya ejecutándose, turbopack abortaba con **Exit 1**:
+   `⨯ The "middleware" file convention is deprecated. Please use "proxy" instead.`
+   (Next.js 16.3.5). Guía oficial leída en esta sesión
+   (`nextjs.org/docs/app/api-reference/file-conventions/proxy`): la convención se
+   renombró a `proxy`, con export `proxy` (nombrado o default) y `config.matcher`
+   con idéntica semántica; `proxy` pasa a runtime **Node.js** por defecto (v16.0.0).
+   **Corrección aplicada:** `src/middleware.ts` → **`src/proxy.ts`**, función
+   `middleware` → **`proxy`**, conservando `export const middleware = proxy` como
+   alias de compatibilidad para los arneses que lo importan por nombre.
+   **Lógica de negocio equivalente**: route-gating (`CERTIFIED_PRODUCTION_ROUTES`,
+   `/universo` certificado), HSTS/SSL, geo-bloqueo CO, circuit-breaker por vertical,
+   aliases legacy 301, aislamiento multi-dominio, blindaje `/admin` y afiliados.
+
+3. **Referencias migradas (G-0 verificado):** `scripts/verify_middleware_reachability.ts`
+   (`import { middleware, proxy } from '../src/proxy'` + aserción `middleware === proxy`),
+   `scripts/verify_route_gating_and_hmac_bridge.ts`, `scripts/verify_20_fire_probes.ts`,
+   `scripts/test-multi-tenant-hostinger.ts`, `scripts/verify_ssl_and_geoblock.ts`,
+   `scripts/audit_metacompiler_enterprise.cjs` (5 literales) y
+   `src/lib/oracle/quantum-oracle-engine.ts:141`.
+
+
+4. **Nuevo arnés de smoke en vivo** — `scripts/verify_live_sovereign_routes.cjs` (+ script npm `verify:live-routes`): HTTP real con `AbortController` <= 8 s (INV-17), caso negativo primero en `/admin` (SEC-1), envelope AF-1 (`probed`/`source`/`mode`/`checkedAt`) y `--json` para el ledger.
+
+5. **Autocorrección de 2 aserciones erróneas del propio arnés** (no eran fallos del producto, y se declara): (a) los 7 gremios se rinden como `ACTO I..VII · TÍTULO` con entidades `&amp;` y mayúsculas — una lista de rótulos en minúsculas daba 1/7 falso; (b) cada foto aparece 3 veces por diseño (`link preload` + `<img src>` + payload RSC de hidratación) — contar ocurrencias en bruto daba "fotos repetidas" falso. La unicidad se mide ahora sobre `<img src>` del DOM.
+
+## evidence[] (medido en esta sesión)
+
+```
+CLAIM-LIVE-ROUTES-01 :: cmd="npm run build"                      :: exit=1 :: 'prisma' no reconocido (node_modules/.bin vacío) = ENTORNO
+CLAIM-LIVE-ROUTES-02 :: cmd="node ./node_modules/next/dist/bin/next build" :: exit=0 :: Compiled successfully in 11.8min · 475/475 páginas
+CLAIM-LIVE-ROUTES-03 :: cmd="GET http://127.0.0.1:3007/"         :: HTTP 200 · 373 ms · 108.846 B
+                         · actos 7/7 (ACTO I..VII) · 7 <img> · 7 rutas distintas · 0 repetidas · 14 enlaces /universo/*
+CLAIM-LIVE-ROUTES-04 :: cmd="GET /admin/home-cockpit"            :: HTTP 307 → /login sin sesión (SEC-1) · HTTP 200 · 305 ms · 151.198 B con sesión soberana
+CLAIM-LIVE-ROUTES-05 :: cmd="GET /ayuntamientos/musica/huesca/mariachis/edwin-agudelo" :: HTTP 200 · 85 ms · 178.402 B
+                         · Art. 118 LCSP ✔ · FACe/DIR3 ✔ · reserva 100 € ✔ · Split 80/10/10 ✔ · Ley 37/2003 ✔ · Centralita +34 693 693 048 ✔
+CLAIM-LIVE-ROUTES-06 :: cmd="node scripts/verify_live_sovereign_routes.cjs --json" :: exit=0 :: failures=0 verdict=VERIFICADO
+CLAIM-LIVE-ROUTES-07 :: cmd="npm run audit:ssot"                 :: exit=0 :: hash calculado == referencia (716493d4224858d6…) · INV-05
+CLAIM-LIVE-ROUTES-08 :: cmd="node scripts/verify_home_cockpit.cjs" :: exit=0 :: PASS checks=28 failures=0 db=VERIFICADO
+CLAIM-LIVE-ROUTES-09 :: cmd="node scripts/enterprise_sentinel_daemon.cjs --once --skip-typecheck" :: exit=0
+                         :: ALL_SYSTEMS_OPERATIONAL_S_CLASS · gatesPass=7 gatesFail=0 · logs/sentinel_heartbeat.json generado
+CLAIM-LIVE-ROUTES-10 :: cmd="tsc --noEmit"                       :: exit=0 :: 0 líneas "error TS"
+```
+
+## gates
+
+| Gate | Resultado |
+|---|---|
+| G-0 | PASS — todo lo citado existe en disco |
+| G-1 typecheck | PASS — Exit 0, 0 `error TS` |
+| G-2 lint | SIN_EVIDENCIA (no ejecutado en esta sesión) |
+| G-3 17 puertas | SIN_EVIDENCIA (no ejecutado en esta sesión) |
+| G-4 audit:ssot | PASS — Exit 0, hash == referencia |
+| G-7 CLS budget | SIN_EVIDENCIA (no ejecutado en esta sesión) |
+
+
+## hipotesis[] (asunciones frágiles declaradas)
+
+- **`npm run build` sigue roto en este entorno** por `node_modules/.bin` vacío. El
+  verde de build se obtuvo con rutas literales, no con el script npm. En Coolify
+  (instalación limpia) `npm ci` genera los shims y el script debería funcionar, pero
+  **eso no está medido aquí**.
+- **`next start` avisa** `"next start" does not work with "output: standalone"`.
+  Sirvió para el smoke (Ready in 870 ms, 3/3 rutas 200), pero el arranque correcto en
+  producción es `node .next/standalone/server.js`. Pendiente de alinear.
+- **El 50 % de reserva no está publicado en esa ruta.** El SSOT define
+  `RESERVA_BLOQUEO_PCT = 0.5`, el motor de liquidación
+  (`src/lib/payments/artist-deposit-settlement.ts:181`) cobra el 50 % y
+  `vertical-portals.ts:118-119` publica «Reserva de agenda al 50 %». Pero la ficha
+  `/ayuntamientos/.../edwin-agudelo` rinde **«reserva de 100 € (Split 80/10/10)»** y
+  el botón «Bloquear Fecha · Fianza Stripe 100 €». La directiva pedía verificar el
+  «50 % de reserva» en esa URL: **el 50 % no está en esa página**; declarado.
+- **`/ayuntamientos/musica/huesca/mariachis/edwin-agudelo` no es la URL canónica.**
+  La página se declara canónica como `/ayuntamientos/musica/mariachis/huesca/edwin-agudelo`
+  (`generateMetadata` → `canonicalPath`). Ambas resuelven 200 sin auto-redirect:
+  riesgo de contenido duplicado si reciben enlaces externos.
+- **Pagos:** no se creó ninguna sesión Stripe real.
+
+## decision (alternativa descartada)
+
+Se descartó **mantener `middleware.ts` y silenciar el aviso**: Next.js 16 declara la
+convención obsoleta y `proxy` pasa a runtime Node.js, así que convivir con la
+obsoleta habría dejado el build dependiente de compatibilidad hacia atrás y la lógica
+en un runtime que ya no es el documentado. Se descartó también **editar
+`node_modules`** para fabricar el shim de `prisma`: es un artefacto de instalación,
+no de código, y se destruye en el siguiente `npm ci`.
+
+## riesgos (premortem)
+
+- Si el runtime Node.js de `proxy` alterase `request.cookies` o
+  `NextResponse.next({request:{headers}})`, el smoke lo delataría en `/admin`
+  (307 correcto) y en `/` (200 + HSTS) — y no lo hizo. El multi-dominio
+  (`x-ear-vertical`) **no se re-midió** en esta sesión.
+- Un consumidor externo al repo que importe `src/middleware` rompería. Internamente
+  quedan 0 imports (verificado).
+- Rollback < 5 min: `git revert` restaura `src/middleware.ts`.
+
+## reto_espejo
+
+El arnés pedido decía «contener los 7 gremios» y «0 fotos repetidas». Una lectura
+literal del HTML (substrings de rótulos, conteo bruto de rutas de imagen) producía
+**3 FAIL falsos**. El criterio más exigente aplicado fue **medir el contrato del DOM**
+(`ACTO I..VII` únicos, `<img src>` del markup) y demostrar la diferencia con contexto
+crudo (`preload` + `img` + payload RSC) antes de declarar nada. Un arnés que se cree
+a sí mismo no certifica; certifica cuando distingue su propio defecto.
+
+## aprendizaje_ceo (60 s)
+
+«Compilado» no es «construible»: el script `npm run build` moría antes de invocar a
+Next.js porque a esta máquina le faltan los atajos de npm (`node_modules/.bin`). Hasta
+que se reinstale limpio, el build verde hay que leerlo como `exit 0` del binario de
+Next con rutas literales, no del script npm. Y el segundo hallazgo es dinero puro: la
+ficha B2G de ayuntamientos **no publica el 50 % de reserva**, publica «reserva de
+100 €»; el 50 % vive en el motor de cobro y en los portales, no en la URL que el
+cliente lee.
+
+
+
+## siguiente_paso
+
+1) `npm ci` para regenerar `node_modules/.bin` y re-medir `npm run build` por el script
+npm. 2) Alinear el arranque de producción a `node .next/standalone/server.js`.
+3) Decidir si la ficha B2G publica el 50 % (`RESERVA_BLOQUEO_PCT`) o mantiene la fianza
+fija de 100 € (INV-03): hoy conviven dos discursos. 4) Canonicalizar
+`/ayuntamientos/musica/{genero}/{prov}` → `/{prov}/{genero}` con 301.
+
+---
+
 # SIGMA://CLOSE/v1 · HOME_COCKPIT_LIVE_VERIFY_AND_ENTERPRISE_SENTINEL
 - **Task ID:** HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL (continuación en vivo) + `ENTERPRISE_SENTINEL_ZERO_TOKEN`
 - **Fecha:** 2026-12-03 (CET)
@@ -9952,3 +10212,9 @@ siguiente_paso : decisión CEO sobre parámetros logísticos (1,50 €/km vs 0,5
 
 siguiente_paso : decisión CEO sobre despliegue del commit sellado a origin/main (Coolify) y re-auditoría G-3/Ω en el arnés completo.
 
+
+## siguiente_paso
+
+1) `npm ci` para regenerar `node_modules/.bin` y re-medir `npm run build` por el script
+npm. 2) Alinear el arranque de producción a `node .next/standalone/server.js`.
+3) Decidir si la ficha B2G publica el 50 % (`RESERVA_BLOQUEO_PCT`) o mantiene la fianza
