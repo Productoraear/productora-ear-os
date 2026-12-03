@@ -69,6 +69,17 @@ export const MARIACHI_REPERTOIRE_MASTER: readonly SongRepertoireItem[] = [
   { id: '22', title: 'No Me Amenaces', originalArtist: 'José Alfredo Jiménez', category: 'ranchera' },
   { id: '23', title: 'Paloma Negra', originalArtist: 'Tomás Méndez', category: 'ranchera' },
   { id: '24', title: 'Guadalajara', originalArtist: 'Pepe Guízar', category: 'popular' },
+  { id: '25', title: 'Amor Eterno', originalArtist: 'Juan Gabriel', category: 'ranchera', isFavorite: true },
+  { id: '26', title: 'El Pastor', originalArtist: 'Tradicional Ranchera', category: 'ranchera' },
+  { id: '27', title: 'La Ley del Monte', originalArtist: 'Vicente Fernández', category: 'ranchera' },
+  { id: '28', title: 'Por Tu Maldito Amor', originalArtist: 'Vicente Fernández', category: 'ranchera' },
+  { id: '29', title: 'Estos Celos', originalArtist: 'Vicente Fernández', category: 'ranchera' },
+  { id: '30', title: 'El Son de la Negra', originalArtist: 'Tradicional Mexicana / Rubén Fuentes', category: 'popular' },
+  { id: '31', title: 'La Cucaracha', originalArtist: 'Tradicional Popular Mexicana', category: 'popular' },
+  { id: '32', title: 'Jarabe Tapatío', originalArtist: 'Tradicional Mexicana', category: 'clasico' },
+  { id: '33', title: 'Las Golondrinas', originalArtist: 'Narciso Serradell', category: 'clasico' },
+  { id: '34', title: 'Serenata Sin Luna', originalArtist: 'José Alfredo Jiménez', category: 'bolero' },
+  { id: '35', title: 'No Vale la Pena', originalArtist: 'Felipe Valdés Leal', category: 'ranchera' },
 ] as const;
 
 export interface MariachiHubBase {

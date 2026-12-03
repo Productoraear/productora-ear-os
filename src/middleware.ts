@@ -82,6 +82,13 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/presupuesto',
   '/experiencia',
   '/licitaciones',
+  // — Directorio multi-ocasión de artistas (Directiva CEO §1): la MISMA plantilla
+  //   `/[ocasion]/musica/...` sirve bodas, ayuntamientos (B2G · Art. 118 LCSP),
+  //   aniversarios, cumpleaños y residencias VIMUME (protocolo 40 Hz). —
+  '/ayuntamientos',
+  '/aniversarios',
+  '/cumpleanos',
+  '/residencias-vimume',
   // — Funnel de reserva (paso transparente, cualquier subruta canónica) —
   '/reservar',
   '/reservar/solista',

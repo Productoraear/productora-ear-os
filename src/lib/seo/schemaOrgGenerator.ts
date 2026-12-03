@@ -174,7 +174,7 @@ export function buildDynamicArtistSchema(
   artist: SovereignArtistItem | DynamicArtistInput | string,
   vertical: MacroVertical,
   province: string,
-  options?: { readonly baseUrl?: string },
+  options?: { readonly baseUrl?: string; readonly canonicalPathOverride?: string },
 ): SchemaOrgGraph {
   const origin = (options?.baseUrl ?? BASE_URL).replace(/\/+$/, '');
   const resolved = resolveArtistRecord(artist);
@@ -192,7 +192,10 @@ export function buildDynamicArtistSchema(
   });
 
   const breadcrumbs = buildArtistBreadcrumbs(node, { baseUrl: origin });
-  const canonicalUrl = `${origin}${node.level5ArtistStorefront.polymorphicPath}`;
+  // `canonicalPathOverride` permite a rutas multi-ocasión (`/[ocasion]/musica/...`)
+  // declarar su URL canónica REAL (p. ej. `/ayuntamientos/musica/...`) sin desviarse
+  // del árbol taxonómico de la vertical (INV-16: la URL canónica debe ser la servida).
+  const canonicalUrl = `${origin}${options?.canonicalPathOverride ?? node.level5ArtistStorefront.polymorphicPath}`;
   const storefrontUrl = `${origin}${node.level5ArtistStorefront.storefrontPath}`;
   const quintetoPrice = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
   const solistaPrice = isEdwin ? TARIFA_BASE_SOLISTA_EUR : resolved.basePrice;

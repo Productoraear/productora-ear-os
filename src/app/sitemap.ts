@@ -149,6 +149,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
         });
     }
 
+    // Clúster S-Class del artista soberano: Edwin Agudelo en `bodas` y `ayuntamientos`
+    // (B2G · Art. 118 LCSP) cruzado con las 52 provincias canónicas del SSOT, prioridad 0.9.
+    // URLs reales resueltas por la plantilla multi-ocasión `/[ocasion]/musica/...`
+    // (orden taxonómico género/provincia, canonical de la página).
+    const artistOccasions = ['bodas', 'ayuntamientos'] as const;
+    const artistProvinceSlugs: string[] = [...new Set(
+        Object.values(PROVINCIAS_52_GRAPH).map((prov) => prov.slug).filter(Boolean),
+    )];
+    for (const provSlug of artistProvinceSlugs) {
+        for (const ocasion of artistOccasions) {
+            entries.push({
+                url: `${BASE_URL}/${ocasion}/musica/mariachis/${provSlug}/edwin-agudelo`,
+                lastModified,
+                changeFrequency: 'weekly',
+                priority: 0.9,
+            });
+        }
+    }
+
     // Sub-landings mariachi de intención (transaccionales), derivadas del
     // catálogo SSOT `MARIACHI_LANDINGS`. Cada una es una página real de venta.
     for (const landing of MARIACHI_LANDINGS) {

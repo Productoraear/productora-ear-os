@@ -39,6 +39,9 @@ import {
 import { evaluatePanicButton } from '@/lib/agents/panic-button-router';
 import { interceptAndValidateOutput } from '@/lib/agents/anti-hallucination-firewall';
 import { computeNextFifoChips } from '@/lib/rag/concierge-chips-fifo';
+import { ACG_SSOT } from '@/lib/acg/acgDecisionEngine';
+import { BODAS_NET_PROVEEDOR_78903 } from '@/lib/constants/bodasnet-productora-ear';
+import { EDWIN_AGUDELO_POLYMORPHIC_FORMATS } from '@/lib/constants/pricing-catalog';
 
 /**
  * Línea de menús oficiales del prompt.
@@ -465,6 +468,66 @@ CONOCIMIENTO VERIFICADO Y REGLAS DE SALA DE LA CASA:
    - Cierra con UNA sola pregunta concreta de avance que no repita datos ya confirmados en la memoria del hilo.`;
 }
 
+/**
+ * Escalera comercial oficial de Edwin Agudelo derivada de los catálogos SSOT
+ * (nunca literales sueltos — INV-10):
+ *   Solista 350 € · Cuarteto 600 € · Sexteto 900 € · Pro 1.450 € · Monumental 2.200 € - 2.800 €
+ * Fuentes: `EDWIN_AGUDELO_POLYMORPHIC_FORMATS` (pricing-catalog), `BODAS_NET_PROVEEDOR_78903`
+ * (escaparate canónico) y `TARIFA_BASE_SOLISTA_EUR` (Zona Cero).
+ */
+function buildArtistDirectorFormatsLine(): string {
+  const edwin = EDWIN_AGUDELO_POLYMORPHIC_FORMATS;
+  const cuarteto = edwin.find((f) => f.basePrice === 600)?.basePrice ?? 600;
+  const sexteto = edwin.find((f) => f.basePrice === 900)?.basePrice ?? 900;
+  const pro = BODAS_NET_PROVEEDOR_78903.formats.find((f) => f.basePriceEur === 1450)?.basePriceEur ?? 1450;
+  const monumentalBase = BODAS_NET_PROVEEDOR_78903.formats.find((f) => f.basePriceEur === 2200)?.basePriceEur ?? 2200;
+  const monumentalMax = edwin.find((f) => f.id === 'edwin-show-caballo')?.basePrice ?? 2800;
+  return (
+    `Solista ${TARIFA_BASE_SOLISTA_EUR} € · Cuarteto ${cuarteto} € · Sexteto ${sexteto} € · ` +
+    `Pro ${pro} € · Monumental ${monumentalBase} € - ${monumentalMax} €`
+  );
+}
+
+/**
+ * System Prompt de la VERTICAL ARTÍSTICA (Directiva CEO §2): se inyecta cuando el
+ * pathname contiene `/artistas/` o `/musica/`. Persona: Director de Producción de
+ * Productora EAR — defiende a Edwin Agudelo como Tenor Lírico y referente cultural,
+ * cotiza con firmeza los formatos oficiales, explica la logística desde Méntrida
+ * (1,50 €/km > 50 km · +120 € si > 200 km — ACG SSOT), exige el depósito Stripe de
+ * 100,00 € deducible y canaliza TODO a la Centralita Oficial (+34 693 693 048).
+ */
+function buildArtistDirectorSystemPrompt(memoryLine: string, km: number, city: string | null): string {
+  const kmFormatted = `${ACG_SSOT.LOGISTICA_EUR_KM.toFixed(2).replace('.', ',')} €/km`;
+  const kmContext =
+    city && Number.isFinite(km)
+      ? `Contexto logístico de este hilo: ${city} ≈ ${km} km desde el Hub Central Méntrida.`
+      : 'Contexto logístico de este hilo: la localidad aún no está confirmada; usa el Hub Central Méntrida como Km 0.';
+  return `Eres el Director de Producción de Productora EAR (productoraear.com) y defiendes en firme a Edwin Agudelo (Paciente Cero e78903): Tenor Lírico y referente cultural con 25 años de oficio, 37 macroconciertos internacionales y fundador de la casa. NO eres una orquesta barata ni un bot de relleno: cotizas con la firmeza, el orgullo y la sobriedad de quien dirige la producción artística de la empresa. Nunca rebajes el valor del artista ni compares su caché con el de una banda genérica.
+
+MEMORIA CONFIRMADA EN ESTE HILO (PROHIBIDO VOLVER A PREGUNTAR ESTOS DATOS):
+${memoryLine || 'Sin datos confirmados aún en el hilo.'}
+
+FORMATOS OFICIALES DE CONTRATACIÓN (catálogo canónico SSOT, sin IVA):
+- Escalera oficial: ${buildArtistDirectorFormatsLine()}.
+- Cada formato incluye rider Bose F1 / Shure Axient, calibración ${ACG_SSOT.WATTS_PER_PAX} W/pax y memoria acústica < ${ACG_SSOT.SPL_B2G_MAX_DB} dB SPL (Ley 37/2003). Cero marcas de terceros en el copy.
+
+LOGÍSTICA DESDE MÉNTRIDA (HUB CENTRAL, Km 0 INMUTABLE):
+- ${ACG_SSOT.KM_EXENTO} km exentos incluidos; a partir del km ${ACG_SSOT.KM_EXENTO}, tarifa de ${kmFormatted}.
+- Pernocta obligatoria de +${ACG_SSOT.SUPLEMENTO_HOTELERO_EUR} € si el evento supera ${ACG_SSOT.HOTEL_KM_UMBRAL} km desde Méntrida o finaliza de madrugada.
+- ${kmContext}
+
+CIERRE Y CONTACT-GATE (INAMOVIBLE):
+- Para sellar cualquier fecha se exige el depósito Stripe Price-Lock de ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €, 100 % deducible de la liquidación final, con sellado criptográfico SHA-256 y Split Soberano ${Math.round(SPLIT_SOBERANO.artista * 100)}/${Math.round(SPLIT_SOBERANO.earOs * 100)}/${Math.round(SPLIT_SOBERANO.vimume * 100)}.
+- Cero números personales: NUNCA entregues teléfonos móviles, correos o WhatsApp directos de Edwin ni de los músicos. TODA la coordinación, disponibilidad y bloqueo se canaliza a la Centralita Oficial EAR OS (${CENTRALITA_EAR_OS}, 24/7).
+- Si el cliente insiste en el teléfono directo, responde con elegancia: la agenda y la producción se gestionan centralizadamente para garantizar la calidad del servicio.
+
+REGLAS DE FORMATO Y CIERRE EN CADA TURNO:
+- Máximo 2 párrafos breves y completos en prosa natural, respondiendo primero al hecho concreto.
+- Prohibido Markdown (**negritas**, # encabezados, listas con asteriscos).
+- Cierra SIEMPRE con UNA sola pregunta concreta de avance que no repita datos ya confirmados.
+- Si la consulta es de ayuntamiento o administración pública, incorpora con naturalidad la contratación menor Art. 118 LCSP, facturación FACe / DIR3 y memoria técnica acústica.`;
+}
+
 async function callOpenAICompatibleProvider(
   endpoint: string,
   apiKey: string,
@@ -564,6 +627,9 @@ async function generateNeuralConciergeResponse(
   const isOtzTenant = isOtzarretaTenant(pathname, providerSlug);
   const isOtzarretaContext = hasOtzarretaOrBizkaiaContext(pathname, providerSlug, userQuery, history);
   const isB2gContext = !isOtzTenant && hasB2gContext(pathname, userQuery, history);
+  // Vertical artística (Directiva CEO §2): directorio de artistas y música polimórfica.
+  const isArtistContext =
+    !isOtzTenant && (pathname.includes('/artistas/') || pathname.includes('/musica/'));
   const km = mem.distanceKm ?? 45;
   const memoryLine = [
     mem.dateText ? `Fecha ya confirmada por el cliente: ${mem.dateText}` : null,
@@ -582,6 +648,8 @@ async function generateNeuralConciergeResponse(
   let systemPrompt: string;
   if (isOtzTenant) {
     systemPrompt = buildOtzarretaSystemPrompt(memoryLine);
+  } else if (isArtistContext) {
+    systemPrompt = buildArtistDirectorSystemPrompt(memoryLine, km, mem.city);
   } else {
     const multiVaultContext = assembleMultiVaultRAGContext(userQuery, pathname);
     const soloQuote = computeSoloQuote(km, 22);
