@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { resolveSitemapOrigin } from '@/lib/seo/canonicalSite';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { MARIACHI_LANDINGS } from '@/lib/mariachi/mariachiLandingCatalog';
+import { ARTIST_OCCASIONS } from '@/lib/artists/artist-occasions';
 import { OTZARRETA_LANDINGS } from '@/lib/seo/otzarreta-dominance-engine';
 import { OTZARRETA_126_LANDINGS } from '@/lib/seo/otzarreta-126-cluster-engine';
 import { MARIACHI_LANDINGS as CENTRALITA_LANDINGS } from '@/lib/seo/centralita-mariachis-dominance-engine';
@@ -149,16 +150,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         });
     }
 
-    // Clúster S-Class del artista soberano: Edwin Agudelo en `bodas` y `ayuntamientos`
-    // (B2G · Art. 118 LCSP) cruzado con las 52 provincias canónicas del SSOT, prioridad 0.9.
+    // Clúster S-Class del artista soberano: Edwin Agudelo en TODAS las ocasiones
+    // canónicas del directorio multi-ocasión (bodas, ayuntamientos, aniversarios,
+    // cumpleanos, residencias-vimume, corporativo, fiestas-patronales) cruzado con
+    // las 52 provincias canónicas del SSOT y el género mariachis, prioridad 0.9.
+    // Producto cartesiano: [Ocasiones] × [52 Provincias] × [mariachis/edwin-agudelo]
+    // (Directiva CEO: expansión de dominancia multi-ocasión — matriz dimensional total).
     // URLs reales resueltas por la plantilla multi-ocasión `/[ocasion]/musica/...`
-    // (orden taxonómico género/provincia, canonical de la página).
-    const artistOccasions = ['bodas', 'ayuntamientos'] as const;
+    // (orden taxonómico género/provincia, canonical de la página; el router semántico
+    // acepta también el orden Directiva provincia/género).
     const artistProvinceSlugs: string[] = [...new Set(
         Object.values(PROVINCIAS_52_GRAPH).map((prov) => prov.slug).filter(Boolean),
     )];
     for (const provSlug of artistProvinceSlugs) {
-        for (const ocasion of artistOccasions) {
+        for (const ocasion of ARTIST_OCCASIONS) {
             entries.push({
                 url: `${BASE_URL}/${ocasion}/musica/mariachis/${provSlug}/edwin-agudelo`,
                 lastModified,

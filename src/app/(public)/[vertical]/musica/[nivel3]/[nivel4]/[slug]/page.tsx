@@ -10,6 +10,7 @@ import {
   Sparkles,
   Landmark,
   Brain,
+  Building2,
 } from 'lucide-react';
 import { buildDynamicArtistSchema } from '@/lib/seo/schemaOrgGenerator';
 import {
@@ -117,6 +118,15 @@ function buildOccasionHeroCopy(
       return `Celebración privada de cumpleaños en ${provinceName} con despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), ` +
         `repertorio canónico de 35 temas, photocall temático, acústica a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
         `y bloqueo de fecha con fianza deducible de ${quote.depositEur} €.`;
+    case 'corporativo':
+      return `Impacto escénico para eventos corporativos en ${provinceName} con despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), ` +
+        `repertorio canónico de 35 temas, acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
+        `y bloqueo de fecha con fianza deducible de ${quote.depositEur} €.`;
+    case 'fiestas-patronales':
+      return `Festejo popular bajo expediente de Contrato Menor Art. 118 LCSP (< ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €) en ${provinceName}, ` +
+        `con despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), facturación electrónica FACe / DIR3, ` +
+        `memoria acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003) y bloqueo de fecha ` +
+        `con fianza deducible de ${quote.depositEur} €.`;
     default:
       return `despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), repertorio canónico de 35 temas, ` +
         `acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003) y ` +
@@ -145,6 +155,14 @@ function buildOccasionMetaDescription(
     case 'cumpleanos':
       return `${artistName} (Paciente Cero e78903) para cumpleaños y celebraciones privadas en ${provinceName}: repertorio de 35 temas, ` +
         `photocall temático, ${quote.distanceKm} km desde ${DISPATCH_ORIGIN.name} y fianza deducible de ${quote.depositEur} €.`;
+    case 'corporativo':
+      return `${artistName} (Paciente Cero e78903) para eventos corporativos en ${provinceName}: repertorio de gala de 35 temas, ` +
+        `${quote.distanceKm} km desde ${DISPATCH_ORIGIN.name} (${quote.logisticsEur.toFixed(2).replace('.', ',')} € logística) ` +
+        `y fianza deducible de ${quote.depositEur} €.`;
+    case 'fiestas-patronales':
+      return `${artistName} (Paciente Cero e78903) para fiestas patronales y festejos populares en ${provinceName}: expediente Art. 118 LCSP ` +
+        `(< ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €), facturación FACe / DIR3, memoria acústica < ${LIMITE_SPL_DB} dB SPL, ` +
+        `${quote.distanceKm} km desde ${DISPATCH_ORIGIN.name} y fianza deducible de ${quote.depositEur} €.`;
     default:
       return `${artistName} (Paciente Cero e78903) para bodas en ${provinceName}: ${quote.distanceKm} km desde ${DISPATCH_ORIGIN.name} ` +
         `(${quote.logisticsEur.toFixed(2).replace('.', ',')} € logística + ${quote.hotelEur.toFixed(2).replace('.', ',')} € hotel si aplica), repertorio de 35 temas, ` +
@@ -265,10 +283,12 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
         {/* HERO */}
         <header className="space-y-6 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] rounded-full text-xs font-mono uppercase font-bold tracking-wider">
-            {occasion === 'ayuntamientos' ? (
+            {occasion === 'ayuntamientos' || occasion === 'fiestas-patronales' ? (
               <Landmark size={14} aria-hidden="true" />
             ) : occasion === 'residencias-vimume' ? (
               <Brain size={14} aria-hidden="true" />
+            ) : occasion === 'corporativo' ? (
+              <Building2 size={14} aria-hidden="true" />
             ) : (
               <Sparkles size={14} aria-hidden="true" />
             )}

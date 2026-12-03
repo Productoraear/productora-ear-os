@@ -115,3 +115,46 @@ RESUMEN: Total: 30 | Éxito: 30 | Fallos: 0
 ESTADO GENERAL: CERTIFICADO S-CLASS 100% VÁLIDO
 ============================================================
 ```
+
+---
+
+## 🌐 MATRIZ DIMENSIONAL MULTI-OCASIÓN — DIRECTORIO GLOBAL DE ARTISTAS (Directiva CEO 2026-12-03)
+
+El enrutador polimórfico `src/app/(public)/[vertical]/musica/...` proyecta el directorio de
+artistas en **7 ocasiones canónicas** (registro fuente: `src/lib/artists/artist-occasions.ts`).
+
+**Producto cartesiano del sitemap (`src/app/sitemap.ts`):** `[7 ocasiones] × [52 provincias] × [mariachis/edwin-agudelo] = 364 URLs` — todas con `<priority>0.9</priority>` y `<changefreq>weekly</changefreq>`.
+
+| Ocasión (slug) | Macro-Vertical | Categoría | Provincias | Género | Proveedor |
+|---|---|---|---|---|---|
+| `bodas` | `bodas` | `musica` | 52 | `mariachis` | `edwin-agudelo` |
+| `ayuntamientos` | `gobiernos` (B2G · Art. 118 LCSP · FACe/DIR3) | `musica` | 52 | `mariachis` | `edwin-agudelo` |
+| `aniversarios` | `familia` | `musica` | 52 | `mariachis` | `edwin-agudelo` |
+| `cumpleanos` | `familia` | `musica` | 52 | `mariachis` | `edwin-agudelo` |
+| `residencias-vimume` | `familia` (Protocolo 40 Hz) | `musica` | 52 | `mariachis` | `edwin-agudelo` |
+| `corporativo` | `empresas` (B2B) | `musica` | 52 | `mariachis` | `edwin-agudelo` |
+| `fiestas-patronales` | `gobiernos` (B2G · Art. 118 LCSP · FACe/DIR3) | `musica` | 52 | `mariachis` | `edwin-agudelo` |
+
+El router semántico acepta ambos órdenes de segmento: Directiva `/{ocasion}/musica/{provincia}/{genero}/{slug}`
+y taxonómico `/{ocasion}/musica/{genero}/{provincia}/{slug}` (canonical emitido).
+
+### Endpoints de verificación (medidos en esta sesión — 7/7 HTTP 200 OK)
+
+| # | URL local | Estado |
+|---|---|---|
+| 1 | `http://localhost:3007/ayuntamientos/musica/huesca/mariachis/edwin-agudelo` | `200 OK` |
+| 2 | `http://localhost:3007/bodas/musica/huesca/mariachis/edwin-agudelo` | `200 OK` |
+| 3 | `http://localhost:3007/aniversarios/musica/huesca/mariachis/edwin-agudelo` | `200 OK` |
+| 4 | `http://localhost:3007/cumpleanos/musica/huesca/mariachis/edwin-agudelo` | `200 OK` |
+| 5 | `http://localhost:3007/residencias-vimume/musica/huesca/mariachis/edwin-agudelo` | `200 OK` |
+| 6 | `http://localhost:3007/corporativo/musica/madrid/mariachis/edwin-agudelo` | `200 OK` |
+| 7 | `http://localhost:3007/fiestas-patronales/musica/zaragoza/mariachis/edwin-agudelo` | `200 OK` |
+
+**Sitemap emitido:** 7 × 52 = **364 URLs** del clúster multi-ocasión verificadas en
+`GET /sitemap.xml` (contador `/{ocasion}/musica/mariachis/` = 52 por ocasión).
+
+> **Compañero operativo en disco (fuera de VCS por convención `docs/`):**
+> `docs/ROUTING_MASTER_INDEX.md` — matriz dimensional completa + Zona Cero logística ratificada
+> (100 km exentos · 0,50 €/km · 80 € pernocta > 200 km o fin >= 01:00 AM) + compuertas de cierre.
+> **Excluidos de toda modificación:** archivos genoma históricos (`docs/genomas/GENOMA_PARTE_*.md`).
+

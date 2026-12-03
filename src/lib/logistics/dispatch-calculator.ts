@@ -191,3 +191,17 @@ export const DISPATCH_RULES = Object.freeze({
   splLimitDb: LIMITE_SPL_DB,
 } as const);
 
+/**
+ * RATIFICACIÓN CANÓNICA — LOGÍSTICA DE EDWIN AGUDELO (PACIENTE CERO, ZONA CERO).
+ * Directiva CEO: sellado definitivo de la regla SSOT para el artista soberano.
+ * Estos identificadores son ALIAS del SSOT (`ear-os-ssot.ts`), jamás duplican
+ * cifras (INV-10) y no alteran el hash sellado de la Zona Cero (INV-05).
+ * Cualquier proveedor del directorio conserva sus propios parámetros en base de
+ * datos; esta tarifa es exclusiva y fundacional de Edwin Agudelo (Hub Méntrida).
+ */
+export const DISPATCH_EXEMPT_KM: number = LOGISTICA_KM_EXENTOS; // 100 km incluidos desde Hub Méntrida
+export const DISPATCH_PRICE_PER_KM: number = LOGISTICA_EUR_PER_KM; // 0,50 € por km adicional
+export const DISPATCH_HOTEL_SURCHARGE: number = SUPLEMENTO_HOTEL_EUR; // 80,00 € pernocta
+export const DISPATCH_HOTEL_KM_THRESHOLD: number = LOGISTICA_KM_HOTEL; // > 200 km activa pernocta
+export const DISPATCH_HOTEL_END_HOUR: number = HORA_FIN_HOTEL; // fin >= 01:00 AM activa pernocta (cláusula más exigente AMD-2)
+

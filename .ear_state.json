@@ -187,5 +187,57 @@
       "purgedFiles": 0,
       "freedBytes": 0
     }
+  },
+  "globalArtistDirectory": {
+    "status": "VERIFICADO",
+    "builtAt": "2026-12-03T00:00:00.000Z",
+    "harness": "npm run verify:artist-directory (32/32 PASS, Exit 0)",
+    "typecheck": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit (Exit 0)",
+    "auditSsot": {
+      "hash": "716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9",
+      "coincide": true,
+      "invariantes": "OK"
+    },
+    "routeTree": "/[vertical]/musica/{page, [nivel3], [nivel3]/[nivel4], [nivel3]/[nivel4]/[slug]} (router multi-ocasion 7)",
+    "artistOccasions7": [
+      "bodas",
+      "ayuntamientos",
+      "aniversarios",
+      "cumpleanos",
+      "residencias-vimume",
+      "corporativo",
+      "fiestas-patronales"
+    ],
+    "sitemapCartesian": "7 ocasiones x 52 provincias x mariachis/edwin-agudelo = 364 URLs (priority 0.9, changefreq weekly)",
+    "verifiedEndpoints": [
+      "http://localhost:3007/ayuntamientos/musica/huesca/mariachis/edwin-agudelo -> 200",
+      "http://localhost:3007/bodas/musica/huesca/mariachis/edwin-agudelo -> 200",
+      "http://localhost:3007/aniversarios/musica/huesca/mariachis/edwin-agudelo -> 200",
+      "http://localhost:3007/cumpleanos/musica/huesca/mariachis/edwin-agudelo -> 200",
+      "http://localhost:3007/residencias-vimume/musica/huesca/mariachis/edwin-agudelo -> 200",
+      "http://localhost:3007/corporativo/musica/madrid/mariachis/edwin-agudelo -> 200",
+      "http://localhost:3007/fiestas-patronales/musica/zaragoza/mariachis/edwin-agudelo -> 200"
+    ],
+    "dispatchRatified": {
+      "DISPATCH_EXEMPT_KM": 100,
+      "DISPATCH_PRICE_PER_KM": 0.5,
+      "DISPATCH_HOTEL_SURCHARGE": 80,
+      "DISPATCH_HOTEL_KM_THRESHOLD": 200,
+      "DISPATCH_HOTEL_END_HOUR": 1,
+      "note": "Aliases canonicos espejo del SSOT (INV-10); umbral horario sellado 01:00 AM, clausula mas exigente que el borrador 03:00 AM (AMD-2)"
+    },
+    "canonicalPath": "/bodas/musica/mariachis/huesca/edwin-agudelo",
+    "megapromptUrl": "/bodas/musica/huesca/mariachis/edwin-agudelo (router semántico provincia/genero)",
+    "dispatchEngine": "src/lib/logistics/dispatch-calculator.ts (Hub Méntrida, Huesca 381 km canónico PROVINCIAS_52_GRAPH)",
+    "repertoireCount": 35,
+    "huescaQuote": {
+      "baseEur": 350,
+      "billableKm": 281,
+      "travelEur": 141,
+      "hotelEur": 80,
+      "totalEur": 571,
+      "depositEur": 100,
+      "pendingEur": 471
+    }
   }
 }

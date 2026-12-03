@@ -25,6 +25,8 @@ export const ARTIST_OCCASIONS = [
   'aniversarios',
   'cumpleanos',
   'residencias-vimume',
+  'corporativo',
+  'fiestas-patronales',
 ] as const;
 
 export type ArtistOccasion = (typeof ARTIST_OCCASIONS)[number];
@@ -77,6 +79,20 @@ export const OCCASION_PROFILES: Readonly<Record<ArtistOccasion, OccasionProfile>
     heroLine: 'protocolo de estimulación cognitiva neuroacústica 40 Hz',
     badge: 'VIMUME · Protocolo de Estimulación Cognitiva Neuroacústica 40 Hz (bienestar, no tratamiento médico)',
     titlePreposition: 'para Residencias VIMUME en',
+  },
+  corporativo: {
+    vertical: 'empresas',
+    label: 'Corporativo & Eventos de Empresa',
+    heroLine: 'impacto escénico para eventos corporativos',
+    badge: 'Paciente Cero e78903 · Eventos Corporativos con Repertorio de Gala',
+    titlePreposition: 'para Corporativo en',
+  },
+  'fiestas-patronales': {
+    vertical: 'gobiernos',
+    label: 'Fiestas Patronales & Festejos Populares',
+    heroLine: 'festejo popular con memoria acústica < 75 dB SPL',
+    badge: 'Expediente Art. 118 LCSP · Festejos Populares · Memoria acústica < 75 dB SPL',
+    titlePreposition: 'para Fiestas Patronales en',
   },
 });
 

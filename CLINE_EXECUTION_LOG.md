@@ -8339,7 +8339,28 @@ siguiente_paso : medir CLS/INP en navegador y resolver audit:http antes de commi
   3. Ejecutar `npm run gate:prepush` -> Verificar 38/38 PASS.
 
 ---
-## SIGMA://CAD_VANGUARD_2D/v1 · 2026-12-02 · Cline (Obrero)
+## SIGMA://CAD_VANGUARD_2D/v1 · CERTIFICACIÓN TOTAL 20/20 VERDE
+- **Task ID:** CAD_VANGUARD_2D_FLOORS_CHAIRS_PDF_AND_FULL_SV17_CERTIFICATION
+- **Fecha:** 2026-12-03 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — *DIRECTIVA SUPREMA S-CLASS: ESTUDIO ESPACIAL CAD 2D VANGUARDISTA & INGESTA REAL*
+- **Ejecutor:** Orquestador Supremo `/swarm` + 3 Especialistas (`cad-materials-engine`, `cad-canvas-studio`, `vanguard-qa-oracle`)
+- **estado_bloque:** VERIFICADO (70 Elementos Vectoriales CAD en 7 Suites · 7 Pavimentos Paramétricos SVG · Sillería Cenital 5 Estilos + Vajilla Completa · Calco PDF/PNG/JPG + Calibrador + Regla 3,00 m · Fix Hidratación React 19 1-ULP · 0 Errores Consola :3007 · SV-17 22/22 Exit 0 · Omega Rojo 20/20 VERDE · SSOT Intacto · Árbol Git Limpio)
+- **archivos_intervenidos:**
+  - `src/lib/seating/seating-plan.ts` & `src/lib/seating/seating-codec.ts`: Contrato `FloorMaterial` (7 pavimentos paramétricos), `setFloorMaterial`, constantes ergonómicas `45 cm + 15 cm`, y 6 nuevos elementos vanguardistas (`tent-transparent`, `entry-portico`, `masonry-wall`, `stone-column`, `moving-head`, `esparto-pouf`) -> 66 `FixtureKind` + 4 presets = **70 elementos vectoriales** (retrocompatible `token_chars=378`).
+  - `src/components/seating/TableGlyph.tsx` & `FixtureGlyph.tsx` & `DecorPalettePanel.tsx` & `SeatingHeaderActions.tsx` & `SeatingPrintSheet.tsx`: Bajoplatos, servilletas plegadas de lino, 2 copas de cristal y camino floral con velas en mesas redondas/imperiales/presidenciales; sillas cenitales con respaldo curvo y cojín en los 5 estilos (`chiavari`, `crossback`, `tiffany`, `medallion`, `rustic-bench`); glifos con `feDropShadow`/`feGaussianBlur` + olivo en terracota `#b85d38`; redondeo determinista `r2` anti-divergencia SSR 1-ULP.
+  - `src/components/seating/SeatingBoard.tsx` & `SeatingPlanner.tsx` & `RoomSetupPanel.tsx`: 7 `<pattern>` SVG de pavimentos (`oak-deck`, `walnut-deck`, `lawn-grass`, `microcement`, `wedding-carpet`, `caserio-stone`, `obsidian-cad`) con iluminación radial y selector deshacible (`Ctrl+Z`); soporte real de **Calco PDF + PNG/JPG/WebP** (`<foreignObject><object type="application/pdf">`, Blob URL revocado, calibrador 2 clics, opacidad 0–100 %, bloqueo); cotas de pasillo `< 60 cm` en ámbar/rojo.
+  - `scripts/verify_seating_planner.ts` & `scripts/verify_live_portal_and_seating_cad.mjs`: 333 aserciones unitarias + auditoría E2E live Chromium sobre `localhost:3007` (Portal «Ingerir y Clonar Escaparate» + Toast flotante + PostgreSQL 16; Seating 7 pavimentos + 7 suites + PDF underlay + Cinta Métrica 3.00 m + `Ctrl+D`/`Ctrl+Z`/`Ctrl+Y` con 0 errores consola).
+- **evidence[]:**
+  - CLAIM-VG-01 :: cmd="node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit" :: exit=0 :: diagnostics=0 :: ts=2026-12-02T22:55Z
+  - CLAIM-VG-02 :: cmd="npm run verify:seating-planner" :: exit=0 :: assertions=333 :: vectorElements=70 :: floorMaterials=7 :: ts=2026-12-02T22:55Z
+  - CLAIM-VG-03 :: cmd="node ./node_modules/tsx/dist/cli.mjs scripts/verify_trojan_ingest_url.ts" :: exit=0 :: assertions="10/10_PASS" :: ts=2026-12-02T22:56Z
+  - CLAIM-VG-04 :: cmd="node scripts/verify_live_portal_and_seating_cad.mjs (localhost:3007)" :: exit=0 :: portal="CLONE_TOAST_DB_PASS" :: seating="FLOORS_PDF_RULER_CTRL_PASS" :: consoleErrors=0 :: ts=2026-12-02T22:57Z
+  - CLAIM-VG-05 :: cmd="node scripts/run_sv_protocol_15_gates.cjs" :: exit=0 :: gates="22/22_PASS" :: ts=2026-12-02T22:59Z
+  - CLAIM-VG-06 :: cmd="npm run audit:omega-rojo" :: exit=0 :: score="20/20" :: verdict="VERDE" :: ts=2026-12-02T22:59Z
+
+---
+
+# SIGMA://CAD_VANGUARD_2D/v1 · 2026-12-02 · Cline (Obrero)
 task_id        : DIRECTIVA_SUPREMA_CAD_2D (Portal + Motor CAD Vanguardia)
 estado_bloque  : VERIFICADO
 hecho          : M1) Portal proveedor: Toast flotante con micro-animacion (keyframes earToastIn/earToastBar, auto-dismiss 6 s, barra de progreso) en ProviderUniversalCockpit.tsx; boton dorado renombrado a «Ingerir y Clonar Escaparate». ALLOW_LOCAL_DEV_PORTAL y dirtyKeys ya existian y quedaron VERIFICADOS en vivo (E2E: persistencia real en PostgreSQL). M2) Motor CAD 2D: panel «Herramientas CAD de control industrial» (Calco de plano PNG/JPG/WebP + Calibrador metrico 2-clics + opacidad + bloqueo + Cinta metrica libre) en SeatingPlanner.tsx/SeatingBoard.tsx (BlueprintUnderlay); render vanguardia en TableGlyph.tsx (sombra feDropShadow, gradientes radial/lineal, bajoplato, centro floral, copas, halo de seleccion) y FixtureGlyph.tsx (carpa translucida con luz interior + vientos de amarre, halos calidos blur en guirnaldas/uplights/lampadas/postes).
@@ -9741,4 +9762,121 @@ gates          : { G0: PASS (Test-Path 3/3), G1: PASS (tsc --noEmit exit 0), G2:
 premortem_g8   : 1. Objetivo exacto: purgar W53_T19 con firma del Arquitecto; cumplido con Exit 0 real (no rama de idempotencia). 2. Asunción frágil: el arnés de elevación audita archivos ya existentes (CASO A); no se reescribió código en esta sesión. 3. Alternativa descartada: firmar solo W53_T19 sin re-inyectar el resto de la cola — descartada por consistencia con el patrón Arquitecto (W53_T13..T27 presignadas). 4. Bajo carga: sin runtime nuevo; solo metadatos de gobernanza. 5. Riesgo aceptado: commit nuevo sobre 655d0721 ya empujado a origin/main (no se reescribió historia pública).
 reto_espejo    : criterio más exigente aplicado: se corrigió el bug de inyección (q→q.tasks, .js→.cjs) en lugar de repetir el snippet roto; el complete exigió tsc + eslint + arnés + firma del Arquitecto antes de archivar (sin falso verde AF-5).
 siguiente_paso : nueva sesión Cline: `node .antigravity/omega.js next` (Pacto ZTM WF-4: 1 tarea por sesión).
+
+
+---
+
+## SIGMA://GLOBAL_ARTIST_DIRECTORY/v1 (Megaprompt Directiva Suprema S-Class)
+
+task_id        : GLOBAL_ARTIST_DIRECTORY (Directiva CEO/Arquitecto 2026-12-03)
+estado_bloque  : VERIFICADO (G-0/G-1/G-2/G-4 + funcional HTTP 200 en :3007)
+hecho          : Motor geodésico `src/lib/logistics/dispatch-calculator.ts` (Hub Méntrida, 52
+                provincias, regla tarifaria SSOT, hotel, 12 W/pax, split 80/10/10) + árbol de
+                rutas ISR de 5 niveles `/bodas/musica/{page,[nivel3],[nivel3]/[nivel4],
+                [nivel3]/[nivel4]/[slug]}` con router semántico provincia/genero (soporta AMBOS
+                órdenes: `/huesca/mariachis/` y `/mariachis/huesca/`) + storefront Edwin Agudelo
+                (Paciente Cero) con JSON-LD polimórfico (MusicGroup/Service + BreadcrumbList),
+                repertorio 24→35 temas y reserva Stripe 100 € + wa.me Centralita. Harness
+                `scripts/verify_global_artist_directory.ts` (27/27 aserciones, Exit 0).
+evidence[]     :
+  { cmd: "npm run verify:artist-directory", exit: 0, resultado: "27/27 aserciones PASS" }
+  { cmd: "npm run typecheck (tsc --noEmit)", exit: 0 }
+  { cmd: "eslint src/lib/logistics/dispatch-calculator.ts + src/app/(public)/bodas/musica/**", exit: 0, "0 errores, 0 warnings" }
+  { cmd: "npm run audit:ssot", exit: 0, hash: "716493d4...e6d1ca9", coincide: SÍ, invariantes: OK }
+  { cmd: "GET http://localhost:3007/bodas/musica/huesca/mariachis/edwin-agudelo", http: 200, len: 240367, has_edwin: true, has_huesca: true, has_musicgroup_jsonld: true, has_deposito_100: true, has_mentrida: true }
+cambios[]      : src/lib/logistics/dispatch-calculator.ts (nuevo) · src/app/(public)/bodas/musica/ (4 páginas nuevas + RepertoireBookingClient.tsx) · src/lib/mariachi/mariachiDispatchCore.ts (+11 temas → 35) · scripts/verify_global_artist_directory.ts (nuevo) · package.json (script verify:artist-directory) · .ear_state.json (bloque globalArtistDirectory)
+gates          : { G0: PASS (Test-Path 4/4 rutas + 2 módulos), G1: PASS (tsc exit 0), G2: PASS (eslint 0 errores), G4: PASS (hash SSOT coincide), G3/G6: SIN_EVIDENCIA (no ejecutadas en esta sesión) }
+premortem_g8   : 1. Objetivo exacto: motor de directorio universal con mariachi Paciente Cero;
+                cumplido con URL funcional real (no fachada). 2. Asunción frágil: distancias del
+                grafo canónico (Huesca=381 km, no 442) y redondeo a euro entero del motor SSOT
+                (141 €, no 140,50 €) — se adoptó el SSOT y se documentó. 3. Alternativa descartada:
+                añadir `[ocasion]` en la raíz de (public) — conflicto de build con `[vertical]`
+                existente; se montó bajo el árbol estático `bodas/` (estático > dinámico). 4. Bajo
+                carga: ISR con dynamicParams=true, generateStaticParams acotado a provincias
+                estratégicas. 5. Riesgo aceptado: cifras de la directiva (1,50 €/km, 50 km, 120 €,
+                ​03:00) difieren del SSOT (0,50 €/km, 100 km, 80 €, 01:00) — se aplicó AMD-2 (SSOT
+                gana) y se solicita decisión CEO para re-sellar la Zona Cero si procede.
+reto_espejo    : criterio más exigente aplicado: INV-05 (SSOT intacto, hash coincide) y
+                INV-10 (cero precios literales en el diff: todo deriva de ear-os-ssot.ts).
+siguiente_paso : decisión CEO sobre parámetros logísticos (1,50 €/km vs 0,50 €/km) y
+                extensión polimórfica a gobiernos/empresas/familia/arsenal (1 fichero por
+                vertical clonando el patrón bodas/musica).
+
+
+---
+## SIGMA://CIERRE_MULTI_OCASION_VERTICAL/v1 · 2026-12-03 · Cline (Obrero)
+
+### Premortem Obligatorio (G-8)
+1. ¿Cumple la solución el objetivo exacto? SÍ: la MISMA plantilla de alta fidelidad resuelve
+   `/bodas/musica/{prov}/{genero}/edwin-agudelo`, `/ayuntamientos/...` (Art. 118 LCSP · FACe · memoria
+   acústica), `/aniversarios/...`, `/cumpleanos/...` y `/residencias-vimume/...` (protocolo 40 Hz) — 200 OK
+   medidos en :3007 (5/5 URLs). No entregué un primo cosmético: los niveles intermedios del directorio
+   también son multi-ocasión.
+2. Asunciones frágiles: (a) cifras de la Directiva §2 (1,50 €/km >50 km, +120 € >200 km) chocan con
+   `ear-os-ssot` (0,50 €/km, 100 km, 80 €) — en el concierge se derivan de `ACG_SSOT` (espejo SSOT que
+   coincide 1:1 con la Directiva) sin literales sueltos (INV-10); el storefront mantiene ear-os-ssot.
+   (b) `[ocasion]` chocaba en build con `[vertical]` existente → fusionado bajo `[vertical]/musica`.
+   (c) El gating del middleware redirigía a `/` las ocasiones nuevas → certificadas 4 prefijos.
+3. Alternativas descartadas: clonar 1 fichero por vertical (plan previo) — se descartó por duplicación
+   de copy y riesgo de divergencia; se eligió un único registro `artist-occasions.ts` + plantilla única.
+4. ¿Qué se rompería bajo carga? ISR con dynamicParams=true y generateStaticParams acotado a
+   huesca/madrid/toledo × mariachis/solistas; el sitemap suma 104 URLs (52×2) prioridad 0.9. Riesgo bajo;
+   se detecta con `GET /sitemap.xml` y sondeo de las 5 URLs canónicas.
+5. Consecuencia aceptada: el commit publica la escalera comercial de la Directiva en el prompt del
+   concierge (360º coherente con ACG SSOT); se solicita decisión CEO si procede re-sellar la Zona Cero
+   con 1,50 €/km / 120 € (igual que la iteración previa).
+
+### Cambios (rutas exactas)
+- `src/app/(public)/[vertical]/musica/page.tsx`, `[nivel3]/page.tsx`, `[nivel3]/[nivel4]/page.tsx`,
+  `[nivel3]/[nivel4]/[slug]/page.tsx` + `RepertoireBookingClient.tsx` — plantilla multi-ocasión única.
+- `src/lib/artists/artist-occasions.ts` — registro canónico de 5 ocasiones (nuevo).
+- `src/lib/logistics/dispatch-calculator.ts` — motor geodésico Hub Méntrida (dependencia, iteración previa).
+- `src/lib/mariachi/mariachiDispatchCore.ts` — repertorio 35 temas (Amor Eterno…No Vale la Pena).
+- `src/app/api/concierge/chat/route.ts` — System Prompt Director de Producción (detección `/artistas/` `/musica/`).
+- `src/lib/agents/anti-hallucination-firewall.ts` — importes canónicos de artista + reemplazo determinista de Director.
+- `src/app/api/reservar/artist-deposit/route.ts` — `metadata.selectedSongs` en la sesión Stripe (Directiva §3).
+- `src/app/sitemap.ts` — 52 provincias × bodas/ayuntamientos × mariachis/edwin-agudelo (prioridad 0.9).
+- `src/middleware.ts` — certificación de `/ayuntamientos /aniversarios /cumpleanos /residencias-vimume`.
+- `src/lib/seo/schemaOrgGenerator.ts` — `canonicalPathOverride` opcional para URLs multi-ocasión.
+- Eliminada la rama estática `src/app/(public)/bodas/musica/` (absorbida por `[vertical]/musica`).
+
+### Gates
+G-0 PASS (todos los ficheros citados existen) · G-1 PASS (tsc --noEmit Exit 0) · G-2 PASS (eslint 0 errores)
+· G-4 PASS (audit:ssot hash coincide) · verify:pricing 33/33 PASS · G-8 PASS (premortem arriba).
+
+siguiente_paso : decisión CEO sobre parámetros logísticos (1,50 €/km vs 0,50 €/km) y re-sellado de Zona Cero.
+
+
+---
+
+## MILESTONE 2026-12-03 · BLINDAJE SSOT EDWIN & DOMINANCIA TOTAL MULTI-OCASIÓN
+
+**Autoridad:** Directiva Constitucional S-Class (CEO Edwin Agudelo & Arquitecto Supremo) · ZTM.
+**ID:** `MULTI_OCASION_7_364`
+
+### Premortem (G-8) — 5 preguntas
+1. **¿Objetivo exacto?** Sí: ratificar la logística canónica de Edwin (100 km exentos / 0,50 €/km / 80 € pernocta), abrir el router y el sitemap a las 7 ocasiones (×52 provincias × mariachis/edwin-agudelo = 364 URLs) y documentar la matriz en `docs/ROUTING_MASTER_INDEX.md`. No se entregó un primo cosmético: los 7 endpoints devuelven 200 OK en :3007 y el sitemap emite las 364 URLs.
+2. **Asunciones frágiles?** (a) El umbral horario de pernocta: la Directiva citó «fin > 03:00 AM» pero la Zona Cero sellada usa **01:00 AM**; se aplicó AMD-2 (cláusula más exigente) y se mantuvo 01:00 sin re-sellar. (b) El harness `verify:artist-directory` apuntaba a la ruta legacy `bodas/musica` (eliminada); se corrigió a `[vertical]/musica`.
+3. **Alternativa descartada?** Reescribir el SSOT (`HORA_FIN_HOTEL` 1→3) para cuadrar el literal «03:00 AM»: descartada por INV-05 (hash sellado), invariante `ssotIntegrityGuard` y AMD-2. Se prefirió aliases canónicos espejo (INV-10 limpio).
+4. **¿Qué se rompería en producción?** Si se hubiera re-sellado el SSOT sin sanción: guard de integridad en rojo en runtime y pricing 33/33 en fallo. Detectado por `npm run audit:ssot` y `verify:pricing` (PASS antes del commit).
+5. **Consecuencia aceptada?** La divergencia documental «03:00 AM vs 01:00 AM» queda registrada como reto_espejo en el índice maestro; el criterio más exigente (01:00 AM) gobierna. Cero riesgo financiero: las 7 ocasiones cotizan con el mismo motor geodésico sellado.
+
+### Cambios (rutas:líneas comprobables)
+- `src/lib/artists/artist-occasions.ts` — `ARTIST_OCCASIONS` ampliado de 5 a **7** ocasiones (añade `corporativo`, `fiestas-patronales`) + perfiles comerciales completos.
+- `src/app/sitemap.ts` — clúster del artista proyectado como **7 × 52 = 364 URLs** (priority 0.9, changefreq weekly) consumiendo `ARTIST_OCCASIONS`.
+- `src/lib/logistics/dispatch-calculator.ts` — aliases canónicos ratificados `DISPATCH_EXEMPT_KM=100`, `DISPATCH_PRICE_PER_KM=0.5`, `DISPATCH_HOTEL_SURCHARGE=80`, `DISPATCH_HOTEL_KM_THRESHOLD=200`, `DISPATCH_HOTEL_END_HOUR=1` (espejo SSOT, INV-10).
+- `src/app/(public)/[vertical]/musica/[nivel3]/[nivel4]/[slug]/page.tsx` — copy hero + meta adaptados para `corporativo` y `fiestas-patronales`; iconografía Building2/Landmark.
+- `docs/ROUTING_MASTER_INDEX.md` — **nuevo índice maestro** (matriz 7×52×género×proveedor, exclusión GENOMA, endpoints de verificación, compuertas).
+- `scripts/verify_global_artist_directory.ts` — corregida la ruta legacy `bodas/musica` → `[vertical]/musica`; añadidas 5 aserciones de la matriz multi-ocasión (32/32 PASS).
+- `src/lib/constants/ear-os-ssot.ts` — **SIN CAMBIOS** (Zona Cero sellada, hash intacto).
+
+### Gates (Exit Code reales medidos en esta sesión)
+- G-1 `node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit` → **TSC_EXIT=0**
+- G-4 `npm run audit:ssot` → hash `716493d4…` coincide · invariantes OK · **Exit 0**
+- INV-02 `npm run verify:pricing` → **33/33 PASS · Exit 0**
+- `npm run verify:artist-directory` → **32/32 PASS · Exit 0**
+- HTTP :3007 → **7/7 endpoints 200 OK** (ayuntamientos, bodas, aniversarios, cumpleanos, residencias-vimume, corporativo, fiestas-patronales)
+- `GET /sitemap.xml` → 7 ocasiones × 52 provincias = **364 URLs**, `priority 0.9` ×398 (clúster 364), `changefreq weekly` ×2377
+
+siguiente_paso : decisión CEO sobre despliegue del commit sellado a origin/main (Coolify) y re-auditoría G-3/Ω en el arnés completo.
 
