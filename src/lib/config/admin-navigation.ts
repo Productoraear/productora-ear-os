@@ -111,6 +111,24 @@ export interface AdminMasterTab {
  */
 export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
   {
+    id: 'home-experiencia',
+    title: '🏠 Home & Experiencia',
+    shortTitle: 'Home Visual',
+    icon: LayoutDashboard,
+    badge: '7 ACTOS',
+    subTabs: [
+      {
+        id: 'home-cockpit',
+        name: '🏠 Home Cockpit Visual',
+        href: '/admin/home-cockpit',
+        icon: LayoutDashboard,
+        badge: '7 ACTOS',
+        description:
+          'Edita fotos, textos, orden y verticales del scroll de la Home sin tocar código (refresco en vivo vía revalidatePath)',
+      },
+    ],
+  },
+  {
     id: 'prospeccion',
     title: '🎯 Prospección & Leads',
     shortTitle: 'Prospección',

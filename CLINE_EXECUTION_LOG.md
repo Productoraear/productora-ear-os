@@ -1,3 +1,37 @@
+# SIGMA://CLOSE/v1 · HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL
+- **Task ID:** HOME_COCKPIT_VISUAL_AND_DUAL_TUNNEL
+- **Fecha:** 2026-12-03 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) & Arquitecto Supremo — *DIRECTIVA SUPREMA S-CLASS: COCKPIT ADMIN DE EXPERIENCIA VISUAL, HOME POR VERTICALES Y DOBLE TÚNEL COGNITIVO EN PORTALES*
+- **Ejecutor:** Cline (Especialista Senior / El Obrero)
+- **estado_bloque:** VERIFICADO (veredicto del arnés propio; la aprobación formal del Arquitecto queda pendiente en `.antigravity/ARCHITECT_APPROVAL.json` — `worker_may_self_approve: false`)
+- **hecho:**
+  1. **Persistencia**: modelo Prisma `HomeAct` (`prisma/schema.prisma:2066-2090`, `@@map("home_acts")`) + migración `prisma/migrations/20261203090000_add_home_act/migration.sql`.
+  2. **Almacén canónico** `src/lib/home-acts/home-acts-store.ts` (508 líneas): tricapa PostgreSQL → JSON-SSOT (`.data/home-acts.json`) → fallback de 7 actos, con envelope AF-1 `{probed, source, mode, checkedAt}` y envelope `mode:"SIMULADO"` declarado si la BD no responde (nunca verde por defecto).
+  3. **API** `src/app/api/home-acts/route.ts`: GET público; POST cerrado por `requireAdmin` (SEC-1), Zod `discriminatedUnion` (SEC-4) y `revalidatePath('/')` para reflejo instantáneo en la Home.
+  4. **Cockpit** `/admin/home-cockpit` (`page.tsx` server con guardián + `HomeCockpitClient.tsx`): previsualización de tarjeta, formulario (textos/imagen/métricas/enlace/vertical), orden Subir/Bajar, switch ON/OFF, borrado con confirmación.
+  5. **Home data-driven** `src/components/home/HomeVerticalsCinematic.tsx` (N actos, copy con alternancia estricta sin solapamiento, cross-fade de placas, CTA «Explorar Universo de X ➔», disclaimer SIMULADO) consumida por `src/app/page.tsx` con `revalidate = 300`.
+  6. **Doble Túnel** `/universo/[vertical]` + `src/components/universo/DualTunnelPortal.tsx`: Túnel A neural (Concierge WhatsApp/Centralita) · Túnel B chips (Ocasión/Localidad/Clímax) · diagnóstico logístico Hub Méntrida · repertorio de 35 temas · embudo elástico 3–20 · condición soberana 50 % Edwin vs 100,00 € terceros.
+  7. **API logística** `src/app/api/universo/logistics/route.ts` reutilizando `calculateDispatchQuote` (SSOT, cero cifras nuevas).
+  8. **Navegación** `src/lib/config/admin-navigation.ts` (pestaña «🏠 Home & Experiencia → Home Cockpit Visual»).
+  9. **Arnés falsable** `scripts/verify_home_cockpit.cjs` + `scripts/verify_home_cockpit_db.ts` (`npm run verify:home-cockpit`).
+- **evidence[]:**
+  - `node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit` → `TSC_EXIT=0`
+  - `eslint` sobre los 11 ficheros de la misión → `LINT_EXIT=0` (0 errores)
+  - `node scripts/verify_home_cockpit.cjs` → `HARNESS_EXIT=0` · `HOME_COCKPIT_HARNESS=PASS checks=25 failures=0 db=VERIFICADO · CRUD contra PostgreSQL real (efímero)` (2ª ejecución idéntica = reproducible)
+  - `npm run audit:ssot` → `SSOT_EXIT=0` · `hash 716493d4…1ca9 · coincide: SÍ · invariantes: OK` (Zona Cero intacta, INV-05)
+  - `node scripts/audit_admin_ecosystem.cjs` → `ADMIN_ECO_EXIT=0` · 32 módulos · 36 páginas · 0 enlaces muertos (INV-09)
+  - Artefactos: `.antigravity/evidence_home_cockpit.txt`, `.antigravity/evidence_home_cockpit2.txt`
+- **hipotesis[] (asunciones frágiles declaradas):**
+  - PostgreSQL local (:5432) NO está arrancado en esta estación → el arnés certifica el CRUD contra PostgreSQL 16 EFÍMERO (mismo motor que producción); la migración contra la BD real queda pendiente de `npm run db:migrate:production`.
+  - Las 7 imágenes únicas existen en disco (`public/images/banana/*`, `public/images/cinematic/*`); no hay placa propia de «ecuestre», se usa `finca_luxury_gala.jpg` hasta que el CEO suba la definitiva.
+  - «Parrilla ancestral» se mantiene **sin** la marca de terceros citada en el enunciado (JUR-4 · AMD-2 gana la cláusula más exigente).
+- **decision:** Se DESCARTÓ extender `ScrollytellingCashTunnel` (tipado cerrado a 4 actos con `CashTunnelActIndex` y BuyBox acoplado al dock): habría roto el contrato de la barra de pago y la alternancia estricta del copy. Se construyó un motor data-driven desacoplado con N actos leídos del almacén canónico.
+- **riesgos:** Home cacheable por ISR 300 s; el reflejo instantáneo depende de que `revalidatePath('/')` se ejecute tras el POST (verificado en el código y en el arnés A5). Rollback < 5 min: `DROP TABLE "home_acts"` + revert del commit.
+- **siguiente_paso:** (1) Arquitecto: firmar en `.antigravity/ARCHITECT_APPROVAL.json`; (2) CEO: subir placa definitiva de «ecuestre» y revisar copy en `/admin/home-cockpit`; (3) `npm run db:migrate:production` en Coolify para crear `home_acts` en producción.
+
+---
+
+
 # SIGMA://CAD_DECORATOR/v1 · SIGMA://CLOSE/v1
 - **Task ID:** PORTAL_SAVE_FIX_BODAS_URL_INGEST_AND_SEATING_CAD_2D_SUITE
 - **Fecha:** 2026-12-02 (CET)

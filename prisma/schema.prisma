@@ -2054,3 +2054,37 @@ model TelephonyCallSession {
 
   @@index([fromNumber, countryCode])
 }
+
+// ==========================================
+// 🏠 COCKPIT HOME VISUAL — ACTOS DEL SCROLL SOBERANO (DIRECTIVA CEO 2026-12-03)
+// ==========================================
+// Cada fila es un ACTO del scrollytelling de la Home: una vertical / gremio
+// soberano (música, fincas, catering, sonido, seating CAD, ecuestre, vimume).
+// El CEO edita textos, imagen, orden y activación desde `/admin/home-cockpit`
+// sin tocar código. `kpiMetrics` es Json pequeño `[{label,value}]` (INV-20).
+// `verticalKey` cerrada por `HOME_ACT_VERTICALS` en `src/lib/home-acts/`.
+model HomeAct {
+  id             String   @id @default(cuid())
+  /// Orden del scroll: 0 = primer Acto. Se reordena por upsert transaccional.
+  orderIndex     Int      @default(0)
+  /// musica | fincas | catering | sonido | decoracion_cad | ecuestre | vimume
+  verticalKey    String   @default("musica")
+  /// Titular de impacto del Acto.
+  title          String
+  /// Copy emocional de valor.
+  subtitle       String   @db.Text
+  /// Ej.: "Paciente Cero · Voz Lírica de Gala".
+  badgeText      String?
+  /// URL de imagen en alta resolución (erradicando fotos repetidas).
+  imageUrl       String
+  /// Ruta del portal de vertical (ej. /universo/musica).
+  destinationUrl String
+  /// Array Json de { label, value } trazable (métricas SSOT, INV-10).
+  kpiMetrics     Json     @default("[]")
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([orderIndex], name: "idx_home_act_order")
+  @@map("home_acts")
+}

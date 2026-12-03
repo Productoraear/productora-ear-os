@@ -176,6 +176,7 @@
     "verify:artist-directory": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_global_artist_directory.ts",
     "ingest:showcase": "node scripts/ingest_competitor_showcase.cjs",
     "verify:agent-standard": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_agent_standard.ts",
+    "verify:home-cockpit": "node scripts/verify_home_cockpit.cjs",
     "audit:anti-titanic": "node scripts/audit_anti_titanic_suite.cjs"
   },
   "dependencies": {
