@@ -250,18 +250,10 @@ const nextConfig: NextConfig = {
       // impedir duplicidad de indexación en Googlebot.
       ...ARTIST_CANONICAL_REDIRECTS,
       // ORDEN DIRECTIVA 2026-11-11 · UNIFICACIÓN DE CALCULADORA:
-      // `/presupuesto` es la ruta CANÓNICA del cotizador. `/calculadora` (y su
-      // alias histórico `/cotizador`, al que apuntaba el conmutador de la propia
-      // página) dejan de ser rutas competidoras para no dividir autoridad SEO
-      // ni duplicar el estado del formulario. 301 permanente: el PageRank y las
-      // visitas consolidadas pasan íntegros a la canónica.
+      // `/presupuesto` recibe el tráfico legacy de `/calculadora` (301 permanente).
+      // `/cotizador` permanece vivo porque sirve `<MultiPricer />` y `<CartDrawer />`.
       {
         source: "/calculadora",
-        destination: "/presupuesto",
-        permanent: true,
-      },
-      {
-        source: "/cotizador",
         destination: "/presupuesto",
         permanent: true,
       },

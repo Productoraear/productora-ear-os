@@ -1,254 +1,396 @@
-{
-  "system": "EAR_OS_V2",
-  "level": "NIVEL_5_SPEC_DRIVEN",
-  "activeCommit": "fd588218",
-  "prodStatus": "FRESH",
-  "activeVerticals": [
-    "bodas",
-    "empresas",
-    "gobiernos",
-    "familia",
-    "arsenal"
-  ],
-  "centralita": "+34693693048",
-  "finopsProtocol": "BLACK_BOX_LEDGER",
-  "nextMilestone": "AUDIT_FRESHNESS",
-  "polymorphicEngine": {
-    "verifiedAt": "2026-12-01T12:19:25.458Z",
-    "assertionsPassed": 416,
-    "artistVariantsTested": 20,
-    "edwinCanonicalPricesEur": [
-      350,
-      600,
-      750,
-      900,
-      1300,
-      "2800-5500"
-    ],
-    "stripeDepositEur": 100,
-    "sovereignSplit": "80/10/10",
-    "venuePolymorphism": {
-      "bodas": [
-        "EventVenue",
-        "Restaurant"
-      ],
-      "empresas": [
-        "BusinessEvent",
-        "ConferenceCenter"
-      ],
-      "familia": [
-        "FoodEstablishment",
-        "Restaurant"
-      ]
-    },
-    "sampleRoutes": [
-      {
-        "entity": "edwin-agudelo",
-        "vertical": "bodas",
-        "province": "madrid",
-        "distanceKm": 60,
-        "logisticsEur": 0,
-        "polymorphicPath": "/bodas/musica/solistas/madrid/edwin-agudelo",
-        "schemaTypes": [
-          "MusicGroup",
-          "Service"
+﻿{
+    "system":  "EAR_OS_V2",
+    "level":  "NIVEL_5_SPEC_DRIVEN",
+    "activeCommit":  "7c239980",
+    "prodStatus":  "FACHADA_SOBRE_CONTRATO",
+    "activeVerticals":  [
+                            "bodas",
+                            "empresas",
+                            "gobiernos",
+                            "familia",
+                            "arsenal"
+                        ],
+    "centralita":  "+34693693048",
+    "finopsProtocol":  "BLACK_BOX_LEDGER",
+    "nextMilestone":  "REDEPLOY_COOLIFY_7c239980_WITH_N8N_DISPATCH_SECRET",
+    "polymorphicEngine":  {
+                              "verifiedAt":  "2026-12-01T12:19:25.458Z",
+                              "assertionsPassed":  416,
+                              "artistVariantsTested":  20,
+                              "edwinCanonicalPricesEur":  [
+                                                              350,
+                                                              600,
+                                                              750,
+                                                              900,
+                                                              1300,
+                                                              "2800-5500"
+                                                          ],
+                              "stripeDepositEur":  100,
+                              "sovereignSplit":  "80/10/10",
+                              "venuePolymorphism":  {
+                                                        "bodas":  [
+                                                                      "EventVenue",
+                                                                      "Restaurant"
+                                                                  ],
+                                                        "empresas":  [
+                                                                         "BusinessEvent",
+                                                                         "ConferenceCenter"
+                                                                     ],
+                                                        "familia":  [
+                                                                        "FoodEstablishment",
+                                                                        "Restaurant"
+                                                                    ]
+                                                    },
+                              "sampleRoutes":  [
+                                                   {
+                                                       "entity":  "edwin-agudelo",
+                                                       "vertical":  "bodas",
+                                                       "province":  "madrid",
+                                                       "distanceKm":  60,
+                                                       "logisticsEur":  0,
+                                                       "polymorphicPath":  "/bodas/musica/solistas/madrid/edwin-agudelo",
+                                                       "schemaTypes":  [
+                                                                           "MusicGroup",
+                                                                           "Service"
+                                                                       ]
+                                                   },
+                                                   {
+                                                       "entity":  "edwin-agudelo",
+                                                       "vertical":  "empresas",
+                                                       "province":  "madrid",
+                                                       "distanceKm":  60,
+                                                       "logisticsEur":  0,
+                                                       "polymorphicPath":  "/empresas/shows-corporativos/solistas/madrid/edwin-agudelo",
+                                                       "schemaTypes":  [
+                                                                           "PerformingGroup",
+                                                                           "BusinessEvent"
+                                                                       ]
+                                                   },
+                                                   {
+                                                       "entity":  "edwin-agudelo",
+                                                       "vertical":  "gobiernos",
+                                                       "province":  "madrid",
+                                                       "distanceKm":  60,
+                                                       "logisticsEur":  0,
+                                                       "polymorphicPath":  "/gobiernos/festejos-cultura/solistas/madrid/edwin-agudelo",
+                                                       "schemaTypes":  [
+                                                                           "GovernmentService",
+                                                                           "MusicEvent"
+                                                                       ]
+                                                   },
+                                                   {
+                                                       "entity":  "edwin-agudelo",
+                                                       "vertical":  "familia",
+                                                       "province":  "madrid",
+                                                       "distanceKm":  60,
+                                                       "logisticsEur":  0,
+                                                       "polymorphicPath":  "/familia/serenatas-homenajes/solistas/madrid/edwin-agudelo",
+                                                       "schemaTypes":  [
+                                                                           "Service",
+                                                                           "IndividualProduct"
+                                                                       ]
+                                                   },
+                                                   {
+                                                       "entity":  "edwin-agudelo",
+                                                       "vertical":  "arsenal",
+                                                       "province":  "madrid",
+                                                       "distanceKm":  60,
+                                                       "logisticsEur":  0,
+                                                       "polymorphicPath":  "/arsenal/sonorizacion-directo/solistas/madrid/edwin-agudelo",
+                                                       "schemaTypes":  [
+                                                                           "Service",
+                                                                           "Product"
+                                                                       ]
+                                                   }
+                                               ]
+                          },
+    "massVendorIngestion":  {
+                                "ingestedAt":  "2026-12-01T12:22:05.492Z",
+                                "seedTotalProviders":  10754,
+                                "seedVerticalDistribution":  {
+                                                                 "bodas":  10754,
+                                                                 "empresas":  10754,
+                                                                 "gobiernos":  1106,
+                                                                 "familia":  10693,
+                                                                 "arsenal":  76
+                                                             },
+                                "postgresCohortRequested":  250,
+                                "postgresTotalProfiles":  250,
+                                "postgresBizkaiaProfiles":  44,
+                                "postgresMadridProfiles":  206,
+                                "postgresMultiverticalProfiles":  250,
+                                "postgresCohortBizkaia":  44,
+                                "postgresCohortMadrid":  226,
+                                "postgresProfileFields380Count":  3096,
+                                "postgresHdMediaAssetsCount":  397,
+                                "contactGateCentralita":  "+34 693 693 048",
+                                "otzarretaDirectLine":  "+34 944 544 476"
+                            },
+    "batch2000HubsIngestion":  {
+                                   "ingestedAtUtc":  "2026-12-01T14:23:13.267Z",
+                                   "dbPoolHealth":  "HEALTHY",
+                                   "batchSize":  100,
+                                   "backpressureDelayMs":  250,
+                                   "depositCentsCanonical":  10000,
+                                   "contactGateCentralita":  "+34 693 693 048",
+                                   "batchTargetRequested":  2000,
+                                   "batchProcessedCount":  1801,
+                                   "hubBreakdownIngested":  {
+                                                                "barcelona":  713,
+                                                                "valencia":  465,
+                                                                "sevilla":  401,
+                                                                "malaga":  222
+                                                            },
+                                   "postgresTotalProfiles":  2041,
+                                   "postgresMultiverticalProfiles":  2041,
+                                   "postgresHubTotals":  {
+                                                             "barcelona":  713,
+                                                             "valencia":  465,
+                                                             "sevilla":  401,
+                                                             "malaga":  222
+                                                         },
+                                   "postgresProfileFieldsCount":  24568,
+                                   "postgresHdMediaAssetsCount":  3914,
+                                   "newFieldsInserted":  21472,
+                                   "newMediaInserted":  3517
+                               },
+    "autonomousFleetDaemon":  {
+                                  "probed":  true,
+                                  "source":  "live",
+                                  "mode":  "REAL",
+                                  "checkedAt":  "2026-12-02T09:32:50.594Z",
+                                  "status":  "OK",
+                                  "localHeadSha":  "660085d2c6cd",
+                                  "prodFreshness":  "FRESH",
+                                  "prodProbe":  {
+                                                    "probed":  true,
+                                                    "source":  "live",
+                                                    "mode":  "REAL",
+                                                    "url":  "https://www.productoraear.com/api/health",
+                                                    "httpStatus":  200,
+                                                    "ok":  true,
+                                                    "latencyMs":  449,
+                                                    "buildSha":  "660085d2c6cd90748e9483c30c8c7ea01f85b4ba",
+                                                    "checkedAt":  "2026-12-02T09:32:51.286Z"
+                                                },
+                                  "localProbe":  {
+                                                     "ok":  false,
+                                                     "httpStatus":  0,
+                                                     "latencyMs":  15
+                                                 },
+                                  "constitution":  {
+                                                       "constitutionExists":  true,
+                                                       "matrixValid":  true,
+                                                       "breakerCount":  7
+                                                   },
+                                  "ztmPurge":  {
+                                                   "purgedFiles":  0,
+                                                   "freedBytes":  0
+                                               }
+                              },
+    "globalArtistDirectory":  {
+                                  "status":  "VERIFICADO",
+                                  "builtAt":  "2026-12-03T00:00:00.000Z",
+                                  "harness":  "npm run verify:artist-directory (32/32 PASS, Exit 0)",
+                                  "typecheck":  "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit (Exit 0)",
+                                  "auditSsot":  {
+                                                    "hash":  "716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9",
+                                                    "coincide":  true,
+                                                    "invariantes":  "OK"
+                                                },
+                                  "routeTree":  "/[vertical]/musica/{page, [nivel3], [nivel3]/[nivel4], [nivel3]/[nivel4]/[slug]} (router multi-ocasion 7)",
+                                  "artistOccasions7":  [
+                                                           "bodas",
+                                                           "ayuntamientos",
+                                                           "aniversarios",
+                                                           "cumpleanos",
+                                                           "residencias-vimume",
+                                                           "corporativo",
+                                                           "fiestas-patronales"
+                                                       ],
+                                  "sitemapCartesian":  "7 ocasiones x 52 provincias x mariachis/edwin-agudelo = 364 URLs (priority 0.9, changefreq weekly)",
+                                  "verifiedEndpoints":  [
+                                                            "http://localhost:3007/ayuntamientos/musica/huesca/mariachis/edwin-agudelo -\u003e 200",
+                                                            "http://localhost:3007/bodas/musica/huesca/mariachis/edwin-agudelo -\u003e 200",
+                                                            "http://localhost:3007/aniversarios/musica/huesca/mariachis/edwin-agudelo -\u003e 200",
+                                                            "http://localhost:3007/cumpleanos/musica/huesca/mariachis/edwin-agudelo -\u003e 200",
+                                                            "http://localhost:3007/residencias-vimume/musica/huesca/mariachis/edwin-agudelo -\u003e 200",
+                                                            "http://localhost:3007/corporativo/musica/madrid/mariachis/edwin-agudelo -\u003e 200",
+                                                            "http://localhost:3007/fiestas-patronales/musica/zaragoza/mariachis/edwin-agudelo -\u003e 200"
+                                                        ],
+                                  "dispatchRatified":  {
+                                                           "DISPATCH_EXEMPT_KM":  100,
+                                                           "DISPATCH_PRICE_PER_KM":  0.5,
+                                                           "DISPATCH_HOTEL_SURCHARGE":  80,
+                                                           "DISPATCH_HOTEL_KM_THRESHOLD":  200,
+                                                           "DISPATCH_HOTEL_END_HOUR":  1,
+                                                           "note":  "Aliases canonicos espejo del SSOT (INV-10); umbral horario sellado 01:00 AM, clausula mas exigente que el borrador 03:00 AM (AMD-2)"
+                                                       },
+                                  "canonicalPath":  "/bodas/musica/mariachis/huesca/edwin-agudelo",
+                                  "megapromptUrl":  "/bodas/musica/huesca/mariachis/edwin-agudelo (router semántico provincia/genero)",
+                                  "dispatchEngine":  "src/lib/logistics/dispatch-calculator.ts (Hub Méntrida, Huesca 381 km canónico PROVINCIAS_52_GRAPH)",
+                                  "repertoireCount":  35,
+                                  "huescaQuote":  {
+                                                      "baseEur":  350,
+                                                      "billableKm":  281,
+                                                      "travelEur":  141,
+                                                      "hotelEur":  80,
+                                                      "totalEur":  571,
+                                                      "depositEur":  100,
+                                                      "pendingEur":  471
+                                                  }
+                              },
+    "sentinel":  {
+                     "status":  "ALL_SYSTEMS_OPERATIONAL_S_CLASS",
+                     "cycle":  1,
+                     "timestamp":  "2026-12-03T13:24:32.407Z",
+                     "gatesTotal":  7,
+                     "gatesPass":  7,
+                     "gatesFail":  0,
+                     "gatesSinEvidencia":  0,
+                     "heartbeat":  "logs\\sentinel_heartbeat.json",
+                     "alertLog":  "logs\\sentinel_alert.log"
+                 },
+    "prodBuildSha":  "7c2399807b6f16b14aa0077a6e23439a9eef4fef",
+    "prodStatus":  "FRESH",
+    "prodFreshness":  {
+                          "verdict":  "FRESH",
+                          "probed":  true,
+                          "source":  "live",
+                          "mode":  "REAL",
+                          "checkedAt":  "2026-12-03T18:25:00Z",
+                          "harness":  "node scripts/prod_deploy_freshness.cjs --expect=7c239980 (Exit 0)",
+                          "url":  "https://www.productoraear.com/api/health",
+                          "buildSha":  "7c2399807b6f16b14aa0077a6e23439a9eef4fef",
+                          "buildSource":  "coolify-source-commit",
+                          "expectedCommit":  "7c239980",
+                          "matches":  true
+                      },
+    "prodRoutes":  {
+                       "home":  "200",
+                       "admin":  "307 -> /login?from=%2Fadmin",
+                       "gobiernos":  "200",
+                       "bodas":  "200",
+                       "health":  "200",
+                       "checkedAt":  "2026-12-03T18:25:00Z"
+                   },
+    "n8nHmacContract":  {
+                            "prodHttpsRoutesExist":  true,
+                            "prod404Erradicated":  true,
+                            "prodStatus":  "SOSPECHOSO",
+                            "prodProbe":  {
+                                              "cmd":  "npm run probe:n8n-hmac -- --base=https://productoraear.com",
+                                              "exitCode":  1,
+                                              "checks":  "FAIL",
+                                              "failures":  5,
+                                              "assertions":  1,
+                                              "url":  "https://productoraear.com/api/webhooks/n8n-dispatch",
+                                              "checkedAt":  "2026-12-03T18:25:00Z"
+                                          },
+                            "workflowIntakeHttp":  503,
+                            "workflowIntakeReason":  "NO_SECRET",
+                            "n8nDispatchHttp":  503,
+                            "n8nDispatchReason":  "NO_SECRET",
+                            "rootCause":  "N8N_DISPATCH_SECRET ausente en las variables de entorno del contenedor Coolify",
+                            "localContractProof":  {
+                                                       "cmd":  "node tsx scripts/verify_n8n_env_link.ts",
+                                                       "exitCode":  0,
+                                                       "checks":  "PASS",
+                                                       "failures":  0,
+                                                       "assertions":  9,
+                                                       "secretFingerprint":  "sha256:6f61f659df5e",
+                                                       "toleranceSeconds":  300,
+                                                       "note":  "El contrato HMAC es correcto; solo falta la inyeccion del secreto en produccion"
+                                                   }
+                        },
+    "coolifyAccess":  {
+                          "panelReachable":  true,
+                          "panelUrl":  "http://82.29.179.172:8000",
+                          "panelHttp":  200,
+                          "apiTokenPresent":  false,
+                          "deployWebhookPresent":  false,
+                          "programmaticInjectionPossible":  false,
+                          "requiresManualPanelAction":  true,
+                          "checkedAt":  "2026-12-03T18:25:00Z"
+                      },
+    "prodAudit":  "2026-12-03T18:25:00Z · /api/health buildSha=7c239980 (== origin/main) · VERDICT=FRESH · 404 de workflow-intake ERRADICADO (ruta viva, HTTP 503 NO_SECRET) · n8n-dispatch=503 (N8N_DISPATCH_SECRET AUSENTE en Coolify) · 5 rutas maestras OK · PENDIENTE: inyeccion manual del secreto en panel Coolify",
+    "supremeUnificationS2026": {
+        "checkedAt": "2026-12-03T18:56:00Z",
+        "authority": "CEO Edwin Agudelo + Arquitecto Supremo",
+        "prodFreshness": {
+            "verdict": "FRESH",
+            "httpStatus": 200,
+            "url": "https://www.productoraear.com/api/health",
+            "note": "productoraear.com responde HTTP 308 -> www.productoraear.com (redireccion canonica viva); el health se lee en el host www",
+            "buildSha": "7c2399807b6f16b14aa0077a6e23439a9eef4fef",
+            "buildSource": "coolify-source-commit",
+            "status": "healthy",
+            "matchesOriginMain": true
+        },
+        "n8nHmacLive": {
+            "verdict": "SOSPECHOSO",
+            "probe": "HMAC real firmado con el secreto de .env.local contra https://www.productoraear.com",
+            "intakeHttp": 503,
+            "intakeReason": "NO_SECRET",
+            "dispatchHttp": 503,
+            "dispatchReason": "NO_SECRET",
+            "checks": "FAIL",
+            "failures": 5,
+            "rootCause": "N8N_DISPATCH_SECRET AUSENTE en el contenedor Coolify (variable de entorno, no codigo)",
+            "erradicated": "404 de /api/webhooks/n8n/workflow-intake (ruta viva y respondiendo)",
+            "blockingDecision": "El CEO debe inyectar N8N_DISPATCH_SECRET en Coolify (Settings > Environment Variables) y forzar rebuild; sin eso el contrato 200 es fisicamente imposible"
+        },
+        "ceoMcp": {
+            "verdict": "VERIFICADO",
+            "harness": "npm run verify:ceo-mcp (Exit 0)",
+            "assertionsPassed": 54,
+            "tools": [
+                "mcp_consultar_ventas_ledger",
+                "mcp_consultar_bloqueos_agenda",
+                "mcp_sonda_centralita"
+            ],
+            "mutationsBlocked": 8,
+            "readOnly": true
+        },
+        "localAiEngine": {
+            "verdict": "VERIFICADO",
+            "harness": "npm run verify:local-ai (Exit 0)",
+            "checks": 72,
+            "failures": 0,
+            "files": [
+                "scripts/local_ai/lead_taxonomy.cjs",
+                "scripts/local_ai/Modelfile.classifier",
+                "scripts/local_ai/lead_classifier_local.cjs",
+                "scripts/local_ai/run_ollama_engine.bat",
+                "scripts/verify_local_classifier.cjs"
+            ],
+            "endpoint": "http://127.0.0.1:11435/classify",
+            "bind": "127.0.0.1 (loopback)",
+            "ollamaPort": 11434,
+            "model": "ear-lead-classifier (FROM qwen2.5:3b-instruct, temperature 0.0)",
+            "taxonomy": [
+                "B2C_MARIACHI_BODA",
+                "B2C_SERENATA",
+                "B2G_AYUNTAMIENTO_LCSP",
+                "VIMUME_SENIOR",
+                "PROVEEDOR_ALIANZA",
+                "CURIOSO_SPAM"
+            ],
+            "latencyObservedMs": "4-88",
+            "ollamaReachableOnThisMachine": false,
+            "honesty": "Ollama NO esta instalado en esta maquina: el motor opera en HEURISTIC_FALLBACK y lo declara en cada respuesta (mode + fallbackReason). La inferencia LLM real exige instalar Ollama y ejecutar run_ollama_engine.bat",
+            "log": "logs/local_ai_status.log (una linea JSON por evento, cero PII)"
+        },
+        "gates": {
+            "G0_disco": "PASS (4 archivos + arnes existen)",
+            "G1_typecheck": "PASS (tsc --noEmit Exit 0)",
+            "G4_ssot": "PASS (716493d4… inalterado)",
+            "G8_premortem": "PASS (CLINE_EXECUTION_LOG.md)"
+        },
+        "pending": [
+            "Inyeccion manual de N8N_DISPATCH_SECRET + EAR_OS_API_URL en el panel Coolify (sin token API: imposible por CLI)",
+            "Re-ejecutar la sonda HMAC contra produccion para pasar de SOSPECHOSO a VERIFICADO",
+            "Instalar Ollama en la maquina para pasar el motor local de HEURISTIC_FALLBACK a LOCAL_LLM"
         ]
-      },
-      {
-        "entity": "edwin-agudelo",
-        "vertical": "empresas",
-        "province": "madrid",
-        "distanceKm": 60,
-        "logisticsEur": 0,
-        "polymorphicPath": "/empresas/shows-corporativos/solistas/madrid/edwin-agudelo",
-        "schemaTypes": [
-          "PerformingGroup",
-          "BusinessEvent"
-        ]
-      },
-      {
-        "entity": "edwin-agudelo",
-        "vertical": "gobiernos",
-        "province": "madrid",
-        "distanceKm": 60,
-        "logisticsEur": 0,
-        "polymorphicPath": "/gobiernos/festejos-cultura/solistas/madrid/edwin-agudelo",
-        "schemaTypes": [
-          "GovernmentService",
-          "MusicEvent"
-        ]
-      },
-      {
-        "entity": "edwin-agudelo",
-        "vertical": "familia",
-        "province": "madrid",
-        "distanceKm": 60,
-        "logisticsEur": 0,
-        "polymorphicPath": "/familia/serenatas-homenajes/solistas/madrid/edwin-agudelo",
-        "schemaTypes": [
-          "Service",
-          "IndividualProduct"
-        ]
-      },
-      {
-        "entity": "edwin-agudelo",
-        "vertical": "arsenal",
-        "province": "madrid",
-        "distanceKm": 60,
-        "logisticsEur": 0,
-        "polymorphicPath": "/arsenal/sonorizacion-directo/solistas/madrid/edwin-agudelo",
-        "schemaTypes": [
-          "Service",
-          "Product"
-        ]
-      }
-    ]
-  },
-  "massVendorIngestion": {
-    "ingestedAt": "2026-12-01T12:22:05.492Z",
-    "seedTotalProviders": 10754,
-    "seedVerticalDistribution": {
-      "bodas": 10754,
-      "empresas": 10754,
-      "gobiernos": 1106,
-      "familia": 10693,
-      "arsenal": 76
-    },
-    "postgresCohortRequested": 250,
-    "postgresTotalProfiles": 250,
-    "postgresBizkaiaProfiles": 44,
-    "postgresMadridProfiles": 206,
-    "postgresMultiverticalProfiles": 250,
-    "postgresCohortBizkaia": 44,
-    "postgresCohortMadrid": 226,
-    "postgresProfileFields380Count": 3096,
-    "postgresHdMediaAssetsCount": 397,
-    "contactGateCentralita": "+34 693 693 048",
-    "otzarretaDirectLine": "+34 944 544 476"
-  },
-  "batch2000HubsIngestion": {
-    "ingestedAtUtc": "2026-12-01T14:23:13.267Z",
-    "dbPoolHealth": "HEALTHY",
-    "batchSize": 100,
-    "backpressureDelayMs": 250,
-    "depositCentsCanonical": 10000,
-    "contactGateCentralita": "+34 693 693 048",
-    "batchTargetRequested": 2000,
-    "batchProcessedCount": 1801,
-    "hubBreakdownIngested": {
-      "barcelona": 713,
-      "valencia": 465,
-      "sevilla": 401,
-      "malaga": 222
-    },
-    "postgresTotalProfiles": 2041,
-    "postgresMultiverticalProfiles": 2041,
-    "postgresHubTotals": {
-      "barcelona": 713,
-      "valencia": 465,
-      "sevilla": 401,
-      "malaga": 222
-    },
-    "postgresProfileFieldsCount": 24568,
-    "postgresHdMediaAssetsCount": 3914,
-    "newFieldsInserted": 21472,
-    "newMediaInserted": 3517
-  },
-  "autonomousFleetDaemon": {
-    "probed": true,
-    "source": "live",
-    "mode": "REAL",
-    "checkedAt": "2026-12-02T09:32:50.594Z",
-    "status": "OK",
-    "localHeadSha": "660085d2c6cd",
-    "prodFreshness": "FRESH",
-    "prodProbe": {
-      "probed": true,
-      "source": "live",
-      "mode": "REAL",
-      "url": "https://www.productoraear.com/api/health",
-      "httpStatus": 200,
-      "ok": true,
-      "latencyMs": 449,
-      "buildSha": "660085d2c6cd90748e9483c30c8c7ea01f85b4ba",
-      "checkedAt": "2026-12-02T09:32:51.286Z"
-    },
-    "localProbe": {
-      "ok": false,
-      "httpStatus": 0,
-      "latencyMs": 15
-    },
-    "constitution": {
-      "constitutionExists": true,
-      "matrixValid": true,
-      "breakerCount": 7
-    },
-    "ztmPurge": {
-      "purgedFiles": 0,
-      "freedBytes": 0
     }
-  },
-  "globalArtistDirectory": {
-    "status": "VERIFICADO",
-    "builtAt": "2026-12-03T00:00:00.000Z",
-    "harness": "npm run verify:artist-directory (32/32 PASS, Exit 0)",
-    "typecheck": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit (Exit 0)",
-    "auditSsot": {
-      "hash": "716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9",
-      "coincide": true,
-      "invariantes": "OK"
-    },
-    "routeTree": "/[vertical]/musica/{page, [nivel3], [nivel3]/[nivel4], [nivel3]/[nivel4]/[slug]} (router multi-ocasion 7)",
-    "artistOccasions7": [
-      "bodas",
-      "ayuntamientos",
-      "aniversarios",
-      "cumpleanos",
-      "residencias-vimume",
-      "corporativo",
-      "fiestas-patronales"
-    ],
-    "sitemapCartesian": "7 ocasiones x 52 provincias x mariachis/edwin-agudelo = 364 URLs (priority 0.9, changefreq weekly)",
-    "verifiedEndpoints": [
-      "http://localhost:3007/ayuntamientos/musica/huesca/mariachis/edwin-agudelo -> 200",
-      "http://localhost:3007/bodas/musica/huesca/mariachis/edwin-agudelo -> 200",
-      "http://localhost:3007/aniversarios/musica/huesca/mariachis/edwin-agudelo -> 200",
-      "http://localhost:3007/cumpleanos/musica/huesca/mariachis/edwin-agudelo -> 200",
-      "http://localhost:3007/residencias-vimume/musica/huesca/mariachis/edwin-agudelo -> 200",
-      "http://localhost:3007/corporativo/musica/madrid/mariachis/edwin-agudelo -> 200",
-      "http://localhost:3007/fiestas-patronales/musica/zaragoza/mariachis/edwin-agudelo -> 200"
-    ],
-    "dispatchRatified": {
-      "DISPATCH_EXEMPT_KM": 100,
-      "DISPATCH_PRICE_PER_KM": 0.5,
-      "DISPATCH_HOTEL_SURCHARGE": 80,
-      "DISPATCH_HOTEL_KM_THRESHOLD": 200,
-      "DISPATCH_HOTEL_END_HOUR": 1,
-      "note": "Aliases canonicos espejo del SSOT (INV-10); umbral horario sellado 01:00 AM, clausula mas exigente que el borrador 03:00 AM (AMD-2)"
-    },
-    "canonicalPath": "/bodas/musica/mariachis/huesca/edwin-agudelo",
-    "megapromptUrl": "/bodas/musica/huesca/mariachis/edwin-agudelo (router semántico provincia/genero)",
-    "dispatchEngine": "src/lib/logistics/dispatch-calculator.ts (Hub Méntrida, Huesca 381 km canónico PROVINCIAS_52_GRAPH)",
-    "repertoireCount": 35,
-    "huescaQuote": {
-      "baseEur": 350,
-      "billableKm": 281,
-      "travelEur": 141,
-      "hotelEur": 80,
-      "totalEur": 571,
-      "depositEur": 100,
-      "pendingEur": 471
-    }
-  },
-  "sentinel": {
-    "status": "ALL_SYSTEMS_OPERATIONAL_S_CLASS",
-    "cycle": 1,
-    "timestamp": "2026-12-03T13:24:32.407Z",
-    "gatesTotal": 7,
-    "gatesPass": 7,
-    "gatesFail": 0,
-    "gatesSinEvidencia": 0,
-    "heartbeat": "logs\\sentinel_heartbeat.json",
-    "alertLog": "logs\\sentinel_alert.log"
-  }
 }

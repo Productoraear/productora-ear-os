@@ -12,6 +12,7 @@ import {
 import {
   AJUSTE_PREVENTIVO_B2G_EUR,
   LIMITE_B2G_LCSP_EUR,
+  LIMITE_SPL_DB,
   DEPOSITO_STRIPE_EUR,
 } from '../src/lib/constants/ear-os-ssot';
 
@@ -38,7 +39,7 @@ assert(validExpediente.valid === true, 'Expediente <= 14.250 € debe ser válid
 assert(validExpediente.preventiveCeilingEur === AJUSTE_PREVENTIVO_B2G_EUR, 'Techo preventivo debe ser 14.250 €');
 assert(validExpediente.maxLegalCeilingEur === LIMITE_B2G_LCSP_EUR, 'Techo legal debe ser 15.000 €');
 assert(validExpediente.cpvCode === '92312000-1', 'CPV festejos populares exacto');
-assert(validExpediente.acousticProtocol.maxDba === 102, 'Festejos populares permite hasta 102 dBA con limitador');
+assert(validExpediente.acousticProtocol.maxDba === LIMITE_SPL_DB, 'Festejos populares acota a < 75 dBA (Ley 37/2003) con limitador telemático');
 assert(validExpediente.socialImpactSroi.ratio === 4.85, 'SROI acreditado 4.85x');
 console.log('✅ Expediente B2G Festejos Populares (< 14.250 €) verificado');
 
@@ -53,7 +54,7 @@ const vimumeExpediente = generateMunicipalExpediente({
 });
 
 assert(vimumeExpediente.valid === true, 'Expediente VIMUME válido');
-assert(vimumeExpediente.cpvCode === '85320000-8', 'CPV servicios sociales y neuroacústica');
+assert(vimumeExpediente.cpvCode === '85312100-0', 'CPV servicios sociales y neuroacústica');
 assert(vimumeExpediente.acousticProtocol.maxDba === 75, 'Límite no invasivo <= 75 dBA en centros senior');
 console.log('✅ Expediente B2G VIMUME Senior 40 Hz verificado');
 

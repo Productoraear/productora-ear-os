@@ -175,17 +175,17 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
           </div>
         </section>
 
-        <footer className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs text-[#71717a]">
-          <Link href="/eventos" className="transition-colors duration-300 hover:text-[#ecb613]">
+        <footer className="w-full max-w-full overflow-x-hidden mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-sm leading-relaxed text-[#a1a1aa]">
+          <Link href="/eventos" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#ecb613]">
             Catálogo de eventos
           </Link>
-          <Link href="/confianza" className="transition-colors duration-300 hover:text-[#ecb613]">
+          <Link href="/confianza" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#ecb613]">
             Registro público de pruebas
           </Link>
-          <Link href="/precios" className="transition-colors duration-300 hover:text-[#ecb613]">
+          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#ecb613]">
             Precios
           </Link>
-          <span className="font-mono">
+          <span className="font-mono text-xs sm:text-sm">
             {EVENT_SSOT_COPY.wattsPerPax} W/pax · &lt; {EVENT_SSOT_COPY.splLimit} dB SPL
           </span>
         </footer>

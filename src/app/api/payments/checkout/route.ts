@@ -12,8 +12,11 @@ type CheckoutRequest = {
   metadata?: Record<string, string>;
 };
 
+const DEFAULT_CHECKOUT_CURRENCY = 'EUR';
+const DEFAULT_CHECKOUT_EMAIL = 'reservas@productoraear.com';
+
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function isValidEmail(value: unknown): value is string {
@@ -25,13 +28,22 @@ function parseCheckoutRequest(payload: unknown): CheckoutRequest | null {
     return null;
   }
 
-  const orderId = payload.orderId;
+  const rawOrderId = payload.orderId;
+  const rawConcept = payload.concept;
   const amount = payload.amount;
-  const currency = payload.currency;
-  const customerEmail = payload.customerEmail;
+  const rawCurrency = payload.currency;
+  const rawCustomerEmail = payload.customerEmail;
   const metadata = payload.metadata;
 
-  if (typeof orderId !== 'string' || orderId.trim().length === 0) {
+  let orderId: string;
+  if (rawOrderId === undefined) {
+    if (typeof rawConcept !== 'string' || rawConcept.trim().length === 0) {
+      return null;
+    }
+    orderId = `ear_${Date.now().toString(36)}`;
+  } else if (typeof rawOrderId === 'string' && rawOrderId.trim().length > 0) {
+    orderId = rawOrderId.trim();
+  } else {
     return null;
   }
 
@@ -39,15 +51,22 @@ function parseCheckoutRequest(payload: unknown): CheckoutRequest | null {
     return null;
   }
 
+  const currency = rawCurrency === undefined ? DEFAULT_CHECKOUT_CURRENCY : rawCurrency;
   if (typeof currency !== 'string' || currency.trim().length !== 3) {
     return null;
   }
 
+  const customerEmail =
+    rawCustomerEmail === undefined ? DEFAULT_CHECKOUT_EMAIL : rawCustomerEmail;
   if (!isValidEmail(customerEmail)) {
     return null;
   }
 
   const normalizedMetadata: Record<string, string> = {};
+
+  if (typeof rawConcept === 'string' && rawConcept.trim().length > 0) {
+    normalizedMetadata.concept = rawConcept.trim();
+  }
 
   if (metadata !== undefined) {
     if (!isRecord(metadata)) {
@@ -55,16 +74,21 @@ function parseCheckoutRequest(payload: unknown): CheckoutRequest | null {
     }
 
     for (const [key, value] of Object.entries(metadata)) {
-      if (typeof value !== 'string') {
+      if (value === undefined) continue;
+      if (typeof value === 'string') {
+        normalizedMetadata[key] = value;
+      } else if (typeof value === 'number' && Number.isFinite(value)) {
+        normalizedMetadata[key] = String(value);
+      } else if (typeof value === 'boolean') {
+        normalizedMetadata[key] = String(value);
+      } else {
         return null;
       }
-
-      normalizedMetadata[key] = value;
     }
   }
 
   return {
-    orderId: orderId.trim(),
+    orderId,
     amount: Math.round(amount * 100) / 100,
     currency: currency.trim().toUpperCase(),
     customerEmail: customerEmail.trim().toLowerCase(),

@@ -342,31 +342,31 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
       </section>
 
       {/* ── FOOTER DE GALA Y SALVAGUARDAS ─────────────────────────────────── */}
-      <footer className="pt-8 border-t border-amber-500/20 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm font-inter text-zinc-300">
-        <div className="flex items-center gap-2.5 shrink-0">
+      <footer className="w-full max-w-full overflow-x-hidden pt-8 border-t border-amber-500/20 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm leading-relaxed font-inter text-zinc-300">
+        <div className="flex items-center gap-2.5 min-w-0">
           <Crown size={16} strokeWidth={1.5} className="text-[#ecb613] shrink-0" />
           <span>Productora EAR · Contratación Directa (52 Provincias)</span>
         </div>
-        <nav aria-label="Enlaces principales" className="flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2">
-          <Link href="/fincas" className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+        <nav aria-label="Enlaces principales" className="flex flex-wrap items-center justify-center lg:justify-end gap-x-4 gap-y-2 text-sm leading-relaxed">
+          <Link href="/fincas" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
             Fincas
           </Link>
-          <Link href="/artistas" className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/artistas" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
             Artistas
           </Link>
-          <Link href="/produccion" className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/produccion" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
             Producción
           </Link>
-          <Link href="/presupuesto" className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
             Cotizador
           </Link>
-          <Link href="/seating-planner" className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/seating-planner" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
             Seating Planner
           </Link>
-          <Link href="/confianza" className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/confianza" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
             Garantías
           </Link>
-          <Link href="/portal/proveedor" className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/portal/proveedor" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
             Área Proveedor
           </Link>
         </nav>

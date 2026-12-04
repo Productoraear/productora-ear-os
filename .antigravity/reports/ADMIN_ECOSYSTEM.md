@@ -3,8 +3,8 @@
 > Emitido por `scripts/audit_admin_ecosystem.cjs` (solo lectura).
 > Fuente única de verdad: `src/lib/config/admin-navigation.ts`.
 
-- Módulos registrados en el SSOT: **31**
-- Páginas reales bajo (admin)/admin: **35**
+- Módulos registrados en el SSOT: **32**
+- Páginas reales bajo (admin)/admin: **36**
 - Violaciones: **0**
 
 ## Módulos registrados
@@ -21,6 +21,7 @@
 - `/admin/control`
 - `/admin/directorio`
 - `/admin/flota`
+- `/admin/home-cockpit`
 - `/admin/journey-heatmap`
 - `/admin/licitaciones`
 - `/admin/mailerfind`
@@ -57,6 +58,7 @@
 - `/admin/directorio`
 - `/admin/documentacion`
 - `/admin/flota`
+- `/admin/home-cockpit`
 - `/admin/journey-heatmap`
 - `/admin/legal`
 - `/admin/licitaciones`

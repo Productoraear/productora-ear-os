@@ -109,14 +109,14 @@ async function main(): Promise<void> {
   check(
     'U01_ZONA_CERO',
     TARIFA_BASE_SOLISTA_EUR === 350 &&
-      LOGISTICA_EUR_PER_KM === 1.5 &&
-      LOGISTICA_KM_EXENTOS === 50 &&
-      DEPOSITO_STRIPE_EUR === 100 &&
-      SPLIT_SOBERANO.artista === 0.8 &&
-      SPLIT_SOBERANO.earOs === 0.1 &&
-      SPLIT_SOBERANO.vimume === 0.1,
-    `350€ / ${String(LOGISTICA_EUR_PER_KM)}€-km / ${String(DEPOSITO_STRIPE_EUR)}€ / ` +
-      `split ${String(SPLIT_SOBERANO.artista)}-${String(SPLIT_SOBERANO.earOs)}-${String(SPLIT_SOBERANO.vimume)}`,
+    LOGISTICA_EUR_PER_KM === 0.5 &&
+    LOGISTICA_KM_EXENTOS === 100 &&
+    DEPOSITO_STRIPE_EUR === 100 &&
+    SPLIT_SOBERANO.artista === 0.8 &&
+    SPLIT_SOBERANO.earOs === 0.1 &&
+    SPLIT_SOBERANO.vimume === 0.1,
+    `350€ / ${String(LOGISTICA_EUR_PER_KM)}€-km / ${String(LOGISTICA_KM_EXENTOS)}km / ${String(DEPOSITO_STRIPE_EUR)}€ / ` +
+    `split ${String(SPLIT_SOBERANO.artista)}-${String(SPLIT_SOBERANO.earOs)}-${String(SPLIT_SOBERANO.vimume)}`,
   );
 
   /* U02 · /calculadora → /presupuesto 301 */
@@ -227,7 +227,7 @@ async function main(): Promise<void> {
   check(
     'U10_DELTA_VISIBLE',
     deltaPartida !== undefined &&
-      deltaPartida.deltaCents === deltaPartida.allocatedCents - deltaPartida.servicesCents,
+    deltaPartida.deltaCents === deltaPartida.allocatedCents - deltaPartida.servicesCents,
     `delta=${String(deltaPartida?.deltaCents)} = ${String(deltaPartida?.allocatedCents)} - ${String(deltaPartida?.servicesCents)}`,
   );
 
@@ -270,11 +270,11 @@ async function main(): Promise<void> {
   check(
     'U13_MCP_LIST',
     listResponse.status === 200 &&
-      toolNames.length === 3 &&
-      toolNames.includes('calculate_quote') &&
-      toolNames.includes('set_selected_services') &&
-      toolNames.includes('list_macro_partidas') &&
-      (listJson.result?.tools ?? []).every((t) => typeof t.inputSchema === 'object'),
+    toolNames.length === 3 &&
+    toolNames.includes('calculate_quote') &&
+    toolNames.includes('set_selected_services') &&
+    toolNames.includes('list_macro_partidas') &&
+    (listJson.result?.tools ?? []).every((t) => typeof t.inputSchema === 'object'),
     `status=${String(listResponse.status)} herramientas=[${toolNames.join(', ')}] catalogo=${String(MCP_CONCIERGE_TOOLS.length)}`,
   );
 
@@ -334,10 +334,10 @@ async function main(): Promise<void> {
   check(
     'U15_MCP_QUOTE',
     quoteResponse.status === 200 &&
-      treeData?.selectedServicesCents === 30_000 &&
-      treeData?.totalCents === 50_000,
+    treeData?.selectedServicesCents === 30_000 &&
+    treeData?.totalCents === 50_000,
     `casillas_marcadas=${String(treeData?.selectedServicesCents)} total=${String(treeData?.totalCents)} ` +
-      `(finca 20000 + sonido 2x5000; foto desmarcada)`,
+    `(finca 20000 + sonido 2x5000; foto desmarcada)`,
   );
 
   /* U16 · set_selected_services recalcula sin perder el desglose */
@@ -347,8 +347,8 @@ async function main(): Promise<void> {
   check(
     'U16_MCP_TOGGLE',
     markedAfter === 27_000 &&
-      toggled.selectedServices.length === form.selectedServices.length &&
-      toggledQuote.tree.selectedServicesCents === 27_000,
+    toggled.selectedServices.length === form.selectedServices.length &&
+    toggledQuote.tree.selectedServicesCents === 27_000,
     `tras marcar foto y desmarcar sonido: casillas=${String(markedAfter)} desglose_conservado=${String(toggled.selectedServices.length)}`,
   );
 
@@ -390,14 +390,14 @@ async function main(): Promise<void> {
   check(
     'U20_EMBUDO',
     url.pathname === '/presupuesto' &&
-      url.searchParams.get('providerId') === 'v-277083' &&
-      url.searchParams.get('slug') === 'aguas-del-botanico' &&
-      url.searchParams.get('category') === 'espacio_banquete' &&
-      url.searchParams.get('servicios') === encodeFichaServices([
-        { id: 'menu', label: 'Menu degustacion', unitPriceCents: 12_000 },
-        { id: 'brindis', label: 'Brindis', unitPriceCents: 1_500 },
-      ]) &&
-      url.searchParams.get('base') === '135',
+    url.searchParams.get('providerId') === 'v-277083' &&
+    url.searchParams.get('slug') === 'aguas-del-botanico' &&
+    url.searchParams.get('category') === 'espacio_banquete' &&
+    url.searchParams.get('servicios') === encodeFichaServices([
+      { id: 'menu', label: 'Menu degustacion', unitPriceCents: 12_000 },
+      { id: 'brindis', label: 'Brindis', unitPriceCents: 1_500 },
+    ]) &&
+    url.searchParams.get('base') === '135',
     `path=${url.pathname} providerId=${String(url.searchParams.get('providerId'))} base=${String(url.searchParams.get('base'))}`,
   );
 

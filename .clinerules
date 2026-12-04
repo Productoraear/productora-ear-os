@@ -117,13 +117,20 @@ FLUENCY-4. **Diligencia & Cero Deuda:**
 | G-1 | `npm run typecheck` (`tsc --noEmit`) | Exit 0, 0 `any` implícito en el diff |
 | G-2 | `npm run lint` | Exit 0 sobre los ficheros tocados |
 | G-3 | `node scripts/run_sv_protocol_15_gates.cjs` | **17/17 puertas con Exit Code 0** |
-| G-4 | `npm run audit:ssot` | Exit 0 · hash del SSOT == referencia `KNOWN_GOOD` |
+| G-4 | `npm run audit:ssot` | Exit 0 · hash del SSOT == referencia `KNOWN_GOOD` de `src/lib/constants/ear-os-ssot.ts` (Zona Cero sellada, guard `src/lib/security/ssotIntegrityGuard.ts`) |
 | G-5 | `npm run sim:event` | Idempotencia: 1 fila por `stripeSessionId` |
 | G-6 | `npm run audit:omega-rojo` | Scorecard Ω-Diamante con 8/8 P0 en VERIFICADO |
 | G-7 | `node scripts/audit_cls_budget.cjs` | CLS ≤ 0,05 y 0 violaciones de layout shift |
 | G-8 | Premortem de 5 preguntas en log | Escrito de forma específica en `CLINE_EXECUTION_LOG.md` |
+| G-9 | `npm run verify:commercial-suture` | `COMMERCIAL_SUTURE=PASS` 15/15 (fichero real: `scripts/verify_commercial_deposit_suture.ts`; **no existe** `.cjs`) |
+| G-10 | `npm run verify:ceo-mcp` | `CHECKS=PASS` · 54 aserciones · 8 mutaciones −32601 (`scripts/verify_ceo_mcp_console.ts`) |
+| G-11 | `npm run verify:n8n-env` y/o `npm run probe:n8n-hmac` | Enlace n8n firmado: 9 aserciones · ventana anti-replay 300 s |
+| G-12 | `npm run verify:pricing` | 33/33 PASS · `scripts/verify_pricing_ssot_unification.ts` |
+| G-13 | `npm run verify:calculadora` + `npm run audit:cls-budget` | Obligatorio si se toca `src/app/cotizador/**` o `src/features/finance/ui/**` |
 
 G-3 y G-6 son innegociables: un fallo en cualquier puerta aborta el commit y bloquea el deploy.
+G-9..G-12 se invocan **siempre por clave de `package.json`**: prohibido `node scripts/*.cjs`
+inventado o ruta obsoleta (L2: identificador no verificado en disco = alucinación).
 
 ## §6 · SEC — SEGURIDAD DE GRADO MILITAR (default-deny)
 

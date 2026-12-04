@@ -12,9 +12,7 @@ import {
   Building2,
   Calculator,
   ChevronDown,
-  Compass,
   Handshake,
-  Home,
   Menu,
   MessageCircle,
   Music,
@@ -58,8 +56,7 @@ import { cn } from '@/lib/utils';
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
-type MobileRole = 'B2G' | 'B2C' | 'ARTISTA' | 'PROVIDER';
-type SheetId = 'menu' | 'contact' | 'cockpit';
+type SheetId = 'menu' | 'contact';
 
 interface QuickAction {
   label: string;
@@ -67,21 +64,9 @@ interface QuickAction {
   icon: LucideIcon;
 }
 
-interface RoleInsight {
-  title: string;
-  badge: string;
-  badgeClass: string;
-  ticket: string;
-  split: string;
-  summary: string;
-  keyAction: string;
-  actionHref: string;
-}
-
 const SHEET_TITLES: Record<SheetId, string> = {
   menu: 'Menú de navegación',
   contact: 'Contacto directo',
-  cockpit: 'Oráculo Astra',
 };
 
 const TEL_HREF = `tel:${CENTRALITA_EAR_OS.replace(/[^\d+]/g, '')}`;
@@ -93,60 +78,6 @@ const SPOTLIGHT_STYLES: Record<SpotlightAccent, string> = {
   gold: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
   ruby: 'border-[#FF2B44]/30 bg-[#FF2B44]/10 text-[#FF2B44]',
   cyan: 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]',
-};
-
-const ROLE_INSIGHTS: Record<MobileRole, RoleInsight> = {
-  B2G: {
-    title: 'Instituciones & FITUR 2026',
-    badge: 'Contrato Menor Art. 118 LCSP',
-    badgeClass: 'bg-[#00E5FF]/20 text-[#00E5FF] border-[#00E5FF]/30',
-    ticket: '< 14.250 € (Sin Concurso)',
-    split: 'E-Manager + 8 Mentorías Diáspora',
-    summary:
-      'Rider técnico homologado Bose F1 (<75 dB SPL) para recepciones oficiales y festejos con limitador telemático.',
-    keyAction: 'Ver Protocolo B2G',
-    actionHref: '/b2g',
-  },
-  B2C: {
-    title: 'Parejas & Bodas S-Class',
-    badge: 'Solista Edwin Agudelo',
-    badgeClass: 'bg-[#ecb613]/20 text-[#ecb613] border-[#ecb613]/30',
-    ticket: 'Desde 350,00 € Base',
-    split: 'Split Soberano 80/10/10',
-    summary:
-      'Sonorización profesional Bose F1 y microfonía de estudio. Bloqueo de fecha inmediato con depósito deducible.',
-    keyAction: 'Explorar Matcher',
-    actionHref: '/bodas/parejas',
-  },
-  ARTISTA: {
-    title: 'Artistas & Roster Diáspora',
-    badge: 'Gobernanza Soberana',
-    badgeClass: 'bg-[#FF2B44]/20 text-[#FF2B44] border-[#FF2B44]/30',
-    ticket: 'Split 80% Artista Directo',
-    split: '10% EAR OS / 10% VIMUME',
-    summary:
-      'Protección contra intermediarios abusivos. Asignación de microfonía Shure Axient y liquidación inmediata.',
-    keyAction: 'Consultar Condiciones Roster',
-    actionHref: '/artistas',
-  },
-  PROVIDER: {
-    title: 'Fincas & Proveedores de Red',
-    badge: 'Red Territorial Homologada',
-    badgeClass: 'bg-[#00E5FF]/20 text-[#00E5FF] border-[#00E5FF]/30',
-    ticket: '10% Comisión Transparente',
-    split: 'Póliza RC 1.000.000 €',
-    summary:
-      'Sincronización técnica directa con bodas y eventos. Radar en vivo de horas muertas para alianzas B2B.',
-    keyAction: 'Área de Proveedor',
-    actionHref: '/bodas/proveedor',
-  },
-};
-
-const ROLE_LABELS: Record<MobileRole, { name: string; icon: LucideIcon }> = {
-  B2G: { name: 'FITUR B2G', icon: Building2 },
-  B2C: { name: 'Bodas', icon: Users },
-  ARTISTA: { name: 'Artistas', icon: Music },
-  PROVIDER: { name: 'Proveedor', icon: Compass },
 };
 
 /** Título de menú sin el paréntesis de métricas (el dato va en el badge). */
@@ -170,7 +101,6 @@ const dockItemClass = (active: boolean) =>
  * Previene activación involuntaria por gestos de pellizco o scroll accidental.
  */
 const LONG_PRESS_MS = 5000;
-const ASTRA_LONG_PRESS_MS = 10000;
 
 const sheetVariants: Variants = {
   hidden: { y: '110%', opacity: 0 },
@@ -198,17 +128,12 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     isAdmin || process.env.NEXT_PUBLIC_EAR_THEME_SELECTOR === '1';
 
   const [sheet, setSheet] = useState<SheetId | null>(null);
-  const [roleOverride, setRoleOverride] = useState<MobileRole | null>(null);
   const [openFolder, setOpenFolder] = useState<string | null>(null);
 
   // ─── GESTO OCULTO 5 s (sin botones visibles de diseño) ─────────────────────
   // El temporizador vive en un ref: cero re-renders por tick y cancelación limpia.
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressFired = useRef(false);
-
-  // ─── ASTRA 10 s — protección antigestos ────────────────────────────────────
-  const astraLongPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const astraLongPressFired = useRef(false);
 
   const clearLongPress = useCallback(() => {
     if (longPressTimer.current !== null) {
@@ -276,26 +201,6 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     return '#ecb613';
   }, [isArtistas, isProveedor, isB2G]);
 
-  const defaultRole = useMemo<MobileRole>(() => {
-    if (isArtistas) return 'ARTISTA';
-    if (isProveedor) return 'PROVIDER';
-    if (isB2G) return 'B2G';
-    return 'B2C';
-  }, [isArtistas, isProveedor, isB2G]);
-
-  // Filtrado hermético de roles visibles en el Cockpit (cero ruido cruzado)
-  const allowedRoles = useMemo<MobileRole[]>(() => {
-    if (isNovios || isFincas) return ['B2C', 'PROVIDER'];
-    if (isArtistas) return ['ARTISTA', 'B2C'];
-    if (isProveedor) return ['PROVIDER', 'ARTISTA'];
-    if (isB2G) return ['B2G'];
-    return ['B2C', 'PROVIDER', 'ARTISTA', 'B2G'];
-  }, [isNovios, isFincas, isArtistas, isProveedor, isB2G]);
-
-  const activeRole: MobileRole =
-    roleOverride && allowedRoles.includes(roleOverride) ? roleOverride : defaultRole;
-  const insight = ROLE_INSIGHTS[activeRole];
-
   const home = useMemo<{ href: string; label: string }>(() => {
     if (isNovios) return { href: '/bodas', label: 'Bodas' };
     if (isArtistas) return { href: '/artistas', label: 'Artistas' };
@@ -325,7 +230,7 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     }
     if (isProveedor) {
       return [
-        { label: 'Mi panel', href: '/panel', icon: ShieldCheck },
+        { label: 'Mi panel', href: '/portal/proveedor', icon: ShieldCheck },
         { label: 'Fincas', href: '/fincas', icon: Building2 },
         { label: 'Alianzas', href: '/alianzas', icon: Handshake },
         { label: 'Presupuesto', href: '/calculadora', icon: Calculator },
@@ -370,47 +275,6 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     }
   }, []);
 
-  // ─── ASTRA long-press handlers (10 s) ──────────────────────────────────────
-  const clearAstraLongPress = useCallback(() => {
-    if (astraLongPressTimer.current !== null) {
-      clearTimeout(astraLongPressTimer.current);
-      astraLongPressTimer.current = null;
-    }
-  }, []);
-
-  const startAstraLongPress = useCallback(() => {
-    clearAstraLongPress();
-    astraLongPressFired.current = false;
-    astraLongPressTimer.current = setTimeout(() => {
-      astraLongPressTimer.current = null;
-      astraLongPressFired.current = true;
-      playHapticClick(900, 0.05);
-      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-        navigator.vibrate([120, 60, 120]);
-      }
-      setSheet((prev) => (prev === 'cockpit' ? null : 'cockpit'));
-    }, ASTRA_LONG_PRESS_MS);
-  }, [clearAstraLongPress]);
-
-  const handleAstraTap = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      // Si los 10 s ya se consumieron el toggle ya fue ejecutado por el timer
-      if (astraLongPressFired.current) {
-        event.preventDefault();
-        astraLongPressFired.current = false;
-        return;
-      }
-      clearAstraLongPress();
-      // Tap simple → WhatsApp directo (acción comercial real, no Astra)
-      const waUrl = waLink('Hola, necesito información sobre un evento.');
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    },
-    [clearAstraLongPress]
-  );
-
-  // Ningún temporizador Astra sobrevive al desmontaje
-  useEffect(() => clearAstraLongPress, [clearAstraLongPress]);
-
   const openSearch = useCallback(() => {
     playHapticClick(800, 0.02);
     setSheet(null);
@@ -421,7 +285,6 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
   useEffect(() => {
     setSheet(null);
     setOpenFolder(null);
-    setRoleOverride(null);
   }, [pathname]);
 
   // Puente con la hamburguesa del SovereignNavbar (un solo menú real)
@@ -449,12 +312,17 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     };
   }, [sheet]);
 
-  // El HUD público no interfiere en paneles privados
-  if (pathname.startsWith('/admin') || pathname.startsWith('/panel')) {
+  // El HUD público no interfiere en paneles privados ni en embudos con Mobile HUD propio (/cotizador, /presupuesto, /calculadora, /reservar)
+  if (
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/panel') ||
+    pathname.startsWith('/cotizador') ||
+    pathname.startsWith('/presupuesto') ||
+    pathname.startsWith('/calculadora') ||
+    pathname.startsWith('/reservar')
+  ) {
     return null;
   }
-
-  const isHomeCurrent = pathname === home.href;
 
   return (
     <>
@@ -731,122 +599,13 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                   </div>
                 )}
 
-                {sheet === 'cockpit' && (
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {allowedRoles.map((role) => {
-                        const RoleIcon = ROLE_LABELS[role].icon;
-                        const active = role === activeRole;
-                        return (
-                          <button
-                            key={role}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => {
-                              playHapticClick(780, 0.02);
-                              setRoleOverride(role);
-                            }}
-                            className={cn(
-                              'flex min-h-[40px] items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-300 ease-out active:scale-95',
-                              active
-                                ? 'text-black'
-                                : 'border-white/10 bg-white/[0.04] text-white/60 hover:text-white'
-                            )}
-                            style={
-                              active
-                                ? { backgroundColor: accentColor, borderColor: accentColor }
-                                : undefined
-                            }
-                          >
-                            <RoleIcon size={12} />
-                            {ROLE_LABELS[role].name}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="rounded-2xl border border-white/10 bg-black/40 p-3.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="min-w-0 font-syne text-sm font-bold text-white">
-                          {insight.title}
-                        </h3>
-                        <span
-                          className={cn(
-                            'shrink-0 rounded-full border px-2 py-0.5 font-mono text-[9px] font-bold uppercase',
-                            insight.badgeClass
-                          )}
-                        >
-                          {insight.badge}
-                        </span>
-                      </div>
-                      <dl className="mt-3 grid grid-cols-2 gap-2">
-                        <div className="rounded-xl border border-white/5 bg-white/[0.03] px-2.5 py-2">
-                          <dt className="font-mono text-[8px] uppercase tracking-widest text-zinc-400">
-                            Ticket
-                          </dt>
-                          <dd className="mt-0.5 font-syne text-[11px] font-bold leading-tight text-white">
-                            {insight.ticket}
-                          </dd>
-                        </div>
-                        <div className="rounded-xl border border-white/5 bg-white/[0.03] px-2.5 py-2">
-                          <dt className="font-mono text-[8px] uppercase tracking-widest text-zinc-400">
-                            Split / Garantía
-                          </dt>
-                          <dd className="mt-0.5 font-syne text-[11px] font-bold leading-tight text-white">
-                            {insight.split}
-                          </dd>
-                        </div>
-                      </dl>
-                      <p className="mt-3 font-mono text-[10px] leading-relaxed text-white/60">
-                        {insight.summary}
-                      </p>
-                    </div>
-
-                    <Link
-                      href={insight.actionHref}
-                      onClick={closeSheet}
-                      className="flex min-h-[52px] w-full items-center gap-2 rounded-2xl border px-3.5 font-syne text-[13px] font-bold uppercase transition-all duration-300 ease-out active:scale-[0.99]"
-                      style={{
-                        borderColor: `${accentColor}55`,
-                        backgroundColor: `${accentColor}14`,
-                        color: accentColor,
-                      }}
-                    >
-                      <Compass size={16} className="shrink-0" />
-                      <span className="truncate">{insight.keyAction}</span>
-                      <ArrowRight size={15} className="ml-auto shrink-0" />
-                    </Link>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={openConcierge}
-                        className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] font-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:bg-white/10 active:scale-95"
-                      >
-                        <MessageCircle size={15} />
-                        Hablar con IA
-                      </button>
-                      <a
-                        href={waLink(`Hola, quiero información sobre ${insight.title}.`)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={closeSheet}
-                        className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#25D366] font-mono text-[10px] font-bold uppercase tracking-wider text-black transition-all duration-300 ease-out hover:brightness-110 active:scale-95"
-                      >
-                        <Phone size={15} />
-                        WhatsApp
-                      </a>
-                    </div>
-
-                  </div>
-                )}
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* ─── DOCK Único (z-80) · 4 items: Menú · Agente IA · Astra · Contacto ─── */}
+      {/* ─── DOCK Único (z-80) · 3 items: Menú · Agente IA · Contacto (Astra eliminado) ─── */}
       <nav
         aria-label="Navegación móvil unificada"
         className="fixed inset-x-0 bottom-0 z-[80] px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 lg:hidden"
@@ -885,36 +644,7 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
             <span className="text-[#ecb613]">Agente</span>
           </button>
 
-          {/* 3 · ASTRA — 10 s long-press activa cockpit · tap simple → WhatsApp */}
-          <button
-            type="button"
-            onPointerDown={startAstraLongPress}
-            onPointerUp={handleAstraTap}
-            onPointerLeave={clearAstraLongPress}
-            onPointerCancel={clearAstraLongPress}
-            onContextMenu={(e) => { if (astraLongPressFired.current) e.preventDefault(); }}
-            aria-label="Astra — mantén 10 s para abrir el Oráculo"
-            className="flex min-h-[56px] w-[62px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl transition-all duration-300 ease-out active:scale-95 touch-manipulation select-none"
-          >
-            <span
-              className="flex h-9 w-9 items-center justify-center rounded-2xl transition-all duration-300 ease-out"
-              style={{
-                backgroundColor: sheet === 'cockpit' ? accentColor : '#1a1a22',
-                boxShadow: sheet === 'cockpit' ? `0 0 22px ${accentColor}66` : 'none',
-                border: `1px solid ${accentColor}44`,
-              }}
-            >
-              <Sparkles size={18} strokeWidth={2.4} style={{ color: sheet === 'cockpit' ? '#030305' : accentColor }} />
-            </span>
-            <span
-              className="font-mono text-[8px] font-bold uppercase tracking-wider"
-              style={{ color: accentColor }}
-            >
-              Astra
-            </span>
-          </button>
-
-          {/* 4 · CONTACTO DIRECTO */}
+          {/* 3 · CONTACTO DIRECTO */}
           <button
             type="button"
             onClick={() => toggleSheet('contact')}

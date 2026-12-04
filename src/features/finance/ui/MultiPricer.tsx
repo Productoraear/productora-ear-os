@@ -9,8 +9,8 @@
 import React, { useState, useEffect, Suspense, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Shield, Zap, Boxes, ArrowRight, Loader2, Users, Activity, 
+import {
+  Shield, Zap, Boxes, ArrowRight, Loader2, Users, Activity,
   Mail, User, MapPin, Calendar, FileText, CheckCircle2, XCircle,
   Sparkles, CreditCard, Clock, Truck, Award, Phone, MessageCircle,
   AlertTriangle, Check, Volume2, Lock, ShieldAlert, HeartHandshake,
@@ -26,10 +26,98 @@ import { CENTRALITA } from '@/lib/phone-constants';
 import { generateWhatsAppLink } from '@/lib/whatsapp';
 import { SClassUltraFilters, DEFAULT_ULTRA_FILTERS, calculateFilterSurcharges } from '@/features/finance/types/filters';
 import { AirbnbUltraFiltersModal } from '@/features/finance/ui/AirbnbUltraFiltersModal';
+import { CartDrawer, type CartExtraServiceItem } from '@/components/checkout/CartDrawer';
+import {
+  DEPOSITO_STRIPE_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  LOGISTICA_EUR_PER_KM,
+  SUPLEMENTO_HOTEL_EUR,
+} from '@/lib/constants/ear-os-ssot';
+import {
+  SUPLEMENTO_TRIO,
+  SUPLEMENTO_QUINTETO,
+  SUPLEMENTO_MUSICO_ADICIONAL_EUR,
+} from '@/lib/pricing/logistics';
+
+/**
+ * 📐 BASE TARIFARIA EN CÉNTIMOS ENTEROS (ZERO FLOATS).
+ * Fuente única del price-anchor del cotizador: el título de cada ficha, el
+ * desglose «Figura Artística», el depósito y la barra fija móvil leen de aquí.
+ * Cruce 1:1 con `src/lib/pricing/logistics.ts::basePriceForFormat` (sin duplicar
+ * cifras: todas nacen del SSOT sellado).
+ */
+function basePriceEurForFormat(formatId: string): number {
+  if (formatId === 'trio') return TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_TRIO;
+  if (formatId === 'quinteto') return TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_QUINTETO;
+
+  const catalogEntry = PRICING_CATALOG[formatId];
+  const catalogPrice = typeof catalogEntry?.basePrice === 'number' ? catalogEntry.basePrice : 0;
+  const members = typeof catalogEntry?.members === 'number' ? catalogEntry.members : 1;
+
+  // Suelo canónico de Edwin Agudelo: ninguna figura por debajo de 350,00 €.
+  const floorPrice = Math.max(catalogPrice, TARIFA_BASE_SOLISTA_EUR);
+  // Grupos (>= 2 integrantes): mínimo 5 músicos y base de quinteto (750,00 €).
+  const groupBase = TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_QUINTETO;
+  const groupPrice = floorPrice < groupBase ? groupBase : floorPrice;
+  const basePrice = members >= 2 ? groupPrice : floorPrice;
+
+  return basePrice + Math.max(0, members - 5) * SUPLEMENTO_MUSICO_ADICIONAL_EUR;
+}
+
+/** Tramo logístico BRUTO del selector de provincia (coherente con `selectedProvince`). */
+const PROVINCE_DISTANCE_KM: Record<string, number> = {
+  Madrid: 0,
+  Toledo: 70,
+  Albacete: 250,
+  Valencia: 350,
+  Barcelona: 620,
+  Sevilla: 530,
+};
+
+/** Desglose en céntimos enteros para la barra fija y el sidebar. */
+export interface MobilePriceBreakdown {
+  /** Figuras artísticas + hardware seleccionado, en céntimos. */
+  readonly conceptCents: number;
+  /** Suplemento de recinto/protocolo (ultra-filtros), en céntimos. */
+  readonly filtersCents: number;
+  /** Desplazamiento + pernocta canónicos, en céntimos. */
+  readonly logisticsCents: number;
+  /** Total cotizado, en céntimos enteros. */
+  readonly totalCents: number;
+  /** Fianza de bloqueo (100,00 € fijos del SSOT), en céntimos. */
+  readonly depositCents: number;
+  /** 50% de reserva exacto al céntimo, en céntimos. */
+  readonly reserveCents: number;
+  /** 50% de saldo restante, en céntimos. */
+  readonly balanceCents: number;
+  /** Enlace profundo a la Centralita con el contexto del presupuesto. */
+  readonly whatsappHref: string;
+}
+
+/** Formato monetario español de una cifra en céntimos enteros (sin floats). */
+const formatCents = (cents: number): string =>
+  `${(Math.round(cents) / 100).toFixed(2).replace('.', ',')} €`;
+
+/**
+ * Franquicia logística del Hub Méntrida: los primeros 100 km son 0,00 €.
+ * Espejo isomorfo de `computeSovereignLogistics` para no arrastrar `node:crypto`
+ * al bundle cliente (el motor soberano firma con SHA-256 server-side).
+ */
+function canonicalTravelCostEur(distanceKm: number): number {
+  return Math.round(Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS) * LOGISTICA_EUR_PER_KM);
+}
+
+/** Pernocta canónica (+80,00 €) si el destino supera los 200 km del Hub. */
+function canonicalHotelEur(distanceKm: number): number {
+  return distanceKm > LOGISTICA_KM_HOTEL ? SUPLEMENTO_HOTEL_EUR : 0;
+}
 
 interface ServiceItem {
   id: string;
   name: string;
+  /** @deprecated Conservado por compatibilidad: el precio se deriva de `basePriceEurForFormat`. */
   price: number;
   icon: React.ReactNode;
   desc: string;
@@ -38,13 +126,13 @@ interface ServiceItem {
 
 const SERVICES_CATALOG: Record<string, ServiceItem[]> = {
   'BOOKING ARTÍSTICO DE GALA': [
-    { id: 'booking-solista', name: PRICING_CATALOG['clasico-esencial'].name, price: PRICING_CATALOG['clasico-esencial'].basePrice, icon: <Sparkles size={20} />, desc: PRICING_CATALOG['clasico-esencial'].description, category: 'BOOKING' },
-    { id: 'booking-gran-ensamble', name: PRICING_CATALOG['premium-gala'].name, price: PRICING_CATALOG['premium-gala'].basePrice, icon: <Users size={20} />, desc: PRICING_CATALOG['premium-gala'].description, category: 'BOOKING' },
-    { id: 'booking-cuarteto', name: PRICING_CATALOG['cuarteto-imperial'].name, price: PRICING_CATALOG['cuarteto-imperial'].basePrice, icon: <Award size={20} />, desc: PRICING_CATALOG['cuarteto-imperial'].description, category: 'BOOKING' },
-    { id: 'booking-quinteto', name: PRICING_CATALOG['quinteto-honor'].name, price: PRICING_CATALOG['quinteto-honor'].basePrice, icon: <Activity size={20} />, desc: PRICING_CATALOG['quinteto-honor'].description, category: 'BOOKING' },
-    { id: 'booking-sinfonico', name: PRICING_CATALOG['sinfonico-royal'].name, price: PRICING_CATALOG['sinfonico-royal'].basePrice, icon: <Activity size={20} />, desc: PRICING_CATALOG['sinfonico-royal'].description, category: 'BOOKING' },
-    { id: 'booking-octeto', name: PRICING_CATALOG['octeto-magistral'].name, price: PRICING_CATALOG['octeto-magistral'].basePrice, icon: <Activity size={20} />, desc: PRICING_CATALOG['octeto-magistral'].description, category: 'BOOKING' },
-    { id: 'booking-banda', name: PRICING_CATALOG['banda-monumental'].name, price: PRICING_CATALOG['banda-monumental'].basePrice, icon: <Boxes size={20} />, desc: PRICING_CATALOG['banda-monumental'].description, category: 'BOOKING' }
+    { id: 'booking-solista', name: PRICING_CATALOG['edwin-solista-350'].name, price: basePriceEurForFormat('edwin-solista-350'), icon: <Sparkles size={20} />, desc: PRICING_CATALOG['edwin-solista-350'].description, category: 'BOOKING' },
+    { id: 'booking-gran-ensamble', name: PRICING_CATALOG['sinfonico-royal'].name, price: basePriceEurForFormat('sinfonico-royal'), icon: <Users size={20} />, desc: PRICING_CATALOG['sinfonico-royal'].description, category: 'BOOKING' },
+    { id: 'booking-cuarteto', name: PRICING_CATALOG['grupo-6-mariachi'].name, price: basePriceEurForFormat('grupo-6-mariachi'), icon: <Award size={20} />, desc: PRICING_CATALOG['grupo-6-mariachi'].description, category: 'BOOKING' },
+    { id: 'booking-quinteto', name: PRICING_CATALOG['quinteto-750-mariachi'].name, price: basePriceEurForFormat('quinteto-750-mariachi'), icon: <Activity size={20} />, desc: PRICING_CATALOG['quinteto-750-mariachi'].description, category: 'BOOKING' },
+    { id: 'booking-sinfonico', name: PRICING_CATALOG['sinfonico-royal'].name, price: basePriceEurForFormat('sinfonico-royal'), icon: <Activity size={20} />, desc: PRICING_CATALOG['sinfonico-royal'].description, category: 'BOOKING' },
+    { id: 'booking-octeto', name: PRICING_CATALOG['octeto-magistral'].name, price: basePriceEurForFormat('octeto-magistral'), icon: <Activity size={20} />, desc: PRICING_CATALOG['octeto-magistral'].description, category: 'BOOKING' },
+    { id: 'booking-banda', name: PRICING_CATALOG['banda-monumental'].name, price: basePriceEurForFormat('banda-monumental'), icon: <Boxes size={20} />, desc: PRICING_CATALOG['banda-monumental'].description, category: 'BOOKING' }
   ],
   'ARSENAL & EQUIPAMIENTO AUDIOVISUAL (STOCK MADRID)': [
     { id: 'arsenal-fotomaton-360', name: 'Fotomatón 360º Vídeo Slow-Motion (3h)', price: 390, icon: <Camera size={20} />, desc: 'Plataforma motorizada, iPad Pro, descarga instantánea QR y atrezo.', category: 'ARSENAL' },
@@ -172,10 +260,11 @@ const MultiPricerContent = () => {
   const [urgencyLevel, setUrgencyLevel] = useState<'ESTANDAR' | 'PRIORITARIA' | 'EXPRESS'>('ESTANDAR');
   const [pax, setPax] = useState<number>(150);
   const [quote, setQuote] = useState<SClassQuote | null>(null);
-  
+
   // 🎛️ ESTADO DE FILTROS ULTRA-DETALLADOS AIRBNB STYLE
   const [ultraFilters, setUltraFilters] = useState<SClassUltraFilters>(DEFAULT_ULTRA_FILTERS);
   const [showUltraFiltersModal, setShowUltraFiltersModal] = useState<boolean>(false);
+  const [showCartDrawer, setShowCartDrawer] = useState<boolean>(false);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [showLeadForm, setShowLeadForm] = useState<boolean>(false);
@@ -192,13 +281,86 @@ const MultiPricerContent = () => {
 
   const [artistTarget, setArtistTarget] = useState<string | null>(null);
 
+  const stressServiceCount = useMemo(() => {
+    const raw = searchParams?.get('stressServices');
+    const parsed = raw ? Number.parseInt(raw, 10) : 0;
+    return Number.isFinite(parsed) && parsed > 0 ? Math.min(25, parsed) : 0;
+  }, [searchParams]);
+
+  const extraCartItems = useMemo<readonly CartExtraServiceItem[]>(() => {
+    if (stressServiceCount <= 0) return [];
+    return Array.from({ length: stressServiceCount }, (_, idx) => ({
+      id: `stress-svc-${idx + 1}`,
+      label: `Servicio Modular S-Class #${String(idx + 1).padStart(2, '0')}`,
+      priceCents: 100, // 1,00 € en céntimos enteros
+    }));
+  }, [stressServiceCount]);
+
   // Cálculo de Métricas de Filtros
   const filterMetrics = useMemo(() => calculateFilterSurcharges(ultraFilters), [ultraFilters]);
 
-  // Total Ajustado con Suplementos Técnicos
-  const adjustedFinalTotal = useMemo(() => {
-    return (quote?.finalTotal || 0) + filterMetrics.surchargeAmount;
-  }, [quote, filterMetrics]);
+  // 💰 DESGLOSE EN CÉNTIMOS ENTEROS (ZERO FLOATS) — fuente única de la barra fija y del sidebar.
+  const mobilePrice = useMemo<MobilePriceBreakdown>(() => {
+    const conceptCents = selectedServices.reduce(
+      (sum, id) => sum + Math.round(basePriceEurForFormat(id) * 100),
+      0,
+    );
+    const filtersCents = Math.round(
+      (quote?.acousticSurcharge || 0) + (filterMetrics.surchargeAmount || 0),
+    ) * 100;
+    const province = PROVINCE_RATES[selectedProvince];
+    const distanceKm = selectedProvince === 'Madrid' ? 0 : PROVINCE_DISTANCE_KM[selectedProvince] ?? 100;
+    const logisticsEur = quote
+      ? quote.logisticCost + canonicalHotelEur(distanceKm)
+      : canonicalTravelCostEur(distanceKm) + canonicalHotelEur(distanceKm);
+    const logisticsCents = Math.round((logisticsEur * (province?.multiplier ?? 1)) * 100);
+
+    const totalCents = conceptCents + filtersCents + logisticsCents;
+    const depositCents = Math.round(DEPOSITO_STRIPE_EUR * 100);
+    // Sutura comercial 50/50 exacta al céntimo: el saldo absorbe el redondeo.
+    const reserveCents = Math.round(totalCents * 0.5);
+    const balanceCents = totalCents - reserveCents;
+
+    const whatsappHref = `${CENTRALITA.whatsapp}?text=${encodeURIComponent(
+      `Hola, referencia de mi cotización en productoraear.com/cotizador: ${selectedOccasion} · ${pax} PAX · ${selectedProvince} · Total ${formatCents(totalCents)} · Fianza de bloqueo ${formatCents(depositCents)}.`,
+    )}`;
+
+    return {
+      conceptCents,
+      filtersCents,
+      logisticsCents,
+      totalCents,
+      depositCents,
+      reserveCents,
+      balanceCents,
+      whatsappHref,
+    };
+  }, [selectedServices, quote, filterMetrics, selectedOccasion, pax, selectedProvince]);
+
+  // 📱 Barra fija móvil: se eleva por encima del teclado virtual o de un slider
+  // activo (visualViewport) para que el total y el CTA nunca queden fuera de
+  // cuadro. En iOS el layout viewport NO encoge; en Android `interactive-widget`
+  // (`resizes-visual`) deja el viewport visual como única referencia fiable.
+  const [keyboardInsetPx, setKeyboardInsetPx] = useState<number>(0);
+
+  useEffect(() => {
+    const vv: VisualViewport | null = typeof window === 'undefined' ? null : window.visualViewport;
+    if (vv === null) return;
+
+    const sync = (): void => {
+      const rawInset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      // Umbral de 120 px: descarta el chrome del navegador y evita saltos de CLS.
+      setKeyboardInsetPx(prev => (Math.abs(prev - rawInset) < 4 ? prev : rawInset < 120 ? 0 : Math.round(rawInset)));
+    };
+
+    sync();
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+    return () => {
+      vv.removeEventListener('resize', sync);
+      vv.removeEventListener('scroll', sync);
+    };
+  }, []);
 
   // Especificaciones Técnicas Combinadas
   const combinedSpecs = useMemo(() => {
@@ -249,15 +411,15 @@ const MultiPricerContent = () => {
 
     const fetchQuote = async () => {
       try {
-        const distanceKm = selectedProvince === 'Madrid' ? 0 : 
-                          selectedProvince === 'Toledo' ? 70 :
-                          selectedProvince === 'Albacete' ? 250 :
-                          selectedProvince === 'Valencia' ? 350 :
-                          selectedProvince === 'Barcelona' ? 620 :
-                          selectedProvince === 'Sevilla' ? 530 : 100;
-        
+        const distanceKm = selectedProvince === 'Madrid' ? 0 :
+          selectedProvince === 'Toledo' ? 70 :
+            selectedProvince === 'Albacete' ? 250 :
+              selectedProvince === 'Valencia' ? 350 :
+                selectedProvince === 'Barcelona' ? 620 :
+                  selectedProvince === 'Sevilla' ? 530 : 100;
+
         const mappedUrgency = urgencyLevel === 'ESTANDAR' ? 'STANDARD' :
-                              urgencyLevel === 'PRIORITARIA' ? 'PRIORITY' : 'EXPRESS';
+          urgencyLevel === 'PRIORITARIA' ? 'PRIORITY' : 'EXPRESS';
 
         const formatId = PRICING_CATALOG[selectedServices[0]] ? selectedServices[0] : 'clasico-esencial';
 
@@ -267,7 +429,7 @@ const MultiPricerContent = () => {
           distanceKm,
           urgency: mappedUrgency
         });
-        
+
         if (isActive) {
           setQuote(q);
         }
@@ -282,7 +444,7 @@ const MultiPricerContent = () => {
   }, [selectedServices, selectedProvince, urgencyLevel, pax]);
 
   const toggleService = (id: string) => {
-    setSelectedServices(prev => 
+    setSelectedServices(prev =>
       prev.includes(id) ? (prev.length > 1 ? prev.filter(s => s !== id) : prev) : [...prev, id]
     );
   };
@@ -297,9 +459,9 @@ const MultiPricerContent = () => {
   const handleInstantStripeDeposit = async () => {
     setLoading(true);
     try {
-      const serviceObj = Object.values(SERVICES_CATALOG).flat().find(s => s.id === selectedServices[0]);
+      const serviceObj = Object.values(SERVICES_CATALOG).flat().find(s => selectedServices.includes(s.id));
       const serviceName = serviceObj?.name || 'Mariachi Cuarteto Imperial';
-      const depositVal = quote?.depositAmount ?? 0.50;
+      const depositVal = mobilePrice.depositCents / 100;
 
       const res = await fetch('/api/payments/checkout', {
         method: 'POST',
@@ -308,16 +470,19 @@ const MultiPricerContent = () => {
           amount: depositVal,
           concept: `Depósito Garantía S-Class (${quote?.sha256Token || '72H-LOCK'})`,
           metadata: {
-            productName: `Reserva & Bloqueo de Fecha S-Class (${depositVal} €)`,
+            productName: `Reserva & Bloqueo de Fecha S-Class (${formatCents(mobilePrice.depositCents)})`,
             serviceName: serviceName,
-            description: `${serviceName} (${adjustedFinalTotal} €) • ${selectedOccasion} | ${pax} PAX | ${selectedProvince} | Hash: ${quote?.sha256Token || '72H-LOCK'}`,
+            description: `${serviceName} (${formatCents(mobilePrice.totalCents)}) • ${selectedOccasion} | ${pax} PAX | ${selectedProvince} | Hash: ${quote?.sha256Token || '72H-LOCK'}`,
             sha256Token: quote?.sha256Token || '',
             formatId: selectedServices[0] || 'clasico-esencial',
             pax: pax,
             province: selectedProvince,
             occasion: selectedOccasion,
-            finalTotal: adjustedFinalTotal,
+            finalTotal: mobilePrice.totalCents / 100,
+            totalCents: mobilePrice.totalCents,
             deposit: depositVal,
+            depositCents: mobilePrice.depositCents,
+            reserveCents: mobilePrice.reserveCents,
             ultraFiltersCount: filterMetrics.activeCount
           }
         })
@@ -354,7 +519,7 @@ const MultiPricerContent = () => {
       const result = await createDossierFromLead({
         contactName: leadData.name,
         contactEmail: leadData.email,
-        occasion: `${selectedOccasion} [${selectedProvince}] (${filterMetrics.activeCount} filtros técnicos) - Total: ${adjustedFinalTotal}€`,
+        occasion: `${selectedOccasion} [${selectedProvince}] (${filterMetrics.activeCount} filtros técnicos) - Total: ${formatCents(mobilePrice.totalCents)}`,
         selectedAssets: combinedAssets
       });
 
@@ -372,7 +537,7 @@ const MultiPricerContent = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8 relative text-white space-y-10 pb-36 lg:pb-16 font-sans">
-      
+
       {/* 🏛️ ENCABEZADO DE ENTRADA DIRECTA (FIRST VIEWPORT) */}
       <div className="text-center max-w-3xl mx-auto py-2">
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight font-syne leading-tight text-white">
@@ -411,11 +576,10 @@ const MultiPricerContent = () => {
               <button
                 key={cat.id}
                 onClick={() => setActiveOccasionCategory(cat.id)}
-                className={`flex items-center gap-2 px-4 py-3 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${
-                  isActive 
-                    ? 'bg-gradient-to-r from-[#ecb613] to-amber-400 text-black shadow-lg shadow-[#ecb613]/25 scale-105' 
-                    : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/5'
-                }`}
+                className={`flex items-center gap-2 px-4 py-3 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${isActive
+                  ? 'bg-gradient-to-r from-[#ecb613] to-amber-400 text-black shadow-lg shadow-[#ecb613]/25 scale-105'
+                  : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/5'
+                  }`}
               >
                 <span>{cat.icon}</span>
                 <span>{cat.label}</span>
@@ -432,11 +596,10 @@ const MultiPricerContent = () => {
               <div
                 key={item.id}
                 onClick={() => handleSelectOccasion(item)}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 relative overflow-hidden group ${
-                  isSelected 
-                    ? 'bg-[#ecb613]/15 border-[#ecb613] shadow-md shadow-[#ecb613]/10 scale-[1.02]' 
-                    : 'bg-black/40 border-white/5 hover:border-white/20 hover:bg-white/5'
-                }`}
+                className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 relative overflow-hidden group ${isSelected
+                  ? 'bg-[#ecb613]/15 border-[#ecb613] shadow-md shadow-[#ecb613]/10 scale-[1.02]'
+                  : 'bg-black/40 border-white/5 hover:border-white/20 hover:bg-white/5'
+                  }`}
               >
                 {item.badge && (
                   <span className="absolute top-2.5 right-2.5 text-[8px] font-mono font-black uppercase px-2 py-0.5 rounded-full bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/30">
@@ -453,9 +616,8 @@ const MultiPricerContent = () => {
                 </div>
                 <div className="flex items-center justify-between pt-2 text-[10px] font-mono border-t border-white/5">
                   <span className="text-white/40">Elegir</span>
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${
-                    isSelected ? 'bg-[#ecb613] text-black font-bold' : 'border border-white/20 text-transparent'
-                  }`}>
+                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${isSelected ? 'bg-[#ecb613] text-black font-bold' : 'border border-white/20 text-transparent'
+                    }`}>
                     ✓
                   </span>
                 </div>
@@ -509,10 +671,10 @@ const MultiPricerContent = () => {
       {/* 🌟 PASO 2: CALCULADORA DE SERVICIOS & PARÁMETROS + SIDEBAR */}
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         {/* Columna Izquierda: Catálogo Interactivo */}
         <div className="lg:col-span-8 space-y-6">
-          
+
           <div className="flex items-center gap-2.5 border-b border-white/5 pb-3">
             <span className="w-6 h-6 rounded-full bg-[#ecb613] text-black font-black text-xs flex items-center justify-center font-mono">
               2
@@ -528,11 +690,10 @@ const MultiPricerContent = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
-                  activeCategory === cat 
-                    ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20' 
-                    : 'bg-white/5 text-white/60 hover:text-white border border-white/5'
-                }`}
+                className={`px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeCategory === cat
+                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  : 'bg-white/5 text-white/60 hover:text-white border border-white/5'
+                  }`}
               >
                 {cat}
               </button>
@@ -547,20 +708,18 @@ const MultiPricerContent = () => {
                 <div
                   key={service.id}
                   onClick={() => toggleService(service.id)}
-                  className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
-                    isSelected 
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-lg shadow-[#ecb613]/10' 
-                      : 'bg-[#09090d] border-white/10 hover:border-white/20'
-                  }`}
+                  className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${isSelected
+                    ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-lg shadow-[#ecb613]/10'
+                    : 'bg-[#09090d] border-white/10 hover:border-white/20'
+                    }`}
                 >
                   <div className="space-y-2">
                     <div className="flex justify-between items-start">
                       <div className={`p-2.5 rounded-xl ${isSelected ? 'bg-[#ecb613] text-black' : 'bg-white/5 text-white/60'}`}>
                         {service.icon}
                       </div>
-                      <div className={`w-5 h-5 rounded-full border flex items-center justify-center text-[10px] ${
-                        isSelected ? 'bg-[#ecb613] border-[#ecb613] text-black font-bold' : 'border-white/20 text-transparent'
-                      }`}>
+                      <div className={`w-5 h-5 rounded-full border flex items-center justify-center text-[10px] ${isSelected ? 'bg-[#ecb613] border-[#ecb613] text-black font-bold' : 'border-white/20 text-transparent'
+                        }`}>
                         ✓
                       </div>
                     </div>
@@ -570,7 +729,7 @@ const MultiPricerContent = () => {
 
                   <div className="flex justify-between items-center pt-3 border-t border-white/5 text-xs font-mono">
                     <span className="text-white/40 uppercase text-[10px]">Tarifa Base</span>
-                    <span className="font-bold text-white text-sm">{service.price} €</span>
+                    <span className="font-bold text-white text-sm">{formatCents(Math.round(basePriceEurForFormat(service.id) * 100))}</span>
                   </div>
                 </div>
               );
@@ -663,11 +822,37 @@ const MultiPricerContent = () => {
                   <span className="text-xs text-white/50 uppercase font-mono">Inversión Estimada:</span>
                   <div className="text-right">
                     <span className="text-3xl font-black text-white italic tracking-tight font-mono">
-                      {adjustedFinalTotal} €
+                      {formatCents(mobilePrice.totalCents)}
                     </span>
                     <span className="text-[10px] text-white/40 block font-mono">
-                      {filterMetrics.surchargeAmount > 0 ? `(Inc. +${filterMetrics.surchargeAmount}€ filtros)` : 'IVA excluido'}
+                      {filterMetrics.surchargeAmount > 0 ? `(Inc. +${formatCents(mobilePrice.filtersCents)} filtros)` : 'IVA excluido'}
                     </span>
+                  </div>
+                </div>
+
+                {/* 🧾 Desglose en céntimos enteros: Figura Artística · Logística · Reserva 50% */}
+                <div className="p-3.5 rounded-2xl border border-[#ecb613]/25 bg-[#ecb613]/[0.06] space-y-1.5 font-mono text-[11px]">
+                  <div className="flex justify-between text-white/70">
+                    <span>Figura Artística</span>
+                    <span className="text-white font-bold">{formatCents(mobilePrice.conceptCents)}</span>
+                  </div>
+                  {mobilePrice.filtersCents > 0 && (
+                    <div className="flex justify-between text-white/70">
+                      <span>Recinto & Protocolo</span>
+                      <span className="text-white font-bold">{formatCents(mobilePrice.filtersCents)}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between text-white/70">
+                    <span>Logística</span>
+                    <span className="text-white font-bold">{formatCents(mobilePrice.logisticsCents)}</span>
+                  </div>
+                  <div className="flex justify-between items-baseline pt-1.5 border-t border-white/10">
+                    <span className="text-[#ecb613] font-bold">Reserva 50% (Edwin Agudelo)</span>
+                    <span className="text-[#ecb613] font-black">{formatCents(mobilePrice.reserveCents)}</span>
+                  </div>
+                  <div className="flex justify-between text-white/50">
+                    <span>Saldo a 72h del evento</span>
+                    <span>{formatCents(mobilePrice.balanceCents)}</span>
                   </div>
                 </div>
 
@@ -685,8 +870,8 @@ const MultiPricerContent = () => {
                     <span className="text-emerald-400 font-bold">{filterMetrics.activeCount} Especificaciones</span>
                   </div>
                   <div className="flex justify-between text-white/60">
-                    <span>Depósito Garantía:</span>
-                    <span className="text-emerald-400 font-bold">{quote.depositAmount ?? 100} €</span>
+                    <span>Fianza de Bloqueo:</span>
+                    <span className="text-emerald-400 font-bold">{formatCents(mobilePrice.depositCents)}</span>
                   </div>
                 </div>
 
@@ -703,10 +888,10 @@ const MultiPricerContent = () => {
                   ))}
                 </div>
 
-                <PriceLockBadge 
-                  hash={quote.sha256Token} 
-                  total={adjustedFinalTotal} 
-                  split={quote.split} 
+                <PriceLockBadge
+                  hash={quote.sha256Token}
+                  total={mobilePrice.totalCents / 100}
+                  split={quote.split}
                 />
               </div>
             ) : (
@@ -722,8 +907,12 @@ const MultiPricerContent = () => {
                 disabled={loading}
                 className="w-full py-4 bg-[#ecb613] hover:bg-amber-300 text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20 active:scale-95"
               >
-                <CreditCard size={16} /> Bloquear Fecha con Depósito ({quote?.depositAmount ?? 100}€)
+                <CreditCard size={16} /> Bloquear Fecha con Fianza ({formatCents(mobilePrice.depositCents)})
               </button>
+
+              <p className="text-[10px] font-mono text-white/40 leading-relaxed text-center">
+                Exención del 50%: la fianza de {formatCents(mobilePrice.depositCents)} se descuenta íntegra del total si el evento se celebra en los 7 días siguientes.
+              </p>
 
               <button
                 onClick={() => setShowLeadForm(true)}
@@ -732,22 +921,22 @@ const MultiPricerContent = () => {
                 <FileText size={16} /> Emitir Dossier Oficial PDF
               </button>
             </div>
-            
+
             {/* Click-to-call & WhatsApp */}
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <a 
+              <a
                 href={CENTRALITA.tel}
                 className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white py-3 rounded-2xl font-bold transition-colors uppercase text-xs tracking-wider border border-white/10"
               >
                 <Phone className="w-4 h-4 text-[#ecb613]" />
                 Llamar
               </a>
-              <a 
+              <a
                 href={artistTarget ? `https://wa.me/34693693048?text=${encodeURIComponent(`Hola Edwin, quiero consultar disponibilidad para mi evento (${selectedOccasion}) en ${selectedProvince} con ${filterMetrics.activeCount} especificaciones técnicas a través de Productora EAR.`)}` : generateWhatsAppLink({
                   profile: 'cotizador',
                   service: `Presupuesto Personalizado - ${selectedOccasion}`,
                   location: selectedProvince,
-                  intent: `solicito viabilidad para ${selectedOccasion} con presupuesto total estimado de ${adjustedFinalTotal}€ y ${filterMetrics.activeCount} especificaciones de recinto`,
+                  intent: `solicito viabilidad para ${selectedOccasion} con presupuesto total estimado de ${formatCents(mobilePrice.totalCents)} y ${filterMetrics.activeCount} especificaciones de recinto`,
                   slug: 'presupuesto'
                 }).url}
                 target="_blank"
@@ -858,7 +1047,7 @@ const MultiPricerContent = () => {
 
               {/* FASE 2: TABLA COMPARATIVA RIESGO AMATEUR VS. ESTÁNDAR S-CLASS */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
+
                 {/* LA OPCIÓN CONVENCIONAL / AMATEUR */}
                 <div className="p-6 sm:p-8 rounded-[2.5rem] bg-rose-950/10 border border-rose-500/20 space-y-4">
                   <div className="flex items-center gap-3">
@@ -936,18 +1125,18 @@ const MultiPricerContent = () => {
       {/* 🚀 FORM OVERLAY (DOSSIER & PROCESAMIENTO LEAD) */}
       <AnimatePresence>
         {showLeadForm && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/90 backdrop-blur-3xl"
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, y: 40 }}
               animate={{ scale: 1, y: 0 }}
               className="w-full max-w-xl bg-[#0e0e0e] border border-[#ecb613]/30 rounded-[2.5rem] p-6 sm:p-10 relative overflow-y-auto max-h-[90vh] shadow-2xl space-y-5"
             >
-              <button 
+              <button
                 onClick={() => setShowLeadForm(false)}
                 className="absolute top-6 right-6 text-white/40 hover:text-white font-mono text-xs uppercase p-2"
               >
@@ -968,11 +1157,11 @@ const MultiPricerContent = () => {
                   <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Organización / Nombre Completo</label>
                   <div className="relative">
                     <User className="absolute left-4 top-1/2 -translate-y-1/2 text-[#ecb613]" size={16} />
-                    <input 
+                    <input
                       required
-                      type="text" 
+                      type="text"
                       value={leadData.name}
-                      onChange={e => setLeadData({...leadData, name: e.target.value})}
+                      onChange={e => setLeadData({ ...leadData, name: e.target.value })}
                       placeholder="Ej. Carmen & Alejandro / Ayuntamiento"
                       className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#ecb613] outline-none"
                     />
@@ -983,11 +1172,11 @@ const MultiPricerContent = () => {
                   <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Email de Contacto</label>
                   <div className="relative">
                     <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-[#ecb613]" size={16} />
-                    <input 
+                    <input
                       required
-                      type="email" 
+                      type="email"
                       value={leadData.email}
-                      onChange={e => setLeadData({...leadData, email: e.target.value})}
+                      onChange={e => setLeadData({ ...leadData, email: e.target.value })}
                       placeholder="contacto@organizacion.es"
                       className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#ecb613] outline-none"
                     />
@@ -998,10 +1187,10 @@ const MultiPricerContent = () => {
                   <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Teléfono (WhatsApp)</label>
                   <div className="relative">
                     <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-[#ecb613]" size={16} />
-                    <input 
-                      type="tel" 
+                    <input
+                      type="tel"
                       value={leadData.phone}
-                      onChange={e => setLeadData({...leadData, phone: e.target.value})}
+                      onChange={e => setLeadData({ ...leadData, phone: e.target.value })}
                       placeholder="+34 600 000 000"
                       className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#ecb613] outline-none"
                     />
@@ -1011,8 +1200,8 @@ const MultiPricerContent = () => {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Ocasión Seleccionada</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       readOnly
                       value={selectedOccasion}
                       className="w-full h-12 bg-black/60 border border-white/10 rounded-xl px-3 text-[#ecb613] font-bold outline-none"
@@ -1020,10 +1209,10 @@ const MultiPricerContent = () => {
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Fecha Estimada</label>
-                    <input 
-                      type="date" 
+                    <input
+                      type="date"
                       value={leadData.eventDate}
-                      onChange={e => setLeadData({...leadData, eventDate: e.target.value})}
+                      onChange={e => setLeadData({ ...leadData, eventDate: e.target.value })}
                       className="w-full h-12 bg-white/5 border border-white/10 rounded-xl px-3 text-white focus:border-[#ecb613] outline-none"
                     />
                   </div>
@@ -1043,41 +1232,94 @@ const MultiPricerContent = () => {
         )}
       </AnimatePresence>
 
-      {/* 📱 MOBILE STICKY BAR (< lg screens) */}
-      <div className="lg:hidden fixed bottom-[calc(var(--ear-dock-h)+0.25rem)] inset-x-0 z-[55] bg-[#121212]/95 backdrop-blur-xl border-t border-[#ecb613]/30 px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <span className="text-[9px] uppercase font-mono tracking-widest text-white/40 block truncate max-w-[140px]">
+      {/* 📱 MOBILE STICKY BAR — HUD DE COBRO SIEMPRE VISIBLE (< lg screens)
+          · `bottom` = dock del HUD + teclado/slider activo (visualViewport).
+          · Altura bloqueada por líneas fijas: CLS 0.000 al hidratar el quote.
+          · Total y reserva en céntimos enteros (Math.round), nunca floats. */}
+      <div
+        role="region"
+        aria-label="Resumen de presupuesto y bloqueo de fecha"
+        style={{ bottom: `${keyboardInsetPx}px` }}
+        className="lg:hidden fixed inset-x-0 z-[55] bg-[#121212]/95 backdrop-blur-xl border-t border-[#ecb613]/30 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+        <div className="flex items-baseline justify-between gap-2 font-mono">
+          <div className="min-w-0">
+            <span className="text-[8px] uppercase tracking-[0.25em] text-white/40 block truncate">
               {selectedOccasion}
             </span>
-            <div className="flex items-baseline gap-1">
-              <span className="text-2xl font-black text-white italic font-mono">{adjustedFinalTotal}€</span>
-              <span className="text-[10px] text-[#ecb613] font-mono">(Garantía: {quote?.depositAmount ?? 100}€)</span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-[20px] leading-6 font-black text-white italic">{formatCents(mobilePrice.totalCents)}</span>
+              <span className="text-[9px] text-[#ecb613] whitespace-nowrap">Reserva 50% · {formatCents(mobilePrice.reserveCents)}</span>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowUltraFiltersModal(true)}
-              className="px-2.5 py-2.5 bg-white/10 text-[#ecb613] rounded-xl text-[10px] font-black uppercase tracking-wider min-h-[44px] flex items-center gap-1 active:scale-95 transition-all border border-[#ecb613]/30"
-            >
-              <SlidersHorizontal size={14} />
-            </button>
-            <button
-              onClick={() => setShowLeadForm(true)}
-              className="px-3 py-2.5 bg-white/10 text-white rounded-xl text-[10px] font-black uppercase tracking-wider min-h-[44px] flex items-center gap-1.5 active:scale-95 transition-all"
-            >
-              <FileText size={14} /> PDF
-            </button>
-            <button
-              onClick={handleInstantStripeDeposit}
-              disabled={loading}
-              className="px-4 py-2.5 bg-[#ecb613] text-black rounded-xl text-[11px] font-black uppercase tracking-wider min-h-[44px] flex items-center gap-1.5 shadow-lg shadow-[#ecb613]/20 active:scale-95 transition-all"
-            >
-              <CreditCard size={14} /> Reservar
-            </button>
-          </div>
+          <span className="text-[9px] text-emerald-400 whitespace-nowrap shrink-0">
+            Fianza {formatCents(mobilePrice.depositCents)}
+          </span>
+        </div>
+
+        <div className="mt-1 flex items-center gap-2">
+          <button
+            onClick={() => setShowLeadForm(true)}
+            aria-label="Emitir dossier oficial PDF"
+            className="min-h-[44px] min-w-[44px] px-3 bg-white/10 text-white rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-all border border-white/10"
+          >
+            <FileText size={14} /> PDF
+          </button>
+          <button
+            onClick={() => setShowUltraFiltersModal(true)}
+            aria-label="Especificaciones técnicas del recinto"
+            className="min-h-[44px] min-w-[44px] px-3 bg-white/10 text-[#ecb613] rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 active:scale-95 transition-all border border-[#ecb613]/30"
+          >
+            <SlidersHorizontal size={14} />
+          </button>
+          <a
+            href={mobilePrice.whatsappHref || CENTRALITA.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Salida directa a la Centralita ${CENTRALITA.display} por WhatsApp`}
+            className="min-h-[44px] min-w-[44px] px-3 bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/30 rounded-xl flex items-center justify-center active:scale-95 transition-all"
+          >
+            <MessageCircle size={16} />
+          </a>
+          <button
+            onClick={() => setShowCartDrawer(true)}
+            data-testid="cotizador-mobile-block-date"
+            disabled={loading}
+            className="min-h-[44px] flex-1 bg-[#ecb613] text-black rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all disabled:opacity-70"
+          >
+            {loading ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
+            <span>Bloquear fecha</span>
+          </button>
         </div>
       </div>
+      <CartDrawer
+        isOpen={showCartDrawer}
+        onClose={() => setShowCartDrawer(false)}
+        baseCents={stressServiceCount > 0 ? 0 : mobilePrice.totalCents}
+        serviceName={
+          stressServiceCount > 0
+            ? `Cesta Modular (${stressServiceCount} servicios × 1,00 €)`
+            : Object.values(SERVICES_CATALOG)
+              .flat()
+              .find((s) => selectedServices.includes(s.id))?.name || 'Servicio Musical S-Class'
+        }
+        formatId={selectedServices[0] || 'clasico-esencial'}
+        occasion={selectedOccasion}
+        province={selectedProvince}
+        pax={pax}
+        sha256Token={quote?.sha256Token || ''}
+        isEdwinAgudelo={
+          stressServiceCount > 0
+            ? false
+            : Boolean(
+              (artistTarget && /edwin|agudelo/i.test(artistTarget)) ||
+              selectedServices.some((id) =>
+                ['solista', 'trio', 'quinteto', 'clasico-esencial', 'cuarteto-imperial'].includes(id),
+              ),
+            )
+        }
+        ultraFiltersCount={filterMetrics.activeCount}
+        extraItems={extraCartItems}
+      />
 
     </div>
   );

@@ -103,8 +103,29 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/proveedores',
   '/seating-planner',
   '/presupuesto',
+  '/cotizador',
+  '/calculadora',
   '/experiencia',
   '/licitaciones',
+  // — Páginas públicas vivas del navbar / footer (P0 2026-12-04: cero 307/404) —
+  '/vimume',
+  '/alianzas',
+  '/simulacion-mariachis',
+  '/alquiler-equipos-sonido-audiovisuales',
+  '/aviso-legal',
+  '/privacidad',
+  '/cookies',
+  '/confianza',
+  '/eventos',
+  '/about',
+  '/directorio',
+  '/academia',
+  '/rider-tecnico',
+  '/instituciones',
+  '/soberania-tecnica',
+  '/b2g',
+  '/comparar',
+  '/arsenal',
   // — Directorio multi-ocasión de artistas (Directiva CEO §1): la MISMA plantilla
   //   `/[ocasion]/musica/...` sirve bodas, ayuntamientos (B2G · Art. 118 LCSP),
   //   aniversarios, cumpleaños y residencias VIMUME (protocolo 40 Hz). —
@@ -547,11 +568,10 @@ export const config = {
   matcher: [
     /*
      * Match all request paths except for:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
+     * - _next/ (static files, image optimization, HMR websocket, internal chunks)
      * - favicon.ico (favicon file)
      */
-    '/((?!_next/static|_next/image|favicon.ico).*)',
+    '/((?!_next/|favicon.ico).*)',
   ],
 };
 

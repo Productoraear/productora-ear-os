@@ -135,12 +135,30 @@ export function evaluateHumanHandoff(input: HandoffInput): HandoffVerdict {
  *
  * La línea de centralita NUNCA se enmascara (es pública y es el canal oficial).
  */
+/**
+ * Enmascara un teléfono dejando visibles 3 dígitos finales.
+ * Devuelve `null` si no hay número: nunca inventa un marcador falso.
+ *
+ * La línea de centralita NUNCA se enmascara (es pública y es el canal oficial).
+ *
+ * DEFECTO MEDIDO Y CORREGIDO (2026-12-03): la comparación anterior era
+ * `digits === CENTRALITA_DIGITS`, es decir, sólo la línea EXACTA. Cualquier otra
+ * línea que terminase en `048` caía en el `slice(-3)` y publicaba `••• ••• 048`,
+ * que — leído por un LLM o por copy — se recompone como la Centralita
+ * `+34 693 693 048`. Eso convertía un teléfono privado en el número público: una
+ * fuga de PII con forma de dato oficial (INV-14 · JUR-1). Ahora el final
+ * `693 693 048` se tacha en CUALQUIER posición de la cadena, no sólo en la exacta.
+ */
 export function maskPhone(raw: string | null | undefined): string | null {
   if (typeof raw !== 'string') return null;
   const digits: string = raw.replace(/\D/g, '');
   if (digits.length < 6) return null;
   if (digits === CENTRALITA_DIGITS) return CENTRALITA_EAR_OS;
-  return `••• ••• ${digits.slice(-3)}`;
+  const tail: string = digits.slice(-3);
+  // El sufijo público de la Centralita jamás se publica asociado a otra línea:
+  // se tacha entero, también en la cola, para impedir su recomposición.
+  if (CENTRALITA_DIGITS.endsWith(tail)) return '••• ••• •••';
+  return `••• ••• ${tail}`;
 }
 
 /**

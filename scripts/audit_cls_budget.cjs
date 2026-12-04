@@ -45,7 +45,7 @@ for (const arg of args) {
 }
 
 if (routes.length === 0) {
-  routes = ['/experiencia', '/seating-planner', '/otzarreta', '/', '/reservar/solista'];
+  routes = ['/experiencia', '/seating-planner', '/otzarreta', '/', '/reservar/solista', '/cotizador'];
 
 }
 
@@ -66,6 +66,11 @@ const ROUTE_FILE_MAP = {
   ],
   '/reservar/solista': [
     'src/app/reservar/solista/page.tsx'
+  ],
+  '/cotizador': [
+    'src/app/(public)/cotizador/page.tsx',
+    'src/features/finance/ui/MultiPricer.tsx',
+    'src/components/checkout/CartDrawer.tsx'
   ],
   '/': [
     'src/app/page.tsx',

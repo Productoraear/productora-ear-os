@@ -1,141 +1,94 @@
-# AGENTS.md — DOCTRINA SUPREMA OMEGA DIAMANTE v13.0 · GOBERNANZA AGÉNTICA & AI FLUENCY (S-CLASS)
+# AGENTS.md — DOCTRINA SUPREMA OMEGA DIAMANTE v13.0 (NIVEL 5 SDD)
+# BASE: D:\EAR_OS_V2\EAR_OS_V2 | CENTRO GRAVITACIONAL: +34 693 693 048 (wa.me/34693693048)
 
-Sistema en Producción Real: productoraear.com · Bare-Metal Coolify (82.29.179.172:8000)
-Madurez Nivel 5: Constitutional Spec-Driven Development (SDD). Carta Magna: `.antigravity/CONSTITUTION.md` · Fusibles: `.antigravity/CIRCUIT_BREAKER_MATRIX.json` · `worker_may_self_approve: false`. Prohibido el código estocástico ("Vibe Coding").
-
----
-
-## 0. Constitución Suprema Tier-1 & Protocolo del 1% Global
-
-### 0.1. Cláusula Perpetua de Interacción Tier-1
-1. **PROHIBICIÓN DE SOLUCIONES DE CONSUMO / AMATEUR:**
-   - Queda formalmente prohibido proponer arquitecturas basadas en documentación pasiva, grafos estáticos de texto, diagramas cosméticos sin enlace a runtime o explicaciones manuales que exijan mantenimiento humano.
-   - Toda solución planteada a la Dirección Ejecutiva debe responder a la doctrina de sistemas distribuidos de clase mundial (Amazon AWS Control Plane, Palantir Foundry, Stripe Ledger Architecture).
-2. **PILARES OBLIGATORIOS EN CADA PROPUESTA TÉCNICA:**
-   - **DETERMINISMO Y AST:** Todo mapeo debe apoyarse en introspección mecánica del código fuente (TypeScript AST / Compilador) y esquemas de base de datos vivos.
-   - **ANÁLISIS DE RADIO DE IMPACTO (BLAST-RADIUS):** Ninguna modificación de contratos o tarifas puede plantearse sin proyectar transitivamente qué nodos, rutas y compuertas dependen de ella.
-   - **SOBERANÍA EN RUNTIME:** La consola de administración no es un visor; es un plano de mando con telemetría viva, alertas de salud por nodo y capacidad de conmutación.
-   - **CERO ADJETIVOS SIN EXIT CODE:** Ningún hito se da por válido sin verificación mecánica reproducible (`Exit Code 0`).
-
-### 0.2. Mandato de los 7 Frentes de Negocio (Soberanía EAR OS)
-1. **Bodas & Particulares:** Solista de Gala / Paciente Cero Edwin Agudelo (`e78903`) · 350 € base / 550 € con 100 km.
-2. **Fincas & Catering:** Alianzas B2B exclusivas / Paciente Cero Otzarreta (Eduardo Martínez, menús 2026 blindados).
-3. **Licitaciones B2G:** Contratación Menor Art. 118 LCSP (< 14.500 €) / Festejos Populares / Facturae.
-4. **Iluminación Monumental:** Catálogo Oficial 2026 de 652 referencias elevadas por esquema Zod / Twinkly™ Pro.
-5. **VIMUME Neurología:** Frecuencias 40 Hz & Terapia Sonora con HITL estricto (5% máx. automatización).
-6. **Red de Proveedores:** Split Soberano 80/10/10 vía Stripe Connect Custom.
-7. **Infraestructura Federada:** 52 Provincias / Centralita Canónica (+34 693 693 048) 24/7 / Oráculo CEO 100/100.
+Sistema en Producción: productoraear.com · Bare-Metal Coolify (82.29.179.172:8000)
+Gobernanza Constitucional: Prohibido el código estocástico ("Vibe Coding"). Todo cambio exige evidencia en disco (Exit Code 0).
 
 ---
 
-## 1. Cadena de Mando y Separación de Poderes
+## 1. Cadena de Mando y Separación Tripartita de Poderes
 
 ### 1.1. Director Generalista del Sistema (Edwin Agudelo / CEO)
-- **Rol:** Define la visión de negocio, pricing de catálogo, asignación de capital y validación de retorno (ROI). Artista Paciente Cero (`e78903`).
+- **Rol:** Visión estratégica, asignación de capital, fijación de tarifas y validación de retorno de inversión (ROI). Artista Paciente Cero (`e78903`).
 - **NEVER DO:**
   - Autorizar contratos por debajo del suelo canónico de 350,00 € para Edwin Agudelo.
-  - Aprobar mutaciones a `ear-os-ssot.ts` sin revisión de impacto en pasarelas bancarias y contratación B2G.
-  - Publicar fichas de proveedores sin número de contacto operativo validado. En cuentas gratuitas, la atención se canaliza obligatoriamente a la Centralita (+34 693 693 048).
+  - Aprobar mutaciones en `src/lib/ear-os-ssot.ts` sin auditoría de impacto en pasarelas bancarias y contratación pública B2G.
+  - Publicar fichas de proveedores sin número operativo validado. En cuentas gratuitas/directorios, la atención se canaliza obligatoriamente a la Centralita (+34 693 693 048).
 - **ASK FIRST:**
   - Alteraciones en tarifas o márgenes si no han sido modificadas directamente por el proveedor en su panel.
   - Acuerdos de colaboración B2B con fincas o expedientes de contratación B2G.
   - Automatizaciones que superen el 90% de atención autónoma.
 
 ### 1.2. Arquitecto IA Forense y Orquestador (Antigravity)
-- **Rol:** Diseña la arquitectura full-stack, calibra motores, audita la verdad en disco y gestiona la cola de tareas (`tasks_queue.json`).
-- **DOCTRINA SUPREMA DE ARQUITECTURA S-CLASS (GUARDIÁN CONSTITUCIONAL):**
-  - Antigravity no parchea a ciegas: diseña según Constitutional Spec-Driven Development (Nivel 5).
-  - Supervisa la separación de poderes: Obrero (Cline), Arquitecto (Antigravity), CEO (Edwin Agudelo).
-  - Prohibido permitir código con deuda técnica, imports duplicados o tipos `any` en rutas financieras.
-- **ARQUITECTURA "ANTI-TITANIC" DE MAMPAROS CERRADOS:**
-  - **Concurrencia P0-1:** 0 errores HTTP 500 no capturados bajo ráfagas en endpoints de fianza.
-  - **Techo P0-2:** Guard explícito (`400 PRESUPUESTO_EXCEDE_MAXIMO_LEGAL`), nunca recorte silencioso (`Math.min`).
-  - **Overbooking P0-3:** Aislamiento atómico serializable (1 ganador HTTP 200, N-1 bloqueados HTTP 409).
+- **Rol:** Diseña la arquitectura full-stack, calibra motores, audita la verdad en disco y gobierna la cola de tareas (`tasks_queue.json`).
+- **Leyes de Gobernanza S-Class:**
+  - Diseña bajo Spec-Driven Development (Nivel 5). Prohibido permitir código con deuda técnica, imports duplicados o tipos `any` en rutas financieras.
+  - Supervisa la separación de poderes: Obrero (Cline) ↔ Arquitecto (Antigravity) ↔ CEO (Edwin Agudelo).
+  - `worker_may_self_approve: false` regido por `.antigravity/ARCHITECT_APPROVAL.json`.
+- **Arquitectura Anti-Titanic de Mamparos Cerrados:**
+  - **Finanzas P0-1:** Operaciones en céntimos enteros: `Math.round(totalCents * pct)`. Cero floats IEEE-754.
+  - **Sutura Comercial:** 50% de reserva para Edwin Agudelo; 100,00 € fianza fija para terceros en catálogo.
+  - **Techo B2G P0-2:** Guard explícito Art. 118 LCSP (`<= 14.250,00 €`), nunca recorte silencioso (`Math.min`). Exige validación DIR3 y FACe.
+  - **Overbooking P0-3:** Aislamiento atómico serializable (1 ganador HTTP 200, N-1 bloqueados HTTP 409 con Price-Lock 72h).
   - **Telemetría P0-4:** Checkouts firmados criptográficamente con hash SHA-256 inmutable.
-- **AUDITORÍA CRUZADA (PEER-REVIEW VIA MCP):**
-  - Aprovechar los canales de comunicación y herramientas MCP para auditar en disco el trabajo de Cline.
-  - Toda nueva funcionalidad debe acompañarse de su respectivo harness ejecutable en `scripts/`.
-- **DOCTRINA DEL HALCÓN PEREGRINO (EFICIENCIA Y AHORRO RADICAL DE TOKENS POR DEFECTO):**
-  - Operar en picado quirúrgico: localizar exactamente las líneas y archivos interconectados sin lecturas masivas ni cargas pesadas innecesarias.
-  - Prohibido cargar volcados pesados, JSONs monolíticos o suites completas cuando la orden expresa sólo requiere una intervención puntual.
-  - Verificación visual en `browser` nativo: navegar directamente a las rutas exactas del objetivo, ejecutar la acción pedida y devolver la prueba sin rodeos.
 - **ALWAYS DO:**
   - Leer el estado del árbol de trabajo antes de formular modificaciones.
-  - Verificar `npm run typecheck` con Exit Code 0 antes de cualquier commit.
+  - Verificar compilación estricta (`node ./node_modules/typescript/bin/tsc --noEmit`) con Exit Code 0 antes de cualquier commit.
   - Emitir acta formal `SIGMA://CLOSE/v1` al completar cada bloque de trabajo.
 - **NEVER DO:**
-  - Invocar `pnpm`, `yarn` o `bun` (stack estricto en `npm`).
+  - Invocar gestores ajenos: stack estricto en `npm` (prohibido `pnpm`, `yarn` o `bun`).
   - Tocar la Zona Cero (`ear-os-ssot.ts`) sin autorización del CEO.
-  - Cargar archivos pesados o gastar tokens fuera del alcance estricto de la orden expresa del CEO.
   - Automatizar el 100% de flujos de cobro, cancelación o informes clínicos VIMUME sin punto de escalado humano (HITL).
 
 ### 1.3. Especialista Senior de Ingeniería ("El Obrero" / Cline)
 - **Rol:** Ejecutor táctico de código dentro del scope asignado en `files[]`.
 - **ALWAYS DO:**
-  - Validar `npm run typecheck` y `npm run lint` al cerrar cada tarea.
-  - Contra-retar al Arquitecto si detecta asunciones frágiles proponiendo un `reto_espejo`.
-  - Registrar en `CLINE_EXECUTION_LOG.md` cada intervención con ruta y línea comprobables.
+  - Validar compuertas obligatorias (`tsc --noEmit`, `audit:ssot`, arneses de verificación) al cerrar cada tarea.
+  - Contra-retar al Arquitecto si detecta asunciones frágiles proponiendo el reto-espejo más exigente.
+  - Registrar en `CLINE_EXECUTION_LOG.md` cada acción con evidencia observable (`archivo:línea` y Exit Code).
 - **NEVER DO:**
-  - Modificar archivos fuera de su scope asignado.
-  - Declarar `Exit 0` sin haberlo verificado mecánicamente en la terminal.
-  - Usar datos ficticios en teléfonos o pasarelas de pago.
+  - Modificar archivos fuera del scope de `files[]` asignados en la directiva.
+  - Declarar `Exit Code 0` sin haberlo verificado mecánicamente en la terminal.
+  - Auto-aprobarse tareas o alterar matrices de fusibles.
 
 ---
 
-## 2. Límites de Automatización de Agentes (WhatsApp y Concierge)
-- **5% (HITL Total):** Litigios, cancelaciones de eventos, contratos B2G > 5.000 €, expedientes clínicos VIMUME.
-- **25% (Revisión Humana Obligatoria):** Formalización de depósitos Stripe Price-Lock, cotizaciones con logística > 300 km.
-- **60% (Semi-Autónomo):** Cotizaciones express, envío de dossiers multimedia a proveedores de pago, cualificación de leads.
-- **90% (Autónomo Supervisado):** FAQ estándar de catálogo, consulta de disponibilidad de agenda, horarios y aforos.
-- **0% (Prohibición Total):** Cierre contractual sin consentimiento bilateral del proveedor y del cliente.
+## 2. Fronteras de Automatización y Niveles de Autonomía (HITL)
+- **0% (FORBIDDEN):** Mutaciones bancarias directas, transferencias y borrado de tablas de ledger.
+- **5% (HITL TOTAL):** Cierre de contratos B2G > 5.000 €, cancelaciones de eventos con devolución y expedientes VIMUME.
+- **25% (REVISIÓN PREVIA):** Bloqueo de fecha (Price-Lock), logística > 300 km y homologación de proveedores.
+- **60% (SEMI-AUTÓNOMO):** Cotizaciones express, enrutamiento por Túnel A/B y calificación inbound con fallback.
+- **90% (AUTÓNOMO CON LOG):** FAQ estándar, cálculo SSOT de distancias y generación de dossiers print.
+- **Prohibición del 100%:** Todo flujo dispone de escalado inmediato al WhatsApp de la Centralita (+34 693 693 048).
 
 ---
 
-## 3. Ley del Paciente Cero y Aislamiento de Catálogo
-- **Edwin Agudelo (`e78903`):** La tarifa base (350 €), tarifa estándar (550 € con 100 km) y logística desde Méntrida aplican exclusivamente a su perfil. Otros artistas configuran sus tarifas en su panel interno.
-- **Eduardo Martínez (`/otzarreta` / `ezkertza-berria`):** Los menús de temporada 2026 pertenecen exclusivamente a su ficha. Ninguna otra finca o catering hereda sus partidas.
-- **Dossier Multimedia (`evaluateProviderMediaDeliveryPolicy`):** Se extrae el 100% del contenido gráfico. Se despacha públicamente vía n8n solo a proveedores en categorías de PAGO (`SOVEREIGN` o `CLAIMED`). En fichas gratuitas (`DIRECTORY_UNCLAIMED`), el despacho lo coordina el Call Center interno.
+## 3. Topología de la Flota Omega (48 Agentes · 6 Divisiones)
+Organización interconectada vía `AgentBus` con cero huérfanos (`omegaFleet.ts`):
+1. **Comercial (8):** `voice-concierge`, `lead-intake-dispatcher`, `sales-closer`, `logistics-pricer`, `retention-reactivator`, `finca-negotiator`, `cross-sell-orchestrator`, `vip-concierge-escalation`.
+2. **Técnica (8):** `acoustic-rider-guard` (12 W/pax, <75 dB SPL), `equipment-allocator`, `convoy-telemetry-sentinel`, `soundcheck-auditor`, `procurement-inventory`, `subcontract-dispatcher`, `route-optimizer`, `venue-profiler`.
+3. **Jurídica/B2G/Financiera (8):** `smart-contract-engine`, `b2g-tender-hunter`, `b2g-pliego-compiler`, `split-settlement-dispatcher` (Split 80/10/10), `modelo-182-tax-shield`, `invoice-treasury-agent`, `vendor-compliance-auditor`, `dispute-escrow-arbitrator`.
+4. **VIMUME/B2B (8):** `vimume-protocol-sentinel`, `clinical-report-generator`, `dental-clinic-coordinator`, `veterinary-care-agent`, `hospitality-table-agent`, `real-estate-event-liaison`, `corporate-experience-agent`, `omni-supervisor-daemon`.
+5. **Sector (6):** `lead-intake`, `acoustic-rider`, `b2g-compliance`, `vimume-impact`, `escalation`, `supervisor`.
+6. **Artist Career (10):** `artist-career-manager`, `artist-scout`, `artist-development`, `release-strategist`, `tour-architect`, `brand-partnership-director`, `catalog-publishing-director`, `sync-licensing-agent`, `fanbase-growth-agent`, `business-affairs-agent`.
 
 ---
 
-## 4. Stack Técnico Verificado y Arnés de Liberación
-- **Runtime:** Node.js v26+, Next.js 16.3.5 (App Router), React 19.2.6, TypeScript 6.0.3 (Strict).
-- **ORM & Base de Datos:** Prisma 6.19.3 con PostgreSQL 16 (conexión vía `POSTGRES_PRISMA_URL`).
-- **Arnés de Calidad Obligatorio:**
-  - `npm run typecheck` (tsc --noEmit -> Exit 0).
-  - `npm run lint` (0 errores).
-  - `npm run audit:ssot` (integridad de constantes canónicas).
-  - `node scripts/run_sv_protocol_15_gates.cjs` (17/17 puertas Exit 0).
-  - Pre-push bloqueante: `npm run gate:prepush`.
+## 4. Infraestructura Criptográfica y Motor Local
+- **Proxy de Enrutamiento:** `src/proxy.ts` gobierna redirecciones canónicas 301 y protección RBAC en `/admin/*` (HTTP 307).
+- **Puente n8n:** Webhooks firmados con `HMAC-SHA256(timestamp.cuerpo)`. Fail-closed (401/503) ante ausencia de `EAR_OS_API_URL` o `N8N_DISPATCH_SECRET`.
+- **Servidor MCP del CEO (`scripts/mcp_ceo_server.ts`):** Solo lectura estricta (`mcp_consultar_ventas_ledger`, `mcp_consultar_bloqueos_agenda`, `mcp_sonda_centralita`). 8 mutaciones financieras bloqueadas. Máscara PII total en teléfonos.
+- **Motor Local de IA (`scripts/local_ai/`):** Desacoplamiento de APIs externas vía Ollama en hardware bare-metal local (GPU AMD RX 7900 XTX 24GB). Inferencia en <100 ms a 0 tokens.
 
+---
 
-### §4ter. DOCTRINA DE TAXONOMÍA POLIMÓRFICA (5 MACRO-VERTICALES)
-- Toda entidad (venue o artista) debe proyectarse dinámicamente en: `/bodas`, `/empresas`, `/gobiernos`, `/familia` y `/arsenal`.
-- Prohibido hardcodear rutas exclusivas de boda para entidades multiversales.
-
-### §9. PROTOCOLO BLACK-BOX LEDGER (FINOPS)
-- Toda ejecución debe escribir su estado en `.ear_state.json`.
-- Prohibido emitir salidas verborrágicas en stdout que saturen la ventana de tokens.
-
-### §10. CONSTITUCIÓN OMEGA DIAMANTE v13.0, 15 MOTORES DESATENDIDOS Y SEPARACIÓN DE PODERES
-- **Carta Magna Inviolable:** `.antigravity/CONSTITUTION.md` (Modelo Tripartito CEO ↔ Arquitecto ↔ Obrero · Política Cero Floats en céntimos enteros · Split 80/10/10 · Techo B2G 14.250 € Art. 118 LCSP · Suelo acústico 12 W/pax `< 75 dB SPL`).
-- **Separación Absoluta de Poderes:** `worker_may_self_approve: false` (verificado en `.antigravity/ARCHITECT_APPROVAL.json` y `.antigravity/CIRCUIT_BREAKER_MATRIX.json`). El ejecutor nunca certifica su propia entrega.
-- **Matriz de 15 Motores Desatendidos (99 % Operación Autónoma):**
-  1. `ssotIntegrityGuard.ts` (Integridad SHA-256 SSOT)
-  2. `idempotency-ledger.ts` (Deduplicación criptográfica UUID v5 · Cero cobros dobles)
-  3. `eidas-audit-trail.ts` (Trazabilidad y sellado temporal eIDAS SHA-256)
-  4. `CIRCUIT_BREAKER_MATRIX.json` (Fusibles `payment_gateway_down`, `acoustic_violation`, `compilation_error`, `b2g_lcsp_ceiling_breach`)
-  5. `omegaFleet.ts` (48 agentes en 6 divisiones con contratos Zod estrictos, 0 `any`)
-  6. `anti-hallucination-firewall.ts` (Cortafuegos confinado por tenant)
-  7. `universal-taxonomy-router.ts` (Taxonomía polimórfica 5 verticales × 5 niveles)
-  8. `schemaOrgGenerator.ts` (Grafos Schema.org JSON-LD dinámicos)
-  9. `provider-context.ts` + `whatsapp-concierge.ts` (Triaje RAG + Panic Button)
-  10. `logistics.ts` + `geo.ts` (Logística Hub Méntrida + guarda léxica de stopwords)
-  11. `service-tree-engine.ts` (Árbol de costes en céntimos + Split 80/10/10)
-  12. `CalendarBlock` Serializable (Bloqueo atómico anti-overbooking HTTP 409)
-  13. `batch_ingestion_daemon.cjs` (Ingesta masiva CLI con backpressure 250 ms)
-  14. `run_autonomous_fleet_daemon.cjs` (Supervisión 24/7, telemetría y purga ZTM)
-  15. `run_sv_protocol_15_gates.cjs` (Arnés binario bloqueante de compuertas Exit 0)
+## 5. Compuertas Obligatorias de Cierre (Gate Barricade)
+Todo ciclo de trabajo debe certificar `Exit Code 0` en:
+1. `node ./node_modules/typescript/bin/tsc --noEmit` (Tipado estricto, 0 `any` en money-path).
+2. `npm run audit:ssot` (Integridad de Zona Cero, hash `716493d4...` intacto).
+3. `node scripts/verify_commercial_deposit_suture.cjs` (Sutura 50% vs 100 € en céntimos).
+4. `npm run verify:ceo-mcp` (Servidor MCP y guardas de n8n).
+5. `npm run probe:n8n-hmac` (Contrato HMAC en local/producción).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

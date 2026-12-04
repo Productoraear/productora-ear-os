@@ -100,7 +100,7 @@ export function SmartSovereignDock({
     <div
       data-testid="smart-sovereign-dock"
       data-active-phone={gatedPhoneDisplay}
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-6 z-50 mx-auto flex max-w-xl flex-col items-center px-4 transition-all duration-300"
+      className="pointer-events-none fixed inset-x-0 bottom-6 z-50 mx-auto hidden max-w-xl flex-col items-center px-4 transition-all duration-300 lg:flex"
     >
       {isCanvasOpen && (
         <div className="pointer-events-auto mb-3 w-full rounded-2xl border border-white/10 bg-[#030305]/95 p-4 text-white shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl">
