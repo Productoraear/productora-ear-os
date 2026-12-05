@@ -312,8 +312,13 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     };
   }, [sheet]);
 
-  // El HUD público no interfiere en paneles privados ni en embudos con Mobile HUD propio (/cotizador, /presupuesto, /calculadora, /reservar)
+  // DIRECTIVA SUPREMA P0 (CEO 2026-12-04) · HOME SIN MENÚ:
+  // En la raíz `/` el HUD móvil (dock + hamburguesa + drawer) se retira por
+  // completo: la Home sólo muestra los 7 accesos y un pie mínimo con `wa.me`.
+  // El HUD público no interfiere en paneles privados ni en embudos con Mobile
+  // HUD propio (/cotizador, /presupuesto, /calculadora, /reservar).
   if (
+    pathname === '/' ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/panel') ||
     pathname.startsWith('/cotizador') ||

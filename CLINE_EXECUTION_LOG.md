@@ -1,3 +1,61 @@
+# SIGMA://CLOSE/v1 · HOME ULTRA-LIMPIA (7 ACCESOS, SIN MENÚ) + RESURRECCIÓN /admin/compiler
+- **Task ID:** `HOME_7_ACCESSES_ZERO_MENU_AND_COMPILER_RESURRECTION`
+- **Fecha:** 2026-12-05T00:45:00+01:00 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA P0: HOME ULTRA-LIMPIA (7 ACCESOS, SIN MENÚ) + RESURRECCIÓN /admin/compiler*
+- **Ejecutor:** Cline (El Obrero) · `worker_may_self_approve: false`
+- **estado_bloque:** `VERIFICADO` (7/7 compuertas con Exit Code 0 medido; prueba de fuego Playwright 54/54 PASS a 3 viewports)
+
+## §1 · HOME `/` — SOLO LOS 7 ACCESOS, SIN MENÚ Y SIN «ACTO»
+- **Nuevo `src/components/home/HomeSevenAccesses.tsx`** (Server Component puro, MRAH): retícula mobile-first de exactamente 7 accesos (las 7 verticales), objetivos táctiles `>= 44×44 px`, `contain-layout`, tipografía `>= 14 px` (principal) / `>= 12 px` (secundaria), pie mínimo con salida oficial `wa.me/34693693048`. Cifras 100 % del SSOT (`TARIFA_BASE_SOLISTA_EUR`, `DEPOSITO_STRIPE_EUR`, `SPLIT_SOBERANO`, `LIMITE_SPL_DB`, `WATTS_PER_PAX`).
+- **`src/app/page.tsx`** reescrito: renderiza únicamente `<HomeSevenAccesses />`. Se retiraron `HomeVerticalsCinematic`, `SovereignThreeDoorsDistributor` y `LumenNoiseGrain` de la Home (cero «Acto», cero ruido).
+- **Menú suprimido en `/`:** `src/app/components/layout/SovereignNavbar.tsx` y `src/components/sclass/SovereignMobileHUD.tsx` ahora devuelven `null` con el guard `pathname === '/'` (0 navbar, 0 hamburguesa, 0 drawer en la raíz). El resto de rutas públicas conserva su navegación intacta.
+
+## §2 · `/admin/compiler` — DE ADORNO A CENTRO DE MANDO (5 PESTAÑAS)
+`src/app/(admin)/admin/compiler/page.tsx` reescrito como consola modular OLED `#030305`, integrando motores REALES existentes (aditivo, sin motor nuevo):
+1. **MetaCompilador FSM & Spec-First:** `MetaCompilerCommandCenter` + `MetaCompilerFsmPanel`.
+2. **Oráculo & Refinador Multirrol:** `refineQueryWithOracle` (8 roles `ROLE_DIRECTIVE` de `quantum-oracle-engine.ts`) + consulta a `/api/oracle/chat` con manejo limpio de errores HTTP y estado vacío.
+3. **Rack de Cartuchos 0 Tokens:** `CeoSkillsRack` (`/api/admin/skills`).
+4. **Consola de Scripts de Rescate:** catálogo `ADMIN_SYSTEM_SCRIPTS` (5 categorías) con comandos y compuertas.
+5. **Auditoría de Rutas & Enlaces Vivos:** sonda en vivo (`fetch redirect:'manual'`) de los 7 accesos de la Home y rutas críticas; HTTP real o `SIN_EVIDENCIA`.
+
+## §3 · DESTINO VERIFICADO DE CADA ACCESO (URL antes → URL corregida → HTTP)
+| # | Acceso (vertical) | URL antes | URL corregida | HTTP (medido Playwright) |
+|---|---|---|---|---|
+| 1 | Música & Espectáculos | `/` (sin acceso directo) | `/universo/musica` | **200** · 154 771 bytes |
+| 2 | Fincas, Asadores & Espacios | `/` (sin acceso directo) | `/universo/fincas` | **200** · 144 711 bytes |
+| 3 | Catering & Gastronomía | `/` (sin acceso directo) | `/universo/catering` | **200** · 144 207 bytes |
+| 4 | Ingeniería Acústica & Luz | `/` (sin acceso directo) | `/universo/sonido` | **200** · 144 174 bytes |
+| 5 | Arquitectura Efímera & Seating CAD | `/` (sin acceso directo) | `/universo/decoracion_cad` | **200** · 144 328 bytes |
+| 6 | Alta Escuela Ecuestre | `/` (sin acceso directo) | `/universo/ecuestre` | **200** · 143 968 bytes |
+| 7 | VIMUME & Neuroacústica | `/` (sin acceso directo) | `/universo/vimume` | **200** · 144 178 bytes |
+
+## §3b · LAS 5 PESTAÑAS RESTAURADAS EN `/admin/compiler`
+| Pestaña | Motor integrado real | Verificación Playwright |
+|---|---|---|
+| 1 · MetaCompilador FSM | `MetaCompilerCommandCenter` + `MetaCompilerFsmPanel` | presente ✓ |
+| 2 · Oráculo Multirrol | `refineQueryWithOracle` + `/api/oracle/chat` | presente ✓ |
+| 3 · Cartuchos 0 Tokens | `CeoSkillsRack` (`/api/admin/skills`) | presente ✓ |
+| 4 · Scripts de Rescate | `ADMIN_SYSTEM_SCRIPTS` (5 categorías) | presente ✓ |
+| 5 · Auditoría de Rutas | sonda en vivo 7 accesos + críticas | presente ✓ |
+
+## §4 · EVIDENCIA MECÁNICA (`Exit Code 0`)
+- `CLAIM-H7-01` :: `node ./node_modules/typescript/bin/tsc --noEmit` -> `EXIT=0` (0 errores)
+- `CLAIM-H7-02` :: `npm run audit:ssot` -> `SSOT_EXIT=0` (SHA-256 `716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9` intacto · invariantes OK)
+- `CLAIM-H7-03` :: `npm run verify:calculadora` -> `CALC_EXIT=0` (`23/23 verificaciones superadas · CALCULADORA_UNIFICADA=PASS`)
+- `CLAIM-H7-04` :: `npm run verify:pricing` -> `PRICING_EXIT=0` (`33/33 comprobaciones superadas`)
+- `CLAIM-H7-05` :: `npm run audit:cls-budget` -> `CLS_EXIT=0` (`VIOLATIONS=0 · CLS_BUDGET_VERDICT=PASS`)
+- `CLAIM-H7-06` :: `node ./node_modules/tsx/dist/cli.mjs scripts/verify_middleware_reachability.ts` -> `MW_EXIT=0` (`26/26 rutas alcanzan su propio contenido`)
+- `CLAIM-H7-07` :: `node ./node_modules/tsx/dist/cli.mjs scripts/e2e_home_7_acts_and_compiler.ts` -> `E2E_EXIT=0` (**54/54 PASS** · iPhone SE 375×667, iPhone 14 390×844, Desktop 1280×800 · Home: 0 `<nav>`, 0 hamburguesa, 0 «acto», 7 accesos, 0 overflow-x, 0 tap targets <44 px, 0 errores consola/hidratación · `/admin/compiler`: HTTP 200, 5/5 pestañas, 0 errores JS/React · evidencia `reports/home_7_accesses_e2e/summary.json`)
+
+## §5 · BUILD DE PRODUCCIÓN (`Exit Code 0` verificado)
+- `CLAIM-H7-08` :: `npm run build` (prisma generate + next build) -> `EXIT=0`. Evidencia:
+  - `prisma generate` → `Generated Prisma Client (v6.12.0) in 1.70s` (tras liberar el lock del engine que producía `EPERM` en el primer intento).
+  - `next build` (Turbopack 16.3.5) → `✓ Compiled successfully in 10.7min` → `✓ Generating static pages using 1 worker (475/475) in 29.2s` → tabla de rutas emitida (`ƒ /`, `ƒ /admin/compiler`, …).
+  - Cierre objetivo: `.next/BUILD_ID` = `xQHB4j5ZvZZo52Fv5qC-F` (Next.js sólo escribe este fichero en una compilación de producción EXITOSA); proceso de build finalizado con `PROC_COUNT=0`.
+  - Avisos de Turbopack (tracing de `process.cwd()` en motores de disco) son **warnings** de empaquetado, no errores; no bloquean la compilación.
+- **Reconciliación AF-5:** los 7 accesos y las 5 pestañas se validaron además por separado con `tsc --noEmit` (EXIT 0) y Playwright 54/54 PASS sobre el servidor de producción local; no hay hueco maquillado.
+
+
 # SIGMA://CLOSE/v1 · CIRUGÍA DE RESCATE MÓVIL, AUDITORÍA 13×1€ Y ERRADICACIÓN UI/UX
 - **Task ID:** `MOBILE_RESCUE_13X1EUR_ZERO_HORROR`
 - **Fecha:** 2026-12-04T12:42:00+01:00 (CET)

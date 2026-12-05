@@ -1,9 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { LumenNoiseGrain } from '@/components/lumen/LumenNoiseGrain';
-import { HomeVerticalsCinematic } from '@/components/home/HomeVerticalsCinematic';
-import { SovereignThreeDoorsDistributor } from '@/components/home/SovereignThreeDoorsDistributor';
-import { listHomeActs } from '@/lib/home-acts/home-acts-store';
+import HomeSevenAccesses from '@/components/home/HomeSevenAccesses';
 
 export const metadata: Metadata = {
   title: 'Productora EAR · Distribuidor Soberano de Eventos | EAR OS',
@@ -29,36 +26,27 @@ export const revalidate = 300;
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * Escaparate Cinematográfico "Champagne & Noche de Gala" sobre base #040407.
+ * HOME ULTRA-LIMPIA · SOLO LOS 7 ACCESOS, SIN MENÚ Y SIN «ACTO»
  * ════════════════════════════════════════════════════════════════════════════
- * DIRECTIVA CEO 2026-12-03 · SCROLL DE VERTICALES SOBERANAS:
- * consume dinámicamente los actos activos del almacén canónico `HomeAct`
- * (PostgreSQL → JSON-SSOT → fallback en memoria, envelope AF-1). Cada pantalla
- * completa es una vertical / gremio (Música, Fincas, Catering, Sonido, Seating
- * CAD, Ecuestre, VIMUME) con su botón portal «Explorar Universo de X ➔».
- * Debajo, el Distribuidor Soberano de 3 Puertas hacia los embudos asistidos.
- * Cero apilamiento vertical mono-proveedor.
+ * DIRECTIVA SUPREMA P0 (CEO Edwin Agudelo):
+ *   · La Home `/` renderiza ÚNICAMENTE los 7 accesos canónicos y un pie mínimo.
+ *   · PROHIBIDO el menú/navbar/hamburguesa/drawer y la palabra «Acto» en `/`.
+ *   · Los 7 accesos son las 7 verticales productivas, cada una con su portal
+ *     canónico `/universo/<vertical>` (certificado en `CERTIFIED_PRODUCTION_ROUTES`).
  *
- * NOTA DE ARQUITECTURA (sticky): `overflow-x-clip` sustituye a
- * `overflow-x-hidden` porque `overflow-x: hidden` convierte `<main>` en scroll
- * container y anularía el `position: sticky` del stage del túnel.
+ * ARQUITECTURA: Server Component shell (MRAH). `HomeSevenAccesses` es un
+ * Server Component puro (cero `'use client'`), por lo que la Home se sirve
+ * íntegra en SSR con CLS 0.000 y sin hidratar menús.
+ *
+ * El menú global (`SovereignNavbar`, `SovereignMobileHUD`) se auto-excluye de
+ * `/` (ver los guards `pathname === '/'` en cada componente), de modo que la
+ * Home queda limpia sin tocar el resto de rutas públicas.
  * ════════════════════════════════════════════════════════════════════════════
  */
-export default async function Home(): Promise<React.JSX.Element> {
-  const snapshot = await listHomeActs();
-  const activeActs = snapshot.acts.filter((act) => act.isActive);
-
+export default function Home(): React.JSX.Element {
   return (
-    <main
-      className="bg-[#040407] relative w-full max-w-full min-h-screen overflow-x-clip pt-24 text-[#f4f4f5] font-sans selection:bg-[#ecb613] selection:text-[#040407] pb-20"
-      style={{
-        backgroundImage:
-          'radial-gradient(ellipse at 50% 0%, rgba(236,182,19,0.12) 0%, rgba(4,4,7,0.98) 75%)',
-      }}
-    >
-      <HomeVerticalsCinematic acts={activeActs} mode={snapshot.mode} />
-      <LumenNoiseGrain />
-      <SovereignThreeDoorsDistributor />
+    <main className="relative w-full max-w-full overflow-x-clip bg-[#040407] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
+      <HomeSevenAccesses />
     </main>
   );
 }

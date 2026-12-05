@@ -58,9 +58,14 @@ const SovereignNavbar = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [exploreOpen]);
 
-  // W47_T01 · La Home ya no es una excepción: usa la misma SovereignNavbar
-  // S-Class que el resto de rutas públicas. Solo las zonas privadas la ocultan.
+  // DIRECTIVA SUPREMA P0 (CEO 2026-12-04) · HOME SIN MENÚ:
+  // En la raíz `/` queda PROHIBIDO renderizar cualquier menú de navegación
+  // (navbar superior, hamburguesa o drawer). La Home muestra única y
+  // exclusivamente los 7 accesos principales (`HomeSevenAccesses`). El resto de
+  // rutas públicas conservan la SovereignNavbar S-Class; las zonas privadas la
+  // ocultan por completo.
   if (
+    pathname === '/' ||
     pathname?.startsWith('/admin') ||
     pathname?.startsWith('/panel') ||
     pathname?.startsWith('/pro') ||

@@ -1,0 +1,332 @@
+{
+  "baseUrl": "http://localhost:3007",
+  "total": 54,
+  "passed": 54,
+  "failed": 0,
+  "results": [
+    {
+      "viewport": "iPhone SE",
+      "check": "home_http",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "home_sin_nav",
+      "pass": true,
+      "detail": "<nav> encontrados: 0"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "home_sin_hamburguesa",
+      "pass": true,
+      "detail": "hamburguesas: 0"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "home_sin_acto",
+      "pass": true,
+      "detail": "«acto»: 0"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "home_7_accesos",
+      "pass": true,
+      "detail": "accesos: 7"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "acceso_/universo/musica",
+      "pass": true,
+      "detail": "antes / → corregido /universo/musica · HTTP 200 · 154771 bytes"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "acceso_/universo/fincas",
+      "pass": true,
+      "detail": "antes / → corregido /universo/fincas · HTTP 200 · 144711 bytes"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "acceso_/universo/catering",
+      "pass": true,
+      "detail": "antes / → corregido /universo/catering · HTTP 200 · 144207 bytes"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "acceso_/universo/sonido",
+      "pass": true,
+      "detail": "antes / → corregido /universo/sonido · HTTP 200 · 144174 bytes"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "acceso_/universo/decoracion_cad",
+      "pass": true,
+      "detail": "antes / → corregido /universo/decoracion_cad · HTTP 200 · 144328 bytes"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "acceso_/universo/ecuestre",
+      "pass": true,
+      "detail": "antes / → corregido /universo/ecuestre · HTTP 200 · 143968 bytes"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "acceso_/universo/vimume",
+      "pass": true,
+      "detail": "antes / → corregido /universo/vimume · HTTP 200 · 144178 bytes"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "home_sin_overflow_x",
+      "pass": true,
+      "detail": "overflow-x: 0px"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "home_tap_targets",
+      "pass": true,
+      "detail": "targets < 44px: 0"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "home_consola_limpia",
+      "pass": true,
+      "detail": "errores consola: 0 · hidratación: 0"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "compiler_http",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "compiler_5_pestanas",
+      "pass": true,
+      "detail": "pestañas: 5/5"
+    },
+    {
+      "viewport": "iPhone SE",
+      "check": "compiler_consola_limpia",
+      "pass": true,
+      "detail": "errores JS/React: 0"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_http",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_sin_nav",
+      "pass": true,
+      "detail": "<nav> encontrados: 0"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_sin_hamburguesa",
+      "pass": true,
+      "detail": "hamburguesas: 0"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_sin_acto",
+      "pass": true,
+      "detail": "«acto»: 0"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_7_accesos",
+      "pass": true,
+      "detail": "accesos: 7"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "acceso_/universo/musica",
+      "pass": true,
+      "detail": "antes / → corregido /universo/musica · HTTP 200 · 154771 bytes"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "acceso_/universo/fincas",
+      "pass": true,
+      "detail": "antes / → corregido /universo/fincas · HTTP 200 · 144711 bytes"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "acceso_/universo/catering",
+      "pass": true,
+      "detail": "antes / → corregido /universo/catering · HTTP 200 · 144207 bytes"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "acceso_/universo/sonido",
+      "pass": true,
+      "detail": "antes / → corregido /universo/sonido · HTTP 200 · 144174 bytes"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "acceso_/universo/decoracion_cad",
+      "pass": true,
+      "detail": "antes / → corregido /universo/decoracion_cad · HTTP 200 · 144328 bytes"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "acceso_/universo/ecuestre",
+      "pass": true,
+      "detail": "antes / → corregido /universo/ecuestre · HTTP 200 · 143968 bytes"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "acceso_/universo/vimume",
+      "pass": true,
+      "detail": "antes / → corregido /universo/vimume · HTTP 200 · 144178 bytes"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_sin_overflow_x",
+      "pass": true,
+      "detail": "overflow-x: 0px"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_tap_targets",
+      "pass": true,
+      "detail": "targets < 44px: 0"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "home_consola_limpia",
+      "pass": true,
+      "detail": "errores consola: 0 · hidratación: 0"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "compiler_http",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "compiler_5_pestanas",
+      "pass": true,
+      "detail": "pestañas: 5/5"
+    },
+    {
+      "viewport": "iPhone 14",
+      "check": "compiler_consola_limpia",
+      "pass": true,
+      "detail": "errores JS/React: 0"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_http",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_sin_nav",
+      "pass": true,
+      "detail": "<nav> encontrados: 0"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_sin_hamburguesa",
+      "pass": true,
+      "detail": "hamburguesas: 0"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_sin_acto",
+      "pass": true,
+      "detail": "«acto»: 0"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_7_accesos",
+      "pass": true,
+      "detail": "accesos: 7"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "acceso_/universo/musica",
+      "pass": true,
+      "detail": "antes / → corregido /universo/musica · HTTP 200 · 154771 bytes"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "acceso_/universo/fincas",
+      "pass": true,
+      "detail": "antes / → corregido /universo/fincas · HTTP 200 · 144711 bytes"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "acceso_/universo/catering",
+      "pass": true,
+      "detail": "antes / → corregido /universo/catering · HTTP 200 · 144207 bytes"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "acceso_/universo/sonido",
+      "pass": true,
+      "detail": "antes / → corregido /universo/sonido · HTTP 200 · 144174 bytes"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "acceso_/universo/decoracion_cad",
+      "pass": true,
+      "detail": "antes / → corregido /universo/decoracion_cad · HTTP 200 · 144328 bytes"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "acceso_/universo/ecuestre",
+      "pass": true,
+      "detail": "antes / → corregido /universo/ecuestre · HTTP 200 · 143968 bytes"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "acceso_/universo/vimume",
+      "pass": true,
+      "detail": "antes / → corregido /universo/vimume · HTTP 200 · 144178 bytes"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_sin_overflow_x",
+      "pass": true,
+      "detail": "overflow-x: 0px"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_tap_targets",
+      "pass": true,
+      "detail": "targets < 44px: 0"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "home_consola_limpia",
+      "pass": true,
+      "detail": "errores consola: 0 · hidratación: 0"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "compiler_http",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "compiler_5_pestanas",
+      "pass": true,
+      "detail": "pestañas: 5/5"
+    },
+    {
+      "viewport": "Desktop",
+      "check": "compiler_consola_limpia",
+      "pass": true,
+      "detail": "errores JS/React: 0"
+    }
+  ]
+}
