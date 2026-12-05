@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  Image as ImageIcon,
   Loader2,
   Pencil,
   Plus,
@@ -28,6 +29,7 @@ import {
   type HomeActsSnapshot,
 } from '@/lib/home-acts/home-acts-contract';
 import type { HomeActInput } from '@/lib/home-acts/home-acts-store';
+import DiviMediaPickerModal from '@/components/admin/DiviMediaPickerModal';
 
 /**
  * 🏠 HOME COCKPIT CLIENT — GESTOR VISUAL DE ACTOS (DIRECTIVA CEO §1)
@@ -290,6 +292,63 @@ interface HomeCockpitViewProps {
 function HomeCockpitView(props: HomeCockpitViewProps) {
   const { acts, meta, notice, busy, saving, editing, form, confirmDelete } = props;
   const visibleActs = acts.filter((act) => act.isActive);
+  const [mediaTarget, setMediaTarget] = useState<
+    { mode: 'form' } | { mode: 'card'; act: HomeAct } | null
+  >(null);
+  const [uploadingActId, setUploadingActId] = useState<string | null>(null);
+
+  const persistActImage = async (act: HomeAct, url: string) => {
+    setUploadingActId(act.id);
+    try {
+      const res = await fetch('/api/admin/home-acts', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: act.id, imageUrl: url }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        props.setNotice({
+          kind: 'error',
+          text: body.error ?? 'Error al actualizar la imagen del acto.',
+        });
+        return;
+      }
+      props.setNotice({
+        kind: 'ok',
+        text: `Imagen de "${act.title}" actualizada a ${url}`,
+      });
+      props.onRefresh();
+    } catch {
+      props.setNotice({ kind: 'error', text: 'Error de red al guardar imagen del acto.' });
+    } finally {
+      setUploadingActId(null);
+    }
+  };
+
+  const handleDirectDropOnCard = async (act: HomeAct, file: File) => {
+    setUploadingActId(act.id);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const uploadRes = await fetch('/api/admin/media', { method: 'POST', body: fd });
+      const uploadBody = (await uploadRes.json().catch(() => ({}))) as {
+        url?: string;
+        error?: string;
+      };
+      if (!uploadRes.ok || !uploadBody.url) {
+        props.setNotice({
+          kind: 'error',
+          text: uploadBody.error ?? 'No se pudo subir la imagen al servidor.',
+        });
+        return;
+      }
+      await persistActImage(act, uploadBody.url);
+    } catch {
+      props.setNotice({ kind: 'error', text: 'Error de red al subir imagen.' });
+    } finally {
+      setUploadingActId(null);
+    }
+  };
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto font-sans">
@@ -381,6 +440,9 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
             onToggle={() => props.onToggle(act)}
             onMove={(delta) => props.onMove(act, delta)}
             onDelete={() => props.setConfirmDelete(act.id)}
+            onOpenMediaPicker={() => setMediaTarget({ mode: 'card', act })}
+            onDirectDropImage={(file) => void handleDirectDropOnCard(act, file)}
+            uploadingImage={uploadingActId === act.id}
           />
         ))}
       </div>
@@ -402,8 +464,26 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
           setKpiAt={props.setKpiAt}
           addKpiRow={props.addKpiRow}
           removeKpiRow={props.removeKpiRow}
+          onOpenMediaPicker={() => setMediaTarget({ mode: 'form' })}
         />
       )}
+
+      <DiviMediaPickerModal
+        isOpen={mediaTarget !== null}
+        onClose={() => setMediaTarget(null)}
+        currentUrl={
+          mediaTarget?.mode === 'card' ? mediaTarget.act.imageUrl : form.imageUrl
+        }
+        onSelect={(newUrl) => {
+          if (!mediaTarget) return;
+          if (mediaTarget.mode === 'form') {
+            props.onUpdateForm('imageUrl', newUrl);
+          } else {
+            void persistActImage(mediaTarget.act, newUrl);
+          }
+          setMediaTarget(null);
+        }}
+      />
 
       {/* Confirmación de borrado */}
       {confirmDelete !== null && (
@@ -446,6 +526,9 @@ function ActCard({
   onToggle,
   onMove,
   onDelete,
+  onOpenMediaPicker,
+  onDirectDropImage,
+  uploadingImage,
 }: {
   readonly act: HomeAct;
   readonly index: number;
@@ -456,7 +539,12 @@ function ActCard({
   readonly onToggle: () => void;
   readonly onMove: (delta: -1 | 1) => void;
   readonly onDelete: () => void;
+  readonly onOpenMediaPicker: () => void;
+  readonly onDirectDropImage: (file: File) => void;
+  readonly uploadingImage: boolean;
 }) {
+  const [dragOver, setDragOver] = useState(false);
+
   return (
     <div
       className={`p-4 rounded-3xl border transition-all ${
@@ -465,8 +553,23 @@ function ActCard({
           : 'bg-[#09090d] border-white/10 hover:border-[#ecb613]/40'
       } ${act.isActive ? '' : 'opacity-55'}`}
     >
-      {/* Previsualización de la tarjeta del Acto */}
-      <div className="relative w-full h-40 rounded-2xl overflow-hidden bg-zinc-900 border border-white/5">
+      {/* Previsualización de la tarjeta del Acto + Dropzone directa */}
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          const file = e.dataTransfer.files?.[0];
+          if (file) onDirectDropImage(file);
+        }}
+        className={`relative w-full h-40 rounded-2xl overflow-hidden bg-zinc-900 border transition-colors ${
+          dragOver ? 'border-[#ecb613] ring-2 ring-[#ecb613]/50' : 'border-white/5'
+        }`}
+      >
         <Image
           src={act.imageUrl}
           alt={act.title}
@@ -476,6 +579,20 @@ function ActCard({
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        {uploadingImage ? (
+          <div className="absolute inset-0 bg-black/75 flex items-center justify-center gap-2 text-xs font-mono text-[#ecb613]">
+            <Loader2 className="w-4 h-4 animate-spin" />
+            <span>Subiendo WebP…</span>
+          </div>
+        ) : null}
+        <button
+          type="button"
+          onClick={onOpenMediaPicker}
+          className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-lg border border-[#ecb613]/50 bg-black/85 px-2.5 py-1.5 text-[10px] font-mono font-bold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors"
+        >
+          <ImageIcon className="w-3 h-3" />
+          <span>Reemplazar imagen</span>
+        </button>
         <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/80 border border-[#ecb613]/40 text-[9px] font-mono text-[#ecb613] uppercase tracking-wider">
           ACTO {roman} · {act.verticalKey}
         </span>
@@ -587,6 +704,7 @@ function ActEditor({
   setKpiAt,
   addKpiRow,
   removeKpiRow,
+  onOpenMediaPicker,
 }: {
   readonly form: HomeActInput;
   readonly mode: 'create' | 'edit';
@@ -597,6 +715,7 @@ function ActEditor({
   readonly setKpiAt: (index: number, patch: Partial<HomeActKpiMetric>) => void;
   readonly addKpiRow: () => void;
   readonly removeKpiRow: (index: number) => void;
+  readonly onOpenMediaPicker: () => void;
 }) {
   const inputClass =
     'w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/10 text-white text-xs focus:outline-none focus:border-[#ecb613] placeholder-zinc-600';
@@ -687,7 +806,17 @@ function ActEditor({
 
         {/* Imagen */}
         <div>
-          <label className={labelClass}>Imagen (ruta local /images/…, alta resolución)</label>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <label className={`${labelClass} mb-0`}>Imagen (ruta local /images/…, alta resolución)</label>
+            <button
+              type="button"
+              onClick={onOpenMediaPicker}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#ecb613]/40 bg-[#ecb613]/10 px-2.5 py-1 text-[10px] font-mono font-bold text-[#ecb613] hover:bg-[#ecb613]/20"
+            >
+              <ImageIcon className="w-3 h-3" />
+              <span>Reemplazar imagen</span>
+            </button>
+          </div>
           <input
             value={form.imageUrl}
             onChange={(e) => onUpdateForm('imageUrl', e.target.value)}

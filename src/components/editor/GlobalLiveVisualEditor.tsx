@@ -30,6 +30,7 @@ import {
   Cpu,
   Zap
 } from 'lucide-react';
+import DiviMediaPickerModal from '@/components/admin/DiviMediaPickerModal';
 
 interface BlockMutation {
   selector: string;
@@ -83,6 +84,7 @@ export function GlobalLiveVisualEditor() {
   const [showUrlSelector, setShowUrlSelector] = useState<boolean>(false);
   const [showImageModal, setShowImageModal] = useState<boolean>(false);
   const [imageUrlInput, setImageUrlInput] = useState<string>('');
+  const [imageAltInput, setImageAltInput] = useState<string>('');
   const [showLinkModal, setShowLinkModal] = useState<boolean>(false);
   const [linkUrlInput, setLinkUrlInput] = useState<string>('');
   const [toolbarPos, setToolbarPos] = useState<{ top: number; left: number } | null>(null);
@@ -510,19 +512,23 @@ export function GlobalLiveVisualEditor() {
     setShowAiModal(false);
   };
 
-  // Guardar imagen modificada
-  const handleSaveImageModal = () => {
-    if (!selectedElement || !imageUrlInput) return;
+  // Guardar imagen modificada (vía DiviMediaPickerModal)
+  const applySelectedImage = (nextUrl: string) => {
+    if (!selectedElement || !nextUrl) return;
     if (selectedElement instanceof HTMLImageElement) {
-      selectedElement.src = imageUrlInput;
+      selectedElement.src = nextUrl;
+      if (imageAltInput.trim()) {
+        selectedElement.alt = imageAltInput.trim();
+      }
     } else {
-      selectedElement.style.backgroundImage = `url('${imageUrlInput}')`;
+      selectedElement.style.backgroundImage = `url('${nextUrl}')`;
     }
 
     const selector = getUniqueSelector(selectedElement);
     mutationsRef.current[selector] = {
       ...(mutationsRef.current[selector] || { selector }),
-      src: imageUrlInput
+      src: nextUrl,
+      ...(imageAltInput.trim() ? { alt: imageAltInput.trim() } : {}),
     };
     setMutationsCount(Object.keys(mutationsRef.current).length);
     setShowImageModal(false);
@@ -1037,38 +1043,18 @@ export function GlobalLiveVisualEditor() {
         </div>
       )}
 
-      {/* MODAL PARA CAMBIAR URL DE IMAGEN */}
-      {showImageModal && (
-        <div role="presentation" className="fixed inset-0 z-[9999999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-label="Reemplazar imagen del bloque" className="bg-[#0b0b10] border border-[#ecb613] p-5 rounded-2xl max-w-md w-full text-white font-mono shadow-2xl">
-            <h3 className="text-sm font-bold text-[#ecb613] mb-3 flex items-center gap-2">
-              <ImageIcon className="w-4 h-4" /> REEMPLAZAR IMAGEN DEL BLOQUE
-            </h3>
-            <p className="text-xs text-neutral-400 mb-3">Introduce la URL absoluta de la nueva imagen o recurso multimedia:</p>
-            <input
-              type="text"
-              value={imageUrlInput}
-              onChange={(e) => setImageUrlInput(e.target.value)}
-              placeholder="https://... o /images/..."
-              className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white mb-4 outline-none focus:border-[#ecb613]"
-            />
-            <div className="flex justify-end gap-2">
-              <button
-                onClick={() => setShowImageModal(false)}
-                className="px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 rounded-xl text-xs"
-              >
-                Cancelar
-              </button>
-              <button
-                onClick={handleSaveImageModal}
-                className="px-4 py-1.5 bg-[#ecb613] text-black font-bold rounded-xl text-xs"
-              >
-                Aplicar Imagen
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* MODAL DIVI PARA SUBIR / ELEGIR / PEGAR IMAGEN */}
+      <DiviMediaPickerModal
+        isOpen={showImageModal}
+        onClose={() => setShowImageModal(false)}
+        currentUrl={imageUrlInput}
+        altText={imageAltInput}
+        onAltChange={setImageAltInput}
+        onSelect={(newUrl) => {
+          setImageUrlInput(newUrl);
+          applySelectedImage(newUrl);
+        }}
+      />
 
       {/* MODAL PARA CAMBIAR ENLACE (HREF) */}
       {showLinkModal && (
