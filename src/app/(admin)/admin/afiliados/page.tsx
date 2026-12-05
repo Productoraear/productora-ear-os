@@ -37,6 +37,10 @@ import {
   DEPOSITO_STRIPE_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import {
+  AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE,
+  KYC_VERIFICATION_METHODS,
+} from '@/lib/legal/sovereign-legal-kyc';
+import {
   GLOBAL_SYSTEM_INVARIANTS,
   resolveEntityContext,
 } from '@/lib/oraculo/entity-resolver';
@@ -348,8 +352,28 @@ export default function AfiliadosAdminCatminPage() {
           </button>
           <div className="flex items-center gap-2 bg-[#ecb613]/10 border border-[#ecb613]/30 px-3 py-1.5 rounded-xl text-xs font-mono text-[#ecb613]">
             <HeartHandshake className="w-3.5 h-3.5" />
-            <span>SSOT Inmutable</span>
+            <span>Tarifas Oficiales · {AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE}% Anual B2B</span>
           </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#09090d]/80 p-4 text-xs">
+        <div>
+          <span className="font-bold text-[#ecb613] uppercase tracking-wider block">
+            Regla B2B Suscripción Anual ({AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % Fijo)
+          </span>
+          <p className="mt-1 text-zinc-300">
+            Afiliados y prescriptores con cuenta anual de pago liquidan al{' '}
+            <strong className="text-white">{AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % fijo</strong> en el cierre de operaciones B2B.
+          </p>
+        </div>
+        <div>
+          <span className="font-bold text-cyan-300 uppercase tracking-wider block">
+            Vías KYC Equivalentes ({KYC_VERIFICATION_METHODS.length} a elección del proveedor/rol)
+          </span>
+          <p className="mt-1 text-zinc-300">
+            {KYC_VERIFICATION_METHODS.map((m) => m.label.split('(')[0].trim()).join(' · ')}
+          </p>
         </div>
       </div>
 

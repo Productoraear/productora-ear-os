@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ShieldAlert,
@@ -15,6 +15,7 @@ import {
   ChevronDown,
   ChevronUp,
   ArrowLeft,
+  Download,
   X,
   BadgeCheck,
 } from 'lucide-react';
@@ -26,6 +27,11 @@ import {
   LIMITE_SPL_DB,
   SPLIT_SOBERANO,
 } from '@/lib/constants/ear-os-ssot';
+import {
+  AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE,
+  KYC_VERIFICATION_METHODS,
+  type KycVerificationMethodId,
+} from '@/lib/legal/sovereign-legal-kyc';
 import {
   GLOBAL_SYSTEM_INVARIANTS,
   resolveEntityContext,
@@ -51,11 +57,50 @@ function formatEur(amount: number): string {
 
 export default function AdminLegalCompliancePage(): React.JSX.Element {
   const [cookieConsentStatus, setCookieConsentStatus] = useState<'STRICT' | 'STANDARD'>('STRICT');
-  const [rgpdAuditPassed, setRgpdAuditPassed] = useState<boolean>(true);
+  const [selectedKycMethod, setSelectedKycMethod] = useState<KycVerificationMethodId>('STRIPE_IDENTITY');
+  const [backendStatus, setBackendStatus] = useState<'IDLE' | 'LOADING' | 'CONNECTED' | 'ERROR'>('LOADING');
+  const [backendMsg, setBackendMsg] = useState<string | null>(null);
   const [activeResult, setActiveResult] = useState<MultiRailExecutionResult | null>(null);
   const [showAuxiliary, setShowAuxiliary] = useState<boolean>(false);
 
-  const handleTriggerEidas = () => {
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/legal')
+      .then((r) => {
+        if (!active) return;
+        setBackendStatus(r.ok ? 'CONNECTED' : 'ERROR');
+      })
+      .catch(() => {
+        if (active) setBackendStatus('ERROR');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const persistLegalAction = async (
+    action: 'ISSUE_EIDAS_FRAMEWORK' | 'SET_KYC_POLICY' | 'DISPATCH_LEGAL_DOSSIER',
+    nextKyc?: KycVerificationMethodId,
+  ) => {
+    setBackendMsg(null);
+    const res = await fetch('/api/admin/legal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action,
+        kycMethodId: nextKyc ?? selectedKycMethod,
+        cookieMode: cookieConsentStatus,
+      }),
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { artifact?: { sha256?: string; issuedAt?: string } };
+      setBackendMsg(`Registro verificado en servidor (${json.artifact?.sha256?.slice(0, 12) ?? 'OK'}).`);
+    } else {
+      setBackendMsg(`No se pudo registrar la acción legal (HTTP ${res.status}).`);
+    }
+  };
+
+  const handleTriggerEidas = async () => {
     const res = executeEidasContract({
       eventId: `EIDAS-AUDIT-${Date.now().toString(36).toUpperCase()}`,
       clientName: 'Gobernanza Legal EAR OS',
@@ -64,10 +109,11 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
       grossEur: DEPOSITO_STRIPE_EUR,
       dimensionId: 'TESORERIA_SPLIT',
       entityContext: resolveEntityContext('legal-compliance', 'TESORERIA_SPLIT'),
-      pepitaDeOro: 'Certificación eIDAS y RGPD con Hash Inmutable SHA-256',
+      pepitaDeOro: 'Certificación eIDAS y RGPD con Sello Criptográfico',
       rawVision: 'Emisión de contrato marco de cumplimiento normativo y salvaguardas legales',
     });
     setActiveResult(res);
+    await persistLegalAction('ISSUE_EIDAS_FRAMEWORK');
   };
 
   const handleTriggerN8n = async () => {
@@ -83,6 +129,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
       rawVision: 'Despacho de informe de cumplimiento legal y cookies hacia asesoría jurídica',
     });
     setActiveResult(res);
+    await persistLegalAction('DISPATCH_LEGAL_DOSSIER');
   };
 
   return (
@@ -112,16 +159,27 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
         </div>
 
         <div className="flex items-center gap-3 flex-wrap">
+          <a
+            href="/api/legal/contrato-blindado"
+            download="el-contrato-blindado-productora-ear.md"
+            data-testid="legal-download-contrato-blindado"
+            className="min-h-[44px] px-4 py-2 rounded-xl border border-[#ecb613]/50 bg-[#ecb613]/15 font-mono text-xs font-bold text-[#ecb613] hover:bg-[#ecb613]/25 transition-colors flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Descargar El Contrato Blindado (.md)</span>
+          </a>
           <button
-            onClick={handleTriggerEidas}
-            className="px-4 py-2 rounded-xl border border-cyan-500/40 bg-cyan-950/40 font-mono text-xs font-bold text-cyan-300 hover:bg-cyan-900/60 transition-colors flex items-center gap-1.5 cursor-pointer"
+            type="button"
+            onClick={() => void handleTriggerEidas()}
+            className="min-h-[44px] px-4 py-2 rounded-xl border border-cyan-500/40 bg-cyan-950/40 font-mono text-xs font-bold text-cyan-300 hover:bg-cyan-900/60 transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Emitir Contrato eIDAS</span>
           </button>
           <button
-            onClick={handleTriggerN8n}
-            className="px-4 py-2 rounded-xl border border-amber-500/40 bg-amber-950/40 font-mono text-xs font-bold text-amber-300 hover:bg-amber-900/60 transition-colors flex items-center gap-1.5 cursor-pointer"
+            type="button"
+            onClick={() => void handleTriggerN8n()}
+            className="min-h-[44px] px-4 py-2 rounded-xl border border-amber-500/40 bg-amber-950/40 font-mono text-xs font-bold text-amber-300 hover:bg-amber-900/60 transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <Scale className="w-3.5 h-3.5" />
             <span>Despachar Asesoría n8n</span>
@@ -129,7 +187,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
           <Link
             href="/aviso-legal"
             target="_blank"
-            className="px-4 py-2 rounded-xl border border-white/10 bg-white/5 font-mono text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
+            className="min-h-[44px] px-4 py-2 rounded-xl border border-white/10 bg-white/5 font-mono text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
           >
             <span>Ver Aviso Legal Público</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -137,11 +195,65 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
           <Link
             href="/cookies"
             target="_blank"
-            className="px-4 py-2 rounded-xl border border-white/10 bg-white/5 font-mono text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
+            className="min-h-[44px] px-4 py-2 rounded-xl border border-white/10 bg-white/5 font-mono text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
           >
             <span>Ver Política de Cookies</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-[#09090d]/80 px-4 py-3 text-xs font-mono">
+        <span className={backendStatus === 'CONNECTED' ? 'text-emerald-400' : 'text-amber-300'}>
+          Estado consola legal:{' '}
+          {backendStatus === 'CONNECTED'
+            ? 'Conectada al servidor'
+            : backendStatus === 'LOADING'
+              ? 'Verificando conexión...'
+              : 'Sin conexión administrativa'}
+        </span>
+        {backendMsg ? <span className="text-zinc-200">{backendMsg}</span> : null}
+      </div>
+
+      {/* Selector KYC Multi-Opción + Regla 5% Afiliados Anuales */}
+      <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-white">
+              Verificación KYC Multi-Opción &amp; Afiliados Anuales ({AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % Fijo)
+            </h2>
+            <p className="text-xs text-zinc-400 mt-0.5">
+              Proveedores, fincas, artistas y afiliados eligen la vía equivalente que prefieran antes de cobrar.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => void persistLegalAction('SET_KYC_POLICY')}
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#ecb613] text-black text-xs font-bold hover:bg-amber-300 transition-colors"
+          >
+            Guardar Preferencia KYC
+          </button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {KYC_VERIFICATION_METHODS.map((method) => {
+            const active = selectedKycMethod === method.id;
+            return (
+              <button
+                key={method.id}
+                type="button"
+                onClick={() => setSelectedKycMethod(method.id)}
+                aria-pressed={active}
+                className={`min-h-[44px] rounded-2xl border p-3 text-left transition-colors ${
+                  active
+                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-white'
+                    : 'border-white/10 bg-black/40 text-zinc-300 hover:border-white/25'
+                }`}
+              >
+                <div className="text-xs font-bold">{method.label}</div>
+                <div className="text-[11px] text-zinc-400 mt-1">{method.summary}</div>
+              </button>
+            );
+          })}
         </div>
       </div>
 

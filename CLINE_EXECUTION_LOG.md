@@ -1,3 +1,31 @@
+# SIGMA://CLOSE/v1 · INTEGRACIÓN LEGAL (/admin/legal), KYC MULTI-OPCIÓN Y AFILIADOS 5% ANUAL
+- **Task ID:** `LEGAL_KYC_MULTI_OPTION_AND_AFFILIATES_5PCT`
+- **Fecha:** 2026-12-05T18:35:00+01:00 (CET)
+- **Autoridad Ordenante:** CEO (Edwin Agudelo)
+- **Ejecutor:** Antigravity
+- **estado_bloque:** `VERIFICADO` (`tsc=0`, `audit:ssot=0`, `verify:calculadora=23/23`, `verify:pricing=33/33`, `audit:cls-budget=0`, `audit_admin_backend_map --strict=0`)
+
+### §1 · Cambios Aplicados
+1. **Núcleo Legal & KYC (`src/lib/legal/sovereign-legal-kyc.ts`):**
+   - Regla de comisión fija del **5 %** (`AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_PCT = 0.05`) para afiliados con suscripción anual de pago activa, calculada en céntimos enteros (`computeAffiliateCommissionCents`).
+   - Catálogo de **5 vías KYC equivalentes** a elección del proveedor/rol (`KYC_VERIFICATION_METHODS`: `STRIPE_IDENTITY`, `FNMT_CLAVE`, `EIDAS_AUTOFIRMA`, `SEPA_BANK_VERIFY`, `ASSISTED_VIDEO_KYC`).
+   - Texto completo anonimizado de **«El Contrato Blindado — Productora EAR»** (`CONTRATO_BLINDADO_MARKDOWN`).
+2. **Afiliados y Consola Jurídica (`/afiliados`, `/admin/afiliados`, `/admin/legal`):**
+   - `src/app/api/admin/affiliates/route.ts` expone `annualSubscriptionCommissionRate: 5` y `kycMethods`.
+   - `src/app/(public)/afiliados/page.tsx` y `src/app/(admin)/admin/afiliados/page.tsx` muestran la regla del 5 % anual B2B, las 5 vías KYC y la descarga de *El Contrato Blindado*.
+   - `src/app/api/legal/contrato-blindado/route.ts` sirve la descarga `.md` y resumen `?format=json`.
+   - `src/app/api/admin/legal/route.ts` (`requireAdmin` + Zod) y `src/app/(admin)/admin/legal/page.tsx` conectan la consola jurídica al servidor real con selector KYC y descarga directa.
+
+### §2 · Evidencia de Compuertas (`Exit Code 0`)
+- `node ./node_modules/typescript/bin/tsc --noEmit` -> `EXIT=0`
+- `npm run audit:ssot` -> `EXIT=0` (`716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9` intacto)
+- `npm run verify:calculadora` -> `EXIT=0` (`23/23` PASS)
+- `npm run verify:pricing` -> `EXIT=0` (`33/33` PASS)
+- `npm run audit:cls-budget` -> `EXIT=0` (`6/6` PASS, `VIOLATIONS=0`)
+- `node ./node_modules/tsx/dist/cli.mjs scripts/audit_admin_backend_map.ts --strict` -> `EXIT=0` (`endpoints=42 requireAdmin=37 escrituras_sin_guarda=0`)
+
+---
+
 # SIGMA://CLOSE/v1 · OPERACIÓN "MESA DE MANDO HUMANA Y DETERMINISTA" (/admin)
 - **Task ID:** `MESA_DE_MANDO_HUMANA_DETERMINISTA_OLA1_A_4`
 - **Fecha:** 2026-12-05T12:45:00+01:00 (CET)

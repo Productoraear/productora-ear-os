@@ -8,6 +8,10 @@ import {
   LOGISTICA_EUR_PER_KM,
   LOGISTICA_KM_EXENTOS,
 } from '@/lib/constants/ear-os-ssot';
+import {
+  AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE,
+  KYC_VERIFICATION_METHODS,
+} from '@/lib/legal/sovereign-legal-kyc';
 
 const SITE_URL = 'https://productoraear.com';
 const PAGE_PATH = '/afiliados';
@@ -225,6 +229,50 @@ export default function AfiliadosPage() {
                 {comisionProduccionMin.toFixed(0)} € – {comisionProduccionMax.toFixed(0)} €.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-3xl bg-[#09090d]/85 border border-[#ecb613]/30 p-7 space-y-3">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613] block">
+              Suscripción Anual de Pago · Comisión Fija B2B
+            </span>
+            <h2 className="text-2xl font-bold text-white">
+              {AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % Fijo con Cuenta Anual Activa
+            </h2>
+            <p className="text-sm text-neutral-300 leading-relaxed">
+              Los afiliados y prescriptores con suscripción anual de pago activa liquidan al{' '}
+              <strong className="text-[#ecb613]">{AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % fijo</strong> en
+              operaciones B2B (frente al 10 %–20 % por tramos estándar), con abono garantizado en ≤ 7 días hábiles.
+            </p>
+            <div className="pt-2">
+              <a
+                href="/api/legal/contrato-blindado"
+                download="el-contrato-blindado-productora-ear.md"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#ecb613] hover:bg-[#ecb613]/20 transition-colors"
+              >
+                Descargar El Contrato Blindado (.md)
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-[#09090d]/85 border border-cyan-400/25 p-7 space-y-3">
+            <span className="text-xs font-mono uppercase tracking-widest text-cyan-300 block">
+              Verificación KYC Multi-Opción (A Elección)
+            </span>
+            <h2 className="text-2xl font-bold text-white">
+              Elige tu Vía de Validación Equivalente
+            </h2>
+            <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
+              {KYC_VERIFICATION_METHODS.map((method) => (
+                <li key={method.id} className="flex items-start gap-2">
+                  <span className="text-cyan-300 font-mono shrink-0">✓</span>
+                  <span>
+                    <strong className="text-white">{method.label}:</strong> {method.summary}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

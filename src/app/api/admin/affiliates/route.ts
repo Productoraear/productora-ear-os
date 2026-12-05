@@ -9,6 +9,11 @@ import {
     KYC_THRESHOLD_EUR,
     resolveTier,
 } from '@/lib/affiliate/affiliateCommissionEngine';
+import {
+    AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE,
+    KYC_VERIFICATION_METHODS,
+    type KycVerificationMethod,
+} from '@/lib/legal/sovereign-legal-kyc';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -241,6 +246,8 @@ type AffiliateListResponse = {
     pages: number;
     tierCatalog: TierCatalogEntry[];
     kycThresholdEur: number;
+    annualSubscriptionCommissionRate: number;
+    kycMethods: readonly KycVerificationMethod[];
 };
 
 type AffiliateDeleteResponse = {
@@ -407,6 +414,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
                 minSales: entry.minSales,
             })),
             kycThresholdEur: KYC_THRESHOLD_EUR,
+            annualSubscriptionCommissionRate: AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE,
+            kycMethods: KYC_VERIFICATION_METHODS,
         };
 
         return jsonResponse(payload);
