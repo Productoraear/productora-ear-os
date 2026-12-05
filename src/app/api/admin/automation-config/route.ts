@@ -4,11 +4,21 @@ import {
   patchConsolidatedAutomationConfig,
   AutomationConfigPatchSchema
 } from '@/lib/admin/automation-config-ssot';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+/**
+ * 🔐 SEC-1 / SEC-2 · La ruta nace cerrada.
+ * `requireAdmin` se ejecuta antes de tocar cualquier configuración: sin sesión
+ * admin válida la respuesta es 401 (o 403 sin rol ADMIN). Default-deny.
+ */
+
+export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const data = await getConsolidatedAutomationConfig();
     return NextResponse.json(
@@ -32,6 +42,9 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await req.json();
     const parsed = AutomationConfigPatchSchema.safeParse(body);

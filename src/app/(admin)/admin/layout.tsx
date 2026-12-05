@@ -7,13 +7,12 @@ import {
   PanelLeft,
   LogOut,
   ChevronDown,
+  ShieldCheck,
   X,
-  Cpu,
   HelpCircle,
   Sparkles,
   CheckCircle2,
 } from 'lucide-react';
-import OracleAmbientInterface from '@/components/admin/OracleAmbientInterface';
 import { AdminSessionBridge } from '@/components/admin/AdminSessionBridge';
 import { SilentPanicDetector } from '@/components/security/SilentPanicDetector';
 import AdminCommandPalette from '@/components/admin/ui/AdminCommandPalette';
@@ -45,10 +44,10 @@ const SPLIT_LABEL = [
 ].join('/');
 
 const KPI_METRICS: AdminMetric[] = [
-  staticMetric('tarifa-solista', 'Tarifa Solista (Exclusiva Edwin)', TARIFA_BASE_SOLISTA_EUR, 'SSOT · Hub Méntrida', '€'),
-  staticMetric('deposito-price-lock', 'Depósito Price-Lock', DEPOSITO_STRIPE_EUR, 'SSOT · ear-os-ssot.ts', '€'),
-  staticMetric('techo-b2g', 'Techo B2G · Art. 118 LCSP', AJUSTE_PREVENTIVO_B2G_EUR, 'SSOT · ear-os-ssot.ts', '€'),
-  staticMetric('split-soberano', 'Split Soberano', 100, 'SSOT · ear-os-ssot.ts', '', undefined, SPLIT_LABEL),
+  staticMetric('tarifa-solista', 'Tarifa Solista (Exclusiva Edwin)', TARIFA_BASE_SOLISTA_EUR, 'Tarifas oficiales · Hub Méntrida', '€'),
+  staticMetric('deposito-price-lock', 'Reserva Garantizada', DEPOSITO_STRIPE_EUR, 'Tarifas oficiales', '€'),
+  staticMetric('techo-b2g', 'Límite contratación directa', AJUSTE_PREVENTIVO_B2G_EUR, 'Normativa vigente Art. 118', '€'),
+  staticMetric('split-soberano', 'Acuerdo de reparto', 100, 'Tarifas oficiales', '', undefined, SPLIT_LABEL),
 ];
 
 export default function CatminAdminMasterLayout({ children }: { children: React.ReactNode }) {
@@ -81,10 +80,11 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
       {/* ===================================================================== */}
       <header className="sticky top-0 z-50 w-full bg-[#06060a]/95 backdrop-blur-md border-b border-[#1a1a24] px-4 flex flex-col justify-center">
 
-        {/* FILA 1: LOGO, BUSCADOR, STATUS GPU & PERFIL */}
+        {/* FILA 1: LOGO, BUSCADOR, ESTADO DEL MOTOR Y PERFIL */}
         <div className="h-14 flex items-center justify-between gap-3 border-b border-white/[0.04]">
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => {
                 if (window.innerWidth < 1024) {
                   setMobileOpen(!mobileOpen);
@@ -92,22 +92,23 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                   setCollapsed(!collapsed);
                 }
               }}
-              className="p-2 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
               title="Alternar Menú Lateral"
+              aria-label="Alternar Menú Lateral"
             >
               <PanelLeft className="w-4 h-4 text-[#ecb613]" />
             </button>
 
-            <Link href="/admin" className="flex items-center gap-2">
+            <Link href="/admin" className="min-h-[44px] flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-[#0d0d10] border border-[#ecb613]/40 flex items-center justify-center shadow-[0_0_10px_rgba(236,182,19,0.15)]">
                 <span className="text-[#ecb613] font-mono font-black text-xs">EAR</span>
               </div>
               <div className="hidden sm:block">
                 <div className="text-xs font-bold text-white font-mono tracking-wider">
-                  EAR OS <span className="text-[#ecb613]">MASTER COCKPIT</span>
+                  PRODUCTORA <span className="text-[#ecb613]">EAR · MESA DE MANDO</span>
                 </div>
-                <div className="text-[10px] font-mono text-zinc-400">
-                  Sistema de Navegación por Pestañas & Sub-Menús
+                <div className="text-[11px] font-sans text-zinc-400">
+                  Operación diaria y dirección
                 </div>
               </div>
             </Link>
@@ -118,22 +119,22 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
             <AdminCommandPalette />
           </div>
 
-          {/* DERECHA: TELEMETRÍA Y PERFIL */}
+          {/* DERECHA: ESTADO OPERATIVO Y PERFIL */}
           <div className="flex items-center gap-2">
-            <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-zinc-800 text-[11px] font-mono text-zinc-300">
-              <Cpu className="w-3.5 h-3.5 text-[#ecb613]" />
-              <span>GPU RX 7900 XTX:</span>
-              <span className="text-emerald-400 font-bold">24GB VRAM</span>
+            <div className="hidden lg:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Motor local ·</span>
+              <span className="text-emerald-400 font-semibold">En línea</span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[11px] font-mono text-[#ecb613]">
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-xs text-[#ecb613]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] animate-pulse" />
-              <span>SPLIT 80/10/10</span>
+              <span>Reparto 80/10/10</span>
             </div>
 
             <Link
               href="/admin/command-center"
-              className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-zinc-900 transition-colors group"
+              className="min-h-[44px] flex items-center gap-2 px-2 py-1 rounded-xl hover:bg-zinc-900 transition-colors group"
               title="Perfil de Edwin Agudelo (CEO)"
             >
               <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#ecb613] to-amber-200 text-black font-black text-xs flex items-center justify-center shadow-sm">
@@ -143,16 +144,17 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                 <div className="text-xs font-bold text-white group-hover:text-[#ecb613] transition-colors leading-none">
                   Edwin Agudelo
                 </div>
-                <div className="text-[10px] font-mono text-zinc-500 leading-none mt-1">
-                  CEO · Productora EAR
+                <div className="text-[11px] text-zinc-400 leading-none mt-1">
+                  Dirección · Productora EAR
                 </div>
               </div>
             </Link>
 
             <a
               href="/api/auth/logout"
-              className="p-2 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-[#FF2B44] transition-colors"
-              title="Cerrar Sesión Soberana"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-[#FF2B44] transition-colors"
+              title="Cerrar Sesión"
+              aria-label="Cerrar Sesión"
             >
               <LogOut className="w-4 h-4" />
             </a>
@@ -431,7 +433,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
             <button
               type="button"
               onClick={() => setShowDecisionHelp(!showDecisionHelp)}
-              className="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/40 text-[#ecb613] font-mono text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+              className="min-h-[44px] self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/40 text-[#ecb613] text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
               title="Explicación en lenguaje natural y decisión recomendada en 1 clic"
             >
               <HelpCircle className="w-4 h-4" />
@@ -489,9 +491,6 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
         </main>
       </div>
 
-      {/* Oráculo Flotante S-Class */}
-      <OracleAmbientInterface />
-      
       {/* Sensor de Emergencia SOS Silencioso e Indetectable (40s ratón / 60s táctil) */}
       <SilentPanicDetector />
     </div>

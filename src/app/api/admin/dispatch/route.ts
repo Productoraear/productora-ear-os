@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { DEPOSITO_STRIPE_EUR, LOGISTICA_KM_HOTEL } from '@/lib/constants/ear-os-ssot';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import type {
   DispatchQueueItem,
   DispatchQueueResponse,
@@ -17,6 +19,9 @@ export const dynamic = 'force-dynamic';
  * desde PostgreSQL: `ProductionEvent` (producciones selladas) y `VendorBooking`
  * (reservas gestionadas por proveedores). Degradación elegante: ante cualquier
  * fallo de BD se devuelve `success:false` con `items:[]`, jamás datos simulados.
+ *
+ * 🔐 SEC-2 · La cola contiene PII de clientes (nombre y teléfono). Sin sesión
+ * admin válida responde 401/403 antes de tocar la base de datos.
  */
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -54,7 +59,10 @@ function mapProductionStatus(status: string): DispatchStatus {
   return 'DISPATCHED';
 }
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const [productions, bookings] = await Promise.all([
       prisma.productionEvent.findMany({

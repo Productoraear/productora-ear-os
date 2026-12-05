@@ -1,6 +1,18 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
+export const dynamic = 'force-dynamic';
+
+/**
+ * 🔐 SEC-1 · Despachar una decisión del Oráculo hacia n8n dispara automatizaciones
+ * reales de negocio. Sin sesión admin válida la ruta responde 401/403 y no toca
+ * el webhook. Además, sin URL de webhook configurada el resultado se declara
+ * honestamente como no despachado (`remoteDispatched:false`) — nunca OK falso.
+ */
 export async function POST(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await req.json();
     const webhookUrl =

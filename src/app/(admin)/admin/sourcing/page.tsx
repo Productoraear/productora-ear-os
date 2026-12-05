@@ -269,14 +269,19 @@ export default function SourcingHubPage() {
 
           {/* Guion de Telemarketing S-Class */}
           <div className="rounded-2xl border border-[#ecb613]/30 bg-gradient-to-r from-amber-500/10 via-[#050508] to-[#050508] p-5 shadow-[0_0_30px_rgba(236,182,19,0.08)]">
-            <div className="flex items-center justify-between cursor-pointer" onClick={() => setShowPitch(!showPitch)}>
+            <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <Sparkles className="w-5 h-5 text-[#ecb613]" />
                 <h2 className="text-sm font-bold font-mono tracking-wider uppercase text-white">
                   GUION TÁCTICO DE LLAMADA // VIMUME B2G DIRECTO
                 </h2>
               </div>
-              <button className="text-xs font-mono text-[#ecb613] flex items-center gap-1 hover:underline">
+              <button
+                type="button"
+                onClick={() => setShowPitch(!showPitch)}
+                aria-expanded={showPitch}
+                className="min-h-[44px] px-3 text-xs font-mono text-[#ecb613] flex items-center gap-1 hover:underline"
+              >
                 {showPitch ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 {showPitch ? 'Minimizar Guion' : 'Ver Guion Completo'}
               </button>

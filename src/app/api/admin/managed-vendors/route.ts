@@ -4,6 +4,7 @@ import { lockDateAtomically } from '@/lib/availability/atomicDateLockEngine';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import type { VendorBookingStatus } from '@/lib/vendor/vendorCrmTypes';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -16,6 +17,9 @@ export const runtime = 'nodejs';
  *
  * GET  -> Lista de proveedores con planes gestionados y sus leads/solicitudes activas.
  * POST -> Ejecución de acción delegada (aceptar/rechazar lead, enviar mensaje concierge, crear booking).
+ *
+ * 🔐 SEC-1/SEC-2: los leads contienen PII de clientes (nombre, teléfono, email).
+ * La ruta responde 401/403 sin sesión admin ANTES de leer o escribir nada.
  */
 
 export interface ManagedVendorLead {
@@ -49,7 +53,10 @@ export interface ManagedVendorSummary {
   leads: ManagedVendorLead[];
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const vendors = await prisma.vendorProfile.findMany({
       where: { tier: 'PREMIUM' },
@@ -214,6 +221,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     let body: { action?: unknown; leadId?: unknown; vendorId?: unknown; replyMessage?: unknown; newStatus?: unknown } = {};
     try {

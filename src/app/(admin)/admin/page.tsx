@@ -1,12 +1,23 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
-import { AdminDashboardGate } from './AdminDashboardGate';
+import MesaDeMando from '@/components/admin/cockpit/MesaDeMando';
 import { buildAdminCockpitSnapshot } from '@/lib/admin/cockpit-aggregator';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+/**
+ * 🏛️ MESA DE MANDO HUMANA Y DETERMINISTA
+ * ────────────────────────────────────────────────────────────────────────────
+ * `/admin` deja de ser una vitrina técnica: monta el tablero elástico con sus
+ * cuatro bloques esenciales (voz, caja, agenda y contactos) y suma módulos según
+ * el modo elegido (Operación / Dirección).
+ *
+ * La sonda de base de datos se ejecuta UNA vez en el servidor y se declara en la
+ * cabecera (`dataMode`). Si la base no responde, el panel lo dice y las cifras
+ * nacen a cero: jamás se pintan números de demostración (AF-1 / AF-5).
+ */
 export default async function AdminDashboardPage() {
   const auth = await requireAdminFromHeaders();
   if (!auth.ok) {
@@ -15,26 +26,5 @@ export default async function AdminDashboardPage() {
 
   const snapshot = await buildAdminCockpitSnapshot();
 
-  const data = {
-    dataMode: snapshot.dataMode,
-    dbProbed: snapshot.probed,
-    dbFailure: snapshot.dbFailure,
-    totalRevenue: snapshot.totalRevenueCents / 100,
-    totalTransactions: snapshot.totalTransactions,
-    providerCount: snapshot.providerCount,
-    activeStripeLocksCount: snapshot.activeStripeLocksCount,
-    b2gTotal: snapshot.b2gTotalCents / 100,
-    artistCache: snapshot.splitCents.artista / 100,
-    earOsFee: snapshot.splitCents.earOs / 100,
-    vimumeFee: snapshot.splitCents.vimume / 100,
-    stripeCustody: snapshot.stripeCustodyCents / 100,
-    latestTransactions: snapshot.latestTransactions.map((t) => ({
-      vertical: t.vertical,
-      createdAt: new Date(t.createdAt),
-      amountCents: t.amountCents,
-      status: t.status,
-    })),
-  };
-
-  return <AdminDashboardGate data={data} />;
+  return <MesaDeMando dataMode={snapshot.dataMode} />;
 }

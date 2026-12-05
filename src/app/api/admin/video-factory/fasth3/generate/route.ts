@@ -2,12 +2,16 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
+import { requireAdmin } from "@/lib/security/adminGuard";
 
 // ============================================================================
 // EAR OS v2 — S-Class Security Hardening
 // TAREA ID: W02-API-021
 // Endpoint: POST /api/admin/video-factory/fasth3/generate
 // Despachador de Prompts hacia FastH3 / ComfyUI (Puerto 8190)
+//
+// 🔐 SEC-1 · Sin sesión admin válida la ruta responde 401/403 antes de leer el
+// workflow de disco o de hablar con el motor local de vídeo.
 // ============================================================================
 
 export const runtime = "nodejs";
@@ -139,6 +143,11 @@ interface ErrorResponse extends JsonBody {
 export async function POST(
   request: Request,
 ): Promise<NextResponse<SuccessResponse | ErrorResponse>> {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) {
+    return auth.response as unknown as NextResponse<ErrorResponse>;
+  }
+
   try {
     // 1) Parseo seguro del body
     let rawBody: unknown;

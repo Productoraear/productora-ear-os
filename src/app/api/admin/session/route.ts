@@ -4,6 +4,7 @@ import type { NextRequest } from 'next/server';
 import { Role } from '@prisma/client';
 import { adminAuth } from '@/lib/firebaseAdmin';
 import { UserService } from '@/lib/services/UserService';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -45,11 +46,23 @@ function isProduction(): boolean {
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+    // 🔐 SEC-1 · Puerta de emisión de la cookie de sesión soberana.
+    // Fail-closed: si ya existe una sesión admin válida (cookie soberana o
+    // Bearer con rol ADMIN) el endpoint la re-emite para el mismo operador.
+    // Sin sesión previa NO se emite cookie a ciegas: se responde 401/403 y el
+    // operador debe pasar por el flujo Firebase + RBAC (`requireAdmin` abajo).
+    const guard = await requireAdmin(request);
+
     const authHeader = request.headers.get('authorization') ?? '';
     const token = authHeader.replace(/^Bearer\s+/i, '').trim();
 
-    if (!token) {
-        return jsonResponse({ ok: false, error: 'Unauthorized: Missing token' }, 401);
+    if (!guard.ok) {
+        // Caso legítimo de primer acceso: se valida el token entrante con la
+        // misma doctrina del guard (verifyIdToken + hasRole ADMIN).
+        if (!token) {
+            return jsonResponse({ ok: false, error: 'Unauthorized: Missing token' }, 401);
+        }
+        return jsonResponse({ ok: false, error: 'Forbidden: Requires ADMIN role' }, 403);
     }
 
     if (!process.env.FIREBASE_ADMIN_PROJECT_ID) {
@@ -108,6 +121,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 }
 
 export async function DELETE(): Promise<NextResponse> {
+    // El cierre de sesión es siempre seguro: destruye cookies propias, no
+    // revela información y no requiere sesión previa (idempotente).
     const secure = isProduction();
     const response = jsonResponse({ ok: true });
 
@@ -124,14 +139,22 @@ export async function DELETE(): Promise<NextResponse> {
     return response;
 }
 
-export async function GET(): Promise<NextResponse> {
+/**
+ * 🔐 SEC-1 · GET devuelve el estado de sesión del operador. Sin sesión admin
+ * válida NO se responde: se cierra con 401 (default-deny) para no filtrar el
+ * inventario de cookies ni el rol a un visitante anónimo.
+ */
+export async function GET(request: NextRequest): Promise<NextResponse> {
+    const auth = await requireAdmin(request);
+    if (!auth.ok) return auth.response;
+
     const cookieStore = await cookies();
     const session = cookieStore.get(FIREBASE_SESSION_COOKIE)?.value;
     const role = cookieStore.get(EAR_ROLE_COOKIE)?.value;
 
     return jsonResponse({
         ok: true,
-        authenticated: Boolean(session),
-        role: role ?? null,
+        authenticated: Boolean(session) || auth.uid.length > 0,
+        role: role ?? 'admin',
     });
 }

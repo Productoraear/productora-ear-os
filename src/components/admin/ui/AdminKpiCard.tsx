@@ -14,7 +14,7 @@ import type { AdminMetric } from '@/lib/admin/metrics-provenance';
 
 const SOURCE_LABEL: Record<AdminMetric['source'], string> = {
   live: 'EN VIVO',
-  static: 'SSOT',
+  static: 'OFICIAL',
   empty: 'SIN DATOS',
 };
 

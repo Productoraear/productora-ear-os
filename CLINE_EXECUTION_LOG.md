@@ -1,3 +1,45 @@
+# SIGMA://CLOSE/v1 · OPERACIÓN "MESA DE MANDO HUMANA Y DETERMINISTA" (/admin)
+- **Task ID:** `MESA_DE_MANDO_HUMANA_DETERMINISTA_OLA1_A_4`
+- **Fecha:** 2026-12-05T12:45:00+01:00 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo) — *DIRECTIVA SUPREMA NIVEL 5 · OPERACIÓN "MESA DE MANDO HUMANA Y DETERMINISTA"*
+- **Ejecutor:** Cline (Olas 1–3 iniciales) + Antigravity (Cierre Ola 3 + Ola 4 + §5)
+- **estado_bloque:** `COMPLETADO_CON_BLOQUEO_BUILD_WINDOWS` (`tsc`, `audit:ssot`, `verify:calculadora`, `verify:pricing`, `audit:cls-budget`, `audit_admin_backend_map --strict`, `e2e_admin_ceo_cockpit.ts` y `graphify update .` en `Exit Code 0`; `npm run build` bloqueado en `prisma generate` por `EPERM` en Windows sobre `query_engine-windows.dll.node`)
+
+### §1 · Las 10 Puertas Cerradas con `requireAdmin` (Ola 1 · Verificadas 401/403 sin sesión)
+1. `src/app/api/admin/automation-config/route.ts`
+2. `src/app/api/admin/dispatch/lock/route.ts`
+3. `src/app/api/admin/managed-vendors/route.ts`
+4. `src/app/api/admin/oracle/dispatch-n8n/route.ts`
+5. `src/app/api/admin/session/route.ts`
+6. `src/app/api/admin/system/run-script/route.ts`
+7. `src/app/api/admin/video-factory/fasth3/generate/route.ts`
+8. `src/app/api/admin/video-factory/generate/route.ts`
+9. `src/app/api/admin/video-factory/media/presets/route.ts`
+10. `src/app/api/oracle/chat/route.ts`
+
+### §2 · Archivos Tocados / Creados (Olas 2–4)
+- **Compilador por voz (Ola 2):** `src/components/admin/MasterVoiceForgePanel.tsx`
+- **Tablero elástico (Ola 3):** `src/app/(admin)/admin/page.tsx`, `src/components/admin/cockpit/{cockpit-preferences.ts,useLiveJson.ts,PanelShell.tsx,PanelPrimitives.tsx,FinancePanel.tsx,AgendaPanel.tsx,DirectoryPanel.tsx,FleetPanel.tsx,ProposalsPanel.tsx,CallCenterPanel.tsx,SkillsPanel.tsx,DiagnosticsPanel.tsx,MesaDeMando.tsx}`
+- **Limpieza de layout, jerga y botones maqueta (Olas 3–4):**
+  - `src/app/(admin)/admin/layout.tsx` (eliminado flotante `<OracleAmbientInterface />`, retirado lenguaje técnico `SSOT`/`GPU`/`VRAM`, endurecidos objetivos táctiles `min-h-[44px] min-w-[44px]`).
+  - `src/components/admin/ui/AdminKpiCard.tsx` (`static: 'SSOT'` → `'OFICIAL'`) y `src/lib/config/admin-navigation.ts`.
+  - `src/app/(admin)/admin/sourcing/page.tsx` (`onClick` directo sobre `<button type="button">` con `min-h-[44px]`).
+  - `src/app/(admin)/admin/video-factory/page.tsx` (retirado `Math.random()` en semilla FastH3).
+- **Arnés Playwright (Ola 4):** `scripts/e2e_admin_ceo_cockpit.ts`
+
+### §3 · Evidencia Real de Compuertas (§5)
+- `CLAIM-MM-01` :: `node ./node_modules/typescript/bin/tsc --noEmit` -> **EXIT 0** (0 errores)
+- `CLAIM-MM-02` :: `npm run audit:ssot` -> **EXIT 0** (`716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9` intacto)
+- `CLAIM-MM-03` :: `npm run verify:calculadora` -> **EXIT 0** (`23/23` PASS)
+- `CLAIM-MM-04` :: `npm run verify:pricing` -> **EXIT 0** (`33/33` PASS)
+- `CLAIM-MM-05` :: `npm run audit:cls-budget` -> **EXIT 0** (`6/6` rutas, `VIOLATIONS=0`)
+- `CLAIM-MM-06` :: `node ./node_modules/tsx/dist/cli.mjs scripts/audit_admin_backend_map.ts --strict` -> **EXIT 0** (`endpoints=41 requireAdmin=36 sin_guarda=5 escrituras_sin_guarda=0`)
+- `CLAIM-MM-07` :: `node ./node_modules/tsx/dist/cli.mjs scripts/e2e_admin_ceo_cockpit.ts` -> **EXIT 0** (10 endpoints `401/403` sin sesión; Desktop `1280×800` y Móvil `390×844` en Modo Calma con 4 bloques, 0 jerga prohibida, 0 overflow-x, `tap targets >= 44×44 px`, reordenación, ampliación `⤢` + `Esc` y compilación `POST /api/admin/compile-intent` → `200` `MODO SEGURO 0 TOKENS`)
+- `CLAIM-MM-08` :: `npm run build` -> **EXIT 1** (`EPERM` en `prisma generate` al renombrar `node_modules\.prisma\client\query_engine-windows.dll.node` por bloqueo de fichero Windows activo)
+- `CLAIM-MM-09` :: `graphify update .` -> **EXIT 0** (`35180` nodos, `66884` aristas, `2561` comunidades en `graphify-out`)
+
+---
+
 # SIGMA://CLOSE/v1 · HOME ULTRA-LIMPIA (7 ACCESOS, SIN MENÚ) + RESURRECCIÓN /admin/compiler
 - **Task ID:** `HOME_7_ACCESSES_ZERO_MENU_AND_COMPILER_RESURRECTION`
 - **Fecha:** 2026-12-05T00:45:00+01:00 (CET)

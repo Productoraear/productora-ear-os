@@ -1040,10 +1040,13 @@ export default function VideoFactoryProDashboard() {
                       <span className="font-mono text-white text-xs">{fasth3Seed}</span>
                     </div>
                     <button
-                      onClick={() => setFasth3Seed(Math.floor(Math.random() * 900000000) + 100000000)}
+                      type="button"
+                      onClick={() =>
+                        setFasth3Seed(((fasth3Seed * 1664525 + 1013904223) % 900000000) + 100000000)
+                      }
                       className="px-2 py-1 bg-[#1a1a26] hover:bg-[#252538] border border-[#333346] rounded text-[10px] text-[#ccc] flex items-center gap-1 cursor-pointer"
                     >
-                      <Dices className="w-3 h-3 text-[#ecb613]" /> Aleatoria
+                      <Dices className="w-3 h-3 text-[#ecb613]" /> Siguiente semilla
                     </button>
                   </div>
                 </div>

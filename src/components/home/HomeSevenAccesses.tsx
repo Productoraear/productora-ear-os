@@ -137,6 +137,47 @@ const HOME_ACCESSES: readonly HomeAccess[] = Object.freeze([
   },
 ]);
 
+const MEDIA_BY_ACCESS: Record<
+  HomeActVertical,
+  { readonly src: string; readonly alt: string; readonly story: string }
+> = {
+  musica: {
+    src: '/images/banana/mariachi_gala_sunset.jpg',
+    alt: 'Edwin Agudelo interpretando música en directo al atardecer',
+    story: 'La voz que convierte un instante en recuerdo eterno.',
+  },
+  fincas: {
+    src: '/images/banana/finca_luxury_gala.jpg',
+    alt: 'Patio de finca histórica iluminado para celebración',
+    story: 'Escenarios singulares preparados para sonar sin sobresaltos.',
+  },
+  catering: {
+    src: '/images/banana/catering_minimal.jpg',
+    alt: 'Gastronomía al fuego vivo sobre brasas de encina',
+    story: 'Brasas en directo, producto real y mesa compartida.',
+  },
+  sonido: {
+    src: '/images/banana/bose_sound_gala.jpg',
+    alt: 'Sistema de sonido profesional Bose F1 y microfonía Shure',
+    story: 'Cada palabra y cada acorde nítidos, sin acoples.',
+  },
+  decoracion_cad: {
+    src: '/images/providers/sonomusic/PACK-ILUMINACION-1.png',
+    alt: 'Diseño técnico de iluminación y ambientación escénica',
+    story: 'Luz y arquitectura visual pensadas antes del montaje.',
+  },
+  ecuestre: {
+    src: '/images/banana/mariachi_minimal.jpg',
+    alt: 'Presentación de gala tradicional con guitarra clásica',
+    story: 'Porte, tradición y espectáculo ecuestre en vivo.',
+  },
+  vimume: {
+    src: '/images/banana/vimume_minimal.jpg',
+    alt: 'Violonchelo en sala serena para sesiones de memoria musical',
+    story: 'Música que despierta la memoria y cuida a los mayores.',
+  },
+};
+
 export default function HomeSevenAccesses(): React.JSX.Element {
   return (
     <section
@@ -145,29 +186,67 @@ export default function HomeSevenAccesses(): React.JSX.Element {
     >
       <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 lg:px-8">
         {/* ── Cabecera mínima y declarativa (sin menú, sin «Acto») ─────────── */}
-        <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#ecb613]">
-            Productora EAR · Contratación Directa (52 Provincias)
-          </p>
-          <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Música en directo, gastronomía y producción técnica
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-            Diseñamos, coordinamos y blindamos tu celebración con rigor de productora nacional.
-            Elige una vertical para empezar.
-          </p>
+        <header className="relative mx-auto mb-10 max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-[#07070c] px-5 py-12 text-center sm:mb-14 sm:px-10 sm:py-16">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/banana/finca_luxury_gala.jpg"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+          >
+            <source src="/HERO.mp4" type="video/mp4" />
+          </video>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040407] via-[#040407]/70 to-[#040407]/45"
+          />
+          <div className="relative z-10 mx-auto max-w-3xl">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#ecb613]">
+              Productora EAR · Contratación Directa (52 Provincias)
+            </p>
+            <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Música en directo, gastronomía y producción técnica
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-200 sm:text-base">
+              Diseñamos, coordinamos y blindamos tu celebración con rigor de productora nacional.
+              Elige una vertical para empezar.
+            </p>
+          </div>
         </header>
 
         {/* ── Retícula de los 7 accesos (mobile-first, 0 overflow-x) ──────── */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
           {HOME_ACCESSES.map((access) => {
             const Icon = access.icon;
+            const media = MEDIA_BY_ACCESS[access.id];
             return (
               <Link
                 key={access.id}
                 href={PORTAL_ROUTE[access.id]}
                 className="group flex min-h-[44px] flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 contain-layout transition-colors hover:border-[#ecb613]/60 sm:p-6"
               >
+                <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                  <img
+                    src={media.src}
+                    alt={media.alt}
+                    width={640}
+                    height={360}
+                    loading={access.position <= 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040407]/90 via-transparent to-transparent"
+                  />
+                  <p className="absolute bottom-2.5 left-3 right-3 text-xs font-medium leading-snug text-zinc-100">
+                    {media.story}
+                  </p>
+                </div>
+
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#ecb613]/25 bg-[#ecb613]/10 text-[#ecb613]">
                     <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />

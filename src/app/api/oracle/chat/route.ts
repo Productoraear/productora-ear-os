@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { runGeminiForgeChat, isGeminiConfigured } from '@/lib/compiler/gemini-inference';
 import { runDeepSeekChat, isDeepSeekConfigured } from '@/lib/compiler/deepseek-inference';
 import { runGpuChat, DEFAULT_GPU_MODEL } from '@/lib/compiler/qwen-gpu-inference';
@@ -147,7 +148,15 @@ export async function GET() {
   });
 }
 
+/**
+ * 🔐 SEC-1 · El Oráculo razona con doctrina interna del SSOT y consume motores
+ * de pago (Gemini / DeepSeek / GPU local). Sin sesión admin válida la ruta
+ * responde 401/403 antes de gastar un solo token.
+ */
 export async function POST(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   let payload: unknown;
 
   try {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifySsotIntegrity } from "@/lib/security/ssotIntegrityGuard";
+import { requireAdmin } from "@/lib/security/adminGuard";
 import { execFile } from "child_process";
 import path from "path";
 import os from "os";
@@ -8,6 +9,9 @@ import { z } from "zod";
 
 // Endpoint S-Class Blindado: Orquestador del Motor de Video Remotion a 60 FPS
 // Blindaje contra inyección de comandos mediante execFile con paso de argumentos atómico
+//
+// 🔐 SEC-1 · Un POST aquí escribe en disco y lanza un proceso de renderizado.
+// Sin sesión admin válida responde 401/403 antes de tocar el sistema de ficheros.
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -83,6 +87,9 @@ function resolveSafeOutDir(raw: string | undefined): string {
 
 export async function POST(request: Request): Promise<NextResponse> {
   let tempPropsPath: string | null = null;
+
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
 
   try {
     // Validación atómica de invariantes SSOT (Cero Simulaciones)

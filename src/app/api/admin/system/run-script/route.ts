@@ -2,15 +2,24 @@ import { NextRequest, NextResponse } from 'next/server';
 import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 import { ADMIN_SYSTEM_SCRIPTS } from '@/lib/constants/admin-system-scripts';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 const execAsync = promisify(exec);
 
-// Lista blanca estricta de IDs permitidos para evitar inyección de comandos
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+/** Lista blanca estricta de IDs permitidos para evitar inyección de comandos */
 const ALLOWED_SCRIPT_MAP = new Map(
   ADMIN_SYSTEM_SCRIPTS.map((s) => [s.id, s.command])
 );
 
 export async function POST(req: NextRequest) {
+  // 🔐 SEC-1 · Ejecutar un script del sistema es la operación más destructiva del
+  // panel: primero el caso negativo (401/403), después la lista blanca.
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const body = await req.json();
     const { scriptId } = body;

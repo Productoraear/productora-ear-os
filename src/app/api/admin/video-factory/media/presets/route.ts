@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { requireAdmin } from "@/lib/security/adminGuard";
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -8,8 +9,9 @@ export const runtime = 'nodejs';
  * W02-API-025 · SECURITY API HARDENING
  * src/app/api/admin/video-factory/media/presets/route.ts
  *
- * Endpoint de solo lectura (GET) que expone la librería SSOT de assets
- * multimedia para el Video Factory. Hardening S-Class:
+ * Endpoint de la librería SSOT de assets multimedia para el Video Factory.
+ * Hardening S-Class:
+ *  - 🔐 SEC-1: `requireAdmin` antes de servir el catálogo (401/403 sin sesión).
  *  - Validación estricta de query params con Zod.
  *  - Sanitización de strings (trim + límite de longitud).
  *  - try/catch global con respuesta tipada.
@@ -237,6 +239,11 @@ const jsonResponse = <T,>(
 
 export async function GET(request: Request): Promise<NextResponse<PresetsResponse>> {
   const timestamp = new Date().toISOString();
+
+  const auth = await requireAdmin(request);
+  if (!auth.ok) {
+    return auth.response as unknown as NextResponse<PresetsResponse>;
+  }
 
   try {
     const url = new URL(request.url);

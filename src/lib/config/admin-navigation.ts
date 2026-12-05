@@ -214,7 +214,7 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         href: '/admin/video-factory',
         icon: Film,
         badge: 'MONTAJE',
-        description: 'Piezas de vídeo y reels de conversión generados desde el SSOT',
+        description: 'Piezas de vídeo y reels de conversión con tarifas oficiales',
       },
       {
         id: 'journey',

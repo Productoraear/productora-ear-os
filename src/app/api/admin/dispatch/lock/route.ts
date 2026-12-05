@@ -6,6 +6,7 @@ import {
 } from '@/lib/availability/atomicDateLockEngine';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import { DEPOSITO_STRIPE_EUR, SPLIT_SOBERANO } from '@/lib/constants/ear-os-ssot';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -17,6 +18,9 @@ export const dynamic = 'force-dynamic';
  * `atomicDateLockEngine.lockDateAtomically`: re-verifica disponibilidad y crea
  * un `ProductionEvent` dentro de una transacción Prisma idempotente.
  * Registra además el depósito de 100 € y el Split Soberano 80/10/10 (SSOT).
+ *
+ * 🔐 SEC-1: bloquear o liberar una fecha mueve dinero y calendario. Sin sesión
+ * admin válida la ruta responde 401/403 antes de tocar el motor ACID.
  */
 
 interface DispatchLockBody {
@@ -30,6 +34,9 @@ interface DispatchLockBody {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     let body: DispatchLockBody = {};
     try {
@@ -137,6 +144,9 @@ interface HitlUnlockBody {
  * autónoma destructiva de ningún agente.
  */
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
   try {
     let body: HitlUnlockBody = {};
     try {
