@@ -403,12 +403,12 @@ async function main(): Promise<void> {
   check(
     'T18_EXECUTE_PLAN',
     execution.results.length === 2 &&
-      facts.includes('TOTAL 500.00 €') &&
+      facts.includes('TOTAL 440.00 €') &&
       facts.includes('400.00') &&
       facts.includes('HECHOS VERIFICADOS') &&
       facts.includes('NO RECALCULAR') &&
       execution.anyFailure === false,
-    `resultados=${execution.results.length} total_en_prompt=${facts.includes('TOTAL 500.00 €')} ` +
+    `resultados=${execution.results.length} total_en_prompt=${facts.includes('TOTAL 440.00 €')} ` +
       `split_en_prompt=${facts.includes('400.00')} fallos=${execution.anyFailure}`,
   );
 

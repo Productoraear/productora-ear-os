@@ -184,7 +184,7 @@ function scanPublicAndWebhooks() {
 
   const webhookRoutes = [
     { route: '/api/webhooks/call-center-intake', file: 'src/app/api/webhooks/call-center-intake/route.ts', title: 'Ingesta Centralita -> n8n (DLQ)', verbs: 'POST', requireAdmin: false, status: 'REAL', ceoCore: true },
-    { route: '/api/webhooks/stripe', file: 'src/app/api/webhooks/stripe/route.ts', title: 'Webhook Stripe HMAC -> CommissionLedger', verbs: 'POST', requireAdmin: false, status: 'REAL', ceoCore: true },
+    { route: '/api/stripe/webhook', file: 'src/app/api/stripe/webhook/route.ts', title: 'Webhook Stripe HMAC -> CommissionLedger', verbs: 'POST', requireAdmin: false, status: 'REAL', ceoCore: true },
     { route: '/api/legal/contrato-blindado', file: 'src/app/api/legal/contrato-blindado/route.ts', title: 'Lead Magnet Contrato Blindado', verbs: 'GET, POST', requireAdmin: false, status: 'REAL', ceoCore: true },
     { route: '/api/health', file: 'src/app/api/health/route.ts', title: 'Healthcheck & buildSha', verbs: 'GET', requireAdmin: false, status: 'REAL', ceoCore: false },
   ];
@@ -296,8 +296,8 @@ function buildEdges(nodes) {
     ['pub:/', 'api:/api/webhooks/call-center-intake', 'HUD Móvil / Flotante'],
     ['pub:/cotizador', 'lib:pricing-engine.ts', 'Calcula SHA-256'],
     ['pub:/cotizador', 'pub:/reservar/solista', 'Reserva 50% Edwin'],
-    ['pub:/reservar/solista', 'api:/api/webhooks/stripe', 'Pago Stripe'],
-    ['api:/api/webhooks/stripe', 'lib:prisma.ts', 'CommissionLedger'],
+    ['pub:/reservar/solista', 'api:/api/stripe/webhook', 'Pago Stripe'],
+    ['api:/api/stripe/webhook', 'lib:prisma.ts', 'CommissionLedger'],
     ['api:/api/webhooks/call-center-intake', 'lib:services/n8n-dispatcher.ts', 'Despacho HMAC + DLQ'],
     ['admin:/admin/call-center', 'api:/api/admin/automation-config', 'Deslizador 5%-90%'],
     ['admin:/admin/call-center', 'lib:services/n8n-dispatcher.ts', 'Seguimiento Leads'],

@@ -36,6 +36,7 @@ import {
   X
 } from 'lucide-react';
 import { CENTRALITA } from '@/lib/phone-constants';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
 import CinematicVanguardCarousel from '@/components/sclass/CinematicVanguardCarousel';
 import { NeuralArtistTinderMatch, type CanonicalArtist } from '@/components/artists/NeuralArtistTinderMatch';
@@ -717,6 +718,14 @@ export default function ArtistasNationalCatalogClient() {
                   href={`https://wa.me/34693693048?text=${encodeURIComponent('Hola Edwin, quiero consultar disponibilidad y presupuesto para tu show solista o mariachi.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    dispatchCallCenterIntake({
+                      channel: 'whatsapp',
+                      intent: 'artistas_featured_edwin_wa',
+                      surface: 'inline',
+                      origin: '/artistas',
+                    })
+                  }
                   className="bg-[#25D366] hover:bg-emerald-400 text-black font-extrabold uppercase py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-1.5"
                 >
                   <MessageSquare className="w-3.5 h-3.5 fill-black" />
@@ -1053,6 +1062,14 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
             href={`https://wa.me/34693693048?text=${encodeURIComponent(`Hola Edwin, quiero consultar fecha y presupuesto para el artista ${artist.name} (${artist.province}).`)}`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              dispatchCallCenterIntake({
+                channel: 'whatsapp',
+                intent: 'artistas_catalog_wa',
+                surface: 'inline',
+                origin: '/artistas',
+              })
+            }
             className="w-full bg-[#ecb613] hover:bg-white text-black text-xs font-extrabold py-2 px-2 rounded-xl transition flex items-center justify-center gap-1 shadow-sm"
           >
             <MessageSquare className="w-3.5 h-3.5" />

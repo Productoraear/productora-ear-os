@@ -41,7 +41,9 @@ import {
   TrendingUp,
   Wine,
   CheckCircle2,
+  MessageCircle,
 } from 'lucide-react';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 
 import {
   FINCA_BODA_MENUS_2026,
@@ -862,6 +864,29 @@ export default function FincaMenuSimulator2026({
               <span>⚡ Encargar Logística Integral en 1-Clic</span>
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </button>
+
+            <a
+              href={`https://wa.me/34693693048?text=${encodeURIComponent(
+                `Presupuesto Simulador Fincas 2026:\n` +
+                `• Espacio: ${currentFinca?.name ?? selectedFincaId}\n` +
+                `• Menú: ${selectedMenu.name} (${guestCount} pax · ${distanceKm} km)\n` +
+                `• Total c/IVA: ${pricingResult ? formatCentsEur(pricingResult.totalWithIvaCents) : 'A confirmar'}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                dispatchCallCenterIntake({
+                  channel: 'whatsapp',
+                  intent: 'finca_menu_simulator_lead',
+                  surface: 'inline',
+                  origin: '/fincas',
+                })
+              }
+              className="w-full py-3.5 px-6 rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366] border border-[#25D366]/40 text-emerald-300 hover:text-black font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+            >
+              <MessageCircle size={15} />
+              <span>Enviar Presupuesto a Centralita ({CENTRALITA_EAR_OS})</span>
+            </a>
 
             <div className="flex items-center justify-center gap-4 text-center font-mono text-[10px] text-white/40">
               <span className="flex items-center gap-1"><ShieldCheck size={11} className="text-emerald-400" /> Sello SHA-256</span>

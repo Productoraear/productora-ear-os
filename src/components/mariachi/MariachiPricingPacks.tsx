@@ -14,6 +14,7 @@ import {
   MariachiFormatId,
 } from '@/lib/mariachi/mariachiDispatchCore';
 import { checkoutMariachiDeposit } from '@/app/actions/mariachiCheckoutActions';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 
 const PACK_BADGES: Record<MariachiFormatId, string> = {
   solista: 'Íntimo & Emotivo',
@@ -118,6 +119,12 @@ export default function MariachiPricingPacks() {
   };
 
   const handleWhatsAppQuote = (pack: MariachiFormat) => {
+    dispatchCallCenterIntake({
+      channel: 'whatsapp',
+      intent: `mariachi_pack_${pack.id}_wa`,
+      surface: 'inline',
+      origin: '/mariachis',
+    });
     const text = encodeURIComponent(
       `¡Hola! Deseo consultar disponibilidad para el pack:\n\n` +
       `• Pack: ${pack.name}\n` +
@@ -265,6 +272,14 @@ export default function MariachiPricingPacks() {
             href="https://wa.me/34693693048?text=Hola,%20soy%20director/m%C3%BAsico%20de%20mariachi%20y%20deseo%20informaci%C3%B3n%20sobre%20afiliaci%C3%B3n%20y%20producci%C3%B3n%20con%20Productora%20EAR"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              dispatchCallCenterIntake({
+                channel: 'whatsapp',
+                intent: 'mariachi_musician_affiliates_wa',
+                surface: 'inline',
+                origin: '/mariachis',
+              })
+            }
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-wider transition-all"
           >
             <MessageCircle size={14} />

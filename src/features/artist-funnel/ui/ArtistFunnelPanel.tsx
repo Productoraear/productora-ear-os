@@ -20,6 +20,7 @@ import {
     type ArtistFunnelStage,
     type CompromisoRuta,
 } from '../model/artistFunnel';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 
 interface ArtistFunnelPanelProps {
     source?: string;
@@ -320,6 +321,14 @@ export const ArtistFunnelPanel: React.FC<ArtistFunnelPanelProps> = ({ source = '
                                 href={whatsappLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() =>
+                                    dispatchCallCenterIntake({
+                                        channel: 'whatsapp',
+                                        intent: 'academia_artist_funnel_vip_wa',
+                                        surface: 'inline',
+                                        origin: source ? `/${source.replace(/^\/+/, '')}` : '/academia',
+                                    })
+                                }
                                 className="inline-flex items-center gap-2 px-8 py-4 bg-[#ecb613] text-black font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-white transition-all"
                             >
                                 <MessageCircle size={16} /> Abrir WhatsApp de cierre
@@ -344,6 +353,14 @@ export const ArtistFunnelPanel: React.FC<ArtistFunnelPanelProps> = ({ source = '
                                 href={whatsappLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() =>
+                                    dispatchCallCenterIntake({
+                                        channel: 'whatsapp',
+                                        intent: 'academia_artist_funnel_libre_wa',
+                                        surface: 'inline',
+                                        origin: source ? `/${source.replace(/^\/+/, '')}` : '/academia',
+                                    })
+                                }
                                 className="inline-flex items-center gap-2 px-8 py-4 border border-white/20 text-white font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-white/5 transition-all"
                             >
                                 <MessageCircle size={16} /> Abrir WhatsApp

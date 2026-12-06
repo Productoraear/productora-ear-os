@@ -1,9 +1,12 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import {
   Radio, Users, Wallet, Video, Check, MessageCircle,
   ShieldCheck, Globe2, BadgeCheck, TrendingUp, Filter
 } from 'lucide-react';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 
 /**
  * Centralita de mariachis + oferta de captación para grupos.
@@ -71,6 +74,14 @@ export default function MariachiCentralita() {
             href="https://wa.me/34693693048?text=Hola,%20necesito%20un%20mariachi.%20Ciudad,%20fecha%20y%20hora:%20"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              dispatchCallCenterIntake({
+                channel: 'whatsapp',
+                intent: 'mariachi_centralita_wa',
+                surface: 'inline',
+                origin: '/mariachis',
+              })
+            }
             className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all"
           >
             <MessageCircle size={14} /> Escribir a la centralita

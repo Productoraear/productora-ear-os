@@ -99,6 +99,7 @@ export default function FincasB2BPortal() {
   const [annualEventsCount, setAnnualEventsCount] = useState<number>(20);
   const [isGeneratingInvoice, setIsGeneratingInvoice] = useState<boolean>(false);
   const [generatedDraft, setGeneratedDraft] = useState<AutoInvoiceDraft | null>(null);
+  const [invoiceCifError, setInvoiceCifError] = useState<string | null>(null);
 
   // Estados del Onboarding Express
   const [onboardingData, setOnboardingData] = useState({
@@ -171,20 +172,30 @@ export default function FincasB2BPortal() {
   };
 
   const handleGenerateInvoicePreview = async () => {
+    const realCif = onboardingData.cif.trim().toUpperCase();
+    if (realCif.length < 8) {
+      setInvoiceCifError('Introduce el NIF/CIF fiscal real de la finca para generar la autofactura.');
+      return;
+    }
+    setInvoiceCifError(null);
     setIsGeneratingInvoice(true);
+    const safeEventId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? `EVT-2026-${crypto.randomUUID().slice(0, 8).toUpperCase()}`
+        : `EVT-2026-${Date.now().toString(36).toUpperCase()}`;
     try {
       const res = await fetch('/api/b2b/autofactura', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           razonSocial: selectedFinca ? selectedFinca.name + ' S.L.' : 'Finca Partner Homologada S.L.',
-          cif: 'B-' + Math.floor(10000000 + Math.random() * 89999999),
+          cif: realCif,
           iban: 'ES9121000418450200051332',
           direccionFiscal: selectedFinca ? selectedFinca.location : 'Madrid, España',
           tipoPartner: 'FINCA_HOMOLOGADA',
           eventos: [
             {
-              eventoId: `EVT-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+              eventoId: safeEventId,
               fechaEvento: new Date().toISOString().split('T')[0],
               clienteNombre: 'Boda S-Class Referenciada',
               formatoContratado: 'Boda S-Class Diamond 360',
@@ -967,6 +978,29 @@ export default function FincasB2BPortal() {
                     <strong className="text-[#00E5FF] text-sm">{annualEventsCount} eventos/año</strong>
                     <span>50 eventos</span>
                   </div>
+                </div>
+
+                <div>
+                  <label htmlFor="autofactura-cif" className="block text-xs font-mono uppercase text-white/50 mb-2">
+                    NIF / CIF Fiscal Real de la Finca:
+                  </label>
+                  <input
+                    id="autofactura-cif"
+                    type="text"
+                    required
+                    value={onboardingData.cif}
+                    onChange={(e) => {
+                      setOnboardingData((prev) => ({ ...prev, cif: e.target.value }));
+                      if (invoiceCifError) setInvoiceCifError(null);
+                    }}
+                    placeholder="Ej. B12345678"
+                    className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm font-mono text-white uppercase focus:border-[#ecb613] outline-none"
+                  />
+                  {invoiceCifError && (
+                    <p role="alert" className="mt-2 text-xs font-mono text-rose-400">
+                      {invoiceCifError}
+                    </p>
+                  )}
                 </div>
 
                 <div className="pt-4 border-t border-white/10 flex items-center justify-between">

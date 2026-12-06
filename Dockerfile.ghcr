@@ -1,0 +1,3 @@
+# Pull directo de la imagen precompilada por GitHub Actions (.github/workflows/deploy-ghcr.yml)
+# Cero compilación en el VPS de 1 vCPU / 4 GB RAM (Coolify solo descarga y arranca).
+FROM ghcr.io/productoraear/productora-ear-os:latest

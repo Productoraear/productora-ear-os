@@ -11,6 +11,7 @@ module.exports = {
     "./src/contexts/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/hooks/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/lib/**/*.{js,ts,jsx,tsx,mdx}",
+    "!./src/lib/__probe__/**",
   ],
   darkMode: "class", // Mandatorio para next-themes
   theme: {

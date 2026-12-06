@@ -1,4 +1,4 @@
 #!/bin/sh
 echo "TIER-1 PRE-COMMIT: Verificando Zona Cero y TypeScript..."
-npm run audit:ssot || exit 1
+node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts || exit 1
 node ./node_modules/typescript/bin/tsc --noEmit || exit 1

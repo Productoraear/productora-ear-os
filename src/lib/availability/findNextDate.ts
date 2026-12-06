@@ -75,9 +75,25 @@ export function parseExplicitDate(text: string, baseDate: Date = new Date()): Pa
     if (month !== undefined && day >= 1 && day <= 31) {
       let year = matchWords[3] ? Number(matchWords[3]) : baseDate.getFullYear();
       const candidate = new Date(year, month - 1, day, 12, 0, 0);
+      if (
+        candidate.getFullYear() !== year ||
+        candidate.getMonth() !== month - 1 ||
+        candidate.getDate() !== day
+      ) {
+        matchWords = regexWords.exec(lower);
+        continue;
+      }
       if (!matchWords[3] && candidate.getTime() < baseDate.getTime() - 86400000) {
         year += 1;
         candidate.setFullYear(year);
+        if (
+          candidate.getFullYear() !== year ||
+          candidate.getMonth() !== month - 1 ||
+          candidate.getDate() !== day
+        ) {
+          matchWords = regexWords.exec(lower);
+          continue;
+        }
       }
 
       const dateIso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -106,8 +122,15 @@ export function parseExplicitDate(text: string, baseDate: Date = new Date()): Pa
     const day = Number(matchNum[1]);
     const month = Number(matchNum[2]);
     if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-      let year = matchNum[3] ? (matchNum[3].length === 2 ? 2000 + Number(matchNum[3]) : Number(matchNum[3])) : baseDate.getFullYear();
+      const year = matchNum[3] ? (matchNum[3].length === 2 ? 2000 + Number(matchNum[3]) : Number(matchNum[3])) : baseDate.getFullYear();
       const candidate = new Date(year, month - 1, day, 12, 0, 0);
+      if (
+        candidate.getFullYear() !== year ||
+        candidate.getMonth() !== month - 1 ||
+        candidate.getDate() !== day
+      ) {
+        return null;
+      }
       const dateIso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       const rawFormatted = candidate.toLocaleDateString('es-ES', {
         weekday: 'long',
