@@ -45,7 +45,7 @@ export const revalidate = 300;
  */
 export default function Home(): React.JSX.Element {
   return (
-    <main className="relative w-full max-w-full overflow-x-clip bg-[#040407] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
+    <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#040407] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
       <HomeSevenAccesses />
     </main>
   );

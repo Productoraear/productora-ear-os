@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "TIER-1 PRE-PUSH: Ejecutando compuertas constitucionales..."
+npm run audit:ssot || exit 1
+node ./node_modules/typescript/bin/tsc --noEmit || exit 1
+npm run verify:pricing || exit 1
+npm run audit:cls-budget || exit 1

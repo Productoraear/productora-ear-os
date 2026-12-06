@@ -106,10 +106,67 @@ export interface AdminMasterTab {
 }
 
 /**
- * Pestañas maestras del cockpit. Orden = prioridad comercial real:
- * prospección → IA → CRM → B2G → tesorería → telemetría → control.
+ * Pestañas maestras del cockpit. Orden = prioridad operativa del CEO:
+ * 1) Cabina CEO (6 piezas clave al frente) -> Home -> Prospección -> IA -> CRM -> B2G -> Tesorería -> Telemetría.
  */
 export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
+  {
+    id: 'cabina-ceo',
+    title: '👑 Cabina CEO (6 Piezas)',
+    shortTitle: 'Cabina CEO',
+    icon: Crown,
+    badge: 'CORE 6',
+    subTabs: [
+      {
+        id: 'control-panel',
+        name: '🎛️ Control: Proveedores, Artistas y Roles',
+        href: '/admin/control',
+        icon: LayoutDashboard,
+        badge: 'ENTIDADES',
+        description: 'Gestión centralizada de artistas, proveedores, terapeutas, flota, afiliados y roles',
+      },
+      {
+        id: 'compiler',
+        name: '⚡ Compilador Híbrido & Oráculo',
+        href: '/admin/compiler',
+        icon: Zap,
+        badge: 'CLOUD + 24GB',
+        description: 'Compilador Híbrido (Cloud/Ollama), MetaCompilador FSM, Oráculo 8 roles, Cartuchos y Scripts',
+      },
+      {
+        id: 'sourcing',
+        name: '🔥 Sourcing & Leads',
+        href: '/admin/sourcing',
+        icon: Flame,
+        badge: TARIFA_BADGE,
+        description: 'Radar de centros senior, fincas y prospección activa a tarifa cerrada',
+      },
+      {
+        id: 'voice',
+        name: '🎙️ Estudio de Voz IA',
+        href: '/admin/voice-studio',
+        icon: Mic,
+        badge: 'VOZ IA',
+        description: 'Estudio de síntesis vocal y locuciones comerciales para servidor y GPU local',
+      },
+      {
+        id: 'call-center',
+        name: '📞 Call Center & Centralita',
+        href: '/admin/call-center',
+        icon: PhoneCall,
+        badge: CENTRALITA_EAR_OS,
+        description: 'Centralita del Mariachi, leads entrantes, deslizador 5%-90% y prospección outbound',
+      },
+      {
+        id: 'affiliates',
+        name: '🏰 Red Afiliados Fincas',
+        href: '/admin/afiliados',
+        icon: Share2,
+        badge: SPLIT_BADGE,
+        description: 'Fincas homologadas, comisiones del 10% y liquidación',
+      },
+    ],
+  },
   {
     id: 'home-experiencia',
     title: '🏠 Home & Experiencia',
@@ -152,14 +209,6 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         description: 'Portal privado de proveedores y fincas homologadas',
       },
       {
-        id: 'sourcing',
-        name: '🔥 Scala Leads & Sourcing',
-        href: '/admin/sourcing',
-        icon: Flame,
-        badge: TARIFA_BADGE,
-        description: 'Radar de centros senior y prospección VIMUME a tarifa cerrada',
-      },
-      {
         id: 'cult-directory',
         name: '📁 Directorio & IA',
         href: '/admin/directorio',
@@ -191,22 +240,6 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         icon: Swords,
         badge: 'BATALLAS',
         description: 'Torneo Elo de conversión de copy y diseño',
-      },
-      {
-        id: 'compiler',
-        name: '⚡ Compilador Maestro',
-        href: '/admin/compiler',
-        icon: Zap,
-        badge: 'INTENCIÓN',
-        description: 'Convierte tu orden en un grafo de ejecución con la Guía Maestra aplicada',
-      },
-      {
-        id: 'voice',
-        name: '🎙️ Estudio de Voz IA',
-        href: '/admin/voice-studio',
-        icon: Mic,
-        badge: 'GPU LOCAL',
-        description: 'Estudio de síntesis vocal y microfonía sobre Ollama 11434',
       },
       {
         id: 'video-factory',
@@ -242,28 +275,12 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
     badge: CENTRALITA_EAR_OS,
     subTabs: [
       {
-        id: 'call-center',
-        name: '📞 Call Center Outbound',
-        href: '/admin/call-center',
-        icon: PhoneCall,
-        badge: PROVIDERS_BADGE,
-        description: 'Despacho de llamadas y cola de prospección verificada',
-      },
-      {
         id: 'whatsapp',
         name: '💬 Centralita WhatsApp',
         href: '/admin/whatsapp',
         icon: MessageCircle,
         badge: 'DIRECTO',
         description: 'Recepción y cierre consultivo por WhatsApp en menos de 5 min',
-      },
-      {
-        id: 'affiliates',
-        name: '🏰 Red Afiliados Fincas',
-        href: '/admin/afiliados',
-        icon: Share2,
-        badge: SPLIT_BADGE,
-        description: 'Fincas homologadas, comisiones del 10% y liquidación',
       },
       {
         id: 'providers',
@@ -413,23 +430,6 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         badge: 'ROSTER',
         // Badge semántico a propósito: el número real lo lee la página de disco.
         description: 'Roster real de agentes backup desde .agents/skills (0 cifras inventadas)',
-      },
-    ],
-  },
-  {
-    id: 'control',
-    title: 'Ctrl Soberano',
-    shortTitle: 'Control',
-    icon: Sliders,
-    badge: 'SEGMENTADO',
-    subTabs: [
-      {
-        id: 'control-panel',
-        name: 'Panel Segmentado',
-        href: '/admin/control',
-        icon: LayoutDashboard,
-        badge: 'ENTIDADES',
-        description: 'Artistas, proveedores, terapeutas, flota, afiliados y tesorería',
       },
       {
         id: 'war-room',

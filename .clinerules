@@ -236,3 +236,5 @@ CONST-5. Fusible `acoustic_violation` (> 75 dB SPL) y `payment_gateway_down` (`s
 # ════════════════════════════════════════════════════════════════════════════════
 # FIN OMEGA://DOCTRINE/V13_DIAMANTE_SIGMA · v13.0 · 2026-12-02
 # ════════════════════════════════════════════════════════════════════════════════
+
+> **CONSTITUCION SUPREMA TIER-1:** Ver `docs/CONSTITUCION_SUPREMA_TIER1.md` (inmutable). Zona Cero: `src/lib/constants/ear-os-ssot.ts` validada via `npm run audit:ssot`. Stack exclusivo: `npm` (prohibido `npx`/`pnpm`/`yarn`).

@@ -77,8 +77,8 @@ function jsonResponse(payload: unknown, status = 200): NextResponse {
 }
 
 function resolveEngine(value: CompileIntentBody['engine']): CompileEngine {
-  if (value === 'CLOUD' || value === 'CLOUD_EDGE') return 'CLOUD';
-  return 'OLLAMA';
+  if (value === 'OLLAMA' || value === 'LOCAL_OLLAMA') return 'OLLAMA';
+  return 'CLOUD';
 }
 
 function resolveMode(value: CompileIntentBody['mode']): CompileMode | 'SURGICAL' | 'ARCHIVAL_SWEEP' {

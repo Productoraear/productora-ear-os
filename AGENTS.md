@@ -99,3 +99,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+> **CONSTITUCION SUPREMA TIER-1:** Ver `docs/CONSTITUCION_SUPREMA_TIER1.md` (inmutable). Zona Cero: `src/lib/constants/ear-os-ssot.ts` validada via `npm run audit:ssot`. Stack exclusivo: `npm` (prohibido `npx`/`pnpm`/`yarn`).

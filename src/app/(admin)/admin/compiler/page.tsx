@@ -24,6 +24,7 @@ import {
 import { MetaCompilerCommandCenter } from '@/components/admin/MetaCompilerCommandCenter';
 import { MetaCompilerFsmPanel } from '@/components/admin/MetaCompilerFsmPanel';
 import { CeoSkillsRack } from '@/components/admin/CeoSkillsRack';
+import { OmegaHybridCompilerPanel } from '@/components/admin/OmegaHybridCompilerPanel';
 import {
   ORACLE_PERSONA_CATALOG,
   refineQueryWithOracle,
@@ -55,7 +56,7 @@ import { HOME_ACT_PORTAL_ROUTES } from '@/lib/home-acts/home-acts-contract';
  * ══════════════════════════════════════════════════════════════════════════
  */
 
-type CompilerTabId = 'metacompiler' | 'oracle' | 'cartuchos' | 'scripts' | 'rutas';
+type CompilerTabId = 'hybrid' | 'metacompiler' | 'oracle' | 'cartuchos' | 'scripts' | 'rutas';
 
 interface CompilerTab {
   readonly id: CompilerTabId;
@@ -65,6 +66,7 @@ interface CompilerTab {
 }
 
 const COMPILER_TABS: readonly CompilerTab[] = Object.freeze([
+  { id: 'hybrid', label: 'Compilador Híbrido', hint: 'Cloud / Ollama 24GB · Quirúrgico / Omega', icon: Sparkles },
   { id: 'metacompiler', label: 'MetaCompilador FSM', hint: 'Conectores · puertas · Zod', icon: Cpu },
   { id: 'oracle', label: 'Oráculo Multirrol', hint: '8 roles + /api/oracle/chat', icon: Bot },
   { id: 'cartuchos', label: 'Cartuchos 0 Tokens', hint: '.xlsx · .pdf · dossier', icon: Gift },
@@ -73,7 +75,7 @@ const COMPILER_TABS: readonly CompilerTab[] = Object.freeze([
 ]);
 
 export default function CompilerPage(): React.JSX.Element {
-  const [activeTab, setActiveTab] = useState<CompilerTabId>('metacompiler');
+  const [activeTab, setActiveTab] = useState<CompilerTabId>('hybrid');
 
   return (
     <div className="min-h-screen space-y-5 bg-[#030305] p-4 font-sans text-zinc-100 sm:p-6">
@@ -122,11 +124,10 @@ export default function CompilerPage(): React.JSX.Element {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               aria-pressed={isActive}
-              className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-left transition-all ${
-                isActive
-                  ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-white shadow-[0_0_18px_rgba(236,182,19,0.22)]'
-                  : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5 hover:text-white'
-              }`}
+              className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-left transition-all ${isActive
+                ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-white shadow-[0_0_18px_rgba(236,182,19,0.22)]'
+                : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5 hover:text-white'
+                }`}
             >
               <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#ecb613]' : 'text-zinc-500'}`} />
               <span className="flex flex-col">
@@ -140,6 +141,7 @@ export default function CompilerPage(): React.JSX.Element {
 
       {/* ── Contenido por pestaña ─────────────────────────────────────────── */}
       <section className="space-y-5">
+        {activeTab === 'hybrid' && <OmegaHybridCompilerPanel />}
         {activeTab === 'metacompiler' && (
           <div className="space-y-5">
             <MetaCompilerCommandCenter />
@@ -237,11 +239,10 @@ function OracleMultiroleTab(): React.JSX.Element {
                 type="button"
                 onClick={() => setPersona(descriptor.id)}
                 aria-pressed={isActive}
-                className={`rounded-xl border px-2.5 py-2 text-left transition-all ${
-                  isActive
-                    ? 'border-cyan-500/50 bg-cyan-500/15 text-white'
-                    : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5 hover:text-white'
-                }`}
+                className={`rounded-xl border px-2.5 py-2 text-left transition-all ${isActive
+                  ? 'border-cyan-500/50 bg-cyan-500/15 text-white'
+                  : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5 hover:text-white'
+                  }`}
               >
                 <span className="block font-mono text-[11px] font-bold uppercase">{descriptor.label}</span>
                 <span className="mt-0.5 block text-[10px] leading-tight text-zinc-500">{descriptor.purpose}</span>
