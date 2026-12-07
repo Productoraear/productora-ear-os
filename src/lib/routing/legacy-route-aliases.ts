@@ -34,6 +34,10 @@ export const LEGACY_ROUTE_ALIASES: Readonly<Record<string, string>> = Object.fre
   // — Slug legacy del caserío en Derio → ruta canónica definitiva —
   '/otzarreta': '/ezkertza-berria',
   '/restaurante-otzarreta': '/ezkertza-berria',
+  '/alianza-otzarreta': '/ezkertza-berria',
+  '/propuesta-otzarreta': '/ezkertza-berria',
+  '/calendario/catering/restaurante-otzarreta': '/ezkertza-berria',
+  '/bodas/guipuzcoa/restaurante-otzarreta': '/ezkertza-berria',
 
   // — Checkout legado → embudo de reserva canonico (la query se preserva) —
   '/checkout/presupuesto': '/reservar',

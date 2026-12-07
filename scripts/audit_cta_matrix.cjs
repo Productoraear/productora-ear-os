@@ -145,7 +145,7 @@ check(
 );
 check(
   'Ezkertza Berria utiliza resolveProviderCalendarHref para bloqueo de fecha',
-  otzarretaContent.includes('resolveProviderCalendarHref(OTZARRETA_CTA_SOURCE'),
+  otzarretaContent.includes('resolveProviderCalendarHref(EZKERTZA_CTA_SOURCE'),
   'Ezkertza Berria no usa el motor canónico de calendario'
 );
 
@@ -187,7 +187,7 @@ const asinStandardContent = fs.readFileSync(asinStandardPath, 'utf8');
 check(
   'asin-standard.ts declara formato EAR-ASIN e identidades 1P ancla',
   asinStandardContent.includes('EAR-ASIN-ART-E78903') &&
-  asinStandardContent.includes('EAR-ASIN-FNC-OTZARRETA') &&
+  asinStandardContent.includes('EAR-ASIN-FNC-EZKERTZA-BERRIA') &&
   asinStandardContent.includes('EAR-ASIN-TEC-LUCES2026'),
   'Faltan identidades ancla 1P en asin-standard.ts'
 );

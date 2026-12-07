@@ -9,18 +9,18 @@ import {
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { resolveEntityAsin } from '@/lib/entities/asin';
 import {
-  OTZARRETA_ENTITY,
-  OTZARRETA_SEATING_PRESET,
-  OTZARRETA_WEDDING_MENUS_CLAIM,
-  OTZARRETA_PHOTOS,
-} from '@/lib/constants/otzarreta-entity';
+  EZKERTZA_BERRIA_ENTITY,
+  EZKERTZA_BERRIA_SEATING_PRESET,
+  EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM,
+  EZKERTZA_BERRIA_PHOTOS,
+} from '@/lib/constants/ezkertza-berria-entity';
 import {
   buildDemandWhatsappUrl,
   sanitizeSchemaContact,
   supplierLineMask,
 } from '@/lib/providers/sovereign-lead-gate';
-import BentoMenuSection from '@/components/otzarreta/BentoMenuSection';
-import { EzkertzaCtaTelemetryLink } from '@/components/otzarreta/EzkertzaCtaTelemetryLink';
+import BentoMenuSection from '@/components/ezkertza-berria/BentoMenuSection';
+import { EzkertzaCtaTelemetryLink } from '@/components/ezkertza-berria/EzkertzaCtaTelemetryLink';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import { HorizonXGlow } from '@/components/harvested';
 import {
@@ -38,7 +38,7 @@ import {
  * Sujeto canónico de los CTAs de Restaurante Ezkertza Berria en Derio (Bizkaia).
  * Calendario soberano: `/calendario/catering/restaurante-ezkertza-berria`.
  */
-const OTZARRETA_CTA_SOURCE = {
+const EZKERTZA_CTA_SOURCE = {
   slug: 'restaurante-ezkertza-berria',
   category: 'catering',
 } as const;
@@ -48,7 +48,7 @@ const EZKERTZA_ASIN = resolveEntityAsin('finca', 'restaurante-ezkertza-berria');
 export const metadata: Metadata = {
   title: 'Restaurante Ezkertza Berria · Bodas, Asador y Banquetes | EAR OS',
   description:
-    `Banquetes nupciales exclusivos para hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales en caserío tradicional en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas. ${OTZARRETA_WEDDING_MENUS_CLAIM}.`,
+    `Banquetes nupciales exclusivos para hasta ${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales en caserío tradicional en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas. ${EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM}.`,
   alternates: {
     canonical: 'https://productoraear.com/ezkertza-berria',
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Restaurante Ezkertza Berria | Bodas, Asador & Banquetes de Gala en Derio',
     description:
-      `Caserío vasco en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con capacidad para ${OTZARRETA_SEATING_PRESET.totalPax} comensales, parking privado de más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas, jardines y alta parrilla al carbón. ${OTZARRETA_WEDDING_MENUS_CLAIM}.`,
+      `Caserío vasco en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con capacidad para ${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales, parking privado de más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas, jardines y alta parrilla al carbón. ${EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM}.`,
     url: 'https://productoraear.com/ezkertza-berria',
     siteName: 'Productora EAR',
     locale: 'es_ES',
@@ -135,13 +135,13 @@ export default async function EzkertzaBerriaFlagshipPage({
           latitude: 43.2928,
           longitude: -2.8833,
         },
-        maximumAttendeeCapacity: OTZARRETA_SEATING_PRESET.totalPax,
+        maximumAttendeeCapacity: EZKERTZA_BERRIA_SEATING_PRESET.totalPax,
         smokingAllowed: false,
         amenityFeature: [
           { '@type': 'LocationFeatureSpecification', name: 'Jardines para Ceremonia Civil con Carpa', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Parrilla al Carbón de Encina', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Salones Climatizados e Insonorizados', value: true },
-          { '@type': 'LocationFeatureSpecification', name: `Parking Privado Gratuito más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} Plazas`, value: true },
+          { '@type': 'LocationFeatureSpecification', name: `Parking Privado Gratuito más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} Plazas`, value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Parque Infantil con Columpios Homologados', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Accesibilidad Total PMR con Ascensor', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Sonorización Bose F1 Homologada (Ley 37/2003)', value: true },
@@ -161,9 +161,9 @@ export default async function EzkertzaBerriaFlagshipPage({
     asin: EZKERTZA_ASIN,
   });
 
-  const calendarBlockHref = resolveProviderCalendarHref(OTZARRETA_CTA_SOURCE, { intent: 'bloquear' });
-  const calendarVisitHref = resolveProviderCalendarHref(OTZARRETA_CTA_SOURCE, { intent: 'ver' });
-  const contractHref = resolveProviderContractHref(OTZARRETA_CTA_SOURCE);
+  const calendarBlockHref = resolveProviderCalendarHref(EZKERTZA_CTA_SOURCE, { intent: 'bloquear' });
+  const calendarVisitHref = resolveProviderCalendarHref(EZKERTZA_CTA_SOURCE, { intent: 'ver' });
+  const contractHref = resolveProviderContractHref(EZKERTZA_CTA_SOURCE);
 
   return (
     <main
@@ -189,7 +189,7 @@ export default async function EzkertzaBerriaFlagshipPage({
       <section className="relative mx-auto mt-2 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-panel border border-white/[0.08] bg-[#0A0A0E] shadow-elevation-3">
           <img
-            src={OTZARRETA_PHOTOS.hero}
+            src={EZKERTZA_BERRIA_PHOTOS.hero}
             alt="Fachada y jardines del caserío Restaurante Ezkertza Berria en Derio (Bizkaia)"
             className="h-[clamp(380px,58svh,600px)] w-full object-cover"
             fetchPriority="high"
@@ -222,16 +222,16 @@ export default async function EzkertzaBerriaFlagshipPage({
               </h1>
 
               <p className="max-w-[60ch] text-sm leading-relaxed text-[#D6D2C7] sm:text-base">
-                Parrilla de carbón de encina y sarmiento, {OTZARRETA_SEATING_PRESET.interiorSalon.label.toLowerCase()} para{' '}
-                {OTZARRETA_SEATING_PRESET.interiorSalon.standardRange} y hasta {OTZARRETA_SEATING_PRESET.totalPax}{' '}
-                comensales en {OTZARRETA_SEATING_PRESET.exteriorGarden.label.toLowerCase()}, bajo la dirección de Eduardo Martínez.
+                Parrilla de carbón de encina y sarmiento, {EZKERTZA_BERRIA_SEATING_PRESET.interiorSalon.label.toLowerCase()} para{' '}
+                {EZKERTZA_BERRIA_SEATING_PRESET.interiorSalon.standardRange} y hasta {EZKERTZA_BERRIA_SEATING_PRESET.totalPax}{' '}
+                comensales en {EZKERTZA_BERRIA_SEATING_PRESET.exteriorGarden.label.toLowerCase()}, bajo la dirección de Eduardo Martínez.
               </p>
 
               <ul className="flex flex-wrap gap-2">
                 {[
                   'Parrilla de carbón y sarmiento',
                   'Jardín y salón acristalado',
-                  `Párking privado más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas`,
+                  `Párking privado más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas`,
                 ].map((pill) => (
                   <li key={pill} className="hallmark-badge max-w-full text-left">
                     {pill}
@@ -266,9 +266,9 @@ export default async function EzkertzaBerriaFlagshipPage({
         {/* Datos de la casa */}
         <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border-y border-white/[0.08] py-5 min-[400px]:grid-cols-2 sm:grid-cols-4">
           {[
-            { term: 'Aforo', detail: `${OTZARRETA_SEATING_PRESET.totalPax} comensales máx.` },
-            { term: 'Párking', detail: `más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas cerradas` },
-            { term: 'Menús', detail: OTZARRETA_WEDDING_MENUS_CLAIM },
+            { term: 'Aforo', detail: `${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales máx.` },
+            { term: 'Párking', detail: `más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas cerradas` },
+            { term: 'Menús', detail: EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM },
             { term: 'Conserjería', detail: CENTRALITA_EAR_OS },
           ].map((fact) => (
             <div key={fact.term} className="min-w-0">
@@ -279,7 +279,7 @@ export default async function EzkertzaBerriaFlagshipPage({
         </dl>
 
         <p className="mt-3 max-w-[75ch] text-xs leading-relaxed text-[#8E8A80]">
-          Línea directa de la casa {supplierLineMask(OTZARRETA_ENTITY.primaryPhone)} (verificada): se
+          Línea directa de la casa {supplierLineMask(EZKERTZA_BERRIA_ENTITY.primaryPhone)} (verificada): se
           facilita al confirmar la visita técnica.
         </p>
       </section>

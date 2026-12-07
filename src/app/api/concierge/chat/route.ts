@@ -112,10 +112,20 @@ async function dispatchTelegramHITLNotification(lead: {
 /**
  * Evalúa si la conversación alcanza el umbral del 90% de cualificación autónoma (HITL Trigger).
  */
+interface QualificationDetails {
+  summary: string;
+  menu?: string;
+  date?: string;
+  pax?: number | string;
+  venue: string;
+  source: string;
+  intent: string;
+}
+
 function evaluateQualificationThreshold(
   currentMessage: string,
   history: Array<{ role: 'user' | 'assistant'; content: string }> = []
-): { isQualified: boolean; details?: any } {
+): { isQualified: boolean; details?: QualificationDetails } {
   const fullText = [
     ...history.map((h) => h.content),
     currentMessage,
@@ -130,7 +140,7 @@ function evaluateQualificationThreshold(
     return {
       isQualified: true,
       details: {
-        venue: 'Ezkertza Berria & Otzarreta (Derio)',
+        venue: 'Restaurante Ezkertza Berria (Derio)',
         date: '24 de junio de 2027',
         pax: 'Estimado > 50 pax',
         menu: 'Menú Asador al Sarmiento / Ezkertza (155,00 € + IVA)',

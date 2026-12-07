@@ -28,12 +28,33 @@ export interface MultiVaultKnowledgeContext {
   vimumeSnippet: string;
 }
 
+interface B2GOpportunityRecord {
+  title?: string;
+  entity?: string;
+  budget?: string | number;
+  cpv?: string;
+}
+
+interface MariachiCatalogRecord {
+  name?: string;
+  priceTag?: string;
+  provinces: string[];
+  features?: string[];
+}
+
+interface ArsenalCatalogRecord {
+  name?: string;
+  category?: string;
+  description?: string;
+  priceDisplay?: string;
+  price?: string | number;
+}
+
 // Caches en memoria para no penalizar latencia en peticiones recurrentes
 let cachedProviders: readonly EdgeProviderRecord[] | null = null;
-let cachedB2G: any[] | null = null;
-let cachedMariachis: any[] | null = null;
-let cachedLuces: any[] | null = null;
-let cachedVimumeSummary: string | null = null;
+let cachedB2G: B2GOpportunityRecord[] | null = null;
+let cachedMariachis: MariachiCatalogRecord[] | null = null;
+let cachedLuces: ArsenalCatalogRecord[] | null = null;
 
 function safeReadJson<T>(relativePath: string): T | null {
   try {
@@ -98,7 +119,7 @@ export function queryB2GOpportunities(query: string): string {
   }
 
   if (!cachedB2G) {
-    cachedB2G = safeReadJson<any[]>('src/data/b2g_opportunities_database.json') || [];
+    cachedB2G = safeReadJson<B2GOpportunityRecord[]>('src/data/b2g_opportunities_database.json') || [];
   }
 
   if (cachedB2G.length === 0) return '';
@@ -119,7 +140,7 @@ export function queryMariachisCatalog(query: string): string {
   }
 
   if (!cachedMariachis) {
-    cachedMariachis = safeReadJson<any[]>('src/data/mariachis_catalog_clean.json') || [];
+    cachedMariachis = safeReadJson<MariachiCatalogRecord[]>('src/data/mariachis_catalog_clean.json') || [];
   }
 
   return cachedMariachis
@@ -145,7 +166,7 @@ export function queryArsenalCatalog(query: string): string {
   }
 
   if (!cachedLuces) {
-    const raw = safeReadJson<any>('src/data/luces_navidad_2026_ear.json');
+    const raw = safeReadJson<ArsenalCatalogRecord[] | Record<string, ArsenalCatalogRecord>>('src/data/luces_navidad_2026_ear.json');
     if (raw && Array.isArray(raw)) {
       cachedLuces = raw;
     } else if (raw && typeof raw === 'object') {

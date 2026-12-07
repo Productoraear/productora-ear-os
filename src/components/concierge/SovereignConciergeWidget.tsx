@@ -91,16 +91,6 @@ function isOtzarretaSurfaceRoute(pathname: string): boolean {
   return OTZARRETA_SURFACE_PATTERN.test(pathname);
 }
 
-/**
- * Ficha insignia `/ezkertza-berria` (y legacy `/otzarreta` con sus subrutas). En esa ruta toda la conversión
- * se delega en el CTA flotante de WhatsApp directo a la Centralita
- * (`FloatingWhatsAppCta`): aquí se desactiva el modal web del Concierge para
- * evitar la superposición de disparadores flotantes y no desviar tráfico de la
- * centralita. A diferencia de `OTZARRETA_SURFACE_PATTERN`, NO incluye la agenda
- * `/calendario/...`, donde el Concierge sí opera.
- */
-const OTZARRETA_FLAGSHIP_PATTERN = /^\/(?:ezkertza-berria|otzarreta)(?:\/|$)/i;
-
 interface DomEntityContext {
   readonly asin: string | null;
   readonly entityName: string | null;

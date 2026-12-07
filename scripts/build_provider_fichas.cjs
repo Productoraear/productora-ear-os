@@ -496,7 +496,7 @@ function resolveEarAsinForFicha(category, vendorId, slug, key) {
 
   const cleanSlug = String(slug || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
   if (cleanSlug.includes('E78903') || cleanSlug.includes('EDWIN')) return 'EAR-ASIN-ART-E78903';
-  if (cleanSlug.includes('OTZARRETA')) return 'EAR-ASIN-FNC-OTZARRETA';
+  if (cleanSlug.includes('OTZARRETA') || cleanSlug.includes('EZKERTZA')) return 'EAR-ASIN-FNC-EZKERTZA-BERRIA';
   if (cleanSlug.includes('LUCES') || cleanSlug.includes('NAVIDAD')) return 'EAR-ASIN-TEC-LUCES2026';
 
   let rawId = String(vendorId || key || slug || 'UNKNOWN')

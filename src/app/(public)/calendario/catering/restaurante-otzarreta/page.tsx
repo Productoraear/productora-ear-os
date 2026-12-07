@@ -1,13 +1,5 @@
-'use client';
+import { permanentRedirect } from 'next/navigation';
 
-import EntityCalendarBoard from '@/components/calendar/EntityCalendarBoard';
-
-export default function OtzarretaCalendarPage() {
-  return (
-    <EntityCalendarBoard
-      kind="catering"
-      slug="restaurante-otzarreta"
-      canMutate={false}
-    />
-  );
+export default function RestauranteOtzarretaCalendarRedirectPage(): never {
+  permanentRedirect('/ezkertza-berria');
 }

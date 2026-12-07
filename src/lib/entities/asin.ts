@@ -104,7 +104,7 @@ export function resolveEntityAsin(
       anchorProbe === 'v-32714' ||
       anchorProbe === '32714')
   ) {
-    return ANCHOR_1P_ASINS.OTZARRETA;
+    return ANCHOR_1P_ASINS.EZKERTZA_BERRIA;
   }
 
   const prefix = KIND_PREFIX[kind];

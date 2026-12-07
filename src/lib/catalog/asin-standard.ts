@@ -10,7 +10,7 @@
  * EAR-ASIN-[CATEGORIA]-[IDENTIFICADOR_CANONICO]
  * Ejemplos:
  *   - Edwin Agudelo (1P Anchor Artista): EAR-ASIN-ART-E78903
- *   - Restaurante Otzarreta (1P Anchor Finca): EAR-ASIN-FNC-OTZARRETA
+ *   - Restaurante Ezkertza Berria (1P Anchor Finca): EAR-ASIN-FNC-EZKERTZA-BERRIA
  *   - Catálogo Iluminación 2026 (1P Anchor Técnica): EAR-ASIN-TEC-LUCES2026
  *   - Proveedores 3P Bodas.net: EAR-ASIN-[CAT]-[HASH_DETERMINISTA]
  * ════════════════════════════════════════════════════════════════════════════
@@ -33,7 +33,8 @@ export type EarAsin = z.infer<typeof EarAsinSchema>;
  */
 export const ANCHOR_1P_ASINS = Object.freeze({
   EDWIN_AGUDELO: 'EAR-ASIN-ART-E78903',
-  OTZARRETA: 'EAR-ASIN-FNC-OTZARRETA',
+  EZKERTZA_BERRIA: 'EAR-ASIN-FNC-EZKERTZA-BERRIA',
+  OTZARRETA: 'EAR-ASIN-FNC-EZKERTZA-BERRIA',
   LUCES_NAVIDAD_2026: 'EAR-ASIN-TEC-LUCES2026',
   AYUNTAMIENTO_B2G: 'EAR-ASIN-B2G-LCSP118',
 } as const);
