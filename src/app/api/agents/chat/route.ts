@@ -40,8 +40,6 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   LOGISTICA_KM_HOTEL,
-  LIMITE_SPL_DB,
-  SPLIT_SOBERANO,
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { buildGroundingNeed, groundWithWebSearch } from '@/lib/agents/webGrounding';
@@ -77,6 +75,7 @@ interface ChatRequestBody {
   agent?: AgentId;
   history?: Array<{ role: 'user' | 'assistant'; content: string }>;
   pathname?: string;
+  origin?: string;
   activeEntity?: {
     name?: string;
     type?: string;
@@ -112,7 +111,13 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     const rawBody: unknown = await req.json();
     const body: ChatRequestBody = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as ChatRequestBody;
-    const { agent, pathname, activeEntity } = body;
+    const { agent, activeEntity } = body;
+    const pathname: string | undefined =
+      typeof body.pathname === 'string' && body.pathname.trim().length > 0
+        ? body.pathname.trim()
+        : typeof body.origin === 'string' && body.origin.trim().length > 0
+          ? body.origin.trim()
+          : undefined;
 
     // Validación y saneado de la entrada (dato no confiable).
     const inputCheck = sanitizeUserInput(body.message);
@@ -158,9 +163,6 @@ export async function POST(req: Request): Promise<NextResponse> {
     // 🧠 MEMORIA MULTI-TURNO (erradica la amnesia entre turnos) + LEAD SESSION KV.
     // El historial llega del cliente y es DATO NO CONFIABLE: se sanea antes de usarlo.
     const history: ConversationTurn[] = sanitizeHistory(body.history);
-    const memorySlots: ConsultationSlots = collectSlots(history, message);
-    const consultation: ConsultationSnapshot = resolveConsultationState(memorySlots, history, message);
-
     const leadSessionKey: string =
       typeof body.sessionId === 'string' && body.sessionId.trim().length > 0
         ? body.sessionId.trim().slice(0, 80)
@@ -169,6 +171,15 @@ export async function POST(req: Request): Promise<NextResponse> {
           : `web-${createHash('sha256').update(clientIp).digest('hex').slice(0, 16)}`;
     const sessionBefore = getOrCreateLeadSession(leadSessionKey);
     const { updatedSession: leadSession } = extractParamsFromText(message, sessionBefore);
+
+    const baseSlots: ConsultationSlots = collectSlots(history, message);
+    const memorySlots: ConsultationSlots = {
+      ...baseSlots,
+      pax: baseSlots.pax ?? leadSession.pax ?? null,
+      city: baseSlots.city ?? leadSession.location ?? null,
+      dateLabel: baseSlots.dateLabel ?? leadSession.eventDate ?? null,
+    };
+    const consultation: ConsultationSnapshot = resolveConsultationState(memorySlots, history, message);
 
     // 🔌 HERRAMIENTAS DETERMINISTAS (patrón Supervisor).
     // El planificador propone qué motores consultar; el MOTOR devuelve la cifra
@@ -590,36 +601,31 @@ export async function POST(req: Request): Promise<NextResponse> {
     if (!aiReply) {
       const fincaLabel: string = activeFincaName.length > 0 ? activeFincaName : 'el recinto';
       if (pageContext.kind === 'venue') {
-        // Respuesta determinista con la ficha verificada: funciona incluso sin LLM
-        // y erradica el "no tengo datos de ese recinto".
-        const highlights: string = pageContext.facts.slice(0, 4).join('\n\n');
+        const highlights: string = pageContext.facts.slice(0, 5).join('\n\n');
         const pending: string = pageContext.missing.slice(0, 3).join(', ');
+        const sessionIntro: string =
+          memorySlots.pax !== null || memorySlots.dateLabel !== null
+            ? `Para vuestra celebración${memorySlots.pax !== null ? ` de **${memorySlots.pax} personas**` : ''}${memorySlots.dateLabel !== null ? ` (${memorySlots.dateLabel})` : ''} en **${pageContext.name}**:\n\n`
+            : `Información oficial de **${pageContext.name}**:\n\n`;
         aiReply =
-          `Ficha verificada de **${pageContext.name}**:\n\n${highlights}\n\n` +
-          `Lo que la casa cierra a medida (${pending}) lo confirmamos en visita técnica y degustación con la dirección a través de la Conserjería EAR OS (${CENTRALITA_EAR_OS}). ` +
-          (explicitDate ? `Para el **${explicitDate.formattedSpanish}** verificamos disponibilidad real antes de bloquear la fecha con el depósito de **${DEPOSITO_STRIPE_EUR} €** (100% deducible). ` : '') +
-          `¿Quieres que agendemos la visita técnica o te preparemos la propuesta para tu número de comensales?\n\n` +
+          `${sessionIntro}${highlights}\n\n` +
+          `Los detalles a medida (${pending}) se confirman en visita privada y prueba de menú a través de nuestra Conserjería (${CENTRALITA_EAR_OS}). ` +
+          (explicitDate ? `Para el **${explicitDate.formattedSpanish}** validamos la disponibilidad real y podéis reservar la fecha en exclusiva con una señal de **${DEPOSITO_STRIPE_EUR} €** 100% deducible. ` : '') +
+          `¿Quieres que agendemos la visita o te confirmemos disponibilidad para esa fecha?\n\n` +
           `[🔒 Solicitar presupuesto para ${pageContext.name} ➔](${actionBookingUrl})\n\n` +
           `[💬 Coordinar visita y reserva por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${actionWaUrl})`;
       } else if (pageContext.kind === 'provider') {
-        // GROUNDING EXTREMO SIN LLM: la ficha real basta para vender con verdad.
-        // Cero invención (sólo hechos de `public/data/fichas/*.json`) y CERO sesgo
-        // del roster: ni tarifa de solista ni serenata en la ficha de un tercero.
         const highlights: string = pageContext.facts.slice(0, 3).join('\n\n');
         const pending: string = pageContext.missing.slice(0, 2).join(', ');
         const categoryLabel: string =
           pageContext.category !== null && pageContext.category.length > 0
             ? pageContext.category
             : 'servicios para eventos';
-        const splitLabel: string =
-          `${Math.round(SPLIT_SOBERANO.artista * 100)}% ejecutante / ` +
-          `${Math.round(SPLIT_SOBERANO.earOs * 100)}% infraestructura EAR OS / ` +
-          `${Math.round(SPLIT_SOBERANO.vimume * 100)}% VIMUME (obra social)`;
         aiReply =
-          `Ficha verificada de **${pageContext.name}**${pageContext.municipality !== null ? ` (${pageContext.municipality})` : ''} — **${categoryLabel}**:\n\n${highlights}\n\n` +
+          `Información oficial de **${pageContext.name}**${pageContext.municipality !== null ? ` (${pageContext.municipality})` : ''} — **${categoryLabel}**:\n\n${highlights}\n\n` +
           `El presupuesto se calcula con la tarifa publicada en su ficha: aquí lo que contratas es ${categoryLabel}. ` +
-          `Lo que su ficha no certifica (${pending}) lo cierra la Conserjería EAR OS directamente con el proveedor. ` +
-          `El bloqueo de la fecha se formaliza con el depósito de **${DEPOSITO_STRIPE_EUR} €** (100% deducible del total) y reparto **${splitLabel}**.\n\n` +
+          `Los detalles específicos (${pending}) se cierran directamente con el proveedor a través de nuestra Conserjería (${CENTRALITA_EAR_OS}). ` +
+          `La reserva se formaliza con una señal de **${DEPOSITO_STRIPE_EUR} €** (100% deducible del total).\n\n` +
           `[🔒 Solicitar presupuesto para ${pageContext.name} ➔](${actionBookingUrl})\n\n` +
           `[💬 Conserjería EAR OS (${CENTRALITA_EAR_OS}) ➔](${actionWaUrl})`;
       } else if (isFincaContext && explicitDate) {
@@ -643,8 +649,8 @@ export async function POST(req: Request): Promise<NextResponse> {
           `• Tarifa base solista: **${cleanBase} €**\n` +
           `• Desplazamiento (${distanceKm} km desde Hub Méntrida): **${cleanLogistica} €**\n` +
           (calculatedQuote.hotel > 0 ? `• Suplemento hotel/nocturnidad: **${cleanHotel} €** (por finalizar de madrugada o superar ${LOGISTICA_KM_HOTEL} km).\n\n` : '\n') +
-          (calculatedSplit && (lower.includes('split') || lower.includes('reparto') || lower.includes('donacion') || lower.includes('donación'))
-            ? `• Split Soberano 80/10/10: Artista **${calculatedSplit.artista.toFixed(2)} €** · EAR OS **${calculatedSplit.earOs.toFixed(2)} €** · VIMUME (obra social) **${calculatedSplit.vimume.toFixed(2)} €**\n\n`
+          (calculatedSplit && (lower.includes('reparto') || lower.includes('donacion') || lower.includes('donación') || lower.includes('obra social'))
+            ? `• Destino transparente del presupuesto: Artista **${calculatedSplit.artista.toFixed(2)} €** · Producción y plataforma **${calculatedSplit.earOs.toFixed(2)} €** · Obra social musical **${calculatedSplit.vimume.toFixed(2)} €**\n\n`
             : '') +
           (nextDate ? `La fecha libre más próxima en el calendario es el **${nextDate.formattedSpanish}** a las **${endHour}:00**.\n\n` : '') +
           `Puedes bloquear la fecha ahora mismo con el depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total):\n\n` +
@@ -655,7 +661,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           ? `**${activeFincaName}**`
           : 'nuestra red de recintos homologados';
         aiReply = `Estás consultando información sobre ${subject}.\n\n` +
-          `El aforo, las condiciones de alquiler y los horarios los confirma la dirección del recinto; en la visita técnica validamos además la acometida trifásica y el rider acústico. ¿Para qué fecha y número de invitados quieres que lo consulte?\n\n` +
+          `El aforo, las condiciones y los horarios los confirma la dirección del recinto durante la visita previa y comprobación técnica de sonido y electricidad. ¿Para qué fecha y número de invitados quieres que lo consulte?\n\n` +
           `[💬 Hablar con producción por WhatsApp ➔](${waUrl})`;
       } else if (nextDate) {
         aiReply = `La próxima fecha libre disponible en el calendario para esa franja es el **${nextDate.formattedSpanish}** a las **${endHour}:00**.\n\n` +
@@ -664,7 +670,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         aiReply = `Disponemos de un repertorio con más de 35 temas clásicos mexicanos: rancheras (*El Rey, Si nos dejan*), boleros románticos (*Bésame mucho, Motivos*) y Las Mañanitas. También podemos componer una ranchera exclusiva para el homenajeado: el importe exacto te lo confirma producción.\n\n` +
           `[💬 Hablar con producción por WhatsApp (+34 693 693 048) ➔](${waUrl})`;
       } else if (lower.includes('ruido') || lower.includes('decibel') || lower.includes('sonido') || lower.includes('bose')) {
-        aiReply = `Trabajamos con arreglos acústicos calibrados por debajo de ${LIMITE_SPL_DB} dB SPL, conforme a la Ley 37/2003 del Ruido y a la ordenanza municipal aplicable. El límite exacto y el punto de medida los fijamos en la visita técnica con la dirección del recinto: no prometemos viabilidad acústica sin verificar la normativa local.\n\n` +
+        aiReply = `Trabajamos con equipamiento de sonido profesional cuidadosamente calibrado y respetuoso con la normativa municipal y el descanso del entorno. El nivel y la distribución de sonido se ajustan en visita previa con la dirección del recinto.\n\n` +
           `[💬 Hablar con producción por WhatsApp (+34 693 693 048) ➔](${waUrl})`;
       } else if (/dep[oó]sito|price-?lock|fianza|se[ñn]al/i.test(lower)) {
         // Pregunta sobre el depósito: se responde con el SSOT, sin reciclar la pregunta de localidad.

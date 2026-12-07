@@ -169,6 +169,13 @@ export function updateLeadSession(
   return updated;
 }
 
+function isValidCalendarIsoDate(y: number, m: number, d: number): boolean {
+  if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return false;
+  if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
 /** Extrae automáticamente los 5 parámetros de un texto de usuario. */
 export function extractParamsFromText(
   text: string,
@@ -202,8 +209,13 @@ export function extractParamsFromText(
     // Regex para ISO (YYYY-MM-DD)
     const isoMatch = text.match(/\b(202[5-9])-(\d{2})-(\d{2})\b/);
     if (isoMatch) {
-      eventDate = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
-      newlyDiscovered.push('eventDate');
+      const y = Number(isoMatch[1]);
+      const m = Number(isoMatch[2]);
+      const d = Number(isoMatch[3]);
+      if (isValidCalendarIsoDate(y, m, d)) {
+        eventDate = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+        newlyDiscovered.push('eventDate');
+      }
     } else {
       // Regex para fechas en español: "18 de julio de 2027", "24 junio 2027"
       const esMatch = text.match(
@@ -228,8 +240,10 @@ export function extractParamsFromText(
           diciembre: '12',
         };
         const month = monthsMap[monthRaw] || monthRaw.padStart(2, '0');
-        eventDate = `${year}-${month}-${day}`;
-        newlyDiscovered.push('eventDate');
+        if (isValidCalendarIsoDate(Number(year), Number(month), Number(day))) {
+          eventDate = `${year}-${month}-${day}`;
+          newlyDiscovered.push('eventDate');
+        }
       }
     }
   }

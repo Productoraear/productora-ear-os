@@ -217,12 +217,13 @@ export function assembleMultiVaultRAGContext(userQuery: string, pathname: string
 
   if (pathname.includes('ezkertza') || /ezkertza|derio|seating|mesa/i.test(userQuery)) {
     sections.push(
-      `FICHA INTEGRAL EZKERTZA BERRIA & ECOSISTEMA EAR OS (${OTZARRETA_KNOWLEDGE_BASE.name}):\n` +
+      `INFORMACIÓN COMPLETA RESTAURANTE EZKERTZA BERRIA (DERIO · BIZKAIA):\n` +
         `- Ubicación: ${OTZARRETA_KNOWLEDGE_BASE.location}\n` +
-        `- Aforos y Parking: salón ${OTZARRETA_KNOWLEDGE_BASE.capacity.min}-${OTZARRETA_KNOWLEDGE_BASE.capacity.diningRoom} pax, carpa/finca hasta ${OTZARRETA_KNOWLEDGE_BASE.capacity.estateMax} pax, 1 boda/día, párking privado gratuito >120 plazas.\n` +
-        `- Seating Planner CAD 2D: distribución interactiva de mesas disponible en /seating-planner.\n` +
-        `- Producción Técnica & Acústica: ${OTZARRETA_KNOWLEDGE_BASE.acousticsPolicy}\n` +
-        `- Condiciones y Reglas SSOT: ${OTZARRETA_KNOWLEDGE_BASE.depositPolicy} Split Soberano 80/10/10 y Centralita ${OTZARRETA_KNOWLEDGE_BASE.phone}.`,
+        `- Aforos y Parking: salón acristalado de ${OTZARRETA_KNOWLEDGE_BASE.capacity.min} a ${OTZARRETA_KNOWLEDGE_BASE.capacity.diningRoom} comensales, finca y carpa climatizada hasta ${OTZARRETA_KNOWLEDGE_BASE.capacity.estateMax} comensales, exclusividad de 1 boda al día y parking privado gratuito de más de 120 plazas (apto para coches y autobuses).\n` +
+        `- Menús de Gala y Opciones: Tradición (145 € + IVA), Asador (155 € + IVA), Ezkertza (165 € + IVA) y Soberano (185 € + IVA); menús de grupo desde 40 €; adaptación para celíacos, veganos e intolerancias sin suplemento (0,00 €).\n` +
+        `- Organizador de mesas (Seating Planner): herramienta interactiva disponible en /seating-planner para distribuir invitados por mesas.\n` +
+        `- Sonido y Celebración: ceremonia en jardín y fiesta en salón interior climatizado e insonorizado con sonido profesional calibrado.\n` +
+        `- Reserva y Visita: visita y prueba de menú coordinadas en la Conserjería (${OTZARRETA_KNOWLEDGE_BASE.phone}) y reserva de fecha con señal de 100 € (100% deducible del banquete).`,
     );
   }
 

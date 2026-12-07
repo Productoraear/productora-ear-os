@@ -165,10 +165,10 @@ function buildOtzarretaContext(pathname: string): PageContext {
   facts.push(
     'Área de influencia y cobertura en Bizkaia: Derio, Bilbao, Txorierri (Loiu, Sondika, Zamudio, Lezama, Larrabetzu), Mungia, Uribe Kosta (Sopela, Plentzia, Gorliz, Getxo) y Bizkaia central (Erandio, Barakaldo, Basauri, Galdakao, Durango, Amorebieta).',
     `Historia y oficio: ${OTZARRETA_ENTITY.heritage}`,
-    `Carta oficial de boda/gala: Menú Tradición (145 € + IVA), Menú Asador (155 € + IVA), Menú Ezkertza (165 € + IVA) y Menú Soberano (185 € + IVA). Menús de grupo desde ${OTZARRETA_ENTITY.menuPriceFromEur} € y celíacos/veganos con suplemento 0,00 €.`,
-    `Seating Planner CAD 2D y Producción Técnica: diseño interactivo de mesas en /seating-planner, sonorización homologada Bose F1 / L1 Pro de Productora EAR (12 W/pax, límite acústico < 75 dB SPL Ley 37/2003) y exclusividad absoluta de 1 boda al día.`,
+    `Carta oficial de boda y gala: Menú Tradición (145 € + IVA), Menú Asador (155 € + IVA), Menú Ezkertza (165 € + IVA) y Menú Soberano (185 € + IVA). Menús de grupo desde ${OTZARRETA_ENTITY.menuPriceFromEur} € y opciones para celíacos, veganos o intolerancias sin suplemento (0,00 €).`,
+    `Organizador de mesas y producción técnica: ponemos a vuestra disposición nuestro planificador interactivo de mesas (/seating-planner), sonido profesional calibrado para disfrutar del baile en el salón acristalado sin molestias al entorno, jardines para ceremonia civil con carpa y exclusividad absoluta de 1 boda al día.`,
     `Servicios publicados por la casa: ${OTZARRETA_ENTITY.services.join(', ')}.`,
-    `Cómo se contrata con ellos: a través de la Conserjería EAR OS (${CENTRALITA_EAR_OS}) o desde la ficha oficial (/ezkertza-berria). Validamos disponibilidad para la fecha elegida, agendamos la visita técnica y degustación con Eduardo Martínez y formalizamos el bloqueo de fecha con depósito Stripe Price-Lock de ${DEPOSITO_STRIPE_EUR} € (100% deducible, SHA-256, Split Soberano 80/10/10).`,
+    `Cómo se reserva: a través de nuestra Conserjería (${CENTRALITA_EAR_OS}) o desde la página oficial (/ezkertza-berria). Validamos la fecha elegida, concertamos visita y prueba de menú con Eduardo Martínez y bloqueamos el día en exclusiva con una señal de ${DEPOSITO_STRIPE_EUR} € (100% deducible de la liquidación final del banquete).`,
   );
 
   return {
@@ -182,13 +182,13 @@ function buildOtzarretaContext(pathname: string): PageContext {
     facts,
     missing: [
       'aforo exacto por espacio (comedor, terraza, jardín, carpa)',
-      'hora límite de música y ordenanza acústica municipal aplicable',
-      'potencia y acometida eléctrica disponible',
-      'condiciones de exclusividad de catering y sonido',
+      'hora límite de música aplicable',
+      'toma eléctrica y distribución técnica en sala',
+      'exclusividad de música o proveedor exterior',
       'disponibilidad real de la fecha',
     ],
     guidance:
-      'Estás en la ficha oficial de Restaurante Ezkertza Berria en Derio (Santo Domingo Hiribidea, 13 · Bizkaia). SÍ tienes datos verificados completos (menús de gala 145-185 € + IVA, aforos 50-200 salón y hasta 350 carpa, parking >120 plazas, Seating Planner /seating-planner, producción técnica Bose S-Class <75 dB SPL y reglas SSOT): úsalos con naturalidad y NUNCA uses nombres antiguos. No publiques teléfonos directos del recinto en el chat; canaliza siempre a la Centralita Oficial EAR OS (+34 693 693 048).',
+      'Estás atendiendo en la ficha oficial de Restaurante Ezkertza Berria en Derio (Santo Domingo Hiribidea, 13 · Bizkaia). Tienes todos sus datos verificados (menús de gala 145–185 € + IVA, aforo 50–200 comensales en salón y hasta 350 en finca/carpa, más de 120 plazas de parking propio gratuito, planificador de mesas /seating-planner y producción musical coordinada en sala): habla con calidez de maître y hospitalidad vasca. Prohibido usar tecnicismos internos o nombrar marcas comerciales antiguas. Canaliza reservas y visitas a la Conserjería (+34 693 693 048) con señal de 100 € deducible.',
     pathname,
     source: 'pathname',
   };
@@ -234,7 +234,7 @@ function buildProviderContext(ficha: ProviderFicha, pathname: string, source: Pa
     facts: buildFichaFacts(ficha),
     missing: buildFichaMissing(ficha),
     guidance:
-      'Estás ante la ficha REAL de un proveedor del marketplace. SÍ tienes sus datos: úsalos y PROHIBIDO decir que no tienes información. No inventes aforo, disponibilidad, horarios ni condiciones que no figuren en los hechos. No publiques teléfonos ni emails del proveedor: se entregan al confirmar la reserva. Traduce su tarifa publicada a una propuesta EAR OS con el split 80% artista ejecutante / 10% infraestructura EAR OS / 10% VIMUME y explica el valor añadido (producción, rider acústico homologado, seguro y coordinación).',
+      'Estás ante la ficha REAL de un proveedor del directorio. Usa sus datos verificados con naturalidad. No inventes aforo, disponibilidad, horarios ni condiciones que no figuren en los hechos. No publiques teléfonos ni emails directos del proveedor: se entregan al confirmar la reserva con la coordinación integral y seguro incluido.',
     pathname,
     source,
   };
@@ -243,8 +243,10 @@ function buildProviderContext(ficha: ProviderFicha, pathname: string, source: Pa
 function resolveByPathname(pathname: string, source: PageContextSource): PageContext | null {
   // 1. Grupo hostelero Otzarreta / Ezkertza Berria (ficha curada con provenance).
   if (
-    pathname.includes('otzarreta') ||
+    pathname === '/ezkertza-berria' ||
+    pathname.startsWith('/ezkertza-berria/') ||
     pathname.includes('ezkertza') ||
+    pathname.includes('otzarreta') ||
     pathname === '/fincas/restaurante-eduardo-martinez' ||
     pathname.startsWith('/fincas/restaurante-eduardo-martinez/')
   ) {
