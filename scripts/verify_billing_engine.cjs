@@ -188,10 +188,10 @@ process.stdout.write('___BILLING_JSON___' + JSON.stringify(out));
 `;
 
 function runEngineBlock() {
-  // El probe vive en `src/lib/__probe__/` para que tsx lo resuelva como ESM
-  // del proyecto y honre el alias `@/*` (dentro de node_modules/.cache se
-  // evaluaba como CJS y `@/…` no resolvía). Se borra al terminar.
-  const probeDir = path.join(ROOT, 'src', 'lib', '__probe__');
+  // El probe vive en `.antigravity/tmp/billing-probe/` (fuera de `src/` para no
+  // interferir con Turbopack/Tailwind watcher, pero dentro de ROOT para que tsx
+  // resuelva ESM y `@/*` con `tsconfig.json`). Se borra al terminar.
+  const probeDir = path.join(ROOT, '.antigravity', 'tmp', 'billing-probe');
   const childPath = path.join(probeDir, 'billing-engine-probe.ts');
   fs.mkdirSync(probeDir, { recursive: true });
   fs.writeFileSync(childPath, CHILD_SOURCE, 'utf8');

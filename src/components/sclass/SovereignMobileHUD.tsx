@@ -35,6 +35,7 @@ import {
   type SpotlightAccent,
 } from '@/lib/config/sovereign-navigation';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 import { cn } from '@/lib/utils';
 
 /**
@@ -73,29 +74,6 @@ const TEL_HREF = `tel:${CENTRALITA_EAR_OS.replace(/[^\d+]/g, '')}`;
 
 const waLink = (text: string) =>
   `https://wa.me/34693693048?text=${encodeURIComponent(text)}`;
-
-const dispatchMobileIntake = (
-  channel: 'call' | 'whatsapp',
-  intent: string,
-  pathname: string
-) => {
-  if (typeof window === 'undefined') return;
-  const cleanOrigin = pathname.startsWith('/') ? pathname.slice(0, 180) : '/';
-  const payload = {
-    leadId: `mob-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
-    channel,
-    intent,
-    surface: 'mobile_dock' as const,
-    phone: '+34693693048',
-    origin: cleanOrigin,
-  };
-  void fetch('/api/webhooks/call-center-intake', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    keepalive: true,
-  }).catch(() => {});
-};
 
 const SPOTLIGHT_STYLES: Record<SpotlightAccent, string> = {
   gold: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
@@ -565,7 +543,12 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                       href={TEL_HREF}
                       onClick={() => {
                         playHapticClick(900, 0.03);
-                        dispatchMobileIntake('call', 'mobile_direct_call', pathname);
+                        dispatchCallCenterIntake({
+                          channel: 'call',
+                          intent: 'mobile_direct_call',
+                          surface: 'mobile_dock',
+                          origin: pathname,
+                        });
                       }}
                       className="flex min-h-[60px] w-full items-center gap-3 rounded-2xl px-4 py-3 text-left transition-all duration-300 ease-out active:scale-[0.99]"
                       style={{ backgroundColor: accentColor, boxShadow: `0 0 28px ${accentColor}55` }}
@@ -587,7 +570,12 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => {
-                        dispatchMobileIntake('whatsapp', 'mobile_whatsapp_direct', pathname);
+                        dispatchCallCenterIntake({
+                          channel: 'whatsapp',
+                          intent: 'mobile_whatsapp_direct',
+                          surface: 'mobile_dock',
+                          origin: pathname,
+                        });
                         closeSheet();
                       }}
                       className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl bg-[#25D366] px-4 py-3 transition-all duration-300 ease-out hover:brightness-110 active:scale-[0.99]"
@@ -604,7 +592,12 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => {
-                        dispatchMobileIntake('whatsapp', 'mobile_whatsapp_urgency', pathname);
+                        dispatchCallCenterIntake({
+                          channel: 'whatsapp',
+                          intent: 'mobile_whatsapp_urgency',
+                          surface: 'mobile_dock',
+                          origin: pathname,
+                        });
                         closeSheet();
                       }}
                       className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-4 py-3 text-[#FF2B44] transition-all duration-300 ease-out hover:bg-[#FF2B44]/20 active:scale-[0.99]"

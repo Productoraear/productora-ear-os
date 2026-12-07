@@ -44,6 +44,7 @@ export function dispatchCallCenterIntake(params: CallCenterIntakeParams): void {
     surface: params.surface ?? 'inline',
     phone: '+34693693048',
     origin: sanitizeOrigin(params.origin),
+    timestamp: new Date().toISOString(),
   };
 
   void fetch('/api/webhooks/call-center-intake', {
