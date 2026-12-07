@@ -20,6 +20,7 @@ import { MENU_FOLDERS, MOBILE_MENU_EVENT, SPOTLIGHT_LINKS } from '@/lib/config/s
 
 const SovereignNavbar = () => {
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   // W46_T01 · Panel único de exploración para la franja 1024–1279 px. Un solo
   // disparador no puede solaparse consigo mismo: es la garantía estructural de
@@ -37,7 +38,17 @@ const SovereignNavbar = () => {
   );
 
   const navY = useTransform(scrollY, [0, 300], [0, -5]);
-  const shadowOpacity = useTransform(scrollY, [0, 100], [0.1, 0.8]);
+  const navBoxShadow = useTransform(
+    scrollY,
+    [0, 100],
+    ['0 20px 40px -10px rgba(0,0,0,0.1)', '0 20px 40px -10px rgba(0,0,0,0.8)']
+  );
+
+  // Garantiza paridad 100 % SSR === primer render cliente (cero hydration mismatch;
+  // la barra es `position: fixed`, por lo que montar tras hidratación mantiene CLS = 0).
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Atajo ⌘K/Ctrl+K: POTESTAD ÚNICA en <UnifiedSearch /> (@/lib/search).
   // Aquí sólo se abre desde los botones de la UI para no duplicar toggles.
@@ -65,12 +76,15 @@ const SovereignNavbar = () => {
   // rutas públicas conservan la SovereignNavbar S-Class; las zonas privadas la
   // ocultan por completo.
   if (
+    !mounted ||
+    !pathname ||
     pathname === '/' ||
-    pathname?.startsWith('/admin') ||
-    pathname?.startsWith('/panel') ||
-    pathname?.startsWith('/pro') ||
-    pathname?.startsWith('/emp-menu') ||
-    pathname?.startsWith('/fincasparaboda')
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/panel') ||
+    pathname === '/pro' ||
+    pathname.startsWith('/pro/') ||
+    pathname.startsWith('/emp-menu') ||
+    pathname.startsWith('/fincasparaboda')
   ) {
     return null;
   }
@@ -106,7 +120,7 @@ const SovereignNavbar = () => {
       className="fixed top-0 left-0 w-full z-[100] bg-black/95 backdrop-blur-2xl border-b border-white/10 px-3 py-3 md:px-8"
     >
       <motion.nav
-        style={{ boxShadow: `0 20px 40px -10px rgba(0,0,0, ${shadowOpacity.get()})` }}
+        style={{ boxShadow: navBoxShadow }}
         className={cn(
           "max-w-7xl 2xl:max-w-[1500px] mx-auto flex items-center justify-between px-3 xl:px-5 py-2.5 transition-all duration-700 rounded-full border backdrop-blur-2xl",
           roleStyles[role] || roleStyles.ROLE_GUEST

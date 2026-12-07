@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   ChevronLeft, Check, Lock, Loader2, Sparkles,
-  MapPin, Users, Calendar, Volume2
+  MapPin, Users, Calendar, Volume2, Award
 } from 'lucide-react';
 import Archetype1_TinderDeck from './Archetype1_TinderDeck';
 import Archetype2_UberRadar from './Archetype2_UberRadar';
@@ -12,9 +12,74 @@ import Archetype3_AirbnbBento from './Archetype3_AirbnbBento';
 import Archetype4_BodasTimeline from './Archetype4_BodasTimeline';
 import { ARTIST_FORMATS, calculateQuote } from './types';
 import { useFunnelTracker } from '@/lib/telemetry/funnelAnalytics';
+import { useEarStore } from '@/store/useEarStore';
 import Sha256StreamingBar from './Sha256StreamingBar';
 
 type StepId = 1 | 2 | 3 | 4 | 5;
+
+export interface SequentialFunnelSClassProps {
+  /** Activa el feedback pentatónico Web Audio tras clics del usuario (por defecto true). */
+  audioEnabled?: boolean;
+}
+
+interface WindowWithWebkitAudio extends Window {
+  webkitAudioContext?: typeof AudioContext;
+}
+
+const ACT_PENTATONIC_HZ: Record<StepId, number> = {
+  1: 330,
+  2: 392,
+  3: 440,
+  4: 523,
+  5: 659,
+};
+
+const ACT_XP_REWARD: Record<StepId, number> = {
+  1: 25,
+  2: 25,
+  3: 25,
+  4: 25,
+  5: 100,
+};
+
+const ACT_ACHIEVEMENT_LABEL: Record<StepId, string> = {
+  1: 'Formato S-Class Elegido',
+  2: 'Fecha & Aforo Calibrados',
+  3: 'Timeline Nupcial Sellado',
+  4: 'Radar Logístico Verificado',
+  5: 'Bloqueo Atómico Iniciado',
+};
+
+let sharedFunnelAudioCtx: AudioContext | null = null;
+
+function playPentatonicTone(frequencyHz: number): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const win = window as WindowWithWebkitAudio;
+    const Ctor = typeof AudioContext !== 'undefined' ? AudioContext : win.webkitAudioContext;
+    if (!Ctor) return;
+    if (!sharedFunnelAudioCtx || sharedFunnelAudioCtx.state === 'closed') {
+      sharedFunnelAudioCtx = new Ctor();
+    }
+    if (sharedFunnelAudioCtx.state === 'suspended') {
+      void sharedFunnelAudioCtx.resume();
+    }
+    const now = sharedFunnelAudioCtx.currentTime;
+    const osc = sharedFunnelAudioCtx.createOscillator();
+    const gain = sharedFunnelAudioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(frequencyHz, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+    osc.connect(gain);
+    gain.connect(sharedFunnelAudioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.26);
+  } catch {
+    // Fail-safe silencioso en entornos sin Web Audio API
+  }
+}
 
 /** Estado único y compartido del funnel secuencial. Cada arquetipo aporta su slice. */
 interface FunnelState {
@@ -54,7 +119,11 @@ function computeBasePrice(state: FunnelState): number {
   return fmt.basePrice;
 }
 
-export default function SequentialFunnelSClass() {
+export default function SequentialFunnelSClass({
+  audioEnabled = true,
+}: SequentialFunnelSClassProps = {}) {
+  const prefersReducedMotion = useReducedMotion();
+  const addXp = useEarStore((s) => s.addXp);
   const [step, setStep] = useState<StepId>(1);
   const [state, setState] = useState<FunnelState>(INITIAL_FUNNEL_STATE);
   const [clientName, setClientName] = useState('');
@@ -62,6 +131,24 @@ export default function SequentialFunnelSClass() {
   const [isLocking, setIsLocking] = useState(false);
   const [lockError, setLockError] = useState<string | null>(null);
   const [lockedOrderId, setLockedOrderId] = useState<string | null>(null);
+  const [awardedSteps, setAwardedSteps] = useState<readonly StepId[]>([]);
+  const [lastBadgeStep, setLastBadgeStep] = useState<StepId | null>(null);
+  const awardedStepsRef = useRef<Set<StepId>>(new Set<StepId>());
+
+  const triggerActFeedback = useCallback(
+    (targetStep: StepId, awardStep?: StepId) => {
+      if (audioEnabled) {
+        playPentatonicTone(ACT_PENTATONIC_HZ[targetStep]);
+      }
+      if (awardStep !== undefined && !awardedStepsRef.current.has(awardStep)) {
+        awardedStepsRef.current.add(awardStep);
+        setAwardedSteps((prev) => (prev.includes(awardStep) ? prev : [...prev, awardStep]));
+        setLastBadgeStep(awardStep);
+        addXp(ACT_XP_REWARD[awardStep]);
+      }
+    },
+    [audioEnabled, addXp]
+  );
 
   const selectedFormat = ARTIST_FORMATS.find(f => f.id === state.formatId) ?? ARTIST_FORMATS[0];
   const basePrice = computeBasePrice(state);
@@ -89,11 +176,24 @@ export default function SequentialFunnelSClass() {
   }, [step, track]);
 
   const patch = (partial: Partial<FunnelState>) => setState(prev => ({ ...prev, ...partial }));
-  const goNext = () => setStep(prev => (prev < 5 ? (prev + 1) as StepId : prev));
-  const goBack = () => setStep(prev => (prev > 1 ? (prev - 1) as StepId : prev));
+  const goNext = () => {
+    const next: StepId = step < 5 ? ((step + 1) as StepId) : step;
+    triggerActFeedback(next, step);
+    if (next !== step) {
+      setStep(next);
+    }
+  };
+  const goBack = () => {
+    const next: StepId = step > 1 ? ((step - 1) as StepId) : step;
+    if (next !== step) {
+      triggerActFeedback(next);
+      setStep(next);
+    }
+  };
 
   async function handleStripeLock() {
     if (isLocking || lockedOrderId) return;
+    triggerActFeedback(5, 5);
     setIsLocking(true);
     setLockError(null);
 
@@ -179,7 +279,7 @@ export default function SequentialFunnelSClass() {
                 <React.Fragment key={s.id}>
                   {i > 0 && <div className={`h-px flex-1 ${isDone ? 'bg-[#ecb613]' : 'bg-white/10'}`} />}
                   <div className="flex flex-col items-center gap-0.5 min-w-[52px]">
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black border transition-all ${isDone
+                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black border transition-colors ${isDone
                         ? 'bg-[#ecb613] text-black border-[#ecb613]'
                         : isActive
                           ? 'bg-[#ecb613]/20 text-[#ecb613] border-[#ecb613]'
@@ -192,6 +292,38 @@ export default function SequentialFunnelSClass() {
               );
             })}
           </div>
+
+          {/* Barra de progreso animada (solo scaleX, CLS = 0) */}
+          <div
+            className="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden"
+            role="progressbar"
+            aria-valuenow={step}
+            aria-valuemin={1}
+            aria-valuemax={5}
+            aria-label="Progreso de actos del viaje neural"
+          >
+            <motion.div
+              className="h-full w-full origin-left bg-[#ecb613]"
+              initial={false}
+              animate={{ scaleX: step / 5 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 24 }}
+            />
+          </div>
+
+          {/* Slot reservado de insignia de logro (min-h-[28px], CLS = 0) */}
+          <div className="mt-2 min-h-[28px] flex items-center justify-between gap-2 px-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Award size={13} className={lastBadgeStep ? 'text-[#ecb613] shrink-0' : 'text-white/35 shrink-0'} />
+              <span className={`text-[10px] font-mono truncate ${lastBadgeStep ? 'text-[#ecb613] font-bold' : 'text-white/50'}`}>
+                {lastBadgeStep
+                  ? `${ACT_ACHIEVEMENT_LABEL[lastBadgeStep]} · +${ACT_XP_REWARD[lastBadgeStep]} XP`
+                  : `Acto 0${step}/05 · Avanza para desbloquear +XP`}
+              </span>
+            </div>
+            <span className="text-[9px] font-mono font-bold text-white/60 shrink-0">
+              {awardedSteps.length}/5
+            </span>
+          </div>
         </div>
       </header>
 
@@ -199,14 +331,17 @@ export default function SequentialFunnelSClass() {
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
-            initial={{ opacity: 0, x: 24 }}
+            initial={prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
+            exit={prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
+            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.22, ease: 'easeOut' }}
           >
             {step === 1 && (
               <Archetype1_TinderDeck
-                onBook={(formatId) => patch({ formatId })}
+                onBook={(formatId) => {
+                  patch({ formatId });
+                  triggerActFeedback(1, 1);
+                }}
                 onNext={goNext}
               />
             )}

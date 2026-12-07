@@ -2,8 +2,16 @@
 
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import {
+  ArrowUpRight,
   Calendar,
   Car,
   CheckCircle2,
@@ -51,13 +59,43 @@ import {
 // Componentes cosechados de Vanguardia (21st.dev & HorizonX)
 import AmbientGlowOrb from '@/components/vanguardia/AmbientGlowOrb';
 import MagneticCta from '@/components/vanguardia/MagneticCta';
-import ParticleField from '@/components/vanguardia/ParticleField';
 import TiltReviewCard, { type TiltReview } from '@/components/vanguardia/TiltReviewCard';
 import SovereignDock, { type DockItem } from '@/components/vanguardia/SovereignDock';
 import SeatingPlannerPreview from '@/components/vanguardia/SeatingPlannerPreview';
 import { getVanguardiaTheme } from '@/components/vanguardia/vanguardia-theme';
+import { useNeuralTunnelStore } from '@/store/useNeuralTunnelStore';
+import { playHapticClick } from '@/lib/audio/AuraAudioSynth';
+import DomainParallaxStage, { type SpatialDomain } from './DomainParallaxStage';
+import SovereignSpatialCanvas from './SovereignSpatialCanvas';
 import FourteenPartidasBudgetEngine from './FourteenPartidasBudgetEngine';
 import B2GMinisterialConsole from './B2GMinisterialConsole';
+
+interface ScrubberAct {
+  readonly id: string;
+  readonly label: string;
+  readonly target: number;
+  readonly minPct: number;
+  readonly maxPct: number;
+}
+
+const SCRUBBER_ACTS: readonly ScrubberAct[] = [
+  { id: '01', label: 'Origen', target: 0.0, minPct: 0, maxPct: 24 },
+  { id: '02', label: 'Arquitectura', target: 0.36, minPct: 24, maxPct: 52 },
+  { id: '03', label: 'Gala 52P', target: 0.62, minPct: 52, maxPct: 76 },
+  { id: '04', label: 'Price-Lock', target: 0.88, minPct: 76, maxPct: 101 },
+];
+
+const INTENTION_TO_DOMAIN: Record<PurchaseIntention, SpatialDomain> = {
+  bodas: 'gastronomia',
+  musica: 'musica',
+  b2g: 'b2g',
+};
+
+const DOMAIN_CANVAS_RGB: Record<SpatialDomain, string> = {
+  gastronomia: '236,182,19',
+  musica: '56,189,248',
+  b2g: '0,229,255',
+};
 
 /** Formato monetario es-ES determinista */
 function formatEur(amount: number): string {
@@ -182,10 +220,14 @@ const VERIFIED_REVIEWS: readonly TiltReview[] = [
 
 export default function SovereignScrollytellingStage(): React.JSX.Element {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const openTunnel = useNeuralTunnelStore((s) => s.openTunnel);
 
   // Selector de Intención Adaptativa (Fase 1: 3 Accesos Canónicos)
   const [activeIntention, setActiveIntention] = useState<PurchaseIntention>('bodas');
   const currentIntentionConfig = INTENTION_CONFIGS[activeIntention];
+  const activeDomain: SpatialDomain = INTENTION_TO_DOMAIN[activeIntention];
+  const canvasRgb = DOMAIN_CANVAS_RGB[activeDomain];
 
   // Fase 2: Estado del Configurador de las 14 Partidas Cardinales
   const [totalBudgetEur, setTotalBudgetEur] = useState<number>(25000);
@@ -223,17 +265,41 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
   const [selectedProvince, setSelectedProvince] = useState<SpanishProvince>('Madrid');
   const [activeMenuIndex, setActiveMenuIndex] = useState<number>(0);
 
-  // Mapeo continuo del scroll
+  // Mapeo continuo del scroll con amortiguación orgánica S-Class
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    damping: 30,
-    stiffness: 200,
-    mass: 0.5,
+    stiffness: 90,
+    damping: 22,
+    restDelta: 0.001,
   });
+
+  // Parallax multicapa de fondo (solo transform, CLS = 0)
+  const backdropY = useTransform(smoothProgress, [0, 1], [0, -48]);
+  const backdropScale = useTransform(smoothProgress, [0, 1], [1, 1.07]);
+
+  const handleOpenPlayableTunnel = useCallback(() => {
+    playHapticClick(523.25, 0.09);
+    openTunnel();
+  }, [openTunnel]);
+
+  const jumpToAct = useCallback(
+    (targetProgress: number) => {
+      const container = containerRef.current;
+      if (!container || typeof window === 'undefined') return;
+      playHapticClick(620, 0.03);
+      const containerTop = container.getBoundingClientRect().top + window.scrollY;
+      const scrollableHeight = Math.max(0, container.offsetHeight - window.innerHeight);
+      window.scrollTo({
+        top: containerTop + scrollableHeight * targetProgress,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    },
+    [prefersReducedMotion]
+  );
 
   // Cálculo logístico para el selector de provincia
   const logisticsResult = useMemo(() => {
@@ -314,9 +380,21 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center">
 
         {/* ════════════════════════════════════════════════════════════════════════ */}
-        {/* FASE 1: REPRODUCTOR DE VÍDEO LOCAL EN BUCLE (HERO.mp4) & FALLBACK OLED    */}
+        {/* FASE 1: CANVAS ESPACIAL + VÍDEO LOCAL EN BUCLE (HERO.mp4) & FALLBACK    */}
         {/* ════════════════════════════════════════════════════════════════════════ */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden min-h-screen">
+        <SovereignSpatialCanvas
+          count={64}
+          rgb={canvasRgb}
+          className="z-[1] opacity-85"
+        />
+
+        <motion.div
+          style={{
+            y: prefersReducedMotion ? 0 : backdropY,
+            scale: prefersReducedMotion ? 1 : backdropScale,
+          }}
+          className="absolute inset-0 z-[2] pointer-events-none overflow-hidden min-h-screen"
+        >
           <video
             autoPlay
             loop
@@ -324,7 +402,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             playsInline
             preload="metadata"
             aria-hidden="true"
-            className="w-full h-full object-cover opacity-30 transition-opacity duration-1000 motion-reduce:hidden"
+            className="w-full h-full object-cover opacity-25 transition-opacity duration-1000 motion-reduce:hidden"
           >
             <source src="/HERO.mp4" type="video/mp4" />
             <source src="/hero.mp4" type="video/mp4" />
@@ -332,12 +410,12 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
           </video>
 
           {/* Velo Cinematográfico Degradado OLED #030305 (CLS = 0.000) */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#030305]/85 via-[#030305]/75 to-[#030305]" />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#030305]/85 via-[#030305]/70 to-[#030305]" />
+        </motion.div>
 
-        {/* Partículas Cinemáticas */}
-        <div className="absolute inset-0 z-[5] pointer-events-none opacity-40">
-          <ParticleField count={50} rgb={theme.accentRgb} />
+        {/* Capa geométrica sincronizada con el dominio activo (gastronomia / musica / b2g) */}
+        <div className="absolute inset-0 z-[7] pointer-events-none opacity-80">
+          <DomainParallaxStage domain={activeDomain} />
         </div>
 
         {/* Iluminación Ambiental Difusa */}
@@ -345,43 +423,156 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
         <AmbientGlowOrb variant="oro" position="bottom-left" size={420} intensity={0.16} className="z-[6]" />
 
         {/* ════════════════════════════════════════════════════════════════════════ */}
-        {/* BARRA SUPERIOR CONSOLIDADA: EXACTAMENTE 3 ACCESOS POR INTENCIÓN          */}
+        {/* BARRA SUPERIOR CONSOLIDADA + DUAL ENTRY HEADER (PLAYABLE + <=3 CLICS)   */}
         {/* ════════════════════════════════════════════════════════════════════════ */}
         <header
-          aria-label="Selector de intención de compra y seguimiento"
-          className="absolute top-20 left-1/2 -translate-x-1/2 z-[60] w-[min(94vw,980px)] flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#09090d]/90 border border-white/10 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+          aria-label="Selector de intención de compra, acceso jugable y ruta directa"
+          className="absolute top-16 sm:top-20 left-1/2 -translate-x-1/2 z-[60] w-[min(94vw,980px)] flex flex-col gap-2 px-3.5 py-2.5 rounded-2xl bg-[#09090d]/92 border border-white/10 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
         >
-          {/* Los 3 Accesos Canónicos */}
-          <div className="flex items-center gap-1 sm:gap-2 w-full sm:w-auto justify-center">
-            {(Object.keys(INTENTION_CONFIGS) as PurchaseIntention[]).map((key) => {
-              const tab = INTENTION_CONFIGS[key];
-              const isSelected = activeIntention === key;
-              const Icon = tab.icon;
+          {/* Fila 1: Los 3 Accesos Canónicos + Avance */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div className="flex items-center gap-1 sm:gap-2 w-full sm:w-auto justify-center overflow-x-auto no-scrollbar">
+              {(Object.keys(INTENTION_CONFIGS) as PurchaseIntention[]).map((key) => {
+                const tab = INTENTION_CONFIGS[key];
+                const isSelected = activeIntention === key;
+                const Icon = tab.icon;
 
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveIntention(tab.id)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold tracking-wider uppercase transition-colors shrink-0 cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
+                        : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Estado de Progreso de la Experiencia + Scrubber compacto móvil */}
+            <div className="flex items-center gap-2 sm:pl-3 sm:border-l border-white/10 text-xs font-mono">
+              <div className="flex md:hidden items-center gap-1" aria-label="Saltar entre actos">
+                {SCRUBBER_ACTS.map((act) => {
+                  const isCurrent = displayProgress >= act.minPct && displayProgress < act.maxPct;
+                  return (
+                    <button
+                      key={act.id}
+                      type="button"
+                      onClick={() => jumpToAct(act.target)}
+                      aria-current={isCurrent ? 'step' : undefined}
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                        isCurrent
+                          ? 'bg-[#ecb613] text-black'
+                          : 'bg-white/5 text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      {act.id}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="hidden sm:inline text-zinc-400 uppercase text-[10px] tracking-wider">Avance</span>
+              <span className="font-bold text-[#ecb613]">{String(displayProgress).padStart(2, '0')}%</span>
+            </div>
+          </div>
+
+          {/* Fila 2: Dual Entry Header (Viaje Neural Jugable + Golden Path <= 3 clics) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              onClick={handleOpenPlayableTunnel}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[0_0_20px_rgba(236,182,19,0.35)] transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Explorar Viaje Neural Jugable (+XP)</span>
+            </button>
+
+            <nav aria-label="Ruta directa de cierre en 3 clics" className="flex flex-wrap items-center gap-1.5">
+              <Link
+                href="/cotizador"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#ecb613] transition-colors"
+              >
+                <span>Cotizador</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </Link>
+              <Link
+                href="/ezkertza-berria"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#ecb613] transition-colors"
+              >
+                <span>Ezkertza Berria</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </Link>
+              <Link
+                href="/reservar/solista"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#ecb613] transition-colors"
+              >
+                <span>Reservar Solista</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </Link>
+            </nav>
+          </div>
+
+          {/* Indicador continuo de scroll (solo scaleX, CLS = 0) */}
+          <div className="h-0.5 w-full rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+            <motion.div
+              className="h-full w-full origin-left bg-[#ecb613]"
+              style={{ scaleX: smoothProgress }}
+            />
+          </div>
+        </header>
+
+        {/* ════════════════════════════════════════════════════════════════════════ */}
+        {/* SCROLL SCRUBBER DE ACTOS (01 -> 04) FIJO AL LATERAL DERECHO             */}
+        {/* ════════════════════════════════════════════════════════════════════════ */}
+        <nav
+          aria-label="Scroll Scrubber de Actos 01 a 04"
+          className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-[65] flex-col items-end gap-2 p-2.5 rounded-2xl bg-[#09090d]/85 border border-white/10 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.75)]"
+        >
+          <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-zinc-400">
+            Actos 01→04
+          </span>
+          <div className="relative flex flex-col gap-2 pr-3">
+            {/* Rail vertical continuo (solo scaleY, CLS = 0) */}
+            <div className="absolute right-0.5 top-1 bottom-1 w-0.5 rounded-full bg-white/15 overflow-hidden" aria-hidden="true">
+              <motion.div
+                className="w-full h-full origin-top bg-[#ecb613]"
+                style={{ scaleY: smoothProgress }}
+              />
+            </div>
+
+            {SCRUBBER_ACTS.map((act) => {
+              const isCurrent = displayProgress >= act.minPct && displayProgress < act.maxPct;
               return (
                 <button
-                  key={tab.id}
+                  key={act.id}
                   type="button"
-                  onClick={() => setActiveIntention(tab.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold tracking-wider uppercase transition-all ${
-                    isSelected
-                      ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
+                  onClick={() => jumpToAct(act.target)}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  className={`group flex items-center gap-2 px-2 py-1 rounded-lg font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                    isCurrent
+                      ? 'bg-[#ecb613]/15 text-[#ecb613] font-bold'
                       : 'text-zinc-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tab.label}</span>
+                  <span>{act.label}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[9px] font-black ${
+                      isCurrent ? 'bg-[#ecb613] text-black' : 'bg-white/10 text-zinc-300'
+                    }`}
+                  >
+                    {act.id}
+                  </span>
                 </button>
               );
             })}
           </div>
-
-          {/* Estado de Progreso de la Experiencia */}
-          <div className="hidden sm:flex items-center gap-3 pl-3 border-l border-white/10 text-xs font-mono">
-            <span className="text-zinc-400 uppercase text-[10px] tracking-wider">Avance</span>
-            <span className="font-bold text-[#ecb613]">{String(displayProgress).padStart(2, '0')}%</span>
-          </div>
-        </header>
+        </nav>
 
         {/* ════════════════════════════════════════════════════════════════════════ */}
         {/* ACTO 0 (0.00 - 0.25): HERO NARRATIVO ADAPTATIVO CON VÍDEO LOCAL         */}
@@ -389,20 +580,20 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
         <motion.div
           style={{
             opacity: act0Opacity,
-            y: act0Y,
-            scale: act0Scale,
+            y: prefersReducedMotion ? 0 : act0Y,
+            scale: prefersReducedMotion ? 1 : act0Scale,
             pointerEvents: displayProgress < 24 ? 'auto' : 'none',
           }}
-          className="absolute inset-0 z-[20] flex flex-col items-center justify-center px-4 sm:px-6 text-center"
+          className="absolute inset-0 z-[20] flex flex-col items-center justify-center px-4 sm:px-6 text-center pt-20 sm:pt-16"
         >
           <div className="max-w-5xl mx-auto flex flex-col items-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIntention}
-                initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                initial={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
+                exit={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -12, scale: 0.98 }}
+                transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, ease: 'easeOut' }}
                 className="flex flex-col items-center"
               >
                 {/* Badge de Categoría */}
@@ -441,7 +632,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             {/* Desplazamiento */}
             <div className="mt-10 flex flex-col items-center gap-1.5 text-zinc-500 font-mono text-[11px] tracking-wider uppercase">
               <span className="text-zinc-400">Desliza para explorar la infraestructura</span>
-              <ChevronDown className="w-4 h-4 animate-bounce text-[#ecb613]" />
+              <ChevronDown className="w-4 h-4 motion-safe:animate-bounce text-[#ecb613]" />
             </div>
           </div>
         </motion.div>
@@ -454,8 +645,8 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
         <motion.div
           style={{
             opacity: act1Opacity,
-            y: act1Y,
-            scale: act1Scale,
+            y: prefersReducedMotion ? 0 : act1Y,
+            scale: prefersReducedMotion ? 1 : act1Scale,
             pointerEvents: displayProgress >= 24 && displayProgress < 53 ? 'auto' : 'none',
           }}
           className="absolute inset-0 z-[21] flex flex-col items-center justify-center px-4 sm:px-6 overflow-y-auto py-12"
@@ -572,8 +763,8 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
         <motion.div
           style={{
             opacity: act2Opacity,
-            y: act2Y,
-            scale: act2Scale,
+            y: prefersReducedMotion ? 0 : act2Y,
+            scale: prefersReducedMotion ? 1 : act2Scale,
             pointerEvents: displayProgress >= 52 && displayProgress < 76 ? 'auto' : 'none',
           }}
           className="absolute inset-0 z-[22] flex flex-col items-center justify-center px-4 sm:px-6"
@@ -682,8 +873,8 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
         <motion.div
           style={{
             opacity: act3Opacity,
-            y: act3Y,
-            scale: act3Scale,
+            y: prefersReducedMotion ? 0 : act3Y,
+            scale: prefersReducedMotion ? 1 : act3Scale,
             pointerEvents: displayProgress >= 76 ? 'auto' : 'none',
           }}
           className="absolute inset-0 z-[23] flex flex-col items-center justify-center px-4 sm:px-6"
