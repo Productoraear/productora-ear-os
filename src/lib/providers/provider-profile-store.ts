@@ -494,7 +494,14 @@ export async function loadPublicProviderProfile(
 
   const byGroup = new Map<string, PublicFieldValue[]>();
   for (const def of fieldSet) {
-    if (def.publicVisible !== true || def.sensitive === true) continue;
+    if (
+      def.publicVisible !== true ||
+      def.sensitive === true ||
+      def.group === 'fiscal' ||
+      def.group === 'pagos'
+    ) {
+      continue;
+    }
     const value = values.get(def.key);
     if (value === undefined) continue;
     if (def.group === 'faq' || def.group === 'objeciones') continue;
@@ -512,7 +519,13 @@ export async function loadPublicProviderProfile(
 
   const sections: PublicProfileSection[] = [];
   for (const group of groupProviderFields(fieldSet)) {
-    if (group.group.publicSection === null) continue;
+    if (
+      group.group.publicSection === null ||
+      group.group.id === 'fiscal' ||
+      group.group.id === 'pagos'
+    ) {
+      continue;
+    }
     const isPairGroup = group.group.id === 'faq' || group.group.id === 'objeciones';
     const pairs = isPairGroup ? buildPairs(group.group.id, values) : [];
     const fields = byGroup.get(group.group.id) ?? [];
