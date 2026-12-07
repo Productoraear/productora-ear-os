@@ -25,7 +25,19 @@ import {
 
 type SpacePresetId = 'interior' | 'exterior';
 type EventCategoryId = 'bodas' | 'grupos' | 'comuniones';
-type OptionalModuleId = 'solista' | 'agrupacion' | 'animacion';
+type OptionalModuleId =
+  | 'solista'
+  | 'agrupacion'
+  | 'animacion'
+  | 'carpa_ceremonia'
+  | 'aurresku'
+  | 'dj_residente'
+  | 'orquesta_trikitixa'
+  | 'cortador_jamon'
+  | 'coches_clasicos'
+  | 'autobus_invitados'
+  | 'candy_photocall';
+type RecenaOptionId = 'none' | 'a' | 'b' | 'c';
 
 interface SpacePresetOption {
   readonly id: SpacePresetId;
@@ -89,6 +101,54 @@ const EVENT_CATEGORIES: readonly { readonly id: EventCategoryId; readonly label:
 
 const OPTIONAL_MODULES: readonly OptionalModuleOption[] = [
   {
+    id: 'carpa_ceremonia',
+    label: 'Carpas para Ceremonia Civil con Oficiante y Audifonía homologada',
+    priceCents: 50000,
+    hint: 'Desde 500 € · Montaje civil completo',
+  },
+  {
+    id: 'aurresku',
+    label: 'Aurresku de Honor Tradicional',
+    priceCents: 40000,
+    hint: 'Desde 400 € · Dantzari y txistulari',
+  },
+  {
+    id: 'dj_residente',
+    label: 'Servicio de DJ Residente en Sala (3 horas)',
+    priceCents: 35000,
+    hint: 'Desde 350 € · Cabina y sonido de sala',
+  },
+  {
+    id: 'orquesta_trikitixa',
+    label: 'Orquesta Tradicional / Trikitixa',
+    priceCents: 80000,
+    hint: 'Desde 800 € · Música tradicional en vivo',
+  },
+  {
+    id: 'cortador_jamon',
+    label: 'Cortador Profesional de Jamón (servicio de corte)',
+    priceCents: 25000,
+    hint: 'Desde 250 € · Corte en vivo en cóctel',
+  },
+  {
+    id: 'coches_clasicos',
+    label: 'Coches Clásicos de Colección con Chófer',
+    priceCents: 60000,
+    hint: 'Desde 600 € · Traslado nupcial',
+  },
+  {
+    id: 'autobus_invitados',
+    label: 'Servicio de Autobús para Invitados',
+    priceCents: 55000,
+    hint: 'Desde 550 € · Lanzadera Bilbao / Derio',
+  },
+  {
+    id: 'candy_photocall',
+    label: 'Candy Bar & Photocall',
+    priceCents: 25000,
+    hint: 'Desde 250 € · Mesa dulce y rincón de fotos',
+  },
+  {
     id: 'solista',
     label: 'Música en vivo · Solista',
     priceCents: 35000,
@@ -106,6 +166,17 @@ const OPTIONAL_MODULES: readonly OptionalModuleOption[] = [
     priceCents: 25000,
     hint: 'Monitores y juegos en zona infantil',
   },
+] as const;
+
+const RECENA_OPTIONS: readonly {
+  readonly id: RecenaOptionId;
+  readonly label: string;
+  readonly pricePerPaxCents: number;
+}[] = [
+  { id: 'none', label: 'Sin recena', pricePerPaxCents: 0 },
+  { id: 'a', label: 'Opción A · 10 €/pax', pricePerPaxCents: 1000 },
+  { id: 'b', label: 'Opción B · 15 €/pax', pricePerPaxCents: 1500 },
+  { id: 'c', label: 'Opción C · 20 €/pax', pricePerPaxCents: 2000 },
 ] as const;
 
 function buildMenuCode(name: string, category: EventCategoryId, index: number): string {
@@ -379,6 +450,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
   const [adults, setAdults] = useState<number>(120);
   const [childrenCount, setChildrenCount] = useState<number>(12);
   const [activeModules, setActiveModules] = useState<readonly OptionalModuleId[]>([]);
+  const [recenaOption, setRecenaOption] = useState<RecenaOptionId>('none');
   const [bookingOpen, setBookingOpen] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string>('');
   const copyTimerRef = useRef<number | null>(null);
@@ -428,10 +500,13 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
     const adultUnitCents = Math.round(selectedMenu.priceEur * 100);
     const adultsSubtotalCents = adultUnitCents * adults;
     const childrenSubtotalCents = CHILD_MENU_UNIT_CENTS * childrenCount;
-    const extrasCents = OPTIONAL_MODULES.reduce(
+    const flatExtrasCents = OPTIONAL_MODULES.reduce(
       (sum, mod) => (activeModules.includes(mod.id) ? sum + mod.priceCents : sum),
       0,
     );
+    const activeRecena = RECENA_OPTIONS.find((opt) => opt.id === recenaOption) ?? RECENA_OPTIONS[0];
+    const recenaCents = activeRecena.pricePerPaxCents * (adults + childrenCount);
+    const extrasCents = flatExtrasCents + recenaCents;
     const subtotalCents = adultsSubtotalCents + childrenSubtotalCents + extrasCents;
     const hasExplicitIva = eventCategory === 'bodas';
     const ivaCents = hasExplicitIva ? Math.round(subtotalCents * 0.1) : 0;
@@ -449,7 +524,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
       totalCents,
       totalEur,
     };
-  }, [selectedMenu.priceEur, adults, childrenCount, activeModules, eventCategory]);
+  }, [selectedMenu.priceEur, adults, childrenCount, activeModules, recenaOption, eventCategory]);
 
   // Generación del plano real y token codificado
   const planToken = useMemo(() => {
@@ -468,7 +543,11 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
 
   const canvasGeometry = useMemo(() => buildCanvasGeometry(adults), [adults]);
   const hasMusicModule =
-    activeModules.includes('solista') || activeModules.includes('agrupacion');
+    activeModules.includes('solista') ||
+    activeModules.includes('agrupacion') ||
+    activeModules.includes('dj_residente') ||
+    activeModules.includes('orquesta_trikitixa') ||
+    activeModules.includes('aurresku');
 
   const selectedMenuLabel = useMemo(() => {
     const suffix = pricing.hasExplicitIva ? `${selectedMenu.priceEur} € + IVA` : `${selectedMenu.priceEur} €`;
@@ -806,6 +885,43 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Recenas de Madrugada (10 € / 15 € / 20 € por persona) */}
+              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#F4F1EA]">
+                    Recenas de Madrugada (Opciones A, B, C)
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-[#ecb613]">
+                    10 € / 15 € / 20 € por persona
+                  </span>
+                </div>
+                <div
+                  className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+                  role="radiogroup"
+                  aria-label="Recenas de Madrugada"
+                >
+                  {RECENA_OPTIONS.map((opt) => {
+                    const isSelected = recenaOption === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => setRecenaOption(opt.id)}
+                        className={`rounded-lg border px-2.5 py-2 text-center text-[11px] font-semibold transition-colors ${
+                          isSelected
+                            ? 'border-[#ecb613]/70 bg-[#ecb613] text-[#050508]'
+                            : 'border-white/10 bg-[#050508] text-[#C9C4B8] hover:border-white/25 hover:text-[#F4F1EA]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
