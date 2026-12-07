@@ -44,6 +44,11 @@ export interface RequestToBookModalProps {
   category: string;
   defaultBudget?: number;
   location?: string;
+  initialGuests?: number;
+  initialChildrenCount?: number;
+  initialMenuName?: string;
+  initialBudgetEur?: number;
+  initialSeatingPlanToken?: string;
 }
 
 export type DietaryTag =
@@ -212,7 +217,41 @@ function getMinEventDate(): string {
   return toDateInputValue(tomorrow);
 }
 
-function buildInitialForm(defaultBudget?: number, location?: string): FormState {
+interface InitialFormOptions {
+  defaultBudget?: number;
+  location?: string;
+  initialGuests?: number;
+  initialChildrenCount?: number;
+  initialMenuName?: string;
+  initialBudgetEur?: number;
+}
+
+function buildInitialForm(options: InitialFormOptions): FormState {
+  const {
+    defaultBudget,
+    location,
+    initialGuests,
+    initialChildrenCount,
+    initialMenuName,
+    initialBudgetEur,
+  } = options;
+  const resolvedGuests =
+    initialGuests !== undefined && Number.isFinite(initialGuests) && initialGuests > 0
+      ? String(Math.round(initialGuests))
+      : '';
+  const resolvedChildren =
+    initialChildrenCount !== undefined && Number.isFinite(initialChildrenCount) && initialChildrenCount >= 0
+      ? String(Math.round(initialChildrenCount))
+      : '0';
+  const resolvedMenu =
+    initialMenuName && initialMenuName.trim().length > 0 ? initialMenuName.trim() : DEFAULT_MENU_NAME;
+  const resolvedBudget =
+    initialBudgetEur !== undefined && Number.isFinite(initialBudgetEur) && initialBudgetEur > 0
+      ? String(Math.round(initialBudgetEur))
+      : defaultBudget !== undefined
+        ? String(defaultBudget)
+        : '';
+
   return {
     eventDate: '',
     eventLocation: location ?? '',
@@ -221,11 +260,11 @@ function buildInitialForm(defaultBudget?: number, location?: string): FormState 
     eventType: '',
     venueAddress: '',
     venueCity: '',
-    guests: '',
-    childrenCount: '0',
-    menuName: DEFAULT_MENU_NAME,
+    guests: resolvedGuests,
+    childrenCount: resolvedChildren,
+    menuName: resolvedMenu,
     dietaryTags: [],
-    budgetEur: defaultBudget !== undefined ? String(defaultBudget) : '',
+    budgetEur: resolvedBudget,
     clientName: '',
     clientPhone: '',
     notes: '',
@@ -437,6 +476,11 @@ export function RequestToBookModal({
   category,
   defaultBudget,
   location,
+  initialGuests,
+  initialChildrenCount,
+  initialMenuName,
+  initialBudgetEur,
+  initialSeatingPlanToken,
 }: RequestToBookModalProps) {
   const pathname = usePathname();
   const isEzkertzaHospitality =
@@ -445,7 +489,16 @@ export function RequestToBookModal({
     providerName.toLowerCase().includes('ezkertza');
   const canAttachSeatingPlan = isSeatingPlannerEligible(category, isEzkertzaHospitality);
 
-  const [form, setForm] = useState<FormState>(() => buildInitialForm(defaultBudget, location));
+  const [form, setForm] = useState<FormState>(() =>
+    buildInitialForm({
+      defaultBudget,
+      location,
+      initialGuests,
+      initialChildrenCount,
+      initialMenuName,
+      initialBudgetEur,
+    }),
+  );
   const [attachSeatingPlan, setAttachSeatingPlan] = useState(false);
   const [seatingPlanToken, setSeatingPlanToken] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -463,8 +516,21 @@ export function RequestToBookModal({
   // Reset del formulario al abrir.
   useEffect(() => {
     if (isOpen) {
-      setForm(buildInitialForm(defaultBudget, location));
-      const savedToken = canAttachSeatingPlan ? readSavedSeatingPlanToken() : null;
+      setForm(
+        buildInitialForm({
+          defaultBudget,
+          location,
+          initialGuests,
+          initialChildrenCount,
+          initialMenuName,
+          initialBudgetEur,
+        }),
+      );
+      const propToken =
+        initialSeatingPlanToken && initialSeatingPlanToken.trim().length > 0
+          ? normalizeSeatingTokenInput(initialSeatingPlanToken)
+          : null;
+      const savedToken = canAttachSeatingPlan ? (propToken ?? readSavedSeatingPlanToken()) : null;
       setAttachSeatingPlan(Boolean(savedToken));
       setSeatingPlanToken(savedToken ?? '');
       setFieldErrors({});
@@ -475,7 +541,17 @@ export function RequestToBookModal({
       intakeKeyRef.current = createIntakeKey();
       setLoading(false);
     }
-  }, [isOpen, defaultBudget, location, canAttachSeatingPlan]);
+  }, [
+    isOpen,
+    defaultBudget,
+    location,
+    initialGuests,
+    initialChildrenCount,
+    initialMenuName,
+    initialBudgetEur,
+    initialSeatingPlanToken,
+    canAttachSeatingPlan,
+  ]);
 
   // Focus trap + tecla Escape + bloqueo de scroll del body.
   useEffect(() => {
@@ -815,11 +891,17 @@ export function RequestToBookModal({
               hasta la aceptación del proveedor.
             </p>
 
-            {serverError && (
-              <div role="alert" className="p-3 rounded-xl bg-[#FF2B44]/10 border border-[#FF2B44]/40 text-[#FF6B7D] text-xs">
-                {serverError}
-              </div>
-            )}
+            <div
+              role="alert"
+              aria-live="polite"
+              className={
+                serverError
+                  ? 'min-h-[20px] p-3 rounded-xl bg-[#FF2B44]/10 border border-[#FF2B44]/40 text-[#FF6B7D] text-xs'
+                  : 'min-h-[20px] text-xs text-transparent select-none pointer-events-none'
+              }
+            >
+              {serverError ?? '\u00A0'}
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -1032,7 +1114,12 @@ export function RequestToBookModal({
                   aria-describedby={fieldErrors.menuName ? 'booking-menu-name-error' : undefined}
                   className={inputClass(Boolean(fieldErrors.menuName))}
                 >
-                  {MENU_CHOICES.map((choice) => (
+                  {(initialMenuName &&
+                  initialMenuName.trim().length > 0 &&
+                  !MENU_CHOICES.includes(initialMenuName.trim())
+                    ? [initialMenuName.trim(), ...MENU_CHOICES]
+                    : MENU_CHOICES
+                  ).map((choice) => (
                     <option key={choice} value={choice}>
                       {choice}
                     </option>
