@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Continue'
+$ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
 Set-Location 'D:\EAR_OS_V2\EAR_OS_V2'
 
@@ -84,12 +84,12 @@ if (Test-Path '.env.local') {
     $n8nLine = Select-String -Path '.env.local' -Pattern '^\s*N8N_API_KEY\s*=' | Select-Object -First 1
     if ($n8nLine) {
         $parts = $n8nLine.Line.Split('=', 2)
-        $n8nKey = if ($parts.Count -eq 2) { $parts[17].Trim().Trim('"').Trim("'") } else { '' }
+        $n8nKey = if ($parts.Count -eq 2) { $parts[1].Trim().Trim('"').Trim("'") } else { '' }
         if ($n8nKey) {
             try {
                 New-Item -ItemType Directory -Force -Path $exportDir | Out-Null
                 $hdr = @{ 'X-N8N-API-KEY' = $n8nKey }
-                $wfList = Invoke-RestMethod -Uri $N8nApiUrl -Headers $hdr -TimeoutSec 12
+                $wfList = Invoke-RestMethod -Uri ("{0}?limit=50" -f $N8nApiUrl) -Headers $hdr -TimeoutSec 12
                 Get-ChildItem -Path $exportDir -Filter '*.json' -ErrorAction SilentlyContinue | Remove-Item -Force
                 foreach ($wf in $wfList.data) {
                     $safeName = ($wf.name -replace '[^a-zA-Z0-9_-]', '_').Trim('_')
@@ -151,16 +151,37 @@ foreach ($route in @('/', '/ezkertza-berria', '/mariachis', '/artistas', '/vimum
 
 foreach ($oldRoute in @('/otzarreta', '/alianza-otzarreta', '/propuesta-otzarreta', '/restaurante-otzarreta', '/calendario/catering/restaurante-otzarreta')) {
     try {
-        $r = Invoke-WebRequest -Uri ("{0}{1}" -f $BaseUrl, $oldRoute) -UseBasicParsing -TimeoutSec 10 -MaximumRedirection 0 -ErrorAction Stop
-        Add-Live ("301 {0}" -f $oldRoute) $false ("Devuelve HTTP {0} directo sin redirect" -f $r.StatusCode)
-    } catch {
-        $resp = $_.Exception.Response
-        if ($resp -and ([int]$resp.StatusCode -in @(301, 308))) {
+        $reqRedir = [System.Net.HttpWebRequest]::Create(("{0}{1}" -f $BaseUrl, $oldRoute))
+        $reqRedir.Method = 'GET'
+        $reqRedir.AllowAutoRedirect = $false
+        $reqRedir.Timeout = 10000
+        try {
+            $resp = [System.Net.HttpWebResponse]$reqRedir.GetResponse()
+            $code = [int]$resp.StatusCode
             $loc = $resp.Headers['Location']
-            Add-Live ("301 {0}" -f $oldRoute) ($loc -match 'ezkertza-berria') ("HTTP {0} -> {1}" -f [int]$resp.StatusCode, $loc)
-        } else {
-            Add-Live ("301 {0}" -f $oldRoute) $false 'Error sin redirect 301/308'
+            $resp.Close()
+            if ($code -in @(301, 308)) {
+                Add-Live ("301 {0}" -f $oldRoute) ($loc -match 'ezkertza-berria') ("HTTP {0} -> {1}" -f $code, $loc)
+            } else {
+                Add-Live ("301 {0}" -f $oldRoute) $false ("Devuelve HTTP {0} directo sin redirect" -f $code)
+            }
+        } catch [System.Net.WebException] {
+            $resp = $_.Exception.Response
+            if ($resp) {
+                $code = [int]$resp.StatusCode
+                $loc = $resp.Headers['Location']
+                $resp.Close()
+                if ($code -in @(301, 308)) {
+                    Add-Live ("301 {0}" -f $oldRoute) ($loc -match 'ezkertza-berria') ("HTTP {0} -> {1}" -f $code, $loc)
+                } else {
+                    Add-Live ("301 {0}" -f $oldRoute) $false ("HTTP {0} sin redirect 301/308" -f $code)
+                }
+            } else {
+                Add-Live ("301 {0}" -f $oldRoute) $false 'Error de red sin respuesta'
+            }
         }
+    } catch {
+        Add-Live ("301 {0}" -f $oldRoute) $false 'Error sin redirect 301/308'
     }
 }
 
@@ -180,7 +201,7 @@ try {
 
 # Bateria completa de 6 turnos (simulate_browser_live.mjs --scenario=agente-bateria)
 Write-Host "`n>>> Ejecutando bateria 6 turnos (agente-bateria)..." -ForegroundColor Cyan
-$batOut = cmd /c 'node scripts/simulate_browser_live.mjs --scenario=agente-bateria 2>&1'
+$batOut = cmd /c 'node scripts/simulate_browser_live.mjs --scenario=agente-bateria --base=https://www.productoraear.com --headless 2>&1'
 $batCode = $LASTEXITCODE
 $batTail = ($batOut | Select-Object -Last 1)
 Add-Live 'LIVE_SIM_AGENTE_BATERIA_6T' ($batCode -eq 0) ("Exit={0} | {1}" -f $batCode, $batTail)
