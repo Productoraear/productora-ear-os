@@ -721,13 +721,15 @@ export default async function ProviderDetailPage({ params, searchParams }: PageP
   const { slug } = await params;
   const slugLower = (slug || '').toLowerCase();
   if (
+    slugLower === 'ezkertza-berria' ||
+    slugLower === 'restaurante-ezkertza-berria' ||
     slugLower === 'otzarreta' ||
     slugLower === 'restaurante-otzarreta' ||
     slugLower === 'restaurante-otzarreta-32714' ||
     slugLower === 'v-32714' ||
     slugLower === '32714'
   ) {
-    redirect('/otzarreta');
+    redirect('/ezkertza-berria');
   }
 
   // ━━━ RESOLUCION DE ALIAS LEGACY (P0 · 2026-11-27 · COBERTURA GSC) ━━━

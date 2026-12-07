@@ -4,6 +4,7 @@ import React, { useCallback, useMemo } from 'react';
 import { usePathname } from 'next/navigation';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { buildClientWhatsAppHandoffUrl } from '@/lib/whatsapp/client-handoff';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 
 export interface SovereignWhatsAppButtonProps {
   /** Texto precargado en el chat. Si falta, se genera uno contextual por ruta. */
@@ -52,6 +53,15 @@ export function SovereignWhatsAppButton({
 
   const notifyConcierge = useCallback((): void => {
     try {
+      const slugIntent = providerName
+        ? `wa_${providerName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48)}`
+        : 'ear_whatsapp_centralita';
+      dispatchCallCenterIntake({
+        channel: 'whatsapp',
+        intent: slugIntent,
+        surface: 'inline',
+        origin: pathname,
+      });
       const payload = JSON.stringify({
         pathname,
         providerName: providerName ?? null,

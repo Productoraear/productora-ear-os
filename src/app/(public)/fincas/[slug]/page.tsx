@@ -231,7 +231,7 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
   const slugLower = (slug || '').toLowerCase().trim();
 
   if (OTZARRETA_ALIASES.has(slugLower)) {
-    redirect('/otzarreta');
+    redirect('/ezkertza-berria');
   }
 
   const resolvedParams = searchParams ? await searchParams : {};

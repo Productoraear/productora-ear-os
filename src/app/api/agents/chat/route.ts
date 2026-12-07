@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { createOmegaFleet } from '@/lib/agents/omegaFleet';
 import type { AgentId, TraceEntry } from '@/lib/agents/agentBus';
@@ -7,6 +8,13 @@ import { findNextAvailableDate, parseExplicitDate, type NextAvailableDateResult 
 import { computeSoloQuote, computeSplit, type QuoteBreakdown, type SplitBreakdown } from '@/lib/agents/pricing';
 import { KNOWN_FINCAS, resolveCityDistance, DEFAULT_DISTANCE_KM, FINCA_DISTANCE_KM, TOLEDO_DISTANCE_KM } from '@/lib/agents/geo';
 import { runDeepSeekChat, isDeepSeekConfigured } from '@/lib/compiler/deepseek-inference';
+import { getConsolidatedAutomationConfig } from '@/lib/admin/automation-config-ssot';
+import {
+  extractParamsFromText,
+  getOrCreateLeadSession,
+  updateLeadSession,
+} from '@/lib/agents/lead-session-memory';
+import { dispatchToN8n } from '@/lib/services/n8n-dispatcher';
 import {
   sanitizeUserInput,
   detectInjection,
@@ -43,6 +51,7 @@ import {
   stripUrls,
   type PageContext,
 } from '@/lib/agents/pageContext';
+import { assembleMultiVaultRAGContext } from '@/lib/rag/multi-vault-aggregator';
 import {
   buildPlannerPrompt,
   executeToolPlan,
@@ -63,6 +72,8 @@ export const dynamic = 'force-dynamic';
 
 interface ChatRequestBody {
   message: string;
+  sessionId?: string;
+  waRef?: string;
   agent?: AgentId;
   history?: Array<{ role: 'user' | 'assistant'; content: string }>;
   pathname?: string;
@@ -144,11 +155,20 @@ export async function POST(req: Request): Promise<NextResponse> {
       });
     }
 
-    // 🧠 MEMORIA MULTI-TURNO (erradica la amnesia entre turnos).
+    // 🧠 MEMORIA MULTI-TURNO (erradica la amnesia entre turnos) + LEAD SESSION KV.
     // El historial llega del cliente y es DATO NO CONFIABLE: se sanea antes de usarlo.
     const history: ConversationTurn[] = sanitizeHistory(body.history);
     const memorySlots: ConsultationSlots = collectSlots(history, message);
     const consultation: ConsultationSnapshot = resolveConsultationState(memorySlots, history, message);
+
+    const leadSessionKey: string =
+      typeof body.sessionId === 'string' && body.sessionId.trim().length > 0
+        ? body.sessionId.trim().slice(0, 80)
+        : typeof body.waRef === 'string' && body.waRef.trim().length > 0
+          ? body.waRef.trim().slice(0, 80)
+          : `web-${createHash('sha256').update(clientIp).digest('hex').slice(0, 16)}`;
+    const sessionBefore = getOrCreateLeadSession(leadSessionKey);
+    const { updatedSession: leadSession } = extractParamsFromText(message, sessionBefore);
 
     // 🔌 HERRAMIENTAS DETERMINISTAS (patrón Supervisor).
     // El planificador propone qué motores consultar; el MOTOR devuelve la cifra
@@ -485,6 +505,10 @@ export async function POST(req: Request): Promise<NextResponse> {
       ? null
       : await groundWithWebSearch({ need: groundingNeed });
 
+    const multiVaultRagBlock: string =
+      pageContext.kind === 'venue' || (typeof pathname === 'string' && pathname.includes('ezkertza'))
+        ? assembleMultiVaultRAGContext(message, typeof pathname === 'string' ? pathname : '/ezkertza-berria')
+        : '';
     const systemPrompt: string = buildHardenedSystemPrompt({
       pathname: pathname ?? '',
       activeFincaName,
@@ -506,7 +530,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       turnCount: history.length,
       objectionLabel: consultation.objection ? OBJECTION_LABEL[consultation.objection] : '',
       webGrounding: grounding?.block ?? '',
-      pageContextBlock: buildPageContextBlock(pageContext),
+      pageContextBlock: buildPageContextBlock(pageContext) + multiVaultRagBlock,
       // Hechos deterministas de los motores (si el planificador los invocó).
       toolFactsBlock: toolExecution?.promptBlock ?? '',
       // Anclaje tipado de la entidad en pantalla (anti-sesgo del roster).
@@ -685,12 +709,15 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     const safeReply: string = sanitizeAiOutput(aiReply);
 
-    // Escalado humano fail-closed: si el importe en juego supera la política o
-    // el motor rechazó un dato crítico, el turno se cierra con persona.
-    const handoff: HandoffVerdict = evaluateHumanHandoff({
-      amountEur: toolExecution?.anyFailure === true
+    // Escalado humano fail-closed conectado al deslizador 5%-90% + registro n8n.
+    const { config: automationCfg } = await getConsolidatedAutomationConfig();
+    const amountInPlay: number | null =
+      toolExecution?.anyFailure === true
         ? null
-        : calculatedQuote?.total ?? memorySlots.budgetTotal ?? null,
+        : calculatedQuote?.total ?? memorySlots.budgetTotal ?? null;
+
+    const baseHandoff: HandoffVerdict = evaluateHumanHandoff({
+      amountEur: amountInPlay,
       acousticRejected: toolExecution?.results.some((result) => {
         const data = result.envelope.data as { exceedsPublicHealthLimit?: unknown };
         return result.envelope.ok && data.exceedsPublicHealthLimit === true;
@@ -699,8 +726,51 @@ export async function POST(req: Request): Promise<NextResponse> {
       contextSummary: summarizeSlots(memorySlots),
     });
 
+    const isHotIntent: boolean =
+      /\b(ll[aá]mame|hablar con|pasame con|p[aá]same con|urgente|contratar ya|cerrar ya|edwin directo)\b/i.test(message);
+    const sliderTriggered: boolean =
+      automationCfg.masterHitlAutonomyLevel <= 25 ||
+      (amountInPlay !== null && amountInPlay > automationCfg.hotLeadThresholdEur) ||
+      isHotIntent;
+
+    const handoff: HandoffVerdict = baseHandoff.requiresHuman
+      ? baseHandoff
+      : sliderTriggered
+        ? {
+            requiresHuman: true,
+            reason:
+              amountInPlay !== null && amountInPlay > automationCfg.hotLeadThresholdEur
+                ? 'AMOUNT_ABOVE_THRESHOLD'
+                : 'TECHNICAL_CUSTOMIZATION',
+            humanPhone: CENTRALITA_EAR_OS,
+            handoffBrief:
+              `Escalado HITL (autonomía=${automationCfg.masterHitlAutonomyLevel}%, umbral=${automationCfg.hotLeadThresholdEur} €` +
+              `${amountInPlay !== null ? `, importe=${amountInPlay.toFixed(2)} €` : ''}). ` +
+              (summarizeSlots(memorySlots) || 'Lead caliente solicitando coordinación directa.'),
+          }
+        : baseHandoff;
+
+    if (handoff.requiresHuman) {
+      updateLeadSession(leadSession.sessionId, { hitlStatus: 'PENDING' });
+      void dispatchToN8n('call-center-intake', {
+        leadId: leadSession.sessionId,
+        channel: 'whatsapp',
+        intent: isHotIntent ? 'agent_hot_lead_escalation' : 'agent_human_handoff',
+        surface: 'inline',
+        phone: '+34693693048',
+        origin: typeof pathname === 'string' && pathname.startsWith('/') ? pathname.slice(0, 180) : '/api/agents/chat',
+        timestamp: new Date().toISOString(),
+        autonomyLevelPct: automationCfg.masterHitlAutonomyLevel,
+        hotLeadThresholdEur: automationCfg.hotLeadThresholdEur,
+        amountEur: amountInPlay,
+        reason: handoff.reason,
+        brief: handoff.handoffBrief,
+      }).catch(() => {});
+    }
+
     return NextResponse.json({
       reply: safeReply,
+      sessionId: leadSession.sessionId,
       agentUsed: agent || (traces.length > 0 ? traces[0].message.to : 'omni-supervisor-daemon'),
       traces,
       killSwitch: false,
@@ -708,6 +778,17 @@ export async function POST(req: Request): Promise<NextResponse> {
       // 🧠 Estado del hilo para que el cliente lo persista y lo reenvíe en el
       // siguiente turno (memoria real entre sesiones vía localStorage).
       consultation,
+      leadSessionSummary: {
+        sessionId: leadSession.sessionId,
+        location: leadSession.location,
+        eventDate: leadSession.eventDate,
+        pax: leadSession.pax,
+        turnsCount: leadSession.turnsCount,
+      },
+      automationPolicy: {
+        masterHitlAutonomyLevel: automationCfg.masterHitlAutonomyLevel,
+        hotLeadThresholdEur: automationCfg.hotLeadThresholdEur,
+      },
       // 🌐 Fuentes web citadas (transparencia y trazabilidad del dato verificado).
       webSources: grounding?.sources ?? [],
       // 🔌 Trazabilidad de las herramientas: qué motor calculó qué cifra.

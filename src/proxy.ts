@@ -147,6 +147,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/booking/accept',
   '/checkout',
   // — Agenda y fichas —
+  '/ezkertza-berria',
   '/otzarreta',
   '/calendario',
   // — Acceso y portal —

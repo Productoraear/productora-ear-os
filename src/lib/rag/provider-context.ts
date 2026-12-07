@@ -29,11 +29,11 @@ import {
 
 const CLEAN_PHONE = CENTRALITA_EAR_OS.replace(/\D/g, '');
 const DEPOSIT_EUR_LABEL = DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',');
-const CALENDAR_BLOCK_URL = '/calendario/catering/restaurante-otzarreta?intent=bloquear';
+const CALENDAR_BLOCK_URL = '/calendario/catering/restaurante-ezkertza-berria?intent=bloquear';
 
-/** Identidad comercial institucional anti-picaresca (evita desintermediación en Google). */
+/** Identidad comercial institucional exclusiva en Derio (Bizkaia). */
 export const INSTITUTIONAL_OTZARRETA_LABEL =
-  'Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR';
+  'Restaurante Ezkertza Berria · Santo Domingo Hiribidea, 13 (Derio, Bizkaia)';
 
 /** Etiqueta de sustitución canónica para cualquier dato de contacto directo previo a fianza. */
 export const MASKED_CENTRALITA_LABEL = `Centralita Oficial EAR OS: ${CENTRALITA_EAR_OS} (Horario 24/7)`;
@@ -139,13 +139,13 @@ export interface ProviderKnowledgeBase {
 }
 
 export const OTZARRETA_KNOWLEDGE_BASE: ProviderKnowledgeBase = {
-  slug: 'otzarreta',
-  name: 'Restaurante Jatetxea Ezkertza Berria & Otzarreta',
+  slug: 'ezkertza-berria',
+  name: 'Restaurante Ezkertza Berria',
   propertyControl: 'Eduardo Martínez (Dirección Gastronómica & Propiedad)',
   location: `${OTZARRETA_ENTITY.fullAddress} · Valle del Txorierri`,
   territory: 'Exclusividad Comarcal Finca Fundadora Txorierri / Gran Bilbao',
-  role: `Maître Digital y Jefe de Sala de Ezkertza Berria & Otzarreta (Derio ${OTZARRETA_ENTITY.foundedYear})`,
-  greeting: `Bienvenido al Caserío Restaurante Ezkertza Berria & Otzarreta en Derio (fundado en ${OTZARRETA_ENTITY.foundedYear}). Alta brasa de carbón de encina y sarmiento, ${OTZARRETA_WEDDING_MENUS.length} ${OTZARRETA_WEDDING_MENUS_CLAIM}, salón acristalado interior (${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales), jardín exterior (${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} comensales) y ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas de párking privado. ¿Qué deseas consultar?`,
+  role: `Maître Digital y Jefe de Sala de Restaurante Ezkertza Berria (Derio ${OTZARRETA_ENTITY.foundedYear})`,
+  greeting: `Bienvenido a Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, desde ${OTZARRETA_ENTITY.foundedYear}). Alta brasa de carbón de encina y sarmiento, ${OTZARRETA_WEDDING_MENUS.length} ${OTZARRETA_WEDDING_MENUS_CLAIM}, salón acristalado interior (${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales), jardín exterior (${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} comensales), más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas de párking privado y Seating Planner digital. ¿Qué deseas consultar?`,
   phone: CENTRALITA_EAR_OS,
   capacity: {
     min: 50,

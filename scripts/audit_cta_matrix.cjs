@@ -135,18 +135,18 @@ check(
   'Seating Planner no enlaza a /presupuesto'
 );
 
-// 6. Verificación de Otzarreta
-const otzarretaPath = path.join(REPO_ROOT, 'src', 'app', '(public)', 'otzarreta', 'page.tsx');
+// 6. Verificación de Restaurante Ezkertza Berria (/ezkertza-berria)
+const otzarretaPath = path.join(REPO_ROOT, 'src', 'app', '(public)', 'ezkertza-berria', 'page.tsx');
 const otzarretaContent = fs.readFileSync(otzarretaPath, 'utf8');
 check(
-  'Otzarreta no contiene href="#" huérfano',
+  'Ezkertza Berria no contiene href="#" huérfano',
   !otzarretaContent.includes('href="#"'),
-  'Se detectó href="#" en otzarreta/page.tsx'
+  'Se detectó href="#" en ezkertza-berria/page.tsx'
 );
 check(
-  'Otzarreta utiliza resolveProviderCalendarHref para bloqueo de fecha',
+  'Ezkertza Berria utiliza resolveProviderCalendarHref para bloqueo de fecha',
   otzarretaContent.includes('resolveProviderCalendarHref(OTZARRETA_CTA_SOURCE'),
-  'Otzarreta no usa el motor canónico de calendario'
+  'Ezkertza Berria no usa el motor canónico de calendario'
 );
 
 // 7. Verificación de Presupuesto

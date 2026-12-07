@@ -194,6 +194,17 @@ export function assembleMultiVaultRAGContext(userQuery: string, pathname: string
 
   const sections: string[] = [];
 
+  if (pathname.includes('ezkertza') || /ezkertza|derio|seating|mesa/i.test(userQuery)) {
+    sections.push(
+      `FICHA INTEGRAL EZKERTZA BERRIA & ECOSISTEMA EAR OS (${OTZARRETA_KNOWLEDGE_BASE.name}):\n` +
+        `- Ubicación: ${OTZARRETA_KNOWLEDGE_BASE.location}\n` +
+        `- Aforos y Parking: salón ${OTZARRETA_KNOWLEDGE_BASE.capacity.min}-${OTZARRETA_KNOWLEDGE_BASE.capacity.diningRoom} pax, carpa/finca hasta ${OTZARRETA_KNOWLEDGE_BASE.capacity.estateMax} pax, 1 boda/día, párking privado gratuito >120 plazas.\n` +
+        `- Seating Planner CAD 2D: distribución interactiva de mesas disponible en /seating-planner.\n` +
+        `- Producción Técnica & Acústica: ${OTZARRETA_KNOWLEDGE_BASE.acousticsPolicy}\n` +
+        `- Condiciones y Reglas SSOT: ${OTZARRETA_KNOWLEDGE_BASE.depositPolicy} Split Soberano 80/10/10 y Centralita ${OTZARRETA_KNOWLEDGE_BASE.phone}.`,
+    );
+  }
+
   if (trojanHit) {
     sections.push(
       `ESCAPARATE CABALLO DE TROYA (${trojanHit.headline}):\n- ${trojanHit.factualSummary}\n- Cierre sugerido: ${trojanHit.conversionPrompt}`,

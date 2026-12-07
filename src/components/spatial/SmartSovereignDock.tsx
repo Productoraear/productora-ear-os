@@ -29,7 +29,7 @@ export interface SmartSovereignDockProps {
   readonly initialPax?: number;
 }
 
-const OTZARRETA_ROUTE_RE = /^\/otzarreta(?:\/|$)/i;
+const OTZARRETA_ROUTE_RE = /^\/(?:ezkertza-berria|otzarreta|restaurante-otzarreta)(?:\/|$)/i;
 const ARTISTS_ROUTE_RE = /^\/artistas(?:\/|$)/i;
 
 function formatCentsToEur(cents: number): string {
@@ -83,7 +83,7 @@ export function SmartSovereignDock({
   const cleanWhatsappPhone = CENTRALITA_EAR_OS.replace(/[^\d]/g, '');
   const whatsappHref = `https://wa.me/${cleanWhatsappPhone}?text=${encodeURIComponent(
     isOtzarretaRoute
-      ? `Hola Centralita Oficial EAR OS, solicito disponibilidad en el Asador de Gala en Derio (Txorierri) para ${pax} pax (${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`
+      ? `Hola Centralita Oficial EAR OS, solicito disponibilidad en Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia) para ${pax} pax (${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`
       : isArtistsRoute
         ? 'Hola Centralita EAR OS, solicito disponibilidad y presupuesto artístico para mi evento.'
         : `Hola Centralita EAR OS, solicito reserva asistida (${pax} pax · ${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`,

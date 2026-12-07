@@ -177,6 +177,7 @@ function scanPublicAndWebhooks() {
     { route: '/academia', title: 'Academia EAR', ceoCore: true, status: 'REAL' },
     { route: '/proveedores', title: 'Directorio Proveedores', ceoCore: true, status: 'REAL' },
     { route: '/fincas', title: 'Red de Fincas B2B', ceoCore: true, status: 'REAL' },
+    { route: '/ezkertza-berria', title: 'Restaurante Ezkertza Berria (Derio)', ceoCore: true, status: 'REAL' },
     { route: '/profesionales', title: 'Puerta Profesionales', ceoCore: false, status: 'REAL' },
     { route: '/afiliados', title: 'Portal Afiliados', ceoCore: false, status: 'REAL' },
     { route: '/reservar/solista', title: 'Checkout Edwin Paciente Cero (50%)', ceoCore: true, status: 'REAL' },

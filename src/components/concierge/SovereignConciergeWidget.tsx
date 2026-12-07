@@ -85,21 +85,21 @@ interface ChatMessage {
  * quien llega por la agenda (que es lo que enlazan los CTA) pierde los chips
  * de contexto y el agente responde como una conserjería genérica.
  */
-const OTZARRETA_SURFACE_PATTERN = /(?:^|\/)(?:otzarreta|restaurante-otzarreta)(?:\/|$)/i;
+const OTZARRETA_SURFACE_PATTERN = /(?:^|\/)(?:ezkertza-berria|restaurante-ezkertza-berria|otzarreta|restaurante-otzarreta)(?:\/|$)/i;
 
 function isOtzarretaSurfaceRoute(pathname: string): boolean {
   return OTZARRETA_SURFACE_PATTERN.test(pathname);
 }
 
 /**
- * Ficha insignia `/otzarreta` (y sus subrutas). En esa ruta toda la conversión
+ * Ficha insignia `/ezkertza-berria` (y legacy `/otzarreta` con sus subrutas). En esa ruta toda la conversión
  * se delega en el CTA flotante de WhatsApp directo a la Centralita
  * (`FloatingWhatsAppCta`): aquí se desactiva el modal web del Concierge para
  * evitar la superposición de disparadores flotantes y no desviar tráfico de la
  * centralita. A diferencia de `OTZARRETA_SURFACE_PATTERN`, NO incluye la agenda
- * `/calendario/.../restaurante-otzarreta`, donde el Concierge sí opera.
+ * `/calendario/...`, donde el Concierge sí opera.
  */
-const OTZARRETA_FLAGSHIP_PATTERN = /^\/otzarreta(?:\/|$)/i;
+const OTZARRETA_FLAGSHIP_PATTERN = /^\/(?:ezkertza-berria|otzarreta)(?:\/|$)/i;
 
 interface DomEntityContext {
   readonly asin: string | null;
@@ -166,12 +166,12 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   }
   if (isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
     return {
-      title: 'Asador Tradicional de Gala en Derio (Txorierri)',
+      title: 'Restaurante Ezkertza Berria · Derio (Bizkaia)',
       badge: OTZARRETA_WEDDING_MENUS_CLAIM,
-      greeting: `Bienvenido al Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR. Alta brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez, salón acristalado de 50 a 200 comensales (carpa climatizada exterior hasta 350 pax) y menús de gala desde 145 € hasta 185 € + IVA. ¿Qué deseas consultar?`,
+      greeting: `Bienvenido a Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia). Alta brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez, salón acristalado de 50 a 200 comensales (carpa climatizada exterior hasta 350 pax), más de 120 plazas de párking privado y menús de gala desde 145 € hasta 185 € + IVA. ¿Qué deseas consultar?`,
       category: 'Fincas',
-      providerName: 'Asador Tradicional de Gala en Derio (Txorierri) - Finca Asociada a Productora EAR',
-      suggestedWa: 'Hola Centralita Oficial EAR OS, deseo consultar disponibilidad y menús en el Asador Tradicional de Gala en Derio (Txorierri).',
+      providerName: 'Restaurante Ezkertza Berria',
+      suggestedWa: 'Hola Centralita Oficial EAR OS, deseo consultar disponibilidad y menús en Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia).',
     };
   }
   if (pathname.includes('/fincas')) {
@@ -363,7 +363,7 @@ export function SovereignConciergeWidget({
 
   // Inicializar bienvenida sin reiniciar ni borrar conversaciones activas (§2.4)
   useEffect(() => {
-    const surfaceKey = isOtzarretaSurface ? 'otzarreta' : pathname;
+    const surfaceKey = isOtzarretaSurface ? 'ezkertza-berria' : pathname;
     setMessages((prev) => {
       if (prev.length === 0) {
         lastGreetingRouteRef.current = surfaceKey;
@@ -563,7 +563,7 @@ export function SovereignConciergeWidget({
       setIsSending(true);
 
       try {
-        const detectedSlug = isOtzarretaSurface ? 'otzarreta' : '';
+        const detectedSlug = isOtzarretaSurface ? 'restaurante-ezkertza-berria' : '';
         const historyPayload = messagesRef.current
           .filter((m) => m.id !== 'initial-greeting' && m.id !== userMsg.id)
           .slice(-40)

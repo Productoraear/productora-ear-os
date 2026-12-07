@@ -178,6 +178,7 @@ export async function POST(request: Request) {
       /\b(?:b2g|licitaci[oó]n|licitaciones|ayuntamiento|art\.?\s*118|lcsp|contrato menor|facturae|dir3)\b/i.test(contextProbe);
 
     const isOtzarretaTenantPath =
+      safePathname.includes('ezkertza') ||
       safePathname.includes('otzarreta') ||
       safePathname.includes('restaurante-eduardo-martinez');
 
@@ -223,7 +224,7 @@ export async function POST(request: Request) {
     const sovereignTurn = await processSovereignAgentTurn({
       message,
       sessionId: (body as { sessionId?: string }).sessionId || ip,
-      providerSlug: isOtzarreta ? 'otzarreta' : isProviderFicha ? (pageContext.name || undefined) : undefined,
+      providerSlug: isOtzarreta ? 'restaurante-ezkertza-berria' : isProviderFicha ? (pageContext.name || undefined) : undefined,
       pathname: safePathname,
       history,
     });

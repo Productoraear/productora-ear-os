@@ -296,3 +296,6 @@ graphify-out/
 EAR_OS_GENOMA_TOTAL_*.md
 !EAR_OS_GENOMA_TOTAL_ARQUITECTURA_FORENSE_SOTA.md
 
+# Exportaciones crudas de workflows reales de n8n (nunca subir al repo)
+n8n-workflows/live_export/
+

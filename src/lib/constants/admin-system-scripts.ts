@@ -139,6 +139,30 @@ export const ADMIN_SYSTEM_SCRIPTS: readonly SystemScriptItem[] = Object.freeze([
     description: 'Audita los ratios de contraste AA en las 10 rutas principales.',
     badge: 'WCAG',
   },
+  {
+    id: 'sim_mariachis_live',
+    name: 'Simulador Visual Chrome: Mariachis Centralita',
+    command: 'node scripts/simulate_browser_live.mjs --scenario=mariachis-centralita --base=http://127.0.0.1:3007',
+    category: 'payments_webhooks',
+    description: 'Abre Chrome visible en local (localhost:3007), prueba WhatsApp + call-center-intake y copia el reporte al portapapeles.',
+    badge: 'Chrome Live',
+  },
+  {
+    id: 'sim_agente_bateria_live',
+    name: 'Simulador Visual Chrome: Batería Agente IA (6 Turnos)',
+    command: 'node scripts/simulate_browser_live.mjs --scenario=agente-bateria --base=http://127.0.0.1:3007',
+    category: 'payments_webhooks',
+    description: 'Ejecuta batería multi-turno (350 €, 31-feb, injection, >100 km, escalado humano) en Chrome local y copia resumen a Ctrl+V.',
+    badge: 'Batería 6T',
+  },
+  {
+    id: 'sim_fincas_b2b_live',
+    name: 'Simulador Visual Chrome: Fincas B2B & Simulador',
+    command: 'node scripts/simulate_browser_live.mjs --scenario=fincas-b2b --base=http://127.0.0.1:3007',
+    category: 'payments_webhooks',
+    description: 'Verifica en Chrome visible el simulador de menús 2026 -> centralita + captura HTTP/consola con volcado al portapapeles.',
+    badge: 'Fincas Live',
+  },
 ] as const);
 
 export const SCRIPT_CATEGORY_METADATA: Record<

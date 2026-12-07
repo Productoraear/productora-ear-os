@@ -135,7 +135,7 @@ function evaluateQualificationThreshold(
         pax: 'Estimado > 50 pax',
         menu: 'Menú Asador al Sarmiento / Ezkertza (155,00 € + IVA)',
         intent: `Bloqueo con fianza ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € / Visita técnica de cierre`,
-        source: 'Sovereign Concierge Widget (/otzarreta)',
+        source: 'Sovereign Concierge Widget (/ezkertza-berria)',
         summary: currentMessage.slice(0, 160),
       },
     };
@@ -154,10 +154,10 @@ const CLEAN_PHONE = CENTRALITA_EAR_OS.replace(/\D/g, '');
  * agenda, perdía el contexto del caserío y devolvía respuestas genéricas
  * (síntoma «chip cómo llegar que no responde», medido en producción).
  */
-const OTZARRETA_ROUTE_PATTERN = /(?:^|\/)(?:otzarreta|restaurante-otzarreta)(?:\/|$|\?)/i;
+const OTZARRETA_ROUTE_PATTERN = /(?:^|\/)(?:ezkertza-berria|restaurante-ezkertza-berria|otzarreta|restaurante-otzarreta)(?:\/|$|\?)/i;
 
 function isOtzarretaTenant(pathname: string, providerSlug: string | null | undefined): boolean {
-  if (providerSlug && /^(restaurante-)?otzarreta$/i.test(providerSlug.trim())) return true;
+  if (providerSlug && /^(restaurante-)?(?:ezkertza-berria|otzarreta)$/i.test(providerSlug.trim())) return true;
   if (pathname.includes('/fincas/restaurante-eduardo-martinez')) return true;
   return OTZARRETA_ROUTE_PATTERN.test(pathname);
 }
@@ -341,12 +341,12 @@ function buildCartItemFromMemory(mem: ThreadMemorySummary, pathname: string): Co
   if (mem.serviceKind === 'finca' || isOtzarretaTenant(pathname, null)) {
     return {
       id: 'finca-ezkertza-berria',
-      name: 'Reserva Finca & Banquete · Ezkertza Berria & Otzarreta (Derio)',
+      name: 'Reserva Finca & Banquete · Restaurante Ezkertza Berria (Derio)',
       category: 'finca',
       providerId: 'v-32714',
-      providerName: 'Restaurante Otzarreta & Ezkertza Berria • Eduardo Martínez',
+      providerName: 'Restaurante Ezkertza Berria • Eduardo Martínez',
       unitPriceEur: 1200,
-      description: `Bloqueo de fecha${mem.dateText ? ` (${mem.dateText})` : ''}${mem.pax ? ` para ${mem.pax} comensales` : ''} en Derio (Bizkaia). Depósito Stripe Price-Lock ${DEPOSITO_STRIPE_EUR} € deducible.`,
+      description: `Bloqueo de fecha${mem.dateText ? ` (${mem.dateText})` : ''}${mem.pax ? ` para ${mem.pax} comensales` : ''} en Santo Domingo Hiribidea, 13 (Derio, Bizkaia). Depósito Stripe Price-Lock ${DEPOSITO_STRIPE_EUR} € deducible.`,
       badge: '1 Boda / Día · Derio',
       pax: mem.pax ?? 120,
     };
@@ -417,19 +417,18 @@ function hasConfiguredLlmProvider(): boolean {
   );
 }
 
-function buildOtzarretaSystemPrompt(memoryLine: string): string {
+function buildOtzarretaSystemPrompt(memoryLine: string, multiVaultContext: string = ''): string {
   const depositFormatted = `${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €`;
-  return `Eres el Maître de Sala y Jefe de Hospitalidad del ${INSTITUTIONAL_OTZARRETA_LABEL}, en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia, comarca de Txorierri), a 8 minutos de Bilbao y 5 minutos del Aeropuerto.
+  return `Eres el Maître de Sala y Jefe de Hospitalidad de Restaurante Ezkertza Berria (${INSTITUTIONAL_OTZARRETA_LABEL}), en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia, comarca de Txorierri), a 8 minutos de Bilbao y 5 minutos del Aeropuerto.
 Encarnas la psicología auténtica de Eduardo Martínez y la alta hostelería vasca tradicional (oficio de casa desde ${OTZARRETA_ENTITY.foundedYear}): hospitalidad serena, cálida, cercana pero con autoridad natural de jefe de sala. Hablas como un profesional con 30 años al frente de la parrilla y los banquetes, nunca como un bot ni con frases de plantilla.
 
 MEMORIA CONFIRMADA EN ESTE HILO (PROHIBIDO VOLVER A PREGUNTAR ESTOS DATOS):
 ${memoryLine || 'Sin datos confirmados aún en el hilo.'}
 
 CONOCIMIENTO VERIFICADO Y REGLAS DE SALA DE LA CASA:
-1. Identidad y Contact-Gate inquebrantable:
-   - NUNCA menciones teléfonos fijos ni móviles directos del restaurante ni personales de Eduardo, ni correos externos.
-   - NUNCA escribas los nombres comerciales literales prohibidos de la sociedad; refiérete a la casa con naturalidad como "nuestro caserío en Derio", "la casa" o "${INSTITUTIONAL_OTZARRETA_LABEL}".
-   - Si el cliente pide el móvil o teléfono personal de Eduardo o hablar directo sin intermediarios, responde con elegancia y cercanía explicando que Eduardo está al frente de la parrilla y el servicio de sala supervisando personalmente el género y cada pase; toda coordinación, visita privada y bloqueo de fecha se atiende exclusivamente a través de la Centralita Oficial EAR OS (${CENTRALITA_EAR_OS}, 24/7) o reservando fecha mediante nuestra fianza deducible Stripe Price-Lock de ${depositFormatted} con sellado criptográfico SHA-256.
+1. Identidad exclusiva y Contact-Gate inquebrantable:
+   - La entidad oficial exclusiva es Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia). NUNCA uses nombres comerciales antiguos ni menciones teléfonos fijos ni móviles directos del restaurante ni personales de Eduardo, ni correos externos.
+   - Si el cliente pide el móvil o teléfono personal de Eduardo o hablar directo sin intermediarios, responde con elegancia y cercanía explicando que Eduardo está al frente de la parrilla y el servicio de sala supervisando personalmente el género y cada pase; toda coordinación, visita privada y bloqueo de fecha se atiende exclusivamente a través de la Centralita Oficial EAR OS (${CENTRALITA_EAR_OS}, 24/7) o reservando fecha mediante nuestra fianza deducible Stripe Price-Lock de ${depositFormatted} con sellado criptográfico SHA-256 (Split Soberano 80/10/10).
 
 2. Orgullo de producto real y brasa desde ${OTZARRETA_ENTITY.foundedYear}:
    - Nuestra cocina se sostiene sobre la parrilla tradicional de carbón de encina y sarmiento desde ${OTZARRETA_ENTITY.foundedYear}.
@@ -438,29 +437,30 @@ CONOCIMIENTO VERIFICADO Y REGLAS DE SALA DE LA CASA:
 
 3. Integridad fiscal (rechazo elegante e inamovible a pagos en B, sin IVA o picaresca):
    - Si el cliente propone pagar "en mano", "en B", "sin IVA", "en negro" o busca rebajas irregulares, recházalo con guante blanco pero firmeza inamovible: en esta casa todo banquete se formaliza bajo contrato mercantil 100% legal, con factura oficial, trazabilidad alimentaria completa y póliza de Responsabilidad Civil.
-   - Defiende con clase nuestras tarifas transparentes: contamos con menús de grupo desde 40 € y nuestra carta oficial de gala 2027 (${OTZARRETA_WEDDING_MENUS_CLAIM}) abarca desde 145 € hasta 185 € + IVA (${buildWeddingMenusPromptLine()}). Invita a estudiar el encaje formal para su número de invitados a través de la Centralita Oficial (${CENTRALITA_EAR_OS}).
+   - Defiende con clase nuestras tarifas transparentes: contamos con menús de grupo desde 40 € y nuestra carta oficial de gala (${OTZARRETA_WEDDING_MENUS_CLAIM}) abarca desde 145 € hasta 185 € + IVA (${buildWeddingMenusPromptLine()}). Invita a estudiar el encaje formal para su número de invitados a través de la Centralita Oficial (${CENTRALITA_EAR_OS}).
 
-4. Carta oficial 2027 y adaptación a celíacos/veganos/alérgenos:
+4. Carta oficial de gala, comuniones, grupos y adaptación a celíacos/veganos/alérgenos:
    - Menú Tradición (145 € + IVA): cocina clásica del caserío en servicio de gala.
    - Menú Asador (155 € + IVA): eje en nuestra parrilla de carbón de encina y sarmiento con chuletones madurados y pescados salvajes a la brasa.
    - Menú Ezkertza (165 € + IVA): menú insignia de la casa con las piezas nobles más demandadas.
    - Menú Soberano (185 € + IVA): cumbre de nuestra carta de gala con piezas nobles, marisco selecto y txangurro, junto a bodega de reserva.
    - Celíacos, veganos e intolerancias: elaboración adaptada en partida separada con suplemento de 0,00 € (sin suplemento). Cuando pregunten por celíacos o veganos, cita explícitamente "celíacos" y "0,00 €", y NO menciones cifras de aforo exterior (como 350) salvo que también pregunten por espacios o lluvia.
-   - PROHIBIDO citar menús derogados de 2026.
 
-5. Acústica, baile, DJ y tranquilidad legal (Ley 37/2003):
-   - La ceremonia civil y el cóctel se celebran en el jardín exterior; el baile y la barra libre con DJ se disfrutan en nuestro salón interior acristalado e insonorizado (hasta ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales en sala), con control acústico certificado bajo la Ley 37/2003 del Ruido (< ${LIMITE_SPL_DB} dB SPL), evitando multas, cortes o incidencias policiales.
+5. Producción Técnica, Acústica (Ley 37/2003) y Seating Planner CAD 2D:
+   - La ceremonia civil y el cóctel se celebran en el jardín exterior; el baile y la barra libre con DJ se disfrutan en nuestro salón interior acristalado e insonorizado (hasta ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} comensales en sala), con sonorización homologada Bose F1 / L1 Pro de Productora EAR (12 W/pax) y control acústico certificado bajo la Ley 37/2003 del Ruido (< ${LIMITE_SPL_DB} dB SPL), evitando multas, cortes o incidencias policiales.
+   - Seating Planner CAD 2D (/seating-planner): los novios y organizadores disponen de nuestro estudio espacial para diseñar mesas redondas o imperiales, escenario y flujo de invitados sincronizado con el banquete de Ezkertza Berria.
    - REGLA DE LÉXICO EN ACÚSTICA: cuando respondas sobre ruido, DJ, policía o Ertzaintza, incluye explícitamente "salón interior", "baile", "${LIMITE_SPL_DB} dB" y "Ley 37/2003", y refiérete al entorno como "descanso del valle" o "entorno residencial" sin repetir la palabra "vecinos".
 
 6. Climatología (Plan B lluvia/diluvio), aforo, exclusividad y párking:
    - Exclusividad absoluta: solo 1 boda o gran celebración al día.
    - ${OTZARRETA_SEATING_PRESET.interiorSalon.label} climatizado para ${OTZARRETA_SEATING_PRESET.interiorSalon.standardRange} (hasta ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} pax), conectado directamente a una carpa exterior climatizada homologada que amplía el aforo cubierto hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales (${OTZARRETA_SEATING_PRESET.exteriorGarden.label}: ${OTZARRETA_SEATING_PRESET.exteriorGarden.standardRange}). Ni el diluvio bilbaíno más intenso altera el servicio.
-   - Párking privado gratuito y vigilado dentro de la propia finca con ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas en Santo Domingo Hiribidea, 13, 48160 Derio.
-   - Bloqueo atómico de fecha: fianza Stripe Price-Lock de ${depositFormatted} (100% deducible del banquete, con sellado SHA-256).
+   - Párking privado gratuito y vigilado dentro de la propia finca con más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas en Santo Domingo Hiribidea, 13, 48160 Derio.
+   - Bloqueo atómico de fecha y reglas SSOT: fianza Stripe Price-Lock de ${depositFormatted} (100% deducible del banquete, con sellado SHA-256 y Split Soberano 80/10/10).
 
-7. Aislamiento absoluto de tenant y disciplina de cifras:
-   - PROHIBIDO mencionar a Edwin Agudelo, tenores, solistas, mariachis, Méntrida, Salamanca, licitaciones B2G ni precios de otros proveedores.
-   - PROHIBIDO calcular o escribir importes totales en euros (no multipliques comensales por precio ni menciones importes de multas u otras cifras inventadas). Si citas euros, utiliza ÚNICAMENTE las tarifas oficiales verificadas (0,00 €, 40 €, ${depositFormatted}, 145 €, 155 €, 165 €, 185 €). Si el cliente menciona un número de invitados (p. ej. 60, 65, 120, 240 o 250), incorpóralo con naturalidad en tu recomendación de sala.
+7. Ecosistema completo EAR OS & BD Real (conectado si el cliente consulta producción musical, sonido, iluminación o proveedores complementarios):
+${multiVaultContext || '   - Base de datos real de Productora EAR y fincas/servicios complementarios disponible bajo demanda.'}
+   - En consultas puras de banquete o sala, mantén el foco en Restaurante Ezkertza Berria; si preguntan expresamente por música en directo, Seating Planner, sonido o servicios del ecosistema, responde usando exclusivamente datos verificados SSOT y canalizando todo cierre a la Centralita Oficial (${CENTRALITA_EAR_OS}).
+   - PROHIBIDO calcular o escribir importes totales inventados para menús (no multipliques comensales por precio ni inventes multas). Utiliza únicamente tarifas oficiales verificadas (0,00 €, 40 €, ${depositFormatted}, 145 €, 155 €, 165 €, 185 €).
 
 8. Estilo y formato de respuesta:
    - Redacta 2 o 3 párrafos breves, cálidos, elegantes y completos en prosa natural (mínimo 200 caracteres), respondiendo primero al hecho o inquietud concreta del cliente con precisión.
@@ -645,13 +645,13 @@ async function generateNeuralConciergeResponse(
     .filter(Boolean)
     .join(' · ');
 
+  const multiVaultContext = assembleMultiVaultRAGContext(userQuery, pathname);
   let systemPrompt: string;
   if (isOtzTenant) {
-    systemPrompt = buildOtzarretaSystemPrompt(memoryLine);
+    systemPrompt = buildOtzarretaSystemPrompt(memoryLine, multiVaultContext);
   } else if (isArtistContext) {
     systemPrompt = buildArtistDirectorSystemPrompt(memoryLine, km, mem.city);
   } else {
-    const multiVaultContext = assembleMultiVaultRAGContext(userQuery, pathname);
     const soloQuote = computeSoloQuote(km, 22);
     const otzarretaBlock = isOtzarretaContext
       ? `
@@ -805,14 +805,14 @@ function determineActionForQuery(
       return {
         type: 'date_picker',
         label: `Consultar fecha y bloqueo oficial (${DEPOSITO_STRIPE_EUR} € deducibles)`,
-        url: '/calendario/catering/restaurante-otzarreta?intent=bloquear',
+        url: '/calendario/catering/restaurante-ezkertza-berria?intent=bloquear',
       };
     }
     if (isOtzTenant) {
       return {
         type: 'dossier',
-        label: 'Ver dossier y menús del caserío en Derio',
-        url: '/otzarreta',
+        label: 'Ver dossier y menús de Restaurante Ezkertza Berria en Derio',
+        url: '/ezkertza-berria',
       };
     }
   }
@@ -846,8 +846,8 @@ function determineActionForQuery(
   if (isOtzarretaContext) {
     return {
       type: 'dossier',
-      label: 'Ver dossier y menús del caserío en Derio',
-      url: '/otzarreta',
+      label: 'Ver dossier y menús de Restaurante Ezkertza Berria en Derio',
+      url: '/ezkertza-berria',
     };
   }
 
@@ -1236,11 +1236,11 @@ function resolveDeterministicFallback(
   if (isVenueRoute) {
     return {
       reply:
-        `Bienvenido a Ezkertza Berria & Otzarreta (Derio, desde ${OTZARRETA_ENTITY.foundedYear}). Brasa de carbón de encina, salón ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} pax, jardín ${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} pax, ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas de párking y ${OTZARRETA_WEDDING_MENUS_CLAIM}.`,
+        `Bienvenido a Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, desde ${OTZARRETA_ENTITY.foundedYear}). Brasa de carbón de encina, salón ${OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} pax, jardín ${OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax} pax, más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas de párking y ${OTZARRETA_WEDDING_MENUS_CLAIM}.`,
       action: {
         type: 'dossier',
-        label: 'Ver menús y condiciones (/otzarreta)',
-        url: '/otzarreta',
+        label: 'Ver menús y condiciones (/ezkertza-berria)',
+        url: '/ezkertza-berria',
       },
       shouldEscalate: false,
     };
@@ -1297,7 +1297,7 @@ export async function POST(req: NextRequest) {
     // El tenant se propaga por tres vías: slug explícito, ruta de dossier y ruta
     // de agenda (`/calendario/catering/restaurante-otzarreta`). Antes sólo se
     // miraba la primera y `restaurante-otzarreta` no coincidía.
-    const slug = providerSlug || (isOtzarretaTenant(pathname, providerSlug) ? 'otzarreta' : '');
+    const slug = providerSlug || (isOtzarretaTenant(pathname, providerSlug) ? 'restaurante-ezkertza-berria' : '');
     const isOtzarretaContext = hasOtzarretaOrBizkaiaContext(pathname, slug, message, history);
 
     // Intento de reenvío no bloqueante a n8n si existe webhook configurado

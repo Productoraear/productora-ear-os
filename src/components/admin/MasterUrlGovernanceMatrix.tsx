@@ -27,7 +27,7 @@ export interface UrlAuditItem {
 const SAMPLE_CORE_URLS: UrlAuditItem[] = [
   { path: '/', category: 'CORE', priority: 1.0, status: 'PUBLICO', lastChecked: '2026-11-02', hasContent: true, issuesCount: 0 },
   { path: '/arsenal', category: 'CORE', priority: 0.9, status: 'PUBLICO', lastChecked: '2026-11-02', hasContent: true, issuesCount: 0 },
-  { path: '/otzarreta', category: 'FINCA', priority: 0.95, status: 'PUBLICO', lastChecked: '2026-11-02', hasContent: true, issuesCount: 0 },
+  { path: '/ezkertza-berria', category: 'FINCA', priority: 0.95, status: 'PUBLICO', lastChecked: '2026-12-07', hasContent: true, issuesCount: 0 },
   { path: '/reservar/solista', category: 'CORE', priority: 1.0, status: 'PUBLICO', lastChecked: '2026-11-02', hasContent: true, issuesCount: 0 },
   { path: '/presupuesto', category: 'CORE', priority: 0.85, status: 'PUBLICO', lastChecked: '2026-11-02', hasContent: true, issuesCount: 0 },
   { path: '/simulador-fincas', category: 'FINCA', priority: 0.9, status: 'PUBLICO', lastChecked: '2026-11-02', hasContent: true, issuesCount: 0 },
@@ -94,7 +94,7 @@ export function MasterUrlGovernanceMatrix() {
           <Search size={16} className="absolute left-3.5 top-3 text-zinc-500" />
           <input
             type="text"
-            placeholder="Buscar ruta (ej. /otzarreta, /bodas)..."
+            placeholder="Buscar ruta (ej. /ezkertza-berria, /bodas)..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-[#050507] border border-white/10 rounded-xl pl-10 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"

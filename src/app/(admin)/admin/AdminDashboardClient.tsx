@@ -327,7 +327,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
       {/* ===================================================================== */}
       {/* 2.05. RESUMEN EJECUTIVO FLAGSHIP (EZKERTZA BERRIA · ALIADO BIZKAIA)    */}
       {/* El detalle completo vive en #panel-eduardo (misma fuente de datos).   */}
-      <PartnerShowcaseTelemetryCard detailHref="/otzarreta#panel-eduardo" />
+      <PartnerShowcaseTelemetryCard detailHref="/ezkertza-berria#ficha-ezkertza-derio" />
 
       {/* 2.1. WHATSAPP PRICE-LOCK EXPRESS GENERATOR (CIERRE RÁPIDO NOVIAS/B2G) */}
       {/* ===================================================================== */}

@@ -45,7 +45,7 @@ for (const arg of args) {
 }
 
 if (routes.length === 0) {
-  routes = ['/experiencia', '/seating-planner', '/otzarreta', '/', '/reservar/solista', '/cotizador'];
+  routes = ['/experiencia', '/seating-planner', '/ezkertza-berria', '/', '/reservar/solista', '/cotizador'];
 
 }
 
@@ -60,8 +60,8 @@ const ROUTE_FILE_MAP = {
     'src/components/seating/SeatingPlanner.tsx',
     'src/components/seating/SeatingBoard.tsx'
   ],
-  '/otzarreta': [
-    'src/app/(public)/otzarreta/page.tsx',
+  '/ezkertza-berria': [
+    'src/app/(public)/ezkertza-berria/page.tsx',
     'src/components/otzarreta/BentoMenuSection.tsx'
   ],
   '/reservar/solista': [

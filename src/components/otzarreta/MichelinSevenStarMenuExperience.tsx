@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { supplierLineMask } from '@/lib/providers/sovereign-lead-gate';
+import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 import {
   OTZARRETA_ENTITY,
   OTZARRETA_WEDDING_MENUS,
@@ -75,6 +76,15 @@ export function MichelinSevenStarMenuExperience({
   const filteredReviews = reviewFilter === 'all'
     ? EZKERTZA_REVIEWS
     : EZKERTZA_REVIEWS.filter((r) => r.category === reviewFilter);
+
+  const trackBlockIntent = (intent: string) => {
+    dispatchCallCenterIntake({
+      channel: 'whatsapp',
+      intent,
+      surface: 'inline',
+      origin: '/ezkertza-berria',
+    });
+  };
 
   const activeWeddingMenu =
     OTZARRETA_WEDDING_MENUS[selectedWeddingIndex] ?? OTZARRETA_WEDDING_MENUS[0];
@@ -350,6 +360,7 @@ export function MichelinSevenStarMenuExperience({
               </p>
               <a
                 href={blockHref}
+                onClick={() => trackBlockIntent('ezkertza_berria_bloquear_menu_gala')}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-6 py-3 text-xs font-extrabold text-black transition-all hover:bg-[#ffe066] sm:text-sm"
               >
                 Bloquear Fecha ({DEPOSITO_STRIPE_EUR} € deducibles)
@@ -467,6 +478,7 @@ export function MichelinSevenStarMenuExperience({
               </div>
               <a
                 href={blockHref}
+                onClick={() => trackBlockIntent('ezkertza_berria_bloquear_dossier')}
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-6 py-3 text-xs font-extrabold text-black transition-all hover:bg-[#ffe066] sm:text-sm"
               >
                 Bloquear este Menú ({DEPOSITO_STRIPE_EUR} € deducibles)
@@ -629,6 +641,7 @@ export function MichelinSevenStarMenuExperience({
                 </span>
                 <a
                   href={blockHref}
+                  onClick={() => trackBlockIntent('ezkertza_berria_reservar_mesa')}
                   className="rounded-xl bg-[#ecb613] px-4 py-2 text-xs font-extrabold text-black hover:bg-[#ffe066]"
                 >
                   Reservar Mesa en Derio
@@ -707,6 +720,7 @@ export function MichelinSevenStarMenuExperience({
           <div className="mt-8 flex justify-end">
             <a
               href={blockHref}
+              onClick={() => trackBlockIntent('ezkertza_berria_menu_vegano')}
               className="flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-xs font-extrabold text-black transition-all hover:bg-emerald-400 sm:text-sm"
             >
               Consultar o incluir menú vegano
@@ -754,6 +768,7 @@ export function MichelinSevenStarMenuExperience({
                 <div className="mt-6 border-t border-white/[0.08] pt-4">
                   <a
                     href={blockHref}
+                    onClick={() => trackBlockIntent('ezkertza_berria_reservar_comunion')}
                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/10 py-2.5 text-xs font-bold text-[#ecb613] transition-all hover:bg-[#ecb613] hover:text-black"
                   >
                     Reservar Comunión en Derio
@@ -815,6 +830,7 @@ export function MichelinSevenStarMenuExperience({
                 <div className="mt-6 border-t border-white/[0.08] pt-4">
                   <a
                     href={blockHref}
+                    onClick={() => trackBlockIntent('ezkertza_berria_cotizar_grupo')}
                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] py-2.5 text-xs font-bold text-white transition-all hover:bg-white/10"
                   >
                     Cotizar Banquete de Grupo
@@ -1082,6 +1098,7 @@ export function MichelinSevenStarMenuExperience({
 
         <a
           href={blockHref}
+          onClick={() => trackBlockIntent('ezkertza_berria_bloquear_fecha_footer')}
           className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#ecb613] px-8 py-3 text-sm font-extrabold text-black transition-all hover:bg-[#ffe066]"
         >
           Bloquear Fecha con {DEPOSITO_STRIPE_EUR} € Deducibles

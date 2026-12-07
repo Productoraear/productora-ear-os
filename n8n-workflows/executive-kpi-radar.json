@@ -1,0 +1,154 @@
+{
+  "name": "EAR OS · Executive KPI Radar",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "executive-kpi-radar",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -420,
+        160
+      ],
+      "id": "9955bc3a-8d73-405b-b030-004265f91f1a",
+      "name": "Webhook executive-kpi-radar",
+      "webhookId": "executive-kpi-radar"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first()?.json || {};\nconst body = raw.body && typeof raw.body === \"object\" ? raw.body : raw;\nconst slug = \"executive-kpi-radar\";\nconst leadId = String(body.leadId || body.sessionId || \"ear-\" + Date.now());\nconst channel = String(body.channel || \"whatsapp\");\nconst intent = String(body.intent || slug);\nconst origin = String(body.origin || \"/\");\nconst reason = String(body.reason || \"\");\nconst brief = String(body.brief || \"\");\nconst amount = body.amountEur !== undefined && body.amountEur !== null ? `${body.amountEur} €` : \"N/A\";\nconst asuntoEmail = `[EAR OS · Telemetría & KPI Ejecutivo EAR OS] ${intent} · ${leadId}`;\nconst mensajeWa = [\n  \"🔔 *Telemetría & KPI Ejecutivo EAR OS*\",\n  \"• ID: \" + leadId,\n  \"• Canal: \" + channel + \" | Origen: \" + origin,\n  \"• Intención: \" + intent,\n  amount !== \"N/A\" ? \"• Importe: \" + amount : \"\",\n  reason ? \"• Motivo HITL: \" + reason : \"\",\n  brief ? \"• Resumen: \" + brief.slice(0, 220) : \"\"\n].filter(Boolean).join(\"\\n\");\nreturn [{ json: { slug, leadId, channel, intent, origin, amount, asuntoEmail, mensajeWa, receivedAt: new Date().toISOString() } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        160
+      ],
+      "id": "9bcc2634-ef83-46cd-bb25-b1f3f76871fd",
+      "name": "Formatear Evento EAR OS"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, workflow: $json.slug, leadId: $json.leadId, receivedAt: $json.receivedAt } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        120,
+        40
+      ],
+      "id": "d88acd89-09fb-4c8e-b90f-51c507a3cabb",
+      "name": "Responder 200 OK"
+    },
+    {
+      "parameters": {
+        "fromEmail": "direccion@productoraear.com",
+        "toEmail": "productoraear@gmail.com",
+        "subject": "={{ $json.asuntoEmail }}",
+        "emailFormat": "text",
+        "text": "={{ $json.mensajeWa }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        120,
+        220
+      ],
+      "id": "1741d663-962c-45eb-8814-f07f7bc98be7",
+      "name": "Alerta Email Ejecutiva",
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "smtp": {
+          "id": "aNTnn4jPbpj6bgoK",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.callmebot.com/whatsapp.php",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{ $env.CENTRALITA_PHONE }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.mensajeWa }}"
+            },
+            {
+              "name": "apikey",
+              "value": "={{ $env.CALLMEBOT_APIKEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        120,
+        380
+      ],
+      "id": "20faa898-3d70-43e7-9e2c-1dca5711413b",
+      "name": "Alerta WhatsApp Centralita",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Webhook executive-kpi-radar": {
+      "main": [
+        [
+          {
+            "node": "Formatear Evento EAR OS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatear Evento EAR OS": {
+      "main": [
+        [
+          {
+            "node": "Responder 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder 200 OK": {
+      "main": [
+        [
+          {
+            "node": "Alerta Email Ejecutiva",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alerta WhatsApp Centralita",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

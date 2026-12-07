@@ -99,6 +99,18 @@ export function resolveCalendarEntity(
   }
 
   const meta = getCalendarEntityKindMeta(kind);
+  if (
+    slug === 'restaurante-ezkertza-berria' ||
+    slug === 'restaurante-otzarreta'
+  ) {
+    return {
+      kind,
+      slug,
+      displayName: 'Restaurante Ezkertza Berria · Derio (Bizkaia)',
+      source: 'provider',
+      category: 'catering',
+    };
+  }
   const provider = findEdgeProviderBySlug(slug);
   if (provider) {
     return {

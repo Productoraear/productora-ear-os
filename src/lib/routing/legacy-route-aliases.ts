@@ -31,6 +31,10 @@
  * fusiona con lo que traiga el visitante sin pisarse.
  */
 export const LEGACY_ROUTE_ALIASES: Readonly<Record<string, string>> = Object.freeze({
+  // — Slug legacy del caserío en Derio → ruta canónica definitiva —
+  '/otzarreta': '/ezkertza-berria',
+  '/restaurante-otzarreta': '/ezkertza-berria',
+
   // — Checkout legado → embudo de reserva canonico (la query se preserva) —
   '/checkout/presupuesto': '/reservar',
 
@@ -60,8 +64,8 @@ export const LEGACY_ROUTE_ALIASES: Readonly<Record<string, string>> = Object.fre
  * desde el Edge Runtime con un 301 real.
  */
 export const LEGACY_PROVIDER_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
-  // Alias reservado del paciente cero hostelero (v-32714) → ficha Otzarreta.
-  '32714': '/otzarreta',
+  // Alias reservado del paciente cero hostelero (v-32714) → ficha Ezkertza Berria.
+  '32714': '/ezkertza-berria',
   '253': '/proveedores/vestidos-de-novia-de-a-bela-noiva-madrid',
   '636': '/proveedores/alqueria-balada-madrid',
   '849': '/proveedores/listas-de-boda-asturias-madrid',

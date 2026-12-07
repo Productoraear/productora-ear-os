@@ -1,0 +1,154 @@
+{
+  "name": "EAR OS · Autonomous Escalation (HITL)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "autonomous-escalation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -420,
+        160
+      ],
+      "id": "ceef2aa3-bed6-44e3-9c62-75d235c099d0",
+      "name": "Webhook autonomous-escalation",
+      "webhookId": "autonomous-escalation"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first()?.json || {};\nconst body = raw.body && typeof raw.body === \"object\" ? raw.body : raw;\nconst slug = \"autonomous-escalation\";\nconst leadId = String(body.leadId || body.sessionId || \"ear-\" + Date.now());\nconst channel = String(body.channel || \"whatsapp\");\nconst intent = String(body.intent || slug);\nconst origin = String(body.origin || \"/\");\nconst reason = String(body.reason || \"\");\nconst brief = String(body.brief || \"\");\nconst amount = body.amountEur !== undefined && body.amountEur !== null ? `${body.amountEur} €` : \"N/A\";\nconst asuntoEmail = `[EAR OS · Escalado Autónomo HITL a Dirección (+34 693 693 048)] ${intent} · ${leadId}`;\nconst mensajeWa = [\n  \"🔔 *Escalado Autónomo HITL a Dirección (+34 693 693 048)*\",\n  \"• ID: \" + leadId,\n  \"• Canal: \" + channel + \" | Origen: \" + origin,\n  \"• Intención: \" + intent,\n  amount !== \"N/A\" ? \"• Importe: \" + amount : \"\",\n  reason ? \"• Motivo HITL: \" + reason : \"\",\n  brief ? \"• Resumen: \" + brief.slice(0, 220) : \"\"\n].filter(Boolean).join(\"\\n\");\nreturn [{ json: { slug, leadId, channel, intent, origin, amount, asuntoEmail, mensajeWa, receivedAt: new Date().toISOString() } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        160
+      ],
+      "id": "114af211-b90f-4b1e-89ba-5df47f400430",
+      "name": "Formatear Evento EAR OS"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, workflow: $json.slug, leadId: $json.leadId, receivedAt: $json.receivedAt } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        120,
+        40
+      ],
+      "id": "527b9e86-354a-4d01-b909-b22dd7a36a23",
+      "name": "Responder 200 OK"
+    },
+    {
+      "parameters": {
+        "fromEmail": "direccion@productoraear.com",
+        "toEmail": "productoraear@gmail.com",
+        "subject": "={{ $json.asuntoEmail }}",
+        "emailFormat": "text",
+        "text": "={{ $json.mensajeWa }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        120,
+        220
+      ],
+      "id": "ecd68e88-d574-4fae-9aa5-735f3676fa7f",
+      "name": "Alerta Email Ejecutiva",
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "smtp": {
+          "id": "aNTnn4jPbpj6bgoK",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.callmebot.com/whatsapp.php",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{ $env.CENTRALITA_PHONE }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.mensajeWa }}"
+            },
+            {
+              "name": "apikey",
+              "value": "={{ $env.CALLMEBOT_APIKEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        120,
+        380
+      ],
+      "id": "5619ec61-f11f-47de-8ba7-e67086465175",
+      "name": "Alerta WhatsApp Centralita",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Webhook autonomous-escalation": {
+      "main": [
+        [
+          {
+            "node": "Formatear Evento EAR OS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatear Evento EAR OS": {
+      "main": [
+        [
+          {
+            "node": "Responder 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder 200 OK": {
+      "main": [
+        [
+          {
+            "node": "Alerta Email Ejecutiva",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alerta WhatsApp Centralita",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

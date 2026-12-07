@@ -41,7 +41,7 @@ interface PartnerShowcaseTelemetryCardProps {
 }
 
 export function PartnerShowcaseTelemetryCard({
-  detailHref = '/otzarreta#ficha-ezkertza-derio'
+  detailHref = '/ezkertza-berria#ficha-ezkertza-derio'
 }: PartnerShowcaseTelemetryCardProps): React.JSX.Element {
   const [snapshot, setSnapshot] = useState<VenueShowcaseSnapshot | null>(null);
 

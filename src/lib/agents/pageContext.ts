@@ -151,7 +151,7 @@ function deriveCategoryFromProfileUrl(profileUrl: string): string | null {
   }
 }
 
-/** Ficha verificada del grupo hostelero que aparece en `/otzarreta`. */
+/** Ficha verificada del restaurante que aparece en `/ezkertza-berria`. */
 function buildOtzarretaContext(pathname: string): PageContext {
   const venues = OTZARRETA_ENTITY.affiliatedVenues;
   const derioVenue = venues[0];
@@ -159,26 +159,25 @@ function buildOtzarretaContext(pathname: string): PageContext {
   const facts: string[] = [];
   if (derioVenue) {
     facts.push(
-      `Sede canónica Ezkertza Berria & Otzarreta (${derioVenue.municipality}, ${derioVenue.province} · comarca Txorierri / Gran Bilbao, a 8 km / 10-12 min de Bilbao y 5 min del aeropuerto de Loiu) · ${derioVenue.address}: salón acristalado de 50 a 200 comensales y hasta ${derioVenue.capacityPax} comensales en finca y carpa botánica, ${derioVenue.parkingSpaces} plazas de parking propio cerrado. ${derioVenue.features.join(' · ')}.`,
+      `Sede canónica exclusiva Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · 48160 Derio, Bizkaia · comarca Txorierri / Gran Bilbao, a 8 min de Bilbao y 5 min del aeropuerto de Loiu): salón acristalado de 50 a 200 comensales y hasta ${derioVenue.capacityPax} comensales en finca y carpa exterior climatizada, más de 120 plazas de parking propio privado. ${derioVenue.features.join(' · ')}.`,
     );
   }
   facts.push(
     'Área de influencia y cobertura en Bizkaia: Derio, Bilbao, Txorierri (Loiu, Sondika, Zamudio, Lezama, Larrabetzu), Mungia, Uribe Kosta (Sopela, Plentzia, Gorliz, Getxo) y Bizkaia central (Erandio, Barakaldo, Basauri, Galdakao, Durango, Amorebieta).',
-    `Historia: ${OTZARRETA_ENTITY.heritage}`,
-    `Menús oficiales 2026: menú de grupos y cenas de empresa desde ${OTZARRETA_ENTITY.menuPriceFromEur} € (menús gastronómicos de grupo entre 65 € y 95 €); menú oficial de boda desde ${OTZARRETA_ENTITY.weddingPriceFromEur} € + IVA (110 € IVA incl., con opciones de 115 € a 145 € + IVA que encajan dentro de presupuestos de hasta 154 €/comensal).`,
+    `Historia y oficio: ${OTZARRETA_ENTITY.heritage}`,
+    `Carta oficial de boda/gala: Menú Tradición (145 € + IVA), Menú Asador (155 € + IVA), Menú Ezkertza (165 € + IVA) y Menú Soberano (185 € + IVA). Menús de grupo desde ${OTZARRETA_ENTITY.menuPriceFromEur} € y celíacos/veganos con suplemento 0,00 €.`,
+    `Seating Planner CAD 2D y Producción Técnica: diseño interactivo de mesas en /seating-planner, sonorización homologada Bose F1 / L1 Pro de Productora EAR (12 W/pax, límite acústico < 75 dB SPL Ley 37/2003) y exclusividad absoluta de 1 boda al día.`,
     `Servicios publicados por la casa: ${OTZARRETA_ENTITY.services.join(', ')}.`,
-    `Cómo se contrata con ellos: a través de la Conserjería EAR OS (${CENTRALITA_EAR_OS}) o del simulador de la ficha oficial (/otzarreta). Validamos disponibilidad para la fecha elegida, agendamos la visita técnica y degustación con la gerencia de Eduardo Martínez y formalizamos el bloqueo de fecha con depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible de la liquidación final del banquete).`,
+    `Cómo se contrata con ellos: a través de la Conserjería EAR OS (${CENTRALITA_EAR_OS}) o desde la ficha oficial (/ezkertza-berria). Validamos disponibilidad para la fecha elegida, agendamos la visita técnica y degustación con Eduardo Martínez y formalizamos el bloqueo de fecha con depósito Stripe Price-Lock de ${DEPOSITO_STRIPE_EUR} € (100% deducible, SHA-256, Split Soberano 80/10/10).`,
   );
 
   return {
     kind: 'venue',
-    id: OTZARRETA_ENTITY.id,
-    name: 'Restaurante Jatetxea Ezkertza Berria & Otzarreta',
+    id: 'restaurante-ezkertza-berria',
+    name: 'Restaurante Ezkertza Berria',
     municipality: 'Derio',
     province: 'Bizkaia',
-    // Gremio declarado por la fuente: sede canónica en Derio (Bizkaia).
     category: 'restaurantes',
-    // Fuera de la matriz del Hub: se confirma por GPS real (nunca 58 km por defecto).
     distanceKmFromHub: null,
     facts,
     missing: [
@@ -189,7 +188,7 @@ function buildOtzarretaContext(pathname: string): PageContext {
       'disponibilidad real de la fecha',
     ],
     guidance:
-      'Estás en la ficha de un recinto colaborador homologado en Derio (Bizkaia · comarca Txorierri / Gran Bilbao). SÍ tienes datos verificados: úsalos y PROHIBIDO decir que no tienes información del recinto. Si el cliente pregunta cómo contratar, cuánto cuesta el menú o qué sede le queda más cerca de Bilbao, Txorierri, Mungia, Uribe Kosta o Bizkaia central, responde directamente con las cifras de Ezkertza Berria & Otzarreta (Santo Domingo Hiribidea, 13, 48160 Derio, a 8-11 km / 10-12 min de Bilbao, salón acristalado de 50-200 pax, hasta 350 pax en finca y carpa, 150 plazas de parking), confirmando que sus menús (desde 40 € grupos y 100 € + IVA bodas/galas) encajan en su presupuesto por comensal. Cuando pregunten por hora límite de música, potencia, exclusividad o disponibilidad exacta de fecha, di que se confirma en visita técnica. No publiques teléfonos del recinto en el chat.',
+      'Estás en la ficha oficial de Restaurante Ezkertza Berria en Derio (Santo Domingo Hiribidea, 13 · Bizkaia). SÍ tienes datos verificados completos (menús de gala 145-185 € + IVA, aforos 50-200 salón y hasta 350 carpa, parking >120 plazas, Seating Planner /seating-planner, producción técnica Bose S-Class <75 dB SPL y reglas SSOT): úsalos con naturalidad y NUNCA uses nombres antiguos. No publiques teléfonos directos del recinto en el chat; canaliza siempre a la Centralita Oficial EAR OS (+34 693 693 048).',
     pathname,
     source: 'pathname',
   };
@@ -374,7 +373,7 @@ export function resolvePageContext(input: { pathname?: unknown; message?: unknow
 
     if (mentionsFlagshipBasque) {
       return {
-        ...buildOtzarretaContext(pathname ?? '/otzarreta'),
+        ...buildOtzarretaContext(pathname ?? '/ezkertza-berria'),
         source: fromMessage !== null ? 'message-url' : source,
       };
     }

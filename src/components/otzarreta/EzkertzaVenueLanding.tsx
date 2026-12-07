@@ -26,6 +26,7 @@ import VenueReviewsCarousel from './VenueReviewsCarousel';
 import VenueExperienceHub from './VenueExperienceHub';
 import { EzkertzaCinematicJourney } from './EzkertzaCinematicJourney';
 import { PartnerShowcaseMetricsPanel } from './PartnerShowcaseMetricsPanel';
+import { EzkertzaCtaTelemetryLink } from './EzkertzaCtaTelemetryLink';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
@@ -101,7 +102,7 @@ function venueJsonLd(): string {
     return JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Restaurant',
-        '@id': 'https://productoraear.com/otzarreta#ezkertza-derio',
+        '@id': 'https://productoraear.com/ezkertza-berria#ezkertza-derio',
         name: EZKERTZA_DERIO_VENUE.name,
         description: EZKERTZA_DERIO_VENUE.about.description,
         address: {
@@ -184,23 +185,24 @@ export function EzkertzaVenueLanding({
                             </div>
                         </div>
                         <div className="pointer-events-auto flex w-full flex-col gap-3 sm:w-auto">
-                            <a
+                            <EzkertzaCtaTelemetryLink
                                 href={blockHref}
-                                data-ear-track="deposit-lock"
+                                intent="ezkertza_berria_bloquear_fecha_hero"
+                                trackAttr="deposit-lock"
                                 className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-[#f7cb45] to-[#ecb613] px-5 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#ecb613]/25 transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto sm:px-7"
                             >
                                 <CalendarCheck className="w-5 h-5 shrink-0" />
                                 Solicitar presupuesto
-                            </a>
-                            <a
+                            </EzkertzaCtaTelemetryLink>
+                            <EzkertzaCtaTelemetryLink
                                 href={whatsappUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                external
+                                intent="ezkertza_berria_whatsapp_hero"
                                 className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl border border-white/15 bg-[#09090d]/85 px-5 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/10 sm:w-auto sm:px-7"
                             >
                                 <MessageCircle className="w-5 h-5 shrink-0 text-emerald-400" />
                                 Consultar disponibilidad
-                            </a>
+                            </EzkertzaCtaTelemetryLink>
                         </div>
                     </div>
                 </div>
@@ -458,23 +460,24 @@ export function EzkertzaVenueLanding({
                     presupuesto final.
                 </p>
                 <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-                    <a
+                    <EzkertzaCtaTelemetryLink
                         href={visitHref}
-                        data-ear-track="visit-request"
+                        intent="ezkertza_berria_visita_tecnica"
+                        trackAttr="visit-request"
                         className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-[#f7cb45] to-[#ecb613] px-6 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#ecb613]/25 transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto sm:px-8"
                     >
                         <CalendarCheck className="w-5 h-5 shrink-0" />
                         Pedir visita técnica
-                    </a>
-                    <a
+                    </EzkertzaCtaTelemetryLink>
+                    <EzkertzaCtaTelemetryLink
                         href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        external
+                        intent="ezkertza_berria_whatsapp_centralita"
                         className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl border border-white/15 bg-[#09090d]/80 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/10 sm:w-auto sm:px-8"
                     >
                         <MessageCircle className="w-5 h-5 shrink-0 text-emerald-400" />
                         Consultar por WhatsApp
-                    </a>
+                    </EzkertzaCtaTelemetryLink>
                 </div>
                 <p className="text-[11px] font-mono text-gray-500">
                     Peaje soberano: toda la coordinación pasa por la Conserjería EAR OS.
