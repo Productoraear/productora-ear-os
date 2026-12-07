@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { createCheckoutSession } from '@/lib/payments';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -123,22 +124,68 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const session = {
-    id: `checkout_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`,
-    status: 'pending' as const,
+  const concept =
+    checkout.metadata?.concept ||
+    checkout.metadata?.productName ||
+    `Reserva S-Class EAR OS (${checkout.orderId})`;
+
+  const stripeMetadata: Record<string, string> = {
+    ...(checkout.metadata ?? {}),
     orderId: checkout.orderId,
-    amount: checkout.amount,
-    currency: checkout.currency,
     customerEmail: checkout.customerEmail,
-    createdAt: new Date().toISOString(),
-    metadata: checkout.metadata,
+    currency: checkout.currency,
   };
 
-  return NextResponse.json(
-    {
-      ok: true,
-      session,
-    },
-    { status: 201 },
-  );
+  try {
+    const stripeSession = await createCheckoutSession({
+      amount: checkout.amount,
+      concept,
+      metadata: stripeMetadata,
+    });
+
+    if (!stripeSession?.url) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'STRIPE_URL_MISSING',
+          details: 'Stripe no devolvió una URL de pago válida.',
+        },
+        { status: 502 },
+      );
+    }
+
+    const session = {
+      id: stripeSession.id,
+      url: stripeSession.url,
+      status: 'pending' as const,
+      orderId: checkout.orderId,
+      amount: checkout.amount,
+      currency: checkout.currency,
+      customerEmail: checkout.customerEmail,
+      createdAt: new Date().toISOString(),
+      metadata: stripeMetadata,
+    };
+
+    return NextResponse.json(
+      {
+        ok: true,
+        id: stripeSession.id,
+        url: stripeSession.url,
+        session,
+      },
+      { status: 201 },
+    );
+  } catch (error: unknown) {
+    const details =
+      error instanceof Error ? error.message : 'Error al iniciar la sesión de Stripe Checkout.';
+    console.error('❌ [PAYMENTS_CHECKOUT_STRIPE_ERROR]:', error);
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'STRIPE_CHECKOUT_UNAVAILABLE',
+        details,
+      },
+      { status: 503 },
+    );
+  }
 }

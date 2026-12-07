@@ -1,5 +1,4 @@
-﻿import CotizadorMariachiUber from '@/components/mariachi/CotizadorMariachiUber';
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -27,6 +26,7 @@ import { MARIACHI_KEYWORDS_METADATA } from '@/lib/constants/mariachi-keyword-mat
 import QuantumColibri from '@/components/brand/QuantumColibri';
 import IntegrityAuditBadge from '@/components/telemetry/IntegrityAuditBadge';
 import ThemeToggle from '@/components/layout/ThemeToggle';
+import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 
 const CANONICAL_URL = 'https://productoraear.com/mariachis';
 
@@ -158,15 +158,18 @@ export default function MariachisPage() {
               <Users size={12} className="text-[#ecb613]" />
               <span>Únete a la Red (0 € fijos)</span>
             </Link>
-            <a
+            <MariachiCtaLink
               href="https://wa.me/34693693048?text=Hola,%20deseo%20consultar%20disponibilidad%20inmediata%20de%20mariachis"
+              channel="whatsapp"
+              intent="mariachi_sticky_wa"
+              surface="floating_cta"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/25 transition-all"
             >
               <MessageCircle size={12} />
               <span>+34 693 693 048</span>
-            </a>
+            </MariachiCtaLink>
           </div>
         </div>
       </div>
@@ -251,15 +254,18 @@ export default function MariachisPage() {
               <span>Calcular Presupuesto Inmediato</span>
               <ArrowRight size={16} />
             </a>
-            <a
-              href="https://wa.me/34693693048?text=Hola,%20deseo%20asesoría%20personalizada%20para%20contratar%20un%20mariachi"
+            <MariachiCtaLink
+              href="https://wa.me/34693693048?text=Hola,%20deseo%20asesor%C3%ADa%20personalizada%20para%20contratar%20un%20mariachi"
+              channel="whatsapp"
+              intent="mariachi_hero_wa"
+              surface="inline"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-8 py-5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/20 hover:border-white/40 text-white font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
             >
               <MessageCircle size={16} className="text-emerald-400" />
               <span>Asesoría Inmediata por WhatsApp</span>
-            </a>
+            </MariachiCtaLink>
           </div>
         </div>
       </section>
@@ -502,22 +508,28 @@ export default function MariachisPage() {
           </p>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <a
+            <MariachiCtaLink
               href="https://wa.me/34693693048?text=Hola,%20necesito%20coordinar%20un%20mariachi%20con%20urgencia"
+              channel="whatsapp"
+              intent="mariachi_urgency_wa"
+              surface="inline"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all shadow-lg shadow-emerald-500/20"
             >
               <MessageCircle size={16} />
               Hablar por WhatsApp (+34 693 693 048)
-            </a>
-            <a
+            </MariachiCtaLink>
+            <MariachiCtaLink
               href="tel:+34693693048"
+              channel="call"
+              intent="mariachi_urgency_call"
+              surface="inline"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-mono text-xs uppercase tracking-wider transition-all"
             >
               <PhoneCall size={16} className="text-[#ecb613]" />
               Llamar a Centralita 24/7
-            </a>
+            </MariachiCtaLink>
           </div>
         </div>
       </section>
@@ -529,15 +541,29 @@ export default function MariachisPage() {
 
       {/* GUARDIÁN VECTORIAL S-CLASS: EL COLIBRÍ CUÁNTICO */}
       <QuantumColibri primaryAccent="#ecb613" />
-    <div className="fixed bottom-4 left-4 right-4 z-50 flex gap-3 md:hidden">
-          <a href="tel:+34693693048" className="flex-1 bg-amber-600 text-white text-center py-3 rounded-xl font-bold shadow-lg">
-            📞 Llamar Centralita
-          </a>
-          <a href="https://wa.me/34693693048?text=Hola,%20deseo%20consultar%20disponibilidad%20inmediata%20de%20mariachis" className="flex-1 bg-emerald-600 text-white text-center py-3 rounded-xl font-bold shadow-lg">
-            💬 WhatsApp Express
-          </a>
-        </div>
-      <div className="fixed bottom-4 left-4 right-4 z-50 flex gap-3 md:hidden"><a href="tel:+34693693048" className="flex-1 bg-amber-600 hover:bg-amber-700 text-white text-center py-3.5 px-4 rounded-xl font-bold shadow-2xl flex items-center justify-center gap-2 text-sm">?? Llamar Centralita</a><a href="[suspicious link removed]" target="_blank" rel="noopener noreferrer" className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-center py-3.5 px-4 rounded-xl font-bold shadow-2xl flex items-center justify-center gap-2 text-sm">?? WhatsApp Express</a></div><div className="fixed bottom-4 left-4 right-4 z-50 flex gap-3 md:hidden"><a href="tel:+34693693048" className="flex-1 bg-amber-600 hover:bg-amber-700 text-white text-center py-3.5 px-4 rounded-xl font-bold shadow-2xl flex items-center justify-center gap-2 text-sm">?? Llamar Centralita</a><a href="[suspicious link removed]" target="_blank" rel="noopener noreferrer" className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-center py-3.5 px-4 rounded-xl font-bold shadow-2xl flex items-center justify-center gap-2 text-sm">?? WhatsApp Express</a></div></main>
+      <div className="fixed bottom-4 left-4 right-4 z-50 flex gap-3 md:hidden">
+        <MariachiCtaLink
+          href="tel:+34693693048"
+          channel="call"
+          intent="mariachi_mobile_dock_call"
+          surface="mobile_dock"
+          className="flex-1 bg-amber-600 text-white text-center py-3 rounded-xl font-bold shadow-lg"
+        >
+          📞 Llamar Centralita
+        </MariachiCtaLink>
+        <MariachiCtaLink
+          href="https://wa.me/34693693048?text=Hola,%20deseo%20consultar%20disponibilidad%20inmediata%20de%20mariachis"
+          channel="whatsapp"
+          intent="mariachi_mobile_dock_wa"
+          surface="mobile_dock"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 bg-emerald-600 text-white text-center py-3 rounded-xl font-bold shadow-lg"
+        >
+          💬 WhatsApp Express
+        </MariachiCtaLink>
+      </div>
+    </main>
   );
 }
 

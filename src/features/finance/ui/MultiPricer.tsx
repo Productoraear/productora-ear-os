@@ -10,16 +10,15 @@ import React, { useState, useEffect, Suspense, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Shield, Zap, Boxes, ArrowRight, Loader2, Users, Activity,
-  Mail, User, MapPin, Calendar, FileText, CheckCircle2, XCircle,
+  Shield, Zap, Boxes, Loader2, Users, Activity,
+  Mail, User, MapPin, FileText, CheckCircle2, XCircle,
   Sparkles, CreditCard, Clock, Truck, Award, Phone, MessageCircle,
-  AlertTriangle, Check, Volume2, Lock, ShieldAlert, HeartHandshake,
-  Heart, Building2, PartyPopper, Flame, ChevronDown, SlidersHorizontal,
+  Volume2, ShieldAlert,
+  ChevronDown, SlidersHorizontal,
   Camera, Gamepad2, Tv
 } from 'lucide-react';
 import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
 import { SClassPricingEngine, SClassQuote } from '@/lib/pricing-engine';
-import { solveHungarian, buildCostMatrix, MatchRequirement, MatchCandidate } from '@/lib/matchmaker/hungarianAlgorithm';
 import { PriceLockBadge } from '@/features/finance/ui/PriceLockBadge';
 import { createDossierFromLead } from '@/app/actions/dossierActions';
 import { CENTRALITA } from '@/lib/phone-constants';
@@ -38,7 +37,6 @@ import {
 import {
   SUPLEMENTO_TRIO,
   SUPLEMENTO_QUINTETO,
-  SUPLEMENTO_MUSICO_ADICIONAL_EUR,
 } from '@/lib/pricing/logistics';
 
 /**
@@ -48,22 +46,68 @@ import {
  * Cruce 1:1 con `src/lib/pricing/logistics.ts::basePriceForFormat` (sin duplicar
  * cifras: todas nacen del SSOT sellado).
  */
+const BOOKING_SERVICE_TO_CATALOG_ID: Record<string, string> = {
+  'booking-solista': 'edwin-solista-350',
+  'booking-gran-ensamble': 'sinfonico-royal',
+  'booking-cuarteto': 'grupo-6-mariachi',
+  'booking-quinteto': 'quinteto-750-mariachi',
+  'booking-sinfonico': 'sinfonico-royal',
+  'booking-octeto': 'octeto-magistral',
+  'booking-banda': 'banda-monumental',
+};
+
+const EDWIN_AGUDELO_SERVICE_IDS = new Set<string>([
+  'solista',
+  'solista-350',
+  'solista-edwin-agudelo',
+  'edwin-solista-350',
+  'trio',
+  'quinteto',
+  'clasico-esencial',
+  'cuarteto-imperial',
+  'quinteto-honor',
+  'quinteto-750-mariachi',
+  'grupo-6-mariachi',
+  'grupo-9-mariachi-pro',
+  'grupo-13-mariachi-premium',
+  'edwin-show-caballo',
+  'booking-solista',
+  'booking-cuarteto',
+  'booking-quinteto',
+  'booking-gran-ensamble',
+  'booking-sinfonico',
+  'booking-octeto',
+  'booking-banda',
+]);
+
 function basePriceEurForFormat(formatId: string): number {
-  if (formatId === 'trio') return TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_TRIO;
-  if (formatId === 'quinteto') return TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_QUINTETO;
+  const canonicalId = BOOKING_SERVICE_TO_CATALOG_ID[formatId] ?? formatId;
+  if (canonicalId === 'trio') return TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_TRIO;
+  if (canonicalId === 'quinteto') return TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_QUINTETO;
 
-  const catalogEntry = PRICING_CATALOG[formatId];
-  const catalogPrice = typeof catalogEntry?.basePrice === 'number' ? catalogEntry.basePrice : 0;
-  const members = typeof catalogEntry?.members === 'number' ? catalogEntry.members : 1;
+  const catalogEntry = PRICING_CATALOG[canonicalId];
+  if (catalogEntry && typeof catalogEntry.basePrice === 'number') {
+    // Suelo canónico de Edwin Agudelo: ninguna figura por debajo de 350,00 €.
+    return Math.max(catalogEntry.basePrice, TARIFA_BASE_SOLISTA_EUR);
+  }
 
-  // Suelo canónico de Edwin Agudelo: ninguna figura por debajo de 350,00 €.
-  const floorPrice = Math.max(catalogPrice, TARIFA_BASE_SOLISTA_EUR);
-  // Grupos (>= 2 integrantes): mínimo 5 músicos y base de quinteto (750,00 €).
-  const groupBase = TARIFA_BASE_SOLISTA_EUR + SUPLEMENTO_QUINTETO;
-  const groupPrice = floorPrice < groupBase ? groupBase : floorPrice;
-  const basePrice = members >= 2 ? groupPrice : floorPrice;
+  return TARIFA_BASE_SOLISTA_EUR;
+}
 
-  return basePrice + Math.max(0, members - 5) * SUPLEMENTO_MUSICO_ADICIONAL_EUR;
+function resolveServicePriceEur(serviceId: string): number {
+  const canonicalId = BOOKING_SERVICE_TO_CATALOG_ID[serviceId] ?? serviceId;
+  if (canonicalId === 'trio' || canonicalId === 'quinteto' || PRICING_CATALOG[canonicalId]) {
+    return basePriceEurForFormat(canonicalId);
+  }
+
+  for (const items of Object.values(SERVICES_CATALOG)) {
+    const found = items.find((item) => item.id === serviceId);
+    if (found && Number.isFinite(found.price) && found.price > 0) {
+      return found.price;
+    }
+  }
+
+  return TARIFA_BASE_SOLISTA_EUR;
 }
 
 /** Tramo logístico BRUTO del selector de provincia (coherente con `selectedProvince`). */
@@ -267,6 +311,7 @@ const MultiPricerContent = () => {
   const [showCartDrawer, setShowCartDrawer] = useState<boolean>(false);
 
   const [loading, setLoading] = useState<boolean>(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [showLeadForm, setShowLeadForm] = useState<boolean>(false);
   const [showGuarantees, setShowGuarantees] = useState<boolean>(false);
 
@@ -299,30 +344,38 @@ const MultiPricerContent = () => {
   // Cálculo de Métricas de Filtros
   const filterMetrics = useMemo(() => calculateFilterSurcharges(ultraFilters), [ultraFilters]);
 
+  const isEdwinBooking = useMemo<boolean>(() => {
+    if (stressServiceCount > 0) return false;
+    return Boolean(
+      (artistTarget && /edwin|agudelo/i.test(artistTarget)) ||
+      selectedServices.some((id) => EDWIN_AGUDELO_SERVICE_IDS.has(id)),
+    );
+  }, [stressServiceCount, artistTarget, selectedServices]);
+
   // 💰 DESGLOSE EN CÉNTIMOS ENTEROS (ZERO FLOATS) — fuente única de la barra fija y del sidebar.
   const mobilePrice = useMemo<MobilePriceBreakdown>(() => {
     const conceptCents = selectedServices.reduce(
-      (sum, id) => sum + Math.round(basePriceEurForFormat(id) * 100),
+      (sum, id) => sum + Math.round(resolveServicePriceEur(id) * 100),
       0,
     );
     const filtersCents = Math.round(
       (quote?.acousticSurcharge || 0) + (filterMetrics.surchargeAmount || 0),
     ) * 100;
-    const province = PROVINCE_RATES[selectedProvince];
     const distanceKm = selectedProvince === 'Madrid' ? 0 : PROVINCE_DISTANCE_KM[selectedProvince] ?? 100;
-    const logisticsEur = quote
-      ? quote.logisticCost + canonicalHotelEur(distanceKm)
-      : canonicalTravelCostEur(distanceKm) + canonicalHotelEur(distanceKm);
-    const logisticsCents = Math.round((logisticsEur * (province?.multiplier ?? 1)) * 100);
+    const logisticsEur = canonicalTravelCostEur(distanceKm) + canonicalHotelEur(distanceKm);
+    const logisticsCents = Math.round(logisticsEur * 100);
 
-    const totalCents = conceptCents + filtersCents + logisticsCents;
+    const urgencyMultiplier =
+      urgencyLevel === 'PRIORITARIA' ? 1.10 : urgencyLevel === 'EXPRESS' ? 1.25 : 1;
+    const subtotalCents = conceptCents + filtersCents + logisticsCents;
+    const totalCents = Math.round(subtotalCents * urgencyMultiplier);
     const depositCents = Math.round(DEPOSITO_STRIPE_EUR * 100);
     // Sutura comercial 50/50 exacta al céntimo: el saldo absorbe el redondeo.
     const reserveCents = Math.round(totalCents * 0.5);
     const balanceCents = totalCents - reserveCents;
 
     const whatsappHref = `${CENTRALITA.whatsapp}?text=${encodeURIComponent(
-      `Hola, referencia de mi cotización en productoraear.com/cotizador: ${selectedOccasion} · ${pax} PAX · ${selectedProvince} · Total ${formatCents(totalCents)} · Fianza de bloqueo ${formatCents(depositCents)}.`,
+      `Hola, referencia de mi cotización en productoraear.com/cotizador: ${selectedOccasion} · ${pax} PAX · ${selectedProvince} · Total ${formatCents(totalCents)} · ${isEdwinBooking ? `Reserva 50% ${formatCents(reserveCents)}` : `Fianza de bloqueo ${formatCents(depositCents)}`}.`,
     )}`;
 
     return {
@@ -335,7 +388,14 @@ const MultiPricerContent = () => {
       balanceCents,
       whatsappHref,
     };
-  }, [selectedServices, quote, filterMetrics, selectedOccasion, pax, selectedProvince]);
+  }, [selectedServices, quote, filterMetrics, selectedOccasion, pax, selectedProvince, urgencyLevel, isEdwinBooking]);
+
+  const chargeNowCents = useMemo<number>(() => {
+    if (mobilePrice.totalCents <= 0) return 0;
+    return isEdwinBooking
+      ? mobilePrice.reserveCents
+      : Math.min(mobilePrice.totalCents, mobilePrice.depositCents);
+  }, [isEdwinBooking, mobilePrice]);
 
   // 📱 Barra fija móvil: se eleva por encima del teclado virtual o de un slider
   // activo (visualViewport) para que el total y el CTA nunca queden fuera de
@@ -421,7 +481,8 @@ const MultiPricerContent = () => {
         const mappedUrgency = urgencyLevel === 'ESTANDAR' ? 'STANDARD' :
           urgencyLevel === 'PRIORITARIA' ? 'PRIORITY' : 'EXPRESS';
 
-        const formatId = PRICING_CATALOG[selectedServices[0]] ? selectedServices[0] : 'clasico-esencial';
+        const primaryCandidate = BOOKING_SERVICE_TO_CATALOG_ID[selectedServices[0]] ?? selectedServices[0];
+        const formatId = PRICING_CATALOG[primaryCandidate] ? primaryCandidate : 'clasico-esencial';
 
         const q = await SClassPricingEngine.generateQuote({
           formatId,
@@ -458,44 +519,59 @@ const MultiPricerContent = () => {
 
   const handleInstantStripeDeposit = async () => {
     setLoading(true);
+    setCheckoutError(null);
     try {
       const serviceObj = Object.values(SERVICES_CATALOG).flat().find(s => selectedServices.includes(s.id));
       const serviceName = serviceObj?.name || 'Mariachi Cuarteto Imperial';
-      const depositVal = mobilePrice.depositCents / 100;
+      const chargeLabel = isEdwinBooking
+        ? `Reserva 50% Edwin Agudelo (${formatCents(chargeNowCents)})`
+        : `Fianza Price-Lock 72h (${formatCents(chargeNowCents)})`;
+      const chargeAmountEur = chargeNowCents / 100;
 
       const res = await fetch('/api/payments/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          amount: depositVal,
-          concept: `Depósito Garantía S-Class (${quote?.sha256Token || '72H-LOCK'})`,
+          amount: chargeAmountEur,
+          concept: `${chargeLabel} (${quote?.sha256Token || '72H-LOCK'})`,
           metadata: {
-            productName: `Reserva & Bloqueo de Fecha S-Class (${formatCents(mobilePrice.depositCents)})`,
+            productName: `${chargeLabel} · ${serviceName}`,
             serviceName: serviceName,
             description: `${serviceName} (${formatCents(mobilePrice.totalCents)}) • ${selectedOccasion} | ${pax} PAX | ${selectedProvince} | Hash: ${quote?.sha256Token || '72H-LOCK'}`,
             sha256Token: quote?.sha256Token || '',
-            formatId: selectedServices[0] || 'clasico-esencial',
+            formatId: BOOKING_SERVICE_TO_CATALOG_ID[selectedServices[0]] ?? (selectedServices[0] || 'clasico-esencial'),
             pax: pax,
             province: selectedProvince,
             occasion: selectedOccasion,
+            isEdwinAgudelo: String(isEdwinBooking),
             finalTotal: mobilePrice.totalCents / 100,
             totalCents: mobilePrice.totalCents,
-            deposit: depositVal,
+            deposit: chargeAmountEur,
             depositCents: mobilePrice.depositCents,
             reserveCents: mobilePrice.reserveCents,
+            chargeNowCents,
             ultraFiltersCount: filterMetrics.activeCount
           }
         })
       });
-      const data = await res.json();
-      if (data.url) {
+      const data = (await res.json()) as {
+        ok?: boolean;
+        url?: string;
+        error?: string;
+        details?: string;
+      };
+      if (res.ok && data.url) {
         window.location.href = data.url;
-      } else {
-        alert(data.error || 'Iniciando pasarela de reserva segura Stripe Live...');
+        return;
       }
+      setCheckoutError(
+        data.details ||
+          data.error ||
+          'No se pudo iniciar la pasarela Stripe. Contacta con Centralita (+34 693 693 048).',
+      );
     } catch (err) {
       console.error(err);
-      alert('Conectando con la pasarela de reserva segura...');
+      setCheckoutError('Error de conexión con la pasarela Stripe. Puedes cerrar tu fecha vía Centralita (+34 693 693 048).');
     } finally {
       setLoading(false);
     }
@@ -729,7 +805,7 @@ const MultiPricerContent = () => {
 
                   <div className="flex justify-between items-center pt-3 border-t border-white/5 text-xs font-mono">
                     <span className="text-white/40 uppercase text-[10px]">Tarifa Base</span>
-                    <span className="font-bold text-white text-sm">{formatCents(Math.round(basePriceEurForFormat(service.id) * 100))}</span>
+                    <span className="font-bold text-white text-sm">{formatCents(Math.round(resolveServicePriceEur(service.id) * 100))}</span>
                   </div>
                 </div>
               );
@@ -785,7 +861,7 @@ const MultiPricerContent = () => {
                 </label>
                 <select
                   value={urgencyLevel}
-                  onChange={e => setUrgencyLevel(e.target.value as any)}
+                  onChange={e => setUrgencyLevel(e.target.value as 'ESTANDAR' | 'PRIORITARIA' | 'EXPRESS')}
                   className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-xs outline-none focus:border-[#ecb613]"
                 >
                   <option value="ESTANDAR" className="bg-black">Estándar (&gt; 30 días)</option>
@@ -905,10 +981,27 @@ const MultiPricerContent = () => {
               <button
                 onClick={handleInstantStripeDeposit}
                 disabled={loading}
-                className="w-full py-4 bg-[#ecb613] hover:bg-amber-300 text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20 active:scale-95"
+                className="w-full py-4 bg-[#ecb613] hover:bg-amber-300 text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20 active:scale-95 disabled:opacity-60"
               >
-                <CreditCard size={16} /> Bloquear Fecha con Fianza ({formatCents(mobilePrice.depositCents)})
+                {loading ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
+                <span>
+                  {isEdwinBooking
+                    ? `Reservar 50% Edwin (${formatCents(chargeNowCents)})`
+                    : `Bloquear Fecha con Fianza (${formatCents(chargeNowCents)})`}
+                </span>
               </button>
+
+              <div
+                className="min-h-[24px]"
+                role="alert"
+                aria-live="polite"
+              >
+                {checkoutError ? (
+                  <p className="rounded-xl border border-rose-500/40 bg-rose-950/30 px-3 py-2 text-[11px] font-mono text-rose-200">
+                    {checkoutError}
+                  </p>
+                ) : null}
+              </div>
 
               <p className="text-[10px] font-mono text-white/40 leading-relaxed text-center">
                 Exención del 50%: la fianza de {formatCents(mobilePrice.depositCents)} se descuenta íntegra del total si el evento se celebra en los 7 días siguientes.
@@ -1307,16 +1400,7 @@ const MultiPricerContent = () => {
         province={selectedProvince}
         pax={pax}
         sha256Token={quote?.sha256Token || ''}
-        isEdwinAgudelo={
-          stressServiceCount > 0
-            ? false
-            : Boolean(
-              (artistTarget && /edwin|agudelo/i.test(artistTarget)) ||
-              selectedServices.some((id) =>
-                ['solista', 'trio', 'quinteto', 'clasico-esencial', 'cuarteto-imperial'].includes(id),
-              ),
-            )
-        }
+        isEdwinAgudelo={isEdwinBooking}
         ultraFiltersCount={filterMetrics.activeCount}
         extraItems={extraCartItems}
       />

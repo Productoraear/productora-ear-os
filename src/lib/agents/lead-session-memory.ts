@@ -217,10 +217,14 @@ export function extractParamsFromText(
         newlyDiscovered.push('eventDate');
       }
     } else {
-      // Regex para fechas en español: "18 de julio de 2027", "24 junio 2027"
-      const esMatch = text.match(
-        /\b(\d{1,2})\s*(?:de|\/)\s*(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|\d{1,2})\s*(?:de|\/)?\s*(202[5-9])?\b/i,
-      );
+      // Regex para fechas en español: "18 de julio de 2027", "18 julio 2027", "18/07/2027"
+      const esMatch =
+        text.match(
+          /\b(\d{1,2})(?:\s*(?:de\s+|\/\s*)|\s+)(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b(?:\s*(?:de\s+|\/\s*)?(202[5-9])\b)?/i,
+        ) ??
+        text.match(
+          /\b(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(202[5-9]))?\b/,
+        );
       if (esMatch) {
         const day = esMatch[1].padStart(2, '0');
         const monthRaw = esMatch[2].toLowerCase();

@@ -31,8 +31,8 @@ import {
   TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import {
-  OTZARRETA_WEDDING_MENUS_CLAIM,
-} from '@/lib/constants/otzarreta-entity';
+  EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM,
+} from '@/lib/constants/ezkertza-berria-entity';
 import { resolveQuickActions } from '@/lib/concierge/quick-actions';
 import {
   computeNextFifoChips,
@@ -89,6 +89,43 @@ const OTZARRETA_SURFACE_PATTERN = /(?:^|\/)(?:ezkertza-berria|restaurante-ezkert
 
 function isOtzarretaSurfaceRoute(pathname: string): boolean {
   return OTZARRETA_SURFACE_PATTERN.test(pathname);
+}
+
+const MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g;
+
+function renderMessageTextWithLinks(text: string): React.ReactNode {
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  const regex = new RegExp(MARKDOWN_LINK_REGEX.source, 'g');
+
+  while ((match = regex.exec(text)) !== null) {
+    const [fullMatch, label, href] = match;
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+    const isExternal = /^https?:\/\//i.test(href);
+    nodes.push(
+      <a
+        key={`md-link-${match.index}-${href}`}
+        href={href}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+        className="font-semibold text-[#ecb613] underline underline-offset-2 transition-colors hover:text-[#ffe066]"
+      >
+        {label}
+      </a>
+    );
+    lastIndex = match.index + fullMatch.length;
+  }
+
+  if (lastIndex === 0) {
+    return text;
+  }
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+  return nodes;
 }
 
 interface DomEntityContext {
@@ -157,7 +194,7 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   if (isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
     return {
       title: 'Restaurante Ezkertza Berria · Derio (Bizkaia)',
-      badge: OTZARRETA_WEDDING_MENUS_CLAIM,
+      badge: EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM,
       greeting: `Bienvenido a Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia). Alta brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez, salón acristalado de 50 a 200 comensales (carpa climatizada exterior hasta 350 pax), más de 120 plazas de párking privado y menús de gala desde 145 € hasta 185 € + IVA. ¿Qué deseas consultar?`,
       category: 'Fincas',
       providerName: 'Restaurante Ezkertza Berria',
@@ -630,7 +667,7 @@ export function SovereignConciergeWidget({
                   }
                 : firstActionLink && typeof firstActionLink.href === 'string'
                   ? {
-                      type: 'dossier',
+                      type: firstActionLink.href.startsWith('https://wa.me/') ? 'whatsapp' : 'dossier',
                       label: String(firstActionLink.label || 'Ver recurso recomendado'),
                       url: firstActionLink.href,
                     }
@@ -710,12 +747,12 @@ export function SovereignConciergeWidget({
 
   const handleDossierClick = useCallback(() => {
     notifyWebhook('dossier_print_click');
-    if (pathname.includes('/portal/proveedor') || pathname.includes('/otzarreta')) {
+    if (pathname.includes('/portal/proveedor') || isOtzarretaSurface) {
       window.print();
     } else {
       window.open('/portal/proveedor', '_blank');
     }
-  }, [notifyWebhook, pathname]);
+  }, [notifyWebhook, pathname, isOtzarretaSurface]);
 
   // Exclude from admin back-office routes
   if (!mounted || pathname.startsWith('/admin') || pathname.startsWith('/panel')) {
@@ -866,7 +903,7 @@ export function SovereignConciergeWidget({
                       <span>Maître de sala</span>
                     </div>
                   )}
-                  <p className="whitespace-pre-wrap">{m.text}</p>
+                  <p className="whitespace-pre-wrap">{renderMessageTextWithLinks(m.text)}</p>
 
                   {/* Attached Action Pill */}
                   {m.action && (
@@ -894,7 +931,16 @@ export function SovereignConciergeWidget({
                       {m.action.type === 'dossier' && (
                         <button
                           type="button"
-                          onClick={handleDossierClick}
+                          onClick={() => {
+                            if (m.action?.url && m.action.url.startsWith('/')) {
+                              setIsOpen(false);
+                              router.push(m.action.url);
+                            } else if (m.action?.url && /^https?:\/\//i.test(m.action.url)) {
+                              window.open(m.action.url, '_blank', 'noopener,noreferrer');
+                            } else {
+                              handleDossierClick();
+                            }
+                          }}
                           className="w-full py-1.5 px-2.5 rounded-lg bg-[#ecb613]/20 hover:bg-[#ecb613]/30 text-amber-300 border border-[#ecb613]/40 font-bold text-[11px] flex items-center justify-between transition-colors"
                         >
                           <span className="flex items-center gap-1.5">

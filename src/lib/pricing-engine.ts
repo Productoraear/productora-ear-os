@@ -1,5 +1,14 @@
 // src/lib/pricing-engine.ts
 import { PRICING_CATALOG } from './constants/pricing-catalog';
+import {
+  DEPOSITO_STRIPE_EUR,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SUPLEMENTO_HOTEL_EUR,
+  VAT_RATE,
+  WATTS_PER_PAX,
+} from './constants/ear-os-ssot';
 
 export interface EventParams {
   formatId: string;
@@ -25,15 +34,15 @@ export interface SClassQuote {
 }
 
 export class SClassPricingEngine {
-  // Fórmula: 12 Watts por persona para presión sonora óptima
-  private static readonly WATTS_PER_PAX = 12;
-  private static readonly COST_PER_KM = 0.5;
+  // Fórmula SSOT: 12 Watts por persona y 0,50 €/km a partir de 100 km exentos
+  private static readonly WATTS_PER_PAX = WATTS_PER_PAX;
+  private static readonly COST_PER_KM = LOGISTICA_EUR_PER_KM;
 
   public static async generateQuote(params: EventParams): Promise<SClassQuote> {
     const format = PRICING_CATALOG[params.formatId];
     if (!format) throw new Error("Formato no reconocido en el catálogo maestro.");
 
-    let basePrice = format.basePrice;
+    const basePrice = format.basePrice;
     let acousticSurcharge = 0;
     const technicalSpecs = [
       `Formación S-Class: ${format.members} integrantes`,
@@ -51,11 +60,14 @@ export class SClassPricingEngine {
       technicalSpecs.push(`+ Infraestructura: Line Array Bose F1 Model 812 (Redundancia N+1)`);
     }
 
-    // 2. Logística Forense
-    const logisticCost = params.distanceKm > 50 ? (params.distanceKm - 50) * this.COST_PER_KM : 0;
+    // 2. Logística Forense (SSOT: primeros 100 km exentos desde Hub Méntrida, 0,50 €/km adicional)
+    const logisticCost =
+      params.distanceKm > LOGISTICA_KM_EXENTOS
+        ? Math.round((params.distanceKm - LOGISTICA_KM_EXENTOS) * this.COST_PER_KM * 100) / 100
+        : 0;
     
-    // 3. Multiplicador de Urgencia
-    const urgencyRates = { STANDARD: 1, PRIORITY: 1.15, EXPRESS: 1.30 };
+    // 3. Multiplicador de Urgencia (sincronizado con UI: Estándar 1x, Prioritaria +10%, Express +25%)
+    const urgencyRates = { STANDARD: 1, PRIORITY: 1.10, EXPRESS: 1.25 } as const;
     const multiplier = urgencyRates[params.urgency];
 
     // 4. Liquidación Total
@@ -83,7 +95,7 @@ export class SClassPricingEngine {
       logisticCost,
       urgencyMultiplier: multiplier,
       finalTotal: parseFloat(finalTotal.toFixed(2)),
-      depositAmount: 100, // Depósito Stripe S-Class reembolsable con Price-Lock SHA-256 (100 €)
+      depositAmount: DEPOSITO_STRIPE_EUR, // Depósito Stripe S-Class reembolsable con Price-Lock SHA-256 (100 €)
       split,
       technicalSpecs,
       sha256Token
@@ -124,8 +136,11 @@ export function calculateMariachiRate(params: BookingParams): RateDetails & { ac
     formatName = catalogItem.name;
   }
   
-  const kmExtra = params.distanciaKm > 50 ? (params.distanciaKm - 50) * 0.5 : 0;
-  const hotel = params.horaFin >= 1 || params.distanciaKm > 200 ? 80 : 0;
+  const kmExtra =
+    params.distanciaKm > LOGISTICA_KM_EXENTOS
+      ? Math.round((params.distanciaKm - LOGISTICA_KM_EXENTOS) * LOGISTICA_EUR_PER_KM * 100) / 100
+      : 0;
+  const hotel = params.horaFin >= 1 || params.distanciaKm > LOGISTICA_KM_HOTEL ? SUPLEMENTO_HOTEL_EUR : 0;
   let subtotal = tarifaBase + kmExtra + hotel;
   
   let acousticPower = 0;
@@ -146,7 +161,7 @@ export function calculateMariachiRate(params: BookingParams): RateDetails & { ac
     acousticPower = (params.pax || 50) * wPax;
   }
   
-  const iva = subtotal * 0.21;
+  const iva = subtotal * VAT_RATE;
   const total = subtotal + iva;
   const costesDirectos = (kmExtra * 0.4) + (hotel > 0 ? 60 : 0) + (subtotal * 0.25);
   const margenBrutoEstimado = Math.max(0.58, Number(((subtotal - costesDirectos) / subtotal).toFixed(2)));

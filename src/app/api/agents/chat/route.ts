@@ -35,6 +35,7 @@ import type {
   ConsultationSnapshot,
   ConsultationSlots,
   ConversationTurn,
+  EventType,
 } from '@/lib/agents/consultationTypes';
 import {
   TARIFA_BASE_SOLISTA_EUR,
@@ -82,6 +83,137 @@ interface ChatRequestBody {
     location?: string;
     price?: string;
   };
+}
+
+type ChatReplySource = 'deepseek' | 'gemini' | 'deterministic_fallback';
+
+function mapLeadEventType(raw: string | null): EventType | null {
+  if (!raw) return null;
+  const normalized = raw.toLowerCase().trim();
+  if (normalized === 'boda') return 'boda';
+  if (normalized === 'serenata') return 'serenata';
+  if (normalized === 'cumpleaños') return 'cumpleaños';
+  if (normalized === 'festejo' || normalized === 'festejo popular') return 'festejo';
+  if (normalized === 'corporativo' || normalized === 'evento corporativo') return 'corporativo';
+  if (normalized === 'b2g') return 'b2g';
+  if (normalized === 'vimume') return 'vimume';
+  return null;
+}
+
+function buildVenueFallbackReply(params: {
+  readonly pageContext: PageContext;
+  readonly message: string;
+  readonly memorySlots: ConsultationSlots;
+  readonly explicitDate: ReturnType<typeof parseExplicitDate>;
+}): string {
+  const { pageContext, message, memorySlots, explicitDate } = params;
+  const isEzkertza = pageContext.id === 'restaurante-ezkertza-berria';
+  const paxText = memorySlots.pax !== null ? ` para ${memorySlots.pax} invitados` : '';
+  const dateText = explicitDate
+    ? ` el ${explicitDate.formattedSpanish}`
+    : memorySlots.dateLabel
+      ? ` (${memorySlots.dateLabel})`
+      : '';
+  const intro =
+    paxText || dateText
+      ? `Para vuestra celebración${paxText}${dateText} en ${pageContext.name}:`
+      : `En ${pageContext.name}:`;
+
+  const asksMenus =
+    /\b(men[uú]s?|carta|comida|cena|platos?|gastronom[ií]a|brasa|parrilla|precio|precios|coste|cel[ií]ac|vegan|alerg|intoleran|catering|banquete)\b/i.test(
+      message,
+    );
+  const asksParking =
+    /\b(p[aá]rking|aparcamiento|aparcar|coches?|acceso|ubicaci[oó]n|d[oó]nde|direcci[oó]n|direccion|llegar|aeropuerto|autob[uú]s|bus|ascensor|accesibil)\b/i.test(
+      message,
+    );
+  const asksSpaces =
+    /\b(aforo|capacidad|sal[oó]n|salones|jard[ií]n|jardines|carpa|ceremonia|terraza|mesas?|espacio|espacios|baile|m[uú]sica|exclusividad|ni[ñn]os|infantil)\b/i.test(
+      message,
+    );
+  const asksAvailability =
+    Boolean(explicitDate) ||
+    /\b(disponibil|libre|fecha|reserv|bloqu|se[ñn]al|fianza|dep[oó]sito|visita|cita|prueba)\b/i.test(
+      message,
+    );
+
+  if (asksMenus) {
+    if (isEzkertza) {
+      return (
+        `${intro}\n\n` +
+        `Contamos con cuatro propuestas de boda elaboradas en nuestra cocina de brasa al carbón de encina y sarmiento bajo la dirección de Eduardo Martínez: ` +
+        `Menú Tradición (145 € + IVA), Menú Asador (155 € + IVA), Menú Ezkertza (165 € + IVA) y Menú Soberano (185 € + IVA), además de menús de grupo desde 40 €. ` +
+        `Adaptamos opciones para celíacos, veganos o cualquier intolerancia sin suplemento.\n\n` +
+        `Si lo deseas, concertamos una visita privada y prueba de menú a través de nuestra Conserjería (${CENTRALITA_EAR_OS}).`
+      );
+    }
+    return (
+      `${intro}\n\n` +
+      `Los menús, tarifas y adaptaciones alimentarias se personalizan en visita privada y prueba de menú directamente con la dirección del recinto. ` +
+      `Podemos coordinarlo hoy mismo desde nuestra Conserjería (${CENTRALITA_EAR_OS}).`
+    );
+  }
+
+  if (asksParking) {
+    if (isEzkertza) {
+      return (
+        `${intro}\n\n` +
+        `Disponemos de parking privado cerrado y gratuito con más de 120 plazas dentro del propio recinto, con acceso cómodo para turismos y autobuses. ` +
+        `Estamos en Santo Domingo Hiribidea, 13 (Derio, Bizkaia), a 8 minutos de Bilbao y 5 minutos del aeropuerto de Loiu, y el caserío cuenta con ascensor y accesos completamente adaptados para personas con movilidad reducida.\n\n` +
+        `¿Quieres que revisemos la disponibilidad de tu fecha o concertemos una visita?`
+      );
+    }
+    return (
+      `${intro}\n\n` +
+      `Los accesos, zonas de aparcamiento y detalles logísticos del recinto se confirman en la visita previa con nuestra Conserjería (${CENTRALITA_EAR_OS}).`
+    );
+  }
+
+  if (asksSpaces) {
+    if (isEzkertza) {
+      return (
+        `${intro}\n\n` +
+        `Celebramos una única boda al día con exclusividad total. El salón acristalado climatizado acoge de 50 a 200 comensales, y junto con los jardines para ceremonia civil, la zona chill out y la carpa exterior climatizada llegamos hasta 350 comensales. ` +
+        `También disponemos de parque infantil con columpios y planificador interactivo de mesas para organizar a vuestros invitados.\n\n` +
+        `¿Te gustaría consultar los menús o comprobar disponibilidad para una fecha concreta?`
+      );
+    }
+    return (
+      `${intro}\n\n` +
+      `El aforo por salón, las zonas exteriores y los horarios se confirman en visita privada junto con la dirección del espacio. ` +
+      `Puedes coordinar la visita desde nuestra Conserjería (${CENTRALITA_EAR_OS}).`
+    );
+  }
+
+  if (asksAvailability) {
+    if (isEzkertza) {
+      return (
+        `${intro}\n\n` +
+        `Verificamos la disponibilidad real en la agenda de Eduardo Martínez y, si encaja con vuestra fecha, concertamos una visita privada al caserío en Derio con prueba de menú. ` +
+        `La exclusividad del día se reserva con una señal de ${DEPOSITO_STRIPE_EUR} €, 100% deducible de la liquidación final del banquete.\n\n` +
+        `¿Quieres que te confirmemos disponibilidad ahora por nuestra Conserjería (${CENTRALITA_EAR_OS}) o prefieres conocer primero los menús y espacios?`
+      );
+    }
+    return (
+      `${intro}\n\n` +
+      `Validamos la disponibilidad real con la dirección del recinto y bloqueamos la fecha con una señal de ${DEPOSITO_STRIPE_EUR} € (100% deducible). ` +
+      `¿Quieres que lo confirmemos por nuestra Conserjería (${CENTRALITA_EAR_OS})?`
+    );
+  }
+
+  if (isEzkertza) {
+    return (
+      `${intro}\n\n` +
+      `Somos un caserío vasco con cocina de brasa al carbón de encina y sarmiento en Derio (a 8 min de Bilbao), con exclusividad de una boda al día, salón acristalado de 50 a 200 comensales (hasta 350 con jardines y carpa), más de 120 plazas de parking privado y menús de gala desde 145 € + IVA.\n\n` +
+      `¿Qué te gustaría consultar primero: menús, espacios, parking o disponibilidad para tu fecha?`
+    );
+  }
+
+  return (
+    `${intro}\n\n` +
+    `Coordinamos visita privada, propuesta gastronómica y disponibilidad real directamente con la dirección del recinto a través de nuestra Conserjería (${CENTRALITA_EAR_OS}). ` +
+    `¿Qué fecha y número aproximado de invitados tenéis en mente?`
+  );
 }
 
 const bus = createOmegaFleet();
@@ -169,17 +301,36 @@ export async function POST(req: Request): Promise<NextResponse> {
         : typeof body.waRef === 'string' && body.waRef.trim().length > 0
           ? body.waRef.trim().slice(0, 80)
           : `web-${createHash('sha256').update(clientIp).digest('hex').slice(0, 16)}`;
+    const explicitDate = parseExplicitDate(message);
     const sessionBefore = getOrCreateLeadSession(leadSessionKey);
-    const { updatedSession: leadSession } = extractParamsFromText(message, sessionBefore);
+    const extracted = extractParamsFromText(message, sessionBefore);
+    const leadSession =
+      explicitDate && !extracted.updatedSession.eventDate
+        ? updateLeadSession(extracted.updatedSession.sessionId, {
+            eventDate: explicitDate.dateIso,
+          })
+        : extracted.updatedSession;
 
     const baseSlots: ConsultationSlots = collectSlots(history, message);
     const memorySlots: ConsultationSlots = {
       ...baseSlots,
+      eventType: baseSlots.eventType ?? mapLeadEventType(leadSession.eventType),
       pax: baseSlots.pax ?? leadSession.pax ?? null,
       city: baseSlots.city ?? leadSession.location ?? null,
-      dateLabel: baseSlots.dateLabel ?? leadSession.eventDate ?? null,
+      dateIso: baseSlots.dateIso ?? explicitDate?.dateIso ?? leadSession.eventDate ?? null,
+      dateLabel: baseSlots.dateLabel ?? explicitDate?.formattedSpanish ?? leadSession.eventDate ?? null,
     };
-    const consultation: ConsultationSnapshot = resolveConsultationState(memorySlots, history, message);
+    const rawConsultation: ConsultationSnapshot = resolveConsultationState(memorySlots, history, message);
+    const consultation: ConsultationSnapshot =
+      pageContext.kind === 'venue' && /hub\s+m[eé]ntrida/i.test(rawConsultation.nextQuestion)
+        ? {
+            ...rawConsultation,
+            nextQuestion:
+              memorySlots.dateLabel === null
+                ? `¿Qué fecha aproximada tenéis prevista para vuestra celebración en ${pageContext.name}?`
+                : `¿Te gustaría consultar los menús, los espacios o concertar una visita privada a ${pageContext.name}?`,
+          }
+        : rawConsultation;
 
     // 🔌 HERRAMIENTAS DETERMINISTAS (patrón Supervisor).
     // El planificador propone qué motores consultar; el MOTOR devuelve la cifra
@@ -325,7 +476,6 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     // 3. Consulta de Disponibilidad Real (Fechas Explícitas vs Próximo Domingo)
     let nextDate: NextAvailableDateResult | null = null;
-    const explicitDate = parseExplicitDate(message);
 
     if (explicitDate) {
       // CASO A: El usuario pide una fecha específica (ej: "31 de diciembre", "Nochevieja", "15 de agosto")
@@ -497,6 +647,9 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     // 9. Síntesis conversacional S-Class (DeepSeek -> Gemini -> Determinista)
     let aiReply = '';
+    let replySource: ChatReplySource = 'deterministic_fallback';
+    let fallbackReason: string | null = null;
+    const providerFailures: string[] = [];
     const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
 
     const formattedTotalEur: string | number = calculatedQuote
@@ -564,10 +717,16 @@ export async function POST(req: Request): Promise<NextResponse> {
         });
         if (dsRes.available && dsRes.content.trim()) {
           aiReply = dsRes.content.trim();
+          replySource = 'deepseek';
+        } else {
+          providerFailures.push('deepseek_unavailable');
         }
       } catch (dsErr: unknown) {
+        providerFailures.push('deepseek_error');
         console.warn('⚠️ [OMNI_CHAT_DEEPSEEK_FALLBACK]:', dsErr);
       }
+    } else {
+      providerFailures.push('deepseek_unconfigured');
     }
 
     // Nivel 2: Google Gemini Flash si DeepSeek no responde o no tiene clave
@@ -591,29 +750,33 @@ export async function POST(req: Request): Promise<NextResponse> {
 
         const chat = model.startChat({ history: geminiHistory });
         const result = await chat.sendMessage(untrustedMessage);
-        aiReply = result.response.text();
+        const geminiText = result.response.text().trim();
+        if (geminiText.length > 0) {
+          aiReply = geminiText;
+          replySource = 'gemini';
+        } else {
+          providerFailures.push('gemini_empty');
+        }
       } catch (geminiErr: unknown) {
+        providerFailures.push('gemini_error');
         console.warn('⚠️ [OMNI_CHAT_GEMINI_FALLBACK]:', geminiErr);
       }
+    } else if (!aiReply) {
+      providerFailures.push('gemini_unconfigured');
     }
 
     // 10. Fallback Determinista S-Class Multidominio (Limpio y sin loro)
     if (!aiReply) {
+      replySource = 'deterministic_fallback';
+      fallbackReason = providerFailures.length > 0 ? providerFailures.join('+') : 'llm_unavailable';
       const fincaLabel: string = activeFincaName.length > 0 ? activeFincaName : 'el recinto';
       if (pageContext.kind === 'venue') {
-        const highlights: string = pageContext.facts.slice(0, 5).join('\n\n');
-        const pending: string = pageContext.missing.slice(0, 3).join(', ');
-        const sessionIntro: string =
-          memorySlots.pax !== null || memorySlots.dateLabel !== null
-            ? `Para vuestra celebración${memorySlots.pax !== null ? ` de **${memorySlots.pax} personas**` : ''}${memorySlots.dateLabel !== null ? ` (${memorySlots.dateLabel})` : ''} en **${pageContext.name}**:\n\n`
-            : `Información oficial de **${pageContext.name}**:\n\n`;
-        aiReply =
-          `${sessionIntro}${highlights}\n\n` +
-          `Los detalles a medida (${pending}) se confirman en visita privada y prueba de menú a través de nuestra Conserjería (${CENTRALITA_EAR_OS}). ` +
-          (explicitDate ? `Para el **${explicitDate.formattedSpanish}** validamos la disponibilidad real y podéis reservar la fecha en exclusiva con una señal de **${DEPOSITO_STRIPE_EUR} €** 100% deducible. ` : '') +
-          `¿Quieres que agendemos la visita o te confirmemos disponibilidad para esa fecha?\n\n` +
-          `[🔒 Solicitar presupuesto para ${pageContext.name} ➔](${actionBookingUrl})\n\n` +
-          `[💬 Coordinar visita y reserva por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${actionWaUrl})`;
+        aiReply = buildVenueFallbackReply({
+          pageContext,
+          message,
+          memorySlots,
+          explicitDate,
+        });
       } else if (pageContext.kind === 'provider') {
         const highlights: string = pageContext.facts.slice(0, 3).join('\n\n');
         const pending: string = pageContext.missing.slice(0, 2).join(', ');
@@ -779,6 +942,8 @@ export async function POST(req: Request): Promise<NextResponse> {
     return NextResponse.json({
       success: true,
       reply: safeReply,
+      source: replySource,
+      fallbackReason,
       sessionId: leadSession.sessionId,
       agentUsed: agent || (traces.length > 0 ? traces[0].message.to : 'omni-supervisor-daemon'),
       traces,
@@ -809,9 +974,24 @@ export async function POST(req: Request): Promise<NextResponse> {
         evidenceSha256: result.envelope.evidenceSha256,
       })) ?? [],
       // 🔗 Enlaces accionables YA calculados por el motor (nunca por el modelo).
-      // Se añade el destino taxonómico cuando la consulta nombra un género.
+      // Se añade el destino taxonómico cuando la consulta nombra un género y los
+      // accesos directos verificados en fichas de recinto.
       actionLinks: [
         ...(toolExecution?.actionLinks ?? []),
+        ...(pageContext.kind === 'venue'
+          ? [
+              {
+                label: `Solicitar presupuesto para ${pageContext.name}`,
+                href: actionBookingUrl,
+                kind: 'venue_quote' as const,
+              },
+              {
+                label: `Coordinar visita por WhatsApp (${CENTRALITA_EAR_OS})`,
+                href: actionWaUrl,
+                kind: 'venue_whatsapp' as const,
+              },
+            ]
+          : []),
         ...(taxonomy.facet !== null
           ? [
               {
