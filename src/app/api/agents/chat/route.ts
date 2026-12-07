@@ -63,6 +63,17 @@ import {
   TAXONOMY_QUOTE_HREF,
   type TaxonomyMatch,
 } from '@/lib/search/taxonomy-index';
+import {
+  OTZARRETA_WEDDING_MENUS,
+  OTZARRETA_GROUP_MENUS,
+  OTZARRETA_COMMUNION_MENUS,
+  OTZARRETA_VEGAN_MENU,
+  EZKERTZA_DAILY_AND_SPECIAL_MENUS,
+} from '@/lib/constants/otzarreta-entity';
+import {
+  getEntityCalendar,
+  syncExternalIcalToEntity,
+} from '@/lib/calendar/entity-calendar-store';
 
 
 
@@ -87,6 +98,411 @@ interface ChatRequestBody {
 
 type ChatReplySource = 'deepseek' | 'gemini' | 'deterministic_fallback';
 
+interface ImpossibleCalendarDate {
+  readonly day: number;
+  readonly month: number;
+  readonly year: number | null;
+  readonly monthName: string;
+  readonly maxDays: number;
+}
+
+const MONTH_NAME_TO_NUMBER: Readonly<Record<string, number>> = {
+  enero: 1,
+  ene: 1,
+  febrero: 2,
+  feb: 2,
+  marzo: 3,
+  mar: 3,
+  abril: 4,
+  abr: 4,
+  mayo: 5,
+  may: 5,
+  junio: 6,
+  jun: 6,
+  julio: 7,
+  jul: 7,
+  agosto: 8,
+  ago: 8,
+  septiembre: 9,
+  setiembre: 9,
+  sep: 9,
+  octubre: 10,
+  oct: 10,
+  noviembre: 11,
+  nov: 11,
+  diciembre: 12,
+  dic: 12,
+};
+
+const MONTH_CANONICAL_NAMES: Readonly<Record<number, string>> = {
+  1: 'enero',
+  2: 'febrero',
+  3: 'marzo',
+  4: 'abril',
+  5: 'mayo',
+  6: 'junio',
+  7: 'julio',
+  8: 'agosto',
+  9: 'septiembre',
+  10: 'octubre',
+  11: 'noviembre',
+  12: 'diciembre',
+};
+
+function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+function getMaxDaysForMonth(month: number, year: number | null): number {
+  if (month === 2) {
+    if (year === null) return 29;
+    return isLeapYear(year) ? 29 : 28;
+  }
+  if (month === 4 || month === 6 || month === 9 || month === 11) {
+    return 30;
+  }
+  return 31;
+}
+
+function detectImpossibleCalendarDate(text: string): ImpossibleCalendarDate | null {
+  const normalized = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  // 1. Fechas en texto: "31 de febrero", "31 febrero", "29 de febrero de 2027", "32 de marzo", "31 de abril"
+  const wordRegex =
+    /(?<!\d)(\d{1,2})\s*(?:de\s+)?(enero|ene|febrero|feb|marzo|mar|abril|abr|mayo|may|junio|jun|julio|jul|agosto|ago|septiembre|setiembre|sep|octubre|oct|noviembre|nov|diciembre|dic)\b(?:\s*(?:de\s+|del\s+)?(\d{4}))?/g;
+  let wordMatch: RegExpExecArray | null = wordRegex.exec(normalized);
+  while (wordMatch !== null) {
+    const day = Number(wordMatch[1]);
+    const month = MONTH_NAME_TO_NUMBER[wordMatch[2]];
+    const year = wordMatch[3] ? Number(wordMatch[3]) : null;
+    if (month !== undefined) {
+      const maxDays = getMaxDaysForMonth(month, year);
+      if (day < 1 || day > maxDays) {
+        return {
+          day,
+          month,
+          year,
+          monthName: MONTH_CANONICAL_NAMES[month],
+          maxDays,
+        };
+      }
+    }
+    wordMatch = wordRegex.exec(normalized);
+  }
+
+  // 2. Fechas ISO: "2027-02-31", "2027-02-29", "2026-04-31"
+  const isoRegex = /(?<!\d)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/g;
+  let isoMatch: RegExpExecArray | null = isoRegex.exec(normalized);
+  while (isoMatch !== null) {
+    const year = Number(isoMatch[1]);
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    if (month >= 1 && month <= 12) {
+      const maxDays = getMaxDaysForMonth(month, year);
+      if (day < 1 || day > maxDays) {
+        return {
+          day,
+          month,
+          year,
+          monthName: MONTH_CANONICAL_NAMES[month],
+          maxDays,
+        };
+      }
+    }
+    isoMatch = isoRegex.exec(normalized);
+  }
+
+  // 3. Fechas numéricas DD/MM[/YYYY] o DD-MM[-YYYY]: "31/02", "31/02/2027", "31-04-2026"
+  const numRegex =
+    /(?<!\d)(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2,4}))?(?!\d)(?!\s*(?:personas|pax|invitados|anos|euros?|€|km|min))/g;
+  let numMatch: RegExpExecArray | null = numRegex.exec(normalized);
+  while (numMatch !== null) {
+    const day = Number(numMatch[1]);
+    const month = Number(numMatch[2]);
+    const year = numMatch[3]
+      ? numMatch[3].length === 2
+        ? 2000 + Number(numMatch[3])
+        : Number(numMatch[3])
+      : null;
+    if (month >= 1 && month <= 12) {
+      const maxDays = getMaxDaysForMonth(month, year);
+      if (day < 1 || day > maxDays) {
+        return {
+          day,
+          month,
+          year,
+          monthName: MONTH_CANONICAL_NAMES[month],
+          maxDays,
+        };
+      }
+    }
+    numMatch = numRegex.exec(normalized);
+  }
+
+  return null;
+}
+
+function buildImpossibleDateReply(invalid: ImpossibleCalendarDate): string {
+  if (invalid.month === 2) {
+    if (invalid.day === 29 && invalid.year !== null) {
+      return (
+        `El 29 de febrero de ${invalid.year} no existe en el calendario (${invalid.year} no es año bisiesto y febrero tiene 28 días).\n` +
+        `¿Qué fecha real tienes en mente para comprobar disponibilidad?`
+      );
+    }
+    return (
+      `Ese día no existe en el calendario (febrero tiene 28 días, o 29 en año bisiesto).\n` +
+      `¿Qué fecha real tienes en mente para comprobar disponibilidad?`
+    );
+  }
+  return (
+    `Ese día no existe en el calendario (${invalid.monthName} solo tiene ${invalid.maxDays} días).\n` +
+    `¿Qué fecha real tienes en mente para comprobar disponibilidad?`
+  );
+}
+
+interface EzkertzaMenuCandidate {
+  readonly name: string;
+  readonly priceCents: number;
+  readonly taxIncluded: boolean;
+  readonly category: 'wedding' | 'daily' | 'group' | 'communion' | 'vegan';
+}
+
+interface EzkertzaMenuQuoteResult {
+  readonly menu: EzkertzaMenuCandidate;
+  readonly pax: number;
+  readonly subtotalCents: number;
+  readonly vatCents: number;
+  readonly totalCents: number;
+  readonly reply: string;
+}
+
+function formatCentsEs(cents: number): string {
+  const euros = Math.floor(cents / 100);
+  const rem = Math.abs(cents % 100);
+  const intPart = String(euros).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return rem === 0 ? `${intPart} €` : `${intPart},${String(rem).padStart(2, '0')} €`;
+}
+
+function extractPaxForMenuQuote(message: string, fallbackPax: number | null): number | null {
+  const explicitMatch =
+    message.match(/\b(\d{1,4})\s*(?:personas|pax|invitados|comensales|adultos|ni[ñn]os|cubiertos|asistentes)\b/i) ??
+    message.match(/\bpara\s+(\d{1,4})\b/i);
+  if (explicitMatch) {
+    const parsed = Number(explicitMatch[1]);
+    if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 5000) {
+      return parsed;
+    }
+  }
+  if (fallbackPax !== null && Number.isInteger(fallbackPax) && fallbackPax >= 1 && fallbackPax <= 5000) {
+    return fallbackPax;
+  }
+  return null;
+}
+
+function resolveEzkertzaMenuCandidate(
+  message: string,
+  eventType: EventType | null,
+): EzkertzaMenuCandidate | null {
+  const norm = message.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const is2027 = /\b2027\b/.test(norm);
+
+  const findWedding = (needle: string): EzkertzaMenuCandidate | null => {
+    const item = OTZARRETA_WEDDING_MENUS.find(
+      (m) => m.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(needle) && m.priceEur !== null,
+    );
+    if (!item || item.priceEur === null) return null;
+    return {
+      name: item.name,
+      priceCents: Math.round(item.priceEur * 100),
+      taxIncluded: false,
+      category: 'wedding',
+    };
+  };
+
+  const findDaily = (id: string): EzkertzaMenuCandidate | null => {
+    const item = EZKERTZA_DAILY_AND_SPECIAL_MENUS.find((m) => m.id === id);
+    if (!item) return null;
+    return {
+      name: item.name,
+      priceCents: Math.round(item.priceEur * 100),
+      taxIncluded: item.taxIncluded,
+      category: 'daily',
+    };
+  };
+
+  const findCommunion = (needle: string): EzkertzaMenuCandidate | null => {
+    const item = OTZARRETA_COMMUNION_MENUS.find((m) =>
+      m.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(needle),
+    );
+    if (!item) return null;
+    const priceEur = is2027 ? item.price2027Eur : item.price2026Eur;
+    return {
+      name: item.name,
+      priceCents: Math.round(priceEur * 100),
+      taxIncluded: false,
+      category: 'communion',
+    };
+  };
+
+  // 1. Menús diarios y especiales por nombre exacto (IVA incluido)
+  if (/\bfin\s+de\s+semana\b/.test(norm)) return findDaily('menu-fin-de-semana');
+  if (/\b(ejecutivo|menu\s+del\s+dia)\b/.test(norm)) return findDaily('menu-ejecutivo');
+  if (/\bchuleton\b/.test(norm)) return findDaily('menu-chuleton');
+  if (/\bdegustacion\b/.test(norm) && !/\bvegan[oa]\b/.test(norm)) return findDaily('menu-degustacion');
+
+  // 2. Menús de boda canónicos por nombre exacto (+ 10% IVA)
+  if (/\bsoberano\b/.test(norm)) return findWedding('soberano');
+  if (/\btradicion\b/.test(norm)) return findWedding('tradicion');
+  if (/\bmenu\s+asador\b/.test(norm) || (/\basador\b/.test(norm) && /\b(boda|bodas|banquete|menu)\b/.test(norm))) {
+    return findWedding('asador');
+  }
+  if (/\bmenu\s+ezkertza\b/.test(norm)) return findWedding('ezkertza');
+
+  // 3. Menús de grupos numerados (1-6)
+  const groupNumMatch = norm.match(/\bgrupos?\s*([1-6])\b/);
+  if (groupNumMatch) {
+    const idx = Number(groupNumMatch[1]) - 1;
+    const item = OTZARRETA_GROUP_MENUS[idx];
+    if (item) {
+      return {
+        name: item.name,
+        priceCents: Math.round(item.priceEur * 100),
+        taxIncluded: false,
+        category: 'group',
+      };
+    }
+  }
+
+  // 4. Menús de comuniones e infantil por nombre exacto
+  if (/\bgorbea\b/.test(norm)) return findCommunion('gorbea');
+  if (/\bunbe\b/.test(norm)) return findCommunion('unbe');
+  if (/\bserantes\b/.test(norm)) return findCommunion('serantes');
+  if (/\bakarlanda\b/.test(norm)) return findCommunion('akarlanda');
+  if (/\bpaloma\b/.test(norm)) return findCommunion('paloma');
+  if (/\bplato\s+combinado\b/.test(norm)) {
+    const kids = OTZARRETA_COMMUNION_MENUS.find((m) => 'platoCombinadoEur' in m && typeof m.platoCombinadoEur === 'number');
+    if (kids && 'platoCombinadoEur' in kids && typeof kids.platoCombinadoEur === 'number') {
+      return {
+        name: 'Plato Combinado Infantil (0–5 años)',
+        priceCents: Math.round(kids.platoCombinadoEur * 100),
+        taxIncluded: false,
+        category: 'communion',
+      };
+    }
+  }
+  if (/\b(infantil|ninos)\b/.test(norm)) return findCommunion('ninos');
+
+  // 5. Menú vegano de autor
+  if (/\bvegan[oa]\b/.test(norm)) {
+    return {
+      name: OTZARRETA_VEGAN_MENU.name,
+      priceCents: Math.round(OTZARRETA_VEGAN_MENU.priceEur * 100),
+      taxIncluded: false,
+      category: 'vegan',
+    };
+  }
+
+  // 6. Selección por categoría + gama (tope de gama / más caro / premium vs más económico / barato)
+  const isTopTier = /\b(tope\s+de\s+gama|mas\s+caro|mas\s+costoso|mas\s+alto|premium|superior|gama\s+alta|completo)\b/.test(norm);
+  const isLowTier = /\b(mas\s+economico|mas\s+barato|economico|barato|basico|asequible|sencillo|entrada)\b/.test(norm);
+
+  if (!isTopTier && !isLowTier) {
+    return null;
+  }
+
+  const isWeddingCtx =
+    /\b(boda|bodas|novios|nupcial|banquete|gala)\b/.test(norm) || eventType === 'boda';
+  const isGroupCtx =
+    /\b(empresa|corporativ\w*|grupo|grupos|cuadrilla)\b/.test(norm) || eventType === 'corporativo';
+  const isCommunionCtx = /\b(comunion|comuniones|bautizo|familiar)\b/.test(norm);
+  const isDailyCtx = /\b(diario|semana|mediodia)\b/.test(norm);
+
+  if (isWeddingCtx) {
+    return isTopTier ? findWedding('soberano') : findWedding('tradicion');
+  }
+  if (isGroupCtx) {
+    const item = isTopTier
+      ? OTZARRETA_GROUP_MENUS[OTZARRETA_GROUP_MENUS.length - 1]
+      : OTZARRETA_GROUP_MENUS[0];
+    return item
+      ? {
+          name: item.name,
+          priceCents: Math.round(item.priceEur * 100),
+          taxIncluded: false,
+          category: 'group',
+        }
+      : null;
+  }
+  if (isCommunionCtx) {
+    return isTopTier ? findCommunion('akarlanda') : findCommunion('paloma');
+  }
+  if (isDailyCtx) {
+    return isTopTier ? findDaily('menu-fin-de-semana') : findDaily('menu-ejecutivo');
+  }
+
+  // Sin categoría explícita pero pidiendo menú tope de gama / más barato -> gama de bodas
+  if (/\bmenus?\b/.test(norm)) {
+    return isTopTier ? findWedding('soberano') : findWedding('tradicion');
+  }
+
+  return null;
+}
+
+/**
+ * Calculadora determinista en céntimos enteros para menús oficiales de Ezkertza Berria.
+ * Aplica aritmética entera estricta (P0-1: cero floats IEEE-754) e IVA hostelería 10% explícito.
+ */
+function calculateEzkertzaMenuQuote(params: {
+  readonly message: string;
+  readonly memorySlots: ConsultationSlots;
+}): EzkertzaMenuQuoteResult | null {
+  const { message, memorySlots } = params;
+  const hasCalcIntent =
+    /\b(cu[aá]nto|calcula\w*|presupuest\w*|saldr[ií]a|costar[ií]a|cuesta|total|importe|precio|coste|vale|ser[ií]a)\b/i.test(
+      message,
+    );
+  if (!hasCalcIntent) {
+    return null;
+  }
+
+  const pax = extractPaxForMenuQuote(message, memorySlots.pax);
+  if (pax === null) {
+    return null;
+  }
+
+  const menu = resolveEzkertzaMenuCandidate(message, memorySlots.eventType);
+  if (menu === null) {
+    return null;
+  }
+
+  const subtotalCents = Math.round(menu.priceCents * pax);
+  const vatCents = menu.taxIncluded ? 0 : Math.round(subtotalCents * 0.1);
+  const totalCents = subtotalCents + vatCents;
+
+  const unitLabel = formatCentsEs(menu.priceCents);
+  const subtotalLabel = formatCentsEs(subtotalCents);
+  const vatLabel = formatCentsEs(vatCents);
+  const totalLabel = formatCentsEs(totalCents);
+
+  const reply = menu.taxIncluded
+    ? `Para **${pax} personas** con el **${menu.name} (${unitLabel}/pax, IVA incluido)**:\n` +
+      `• Total: ${unitLabel} × ${pax} = **${totalLabel} (IVA incluido)**.\n` +
+      `¿Para qué fecha y hora te gustaría reservar mesa?`
+    : `Para **${pax} personas** con el **${menu.name} (${unitLabel}/pax + IVA)**:\n` +
+      `• Desglose: ${unitLabel} × ${pax} = **${subtotalLabel}** + 10% IVA (${vatLabel}) = **${totalLabel} total**.\n` +
+      `¿Quieres comprobar disponibilidad para alguna fecha concreta o añadir extras?`;
+
+  return {
+    menu,
+    pax,
+    subtotalCents,
+    vatCents,
+    totalCents,
+    reply,
+  };
+}
+
 function mapLeadEventType(raw: string | null): EventType | null {
   if (!raw) return null;
   const normalized = raw.toLowerCase().trim();
@@ -108,27 +524,45 @@ function buildVenueFallbackReply(params: {
 }): string {
   const { pageContext, message, memorySlots, explicitDate } = params;
   const isEzkertza = pageContext.id === 'restaurante-ezkertza-berria';
-  const paxText = memorySlots.pax !== null ? ` para ${memorySlots.pax} invitados` : '';
+  const paxText = memorySlots.pax !== null ? ` para ${memorySlots.pax} personas` : '';
   const dateText = explicitDate
     ? ` el ${explicitDate.formattedSpanish}`
     : memorySlots.dateLabel
       ? ` (${memorySlots.dateLabel})`
       : '';
-  const intro =
-    paxText || dateText
-      ? `Para vuestra celebración${paxText}${dateText} en ${pageContext.name}:`
-      : `En ${pageContext.name}:`;
 
-  const asksMenus =
-    /\b(men[uú]s?|carta|comida|cena|platos?|gastronom[ií]a|brasa|parrilla|precio|precios|coste|cel[ií]ac|vegan|alerg|intoleran|catering|banquete)\b/i.test(
+  const trimmed = message.trim();
+  const isSimpleGreeting =
+    /^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches|kaixo|egun on|arratsalde on|gabon|hey|saludos|qu[eé] tal)[!¡.,?\s]*$/i.test(
+      trimmed,
+    );
+
+  const asksWedding =
+    /\b(boda|bodas|novios|nupcial|casar\w*|matrimonio|banquete\s+de\s+boda|men[uú]s?\s+de\s+(?:boda|gala)|tradici[oó]n|soberano)\b/i.test(
       message,
     );
-  const asksParking =
-    /\b(p[aá]rking|aparcamiento|aparcar|coches?|acceso|ubicaci[oó]n|d[oó]nde|direcci[oó]n|direccion|llegar|aeropuerto|autob[uú]s|bus|ascensor|accesibil)\b/i.test(
+  const asksCommunionOrFamily =
+    /\b(comuni[oó]n|comuniones|bautizo|bautizos|familiar|familiares|cumplea[ñn]os|aniversario|ni[ñn]os|infantil|hinchable|mago|payaso)\b/i.test(
+      message,
+    );
+  const asksCorporateOrGroup =
+    /\b(empresa|corporativ\w*|negocios?|reuni[oó]n|congreso|equipo|grupo|grupos|cuadrilla|comida\s+de\s+empresa|cena\s+de\s+empresa)\b/i.test(
+      message,
+    );
+  const asksHours =
+    /\b(horario|horarios|hora\s+de\s+apertura|abierto|abr[ií]s|cerr[aá]is|desayun\w*)\b/i.test(
+      message,
+    );
+  const asksDailyOrCarta =
+    /\b(men[uú]\s+del\s+d[ií]a|ejecutivo|degustaci[oó]n|fin\s+de\s+semana|carta|asador|brasa|parrilla|chulet[oó]n|chuleta|pescado|marisco|bodega|vino|platos?|comer|cenar|cel[ií]ac|vegan|alerg|intoleran|men[uú]s?|precio|precios)\b/i.test(
+      message,
+    );
+  const asksParkingOrLocation =
+    /\b(p[aá]rking|aparcamiento|aparcar|coches?|acceso|ubicaci[oó]n|d[oó]nde|direcci[oó]n|direccion|llegar|aeropuerto|autob[uú]s|bus|tren|ascensor|accesibil)\b/i.test(
       message,
     );
   const asksSpaces =
-    /\b(aforo|capacidad|sal[oó]n|salones|jard[ií]n|jardines|carpa|ceremonia|terraza|mesas?|espacio|espacios|baile|m[uú]sica|exclusividad|ni[ñn]os|infantil)\b/i.test(
+    /\b(aforo|capacidad|sal[oó]n|salones|jard[ií]n|jardines|carpa|ceremonia|terraza|chill\s*out|mesas?|espacio|espacios|baile|m[uú]sica|exclusividad|mascota|perro|pet)\b/i.test(
       message,
     );
   const asksAvailability =
@@ -137,82 +571,116 @@ function buildVenueFallbackReply(params: {
       message,
     );
 
-  if (asksMenus) {
-    if (isEzkertza) {
+  if (isEzkertza) {
+    // (a) Saludo simple -> bienvenida cálida en 2 líneas, sin volcado de datos ni sesgo de bodas
+    if (isSimpleGreeting) {
       return (
-        `${intro}\n\n` +
-        `Contamos con cuatro propuestas de boda elaboradas en nuestra cocina de brasa al carbón de encina y sarmiento bajo la dirección de Eduardo Martínez: ` +
-        `Menú Tradición (145 € + IVA), Menú Asador (155 € + IVA), Menú Ezkertza (165 € + IVA) y Menú Soberano (185 € + IVA), además de menús de grupo desde 40 €. ` +
-        `Adaptamos opciones para celíacos, veganos o cualquier intolerancia sin suplemento.\n\n` +
-        `Si lo deseas, concertamos una visita privada y prueba de menú a través de nuestra Conserjería (${CENTRALITA_EAR_OS}).`
+        `¡Hola! Bienvenido a Restaurante Ezkertza Berria, nuestro caserío asador en Derio (Bizkaia).\n` +
+        `¿Buscas reservar mesa para nuestra carta y menús diarios, organizar un evento familiar o de empresa, o consultar por una boda?`
       );
     }
+
+    // (e) Bodas (SOLO cuando el usuario pregunta expresamente por bodas)
+    if (asksWedding) {
+      return (
+        `En Restaurante Ezkertza Berria ofrecemos 4 menús de boda: Tradición (145 €), Asador (155 €), Ezkertza (165 €) y Soberano (185 € + IVA), con 1 boda al día, jardines y adaptación sin suplemento.\n` +
+        `¿Para qué fecha aproximada y cuántos invitados la estáis planeando?`
+      );
+    }
+
+    // (d) Comuniones / bautizos / celebraciones familiares
+    if (asksCommunionOrFamily) {
+      return (
+        `¡Sí! Celebramos comuniones, bautizos y fiestas familiares${paxText}${dateText} con menús de adultos de 52 € a 90 €, Menú Infantil (37 €) y Plato Combinado 0–5 años (25 €).\n` +
+        `Tenemos campa segura con columpios, tronas y animación opcional (mago, hinchable, candy bar). ¿Qué fecha y número de comensales tenéis en mente?`
+      );
+    }
+
+    // (c) Comidas de empresa / corporativo / grupos
+    if (asksCorporateOrGroup) {
+      return (
+        `Para vuestra comida de empresa${paxText}${dateText} tenemos 6 menús de grupo oficiales de 40 € a 71 €, con brasa al carbón de encina y cocina vasca.\n` +
+        `Contamos con salones privados climatizados, Wi-Fi y parking gratis (+120 plazas) a 5 min del aeropuerto y 8 min de Bilbao. ¿Qué fecha manejáis?`
+      );
+    }
+
+    // (b.1) Horarios específicamente
+    if (asksHours && !asksDailyOrCarta) {
+      return (
+        `Abrimos todos los días en Derio: lunes a jueves de 09:30 a 20:30 h, viernes y sábado de 09:30 a 23:00 h y domingos de 10:30 a 20:30 h.\n` +
+        `También tenemos cafetería y terraza Chill Out desde la apertura. ¿Te gustaría reservar mesa para algún día en concreto?`
+      );
+    }
+
+    // (b.2) Carta / menú del día / asador / brasa
+    if (asksDailyOrCarta) {
+      return (
+        `Sí: tenemos Menú Ejecutivo L–V (25 €), Menú Degustación diario (29,90 €), Menú Chuletón L–V (30 €) y Menú Fin de Semana (40 €), todos con IVA incluido.\n` +
+        `Además ofrecemos carta de asador a la brasa de encina, pescados del Cantábrico y opciones sin gluten o veganas. ¿Para qué día y cuántas personas quieres reservar?`
+      );
+    }
+
+    // (f) Parking / ubicación / cómo llegar
+    if (asksParkingOrLocation) {
+      return (
+        `Estamos en Santo Domingo Hiribidea, 13 (Derio), a 8 min de Bilbao y 5 min del aeropuerto de Loiu (también accesible en bus y tren).\n` +
+        `Tenemos parking privado gratuito con más de 120 plazas para coches y autobuses, ascensor y acceso PMR. ¿Quieres reservar mesa o concertar una visita?`
+      );
+    }
+
+    // (g) Espacios / salones / aforo
+    if (asksSpaces) {
+      return (
+        `Disponemos de salón acristalado climatizado (50–200 comensales), jardines y carpa exterior (hasta 350), terraza Chill Out y parque infantil.\n` +
+        `El recinto cuenta con accesibilidad total y es pet-friendly. ¿Para qué tipo de comida o celebración y cuántas personas lo necesitas?`
+      );
+    }
+
+    // (h) Reserva / disponibilidad
+    if (asksAvailability) {
+      return (
+        `Para mesa diaria reservamos al instante (y atendemos sin reserva según aforo); para eventos${paxText}${dateText} validamos fecha y bloqueamos con señal de ${DEPOSITO_STRIPE_EUR} € deducible vía Conserjería (${CENTRALITA_EAR_OS}).\n` +
+        `¿Es para una comida de carta/menú o para un evento privado?`
+      );
+    }
+
+    // Fallback general no-bodas (conciso, 2 líneas)
     return (
-      `${intro}\n\n` +
-      `Los menús, tarifas y adaptaciones alimentarias se personalizan en visita privada y prueba de menú directamente con la dirección del recinto. ` +
-      `Podemos coordinarlo hoy mismo desde nuestra Conserjería (${CENTRALITA_EAR_OS}).`
+      `En Restaurante Ezkertza Berria (Derio) somos asador vasco de cocina a la brasa para comidas diarias (menús desde 25 €), grupos y empresa (40–71 €), comuniones y celebraciones.\n` +
+      `¿Qué te gustaría consultar o reservar hoy?`
     );
   }
 
-  if (asksParking) {
-    if (isEzkertza) {
-      return (
-        `${intro}\n\n` +
-        `Disponemos de parking privado cerrado y gratuito con más de 120 plazas dentro del propio recinto, con acceso cómodo para turismos y autobuses. ` +
-        `Estamos en Santo Domingo Hiribidea, 13 (Derio, Bizkaia), a 8 minutos de Bilbao y 5 minutos del aeropuerto de Loiu, y el caserío cuenta con ascensor y accesos completamente adaptados para personas con movilidad reducida.\n\n` +
-        `¿Quieres que revisemos la disponibilidad de tu fecha o concertemos una visita?`
-      );
-    }
+  const intro =
+    paxText || dateText
+      ? `Para vuestro evento${paxText}${dateText} en ${pageContext.name}:`
+      : `En ${pageContext.name}:`;
+
+  if (asksDailyOrCarta || asksWedding || asksCorporateOrGroup || asksCommunionOrFamily) {
     return (
-      `${intro}\n\n` +
-      `Los accesos, zonas de aparcamiento y detalles logísticos del recinto se confirman en la visita previa con nuestra Conserjería (${CENTRALITA_EAR_OS}).`
+      `${intro} los menús, tarifas y adaptaciones alimentarias se personalizan directamente con la dirección del recinto.\n` +
+      `¿Quieres que coordinemos una propuesta desde nuestra Conserjería (${CENTRALITA_EAR_OS})?`
     );
+  }
+
+  if (asksParkingOrLocation) {
+    return `${intro} los accesos, aparcamiento y detalles logísticos se confirman en visita previa con nuestra Conserjería (${CENTRALITA_EAR_OS}).`;
   }
 
   if (asksSpaces) {
-    if (isEzkertza) {
-      return (
-        `${intro}\n\n` +
-        `Celebramos una única boda al día con exclusividad total. El salón acristalado climatizado acoge de 50 a 200 comensales, y junto con los jardines para ceremonia civil, la zona chill out y la carpa exterior climatizada llegamos hasta 350 comensales. ` +
-        `También disponemos de parque infantil con columpios y planificador interactivo de mesas para organizar a vuestros invitados.\n\n` +
-        `¿Te gustaría consultar los menús o comprobar disponibilidad para una fecha concreta?`
-      );
-    }
-    return (
-      `${intro}\n\n` +
-      `El aforo por salón, las zonas exteriores y los horarios se confirman en visita privada junto con la dirección del espacio. ` +
-      `Puedes coordinar la visita desde nuestra Conserjería (${CENTRALITA_EAR_OS}).`
-    );
+    return `${intro} el aforo por salón, zonas exteriores y horarios se confirman en visita privada junto con la dirección vía Conserjería (${CENTRALITA_EAR_OS}).`;
   }
 
   if (asksAvailability) {
-    if (isEzkertza) {
-      return (
-        `${intro}\n\n` +
-        `Verificamos la disponibilidad real en la agenda de Eduardo Martínez y, si encaja con vuestra fecha, concertamos una visita privada al caserío en Derio con prueba de menú. ` +
-        `La exclusividad del día se reserva con una señal de ${DEPOSITO_STRIPE_EUR} €, 100% deducible de la liquidación final del banquete.\n\n` +
-        `¿Quieres que te confirmemos disponibilidad ahora por nuestra Conserjería (${CENTRALITA_EAR_OS}) o prefieres conocer primero los menús y espacios?`
-      );
-    }
     return (
-      `${intro}\n\n` +
-      `Validamos la disponibilidad real con la dirección del recinto y bloqueamos la fecha con una señal de ${DEPOSITO_STRIPE_EUR} € (100% deducible). ` +
-      `¿Quieres que lo confirmemos por nuestra Conserjería (${CENTRALITA_EAR_OS})?`
-    );
-  }
-
-  if (isEzkertza) {
-    return (
-      `${intro}\n\n` +
-      `Somos un caserío vasco con cocina de brasa al carbón de encina y sarmiento en Derio (a 8 min de Bilbao), con exclusividad de una boda al día, salón acristalado de 50 a 200 comensales (hasta 350 con jardines y carpa), más de 120 plazas de parking privado y menús de gala desde 145 € + IVA.\n\n` +
-      `¿Qué te gustaría consultar primero: menús, espacios, parking o disponibilidad para tu fecha?`
+      `${intro} validamos disponibilidad real con la dirección del recinto y bloqueamos la fecha con una señal de ${DEPOSITO_STRIPE_EUR} € deducible.\n` +
+      `¿Quieres que lo confirmemos ahora en nuestra Conserjería (${CENTRALITA_EAR_OS})?`
     );
   }
 
   return (
-    `${intro}\n\n` +
-    `Coordinamos visita privada, propuesta gastronómica y disponibilidad real directamente con la dirección del recinto a través de nuestra Conserjería (${CENTRALITA_EAR_OS}). ` +
-    `¿Qué fecha y número aproximado de invitados tenéis en mente?`
+    `${intro} coordinamos visita privada, propuesta gastronómica y disponibilidad real con la dirección vía Conserjería (${CENTRALITA_EAR_OS}).\n` +
+    `¿Qué fecha y número aproximado de personas tenéis en mente?`
   );
 }
 
@@ -331,6 +799,141 @@ export async function POST(req: Request): Promise<NextResponse> {
                 : `¿Te gustaría consultar los menús, los espacios o concertar una visita privada a ${pageContext.name}?`,
           }
         : rawConsultation;
+
+    // 📅 GUARDA DETERMINISTA DE FECHA IMPOSIBLE (P0):
+    // Intercepta cualquier fecha inexistente en el calendario (con o sin año)
+    // ANTES del planificador, LLM o fallback de recinto, evitando volcados de menús.
+    const impossibleDate = detectImpossibleCalendarDate(message);
+    if (impossibleDate !== null) {
+      return NextResponse.json({
+        success: true,
+        reply: buildImpossibleDateReply(impossibleDate),
+        source: 'deterministic_fallback' as ChatReplySource,
+        fallbackReason: 'impossible_calendar_date',
+        sessionId: leadSession.sessionId,
+        agentUsed: agent || 'omni-supervisor-daemon',
+        traces: [],
+        killSwitch: false,
+        timestamp: new Date().toISOString(),
+        consultation,
+        leadSessionSummary: {
+          sessionId: leadSession.sessionId,
+          location: leadSession.location,
+          eventDate: leadSession.eventDate,
+          pax: leadSession.pax,
+          turnsCount: leadSession.turnsCount,
+        },
+      });
+    }
+
+    // 🧮 CALCULADORA DETERMINISTA DE MENÚS EZKERTZA BERRIA (P0-1: Céntimos Enteros)
+    // Si el cliente pide calcular/presupuestar un menú oficial × comensales,
+    // el motor calcula en céntimos enteros (cero aritmética LLM).
+    if (pageContext.id === 'restaurante-ezkertza-berria') {
+      const ezkertzaQuote = calculateEzkertzaMenuQuote({ message, memorySlots });
+      if (ezkertzaQuote !== null) {
+        return NextResponse.json({
+          success: true,
+          reply: ezkertzaQuote.reply,
+          source: 'deterministic_fallback' as ChatReplySource,
+          fallbackReason: 'ezkertza_menu_calculator',
+          sessionId: leadSession.sessionId,
+          agentUsed: agent || 'omni-supervisor-daemon',
+          traces: [],
+          killSwitch: false,
+          timestamp: new Date().toISOString(),
+          consultation,
+          leadSessionSummary: {
+            sessionId: leadSession.sessionId,
+            location: leadSession.location,
+            eventDate: leadSession.eventDate,
+            pax: ezkertzaQuote.pax,
+            turnsCount: leadSession.turnsCount,
+          },
+        });
+      }
+
+      // 📆 CONSULTA REAL DE AGENDA SOBERANA EZKERTZA BERRIA (ORDEN 2)
+      // Si el cliente menciona una fecha válida concreta en /ezkertza-berria,
+      // sincroniza iCal externo (fail-open + TTL) y comprueba la agenda real.
+      if (explicitDate !== null) {
+        try {
+          await syncExternalIcalToEntity('finca', 'restaurante-ezkertza-berria', {
+            displayName: 'Restaurante Ezkertza Berria',
+          });
+        } catch {
+          // Fail-open: un fallo de red del feed externo nunca bloquea la consulta.
+        }
+
+        const calendarRecord = await getEntityCalendar(
+          'finca',
+          'restaurante-ezkertza-berria',
+          'Restaurante Ezkertza Berria',
+        );
+        const dateIso = explicitDate.dateIso;
+        const reservedForDate = calendarRecord.reservedSlots[dateIso] ?? [];
+        const isOccupied =
+          calendarRecord.blockedDates.includes(dateIso) ||
+          calendarRecord.confirmedDates.includes(dateIso) ||
+          reservedForDate.length > 0;
+
+        if (isOccupied) {
+          const blockedReply =
+            `El ${explicitDate.formattedSpanish} ya figura ocupado en la agenda de Restaurante Ezkertza Berria.\n` +
+            `Si quieres, dime otra fecha para comprobarla al momento o llámanos a la centralita (${CENTRALITA_EAR_OS}).`;
+
+          return NextResponse.json({
+            success: true,
+            reply: blockedReply,
+            source: 'deterministic_fallback' as ChatReplySource,
+            fallbackReason: 'ezkertza_calendar_blocked',
+            sessionId: leadSession.sessionId,
+            agentUsed: agent || 'omni-supervisor-daemon',
+            traces: [],
+            killSwitch: false,
+            timestamp: new Date().toISOString(),
+            consultation,
+            leadSessionSummary: {
+              sessionId: leadSession.sessionId,
+              location: leadSession.location,
+              eventDate: dateIso,
+              pax: leadSession.pax,
+              turnsCount: leadSession.turnsCount,
+            },
+          });
+        }
+
+        const availableReply =
+          `El ${explicitDate.formattedSpanish} figura disponible de forma preliminar en Restaurante Ezkertza Berria.\n` +
+          `Puedes bloquear la fecha directamente en el calendario oficial o indicarme cuántos comensales sois para prepararte los menús.`;
+
+        return NextResponse.json({
+          success: true,
+          reply: availableReply,
+          actionLinks: [
+            {
+              label: 'Bloquear fecha en calendario',
+              href: `/calendario/finca/restaurante-ezkertza-berria?date=${dateIso}&intent=bloquear`,
+            },
+          ],
+          source: 'deterministic_fallback' as ChatReplySource,
+          fallbackReason: 'ezkertza_calendar_available',
+          sessionId: leadSession.sessionId,
+          agentUsed: agent || 'omni-supervisor-daemon',
+          traces: [],
+          killSwitch: false,
+          timestamp: new Date().toISOString(),
+          consultation,
+          leadSessionSummary: {
+            sessionId: leadSession.sessionId,
+            location: leadSession.location,
+            eventDate: dateIso,
+            pax: leadSession.pax,
+            turnsCount: leadSession.turnsCount,
+          },
+        });
+      }
+    }
 
     // 🔌 HERRAMIENTAS DETERMINISTAS (patrón Supervisor).
     // El planificador propone qué motores consultar; el MOTOR devuelve la cifra
@@ -689,7 +1292,9 @@ export async function POST(req: Request): Promise<NextResponse> {
       conversationMemory: buildConversationMemoryBlock(memorySlots),
       consultationPhase: consultation.phase,
       nextQuestion: pageContext.kind === 'venue' && consultation.phase === 'DESCUBRIMIENTO'
-        ? 'Confirmar la fecha de la boda y el número de invitados para el recinto.'
+        ? pageContext.id === 'restaurante-ezkertza-berria'
+          ? 'Preguntar con naturalidad si busca mesa/carta, comida de empresa o celebración familiar, o boda (o pedir fecha y comensales si ya concretó).'
+          : 'Confirmar el tipo de evento, fecha aproximada y número de comensales para el recinto.'
         : consultation.nextQuestion,
       turnCount: history.length,
       objectionLabel: consultation.objection ? OBJECTION_LABEL[consultation.objection] : '',

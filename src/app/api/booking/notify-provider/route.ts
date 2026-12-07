@@ -16,6 +16,17 @@ export const dynamic = 'force-dynamic';
 const CENTRALITA_EAR_OS = '+34693693048';
 const PROVIDERS_DIR = path.join(process.cwd(), 'public', 'data', 'providers');
 const MAX_FIELD_LENGTH = 200;
+const MAX_MENU_NAME_LENGTH = 120;
+const MAX_DIETARY_TAGS = 10;
+
+const DIETARY_TAG_LABELS: Readonly<Record<string, string>> = {
+    celiaco: 'Celíaco',
+    vegano: 'Vegano',
+    vegetariano: 'Vegetariano',
+    sin_lactosa: 'Sin lactosa',
+    alergia_grave: 'Alergia grave',
+    menu_infantil: 'Menú infantil',
+};
 
 interface NotifyProviderBody {
     requestId: string;
@@ -38,6 +49,9 @@ interface NotifyProviderBody {
     province?: string;
     guests?: number;
     childrenCount?: number;
+    menuName?: string;
+    dietaryTags?: readonly string[];
+    acceptUrl?: string;
     serviceFormat?: string;
     riderNotes?: string;
     parkingNotes?: string;
@@ -176,6 +190,51 @@ function validateBody(input: unknown): { ok: true; body: NotifyProviderBody } | 
         return undefined;
     };
 
+    const optUrl = (field: string): string | undefined => {
+        const value = input[field];
+        if (typeof value !== 'string') return undefined;
+        const cleaned = value
+            .split('<').join('')
+            .split('>').join('')
+            .replace(/[\u0000-\u001F\u007F]/g, '')
+            .trim()
+            .slice(0, 1000);
+        if (!/^https?:\/\/\S+$/i.test(cleaned)) return undefined;
+        return cleaned;
+    };
+
+    let menuName: string | undefined;
+    if (input.menuName !== undefined && input.menuName !== null) {
+        if (typeof input.menuName !== 'string') {
+            return { ok: false, status: 422, error: 'El campo menuName debe ser texto.' };
+        }
+        const sanitizedMenu = sanitizeText(input.menuName).slice(0, MAX_MENU_NAME_LENGTH);
+        if (sanitizedMenu.length > 0) menuName = sanitizedMenu;
+    }
+
+    let dietaryTags: string[] | undefined;
+    if (input.dietaryTags !== undefined && input.dietaryTags !== null) {
+        if (!Array.isArray(input.dietaryTags) || input.dietaryTags.length > MAX_DIETARY_TAGS) {
+            return { ok: false, status: 422, error: 'El campo dietaryTags no es válido.' };
+        }
+        const seen = new Set<string>();
+        const parsedTags: string[] = [];
+        for (const item of input.dietaryTags) {
+            if (typeof item !== 'string') {
+                return { ok: false, status: 422, error: 'Cada etiqueta en dietaryTags debe ser texto.' };
+            }
+            const key = sanitizeText(item).toLowerCase();
+            if (!(key in DIETARY_TAG_LABELS)) {
+                return { ok: false, status: 422, error: `Etiqueta dietética no permitida: ${key}.` };
+            }
+            if (!seen.has(key)) {
+                seen.add(key);
+                parsedTags.push(key);
+            }
+        }
+        if (parsedTags.length > 0) dietaryTags = parsedTags;
+    }
+
     return {
         ok: true,
         body: {
@@ -198,6 +257,9 @@ function validateBody(input: unknown): { ok: true; body: NotifyProviderBody } | 
             province: optText('province'),
             guests: optNumber('guests'),
             childrenCount: optNumber('childrenCount'),
+            menuName,
+            dietaryTags,
+            acceptUrl: optUrl('acceptUrl'),
             serviceFormat: optText('serviceFormat'),
             riderNotes: optText('riderNotes'),
             parkingNotes: optText('parkingNotes'),
@@ -243,12 +305,25 @@ function buildPing(phone: string, body: NotifyProviderBody): {
         requestedAt: new Date().toISOString(),
         totalEur: body.budget,
         setupMinutes: body.setupMinutes,
-        respondWithinMinutes: 120,
+        respondWithinMinutes: 24 * 60,
     });
 
+    const extraLines: string[] = [];
+    if (body.menuName) {
+        extraLines.push(`Menú elegido: ${body.menuName}`);
+    }
+    if (body.dietaryTags && body.dietaryTags.length > 0) {
+        const labels = body.dietaryTags.map((tag) => DIETARY_TAG_LABELS[tag] ?? tag).join(', ');
+        extraLines.push(`Dietas / Alergias (sin suplemento): ${labels}`);
+    }
+    if (body.acceptUrl) {
+        extraLines.push(`Confirmar disponibilidad (24 h): ${body.acceptUrl}`);
+    }
+    const enrichedText = extraLines.length > 0 ? `${ping.text}\n${extraLines.join('\n')}` : ping.text;
+
     return {
-        whatsappUrl: buildProviderWhatsappUrl(phone, ping.text),
-        text: ping.text,
+        whatsappUrl: buildProviderWhatsappUrl(phone, enrichedText),
+        text: enrichedText,
         missing: ping.missing,
         respondBefore: ping.respondBefore,
     };
@@ -283,6 +358,9 @@ export async function POST(request: Request): Promise<NextResponse> {
             eventDate: body.eventDate,
             budget: body.budget,
             location: body.location,
+            menuName: body.menuName ?? null,
+            dietaryTags: body.dietaryTags ?? [],
+            acceptUrl: body.acceptUrl ?? null,
             pingChars: ping.text.length,
             missingCount: ping.missing.length,
             respondBefore: ping.respondBefore,

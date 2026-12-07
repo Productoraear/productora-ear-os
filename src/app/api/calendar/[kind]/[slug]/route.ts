@@ -15,6 +15,7 @@ import {
   setEntityBlockedDates,
   setEntityDateBlock,
   setEntityExternalIcal,
+  syncExternalIcalToEntity,
 } from '@/lib/calendar/entity-calendar-store';
 import {
   parseCalendarEntityKindParam,
@@ -81,6 +82,13 @@ export async function GET(req: NextRequest, context: RouteContext) {
   try {
     const entity = resolveCalendarEntity(target.kind, target.slug);
     const record = await getEntityCalendar(entity.kind, entity.slug, entity.displayName);
+    try {
+      await syncExternalIcalToEntity(entity.kind, entity.slug, {
+        displayName: entity.displayName,
+      });
+    } catch {
+      // Fail-open: un fallo de red del feed externo nunca rompe el calendario.
+    }
 
     const today = new Date();
     const todayIso = toIsoDateLocal(today);
@@ -246,10 +254,18 @@ export async function POST(req: NextRequest, context: RouteContext) {
     }
 
     const record = await setEntityExternalIcal(kind, entity.slug, payload.icalUrl, entity.displayName);
+    const syncOutcome = record.externalIcalUrl
+      ? await syncExternalIcalToEntity(kind, entity.slug, {
+          force: true,
+          displayName: entity.displayName,
+        })
+      : null;
     return NextResponse.json({
       ok: true,
       action: 'ical',
       externalIcalUrl: record.externalIcalUrl,
+      blockedDates: record.blockedDates,
+      syncedExternalDates: syncOutcome?.externalDates.length ?? 0,
       updatedAt: record.updatedAt,
     });
   } catch (error: unknown) {

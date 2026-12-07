@@ -17,6 +17,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadFullProviderCatalog, type EdgeProviderRecord } from '@/lib/providers/edge-partition-loader';
 import { OTZARRETA_KNOWLEDGE_BASE } from '@/lib/rag/provider-context';
+import {
+  EZKERTZA_COMMUNION_EXTRAS_AND_RULES,
+  EZKERTZA_DAILY_AND_SPECIAL_MENUS,
+  EZKERTZA_OPENING_HOURS,
+  OTZARRETA_COMMUNION_MENUS,
+  OTZARRETA_GROUP_MENUS,
+  OTZARRETA_WEDDING_MENUS,
+} from '@/lib/constants/otzarreta-entity';
+import { EZKERTZA_DERIO_VENUE } from '@/lib/constants/ezkertza-derio-venue';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
 import { resolveTrojanShowcaseQuery } from '@/lib/whatsapp/trojan-rag-resolver';
 
@@ -216,15 +225,45 @@ export function assembleMultiVaultRAGContext(userQuery: string, pathname: string
   const sections: string[] = [];
 
   if (pathname.includes('ezkertza') || /ezkertza|derio|seating|mesa/i.test(userQuery)) {
-    sections.push(
-      `INFORMACIÓN COMPLETA RESTAURANTE EZKERTZA BERRIA (DERIO · BIZKAIA):\n` +
-        `- Ubicación: ${OTZARRETA_KNOWLEDGE_BASE.location}\n` +
-        `- Aforos y Parking: salón acristalado de ${OTZARRETA_KNOWLEDGE_BASE.capacity.min} a ${OTZARRETA_KNOWLEDGE_BASE.capacity.diningRoom} comensales, finca y carpa climatizada hasta ${OTZARRETA_KNOWLEDGE_BASE.capacity.estateMax} comensales, exclusividad de 1 boda al día y parking privado gratuito de más de 120 plazas (apto para coches y autobuses).\n` +
-        `- Menús de Gala y Opciones: Tradición (145 € + IVA), Asador (155 € + IVA), Ezkertza (165 € + IVA) y Soberano (185 € + IVA); menús de grupo desde 40 €; adaptación para celíacos, veganos e intolerancias sin suplemento (0,00 €).\n` +
-        `- Organizador de mesas (Seating Planner): herramienta interactiva disponible en /seating-planner para distribuir invitados por mesas.\n` +
-        `- Sonido y Celebración: ceremonia en jardín y fiesta en salón interior climatizado e insonorizado con sonido profesional calibrado.\n` +
-        `- Reserva y Visita: visita y prueba de menú coordinadas en la Conserjería (${OTZARRETA_KNOWLEDGE_BASE.phone}) y reserva de fecha con señal de 100 € (100% deducible del banquete).`,
+    const qLower = userQuery.toLowerCase();
+    const asksWedding = /\b(boda|bodas|novios|nupcial|casar\w*|matrimonio|banquete\s+de\s+boda)\b/i.test(qLower);
+    const asksCommunion = /\b(comuni[oó]n|comuniones|bautizo|bautizos|familiar|familiares|ni[ñn]os|infantil)\b/i.test(qLower);
+    const asksCorporate = /\b(empresa|corporativ|grupo|grupos|equipo|reuni[oó]n|congreso|cuadrilla)\b/i.test(qLower);
+    const asksDaily = /\b(men[uú]\s+del\s+d[ií]a|ejecutivo|degustaci[oó]n|fin\s+de\s+semana|carta|asador|brasa|chulet[oó]n|horario|abierto|desayun|bodega|vino|comer|cenar)\b/i.test(qLower);
+
+    const hoursSummary = EZKERTZA_OPENING_HOURS.map((h) => `${h.days} ${h.hours}`).join(' · ');
+    const dailySummary = EZKERTZA_DAILY_AND_SPECIAL_MENUS.map(
+      (m) => `${m.name} (${String(m.priceEur).replace('.', ',')} € IVA incl., ${m.schedule})`,
+    ).join('; ');
+    const groupSummary = OTZARRETA_GROUP_MENUS.map((m) => `${m.name} (${m.priceEur} €)`).join(', ');
+    const communionSummary = OTZARRETA_COMMUNION_MENUS.map((m) => `${m.name} (${m.price2026Eur} €)`).join(', ');
+    const weddingSummary = OTZARRETA_WEDDING_MENUS.map((m) => `${m.name} (${m.priceEur ?? 0} € + IVA)`).join(', ');
+
+    const lines: string[] = [
+      `BASE INTEGRAL RESTAURANTE EZKERTZA BERRIA (DERIO · BIZKAIA · valoración ${EZKERTZA_DERIO_VENUE.rating.toFixed(1).replace('.', ',')}/5):`,
+      `- Ubicación y horarios: ${OTZARRETA_KNOWLEDGE_BASE.location} (8 min Bilbao, 5 min aeropuerto Loiu). Abiertos 7 días: ${hoursSummary}. Parking privado gratuito >120 plazas (coches y buses), ascensor PMR y pet-friendly.`,
+      `- Restaurante diario y carta: ${dailySummary}. Asador a la brasa de encina y sarmiento, pescados salvajes del Cantábrico, opciones sin gluten y veganas.`,
+    ];
+
+    if (asksCorporate || (!asksWedding && !asksCommunion && !asksDaily)) {
+      lines.push(`- Empresa y grupos (8–50+ pax): ${groupSummary}. Salones climatizados, Wi-Fi y parking gratuito.`);
+    }
+    if (asksCommunion || (!asksWedding && !asksCorporate && !asksDaily)) {
+      lines.push(
+        `- Comuniones y celebraciones familiares: ${communionSummary} (plato combinado 0–5 años: 25 €). Comedor hasta ${EZKERTZA_COMMUNION_EXTRAS_AND_RULES.maxDiningRoomTime}; campa con columpios, tronas y animación opcional hasta las 22:00 h.`,
+      );
+    }
+    if (asksWedding) {
+      lines.push(
+        `- Bodas (SOLO porque el usuario preguntó por bodas): ${weddingSummary}; 1 boda al día, salón 50–200 pax y finca/carpa hasta ${OTZARRETA_KNOWLEDGE_BASE.capacity.estateMax} pax, /seating-planner y 3% descuento novios.`,
+      );
+    }
+    lines.push(
+      `- Reservas y Conserjería: ${OTZARRETA_KNOWLEDGE_BASE.phone} (eventos con señal de 100 € deducible).`,
+      `- REGLA DE BREVEDAD: Responde SOLO a lo preguntado en 2–4 líneas breves (máx. ~350 caracteres) y máximo 1 pregunta de seguimiento. NUNCA menciones bodas si no preguntan por bodas.`,
     );
+
+    sections.push(lines.join('\n'));
   }
 
   if (trojanHit) {

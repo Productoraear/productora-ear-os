@@ -20,6 +20,7 @@ import {
   supplierLineMask,
 } from '@/lib/providers/sovereign-lead-gate';
 import BentoMenuSection from '@/components/ezkertza-berria/BentoMenuSection';
+import EzkertzaSeatingWowSection from '@/components/ezkertza-berria/EzkertzaSeatingWowSection';
 import { EzkertzaCtaTelemetryLink } from '@/components/ezkertza-berria/EzkertzaCtaTelemetryLink';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import { HorizonXGlow } from '@/components/harvested';
@@ -287,6 +288,9 @@ export default async function EzkertzaBerriaFlagshipPage({
       {/* 2. CARTA DE MENÚS · REJILLA BENTO S-CLASS */}
       <BentoMenuSection blockHref={calendarBlockHref} contractHref={contractHref} />
 
+      {/* 2B. MOMENTO WOW · DISEÑADOR DE MESAS INTERACTIVO */}
+      <EzkertzaSeatingWowSection />
+
       {/* 3. GARANTÍA MUTUA: EL DEPÓSITO STRIPE DE 100 € */}
       <section className="mx-auto my-20 w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <HorizonXGlow
@@ -335,7 +339,7 @@ export default async function EzkertzaBerriaFlagshipPage({
             </div>
 
             <div className="pt-4 text-xs text-gray-500 font-mono">
-              Contrato respaldado por el Art. 1255 del Código Civil · Split Soberano 80/10/10 · Productora EAR
+              Contrato respaldado por el Art. 1255 del Código Civil · Garantía Directa · Productora EAR
             </div>
           </div>
         </HorizonXGlow>

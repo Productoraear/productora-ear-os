@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   Calendar,
   CheckCircle2,
   Clock,
   Euro,
+  ExternalLink,
+  LayoutGrid,
   Loader2,
   MapPin,
   MessageCircle,
@@ -14,12 +17,22 @@ import {
   Send,
   User,
   Users,
+  Utensils,
   X,
 } from 'lucide-react';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { createIntakeKey, submitFormToAgents } from '@/lib/agents/formIntakeClient';
 import type { FormIntakeResult } from '@/lib/agents/formIntakeTypes';
 import { AgentIntakeReceipt } from '@/components/agents/AgentIntakeReceipt';
+import {
+  LEGACY_STORAGE_KEY as SEATING_LEGACY_STORAGE_KEY,
+  STORAGE_KEY as SEATING_STORAGE_KEY,
+  URL_HASH_PREFIX as SEATING_URL_HASH_PREFIX,
+  decodePlan,
+  encodePlan,
+  readTokenFromHash,
+} from '@/lib/seating/seating-codec';
+import type { SeatingPlan } from '@/lib/seating/seating-plan';
 
 // ─── Tipos (cero `any` implícito) ─────────────────────────────────────────────
 
@@ -33,6 +46,14 @@ export interface RequestToBookModalProps {
   location?: string;
 }
 
+export type DietaryTag =
+  | 'celiaco'
+  | 'vegano'
+  | 'vegetariano'
+  | 'sin_lactosa'
+  | 'alergia_grave'
+  | 'menu_infantil';
+
 interface FormState {
   eventDate: string;
   eventLocation: string;
@@ -42,6 +63,9 @@ interface FormState {
   venueAddress: string;
   venueCity: string;
   guests: string;
+  childrenCount: string;
+  menuName: string;
+  dietaryTags: DietaryTag[];
   budgetEur: string;
   clientName: string;
   clientPhone: string;
@@ -60,16 +84,21 @@ interface BookingRequestPayload {
   venueAddress: string;
   city: string;
   guests: number;
+  childrenCount?: number;
+  menuName?: string;
+  dietaryTags?: DietaryTag[];
   budgetEur: number;
   clientName: string;
   clientPhone: string;
   notes?: string;
+  seatingPlanToken?: string;
 }
 
 interface BookingRequestSuccess {
   requestId: string;
   status: 'PENDING_PROVIDER';
   acceptWindowHours: number;
+  acceptUrl?: string | null;
   message: string;
 }
 
@@ -83,10 +112,39 @@ type FieldErrors = Partial<Record<keyof FormState, string>>;
 // ─── Constantes de negocio (reglas del modal) ────────────────────────────────
 
 const API_ENDPOINT = '/api/booking/request';
+const SEATING_PLANNER_ROLES = [
+  'finca',
+  'restaurante',
+  'catering',
+  'wedding',
+  'coordinador',
+  'FINCA_ALQUILER',
+  'CATERING_BODA',
+  'WEDDING_PLANNER',
+] as const;
 const MIN_GUESTS = 10;
 const MAX_GUESTS = 1500;
+const MAX_CHILDREN = 500;
 const PHONE_REGEX = /^\+?\d{9,15}$/;
 const WHATSAPP_E164 = CENTRALITA_EAR_OS.replace(/\D/g, '');
+const DEFAULT_MENU_NAME = 'A la carta / Por definir';
+
+const MENU_CHOICES: readonly string[] = [
+  DEFAULT_MENU_NAME,
+  'Menú Soberano',
+  'Menú Degustación',
+  'Menú Celebración',
+  'Menú Ejecutivo',
+] as const;
+
+const DIETARY_OPTIONS: readonly { id: DietaryTag; label: string }[] = [
+  { id: 'celiaco', label: 'Celíaco' },
+  { id: 'vegano', label: 'Vegano' },
+  { id: 'vegetariano', label: 'Vegetariano' },
+  { id: 'sin_lactosa', label: 'Sin lactosa' },
+  { id: 'alergia_grave', label: 'Alergia grave' },
+  { id: 'menu_infantil', label: 'Menú infantil' },
+] as const;
 
 const FORM_FIELDS: readonly (keyof FormState)[] = [
   'eventDate',
@@ -97,6 +155,9 @@ const FORM_FIELDS: readonly (keyof FormState)[] = [
   'venueAddress',
   'venueCity',
   'guests',
+  'childrenCount',
+  'menuName',
+  'dietaryTags',
   'budgetEur',
   'clientName',
   'clientPhone',
@@ -115,6 +176,9 @@ const FIELD_ERROR_MESSAGES: Record<string, string> = {
   venueAddress: 'Indica la dirección exacta (calle y número).',
   venueCity: 'Indica el municipio del evento.',
   guests: `El aforo debe estar entre ${MIN_GUESTS} y ${MAX_GUESTS} invitados.`,
+  childrenCount: `El número de niños debe ser un entero entre 0 y ${MAX_CHILDREN}.`,
+  menuName: 'El menú seleccionado contiene caracteres no permitidos.',
+  dietaryTags: 'Las preferencias alimentarias seleccionadas no son válidas.',
   budgetEur: 'El presupuesto debe ser un importe mayor que 0.',
   clientName: 'El nombre del cliente es obligatorio.',
   clientPhone: 'El teléfono debe tener entre 9 y 15 dígitos (opcional +).',
@@ -158,6 +222,9 @@ function buildInitialForm(defaultBudget?: number, location?: string): FormState 
     venueAddress: '',
     venueCity: '',
     guests: '',
+    childrenCount: '0',
+    menuName: DEFAULT_MENU_NAME,
+    dietaryTags: [],
     budgetEur: defaultBudget !== undefined ? String(defaultBudget) : '',
     clientName: '',
     clientPhone: '',
@@ -171,6 +238,77 @@ function isFormField(field: string): field is keyof FormState {
 
 function hasAngleBrackets(value: string): boolean {
   return value.includes('<') || value.includes('>');
+}
+
+function isSeatingPlannerEligible(category: string, isEzkertza: boolean): boolean {
+  if (isEzkertza) return true;
+  const normalized = category.trim().toLowerCase();
+  if (!normalized) return false;
+  return SEATING_PLANNER_ROLES.some((role) => normalized.includes(role.toLowerCase()));
+}
+
+function normalizeSeatingTokenInput(rawInput: string): string {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return '';
+  const hashIdx = trimmed.indexOf(SEATING_URL_HASH_PREFIX);
+  if (hashIdx !== -1) {
+    try {
+      const extracted = readTokenFromHash(trimmed.slice(hashIdx));
+      if (extracted) return extracted;
+    } catch {
+      return trimmed;
+    }
+  }
+  return trimmed;
+}
+
+function tryDecodeSeatingPlan(token: string): SeatingPlan | null {
+  const normalized = normalizeSeatingTokenInput(token);
+  if (!normalized) return null;
+  try {
+    return decodePlan(normalized);
+  } catch {
+    return null;
+  }
+}
+
+function extractTokenFromStorageValue(raw: string | null): string | null {
+  if (!raw || !raw.trim()) return null;
+  const direct = normalizeSeatingTokenInput(raw);
+  if (tryDecodeSeatingPlan(direct)) return direct;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      'tables' in parsed &&
+      Array.isArray((parsed as SeatingPlan).tables) &&
+      typeof (parsed as SeatingPlan).pax === 'number'
+    ) {
+      return encodePlan(parsed as SeatingPlan);
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function readSavedSeatingPlanToken(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const candidates = [
+      window.sessionStorage.getItem(SEATING_STORAGE_KEY),
+      window.localStorage.getItem(SEATING_STORAGE_KEY),
+      window.localStorage.getItem(SEATING_LEGACY_STORAGE_KEY),
+    ];
+    for (const candidate of candidates) {
+      const token = extractTokenFromStorageValue(candidate);
+      if (token) return token;
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 function validateForm(form: FormState): FieldErrors {
@@ -215,6 +353,17 @@ function validateForm(form: FormState): FieldErrors {
   const guests = Number(form.guests);
   if (!Number.isInteger(guests) || guests < MIN_GUESTS || guests > MAX_GUESTS) {
     errors.guests = `El aforo debe estar entre ${MIN_GUESTS} y ${MAX_GUESTS} invitados.`;
+  }
+
+  if (form.childrenCount.trim() !== '') {
+    const children = Number(form.childrenCount);
+    if (!Number.isInteger(children) || children < 0 || children > MAX_CHILDREN) {
+      errors.childrenCount = `El número de niños debe ser un entero entre 0 y ${MAX_CHILDREN}.`;
+    }
+  }
+
+  if (form.menuName && hasAngleBrackets(form.menuName)) {
+    errors.menuName = 'El menú contiene caracteres no permitidos.';
   }
 
   const budget = Number(form.budgetEur);
@@ -289,7 +438,16 @@ export function RequestToBookModal({
   defaultBudget,
   location,
 }: RequestToBookModalProps) {
+  const pathname = usePathname();
+  const isEzkertzaHospitality =
+    Boolean(pathname?.startsWith('/ezkertza-berria')) ||
+    providerId.toLowerCase().includes('ezkertza') ||
+    providerName.toLowerCase().includes('ezkertza');
+  const canAttachSeatingPlan = isSeatingPlannerEligible(category, isEzkertzaHospitality);
+
   const [form, setForm] = useState<FormState>(() => buildInitialForm(defaultBudget, location));
+  const [attachSeatingPlan, setAttachSeatingPlan] = useState(false);
+  const [seatingPlanToken, setSeatingPlanToken] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -306,6 +464,9 @@ export function RequestToBookModal({
   useEffect(() => {
     if (isOpen) {
       setForm(buildInitialForm(defaultBudget, location));
+      const savedToken = canAttachSeatingPlan ? readSavedSeatingPlanToken() : null;
+      setAttachSeatingPlan(Boolean(savedToken));
+      setSeatingPlanToken(savedToken ?? '');
       setFieldErrors({});
       setServerError(null);
       setConfirmation(null);
@@ -314,7 +475,7 @@ export function RequestToBookModal({
       intakeKeyRef.current = createIntakeKey();
       setLoading(false);
     }
-  }, [isOpen, defaultBudget, location]);
+  }, [isOpen, defaultBudget, location, canAttachSeatingPlan]);
 
   // Focus trap + tecla Escape + bloqueo de scroll del body.
   useEffect(() => {
@@ -361,7 +522,7 @@ export function RequestToBookModal({
 
   const minDate = getMinEventDate();
 
-  const updateField = (field: keyof FormState, value: string) => {
+  const updateField = (field: Exclude<keyof FormState, 'dietaryTags'>, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setFieldErrors((prev) => {
       if (!(field in prev)) return prev;
@@ -371,6 +532,31 @@ export function RequestToBookModal({
     });
     setServerError(null);
   };
+
+  const toggleDietaryTag = (tag: DietaryTag) => {
+    setForm((prev) => {
+      const exists = prev.dietaryTags.includes(tag);
+      const nextTags = exists
+        ? prev.dietaryTags.filter((item) => item !== tag)
+        : [...prev.dietaryTags, tag];
+      return { ...prev, dietaryTags: nextTags };
+    });
+    setServerError(null);
+  };
+
+  const parsedAdults = Number.isInteger(Number(form.guests)) && Number(form.guests) > 0 ? Number(form.guests) : 0;
+  const parsedChildren =
+    form.childrenCount.trim() !== '' &&
+    Number.isInteger(Number(form.childrenCount)) &&
+    Number(form.childrenCount) >= 0
+      ? Number(form.childrenCount)
+      : 0;
+  const parsedBudget = Number.isFinite(Number(form.budgetEur)) && Number(form.budgetEur) > 0 ? Number(form.budgetEur) : 0;
+  const formattedTotalEur = new Intl.NumberFormat('es-ES', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  }).format(parsedBudget);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -383,6 +569,7 @@ export function RequestToBookModal({
 
     setLoading(true);
 
+    const childrenValue = form.childrenCount.trim() === '' ? 0 : Number(form.childrenCount);
     const payload: BookingRequestPayload = {
       providerId,
       providerName,
@@ -395,10 +582,16 @@ export function RequestToBookModal({
       venueAddress: form.venueAddress.trim(),
       city: form.venueCity.trim(),
       guests: Number(form.guests),
+      childrenCount: Number.isInteger(childrenValue) && childrenValue >= 0 ? childrenValue : 0,
+      menuName: form.menuName.trim() || DEFAULT_MENU_NAME,
+      dietaryTags: form.dietaryTags,
       budgetEur: Number(form.budgetEur),
       clientName: form.clientName.trim(),
       clientPhone: form.clientPhone.replace(/\s+/g, ''),
       notes: form.notes.trim() || undefined,
+      ...(canAttachSeatingPlan && attachSeatingPlan && seatingPlanToken.trim()
+        ? { seatingPlanToken: normalizeSeatingTokenInput(seatingPlanToken) }
+        : {}),
     };
 
     try {
@@ -536,9 +729,13 @@ export function RequestToBookModal({
                   <CheckCircle2 size={32} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black uppercase text-white font-syne">Solicitud Enviada</h3>
+                  <h3 className="text-xl font-black uppercase text-white font-syne">
+                    {isEzkertzaHospitality ? 'Propuesta Enviada' : 'Solicitud Enviada'}
+                  </h3>
                   <p className="text-sm text-white/60 mt-1">
-                    {providerName} ha recibido tu solicitud en exclusiva.
+                    {isEzkertzaHospitality
+                      ? 'Eduardo y el equipo de cocina han recibido los detalles de tu celebración.'
+                      : `${providerName} ha recibido tu solicitud en exclusiva.`}
                   </p>
                 </div>
               </div>
@@ -561,9 +758,19 @@ export function RequestToBookModal({
               <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20">
                 <Clock size={18} className="text-[#ecb613] shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-white/70">
-                  Exclusividad garantizada: el proveedor dispone de{' '}
-                  <strong className="text-white">{confirmation.acceptWindowHours} horas</strong> para
-                  confirmar tu fecha antes de liberarla.
+                  {isEzkertzaHospitality ? (
+                    <>
+                      Sin cargo ahora. Eduardo revisará tu propuesta y dispondrá de{' '}
+                      <strong className="text-white">{confirmation.acceptWindowHours} horas</strong> para
+                      confirmarla; solo entonces se habilitará la fianza deducible de 100 €.
+                    </>
+                  ) : (
+                    <>
+                      Sin cargo ahora. {providerName} dispone de{' '}
+                      <strong className="text-white">{confirmation.acceptWindowHours} horas</strong> para
+                      confirmar tu fecha; solo entonces se habilitará la fianza deducible de 100 €.
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -573,7 +780,7 @@ export function RequestToBookModal({
                 <div className="min-h-[220px] w-full rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 flex items-center gap-3">
                   <Loader2 size={18} className="animate-spin text-[#ecb613]" aria-hidden="true" />
                   <p className="text-xs text-white/50">
-                    La flota Ω está calculando tarifa SSOT, rider acústico y compliance…
+                    Preparando el resumen detallado de tu propuesta…
                   </p>
                 </div>
               ) : null}
@@ -766,7 +973,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-guests" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Users size={13} className="text-[#ecb613]" aria-hidden="true" /> Aforo (Invitados)
+                  <Users size={13} className="text-[#ecb613]" aria-hidden="true" /> Adultos (Invitados)
                 </label>
                 <input
                   id="booking-guests"
@@ -778,13 +985,94 @@ export function RequestToBookModal({
                   value={form.guests}
                   onChange={(e) => updateField('guests', e.target.value)}
                   placeholder={`${MIN_GUESTS}–${MAX_GUESTS}`}
-                  aria-label="Aforo de invitados"
+                  aria-label="Número de invitados adultos"
                   aria-invalid={Boolean(fieldErrors.guests)}
                   aria-describedby={fieldErrors.guests ? 'booking-guests-error' : undefined}
                   className={inputClass(Boolean(fieldErrors.guests))}
                 />
                 {fieldErrors.guests && (
                   <p id="booking-guests-error" className="mt-1.5 text-[11px] text-[#FF6B7D]">{fieldErrors.guests}</p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="booking-children" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
+                  <Users size={13} className="text-[#ecb613]" aria-hidden="true" /> Niños (Opcional)
+                </label>
+                <input
+                  id="booking-children"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={MAX_CHILDREN}
+                  step={1}
+                  value={form.childrenCount}
+                  onChange={(e) => updateField('childrenCount', e.target.value)}
+                  placeholder="0"
+                  aria-label="Número de niños"
+                  aria-invalid={Boolean(fieldErrors.childrenCount)}
+                  aria-describedby={fieldErrors.childrenCount ? 'booking-children-error' : undefined}
+                  className={inputClass(Boolean(fieldErrors.childrenCount))}
+                />
+                {fieldErrors.childrenCount && (
+                  <p id="booking-children-error" className="mt-1.5 text-[11px] text-[#FF6B7D]">{fieldErrors.childrenCount}</p>
+                )}
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="booking-menu-name" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
+                  <Utensils size={13} className="text-[#ecb613]" aria-hidden="true" /> Menú Elegido
+                </label>
+                <select
+                  id="booking-menu-name"
+                  value={form.menuName}
+                  onChange={(e) => updateField('menuName', e.target.value)}
+                  aria-label="Menú elegido"
+                  aria-invalid={Boolean(fieldErrors.menuName)}
+                  aria-describedby={fieldErrors.menuName ? 'booking-menu-name-error' : undefined}
+                  className={inputClass(Boolean(fieldErrors.menuName))}
+                >
+                  {MENU_CHOICES.map((choice) => (
+                    <option key={choice} value={choice}>
+                      {choice}
+                    </option>
+                  ))}
+                </select>
+                {fieldErrors.menuName && (
+                  <p id="booking-menu-name-error" className="mt-1.5 text-[11px] text-[#FF6B7D]">{fieldErrors.menuName}</p>
+                )}
+              </div>
+
+              <div className="sm:col-span-2">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="flex items-center gap-2 text-xs font-mono uppercase text-white/60">
+                    <Utensils size={13} className="text-[#ecb613]" aria-hidden="true" /> Alergias y Dietas
+                  </span>
+                  <span className="text-[11px] text-[#ecb613]/90">Adaptación sin suplemento</span>
+                </div>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Preferencias dietéticas y alergias">
+                  {DIETARY_OPTIONS.map((option) => {
+                    const active = form.dietaryTags.includes(option.id);
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleDietaryTag(option.id)}
+                        className={[
+                          'px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]',
+                          active
+                            ? 'bg-[#ecb613]/20 border-[#ecb613] text-[#ecb613]'
+                            : 'bg-[#12121a] border-white/10 text-white/70 hover:border-white/25 hover:text-white',
+                        ].join(' ')}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {fieldErrors.dietaryTags && (
+                  <p className="mt-1.5 text-[11px] text-[#FF6B7D]">{fieldErrors.dietaryTags}</p>
                 )}
               </div>
 
@@ -864,7 +1152,11 @@ export function RequestToBookModal({
                 rows={2}
                 value={form.notes}
                 onChange={(e) => updateField('notes', e.target.value)}
-                placeholder="Detalles sobre rider acústico, horario o peticiones especiales..."
+                placeholder={
+                  isEzkertzaHospitality
+                    ? 'Detalles sobre mesas, horario, intolerancias o peticiones especiales...'
+                    : 'Detalles sobre horario, montaje o peticiones especiales...'
+                }
                 aria-label="Notas adicionales"
                 aria-invalid={Boolean(fieldErrors.notes)}
                 aria-describedby={fieldErrors.notes ? 'booking-notes-error' : undefined}
@@ -873,6 +1165,107 @@ export function RequestToBookModal({
               {fieldErrors.notes && (
                 <p id="booking-notes-error" className="mt-1.5 text-[11px] text-[#FF6B7D]">{fieldErrors.notes}</p>
               )}
+            </div>
+
+            {canAttachSeatingPlan && (() => {
+              const normalizedSeatingToken = normalizeSeatingTokenInput(seatingPlanToken);
+              const decodedSeatingPreview = normalizedSeatingToken
+                ? tryDecodeSeatingPlan(normalizedSeatingToken)
+                : null;
+              const seatingPlannerHref = normalizedSeatingToken
+                ? `/seating-planner${SEATING_URL_HASH_PREFIX}${encodeURIComponent(normalizedSeatingToken)}`
+                : '/seating-planner';
+
+              return (
+                <div className="p-4 rounded-2xl bg-[#12121a] border border-white/10 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={attachSeatingPlan}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          setAttachSeatingPlan(checked);
+                          if (checked && !seatingPlanToken.trim()) {
+                            const detected = readSavedSeatingPlanToken();
+                            if (detected) setSeatingPlanToken(detected);
+                          }
+                        }}
+                        className="w-4 h-4 rounded border-white/20 bg-black text-[#ecb613] focus:ring-[#ecb613]"
+                      />
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                        <LayoutGrid size={14} className="text-[#ecb613]" aria-hidden="true" />
+                        Adjuntar plano de mesas (Seating Planner)
+                      </span>
+                    </label>
+                    <a
+                      href={seatingPlannerHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-mono text-[#ecb613] hover:text-[#f5c538] underline-offset-2 hover:underline"
+                    >
+                      <span>Abrir editor</span>
+                      <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </div>
+
+                  {attachSeatingPlan && (
+                    <div className="space-y-2 pt-1">
+                      <input
+                        type="text"
+                        value={seatingPlanToken}
+                        onChange={(e) => setSeatingPlanToken(e.target.value)}
+                        placeholder="Pega el enlace (#plan=...) o token del Seating Planner"
+                        aria-label="Token o enlace del plano de mesas"
+                        className={inputClass(false)}
+                      />
+                      {decodedSeatingPreview ? (
+                        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 font-mono">
+                          <span>
+                            Plano listo: {decodedSeatingPreview.eventName || 'Sin título'} ·{' '}
+                            {decodedSeatingPreview.tables.length} mesas · {decodedSeatingPreview.pax} pax
+                          </span>
+                          <span>{decodedSeatingPreview.guests.length} invitados</span>
+                        </div>
+                      ) : seatingPlanToken.trim() ? (
+                        <p className="text-[11px] text-amber-300 font-mono">
+                          Se adjuntará el token tal cual; puedes verificarlo en el Seating Planner.
+                        </p>
+                      ) : (
+                        <p className="text-[11px] text-white/45">
+                          Diseña tu distribución en el Seating Planner y vuelve aquí; se detectará automáticamente.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* Resumen transparente antes de enviar */}
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-white/50">Comensales</span>
+                <span className="text-white font-medium">
+                  {parsedAdults > 0 ? `${parsedAdults} adultos` : 'Por definir'}
+                  {parsedChildren > 0 ? ` · ${parsedChildren} niños` : ''}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-white/50">Menú</span>
+                <span className="text-white font-medium">{form.menuName || DEFAULT_MENU_NAME}</span>
+              </div>
+              <div className="flex items-center justify-between text-xs pt-2 border-t border-white/10">
+                <span className="text-white/70 font-medium">Total estimado</span>
+                <span className="text-[#ecb613] font-bold text-sm">
+                  {parsedBudget > 0 ? formattedTotalEur : 'Por confirmar'}
+                </span>
+              </div>
+              <p className="text-[11px] text-white/60 leading-relaxed pt-1">
+                {isEzkertzaHospitality
+                  ? 'Sin cargo ahora. Eduardo revisará tu propuesta y dispondrá de 24 h para confirmarla; solo entonces se habilitará la fianza deducible de 100 €.'
+                  : `Sin cargo ahora. ${providerName} revisará tu propuesta y dispondrá de 24 h para confirmarla; solo entonces se habilitará la fianza deducible de 100 €.`}
+              </p>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">

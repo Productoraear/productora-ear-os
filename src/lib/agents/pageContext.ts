@@ -22,7 +22,15 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import { OTZARRETA_ENTITY } from '@/lib/constants/otzarreta-entity';
+import {
+  EZKERTZA_DAILY_AND_SPECIAL_MENUS,
+  EZKERTZA_OPENING_HOURS,
+  OTZARRETA_COMMUNION_MENUS,
+  OTZARRETA_ENTITY,
+  OTZARRETA_GROUP_MENUS,
+  OTZARRETA_WEDDING_MENUS,
+} from '@/lib/constants/otzarreta-entity';
+import { EZKERTZA_DERIO_VENUE } from '@/lib/constants/ezkertza-derio-venue';
 import { KNOWN_FINCAS } from '@/lib/agents/geo';
 import { resolveFichaFromUrlOrText, searchFichasInMemory } from '@/lib/providers/fichaProvider';
 import { buildFichaFacts, buildFichaMissing, type ProviderFicha } from '@/lib/providers/providerFichaTypes';
@@ -151,24 +159,41 @@ function deriveCategoryFromProfileUrl(profileUrl: string): string | null {
   }
 }
 
-/** Ficha verificada del restaurante que aparece en `/ezkertza-berria`. */
+/** Ficha verificada e integral del restaurante que aparece en `/ezkertza-berria`. */
 function buildOtzarretaContext(pathname: string): PageContext {
   const venues = OTZARRETA_ENTITY.affiliatedVenues;
   const derioVenue = venues[0];
 
+  const hoursLabel = EZKERTZA_OPENING_HOURS.map((h) => `${h.days}: ${h.hours}`).join(' · ');
+  const dailyMenusLabel = EZKERTZA_DAILY_AND_SPECIAL_MENUS.map(
+    (m) => `${m.name} (${String(m.priceEur).replace('.', ',')} € IVA incl., ${m.schedule.toLowerCase()})`,
+  ).join(' · ');
+  const groupPrices = OTZARRETA_GROUP_MENUS.map((m) => m.priceEur);
+  const groupMin = Math.min(...groupPrices);
+  const groupMax = Math.max(...groupPrices);
+  const communionAdultPrices = OTZARRETA_COMMUNION_MENUS.filter((m) => !m.name.toLowerCase().includes('niñ')).map(
+    (m) => m.price2026Eur,
+  );
+  const communionMin = Math.min(...communionAdultPrices);
+  const communionMax = Math.max(...communionAdultPrices);
+  const weddingMenusLabel = OTZARRETA_WEDDING_MENUS.map(
+    (m) => `${m.name} (${m.priceEur ?? 0} € + IVA)`,
+  ).join(', ');
+
   const facts: string[] = [];
   if (derioVenue) {
     facts.push(
-      `Sede canónica exclusiva Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · 48160 Derio, Bizkaia · comarca Txorierri / Gran Bilbao, a 8 min de Bilbao y 5 min del aeropuerto de Loiu): salón acristalado de 50 a 200 comensales y hasta ${derioVenue.capacityPax} comensales en finca y carpa exterior climatizada, más de 120 plazas de parking propio privado. ${derioVenue.features.join(' · ')}.`,
+      `Restaurante y caserío asador Ezkertza Berria (Santo Domingo Hiribidea, 13 · 48160 Derio, Bizkaia · a 8 min de Bilbao y 5 min del aeropuerto de Loiu; valoración ${EZKERTZA_DERIO_VENUE.rating.toFixed(1).replace('.', ',')}/5 en ${EZKERTZA_DERIO_VENUE.reviewCount} reseñas). Tradición vasca desde ${OTZARRETA_ENTITY.foundedYear}, cocina de brasa al carbón de encina y sarmiento dirigida por Eduardo Martínez.`,
     );
   }
   facts.push(
-    'Área de influencia y cobertura en Bizkaia: Derio, Bilbao, Txorierri (Loiu, Sondika, Zamudio, Lezama, Larrabetzu), Mungia, Uribe Kosta (Sopela, Plentzia, Gorliz, Getxo) y Bizkaia central (Erandio, Barakaldo, Basauri, Galdakao, Durango, Amorebieta).',
-    `Historia y oficio: ${OTZARRETA_ENTITY.heritage}`,
-    `Carta oficial de boda y gala: Menú Tradición (145 € + IVA), Menú Asador (155 € + IVA), Menú Ezkertza (165 € + IVA) y Menú Soberano (185 € + IVA). Menús de grupo desde ${OTZARRETA_ENTITY.menuPriceFromEur} € y opciones para celíacos, veganos o intolerancias sin suplemento (0,00 €).`,
-    `Organizador de mesas y producción técnica: ponemos a vuestra disposición nuestro planificador interactivo de mesas (/seating-planner), sonido profesional calibrado para disfrutar del baile en el salón acristalado sin molestias al entorno, jardines para ceremonia civil con carpa y exclusividad absoluta de 1 boda al día.`,
-    `Servicios publicados por la casa: ${OTZARRETA_ENTITY.services.join(', ')}.`,
-    `Cómo se reserva: a través de nuestra Conserjería (${CENTRALITA_EAR_OS}) o desde la página oficial (/ezkertza-berria). Validamos la fecha elegida, concertamos visita y prueba de menú con Eduardo Martínez y bloqueamos el día en exclusiva con una señal de ${DEPOSITO_STRIPE_EUR} € (100% deducible de la liquidación final del banquete).`,
+    `Horarios (abiertos todos los días): ${hoursLabel}. Cafetería y terraza Chill Out desde apertura; se puede comer a diario sin reserva si hay disponibilidad.`,
+    `Restaurante diario, asador y carta: ${dailyMenusLabel}. Carta de entrantes, mariscos, arroces por encargo, pescados salvajes del Cantábrico (rodaballo, lubina, rape, merluza, bacalao), carnes a la brasa (chuleta gallega 45 €/kg, chuletón 45 días 65 €/kg, solomillo, entrecot), postres caseros (8 €) y bodega. Opciones sin gluten/celíacos y menú vegano.`,
+    `Comidas de empresa y grupos (8 a 50+ comensales): ${OTZARRETA_GROUP_MENUS.length} menús oficiales de ${groupMin} € a ${groupMax} €, salones climatizados, Wi-Fi gratuito y parking privado gratuito a 5 min del aeropuerto.`,
+    `Comuniones, bautizos y celebraciones familiares: menús de adultos de ${communionMin} € a ${communionMax} € (Paloma, Gorbea, Unbe, Serantes, Akarlanda), Menú Infantil (37 €) y Plato Combinado 0–5 años (25 €). Campa con columpios, tronas, cambiadores y animación opcional (mago, hinchable, candy bar).`,
+    `Bodas (SOLO citar si preguntan por bodas): ${weddingMenusLabel}; 1 boda al día en exclusiva, jardines con carpa para ceremonia civil, Seating Planner (/seating-planner) y 3% descuento para novios.`,
+    `Espacios, parking y accesibilidad: salón acristalado (50–200 comensales), jardines y carpa (hasta ${derioVenue?.capacityPax ?? 350} comensales), más de ${OTZARRETA_ENTITY.parkingSpaces} plazas de parking privado gratuito (coches y autobuses), ascensor PMR y recinto pet-friendly.`,
+    `Reservas: mesa diaria o eventos a través de Conserjería (${CENTRALITA_EAR_OS}); en eventos y celebraciones se valida fecha, se concierta visita y se bloquea con señal de ${DEPOSITO_STRIPE_EUR} € (100% deducible).`,
   );
 
   return {
@@ -181,14 +206,12 @@ function buildOtzarretaContext(pathname: string): PageContext {
     distanceKmFromHub: null,
     facts,
     missing: [
-      'aforo exacto por espacio (comedor, terraza, jardín, carpa)',
-      'hora límite de música aplicable',
-      'toma eléctrica y distribución técnica en sala',
-      'exclusividad de música o proveedor exterior',
-      'disponibilidad real de la fecha',
+      'disponibilidad real de la fecha solicitada',
+      'distribución exacta de salón para el grupo',
+      'hora límite de música aplicable en evento privado',
     ],
     guidance:
-      'Estás atendiendo en la ficha oficial de Restaurante Ezkertza Berria en Derio (Santo Domingo Hiribidea, 13 · Bizkaia). Tienes todos sus datos verificados (menús de gala 145–185 € + IVA, aforo 50–200 comensales en salón y hasta 350 en finca/carpa, más de 120 plazas de parking propio gratuito, planificador de mesas /seating-planner y producción musical coordinada en sala): habla con calidez de maître y hospitalidad vasca. Prohibido usar tecnicismos internos o nombrar marcas comerciales antiguas. Canaliza reservas y visitas a la Conserjería (+34 693 693 048) con señal de 100 € deducible.',
+      'Atiendes en Restaurante Ezkertza Berria (Derio, Bizkaia): restaurante diario de carta y asador, comidas de empresa/grupos, comuniones/celebraciones familiares Y bodas. NO eres solo un salón de bodas. BREVEDAD ESTRICTA: responde SOLO a lo que pregunta el cliente en 2–4 líneas breves (máx. ~350 caracteres) y máximo 1 pregunta natural de seguimiento. PROHIBIDO mencionar bodas o precios de boda (145–185 €) si el cliente no pregunta por bodas. Nunca sueltes listas largas ni datos no pedidos (parking, aforos) en un saludo simple. Canaliza reservas a Conserjería (+34 693 693 048) sin exponer teléfonos directos del restaurante.',
     pathname,
     source: 'pathname',
   };

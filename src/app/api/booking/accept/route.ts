@@ -17,15 +17,112 @@ import {
 } from '@/lib/booking/b2b-orchestration';
 import { createCheckoutSession } from '@/lib/payments';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
+import { setEntityDateBlock } from '@/lib/calendar/entity-calendar-store';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const BOOKING_STATUS_ACCEPTED = 'ACCEPTED_BY_PROVIDER' as const;
 
+interface PendingBookingProposal {
+    requestId: string;
+    providerId: string;
+    providerName: string;
+    category: string;
+    clientName: string;
+    clientPhone: string;
+    eventDate: string;
+    eventLocation: string;
+    startTime?: string;
+    durationHours?: number;
+    eventType?: string;
+    venueAddress?: string;
+    city?: string;
+    guests: number;
+    childrenCount: number;
+    menuName?: string;
+    dietaryTags: readonly string[];
+    notes?: string;
+    seatingPlanToken?: string;
+    budgetEur: number;
+    depositEur: number;
+    acceptUrl: string | null;
+    createdAt: string;
+    expiresAt: string;
+}
+
+function getPendingProposal(requestId: string): PendingBookingProposal | null {
+    const store = (
+        globalThis as unknown as {
+            __earPendingBookingProposals?: Map<string, PendingBookingProposal>;
+        }
+    ).__earPendingBookingProposals;
+    return store?.get(requestId) ?? null;
+}
+
+function isEzkertzaProvider(providerId: string, providerName?: string): boolean {
+    const idLower = providerId.toLowerCase();
+    const nameLower = (providerName ?? '').toLowerCase();
+    return (
+        idLower === 'restaurante-ezkertza-berria' ||
+        idLower.includes('ezkertza') ||
+        idLower.includes('otzarreta') ||
+        nameLower.includes('ezkertza') ||
+        nameLower.includes('otzarreta')
+    );
+}
+
+interface ProviderSignatureInput {
+    sha256: string;
+    timestamp: string;
+    mode: 'manual' | 'pre-authorized';
+    dataUrl?: string;
+}
+
+interface StoredProviderSignature {
+    sha256: string;
+    timestamp: string;
+    mode: 'manual' | 'pre-authorized';
+}
+
 interface AcceptRequestBody {
     token?: string;
     notes?: string;
+    providerSignature?: ProviderSignatureInput;
+}
+
+function sanitizeProviderSignature(raw: unknown): StoredProviderSignature | null {
+    if (typeof raw !== 'object' || raw === null) return null;
+    const candidate = raw as Partial<ProviderSignatureInput>;
+    const sha256 = typeof candidate.sha256 === 'string' ? candidate.sha256.trim() : '';
+    const timestamp = typeof candidate.timestamp === 'string' ? candidate.timestamp.trim() : '';
+    const mode = candidate.mode;
+    if (!sha256 || !timestamp) return null;
+    if (mode !== 'manual' && mode !== 'pre-authorized') return null;
+    return {
+        sha256: sha256.slice(0, 128),
+        timestamp: timestamp.slice(0, 64),
+        mode,
+    };
+}
+
+function getAcceptedSignaturesStore(): Map<string, StoredProviderSignature> {
+    const g = globalThis as unknown as {
+        __earAcceptedProviderSignatures?: Map<string, StoredProviderSignature>;
+    };
+    if (!g.__earAcceptedProviderSignatures) {
+        g.__earAcceptedProviderSignatures = new Map<string, StoredProviderSignature>();
+    }
+    return g.__earAcceptedProviderSignatures;
+}
+
+function saveProviderSignature(key: string, signature: StoredProviderSignature | null): void {
+    if (!signature) return;
+    getAcceptedSignaturesStore().set(key, signature);
+}
+
+function getProviderSignature(key: string): StoredProviderSignature | null {
+    return getAcceptedSignaturesStore().get(key) ?? null;
 }
 
 /**
@@ -174,19 +271,71 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
             customDepositEur: persisted?.depositEur ?? DEPOSITO_STRIPE_EUR,
         });
 
+        const storedProposal = getPendingProposal(payload.requestId);
+        const proposal = storedProposal
+            ? {
+                  requestId: storedProposal.requestId,
+                  providerId: storedProposal.providerId,
+                  providerName: storedProposal.providerName,
+                  category: storedProposal.category,
+                  clientName: storedProposal.clientName,
+                  clientPhone: storedProposal.clientPhone,
+                  eventDate: storedProposal.eventDate,
+                  eventLocation: storedProposal.eventLocation,
+                  startTime: storedProposal.startTime ?? null,
+                  durationHours: storedProposal.durationHours ?? null,
+                  eventType: storedProposal.eventType ?? null,
+                  venueAddress: storedProposal.venueAddress ?? null,
+                  city: storedProposal.city ?? null,
+                  guests: storedProposal.guests,
+                  childrenCount: storedProposal.childrenCount,
+                  menuName: storedProposal.menuName ?? null,
+                  dietaryTags: storedProposal.dietaryTags,
+                  notes: storedProposal.notes ?? null,
+                  seatingPlanToken: storedProposal.seatingPlanToken ?? null,
+                  budgetEur: storedProposal.budgetEur,
+                  depositEur: storedProposal.depositEur,
+              }
+            : persisted
+              ? {
+                    requestId: persisted.requestId,
+                    providerId: persisted.providerId,
+                    providerName: persisted.providerName,
+                    category: persisted.category,
+                    clientName: persisted.clientName,
+                    clientPhone: persisted.clientPhone,
+                    eventDate: persisted.eventDate,
+                    eventLocation: persisted.eventLocation,
+                    startTime: persisted.startTime ?? null,
+                    durationHours: persisted.durationHours ?? null,
+                    eventType: persisted.eventType ?? null,
+                    venueAddress: persisted.venueAddress ?? null,
+                    city: persisted.city ?? null,
+                    guests: persisted.guests,
+                    childrenCount: 0,
+                    menuName: null,
+                    dietaryTags: [] as readonly string[],
+                    notes: persisted.notes ?? null,
+                    seatingPlanToken: null,
+                    budgetEur: persisted.budgetEur,
+                    depositEur: persisted.depositEur,
+                }
+              : null;
+
         return NextResponse.json({
             success: true,
             valid: true,
             mode: 'SINGLE_BOOKING',
             status: alreadyAccepted ? BOOKING_STATUS_ACCEPTED : 'PENDING_ACCEPTANCE',
             payload,
+            proposal,
             remainingMs,
             slaTotalMs,
             depositAmountEur,
             linePriceEur:
                 typeof persisted?.budgetEur === 'number' && persisted.budgetEur > 0
                     ? persisted.budgetEur
-                    : null,
+                    : storedProposal?.budgetEur ?? null,
             splitNetoArtistaPct: SPLIT_SOBERANO.artista * 100,
             alreadyAccepted,
             checkoutUrl: alreadyAccepted ? (persisted?.checkoutUrl ?? null) : null,
@@ -228,6 +377,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
         const body = bodyRaw as AcceptRequestBody;
         const token = body.token ?? req.nextUrl.searchParams.get('token');
+        const providerSignature = sanitizeProviderSignature(body.providerSignature);
 
         if (!token || typeof token !== 'string') {
             return NextResponse.json(
@@ -329,6 +479,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 );
             }
 
+            const b2bSigKey = `${payload.orderId}:${payload.lineId}`;
+            saveProviderSignature(b2bSigKey, providerSignature);
+            const effectiveB2bSignature = providerSignature ?? getProviderSignature(b2bSigKey);
+
             const acceptedLine = updatedOrder.lines.find((l) => l.id === payload.lineId);
             const computedLineDeposit = computeParametricDepositEur({
                 lineTotalEur: acceptedLine?.priceEur ?? 0,
@@ -378,6 +532,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                                 requestId: updatedOrder.requestId ?? payload.requestId,
                                 totalEstimado: String(updatedOrder.totalEur ?? totalDepositEur),
                                 depositEur: String(totalDepositEur),
+                                providerSigned: effectiveB2bSignature ? 'true' : 'false',
+                                providerSignatureSha256: effectiveB2bSignature ? effectiveB2bSignature.sha256 : '',
+                                providerSignatureMode: effectiveB2bSignature ? effectiveB2bSignature.mode : '',
                                 source: 'booking_accept_b2b',
                             },
                         });
@@ -424,6 +581,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                     allConfirmed,
                     orderStatus: updatedOrder.status,
                     checkoutUrl,
+                    providerSigned: Boolean(effectiveB2bSignature),
+                    providerSignatureSha256: effectiveB2bSignature?.sha256 ?? null,
+                    providerSignatureMode: effectiveB2bSignature?.mode ?? null,
                     acceptedAt: acceptedLine?.acceptedAt ?? new Date().toISOString(),
                     message: allConfirmed
                         ? 'Todas las partidas del pedido B2B están confirmadas. Contrato y fianza desbloqueados.'
@@ -471,6 +631,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             (existing.status === BOOKING_STATUS_ACCEPTED || existing.status === 'FIANZA_STRIPE_LOCKED') &&
             existing.checkoutUrl
         ) {
+            const existingSig = providerSignature ?? getProviderSignature(payload.requestId);
+            if (providerSignature) {
+                saveProviderSignature(payload.requestId, providerSignature);
+            }
             return NextResponse.json({
                 success: true,
                 status: BOOKING_STATUS_ACCEPTED,
@@ -478,9 +642,34 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 providerId: payload.providerId,
                 depositAmountEur: Math.max(DEPOSITO_STRIPE_EUR, existing.depositEur),
                 checkoutUrl: existing.checkoutUrl,
+                providerSigned: Boolean(existingSig),
+                providerSignatureSha256: existingSig?.sha256 ?? null,
+                providerSignatureMode: existingSig?.mode ?? null,
                 acceptedAt: existing.acceptedAt ?? new Date().toISOString(),
                 message: 'Bolo ya aceptado previamente. Utilice el enlace de pago generado.',
             });
+        }
+
+        saveProviderSignature(payload.requestId, providerSignature);
+        const effectiveSignature = providerSignature ?? getProviderSignature(payload.requestId);
+
+        const storedProposal = getPendingProposal(payload.requestId);
+        const eventDateRaw = storedProposal?.eventDate ?? existing?.eventDate ?? '';
+        const eventIsoDate = eventDateRaw.slice(0, 10);
+        let calendarBlocked = false;
+
+        if (
+            isEzkertzaProvider(payload.providerId, storedProposal?.providerName ?? existing?.providerName) &&
+            /^\d{4}-\d{2}-\d{2}$/.test(eventIsoDate)
+        ) {
+            const blockedRecord = await setEntityDateBlock(
+                'finca',
+                'restaurante-ezkertza-berria',
+                eventIsoDate,
+                true,
+                'Restaurante Ezkertza Berria'
+            );
+            calendarBlocked = Boolean(blockedRecord);
         }
 
         let checkoutUrl = `${baseUrl}/checkout/presupuesto?format=Fianza&deposit=${depositAmountEur}&requestId=${encodeURIComponent(payload.requestId)}`;
@@ -489,12 +678,21 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         try {
             const stripeSession = await createCheckoutSession({
                 amount: depositAmountEur,
-                concept: `Depósito de Reserva y Bloqueo de Fecha (${payload.requestId})`,
+                concept: `Fianza Deducible de Reserva (${payload.requestId})`,
                 metadata: {
                     requestId: payload.requestId,
                     providerId: payload.providerId,
                     status: BOOKING_STATUS_ACCEPTED,
                     depositEur: String(depositAmountEur),
+                    clientName: storedProposal?.clientName ?? existing?.clientName ?? '',
+                    eventDate: eventIsoDate,
+                    guests: String(storedProposal?.guests ?? existing?.guests ?? 0),
+                    childrenCount: String(storedProposal?.childrenCount ?? 0),
+                    menuName: storedProposal?.menuName ?? '',
+                    dietaryTags: (storedProposal?.dietaryTags ?? []).join(','),
+                    providerSigned: effectiveSignature ? 'true' : 'false',
+                    providerSignatureSha256: effectiveSignature ? effectiveSignature.sha256 : '',
+                    providerSignatureMode: effectiveSignature ? effectiveSignature.mode : '',
                     source: 'booking_accept_flow',
                 },
             });
@@ -530,6 +728,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             checkoutUrl,
             stripeSessionId,
             acceptedAt,
+            calendarBlocked,
+            eventDate: eventIsoDate || null,
             centralita: CENTRALITA_EAR_OS,
         });
 
@@ -539,8 +739,17 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             status: BOOKING_STATUS_ACCEPTED,
             requestId: payload.requestId,
             providerId: payload.providerId,
+            providerName: storedProposal?.providerName ?? existing?.providerName ?? null,
+            clientName: storedProposal?.clientName ?? existing?.clientName ?? null,
+            clientPhone: storedProposal?.clientPhone ?? existing?.clientPhone ?? null,
+            eventDate: eventIsoDate || null,
+            guests: storedProposal?.guests ?? existing?.guests ?? null,
+            childrenCount: storedProposal?.childrenCount ?? 0,
+            menuName: storedProposal?.menuName ?? null,
+            dietaryTags: storedProposal?.dietaryTags ?? [],
             depositAmountEur,
             checkoutUrl,
+            calendarBlocked,
             acceptedAt,
         });
 
@@ -552,8 +761,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 providerId: payload.providerId,
                 depositAmountEur,
                 checkoutUrl,
+                calendarBlocked,
+                providerSigned: Boolean(effectiveSignature),
+                providerSignatureSha256: effectiveSignature?.sha256 ?? null,
+                providerSignatureMode: effectiveSignature?.mode ?? null,
                 acceptedAt,
-                message: `Bolo formalmente aceptado. Depósito de ${depositAmountEur} € desbloqueado para formalización del cliente.`,
+                message: `Reserva confirmada. Enlace de fianza deducible (${depositAmountEur} €) listo para el cliente.`,
             },
             { status: 200 }
         );

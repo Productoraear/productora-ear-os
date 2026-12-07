@@ -3,6 +3,10 @@ import { createHash } from 'crypto';
 import { z } from 'zod';
 import { CENTRALITA_EAR_OS, DEPOSITO_RESERVA_EUR } from '@/lib/constants/ear-os-ssot';
 import {
+    B2B_ACCEPTANCE_SLA_MS,
+    signAcceptanceToken,
+} from '@/lib/booking/acceptance-token';
+import {
     computeParametricDepositEur,
     listBookingRequests,
     recordBookingRequest,
@@ -14,6 +18,56 @@ export const dynamic = 'force-dynamic';
 
 // ─── Tipos ──────────────────────────────────────────────────────────────────────
 
+const ALLOWED_DIETARY_TAGS = [
+    'celiaco',
+    'vegano',
+    'vegetariano',
+    'sin_lactosa',
+    'alergia_grave',
+    'menu_infantil',
+] as const;
+
+type DietaryTag = (typeof ALLOWED_DIETARY_TAGS)[number];
+
+const ALLOWED_DIETARY_SET: ReadonlySet<string> = new Set(ALLOWED_DIETARY_TAGS);
+
+interface PendingBookingProposal {
+    requestId: string;
+    providerId: string;
+    providerName: string;
+    category: string;
+    clientName: string;
+    clientPhone: string;
+    eventDate: string;
+    eventLocation: string;
+    startTime?: string;
+    durationHours?: number;
+    eventType?: string;
+    venueAddress?: string;
+    city?: string;
+    guests: number;
+    childrenCount: number;
+    menuName?: string;
+    dietaryTags: readonly DietaryTag[];
+    notes?: string;
+    budgetEur: number;
+    depositEur: number;
+    acceptUrl: string | null;
+    createdAt: string;
+    expiresAt: string;
+}
+
+declare global {
+    var __earPendingBookingProposals: Map<string, PendingBookingProposal> | undefined;
+}
+
+function getPendingProposalsStore(): Map<string, PendingBookingProposal> {
+    if (!globalThis.__earPendingBookingProposals) {
+        globalThis.__earPendingBookingProposals = new Map<string, PendingBookingProposal>();
+    }
+    return globalThis.__earPendingBookingProposals;
+}
+
 interface BookingRequest {
     providerId: string;
     providerName: string;
@@ -21,6 +75,9 @@ interface BookingRequest {
     eventDate: string;
     eventLocation: string;
     guests: number;
+    childrenCount: number;
+    menuName?: string;
+    dietaryTags: readonly DietaryTag[];
     budgetEur: number;
     customDepositEur?: number;
     customDepositPct?: number;
@@ -40,10 +97,14 @@ interface BookingRequestResponse {
     status: 'PENDING_PROVIDER';
     acceptWindowHours: number;
     depositEur: number;
+    acceptUrl: string | null;
     message: string;
 }
 
-const ACCEPT_WINDOW_HOURS = 2;
+const ACCEPT_WINDOW_HOURS = 24;
+const MAX_CHILDREN_COUNT = 500;
+const MAX_MENU_NAME_LENGTH = 120;
+const MAX_DIETARY_TAGS = 10;
 const PHONE_REGEX = /^\+?\d{9,15}$/;
 const CustomDepositEurSchema = z.number().finite().positive();
 const CustomDepositPctSchema = z.number().finite().positive().max(100);
@@ -141,6 +202,66 @@ function validateBookingRequest(raw: unknown): ValidationResult {
         errors.push('guests');
     }
 
+    let childrenCount = 0;
+    if (body.childrenCount !== undefined && body.childrenCount !== null && body.childrenCount !== '') {
+        const rawChildren =
+            typeof body.childrenCount === 'number'
+                ? body.childrenCount
+                : typeof body.childrenCount === 'string' && /^\d{1,4}$/.test(body.childrenCount.trim())
+                  ? Number(body.childrenCount.trim())
+                  : Number.NaN;
+        if (!Number.isInteger(rawChildren) || rawChildren < 0 || rawChildren > MAX_CHILDREN_COUNT) {
+            errors.push('childrenCount');
+        } else {
+            childrenCount = rawChildren;
+        }
+    }
+
+    let menuName: string | undefined;
+    if (body.menuName !== undefined && body.menuName !== null) {
+        if (typeof body.menuName !== 'string') {
+            errors.push('menuName');
+        } else {
+            const sanitizedMenu = body.menuName
+                .split('<').join('')
+                .split('>').join('')
+                .trim()
+                .slice(0, MAX_MENU_NAME_LENGTH);
+            if (sanitizedMenu.length > 0) {
+                menuName = sanitizedMenu;
+            }
+        }
+    }
+
+    const dietaryTags: DietaryTag[] = [];
+    if (body.dietaryTags !== undefined && body.dietaryTags !== null) {
+        if (!Array.isArray(body.dietaryTags) || body.dietaryTags.length > MAX_DIETARY_TAGS) {
+            errors.push('dietaryTags');
+        } else {
+            const seen = new Set<DietaryTag>();
+            let invalidTag = false;
+            for (const item of body.dietaryTags) {
+                if (typeof item !== 'string') {
+                    invalidTag = true;
+                    break;
+                }
+                const cleaned = item.split('<').join('').split('>').join('').trim().toLowerCase();
+                if (!ALLOWED_DIETARY_SET.has(cleaned)) {
+                    invalidTag = true;
+                    break;
+                }
+                const tag = cleaned as DietaryTag;
+                if (!seen.has(tag)) {
+                    seen.add(tag);
+                    dietaryTags.push(tag);
+                }
+            }
+            if (invalidTag) {
+                errors.push('dietaryTags');
+            }
+        }
+    }
+
     const budgetEur = body.budgetEur;
     if (typeof budgetEur !== 'number' || !Number.isFinite(budgetEur) || budgetEur <= 0) {
         errors.push('budgetEur');
@@ -189,6 +310,9 @@ function validateBookingRequest(raw: unknown): ValidationResult {
         eventDate: eventDate as string,
         eventLocation: eventLocation as string,
         guests: guests as number,
+        childrenCount,
+        menuName,
+        dietaryTags,
         budgetEur: budgetEur as number,
         customDepositEur,
         customDepositPct,
@@ -268,6 +392,21 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         })
     );
     const nowMs = Date.now();
+    const createdAt = new Date(nowMs).toISOString();
+    const expiresAt = new Date(nowMs + ACCEPT_WINDOW_HOURS * 60 * 60 * 1000).toISOString();
+    const acceptanceToken = signAcceptanceToken({
+        requestId,
+        providerId: data.providerId,
+        timestamp: nowMs,
+        slaMs: B2B_ACCEPTANCE_SLA_MS,
+    });
+    const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || req.nextUrl.origin || 'https://productoraear.com').replace(
+        /\/+$/,
+        ''
+    );
+    const acceptUrl = acceptanceToken
+        ? `${baseUrl}/booking/accept?token=${encodeURIComponent(acceptanceToken)}`
+        : null;
 
     await recordBookingRequest({
         id: requestId,
@@ -289,9 +428,35 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         venueAddress: data.venueAddress,
         city: data.city,
         status: 'PENDIENTE_PROVEEDOR',
-        createdAt: new Date(nowMs).toISOString(),
-        expiresAt: new Date(nowMs + ACCEPT_WINDOW_HOURS * 60 * 60 * 1000).toISOString(),
+        createdAt,
+        expiresAt,
         excludeProviderIds: [data.providerId],
+    });
+
+    getPendingProposalsStore().set(requestId, {
+        requestId,
+        providerId: data.providerId,
+        providerName: data.providerName,
+        category: data.category,
+        clientName: data.clientName,
+        clientPhone: data.clientPhone,
+        eventDate: data.eventDate,
+        eventLocation: data.eventLocation,
+        startTime: data.startTime,
+        durationHours: data.durationHours,
+        eventType: data.eventType,
+        venueAddress: data.venueAddress,
+        city: data.city,
+        guests: data.guests,
+        childrenCount: data.childrenCount,
+        menuName: data.menuName,
+        dietaryTags: data.dietaryTags,
+        notes: data.notes,
+        budgetEur: data.budgetEur,
+        depositEur,
+        acceptUrl,
+        createdAt,
+        expiresAt,
     });
 
     // Despacho no bloqueante a n8n (call-center-intake). Aquí NO se cobra: el
@@ -305,6 +470,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         eventDate: data.eventDate,
         eventLocation: data.eventLocation,
         guests: data.guests,
+        childrenCount: data.childrenCount,
+        menuName: data.menuName ?? null,
+        dietaryTags: data.dietaryTags,
         budgetEur: data.budgetEur,
         depositEur,
         clientName: data.clientName,
@@ -316,6 +484,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         venueAddress: data.venueAddress ?? null,
         city: data.city ?? null,
         acceptWindowHours: ACCEPT_WINDOW_HOURS,
+        acceptUrl,
     });
 
     const response: BookingRequestResponse = {
@@ -323,7 +492,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         status: 'PENDING_PROVIDER',
         acceptWindowHours: ACCEPT_WINDOW_HOURS,
         depositEur,
-        message: 'Solicitud enviada. El proveedor tiene 2 h para confirmar; solo entonces se habilita el deposito.',
+        acceptUrl,
+        message: 'Solicitud enviada. El proveedor dispone de 24 h para confirmar; solo entonces se habilita la fianza deducible.',
     };
 
     return NextResponse.json(response, { status: 202 });
