@@ -131,14 +131,14 @@ export default function MariachisPage() {
               DESPACHO ACTIVO 24/7 EN TODA ESPAÑA
             </span>
             <span className="hidden md:inline text-white/30">|</span>
-            <a href="/mariachis/precios" className="hidden md:inline text-white/70 hover:text-white transition-colors">
-              Cotizador Uber &rarr;
+            <a href="#cotizador-uber" className="hidden md:inline text-white/70 hover:text-white transition-colors">
+              Cotizador 1-Clic &rarr;
             </a>
-            <a href="#precios" className="hidden md:inline text-white/70 hover:text-white transition-colors">
+            <a href="#ver-por-donde-va" className="hidden md:inline text-[#00E5FF]/90 hover:text-[#00E5FF] transition-colors">
+              Ver por dónde va (Uber) &rarr;
+            </a>
+            <a href="#precios" className="hidden lg:inline text-white/70 hover:text-white transition-colors">
               Packs &amp; Precios &rarr;
-            </a>
-            <a href="#artista-destacado" className="hidden lg:inline text-white/70 hover:text-white transition-colors">
-              Edwin Agudelo &rarr;
             </a>
           </div>
 
@@ -248,11 +248,18 @@ export default function MariachisPage() {
 
           <div className="flex flex-wrap items-center gap-4 pt-4">
             <a
-              href="/mariachis/precios"
+              href="#cotizador-uber"
               className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-amber-300 to-[#ecb613] hover:brightness-110 text-black font-syne text-xs uppercase font-black tracking-widest transition-all duration-300 shadow-2xl shadow-[#ecb613]/30 hover:scale-[1.02] active:scale-[0.98]"
             >
-              <span>Calcular Presupuesto Inmediato</span>
+              <span>Elegir Pack y Reservar en 1 Clic</span>
               <ArrowRight size={16} />
+            </a>
+            <a
+              href="#ver-por-donde-va"
+              className="inline-flex items-center gap-2.5 px-7 py-5 rounded-2xl bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 border border-[#00E5FF]/35 text-[#00E5FF] font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
+            >
+              <Zap size={16} />
+              <span>Ver por dónde va (Radar Uber)</span>
             </a>
             <MariachiCtaLink
               href="https://wa.me/34693693048?text=Hola,%20deseo%20asesor%C3%ADa%20personalizada%20para%20contratar%20un%20mariachi"
@@ -264,7 +271,7 @@ export default function MariachisPage() {
               className="inline-flex items-center gap-3 px-8 py-5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/20 hover:border-white/40 text-white font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
             >
               <MessageCircle size={16} className="text-emerald-400" />
-              <span>Asesoría Inmediata por WhatsApp</span>
+              <span>Centralita WhatsApp 24/7</span>
             </MariachiCtaLink>
           </div>
         </div>
@@ -339,10 +346,10 @@ export default function MariachisPage() {
             MOTOR LOGÍSTICO // DESPACHO INSTANTÁNEO
           </div>
           <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
-            Consola de Despacho &amp; Cotizador en Vivo
+            Elige Pack, Paga en 1 Clic y Ve Por Dónde Va
           </h2>
           <p className="text-sm sm:text-base text-white/60 font-sans">
-            Selecciona tu destino, personaliza las canciones del repertorio y bloquea tu fecha con garantía Stripe de 100 €.
+            Experiencia híbrida Mariachis.es + Amazon + Uber: elige tu formación y extras con precio cerrado SSOT, bloquea tu fecha con 100 € en Stripe y sigue el recorrido GPS en vivo.
           </p>
         </div>
 

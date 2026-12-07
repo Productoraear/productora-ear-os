@@ -13,8 +13,7 @@ import {
   MariachiFormat,
   MariachiFormatId,
 } from '@/lib/mariachi/mariachiDispatchCore';
-import { checkoutMariachiDeposit } from '@/app/actions/mariachiCheckoutActions';
-import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
+import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 
 const PACK_BADGES: Record<MariachiFormatId, string> = {
   solista: 'Íntimo & Emotivo',
@@ -92,24 +91,42 @@ export default function MariachiPricingPacks() {
     try {
       setLoadingId(pack.id);
       setErrorMsg(null);
-      const result = await checkoutMariachiDeposit({
-        formatId: pack.id,
-        destinationLat: RESERVATION_HUB.lat,
-        destinationLng: RESERVATION_HUB.lng,
-        destinationName: `Reserva ${pack.name} — precio cerrado`,
-        endHour: 2,
-        overrideHubId: RESERVATION_HUB.id,
-        repertoireSongs: 0,
-        clientHash: quote.priceLockHash,
-        issuedAt: Date.now(),
+
+      const orderId = `mariachi_pack_${pack.id}_${Date.now().toString(36)}`;
+      const response = await fetch('/api/payments/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId,
+          amount: quote.depositRequired,
+          currency: 'EUR',
+          concept: `Price-Lock Pack ${pack.name} — EAR OS`,
+          metadata: {
+            type: 'RESERVA_MARIACHI_PACK',
+            formatId: pack.id,
+            formatName: pack.name,
+            members: String(pack.members),
+            basePrice: String(pack.basePrice),
+            depositAmount: String(quote.depositRequired),
+            priceLockHash: quote.priceLockHash,
+            origin: '/mariachis',
+          },
+        }),
       });
 
-      if (!result.ok) {
-        setErrorMsg(result.error || 'No se pudo iniciar la pasarela de pago Stripe.');
+      const data: { ok?: boolean; url?: string; error?: string; details?: string } =
+        await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok || !data.url) {
+        setErrorMsg(
+          data.details ||
+            data.error ||
+            'No se pudo iniciar la pasarela de pago Stripe. Inténtalo de nuevo o contáctanos por WhatsApp.',
+        );
         return;
       }
 
-      window.location.href = result.url;
+      window.location.assign(data.url);
     } catch (err: unknown) {
       console.error('MARIACHI_PACK_STRIPE_ERROR:', err);
       setErrorMsg('Error de conexión con la pasarela de pago.');
@@ -118,32 +135,32 @@ export default function MariachiPricingPacks() {
     }
   };
 
-  const handleWhatsAppQuote = (pack: MariachiFormat) => {
-    dispatchCallCenterIntake({
-      channel: 'whatsapp',
-      intent: `mariachi_pack_${pack.id}_wa`,
-      surface: 'inline',
-      origin: '/mariachis',
-    });
+  const buildWhatsAppHref = (pack: MariachiFormat) => {
     const text = encodeURIComponent(
       `¡Hola! Deseo consultar disponibilidad para el pack:\n\n` +
-      `• Pack: ${pack.name}\n` +
-      `• Integrantes: ${pack.members} músicos\n` +
-      `• Tarifa: ${pack.basePrice} € (depósito 100 € deducible)\n` +
-      `• Duración: ${PACK_DURATIONS[pack.id]}\n\n` +
-      `¿Podéis confirmarme disponibilidad para mi fecha y provincia?`
+        `• Pack: ${pack.name}\n` +
+        `• Integrantes: ${pack.members} músicos\n` +
+        `• Tarifa: ${pack.basePrice} € (depósito 100 € deducible)\n` +
+        `• Duración: ${PACK_DURATIONS[pack.id]}\n\n` +
+        `¿Podéis confirmarme disponibilidad para mi fecha y provincia?`,
     );
-    window.open(`https://wa.me/34693693048?text=${text}`, '_blank');
+    return `https://wa.me/34693693048?text=${text}`;
   };
 
   return (
-    <div id="precios" className="space-y-12">
-      {errorMsg && (
-        <div role="alert" className="flex items-center gap-3 p-4 rounded-2xl bg-red-950/60 border border-red-500/50 text-red-200 text-sm font-medium">
-          <AlertCircle className="w-5 h-5 shrink-0 text-red-400" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
+    <div id="precios" className="space-y-10">
+      {/* Contenedor con altura reservada (min-h-[24px]) para error fail-closed sin CLS */}
+      <div className="min-h-[24px]" aria-live="polite">
+        {errorMsg && (
+          <div
+            role="alert"
+            className="flex items-center gap-3 p-3 rounded-2xl bg-red-950/60 border border-red-500/50 text-red-200 text-xs sm:text-sm font-medium"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
+      </div>
       {/* Título de Sección */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
@@ -222,6 +239,7 @@ export default function MariachiPricingPacks() {
               {/* Acciones de Contratación */}
               <div className="space-y-2.5 pt-6 border-t border-white/5 mt-6">
                 <button
+                  type="button"
                   onClick={() => handleStripeCheckout(pack)}
                   disabled={loadingId === pack.id}
                   className="w-full py-3 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-[#ecb613]/20 disabled:opacity-50 cursor-pointer"
@@ -230,13 +248,19 @@ export default function MariachiPricingPacks() {
                   {loadingId === pack.id ? 'Conectando...' : 'Bloquear Fecha (100 €)'}
                 </button>
 
-                <button
-                  onClick={() => handleWhatsAppQuote(pack)}
-                  className="w-full py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+                <MariachiCtaLink
+                  href={buildWhatsAppHref(pack)}
+                  channel="whatsapp"
+                  intent={`mariachi_pack_${pack.id}_wa`}
+                  surface="inline"
+                  origin="/mariachis"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                 >
                   <MessageCircle size={14} className="text-emerald-400" />
                   Consultar por WhatsApp
-                </button>
+                </MariachiCtaLink>
               </div>
             </div>
           );
@@ -268,23 +292,19 @@ export default function MariachiPricingPacks() {
             <Users size={14} className="text-[#ecb613]" />
             Unirse a la Red de Músicos
           </Link>
-          <a
+          <MariachiCtaLink
             href="https://wa.me/34693693048?text=Hola,%20soy%20director/m%C3%BAsico%20de%20mariachi%20y%20deseo%20informaci%C3%B3n%20sobre%20afiliaci%C3%B3n%20y%20producci%C3%B3n%20con%20Productora%20EAR"
+            channel="whatsapp"
+            intent="mariachi_musician_affiliates_wa"
+            surface="inline"
+            origin="/mariachis"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() =>
-              dispatchCallCenterIntake({
-                channel: 'whatsapp',
-                intent: 'mariachi_musician_affiliates_wa',
-                surface: 'inline',
-                origin: '/mariachis',
-              })
-            }
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-wider transition-all"
           >
             <MessageCircle size={14} />
             Coordinación (+34 693 693 048)
-          </a>
+          </MariachiCtaLink>
         </div>
       </div>
     </div>

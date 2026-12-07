@@ -12,8 +12,37 @@ import {
   calculateMariachiQuote,
   MariachiFormatId
 } from '@/lib/mariachi/mariachiDispatchCore';
-import { checkoutMariachiDeposit } from '@/app/actions/mariachiCheckoutActions';
 import MariachiRepertoireSelector from './MariachiRepertoireSelector';
+import MariachiUberLiveTracker from './MariachiUberLiveTracker';
+import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
+
+interface MariachiExtraOption {
+  id: 'cancion_estudio' | 'video_dedicatoria' | 'hora_extra';
+  label: string;
+  description: string;
+  priceCents: number;
+}
+
+const MARIACHI_EXTRA_OPTIONS: readonly MariachiExtraOption[] = [
+  {
+    id: 'cancion_estudio',
+    label: 'Canción Ranchera Personalizada',
+    description: 'Letra a medida grabada en estudio por Edwin Agudelo',
+    priceCents: 18000,
+  },
+  {
+    id: 'video_dedicatoria',
+    label: 'Vídeo Dedicatoria HD',
+    description: 'Grabación cinematográfica del momento sorpresa',
+    priceCents: 12000,
+  },
+  {
+    id: 'hora_extra',
+    label: 'Ampliación +1 Hora Extra',
+    description: 'Extiende la serenata o sobremesa sin cortes',
+    priceCents: 15000,
+  },
+];
 
 // Destinos de referencia frecuentes para cotización rápida
 const SAMPLE_DESTINATIONS = [
@@ -50,6 +79,8 @@ export default function MariachiDispatchConsole() {
   const [selectedHubId, setSelectedHubId] = useState<string>('madrid-eliptica');
   const [autoNearestHub, setAutoNearestHub] = useState<boolean>(true);
   const [selectedSongs, setSelectedSongs] = useState<string[]>(['1', '2', '3', '4', '5']);
+  const [selectedExtras, setSelectedExtras] = useState<Array<MariachiExtraOption['id']>>([]);
+  const [arrivalNotes, setArrivalNotes] = useState<string>('');
   const [isProcessingStripe, setIsProcessingStripe] = useState<boolean>(false);
   const [stripeError, setStripeError] = useState<string | null>(null);
 
@@ -111,6 +142,26 @@ export default function MariachiDispatchConsole() {
     );
   }, [selectedFormatId, activeDestination, endHour, autoNearestHub, selectedHubId]);
 
+  const extrasCents = useMemo(() => {
+    return MARIACHI_EXTRA_OPTIONS.reduce(
+      (acc, opt) => (selectedExtras.includes(opt.id) ? acc + opt.priceCents : acc),
+      0,
+    );
+  }, [selectedExtras]);
+
+  const totalWithExtrasCents = useMemo(() => {
+    return Math.round(quote.totalGrossPrice * 100) + extrasCents;
+  }, [quote.totalGrossPrice, extrasCents]);
+
+  const totalWithExtrasEur = Math.round(totalWithExtrasCents / 100);
+  const extrasEur = Math.round(extrasCents / 100);
+
+  const handleToggleExtra = (extraId: MariachiExtraOption['id']) => {
+    setSelectedExtras((prev) =>
+      prev.includes(extraId) ? prev.filter((id) => id !== extraId) : [...prev, extraId],
+    );
+  };
+
   const handleToggleSong = (songId: string) => {
     setSelectedSongs((prev) =>
       prev.includes(songId) ? prev.filter((id) => id !== songId) : [...prev, songId]
@@ -121,24 +172,48 @@ export default function MariachiDispatchConsole() {
     try {
       setIsProcessingStripe(true);
       setStripeError(null);
-      const result = await checkoutMariachiDeposit({
-        formatId: selectedFormatId,
-        destinationLat: activeDestination.lat,
-        destinationLng: activeDestination.lng,
-        destinationName: activeDestination.name,
-        endHour,
-        overrideHubId: autoNearestHub ? undefined : selectedHubId,
-        repertoireSongs: selectedSongs.length,
-        clientHash: quote.priceLockHash,
-        issuedAt: Date.now()
+
+      const orderId = `mariachi_${selectedFormatId}_${Date.now().toString(36)}`;
+      const response = await fetch('/api/payments/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId,
+          amount: quote.depositRequired,
+          currency: 'EUR',
+          concept: `Price-Lock Mariachi EAR OS — ${quote.format.name} (${quote.destinationName})`,
+          metadata: {
+            type: 'RESERVA_MARIACHI',
+            formatId: quote.format.id,
+            formatName: quote.format.name,
+            members: String(quote.format.members),
+            destination: quote.destinationName,
+            hubCity: quote.hub.city,
+            distanceKm: String(Math.round(quote.distanceKm)),
+            totalGrossPrice: String(totalWithExtrasEur),
+            depositAmount: String(quote.depositRequired),
+            extras: selectedExtras.length > 0 ? selectedExtras.join(',') : 'none',
+            repertoireSongs: String(selectedSongs.length),
+            arrivalNotes: arrivalNotes.trim().slice(0, 180) || 'sin_notas',
+            priceLockHash: quote.priceLockHash,
+            origin: '/mariachis',
+          },
+        }),
       });
 
-      if (!result.ok) {
-        setStripeError(result.error || 'No se pudo iniciar la pasarela Stripe.');
+      const data: { ok?: boolean; url?: string; error?: string; details?: string } =
+        await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok || !data.url) {
+        setStripeError(
+          data.details ||
+            data.error ||
+            'No se pudo iniciar la pasarela Stripe. Inténtalo de nuevo o escríbenos por WhatsApp.',
+        );
         return;
       }
 
-      window.location.href = result.url;
+      window.location.assign(data.url);
     } catch (err: unknown) {
       console.error('MARIACHI_STRIPE_DEPOSIT_ERROR:', err);
       setStripeError('Error al conectar con Stripe. Por favor, inténtalo de nuevo.');
@@ -147,27 +222,29 @@ export default function MariachiDispatchConsole() {
     }
   };
 
-  const handleDirectWhatsApp = () => {
+  const whatsappHref = useMemo(() => {
+    const extrasLabel =
+      selectedExtras.length > 0
+        ? MARIACHI_EXTRA_OPTIONS.filter((e) => selectedExtras.includes(e.id))
+            .map((e) => e.label)
+            .join(', ')
+        : 'Sin extras';
     const text = encodeURIComponent(
       `¡Hola Edwin! Quiero consultar fecha directa para el Mariachi de Gala Edwin Agudelo.\n\n` +
-      `• Formato: ${quote.format.name} (${quote.format.members} integrantes)\n` +
-      `• Destino: ${quote.destinationName}\n` +
-      `• Base Logística: ${quote.hub.name} (${quote.distanceKm} km)\n` +
-      `• Presupuesto Total: ${quote.totalGrossPrice.toLocaleString('es-ES')} € (IVA incl.)\n` +
-      `• Repertorio: ${selectedSongs.length} temas seleccionados\n\n` +
-      `¿Podemos confirmar disponibilidad antes de bloquear con la fianza de 100 €?`
+        `• Formato: ${quote.format.name} (${quote.format.members} integrantes)\n` +
+        `• Destino: ${quote.destinationName}\n` +
+        `• Base Logística: ${quote.hub.name} (${quote.distanceKm} km)\n` +
+        `• Extras: ${extrasLabel}\n` +
+        `• Presupuesto Total: ${totalWithExtrasEur.toLocaleString('es-ES')} € (IVA incl.)\n` +
+        `• Repertorio: ${selectedSongs.length} temas seleccionados\n` +
+        (arrivalNotes.trim() ? `• Señas de acceso: ${arrivalNotes.trim()}\n` : '') +
+        `\n¿Podemos confirmar disponibilidad antes de bloquear con la fianza de 100 €?`,
     );
-    window.open(`https://wa.me/34693693048?text=${text}`, '_blank');
-  };
+    return `https://wa.me/34693693048?text=${text}`;
+  }, [quote, selectedExtras, totalWithExtrasEur, selectedSongs.length, arrivalNotes]);
 
   return (
     <div className="space-y-10 overflow-x-hidden">
-      {stripeError && (
-        <div role="alert" className="flex items-center gap-3 p-4 rounded-2xl bg-red-950/60 border border-red-500/50 text-red-200 text-sm font-medium">
-          <AlertCircle className="w-5 h-5 shrink-0 text-red-400" />
-          <span>{stripeError}</span>
-        </div>
-      )}
       {/* SECCIÓN 1: SELECCIÓN DE FORMATO */}
       <div>
         <div className="flex items-center justify-between mb-4">
@@ -389,6 +466,57 @@ export default function MariachiDispatchConsole() {
             )}
           </div>
 
+          {/* Extras estilo Amazon (1-clic) */}
+          <div className="space-y-2.5 pt-2 border-t border-white/5">
+            <span className="text-xs font-mono uppercase tracking-wider text-white/60 block">
+              Extras Opcionales (Añadir en 1 Clic)
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {MARIACHI_EXTRA_OPTIONS.map((opt) => {
+                const checked = selectedExtras.includes(opt.id);
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={checked}
+                    onClick={() => handleToggleExtra(opt.id)}
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer space-y-1 ${
+                      checked
+                        ? 'bg-[#ecb613]/15 border-[#ecb613] text-white'
+                        : 'bg-white/[0.03] border-white/10 text-white/70 hover:border-white/25'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                      <span className="truncate">{opt.label}</span>
+                      <span className="text-[#ecb613] font-mono shrink-0">
+                        +{Math.round(opt.priceCents / 100)} €
+                      </span>
+                    </div>
+                    <p className="text-[10px] text-white/50 leading-snug">{opt.description}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Señas de acceso (reutilizado de CotizadorMariachiUber) */}
+          <div className="space-y-2 pt-2 border-t border-white/5">
+            <label
+              htmlFor="mariachi-arrival-notes"
+              className="text-xs font-mono uppercase tracking-wider text-[#ecb613] block"
+            >
+              Señas e Instrucciones de Llegada (Para el Radar Uber)
+            </label>
+            <input
+              id="mariachi-arrival-notes"
+              type="text"
+              value={arrivalNotes}
+              onChange={(e) => setArrivalNotes(e.target.value)}
+              placeholder="Ej: Entrada trasera de servicio para mantener la sorpresa. Preguntar por recepción."
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:border-[#ecb613] focus:outline-none transition-all"
+            />
+          </div>
+
           {/* Selector de Hora de Fin (Hotel si >= 03:00) */}
           <div className="space-y-2 pt-2 border-t border-white/5">
             <div className="flex items-center justify-between text-xs">
@@ -463,6 +591,12 @@ export default function MariachiDispatchConsole() {
                 <span>Subtotal Logística + Show:</span>
                 <span className="text-white font-bold">{quote.subtotal.toLocaleString('es-ES')} €</span>
               </div>
+              {extrasEur > 0 && (
+                <div className="flex justify-between text-[#ecb613] font-bold">
+                  <span>Extras Seleccionados ({selectedExtras.length}):</span>
+                  <span>+{extrasEur.toLocaleString('es-ES')} €</span>
+                </div>
+              )}
               <div className="flex justify-between text-white/50">
                 <span>IVA 21%:</span>
                 <span>{quote.vatAmount.toLocaleString('es-ES')} €</span>
@@ -474,7 +608,7 @@ export default function MariachiDispatchConsole() {
                 Precio Total Cerrado (Sin Sorpresas)
               </div>
               <div className="text-3xl font-black text-[#ecb613] font-mono">
-                {quote.totalGrossPrice.toLocaleString('es-ES')} €
+                {totalWithExtrasEur.toLocaleString('es-ES')} €
               </div>
               <div className="text-[11px] text-emerald-400 font-mono pt-1 flex items-center gap-1.5">
                 <CheckCircle2 size={12} />
@@ -520,30 +654,58 @@ export default function MariachiDispatchConsole() {
 
           <div className="space-y-3">
             <button
+              type="button"
               onClick={handleStripeDeposit}
               disabled={isProcessingStripe}
               className="w-full min-h-[48px] py-4 rounded-2xl bg-[#ecb613] hover:bg-amber-300 text-black font-black font-syne uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#ecb613]/20 cursor-pointer disabled:opacity-50"
             >
               <CreditCard size={18} aria-hidden="true" />
-              <span>{isProcessingStripe ? 'Conectando Stripe...' : 'Bloquear Fecha con Fianza de 100 €'}</span>
+              <span>{isProcessingStripe ? 'Conectando Stripe...' : 'Pagar Fianza 100 € en 1 Clic (Stripe)'}</span>
             </button>
 
-            <button
-              onClick={handleDirectWhatsApp}
-              className="w-full min-h-[48px] py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold font-syne uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+            <MariachiCtaLink
+              href={whatsappHref}
+              channel="whatsapp"
+              intent="mariachi_dispatch_wa"
+              surface="inline"
+              origin="/mariachis"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full min-h-[48px] py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold font-syne uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all"
             >
               <MessageCircle size={16} aria-hidden="true" />
-              <span>Hablar con Edwin Agudelo por WhatsApp</span>
-            </button>
+              <span>Centralita WhatsApp (+34 693 693 048)</span>
+            </MariachiCtaLink>
+
+            {/* Contenedor con altura reservada (min-h-[24px]) para error fail-closed sin CLS */}
+            <div className="min-h-[24px]" aria-live="polite">
+              {stripeError && (
+                <div
+                  role="alert"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs font-medium"
+                >
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  <span>{stripeError}</span>
+                </div>
+              )}
+            </div>
 
             <p className="text-[10px] text-center text-white/40 leading-relaxed font-sans">
-              Pago 100% seguro con Stripe. Tras el depósito, se asigna tu mariachi y recibes sus datos de contacto directo.
+              Pago 100% seguro con Stripe. Tras el depósito, se activa tu radar GPS y recibes el contacto directo del mariachi.
             </p>
           </div>
         </div>
       </div>
 
-      {/* SECCIÓN 3: REPERTORIO INTERACTIVO */}
+      {/* SECCIÓN 3: RADAR UBER EN VIVO ("VER POR DÓNDE VA") */}
+      <MariachiUberLiveTracker
+        quote={quote}
+        destinationCoords={{ lat: activeDestination.lat, lng: activeDestination.lng }}
+        arrivalNotes={arrivalNotes}
+        totalWithExtrasEur={totalWithExtrasEur}
+      />
+
+      {/* SECCIÓN 4: REPERTORIO INTERACTIVO */}
       <div>
         <MariachiRepertoireSelector
           selectedSongIds={selectedSongs}
