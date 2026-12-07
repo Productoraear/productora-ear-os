@@ -752,7 +752,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     if (handoff.requiresHuman) {
       updateLeadSession(leadSession.sessionId, { hitlStatus: 'PENDING' });
-      void dispatchToN8n('call-center-intake', {
+      const escalationPayload = {
         leadId: leadSession.sessionId,
         channel: 'whatsapp',
         intent: isHotIntent ? 'agent_hot_lead_escalation' : 'agent_human_handoff',
@@ -765,10 +765,13 @@ export async function POST(req: Request): Promise<NextResponse> {
         amountEur: amountInPlay,
         reason: handoff.reason,
         brief: handoff.handoffBrief,
-      }).catch(() => {});
+      };
+      void dispatchToN8n('call-center-intake', escalationPayload).catch(() => {});
+      void dispatchToN8n('autonomous-escalation', escalationPayload).catch(() => {});
     }
 
     return NextResponse.json({
+      success: true,
       reply: safeReply,
       sessionId: leadSession.sessionId,
       agentUsed: agent || (traces.length > 0 ? traces[0].message.to : 'omni-supervisor-daemon'),

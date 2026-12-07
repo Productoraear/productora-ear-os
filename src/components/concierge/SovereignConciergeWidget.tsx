@@ -223,6 +223,7 @@ export function SovereignConciergeWidget({
   // Conversational Chat State
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const messagesRef = useRef<ChatMessage[]>([]);
+  const sessionIdRef = useRef<string>('');
   const lastGreetingRouteRef = useRef<string | null>(null);
   const [dismissedTopics, setDismissedTopics] = useState<string[]>([]);
   const dismissedTopicsRef = useRef<string[]>([]);
@@ -553,7 +554,20 @@ export function SovereignConciergeWidget({
       setIsSending(true);
 
       try {
-        const detectedSlug = isOtzarretaSurface ? 'restaurante-ezkertza-berria' : '';
+        if (!sessionIdRef.current && typeof window !== 'undefined') {
+          try {
+            const stored = window.sessionStorage.getItem('ear_agent_session_id');
+            if (stored && stored.trim()) {
+              sessionIdRef.current = stored.trim();
+            } else {
+              sessionIdRef.current = `ear-web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+              window.sessionStorage.setItem('ear_agent_session_id', sessionIdRef.current);
+            }
+          } catch {
+            sessionIdRef.current = `ear-web-${Date.now().toString(36)}`;
+          }
+        }
+
         const historyPayload = messagesRef.current
           .filter((m) => m.id !== 'initial-greeting' && m.id !== userMsg.id)
           .slice(-40)
@@ -567,36 +581,67 @@ export function SovereignConciergeWidget({
         const activeEntityName = activeEntityContext.entityName ?? domSnapshot.entityName ?? routeContext.providerName;
         const activeCategory = activeEntityContext.category ?? domSnapshot.category ?? routeContext.category;
 
-        const res = await fetch('/api/concierge/chat', {
+        const res = await fetch('/api/agents/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             message: q,
-            providerSlug: detectedSlug,
-            asin: activeAsin,
+            sessionId: sessionIdRef.current || undefined,
             history: historyPayload,
-            dismissedTopics: nextDismissed,
-            routeContext: {
-              pathname,
-              providerName: activeEntityName,
-              category: activeCategory,
-              asin: activeAsin,
+            pathname,
+            activeEntity: {
+              name: activeEntityName,
+              type: activeCategory,
+              location: isOtzarretaSurface ? 'Derio, Bizkaia' : undefined,
             },
           }),
         });
 
         if (res.ok) {
           const data = await res.json();
+          if (typeof data.sessionId === 'string' && data.sessionId.trim()) {
+            sessionIdRef.current = data.sessionId.trim();
+            if (typeof window !== 'undefined') {
+              try {
+                window.sessionStorage.setItem('ear_agent_session_id', sessionIdRef.current);
+              } catch {
+                // Silencio si sessionStorage está restringido
+              }
+            }
+          }
           if (Array.isArray(data.suggestedChips)) {
             setServerChips(data.suggestedChips as ConciergeFifoChip[]);
           }
-          if (data.success && data.reply) {
+          if (typeof data.reply === 'string' && data.reply.trim().length > 0) {
+            const firstActionLink = Array.isArray(data.actionLinks) && data.actionLinks.length > 0
+              ? data.actionLinks[0]
+              : null;
+            const resolvedAction: ChatMessage['action'] = data.action
+              ? data.action
+              : data.handoff?.requiresHuman
+                ? {
+                    type: 'whatsapp',
+                    label: `Escalar a Centralita Oficial (${CENTRALITA_EAR_OS})`,
+                    url: buildClientWhatsAppHandoffUrl({
+                      phoneDigits: CLEAN_PHONE,
+                      text: `Hola Centralita Oficial EAR OS (${pathname}), solicito atención prioritaria: "${q.slice(0, 120)}"`,
+                      asin: activeAsin,
+                    }),
+                  }
+                : firstActionLink && typeof firstActionLink.href === 'string'
+                  ? {
+                      type: 'dossier',
+                      label: String(firstActionLink.label || 'Ver recurso recomendado'),
+                      url: firstActionLink.href,
+                    }
+                  : undefined;
+
             const assistantMsg: ChatMessage = {
               id: `assistant-${Date.now()}`,
               role: 'assistant',
               text: data.reply,
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              action: data.action,
+              action: resolvedAction,
             };
             setMessages((prev) => {
               const next = [...prev, assistantMsg];
@@ -607,12 +652,12 @@ export function SovereignConciergeWidget({
 
             // Si la respuesta incluye un ítem de reserva y el usuario expresó intención de reservar/carrito, lo añadimos al Carrito Soberano de inmediato
             if (
-              data.action?.type === 'add_to_cart' &&
-              data.action.cartItem &&
+              resolvedAction?.type === 'add_to_cart' &&
+              resolvedAction.cartItem &&
               /quiero reservar|reservar la fecha|bloquear la fecha|bloquear fecha|añadir al carrito|anadir al carrito|contratar|disponibilidad|precio|menú/i.test(q)
             ) {
               addItem({
-                ...data.action.cartItem,
+                ...resolvedAction.cartItem,
                 quantity: 1,
               });
             }
