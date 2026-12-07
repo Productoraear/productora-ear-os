@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Continue'
+﻿$ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
 Set-Location 'D:\EAR_OS_V2\EAR_OS_V2'
 
