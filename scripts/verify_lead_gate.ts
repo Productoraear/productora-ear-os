@@ -230,6 +230,7 @@ check(
 /* ── 6. Superficies públicas reales ──────────────────────────────────────── */
 const SUPPLIER_DIGITS: readonly string[] = ['619455396', '944544476', '943131243', '943134095'];
 const hub: string = readSource('src/app/(public)/otzarreta/page.tsx');
+const ezkertzaHub: string = readSource('src/app/(public)/ezkertza-berria/page.tsx');
 const cluster: string = readSource('src/app/(public)/otzarreta/[slug]/page.tsx');
 const claim: string = readSource('src/app/(public)/reclamar-perfil/page.tsx');
 
@@ -249,8 +250,8 @@ check(
   'CTA neutralizado',
 );
 check(
-  'Superficie /otzarreta: JSON-LD saneado en render',
-  hub.includes('sanitizeSchemaContact'),
+  'Superficie /ezkertza-berria: JSON-LD saneado en render',
+  ezkertzaHub.includes('sanitizeSchemaContact'),
   'saneador aplicado',
 );
 check(
