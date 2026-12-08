@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -13,12 +14,15 @@ import {
   MessageCircle,
   Music,
   Phone,
+  Search,
   ShieldCheck,
   Sparkles,
   Ticket,
   Timer,
   Users,
 } from 'lucide-react';
+import { useNeuralTunnelStore } from '@/store/useNeuralTunnelStore';
+import { playHapticClick } from '@/lib/audio/AuraAudioSynth';
 import { ALL_SPANISH_PROVINCES } from '@/lib/geo/spanish-provinces';
 import {
   CENTRALITA_EAR_OS,
@@ -64,6 +68,36 @@ interface LogisticsQuote {
   centralita: string;
 }
 
+const InstantNeuralTunnelModal = dynamic(
+  () => import('@/components/sclass/InstantNeuralTunnelModal').then((m) => m.InstantNeuralTunnelModal),
+  { ssr: false },
+);
+
+interface FeaturedProvinceLink {
+  readonly label: string;
+  readonly province: string;
+  readonly href: string;
+}
+
+const FEATURED_PROVINCE_LINKS: readonly FeaturedProvinceLink[] = [
+  { label: 'Madrid', province: 'Madrid', href: '/bodas/madrid' },
+  { label: 'Bizkaia', province: 'Vizcaya', href: '/bodas/bizkaia' },
+  { label: 'Barcelona', province: 'Barcelona', href: '/bodas/barcelona' },
+  { label: 'Toledo', province: 'Toledo', href: '/bodas/toledo' },
+  { label: 'Valencia', province: 'Valencia', href: '/bodas/valencia' },
+  { label: 'Sevilla', province: 'Sevilla', href: '/bodas/sevilla' },
+  { label: 'Málaga', province: 'Málaga', href: '/bodas/malaga' },
+] as const;
+
+function provinceToSlug(name: string): string {
+  const lower = name.trim().toLowerCase();
+  if (lower === 'vizcaya' || lower === 'bizkaia') return 'bizkaia';
+  return lower
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, '-');
+}
+
 /** Teléfono E.164 para deep-link de WhatsApp (sólo dígitos). */
 function waDigits(phone: string): string {
   return phone.replace(/[^\d]/g, '');
@@ -81,10 +115,54 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
   const [climax, setClimax] = useState<string | null>(null);
   const [selectedThemes, setSelectedThemes] = useState<readonly string[]>([]);
   const [province, setProvince] = useState<string>('Madrid');
+  const [provinceQuery, setProvinceQuery] = useState<string>('');
   const [pax, setPax] = useState<number>(100);
   const [quote, setQuote] = useState<LogisticsQuote | null>(null);
   const [quoteLoading, setQuoteLoading] = useState<boolean>(false);
   const [step, setStep] = useState<number>(1);
+  const openTunnel = useNeuralTunnelStore((s) => s.openTunnel);
+
+  const handleOpenNeuralJourney = useCallback((): void => {
+    try {
+      playHapticClick(523.25, 0.09);
+    } catch {
+      // Degradación silenciosa si el navegador bloquea AudioContext
+    }
+    openTunnel();
+  }, [openTunnel]);
+
+  const filteredProvinces = useMemo(() => {
+    const q = provinceQuery
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    if (!q) return ALL_SPANISH_PROVINCES;
+    const matches = ALL_SPANISH_PROVINCES.filter((item) =>
+      item
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .includes(q),
+    );
+    return matches.length > 0 ? matches : ALL_SPANISH_PROVINCES;
+  }, [provinceQuery]);
+
+  const activeProvinceSlug = provinceToSlug(province);
+  const isGastronomyPortal =
+    content.verticalKey === 'catering' || content.verticalKey === 'fincas';
+  const goldenPathHref =
+    content.isEdwinSoloist || content.verticalKey === 'musica'
+      ? '/reservar/solista'
+      : isGastronomyPortal
+        ? '/ezkertza-berria'
+        : `/cotizador?universo=${encodeURIComponent(content.verticalKey)}`;
+  const goldenPathLabel =
+    content.isEdwinSoloist || content.verticalKey === 'musica'
+      ? 'Reserva Directa Solista (≤ 3 clics)'
+      : isGastronomyPortal
+        ? 'Ir a Restaurante Ezkertza Berria'
+        : 'Cotizador Directo (≤ 3 clics)';
 
   const answeredCount = [occasion, locality, climax].filter((value) => value !== null).length;
   const funnelTotal = Math.min(
@@ -193,6 +271,29 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
             {content.heroCopy}
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleOpenNeuralJourney}
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#ecb613] px-5 py-3 text-xs sm:text-sm font-bold text-[#050508] shadow-[0_0_24px_rgba(236,182,19,0.28)] hover:bg-[#f2c43a] transition-colors"
+            >
+              <Sparkles className="w-4 h-4" />
+              Iniciar Viaje Neural Jugable (+XP)
+            </button>
+            <Link
+              href={goldenPathHref}
+              className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-black/60 px-4 py-3 text-xs sm:text-sm font-semibold text-white hover:border-[#ecb613]/60 hover:text-[#ecb613] transition-colors"
+            >
+              {goldenPathLabel}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={`/cotizador?universo=${encodeURIComponent(content.verticalKey)}`}
+              className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-200 hover:border-white/30 transition-colors"
+            >
+              Calcular Presupuesto Express
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -580,6 +681,13 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
             )}
 
             <div className="mt-5 pt-4 border-t border-white/10 space-y-2">
+              <button
+                type="button"
+                onClick={handleOpenNeuralJourney}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#ecb613]/45 bg-[#ecb613]/15 px-5 py-3 text-xs font-bold text-[#f5d97a] hover:bg-[#ecb613]/25 transition-colors"
+              >
+                <Sparkles className="w-4 h-4" /> Iniciar Viaje Neural Jugable (+XP)
+              </button>
               <a
                 href={`tel:${waDigits(CENTRALITA_EAR_OS)}`}
                 className="flex items-center justify-center gap-2 rounded-2xl bg-white/5 border border-white/15 px-5 py-3 text-xs font-bold text-white hover:bg-white/10 transition-colors"
@@ -598,6 +706,101 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
           </div>
         </div>
       </section>
+
+      {/* ═══════════ COBERTURA EN LAS 52 PROVINCIAS ═══════════ */}
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 sm:p-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-[#ecb613]">
+                <MapPin className="w-3.5 h-3.5" />
+                Despliegue Territorial Oficial · {ALL_SPANISH_PROVINCES.length} Provincias
+              </div>
+              <h2 className="mt-1.5 text-xl font-bold text-white sm:text-2xl">
+                Cobertura en tu Provincia (52 provincias)
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+                Selecciona tu provincia para abrir su escaparate local, consultar proveedores activos o calcular logística exacta.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+                <input
+                  type="text"
+                  value={provinceQuery}
+                  onChange={(e) => setProvinceQuery(e.target.value)}
+                  placeholder="Buscar provincia..."
+                  aria-label="Buscar provincia entre las 52 provincias"
+                  className="w-44 rounded-xl border border-white/15 bg-zinc-950 py-2 pl-8 pr-3 text-xs text-white placeholder:text-zinc-500 focus:border-[#ecb613] focus:outline-none"
+                />
+              </div>
+              <select
+                value={province}
+                onChange={(e) => selectProvince(e.target.value)}
+                aria-label="Seleccionar provincia de las 52 provincias"
+                className="min-w-[180px] rounded-xl border border-white/15 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-[#ecb613] focus:outline-none"
+              >
+                {filteredProvinces.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {FEATURED_PROVINCE_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => selectProvince(item.province)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  provinceToSlug(province) === provinceToSlug(item.province)
+                    ? 'border-[#ecb613] bg-[#ecb613] text-[#050508]'
+                    : 'border-white/15 bg-black/50 text-zinc-200 hover:border-[#ecb613]/60 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+            <Link
+              href={`/bodas/${activeProvinceSlug}`}
+              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#ecb613]/50 transition-colors"
+            >
+              <span>Eventos en {province}</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+            </Link>
+            <Link
+              href={`/proveedores?provincia=${encodeURIComponent(province)}`}
+              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#ecb613]/50 transition-colors"
+            >
+              <span>Proveedores en {province}</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+            </Link>
+            <Link
+              href="/artistas/provincias"
+              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#ecb613]/50 transition-colors"
+            >
+              <span>Mapa 52 Provincias</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+            </Link>
+            <Link
+              href={`/cotizador?universo=${encodeURIComponent(content.verticalKey)}&provincia=${encodeURIComponent(province)}`}
+              className="flex items-center justify-between rounded-2xl border border-[#ecb613]/35 bg-[#ecb613]/10 px-4 py-3 text-xs font-bold text-[#f5d97a] hover:bg-[#ecb613]/20 transition-colors"
+            >
+              <span>Presupuesto en {province}</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <InstantNeuralTunnelModal />
     </main>
   );
 }

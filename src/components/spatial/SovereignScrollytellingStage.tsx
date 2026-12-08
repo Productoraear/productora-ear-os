@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   AnimatePresence,
@@ -69,6 +70,11 @@ import DomainParallaxStage, { type SpatialDomain } from './DomainParallaxStage';
 import SovereignSpatialCanvas from './SovereignSpatialCanvas';
 import FourteenPartidasBudgetEngine from './FourteenPartidasBudgetEngine';
 import B2GMinisterialConsole from './B2GMinisterialConsole';
+
+const InstantNeuralTunnelModal = dynamic(
+  () => import('@/components/sclass/InstantNeuralTunnelModal').then((m) => m.InstantNeuralTunnelModal),
+  { ssr: false },
+);
 
 interface ScrubberAct {
   readonly id: string;
@@ -932,6 +938,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
         {/* DOCK SOBERANO FLOTANTE */}
         <SovereignDock variant="oro" placement="fixed" stackClassName="z-[80]" items={dockItems} />
       </div>
+      <InstantNeuralTunnelModal />
     </div>
   );
 }

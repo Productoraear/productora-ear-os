@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import HomeSevenAccesses from '@/components/home/HomeSevenAccesses';
+import HomeVerticalsCinematic from '@/components/home/HomeVerticalsCinematic';
+import SovereignScrollytellingStage from '@/components/spatial/SovereignScrollytellingStage';
+import { listHomeActs } from '@/lib/home-acts/home-acts-store';
 
 export const metadata: Metadata = {
   title: 'Productora EAR · Distribuidor Soberano de Eventos | EAR OS',
@@ -43,10 +45,15 @@ export const revalidate = 300;
  * Home queda limpia sin tocar el resto de rutas públicas.
  * ════════════════════════════════════════════════════════════════════════════
  */
-export default function Home(): React.JSX.Element {
+export default async function Home(): Promise<React.JSX.Element> {
+  const snapshot = await listHomeActs();
+  const activeActs = snapshot.acts.filter((act) => act.isActive);
+  const acts = activeActs.length > 0 ? activeActs : snapshot.acts;
+
   return (
-    <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#040407] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
-      <HomeSevenAccesses />
+    <main className="relative w-full max-w-full overflow-x-clip bg-[#030305] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
+      <HomeVerticalsCinematic acts={acts} mode={snapshot.mode} />
+      <SovereignScrollytellingStage />
     </main>
   );
 }

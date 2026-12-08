@@ -17,7 +17,10 @@ import {
   ChevronDown, SlidersHorizontal,
   Camera, Gamepad2, Tv
 } from 'lucide-react';
-import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+import {
+  EDWIN_AGUDELO_POLYMORPHIC_FORMATS,
+  PRICING_CATALOG,
+} from '@/lib/constants/pricing-catalog';
 import { SClassPricingEngine, SClassQuote } from '@/lib/pricing-engine';
 import { PriceLockBadge } from '@/features/finance/ui/PriceLockBadge';
 import { createDossierFromLead } from '@/app/actions/dossierActions';
@@ -26,13 +29,17 @@ import { generateWhatsAppLink } from '@/lib/whatsapp';
 import { SClassUltraFilters, DEFAULT_ULTRA_FILTERS, calculateFilterSurcharges } from '@/features/finance/types/filters';
 import { AirbnbUltraFiltersModal } from '@/features/finance/ui/AirbnbUltraFiltersModal';
 import { CartDrawer, type CartExtraServiceItem } from '@/components/checkout/CartDrawer';
+import { ALL_SPANISH_PROVINCES } from '@/lib/geo/spanish-provinces';
+import { geocodeAddressSync } from '@/lib/services/geo/geocoder';
 import {
   DEPOSITO_STRIPE_EUR,
+  HUB_MENTRIDA_COORDINATES,
   TARIFA_BASE_SOLISTA_EUR,
   LOGISTICA_KM_EXENTOS,
   LOGISTICA_KM_HOTEL,
   LOGISTICA_EUR_PER_KM,
   SUPLEMENTO_HOTEL_EUR,
+  WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
 import {
   SUPLEMENTO_TRIO,
@@ -48,13 +55,44 @@ import {
  */
 const BOOKING_SERVICE_TO_CATALOG_ID: Record<string, string> = {
   'booking-solista': 'edwin-solista-350',
-  'booking-gran-ensamble': 'sinfonico-royal',
   'booking-cuarteto': 'grupo-6-mariachi',
   'booking-quinteto': 'quinteto-750-mariachi',
+  'booking-ensamble-9': 'grupo-9-mariachi-pro',
+  'booking-monumental-13': 'grupo-13-mariachi-premium',
+  'booking-ecuestre': 'edwin-show-caballo',
   'booking-sinfonico': 'sinfonico-royal',
   'booking-octeto': 'octeto-magistral',
   'booking-banda': 'banda-monumental',
 };
+
+const CATALOG_ID_TO_BOOKING_SERVICE: Record<string, string> = {
+  'solista': 'booking-solista',
+  'solista-350': 'booking-solista',
+  'clasico-esencial': 'booking-solista',
+  'edwin-solista-350': 'booking-solista',
+  'grupo-6': 'booking-cuarteto',
+  'grupo-6-mariachi': 'booking-cuarteto',
+  'cuarteto-imperial': 'booking-cuarteto',
+  'quinteto': 'booking-quinteto',
+  'quinteto-honor': 'booking-quinteto',
+  'quinteto-750-mariachi': 'booking-quinteto',
+  'grupo-9': 'booking-ensamble-9',
+  'grupo-9-mariachi-pro': 'booking-ensamble-9',
+  'grupo-13': 'booking-monumental-13',
+  'grupo-13-mariachi-premium': 'booking-monumental-13',
+  'sinfonico-royal': 'booking-monumental-13',
+  'banda-monumental': 'booking-monumental-13',
+  'edwin-show-caballo': 'booking-ecuestre',
+};
+
+const BOOKING_CARD_IDS = new Set<string>([
+  'booking-solista',
+  'booking-cuarteto',
+  'booking-quinteto',
+  'booking-ensamble-9',
+  'booking-monumental-13',
+  'booking-ecuestre',
+]);
 
 const EDWIN_AGUDELO_SERVICE_IDS = new Set<string>([
   'solista',
@@ -74,7 +112,9 @@ const EDWIN_AGUDELO_SERVICE_IDS = new Set<string>([
   'booking-solista',
   'booking-cuarteto',
   'booking-quinteto',
-  'booking-gran-ensamble',
+  'booking-ensamble-9',
+  'booking-monumental-13',
+  'booking-ecuestre',
   'booking-sinfonico',
   'booking-octeto',
   'booking-banda',
@@ -110,15 +150,39 @@ function resolveServicePriceEur(serviceId: string): number {
   return TARIFA_BASE_SOLISTA_EUR;
 }
 
-/** Tramo logístico BRUTO del selector de provincia (coherente con `selectedProvince`). */
-const PROVINCE_DISTANCE_KM: Record<string, number> = {
-  Madrid: 0,
-  Toledo: 70,
-  Albacete: 250,
-  Valencia: 350,
-  Barcelona: 620,
-  Sevilla: 530,
-};
+/** Distancia vial estimada (Haversine × 1.2) desde Hub Méntrida a cualquiera de las 52 provincias. */
+function computeProvinceDistanceKm(province: string): number {
+  const dest = geocodeAddressSync(province);
+  if (!dest) return 0;
+  const rad = (deg: number) => (deg * Math.PI) / 180;
+  const earthRadiusKm = 6371;
+  const dLat = rad(dest.latitude - HUB_MENTRIDA_COORDINATES.latitude);
+  const dLon = rad(dest.longitude - HUB_MENTRIDA_COORDINATES.longitude);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(HUB_MENTRIDA_COORDINATES.latitude)) *
+    Math.cos(rad(dest.latitude)) *
+    Math.sin(dLon / 2) ** 2;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(earthRadiusKm * c * 1.2);
+}
+
+function matchProvinceOption(input: string): string {
+  const norm = (v: string) =>
+    v
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  const needle = norm(input);
+  if (!needle) return 'Madrid';
+  if (needle === 'bizkaia') return 'Vizcaya';
+  if (needle === 'gipuzkoa') return 'Guipúzcoa';
+  if (needle === 'girona') return 'Gerona';
+  if (needle === 'lleida') return 'Lérida';
+  if (needle === 'acoruna') return 'La Coruña';
+  return ALL_SPANISH_PROVINCES.find((prov) => norm(prov) === needle) ?? 'Madrid';
+}
 
 /** Desglose en céntimos enteros para la barra fija y el sidebar. */
 export interface MobilePriceBreakdown {
@@ -170,13 +234,12 @@ interface ServiceItem {
 
 const SERVICES_CATALOG: Record<string, ServiceItem[]> = {
   'BOOKING ARTÍSTICO DE GALA': [
-    { id: 'booking-solista', name: PRICING_CATALOG['edwin-solista-350'].name, price: basePriceEurForFormat('edwin-solista-350'), icon: <Sparkles size={20} />, desc: PRICING_CATALOG['edwin-solista-350'].description, category: 'BOOKING' },
-    { id: 'booking-gran-ensamble', name: PRICING_CATALOG['sinfonico-royal'].name, price: basePriceEurForFormat('sinfonico-royal'), icon: <Users size={20} />, desc: PRICING_CATALOG['sinfonico-royal'].description, category: 'BOOKING' },
-    { id: 'booking-cuarteto', name: PRICING_CATALOG['grupo-6-mariachi'].name, price: basePriceEurForFormat('grupo-6-mariachi'), icon: <Award size={20} />, desc: PRICING_CATALOG['grupo-6-mariachi'].description, category: 'BOOKING' },
-    { id: 'booking-quinteto', name: PRICING_CATALOG['quinteto-750-mariachi'].name, price: basePriceEurForFormat('quinteto-750-mariachi'), icon: <Activity size={20} />, desc: PRICING_CATALOG['quinteto-750-mariachi'].description, category: 'BOOKING' },
-    { id: 'booking-sinfonico', name: PRICING_CATALOG['sinfonico-royal'].name, price: basePriceEurForFormat('sinfonico-royal'), icon: <Activity size={20} />, desc: PRICING_CATALOG['sinfonico-royal'].description, category: 'BOOKING' },
-    { id: 'booking-octeto', name: PRICING_CATALOG['octeto-magistral'].name, price: basePriceEurForFormat('octeto-magistral'), icon: <Activity size={20} />, desc: PRICING_CATALOG['octeto-magistral'].description, category: 'BOOKING' },
-    { id: 'booking-banda', name: PRICING_CATALOG['banda-monumental'].name, price: basePriceEurForFormat('banda-monumental'), icon: <Boxes size={20} />, desc: PRICING_CATALOG['banda-monumental'].description, category: 'BOOKING' }
+    { id: 'booking-solista', name: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[0].name, price: basePriceEurForFormat('edwin-solista-350'), icon: <Sparkles size={20} />, desc: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[0].description, category: 'BOOKING' },
+    { id: 'booking-cuarteto', name: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[1].name, price: basePriceEurForFormat('grupo-6-mariachi'), icon: <Award size={20} />, desc: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[1].description, category: 'BOOKING' },
+    { id: 'booking-quinteto', name: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[2].name, price: basePriceEurForFormat('quinteto-750-mariachi'), icon: <Activity size={20} />, desc: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[2].description, category: 'BOOKING' },
+    { id: 'booking-ensamble-9', name: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[3].name, price: basePriceEurForFormat('grupo-9-mariachi-pro'), icon: <Users size={20} />, desc: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[3].description, category: 'BOOKING' },
+    { id: 'booking-monumental-13', name: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[4].name, price: basePriceEurForFormat('grupo-13-mariachi-premium'), icon: <Boxes size={20} />, desc: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[4].description, category: 'BOOKING' },
+    { id: 'booking-ecuestre', name: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[5].name, price: basePriceEurForFormat('edwin-show-caballo'), icon: <Sparkles size={20} />, desc: EDWIN_AGUDELO_POLYMORPHIC_FORMATS[5].description, category: 'BOOKING' },
   ],
   'ARSENAL & EQUIPAMIENTO AUDIOVISUAL (STOCK MADRID)': [
     { id: 'arsenal-fotomaton-360', name: 'Fotomatón 360º Vídeo Slow-Motion (3h)', price: 390, icon: <Camera size={20} />, desc: 'Plataforma motorizada, iPad Pro, descarga instantánea QR y atrezo.', category: 'ARSENAL' },
@@ -206,17 +269,16 @@ const SERVICES_CATALOG: Record<string, ServiceItem[]> = {
   ]
 };
 
-const PROVINCE_RATES: Record<string, { multiplier: number, label: string }> = {
-  'Madrid': { multiplier: 1.0, label: 'Sede Central (0€ Desplazamiento extra)' },
-  'Toledo': { multiplier: 1.05, label: 'Zona Centro (+5%)' },
-  'Guadalajara': { multiplier: 1.05, label: 'Zona Centro (+5%)' },
-  'Albacete': { multiplier: 1.10, label: 'Castilla-La Mancha (+10%)' },
-  'Segovia': { multiplier: 1.08, label: 'Castilla y León (+8%)' },
-  'Valencia': { multiplier: 1.15, label: 'Levante (+15%)' },
-  'Barcelona': { multiplier: 1.20, label: 'Cataluña (+20%)' },
-  'Sevilla': { multiplier: 1.20, label: 'Andalucía (+20%)' },
-  'Resto España': { multiplier: 1.25, label: 'Nacional (+25%)' }
-};
+function provinceOptionLabel(province: string): string {
+  const distanceKm = computeProvinceDistanceKm(province);
+  const travelEur = canonicalTravelCostEur(distanceKm);
+  const hotelEur = canonicalHotelEur(distanceKm);
+  const logisticsEur = travelEur + hotelEur;
+  if (logisticsEur === 0) {
+    return `${province} · ~${distanceKm} km (Incluido 100 km Hub)`;
+  }
+  return `${province} · ~${distanceKm} km (+${logisticsEur} €${hotelEur > 0 ? ' inc. pernocta' : ''})`;
+}
 
 // 🏨 MATRIZ RELACIONAL & GRUPOS DE OCASIÓN TIPO AIRBNB
 interface OccasionItem {
@@ -299,7 +361,7 @@ const MultiPricerContent = () => {
   const [activeOccasionCategory, setActiveOccasionCategory] = useState<string>('familia');
   const [selectedOccasion, setSelectedOccasion] = useState<string>('Cumpleaños Madre / Mamá');
   const [activeCategory, setActiveCategory] = useState<string>('BOOKING ARTÍSTICO DE GALA');
-  const [selectedServices, setSelectedServices] = useState<string[]>(['cuarteto-imperial']);
+  const [selectedServices, setSelectedServices] = useState<string[]>(['booking-solista']);
   const [selectedProvince, setSelectedProvince] = useState<string>('Madrid');
   const [urgencyLevel, setUrgencyLevel] = useState<'ESTANDAR' | 'PRIORITARIA' | 'EXPRESS'>('ESTANDAR');
   const [pax, setPax] = useState<number>(150);
@@ -361,7 +423,7 @@ const MultiPricerContent = () => {
     const filtersCents = Math.round(
       (quote?.acousticSurcharge || 0) + (filterMetrics.surchargeAmount || 0),
     ) * 100;
-    const distanceKm = selectedProvince === 'Madrid' ? 0 : PROVINCE_DISTANCE_KM[selectedProvince] ?? 100;
+    const distanceKm = computeProvinceDistanceKm(selectedProvince);
     const logisticsEur = canonicalTravelCostEur(distanceKm) + canonicalHotelEur(distanceKm);
     const logisticsCents = Math.round(logisticsEur * 100);
 
@@ -422,22 +484,48 @@ const MultiPricerContent = () => {
     };
   }, []);
 
-  // Especificaciones Técnicas Combinadas
-  const combinedSpecs = useMemo(() => {
-    return [
-      ...(quote?.technicalSpecs || []),
-      ...filterMetrics.riderSpecs
-    ];
-  }, [quote, filterMetrics]);
+  const activeCatalogFormat = useMemo(() => {
+    const firstBookingId =
+      selectedServices.find((id) => BOOKING_CARD_IDS.has(id)) ?? selectedServices[0] ?? 'booking-solista';
+    const canonicalId = BOOKING_SERVICE_TO_CATALOG_ID[firstBookingId] ?? firstBookingId;
+    return PRICING_CATALOG[canonicalId] ?? EDWIN_AGUDELO_POLYMORPHIC_FORMATS[0];
+  }, [selectedServices]);
 
-  // 📥 AUTO-LOAD FROM URL PARAMS (ITEMS, OCASIÓN & ARTISTA TARGET)
+  const liveSplit = useMemo(() => {
+    const artistCents = Math.round(mobilePrice.totalCents * 0.8);
+    const platformCents = Math.round(mobilePrice.totalCents * 0.1);
+    const vimumeCents = mobilePrice.totalCents - artistCents - platformCents;
+    return {
+      artist: Math.round(artistCents / 100),
+      platform: Math.round(platformCents / 100),
+      vimume: Math.round(vimumeCents / 100),
+    };
+  }, [mobilePrice.totalCents]);
+
+  // Especificaciones Técnicas Combinadas (dinámicas según formato activo y PAX)
+  const combinedSpecs = useMemo(() => {
+    const requiredWatts = Math.max(1200, Math.round((pax || 10) * WATTS_PER_PAX));
+    return [
+      `Formación activa: ${activeCatalogFormat.members} integrante${activeCatalogFormat.members > 1 ? 's' : ''} · ${activeCatalogFormat.duration}`,
+      `Presión Sonora Auditada: ${requiredWatts} W (${WATTS_PER_PAX} W/pax para ${pax} PAX)`,
+      `Rider técnico: ${activeCatalogFormat.rider}`,
+      ...filterMetrics.riderSpecs,
+    ];
+  }, [activeCatalogFormat, pax, filterMetrics]);
+
+  // 📥 AUTO-LOAD FROM URL PARAMS (ITEMS, OCASIÓN, PROVINCIA & ARTISTA TARGET)
   useEffect(() => {
+    const provParam = searchParams.get('provincia') || searchParams.get('province');
+    if (provParam) {
+      setSelectedProvince(matchProvinceOption(provParam));
+    }
+
     const artista = searchParams.get('artista') || searchParams.get('artist');
     if (artista && (artista.toLowerCase().includes('edwin') || artista.toLowerCase().includes('agudelo'))) {
       setArtistTarget('Edwin Agudelo (Tenor Lírico / Mariachi Imperial)');
-      setSelectedServices(['cuarteto-imperial']);
+      setSelectedServices(['booking-cuarteto']);
       setActiveCategory('BOOKING ARTÍSTICO DE GALA');
-      setSelectedProvince('Madrid');
+      if (!provParam) setSelectedProvince('Madrid');
     }
 
     const oc = searchParams.get('ocasion') || searchParams.get('occasion');
@@ -471,12 +559,7 @@ const MultiPricerContent = () => {
 
     const fetchQuote = async () => {
       try {
-        const distanceKm = selectedProvince === 'Madrid' ? 0 :
-          selectedProvince === 'Toledo' ? 70 :
-            selectedProvince === 'Albacete' ? 250 :
-              selectedProvince === 'Valencia' ? 350 :
-                selectedProvince === 'Barcelona' ? 620 :
-                  selectedProvince === 'Sevilla' ? 530 : 100;
+        const distanceKm = computeProvinceDistanceKm(selectedProvince);
 
         const mappedUrgency = urgencyLevel === 'ESTANDAR' ? 'STANDARD' :
           urgencyLevel === 'PRIORITARIA' ? 'PRIORITY' : 'EXPRESS';
@@ -505,15 +588,31 @@ const MultiPricerContent = () => {
   }, [selectedServices, selectedProvince, urgencyLevel, pax]);
 
   const toggleService = (id: string) => {
-    setSelectedServices(prev =>
-      prev.includes(id) ? (prev.length > 1 ? prev.filter(s => s !== id) : prev) : [...prev, id]
-    );
+    setSelectedServices(prev => {
+      if (BOOKING_CARD_IDS.has(id)) {
+        const nonBooking = prev.filter((item) => !BOOKING_CARD_IDS.has(item));
+        return [id, ...nonBooking];
+      }
+      return prev.includes(id)
+        ? prev.length > 1
+          ? prev.filter((s) => s !== id)
+          : prev
+        : [...prev, id];
+    });
   };
 
   const handleSelectOccasion = (item: OccasionItem) => {
     setSelectedOccasion(item.name);
-    if (item.defaultEnsemble && PRICING_CATALOG[item.defaultEnsemble]) {
-      setSelectedServices(prev => [item.defaultEnsemble!, ...prev.filter(s => s !== item.defaultEnsemble && !Object.keys(PRICING_CATALOG).includes(s))]);
+    if (item.defaultEnsemble) {
+      const mappedCard =
+        CATALOG_ID_TO_BOOKING_SERVICE[item.defaultEnsemble] ??
+        (BOOKING_CARD_IDS.has(item.defaultEnsemble) ? item.defaultEnsemble : null);
+      if (mappedCard) {
+        setSelectedServices((prev) => [
+          mappedCard,
+          ...prev.filter((s) => !BOOKING_CARD_IDS.has(s) && s !== item.defaultEnsemble && !PRICING_CATALOG[s]),
+        ]);
+      }
     }
   };
 
@@ -566,8 +665,8 @@ const MultiPricerContent = () => {
       }
       setCheckoutError(
         data.details ||
-          data.error ||
-          'No se pudo iniciar la pasarela Stripe. Contacta con Centralita (+34 693 693 048).',
+        data.error ||
+        'No se pudo iniciar la pasarela Stripe. Contacta con Centralita (+34 693 693 048).',
       );
     } catch (err) {
       console.error(err);
@@ -847,9 +946,9 @@ const MultiPricerContent = () => {
                   onChange={e => setSelectedProvince(e.target.value)}
                   className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-xs outline-none focus:border-[#ecb613]"
                 >
-                  {Object.entries(PROVINCE_RATES).map(([prov, rate]) => (
+                  {ALL_SPANISH_PROVINCES.map((prov) => (
                     <option key={prov} value={prov} className="bg-black">
-                      {prov} — {rate.label}
+                      {provinceOptionLabel(prov)}
                     </option>
                   ))}
                 </select>
@@ -922,14 +1021,23 @@ const MultiPricerContent = () => {
                     <span>Logística</span>
                     <span className="text-white font-bold">{formatCents(mobilePrice.logisticsCents)}</span>
                   </div>
-                  <div className="flex justify-between items-baseline pt-1.5 border-t border-white/10">
-                    <span className="text-[#ecb613] font-bold">Reserva 50% (Edwin Agudelo)</span>
-                    <span className="text-[#ecb613] font-black">{formatCents(mobilePrice.reserveCents)}</span>
-                  </div>
-                  <div className="flex justify-between text-white/50">
-                    <span>Saldo a 72h del evento</span>
-                    <span>{formatCents(mobilePrice.balanceCents)}</span>
-                  </div>
+                  {isEdwinBooking ? (
+                    <>
+                      <div className="flex justify-between items-baseline pt-1.5 border-t border-white/10">
+                        <span className="text-[#ecb613] font-bold">Reserva 50% (Edwin Agudelo)</span>
+                        <span className="text-[#ecb613] font-black">{formatCents(mobilePrice.reserveCents)}</span>
+                      </div>
+                      <div className="flex justify-between text-white/50">
+                        <span>Saldo a 72h del evento</span>
+                        <span>{formatCents(mobilePrice.balanceCents)}</span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex justify-between items-baseline pt-1.5 border-t border-white/10">
+                      <span className="text-[#ecb613] font-bold">Fianza de bloqueo (Price-Lock)</span>
+                      <span className="text-[#ecb613] font-black">{formatCents(mobilePrice.depositCents)}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-1.5 bg-black/40 p-3.5 rounded-2xl border border-white/5 text-xs font-mono">
@@ -945,10 +1053,12 @@ const MultiPricerContent = () => {
                     <span>Filtros Técnicos:</span>
                     <span className="text-emerald-400 font-bold">{filterMetrics.activeCount} Especificaciones</span>
                   </div>
-                  <div className="flex justify-between text-white/60">
-                    <span>Fianza de Bloqueo:</span>
-                    <span className="text-emerald-400 font-bold">{formatCents(mobilePrice.depositCents)}</span>
-                  </div>
+                  {!isEdwinBooking && (
+                    <div className="flex justify-between text-white/60">
+                      <span>Fianza de Bloqueo:</span>
+                      <span className="text-emerald-400 font-bold">{formatCents(mobilePrice.depositCents)}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Especificaciones Técnicas */}
@@ -967,7 +1077,7 @@ const MultiPricerContent = () => {
                 <PriceLockBadge
                   hash={quote.sha256Token}
                   total={mobilePrice.totalCents / 100}
-                  split={quote.split}
+                  split={liveSplit}
                 />
               </div>
             ) : (
