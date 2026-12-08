@@ -5,6 +5,8 @@ import TinderMatcherClient from '@/app/components/public/TinderMatcherClient';
 import { CommercialEventCalculator } from '@/components/calculator/CommercialEventCalculator';
 import { MultiPricer } from '@/features/finance/ui/MultiPricer';
 import { TripleEngineStatusStrip } from '@/components/presupuesto/TripleEngineStatusStrip';
+import { BlackBoxConciergePanel } from '@/features/presupuesto/ui/BlackBoxConciergePanel';
+import { matchBlackBoxPack } from '@/lib/presupuesto/blackbox-matcher';
 import { Sparkles, SlidersHorizontal, ArrowRight, LayoutList, ShieldCheck } from 'lucide-react';
 import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { isSeatingPlanHash, readPaxFromQuery } from '@/lib/seating/seating-codec';
@@ -153,6 +155,13 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
   const seatingVenueCapacity = readPaxFromQuery(firstValue(params.aforo)) ?? 0;
   const baseQuery = Number(firstValue(params.base));
   const initialBaseEur = Number.isFinite(baseQuery) && baseQuery > 0 ? baseQuery : undefined;
+  const initialBlackBoxPack = matchBlackBoxPack({
+    occasion: 'boda',
+    date: '2027-06-19',
+    provinceOrLocation: 'Madrid',
+    pax: seatingPax > 0 ? seatingPax : 100,
+    targetBudgetEur: initialBaseEur && initialBaseEur >= 350 ? initialBaseEur : 12000,
+  });
 
   return (
     <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-32 pb-24 px-4 md:px-8">
@@ -201,6 +210,11 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
 
         {/* 00 · Telemetría determinista Motor Triple (Uber + Airbnb + Amazon) */}
         <TripleEngineStatusStrip pax={seatingPax || 80} baseEur={initialBaseEur} />
+
+        {/* 00b · Concierge Caja Negra (5 pasos -> 380 campos, Blur-Lock) */}
+        <section id="caja-negra" className="scroll-mt-32">
+          <BlackBoxConciergePanel initialPack={initialBlackBoxPack} />
+        </section>
 
         {/* 0 · Banner de cortesía del Seating Planner (sólo si llega un plano válido) */}
         {showSeatingBanner && seatingPlanHash !== null ? (

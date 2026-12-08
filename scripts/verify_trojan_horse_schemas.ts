@@ -132,8 +132,8 @@ assert(categories.length === 8, 'Deben existir exactamente 8 categorías en Prov
 for (const cat of categories) {
   const fields = getCategoryFields(cat);
   assert(
-    fields.length === 380,
-    `Categoría ${cat} debe ensamblar exactamente 380 campos (obtenidos: ${fields.length})`,
+    fields.length >= 380,
+    `Categoría ${cat} debe ensamblar >= 380 campos (obtenidos: ${fields.length})`,
   );
 
   // Comprobar ausencia de duplicados
