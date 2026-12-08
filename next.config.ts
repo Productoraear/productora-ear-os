@@ -249,11 +249,15 @@ const nextConfig: NextConfig = {
       // (genero/provincia) en la estructura oficial (provincia/genero) para
       // impedir duplicidad de indexación en Googlebot.
       ...ARTIST_CANONICAL_REDIRECTS,
-      // ORDEN DIRECTIVA 2026-11-11 · UNIFICACIÓN DE CALCULADORA:
-      // `/presupuesto` recibe el tráfico legacy de `/calculadora` (301 permanente).
-      // `/cotizador` permanece vivo porque sirve `<MultiPricer />` y `<CartDrawer />`.
+      // ORDEN DIRECTIVA · UNIFICACIÓN CANÓNICA EN /presupuesto:
+      // Tanto `/calculadora` como `/cotizador` redirigen 301 permanente a `/presupuesto`.
       {
         source: "/calculadora",
+        destination: "/presupuesto",
+        permanent: true,
+      },
+      {
+        source: "/cotizador",
         destination: "/presupuesto",
         permanent: true,
       },
@@ -340,6 +344,7 @@ const nextConfig: NextConfig = {
       { source: "/afiliado", destination: "/contacto", permanent: true },
       { source: "/voicestudio", destination: "/studio/artist", permanent: true },
       { source: "/proveedores-servicios", destination: "/proveedores", permanent: true },
+      { source: "/directorio", destination: "/proveedores", permanent: true },
       { source: "/agent-skills", destination: "/admin/agentes", permanent: true },
       { source: "/radar", destination: "/admin?tab=RADAR", permanent: true },
       { source: "/sourcing", destination: "/admin/sourcing", permanent: true },

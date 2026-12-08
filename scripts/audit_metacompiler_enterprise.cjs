@@ -505,13 +505,13 @@ const LIVE_TARGETS = [
   },
   {
     id: 'MC-F4',
-    url: 'https://www.productoraear.com/calendario/catering/restaurante-otzarreta?intent=ver',
+    url: 'https://www.productoraear.com/calendario/catering/restaurante-ezkertza-berria?intent=ver',
     expect: 200,
     forbiddenRedirect: '/celebraciones',
   },
   {
     id: 'MC-F5',
-    url: 'https://www.productoraear.com/calendario/catering/restaurante-otzarreta?intent=bloquear',
+    url: 'https://www.productoraear.com/calendario/catering/restaurante-ezkertza-berria?intent=bloquear',
     expect: 200,
     forbiddenRedirect: '/celebraciones',
   },

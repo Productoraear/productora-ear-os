@@ -69,7 +69,7 @@ export function LumenBentoGrid() {
           <div className="flex items-center justify-between pt-4 border-t border-white/5 z-10 text-xs font-mono text-zinc-400">
             <span>Split: 80% Artista / 10% EAR OS / 10% VIMUME</span>
             <Link
-              href="/directorio?filter=solista"
+              href="/proveedores?categoria=musica"
               className="inline-flex items-center gap-1 text-amber-400 hover:underline"
             >
               Ver Rider <ArrowUpRight className="w-3.5 h-3.5" />

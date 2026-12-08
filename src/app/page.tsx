@@ -51,7 +51,7 @@ export default async function Home(): Promise<React.JSX.Element> {
   const acts = activeActs.length > 0 ? activeActs : snapshot.acts;
 
   return (
-    <main className="relative w-full max-w-full overflow-x-clip bg-[#030305] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
+    <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#030305] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
       <HomeVerticalsCinematic acts={acts} mode={snapshot.mode} />
       <SovereignScrollytellingStage />
     </main>

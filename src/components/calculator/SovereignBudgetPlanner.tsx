@@ -194,7 +194,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     color: '#f59e0b', // Ámbar Gastronómico
     icon: Utensils,
     apiCategory: 'catering',
-    routeHref: '/proveedores-servicios?category=catering',
+    routeHref: '/proveedores?categoria=catering',
     lakeCountLabel: '4.494 Caterings',
     benchmarkMinPerPax: 75,
     benchmarkMinFixed: 2000,
@@ -221,7 +221,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     color: '#00E5FF', // Cyan Eléctrico
     icon: Camera,
     apiCategory: 'foto',
-    routeHref: '/proveedores-servicios?category=foto',
+    routeHref: '/proveedores?categoria=foto',
     lakeCountLabel: '36.517 Fotógrafos',
     benchmarkMinFixed: 900,
     description: 'Reportaje completo de autor, documental cinematográfico 4K y tomas aéreas con dron.'
@@ -234,7 +234,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     color: '#a855f7', // Violeta
     icon: Palette,
     apiCategory: 'decoracion',
-    routeHref: '/proveedores-servicios?category=decoracion',
+    routeHref: '/proveedores?categoria=decoracion',
     lakeCountLabel: '1.750 Diseñadores',
     benchmarkMinFixed: 500,
     description: 'Ramo de novia de autor, arcos de ceremonia, centros de mesa y ambientación con velas.'
@@ -247,7 +247,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     color: '#f43f5e', // Rosa gala
     icon: Heart,
     apiCategory: 'servicios',
-    routeHref: '/proveedores-servicios?category=servicios',
+    routeHref: '/proveedores?categoria=servicios',
     lakeCountLabel: '9.350 Profesionales',
     benchmarkMinFixed: 200,
     description: 'Maestros de ceremonia bilingües, oficiantes civiles, actores de enlace y protocolo.'
@@ -260,7 +260,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     color: '#fb7185',
     icon: Sparkles,
     apiCategory: 'moda',
-    routeHref: '/proveedores-servicios?category=moda',
+    routeHref: '/proveedores?categoria=moda',
     lakeCountLabel: '8.985 Boutiques',
     benchmarkMinFixed: 1200,
     description: 'Vestido nupcial artesanal, velo bordado a mano, calzado de gala y tiaras exclusivas.'
@@ -273,7 +273,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     color: '#38bdf8',
     icon: Sparkles,
     apiCategory: 'moda',
-    routeHref: '/proveedores-servicios?category=moda',
+    routeHref: '/proveedores?categoria=moda',
     lakeCountLabel: '8.985 Boutiques',
     benchmarkMinFixed: 600,
     description: 'Traje de ceremonia, chaqué a medida, chaleco artesanal, calzado y gemelos.'
@@ -286,7 +286,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     color: '#fbbf24',
     icon: Car,
     apiCategory: 'transporte',
-    routeHref: '/proveedores-servicios?category=transporte',
+    routeHref: '/proveedores?categoria=transporte',
     lakeCountLabel: '2.116 Flotas',
     benchmarkMinFixed: 400,
     description: 'Autobuses VIP para traslado de invitados y vehículos de época o deportivos para novios.'
@@ -1734,7 +1734,7 @@ export default function SovereignBudgetPlanner() {
                         </a>
 
                         <Link
-                          href={`/proveedores-servicios?category=${activeRadarTrade}&province=${encodeURIComponent(province)}`}
+                          href={`/proveedores?categoria=${activeRadarTrade}&provincia=${encodeURIComponent(province)}`}
                           aria-label="Explorar más proveedores de este gremio en el catálogo"
                           className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white transition flex items-center justify-center"
                           title="Explorar más de este gremio"

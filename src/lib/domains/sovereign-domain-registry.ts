@@ -70,6 +70,7 @@ export const SOVEREIGN_DOMAINS: Readonly<Record<SovereignDomainId, SovereignDoma
       // refluido con 307 a `/fincas` (redirección parásita medida en G-3).
       '/celebraciones',
       '/fincas',
+      '/ezkertza-berria',
       '/otzarreta',
       '/restaurante-otzarreta',
       '/calendario',

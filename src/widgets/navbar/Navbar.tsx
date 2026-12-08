@@ -20,7 +20,7 @@ const Navbar: React.FC = () => {
   const menuItems = [
     { name: "Artistas 200D", path: "/artistas" },
     { name: "Fincas 200D", path: "/fincasparaboda" },
-    { name: "Proveedores 200D", path: "/proveedores-servicios" },
+    { name: "Proveedores 200D", path: "/proveedores" },
     { name: "Producción", path: "/eventos" },
     { name: "VIMUME", path: "/vimume" },
     { name: "Contacto", path: "/contacto" },

@@ -1106,18 +1106,66 @@ export async function searchProvidersServer(
  * `enrichment_evidence`, `provenance`, `claimToken`, raw `description_full` bloat,
  * and applies `resolvePublicProviderDisplayName` + phone/verified gating).
  */
+let cachedIntruderSlugs: Set<string> | null = null;
+function getTaxonomyIntruderSlugs(): Set<string> {
+  if (cachedIntruderSlugs) return cachedIntruderSlugs;
+  const set = new Set<string>();
+  try {
+    const reportPath = path.join(process.cwd(), 'reports', 'TAXONOMY_INTRUDERS_REPORT.json');
+    if (fs.existsSync(reportPath)) {
+      const parsed = JSON.parse(fs.readFileSync(reportPath, 'utf8')) as { intruderSlugs?: string[] };
+      for (const s of parsed.intruderSlugs ?? []) set.add(s);
+    }
+  } catch {
+    // Fallback to regex rules below
+  }
+  cachedIntruderSlugs = set;
+  return set;
+}
+
+const INTRUDER_FINCA_RE =
+  /\b(hair\s*salon|beauty\s*sal[oó]n|peluquer[ií]a|barber[ií]a|est[eé]tica|u[ñn]as|nails|salon\s*concept)\b/i;
+const INTRUDER_CATERING_RE = /\b(viatges?|viajes?|travel|atrapaviajes|cruceros?)\b/i;
+const INTRUDER_MUSICA_RE = /\b(cakery|pasteler[ií]a|reposter[ií]a|peluquer[ií]a|hair\s*salon|beauty\s*sal[oó]n)\b/i;
+
+function isTaxonomyIntruder(p: ProviderItem): boolean {
+  const slug = String(p.slug || p.id || '').trim();
+  if (slug && getTaxonomyIntruderSlugs().has(slug)) return true;
+  const cat = String(p.category || '').toLowerCase();
+  const text = `${p.name || ''} ${slug}`;
+  if (cat === 'finca' && INTRUDER_FINCA_RE.test(text)) return true;
+  if (cat === 'catering' && INTRUDER_CATERING_RE.test(text)) return true;
+  if (cat === 'musica' && INTRUDER_MUSICA_RE.test(text)) return true;
+  return false;
+}
+
+const SCRAPED_UI_GARBAGE_SERVER_RE =
+  /(?:descubrir\s+proveedores\s+es\s+m[aá]s\s+f[aá]cil\s+desde\s+la\s+app[^.]*\.?|monta\s+tu\s+equipo\s*\d+\s*\/\s*\d+[^.]*\.?|desc[aá]rgala[^.]*\.?)/gi;
+
+function cleanScrapedDescriptionServer(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const cleaned = raw.replace(SCRAPED_UI_GARBAGE_SERVER_RE, ' ').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return undefined;
+  if (cleaned.length <= 220) return cleaned;
+  const cut = cleaned.slice(0, 220);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 120 ? cut.slice(0, lastSpace) : cut).trim()}...`;
+}
+
 export function sanitizePublicDirectoryProviders(
   providers: readonly ProviderItem[],
 ): ProviderItem[] {
   const centralitaDigits = CENTRALITA.raw.slice(-9);
 
-  return providers.map((p) => {
+  return providers
+    .filter((p) => !isTaxonomyIntruder(p))
+    .map((p) => {
     const rawPhone = String(p.phone || p.telephone || '').trim();
     const digits = rawPhone.replace(/\D/g, '');
     const hasVerifiableServerPhone =
       p.has_real_phone === true &&
       digits.length >= 9 &&
-      !digits.endsWith(centralitaDigits);
+      !digits.includes(centralitaDigits);
     const verified = p.verified === true && hasVerifiableServerPhone;
     const province = findCanonicalProvinceName(p.province || '') || (p.province || '');
     const displayName = resolvePublicProviderDisplayName({
@@ -1141,6 +1189,14 @@ export function sanitizePublicDirectoryProviders(
         ? p.faqs
         : undefined;
 
+    const cleanDesc = cleanScrapedDescriptionServer(p.description);
+    const rawBadge = (p.badge || '').trim();
+    const safeBadge = verified
+      ? rawBadge || 'VERIFICADO S-CLASS'
+      : rawBadge && !/verificad|homologad/i.test(rawBadge)
+        ? rawBadge
+        : 'FICHA DEL DIRECTORIO';
+
     return {
       id: p.id,
       name: displayName,
@@ -1148,7 +1204,7 @@ export function sanitizePublicDirectoryProviders(
       ...(p.category ? { category: p.category } : {}),
       ...(province ? { province } : {}),
       ...(p.municipality ? { municipality: p.municipality } : {}),
-      ...(p.description ? { description: p.description } : {}),
+      ...(cleanDesc ? { description: cleanDesc } : {}),
       ...(p.price !== undefined && p.price !== null ? { price: p.price } : {}),
       ...(p.priceLabel ? { priceLabel: p.priceLabel } : {}),
       ...(typeof p.basePrice === 'number' ? { basePrice: p.basePrice } : {}),
@@ -1158,7 +1214,7 @@ export function sanitizePublicDirectoryProviders(
       ...(Array.isArray(p.gallery) ? { gallery: p.gallery.slice(0, 2) } : {}),
       ...(Array.isArray(p.imageUrls) ? { imageUrls: p.imageUrls.slice(0, 2) } : {}),
       isPreferred: Boolean(p.isPreferred),
-      ...(p.badge ? { badge: p.badge } : {}),
+      badge: safeBadge,
       ...(p.customUrl ? { customUrl: p.customUrl } : {}),
       ...(p.address ? { address: p.address } : {}),
       ...(typeof p.capacidadMaxPax === 'number' ? { capacidadMaxPax: p.capacidadMaxPax } : {}),

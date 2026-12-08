@@ -156,10 +156,8 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
       }
       addEntry(`${BASE_URL}/fincas/jardines-la-cartuja`, 0.90, 'weekly');
 
-      // Directorio y Proveedores
-      addEntry(`${BASE_URL}/directorio`, 0.96, 'daily');
+      // Directorio y Proveedores (URL canónica única; /directorio y /proveedores-servicios redirigen 301)
       addEntry(`${BASE_URL}/proveedores`, 0.96, 'daily');
-      addEntry(`${BASE_URL}/proveedores-servicios`, 0.96, 'daily');
 
       // VIMUME & Neuroacústica
       addEntry(`${BASE_URL}/vimume`, 0.95, 'daily');
@@ -362,7 +360,7 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
       // resuelta, servidas por una ruta que sí existe y renderiza datos reales:
       //   /eventos/local/{provincia}/{municipio}
       // Fuente única: el inventario del planificador (`getMunicipalSitemapEntries`).
-      addEntry(`${BASE_URL}/directorio`, 0.85, 'weekly');
+      addEntry(`${BASE_URL}/proveedores`, 0.85, 'weekly');
 
       try {
         for (const entry of getMunicipalSitemapEntries(BASE_URL)) {

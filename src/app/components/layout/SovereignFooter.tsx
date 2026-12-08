@@ -191,7 +191,7 @@ function SovereignFooterContent() {
                 <Link href="/about" className="min-h-[44px] min-w-[44px] flex items-center hover:text-white transition-colors py-1.5">Quiénes Somos // Manifiesto</Link>
               </li>
               <li>
-                <Link href="/directorio" className="min-h-[44px] min-w-[44px] hover:text-white transition-colors flex items-center justify-between gap-2 group py-1.5">
+                <Link href="/proveedores" className="min-h-[44px] min-w-[44px] hover:text-white transition-colors flex items-center justify-between gap-2 group py-1.5">
                   <span>Directorio & Catálogo S-Class</span>
                   <span className="text-xs bg-[#ecb613]/10 text-[#ecb613] px-1.5 py-0.5 rounded border border-[#ecb613]/20 font-mono shrink-0">CULT UI</span>
                 </Link>

@@ -67,7 +67,7 @@ const CASES: readonly ChipCase[] = [
     query: 'Quiero bloquear la fecha con el depósito deducible de 100 €',
     expect: {
       handled: true,
-      urlIncludes: '/calendario/catering/restaurante-otzarreta',
+      urlIncludes: '/calendario/catering/restaurante-ezkertza-berria',
     },
   },
 ];

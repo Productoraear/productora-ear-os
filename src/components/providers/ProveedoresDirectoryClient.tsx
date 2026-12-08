@@ -76,14 +76,29 @@ export interface ProveedoresDirectoryClientProps {
 const formatEuro = (value: number): string =>
   `${new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)} €`;
 
+const SCRAPED_UI_GARBAGE_RE =
+  /(?:descubrir\s+proveedores\s+es\s+m[aá]s\s+f[aá]cil\s+desde\s+la\s+app[^.]*\.?|monta\s+tu\s+equipo\s*\d+\s*\/\s*\d+[^.]*\.?|desc[aá]rgala[^.]*\.?)/gi;
+
+function cleanScrapedDescription(raw: string | undefined): string {
+  if (!raw) return '';
+  const cleaned = raw.replace(SCRAPED_UI_GARBAGE_RE, ' ').replace(/\s+/g, ' ').trim();
+  if (cleaned.length <= 220) return cleaned;
+  const cut = cleaned.slice(0, 220);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 120 ? cut.slice(0, lastSpace) : cut).trim()}...`;
+}
+
 function hasVerifiablePhone(provider: ProviderItem): boolean {
   if (provider.has_real_phone !== true) return false;
   const raw = String(provider.phone || provider.telephone || '').trim();
-  if (!raw) return provider.verified === true;
+  if (!raw) return false;
   const digits = raw.replace(/\D/g, '');
   if (digits.length < 9) return false;
   const centralitaDigits = CENTRALITA.raw.slice(-9);
-  return !digits.endsWith(centralitaDigits);
+  if (digits.includes(centralitaDigits)) return false;
+  const last9 = digits.slice(-9);
+  if (/^(\d)\1{8}$/.test(last9) || last9 === '123456789') return false;
+  return true;
 }
 
 function normalizeSearchText(value: string): string {
@@ -124,6 +139,7 @@ function normalizeDirectoryProvider(provider: ProviderItem): ProviderItem {
   return {
     ...provider,
     name: maskedName,
+    description: cleanScrapedDescription(provider.description),
     province,
     price: hasPrice ? rawPrice : CUSTOM_QUOTE_LABEL,
     priceLabel: hasPrice ? provider.priceLabel : SECTOR_RANGE_LABEL,
@@ -817,7 +833,8 @@ export function ProveedoresDirectoryClient({
       params.delete('cat');
       params.delete('categoria');
     } else {
-      params.set('cat', catId);
+      params.delete('cat');
+      params.set('categoria', catId);
     }
     const newUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}`;
     router.replace(newUrl, { scroll: false });

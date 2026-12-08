@@ -33,12 +33,12 @@ interface ProbeCase {
 const CASES: readonly ProbeCase[] = [
   {
     label: 'Agenda · intent=ver (roto en producción)',
-    path: '/calendario/catering/restaurante-otzarreta?intent=ver',
+    path: '/calendario/catering/restaurante-ezkertza-berria?intent=ver',
     mustRedirect: false,
   },
   {
     label: 'Agenda · intent=bloquear (roto en producción)',
-    path: '/calendario/catering/restaurante-otzarreta?intent=bloquear',
+    path: '/calendario/catering/restaurante-ezkertza-berria?intent=bloquear',
     mustRedirect: false,
   },
   {
@@ -47,7 +47,7 @@ const CASES: readonly ProbeCase[] = [
     mustRedirect: false,
   },
   { label: 'Directorio raíz', path: '/proveedores', mustRedirect: false },
-  { label: 'Dossier insignia', path: '/otzarreta', mustRedirect: false },
+  { label: 'Dossier insignia', path: '/ezkertza-berria', mustRedirect: false },
   { label: 'Escaparate (destino legítimo)', path: '/celebraciones', mustRedirect: false },
   { label: 'Presupuesto', path: '/presupuesto', mustRedirect: false },
   // ── P0 2026-11-27 · Apertura de tráfico público canónico (Directiva CEO) ──
@@ -64,15 +64,15 @@ const CASES: readonly ProbeCase[] = [
   { label: 'Admin sin sesión (blindaje de sesión intacto)', path: '/admin', mustRedirect: true },
   // Contención multi-dominio: fincasparaboda.com y artistaseuropa.com
   {
-    label: 'fincasparaboda.com · Agenda Otzarreta ?intent=ver',
+    label: 'fincasparaboda.com · Agenda Ezkertza Berria ?intent=ver',
     host: 'fincasparaboda.com',
-    path: '/calendario/catering/restaurante-otzarreta?intent=ver',
+    path: '/calendario/catering/restaurante-ezkertza-berria?intent=ver',
     mustRedirect: false,
   },
   {
-    label: 'fincasparaboda.com · Agenda Otzarreta ?intent=bloquear',
+    label: 'fincasparaboda.com · Agenda Ezkertza Berria ?intent=bloquear',
     host: 'fincasparaboda.com',
-    path: '/calendario/catering/restaurante-otzarreta?intent=bloquear',
+    path: '/calendario/catering/restaurante-ezkertza-berria?intent=bloquear',
     mustRedirect: false,
   },
   {
@@ -82,9 +82,9 @@ const CASES: readonly ProbeCase[] = [
     mustRedirect: false,
   },
   {
-    label: 'fincasparaboda.com · /restaurante-otzarreta permitido',
+    label: 'fincasparaboda.com · /ezkertza-berria permitido',
     host: 'fincasparaboda.com',
-    path: '/restaurante-otzarreta',
+    path: '/ezkertza-berria',
     mustRedirect: false,
   },
   {
@@ -94,9 +94,9 @@ const CASES: readonly ProbeCase[] = [
     mustRedirect: true,
   },
   {
-    label: 'artistaseuropa.com · Agenda Otzarreta ?intent=bloquear',
+    label: 'artistaseuropa.com · Agenda Ezkertza Berria ?intent=bloquear',
     host: 'artistaseuropa.com',
-    path: '/calendario/catering/restaurante-otzarreta?intent=bloquear',
+    path: '/calendario/catering/restaurante-ezkertza-berria?intent=bloquear',
     mustRedirect: false,
   },
   {

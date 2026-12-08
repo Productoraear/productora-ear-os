@@ -185,6 +185,7 @@ const G_IDENTIDAD: readonly ProviderFieldDef[] = [
   f('ident.color_marca', 'Color de marca (#hex)', 'identidad', 'text', { hint: 'Ej. #ecb613' }),
   f('ident.tipografia', 'Tipografía de marca', 'identidad'),
   fp('ident.premios', 'Premios y reconocimientos', 'identidad', 'list', { hint: 'Uno por línea' }),
+  fp('tax.verticales_soportadas', 'Verticales soportadas', 'identidad', 'list', { hint: 'Verticales comerciales activas del proveedor' }),
 ];
 
 const G_CONTACTO: readonly ProviderFieldDef[] = [
@@ -263,6 +264,8 @@ const G_TARIFAS: readonly ProviderFieldDef[] = [
   fp('tar.precio_hora_extra_eur', 'Hora extra (€)', 'tarifas', 'currency'),
   fp('tar.suplemento_nocturno_eur', 'Suplemento nocturno (€)', 'tarifas', 'currency'),
   f('tar.suplemento_festivo_eur', 'Suplemento festivo (€)', 'tarifas', 'currency'),
+  fp('tar.deposito_reserva_eur', 'Depósito de reserva (€)', 'tarifas', 'currency', { hint: 'Fianza o anticipo de bloqueo en euros' }),
+  f('tar.deposito_reserva_cents', 'Depósito de reserva (céntimos)', 'tarifas', 'number', { sensitive: true, hint: 'Importe entero en céntimos para pasarela' }),
   fp('tar.iva_incluido', 'IVA incluido en tarifa', 'tarifas', 'boolean'),
   f('tar.iva_pct', 'IVA aplicable (%)', 'tarifas', 'percent'),
   f('tar.anticipo_pct', 'Anticipo exigido (%)', 'tarifas', 'percent', { requiredForSale: true }),

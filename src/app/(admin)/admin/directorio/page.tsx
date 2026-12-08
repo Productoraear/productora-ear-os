@@ -242,7 +242,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
 
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
-            href="/directorio"
+            href="/proveedores"
             target="_blank"
             className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#ecb613]/50 flex items-center gap-2 transition-colors"
           >

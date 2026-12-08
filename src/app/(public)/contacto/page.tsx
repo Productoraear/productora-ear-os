@@ -514,7 +514,7 @@ export default function ContactoPage() {
                 </Link>
 
                 <Link
-                  href="/directorio"
+                  href="/proveedores"
                   className="p-3.5 rounded-xl border border-white/10 bg-zinc-900/60 hover:bg-zinc-800 text-center transition-all group"
                 >
                   <ShieldCheck className="w-4 h-4 text-cyan-400 mx-auto mb-1.5" />
