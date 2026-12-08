@@ -21,6 +21,15 @@ import {
 } from '@/lib/matchmaker/hungarianAlgorithm';
 import { resolveBuyBoxFallback } from '@/lib/services/marketplace/buybox-matching-engine';
 import { evaluatePanicButton } from '@/lib/agents/panic-button-router';
+import {
+  HUB_MENTRIDA,
+  NETWORK_FRANCHISE_KM,
+  LogisticsOriginError,
+  isMentridaHubSubject,
+  resolveLogisticsOrigin,
+  type LogisticsOriginKind,
+  type LogisticsOriginSubject,
+} from '@/lib/pricing/logistics-origin';
 
 export interface TripleEngineQuoteInput {
   pax: number;
@@ -29,6 +38,10 @@ export interface TripleEngineQuoteInput {
   isHighSeason?: boolean;
   hasInstantCalendarSlot?: boolean;
   destinationText?: string;
+  providerSubject?: LogisticsOriginSubject;
+  isOwnHub1P?: boolean;
+  providerFreeKm?: number;
+  providerRatePerKm?: number;
 }
 
 export interface TripleEngineQuoteResult {
@@ -40,6 +53,11 @@ export interface TripleEngineQuoteResult {
     needsLineArrayUpgrade: boolean;
     riderRecommendation: string;
     hungarianOptimalCandidateId: string;
+    logisticsOriginKind: LogisticsOriginKind | 'PENDIENTE_GPS';
+    logisticsOriginLabel: string;
+    logisticsStatus: 'RESUELTO' | 'PENDIENTE_GPS';
+    franchiseKm: number;
+    logisticsCents: number;
   };
   airbnb: {
     mode: 'INSTANT_BOOK' | 'PENDING_ACK_24H';
@@ -63,38 +81,95 @@ export function computeTripleEngineSnapshot(input: TripleEngineQuoteInput): Trip
   const baseEur = input.baseEur && input.baseEur > 0 ? input.baseEur : TARIFA_ESTANDAR_SOLISTA_EUR;
   const baseCents = Math.round(baseEur * 100);
 
-  // 1) CAPA UBER — Matching Húngaro + Upfront Pricing + Rider 12 W/pax
+  // 1) CAPA UBER — Logística Multi-Origen + Matching Húngaro + Upfront Pricing + Rider 12 W/pax
   const requiredWatts = safePax * WATTS_PER_PAX;
   const needsLineArrayUpgrade = requiredWatts > 3000;
   const rider = computeRider('boda_exterior', safePax);
-  const billableKm = Math.max(0, safeKm - LOGISTICA_KM_EXENTOS);
-  const logisticsCents = Math.round(billableKm * LOGISTICA_EUR_PER_KM * 100);
+
+  const is1P =
+    input.isOwnHub1P === true ||
+    (input.providerSubject !== undefined && isMentridaHubSubject(input.providerSubject));
+
+  let logisticsOriginKind: LogisticsOriginKind | 'PENDIENTE_GPS';
+  let logisticsOriginLabel: string;
+  let logisticsStatus: 'RESUELTO' | 'PENDIENTE_GPS';
+  let franchiseKm: number;
+  let ratePerKm: number;
+  let originLat: number;
+  let originLng: number;
+  let candidateId: string;
+
+  if (is1P) {
+    logisticsOriginKind = 'HUB_MENTRIDA';
+    logisticsOriginLabel = HUB_MENTRIDA.label;
+    logisticsStatus = 'RESUELTO';
+    franchiseKm = LOGISTICA_KM_EXENTOS;
+    ratePerKm = LOGISTICA_EUR_PER_KM;
+    originLat = HUB_MENTRIDA.latitude;
+    originLng = HUB_MENTRIDA.longitude;
+    candidateId = HUB_MENTRIDA.id;
+  } else {
+    franchiseKm =
+      typeof input.providerFreeKm === 'number' &&
+      Number.isFinite(input.providerFreeKm) &&
+      input.providerFreeKm >= 0
+        ? input.providerFreeKm
+        : NETWORK_FRANCHISE_KM;
+    ratePerKm =
+      typeof input.providerRatePerKm === 'number' &&
+      Number.isFinite(input.providerRatePerKm) &&
+      input.providerRatePerKm >= 0
+        ? input.providerRatePerKm
+        : LOGISTICA_EUR_PER_KM;
+
+    try {
+      const origin = resolveLogisticsOrigin(input.providerSubject ?? {});
+      logisticsOriginKind = origin.kind;
+      logisticsOriginLabel = origin.label;
+      logisticsStatus = 'RESUELTO';
+      originLat = origin.coordinates.latitude;
+      originLng = origin.coordinates.longitude;
+      candidateId = `${origin.kind.toLowerCase()}:${origin.label}`;
+    } catch (err) {
+      if (!(err instanceof LogisticsOriginError)) throw err;
+      logisticsOriginKind = 'PENDIENTE_GPS';
+      logisticsOriginLabel = 'Base física pendiente de GPS';
+      logisticsStatus = 'PENDIENTE_GPS';
+      originLat = 0;
+      originLng = 0;
+      candidateId = 'pendiente-gps';
+    }
+  }
+
+  const billableKm = logisticsStatus === 'RESUELTO' ? Math.max(0, safeKm - franchiseKm) : 0;
+  const logisticsCents =
+    logisticsStatus === 'RESUELTO' ? Math.round(billableKm * ratePerKm * 100) : 0;
   const seasonalMultiplier = input.isHighSeason ? 1.15 : 1.0;
   const upfrontTotalCents = Math.round((baseCents + logisticsCents) * seasonalMultiplier);
 
   const req: MatchRequirement = {
     id: 'req-presupuesto',
     presupuesto: upfrontTotalCents / 100,
-    lat: 40.236,
-    lng: -4.194,
+    lat: originLat,
+    lng: originLng,
     temperature: input.isHighSeason ? 'HOT_READY' : 'WARM_COMPARER',
     painPoint: 'QUALITY_FEAR',
   };
   const candidates: MatchCandidate[] = [
     {
-      id: 'hub-mentrida-1p',
+      id: candidateId,
       precioBase: baseCents / 100,
-      lat: 40.236,
-      lng: -4.194,
+      lat: originLat,
+      lng: originLng,
       riderCompat: 1.0,
       rating: 4.95,
-      isAllInclusive: true,
+      isAllInclusive: is1P,
     },
     {
       id: 'red-nacional-3p',
       precioBase: (baseCents + logisticsCents) / 100,
-      lat: 40.416,
-      lng: -3.703,
+      lat: originLat,
+      lng: originLng,
       riderCompat: 0.9,
       rating: 4.8,
       isAllInclusive: false,
@@ -139,6 +214,11 @@ export function computeTripleEngineSnapshot(input: TripleEngineQuoteInput): Trip
       needsLineArrayUpgrade,
       riderRecommendation: `${rider.watts} W · ${rider.acousticTier.label}`,
       hungarianOptimalCandidateId,
+      logisticsOriginKind,
+      logisticsOriginLabel,
+      logisticsStatus,
+      franchiseKm,
+      logisticsCents,
     },
     airbnb: {
       mode,
