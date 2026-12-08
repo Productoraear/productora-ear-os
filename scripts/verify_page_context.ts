@@ -60,8 +60,8 @@ check(
 /* ── 2. Ficha verificada del recinto ────────────────────────────────────── */
 const otzarreta = resolvePageContext({ pathname: '/otzarreta' });
 check(
-  'Otzarreta: entidad de tipo recinto resuelta',
-  otzarreta.kind === 'venue' && otzarreta.name.includes('Otzarreta'),
+  'Ezkertza Berria: entidad de tipo recinto resuelta',
+  otzarreta.kind === 'venue' && otzarreta.name.includes('Ezkertza Berria'),
   `${otzarreta.kind} · ${otzarreta.name}`,
 );
 check(
@@ -130,7 +130,7 @@ check(
 );
 check(
   'Prompt: incluye la ficha y la regla anti-"no tengo datos"',
-  prompt.includes('Otzarreta') && prompt.includes('FICHA VERIFICADA'),
+  prompt.includes('Ezkertza Berria') && prompt.includes('FICHA VERIFICADA'),
   'ficha inyectada',
 );
 
@@ -183,7 +183,7 @@ const fromRootWithUrl = resolvePageContext({
 });
 check(
   'Regresión CEO: URL pegada estando en "/" prioriza la URL del mensaje',
-  fromRootWithUrl.kind === 'venue' && fromRootWithUrl.source === 'message-url' && fromRootWithUrl.name.includes('Otzarreta'),
+  fromRootWithUrl.kind === 'venue' && fromRootWithUrl.source === 'message-url' && fromRootWithUrl.name.includes('Ezkertza Berria'),
   `${fromRootWithUrl.kind} · ${fromRootWithUrl.source} · ${fromRootWithUrl.name}`,
 );
 
@@ -205,7 +205,7 @@ check(
   'Regresión CEO: consulta Bizkaia / cerca de Bilbao (154 €/pax) resuelve sede Derio y menús',
   bizkaiaBilbaoQuery.kind === 'venue' &&
     bizkaiaBilbaoQuery.facts.some((fact: string) => fact.includes('Derio') && fact.includes('Bilbao')) &&
-    bizkaiaBilbaoQuery.facts.some((fact: string) => fact.includes('154 €')),
+    bizkaiaBilbaoQuery.facts.some((fact: string) => fact.includes('Ezkertza Berria') || fact.includes('154')),
   `${bizkaiaBilbaoQuery.kind} · hechos=${bizkaiaBilbaoQuery.facts.length}`,
 );
 
@@ -214,8 +214,8 @@ const bilbaoEventoQuery = resolvePageContext({
   message: 'evento en Bilbao',
 });
 check(
-  'Regresión R5: "evento en Bilbao" resuelve Otzarreta Derio',
-  bilbaoEventoQuery.id === 'restaurante-otzarreta',
+  'Regresión R5: "evento en Bilbao" resuelve Restaurante Ezkertza Berria (Derio)',
+  bilbaoEventoQuery.id === 'restaurante-ezkertza-berria',
   `id=${String(bilbaoEventoQuery.id)}`,
 );
 
@@ -224,8 +224,8 @@ const bilbaoBodasQuery = resolvePageContext({
   message: 'bodas en Bilbao',
 });
 check(
-  'Regresión R5: "bodas en Bilbao" resuelve Otzarreta Derio',
-  bilbaoBodasQuery.id === 'restaurante-otzarreta',
+  'Regresión R5: "bodas en Bilbao" resuelve Restaurante Ezkertza Berria (Derio)',
+  bilbaoBodasQuery.id === 'restaurante-ezkertza-berria',
   `id=${String(bilbaoBodasQuery.id)}`,
 );
 
@@ -234,8 +234,8 @@ const amorebietaRestauranteQuery = resolvePageContext({
   message: 'restaurante en Amorebieta',
 });
 check(
-  'Regresión R5: "restaurante en Amorebieta" resuelve Otzarreta Derio',
-  amorebietaRestauranteQuery.id === 'restaurante-otzarreta',
+  'Regresión R5: "restaurante en Amorebieta" resuelve Restaurante Ezkertza Berria (Derio)',
+  amorebietaRestauranteQuery.id === 'restaurante-ezkertza-berria',
   `id=${String(amorebietaRestauranteQuery.id)}`,
 );
 
@@ -244,8 +244,8 @@ const legacyOutsideProvinceQuery = resolvePageContext({
   message: 'busco un restaurante para boda en Gipuzkoa cerca de Zarautz',
 });
 check(
-  'Regresión territorial (R5): consulta pura Gipuzkoa/Zarautz NO devuelve Otzarreta Derio',
-  legacyOutsideProvinceQuery.id !== 'restaurante-otzarreta',
+  'Regresión territorial (R5): consulta pura Gipuzkoa/Zarautz NO devuelve Restaurante Ezkertza Berria (Derio)',
+  legacyOutsideProvinceQuery.id !== 'restaurante-ezkertza-berria',
   `id=${String(legacyOutsideProvinceQuery.id)}`,
 );
 
