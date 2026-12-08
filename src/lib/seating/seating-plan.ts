@@ -752,7 +752,7 @@ export const GUEST_PITCH_M = 0.6;
 /** Capacidad máxima por tipología (2 a 12 en todas las tipologías). */
 export const MAX_SEATS_BY_SHAPE: Readonly<Record<TableShape, number>> = Object.freeze({
   round: MAX_TABLE_SEATS,
-  rectangular: MAX_TABLE_SEATS,
+  rectangular: 10,
   presidential: MAX_TABLE_SEATS,
 });
 
