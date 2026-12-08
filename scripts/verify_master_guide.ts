@@ -239,7 +239,10 @@ function verifyWiring(): void {
     'sin resolución en servidor',
   );
 
-  const pageSource = readFileSync(join(process.cwd(), 'src/app/(admin)/admin/compiler/page.tsx'), 'utf8');
+  const pageSource = [
+    readFileSync(join(process.cwd(), 'src/app/(admin)/admin/compiler/page.tsx'), 'utf8'),
+    readFileSync(join(process.cwd(), 'src/components/admin/OmegaHybridCompilerPanel.tsx'), 'utf8'),
+  ].join('\n');
   const pageHits = BANNED_PAGE_TERMS.filter((term) => pageSource.includes(term));
   check(
     'La pantalla no muestra el nombre antiguo ni marcas de terceros',
