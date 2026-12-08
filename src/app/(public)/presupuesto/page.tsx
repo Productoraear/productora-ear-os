@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import TinderMatcherClient from '@/app/components/public/TinderMatcherClient';
 import { CommercialEventCalculator } from '@/components/calculator/CommercialEventCalculator';
+import { MultiPricer } from '@/features/finance/ui/MultiPricer';
+import { TripleEngineStatusStrip } from '@/components/presupuesto/TripleEngineStatusStrip';
 import { Sparkles, SlidersHorizontal, ArrowRight, LayoutList, ShieldCheck } from 'lucide-react';
 import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { isSeatingPlanHash, readPaxFromQuery } from '@/lib/seating/seating-codec';
@@ -149,6 +151,8 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
   // aforo de respaldo; nunca se propaga basura al motor de valor.
   const seatingPax = readPaxFromQuery(firstValue(params.pax)) ?? 0;
   const seatingVenueCapacity = readPaxFromQuery(firstValue(params.aforo)) ?? 0;
+  const baseQuery = Number(firstValue(params.base));
+  const initialBaseEur = Number.isFinite(baseQuery) && baseQuery > 0 ? baseQuery : undefined;
 
   return (
     <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-32 pb-24 px-4 md:px-8">
@@ -169,7 +173,14 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
 
           {/* Anclas internas: misma página, cero rutas competidoras */}
           <div className="flex items-center justify-center pt-2">
-            <div className="inline-flex p-1.5 bg-white/5 border border-white/10 rounded-2xl gap-2">
+            <div className="inline-flex flex-wrap justify-center p-1.5 bg-white/5 border border-white/10 rounded-2xl gap-2">
+              <a
+                href="#cotizador-pro"
+                className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 flex items-center gap-2"
+              >
+                <SlidersHorizontal size={14} />
+                <span>Cotizador Multi-Proveedor + Arsenal</span>
+              </a>
               <a
                 href="#matcher"
                 className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all text-white/60 hover:text-white hover:bg-white/5 flex items-center gap-2"
@@ -179,14 +190,17 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
               </a>
               <a
                 href="#terminal-costes"
-                className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all text-white/60 hover:text-white hover:bg-white/5 flex items-center gap-2"
               >
-                <SlidersHorizontal size={14} />
-                <span>Calculadora de Costes</span>
+                <LayoutList size={14} />
+                <span>Terminal de Costes</span>
               </a>
             </div>
           </div>
         </div>
+
+        {/* 00 · Telemetría determinista Motor Triple (Uber + Airbnb + Amazon) */}
+        <TripleEngineStatusStrip pax={seatingPax || 80} baseEur={initialBaseEur} />
 
         {/* 0 · Banner de cortesía del Seating Planner (sólo si llega un plano válido) */}
         {showSeatingBanner && seatingPlanHash !== null ? (
@@ -201,6 +215,11 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
             planHash={seatingPlanHash}
           />
         ) : null}
+
+        {/* 0c · Cotizador Multi-Proveedor + Arsenal + Ultra-Filtros (absorbe /cotizador) */}
+        <section id="cotizador-pro" className="scroll-mt-32">
+          <MultiPricer />
+        </section>
 
         {/* 1 · Recomendador / Matcher */}
         <section id="matcher" className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 md:p-10 shadow-2xl space-y-8 scroll-mt-32">
