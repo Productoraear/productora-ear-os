@@ -29,6 +29,47 @@ const OCCASION_OPTIONS: readonly { value: BlackBoxInput['occasion']; label: stri
   { value: 'fiesta_privada', label: 'Fiesta Privada' },
 ];
 
+
+function ProviderCardMedia({
+  src,
+  alt,
+  category,
+}: {
+  src: string | null;
+  alt: string;
+  category: string;
+}): React.JSX.Element {
+  const [broken, setBroken] = useState(false);
+
+  if (!src || broken) {
+    return (
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#141420] via-[#0b0b12] to-[#1a1508] flex items-center justify-between px-4">
+        <div className="space-y-0.5 min-w-0">
+          <span className="block text-[11px] font-mono uppercase tracking-wider text-[#ecb613]">
+            {category}
+          </span>
+          <span className="block text-xs font-semibold text-zinc-200 truncate">{alt}</span>
+        </div>
+        <VanguardRadarIcon size={22} className="text-[#ecb613]/70 shrink-0" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#07070c]">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onError={() => setBroken(true)}
+        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+    </div>
+  );
+}
+
 export function BlackBoxConciergePanel({
   initialPack,
 }: {
@@ -303,13 +344,14 @@ export function BlackBoxConciergePanel({
             {matchedProviders.map((prov) => (
               <div
                 key={prov.id}
-                className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
+                className={`group rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
                   prov.calendarAvailable
                     ? 'border-white/10 bg-[#0b0b12] hover:border-[#ecb613]/40'
                     : 'border-rose-500/25 bg-[#0b0b12]/70 opacity-75'
                 }`}
               >
-                <div className="space-y-2">
+                <div className="space-y-3">
+                  <ProviderCardMedia src={prov.image} alt={prov.name} category={prov.category} />
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300">

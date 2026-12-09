@@ -39,6 +39,43 @@ export async function computeBlackBoxPackAction(
   return matchBlackBoxPack(input);
 }
 
+
+function isValidMediaUrl(url: unknown): url is string {
+  if (typeof url !== 'string') return false;
+  const t = url.trim();
+  if (!t) return false;
+  const low = t.toLowerCase();
+  if (low.includes('.svg') || low.includes('default_avatar') || low.includes('gen_logoheader')) return false;
+  return t.startsWith('http://') || t.startsWith('https://') || t.startsWith('/');
+}
+
+function firstFromList(val: unknown): string | null {
+  if (!Array.isArray(val)) return null;
+  for (const entry of val) {
+    if (isValidMediaUrl(entry)) return entry.trim();
+    if (entry && typeof entry === 'object') {
+      const obj = entry as Record<string, unknown>;
+      const cand = obj.local || obj.url || obj.src || obj.url_origin || obj.origin;
+      if (isValidMediaUrl(cand)) return cand.trim();
+    }
+  }
+  return null;
+}
+
+function extractRealProviderImage(rec: Record<string, unknown>): string | null {
+  const direct = [rec.img, rec.image, rec.imageUrl, rec.coverImage, rec.photo];
+  for (const d of direct) {
+    if (isValidMediaUrl(d)) return d.trim();
+  }
+  const fromRoot = firstFromList(rec.gallery) || firstFromList(rec.media) || firstFromList(rec.multimedia);
+  if (fromRoot) return fromRoot;
+  if (rec.atomic_specs && typeof rec.atomic_specs === 'object') {
+    const specs = rec.atomic_specs as Record<string, unknown>;
+    return firstFromList(specs.media) || firstFromList(specs.gallery);
+  }
+  return null;
+}
+
 function asStr(v: unknown): string {
   return typeof v === 'string' ? v.trim() : '';
 }
@@ -82,7 +119,7 @@ export async function matchProvidersForPackAction(
     const reviews = asNum(rec.reviewsCount) ?? asNum(rec.reviews);
     const maxPax = asNum(rec.capacidadMaxPax);
     const verified = rec.verified === true || rec.isPreferred === true;
-    const image = asStr(rec.img) || null;
+    const image = extractRealProviderImage(rec);
 
     if (!slug) continue;
 
