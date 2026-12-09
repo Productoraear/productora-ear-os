@@ -2,9 +2,14 @@
 
 const PROVINCIAS_ESPANA_52 = ["Álava","Albacete","Alicante","Almería","Asturias","Ávila","Badajoz","Barcelona","Burgos","Cáceres","Cádiz","Cantabria","Castellón","Ceuta","Ciudad Real","Córdoba","Cuenca","Girona","Granada","Guadalajara","Guipúzcoa","Huelva","Huesca","Islas Baleares","Jaén","La Coruña","La Rioja","Las Palmas","León","Lleida","Lugo","Madrid","Málaga","Melilla","Murcia","Navarra","Ourense","Palencia","Pontevedra","Salamanca","Santa Cruz de Tenerife","Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Vizcaya","Zamora","Zaragoza"] as const;
 
-import React, { useState, useTransition } from 'react';
+import React, { useEffect, useState, useTransition } from 'react';
 import { Lock, ShieldCheck, Sparkles, PhoneCall, Clock, CheckCircle2, Loader2 } from 'lucide-react';
-import { computeBlackBoxPackAction } from '@/app/(public)/presupuesto/blackbox-actions';
+import {
+  computeBlackBoxPackAction,
+  matchProvidersForPackAction,
+  type BlackBoxMatchedProvider,
+} from '@/app/(public)/presupuesto/blackbox-actions';
+import { VanguardCalendarPulseIcon, VanguardRadarIcon } from './VanguardAnimatedIcons';
 import type { BlackBoxInput, BlackBoxPackResult } from '@/lib/presupuesto/blackbox-matcher';
 
 const EUR = new Intl.NumberFormat('es-ES', {
@@ -32,15 +37,32 @@ export function BlackBoxConciergePanel({
   const [form, setForm] = useState<BlackBoxInput>(initialPack.input);
   const [pack, setPack] = useState<BlackBoxPackResult>(initialPack);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [matchedProviders, setMatchedProviders] = useState<BlackBoxMatchedProvider[]>([]);
   const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    let cancelled = false;
+    void matchProvidersForPackAction(initialPack.input)
+      .then((items) => {
+        if (!cancelled) setMatchedProviders(items);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [initialPack.input]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMsg(null);
     startTransition(async () => {
       try {
-        const next = await computeBlackBoxPackAction(form);
+        const [next, providers] = await Promise.all([
+          computeBlackBoxPackAction(form),
+          matchProvidersForPackAction(form),
+        ]);
         setPack(next);
+        setMatchedProviders(providers);
       } catch (err) {
         setErrorMsg(err instanceof Error ? err.message : 'Error validando parámetros del pack.');
       }
@@ -107,9 +129,9 @@ export function BlackBoxConciergePanel({
             onChange={(e) => setForm({ ...form, provinceOrLocation: e.target.value })}
             required
             aria-label="Provincia del evento"
-            className="w-full rounded-xl border border-white/15 bg-[#0b0b12] px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+            className="w-full rounded-xl border border-white/15 bg-[#0b0b12] min-h-[48px] px-3.5 py-2.5 text-base sm:text-sm text-white touch-manipulation focus:border-[#ecb613] focus:outline-none"
           >
-            <option value="" className="bg-[#0b0b12] text-zinc-400">Selecciona provincia...</option>
+            <option value="" className="bg-[#0b0b12] text-zinc-300">Selecciona provincia...</option>
             {PROVINCIAS_ESPANA_52.map((prov) => (
               <option key={prov} value={prov} className="bg-[#0b0b12] text-white">
                 {prov}
@@ -223,23 +245,20 @@ export function BlackBoxConciergePanel({
       <div className="rounded-2xl border border-[#ecb613]/40 bg-[#0d0c07] p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="min-w-0 space-y-1">
           <p className="text-xs font-mono uppercase tracking-wider text-zinc-300">
-            Total Pack 360° Cerrado · Desglose transparente exacto en céntimos
+            Presupuesto total estimado (IVA no incluido)
           </p>
           <p className="text-2xl sm:text-3xl font-black text-white">{formatCents(pack.totalCents)}</p>
-          <p className="text-xs font-mono text-zinc-300 break-words">
-            Proveedores {formatCents(pack.splitCents.artist)} · Plataforma{' '}
-            {formatCents(pack.splitCents.platform)} · VIMUME {formatCents(pack.splitCents.vimume)}
-          </p>
+          <p className="text-xs text-zinc-300">Incluye selección de proveedores compatibles, coordinación y cobertura logística.</p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
           <div className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs">
-            <span className="block text-[10px] font-mono uppercase text-zinc-300">Depósito Price-Lock</span>
+            <span className="block text-[10px] font-mono uppercase text-zinc-300">Señal de reserva deducible</span>
             <strong className="text-sm text-[#f5cc4d]">{formatCents(pack.depositCents)}</strong>
           </div>
           <a
             href={`https://wa.me/34693693048?text=${encodeURIComponent(
-              `Hola Centralita EAR OS, solicito Pack 360° Caja Negra (${pack.priceLockSha256}) para ${pack.input.occasion} en ${pack.input.provinceOrLocation} (${pack.input.pax} pax).`,
+              `Hola, solicito Pack 360° Caja Negra (${pack.priceLockSha256}) para ${pack.input.occasion} en ${pack.input.provinceOrLocation} (${pack.input.pax} pax).`,
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -250,6 +269,110 @@ export function BlackBoxConciergePanel({
           </a>
         </div>
       </div>
+    
+      {/* Proveedores compatibles con ultra-filtracion y calendario Paciente Cero */}
+      <div className="space-y-3 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <VanguardRadarIcon size={18} className="text-[#ecb613]" />
+            <h4 className="font-syne text-sm sm:text-base font-bold uppercase text-white">
+              Proveedores que encajan con tu evento
+            </h4>
+          </div>
+          <span className="text-[11px] text-zinc-300">
+            Ordenados por afinidad real, aforo y disponibilidad
+          </span>
+        </div>
+
+        {matchedProviders.length === 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3" aria-busy="true" aria-label="Cargando proveedores compatibles">
+            {[1, 2, 3, 4].map((slot) => (
+              <div key={slot} className="min-h-[196px] rounded-2xl border border-white/10 bg-[#0b0b12] p-4 flex flex-col justify-between animate-pulse">
+                <div className="space-y-3">
+                  <div className="h-3 w-28 rounded bg-white/10" />
+                  <div className="h-4 w-48 rounded bg-white/15" />
+                  <div className="h-3 w-full rounded bg-white/10" />
+                  <div className="h-3 w-3/4 rounded bg-white/10" />
+                </div>
+                <div className="h-12 w-full rounded-xl bg-white/10" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {matchedProviders.map((prov) => (
+              <div
+                key={prov.id}
+                className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
+                  prov.calendarAvailable
+                    ? 'border-white/10 bg-[#0b0b12] hover:border-[#ecb613]/40'
+                    : 'border-rose-500/25 bg-[#0b0b12]/70 opacity-75'
+                }`}
+              >
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300">
+                        {prov.category} · {prov.province}
+                      </span>
+                      <h5 className="text-sm font-bold text-white truncate">{prov.name}</h5>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                        prov.affinityTier === 'GUANTE_90'
+                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                          : 'bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/30'
+                      }`}
+                    >
+                      {prov.affinityScore}% encaje
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="inline-flex items-center gap-1 text-zinc-200 font-semibold">
+                      {prov.priceLabel}
+                    </span>
+                    <span className="text-zinc-500">·</span>
+                    <span
+                      className={`inline-flex items-center gap-1 ${
+                        prov.calendarMode === 'LIVE_CALENDAR'
+                          ? prov.calendarAvailable
+                            ? 'text-emerald-400'
+                            : 'text-rose-400'
+                          : 'text-amber-300'
+                      }`}
+                    >
+                      <VanguardCalendarPulseIcon size={13} />
+                      {prov.calendarLabel}
+                    </span>
+                  </div>
+
+                  {prov.reasons.length > 0 && (
+                    <ul className="space-y-1 text-[11px] text-zinc-300">
+                      {prov.reasons.map((r) => (
+                        <li key={r}>✓ {r}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {prov.warnings.length > 0 && (
+                    <p className="text-[11px] text-amber-300/90">
+                      {prov.warnings.join(' · ')}
+                    </p>
+                  )}
+                </div>
+
+                <a
+                  href={prov.calendarHref}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2.5 text-xs font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition touch-manipulation"
+                >
+                  {prov.calendarAvailable ? 'Ver agenda y bloquear fecha' : 'Ver otras fechas disponibles'}
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
-  );
+  );;
 }
