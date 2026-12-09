@@ -1,5 +1,7 @@
 'use client';
 
+const PROVINCIAS_ESPANA_52 = ["Álava","Albacete","Alicante","Almería","Asturias","Ávila","Badajoz","Barcelona","Burgos","Cáceres","Cádiz","Cantabria","Castellón","Ceuta","Ciudad Real","Córdoba","Cuenca","Girona","Granada","Guadalajara","Guipúzcoa","Huelva","Huesca","Islas Baleares","Jaén","La Coruña","La Rioja","Las Palmas","León","Lleida","Lugo","Madrid","Málaga","Melilla","Murcia","Navarra","Ourense","Palencia","Pontevedra","Salamanca","Santa Cruz de Tenerife","Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Vizcaya","Zamora","Zaragoza"] as const;
+
 import React, { useState, useTransition } from 'react';
 import { Lock, ShieldCheck, Sparkles, PhoneCall, Clock, CheckCircle2, Loader2 } from 'lucide-react';
 import { computeBlackBoxPackAction } from '@/app/(public)/presupuesto/blackbox-actions';
@@ -51,18 +53,18 @@ export function BlackBoxConciergePanel({
         <div className="min-w-0 space-y-1">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/40 bg-[#ecb613]/15 px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-[#f5cc4d]">
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
-            <span>Concierge Caja Negra · 5 Pasos → {pack.totalFieldsEvaluated} Campos</span>
+            <span>Asistente de Presupuesto Rápido · 5 Pasos → {pack.totalFieldsEvaluated} Campos</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white font-syne">
             Pack 360° Cerrado (Upfront Pricing)
           </h2>
           <p className="text-xs sm:text-sm text-zinc-300">
-            Solo 5 datos visibles. Matching técnico determinista (0 tokens IA) con Blur-Lock hasta fianza.
+            Solo 5 datos visibles. Matching técnico determinista (Cálculo instantáneo) con Protección de presupuesto hasta fianza.
           </p>
         </div>
         <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
           <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300">
-            Price-Lock SHA-256
+            Precio garantizado
           </span>
           <code className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-mono text-[#f5cc4d]">
             {pack.priceLockSha256}
@@ -100,15 +102,20 @@ export function BlackBoxConciergePanel({
 
         <label className="min-w-0 space-y-1.5 text-xs">
           <span className="block font-semibold uppercase tracking-wider text-zinc-200">3. Provincia / Lugar</span>
-          <input
-            type="text"
-            required
-            minLength={2}
+          <select
             value={form.provinceOrLocation}
             onChange={(e) => setForm({ ...form, provinceOrLocation: e.target.value })}
-            placeholder="Ej. Madrid"
-            className="w-full min-h-[44px] rounded-xl border border-white/20 bg-[#0b0b10] px-3 py-2 text-sm text-white placeholder:text-zinc-400 focus:border-[#ecb613] focus:outline-none"
-          />
+            required
+            aria-label="Provincia del evento"
+            className="w-full rounded-xl border border-white/15 bg-[#0b0b12] px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+          >
+            <option value="" className="bg-[#0b0b12] text-zinc-400">Selecciona provincia...</option>
+            {PROVINCIAS_ESPANA_52.map((prov) => (
+              <option key={prov} value={prov} className="bg-[#0b0b12] text-white">
+                {prov}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="min-w-0 space-y-1.5 text-xs">
@@ -161,7 +168,7 @@ export function BlackBoxConciergePanel({
         </div>
       ) : null}
 
-      {/* Líneas del Pack 360° con Blur-Lock */}
+      {/* Líneas del Pack 360° con Protección de presupuesto */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {pack.lines.map((line) => (
           <div
@@ -177,7 +184,7 @@ export function BlackBoxConciergePanel({
                   {line.blurLocked ? (
                     <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-zinc-200">
                       <Lock className="h-3 w-3" />
-                      Blur-Lock
+                      Protección de presupuesto
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-200">
@@ -212,11 +219,11 @@ export function BlackBoxConciergePanel({
         ))}
       </div>
 
-      {/* Liquidación Total + Split 80/10/10 + Depósito + Centralita */}
+      {/* Liquidación Total + Desglose transparente + Depósito + Centralita */}
       <div className="rounded-2xl border border-[#ecb613]/40 bg-[#0d0c07] p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="min-w-0 space-y-1">
           <p className="text-xs font-mono uppercase tracking-wider text-zinc-300">
-            Total Pack 360° Cerrado · Split 80/10/10 exacto en céntimos
+            Total Pack 360° Cerrado · Desglose transparente exacto en céntimos
           </p>
           <p className="text-2xl sm:text-3xl font-black text-white">{formatCents(pack.totalCents)}</p>
           <p className="text-xs font-mono text-zinc-300 break-words">
