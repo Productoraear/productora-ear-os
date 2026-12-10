@@ -210,7 +210,7 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
     },
     {
       question: '¿Cómo contactar con Productora EAR para reservar fechas o pedir presupuesto?',
-      answer: 'A través del teléfono y WhatsApp oficial 24/7 al +34 693 693 048 o por correo electrónico en productoraear@gmail.com. Las cotizaciones se formalizan con un depósito protegido de 100 € en Stripe (Price-Lock SHA-256).'
+      answer: 'A través del teléfono y WhatsApp oficial 24/7 al +34 693 693 048 o por correo electrónico en productoraear@gmail.com. Las cotizaciones se formalizan con un depósito protegido de 100 € en Stripe (tarifa garantizada).'
     },
     {
       question: '¿Dónde contratar paellas gigantes o catering de brasas para eventos?',

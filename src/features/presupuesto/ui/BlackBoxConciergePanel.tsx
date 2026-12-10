@@ -116,13 +116,13 @@ export function BlackBoxConciergePanel({
         <div className="min-w-0 space-y-1">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/40 bg-[#ecb613]/15 px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-[#f5cc4d]">
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
-            <span>Asistente de Presupuesto Rápido · 5 Pasos → {pack.totalFieldsEvaluated} Campos</span>
+            <span>Asistente de Presupuesto Rápido · 5 Pasos · Cálculo inmediato</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white font-syne">
-            Pack 360° Cerrado (Upfront Pricing)
+            Pack 360° Cerrado
           </h2>
           <p className="text-xs sm:text-sm text-zinc-300">
-            Solo 5 datos visibles. Matching técnico determinista (Cálculo instantáneo) con Protección de presupuesto hasta fianza.
+            Solo 5 datos visibles. Cálculo instantáneo con presupuesto protegido hasta la señal de reserva.
           </p>
         </div>
         <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
@@ -251,7 +251,7 @@ export function BlackBoxConciergePanel({
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-200">
-                      1P Hub Méntrida
+                      Equipo propio EAR
                     </span>
                   )}
                 </div>
@@ -272,7 +272,7 @@ export function BlackBoxConciergePanel({
                 )}
                 {line.bookingMode === 'INSTANT_BOOK'
                   ? 'Reserva Instantánea'
-                  : `Retención ${line.slaHours}h (PENDING_ACK)`}
+                  : `Retención ${line.slaHours}h (Confirmación en < 24 h)`}
               </span>
               <span className="font-mono text-zinc-300 break-words">
                 {line.logisticsOriginLabel} · {line.logisticsStatus}
@@ -299,7 +299,7 @@ export function BlackBoxConciergePanel({
           </div>
           <a
             href={`https://wa.me/34693693048?text=${encodeURIComponent(
-              `Hola, solicito Pack 360° Caja Negra (${pack.priceLockSha256}) para ${pack.input.occasion} en ${pack.input.provinceOrLocation} (${pack.input.pax} pax).`,
+              `Hola, solicito Propuesta de evento (${pack.priceLockSha256}) para ${pack.input.occasion} en ${pack.input.provinceOrLocation} (${pack.input.pax} pax).`,
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -404,12 +404,20 @@ export function BlackBoxConciergePanel({
                   )}
                 </div>
 
-                <a
-                  href={prov.calendarHref}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2.5 text-xs font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition touch-manipulation"
-                >
-                  {prov.calendarAvailable ? 'Ver agenda y bloquear fecha' : 'Ver otras fechas disponibles'}
-                </a>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <a
+                    href={prov.calendarHref}
+                    className="flex-1 inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2.5 text-xs font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition touch-manipulation"
+                  >
+                    {prov.calendarAvailable ? 'Ver agenda y bloquear fecha' : 'Ver otras fechas disponibles'}
+                  </a>
+                  <a
+                    href={`/proveedores/${encodeURIComponent(prov.slug)}`}
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/15 hover:text-white transition touch-manipulation"
+                  >
+                    Ver ficha
+                  </a>
+                </div>
               </div>
             ))}
           </div>

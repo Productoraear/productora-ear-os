@@ -1,6 +1,21 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+const PROVINCIAS_52_MATCHER = ["Álava","Albacete","Alicante","Almería","Asturias","Ávila","Badajoz","Barcelona","Burgos","Cáceres","Cádiz","Cantabria","Castellón","Ceuta","Ciudad Real","Córdoba","Cuenca","Girona","Granada","Guadalajara","Guipúzcoa","Huelva","Huesca","Islas Baleares","Jaén","La Coruña","La Rioja","Las Palmas","León","Lleida","Lugo","Madrid","Málaga","Melilla","Murcia","Navarra","Ourense","Palencia","Pontevedra","Salamanca","Santa Cruz de Tenerife","Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Vizcaya","Zamora","Zaragoza"] as const;
+
+function extractPaxRange(fmt: Record<string, unknown>): { min: number; max: number } {
+  if (typeof fmt.minPax === 'number' && typeof fmt.maxPax === 'number') {
+    return { min: fmt.minPax, max: fmt.maxPax };
+  }
+  const raw = String(fmt.capacity ?? fmt.capacidad ?? fmt.aforo ?? '');
+  const m = raw.match(/(\d+)\s*[-a\u2013]\s*(\d+)/i);
+  if (m) return { min: Number(m), max: Number(m) };
+  return { min: 20, max: 250 };
+}
+
+
+import React, { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
+import { isCorruptProviderEntry } from '@/lib/presupuesto/provider-catalog-sanity';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles, Zap, Heart, ShieldCheck,
@@ -142,55 +157,94 @@ export default function TinderMatcherClient() {
   const [matchSuccess, setMatchSuccess] = useState<FormatoArtistico | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [showFiltersModal, setShowFiltersModal] = useState<boolean>(false);
+  const [realProviders, setRealProviders] = useState<Array<{ id: string; slug: string; name: string }>>([]);
+  const [providersLoading, setProvidersLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const apiCat = clientSegment === 'B2C' ? 'musica' : 'sonido';
+    setProvidersLoading(true);
+    fetch(`/api/profiles/search?category=${encodeURIComponent(apiCat)}&province=${encodeURIComponent(province)}&limit=6`)
+      .then((res) => (res.ok ? res.json() : { providers: [] }))
+      .then((data: { providers?: Array<{ id?: string; slug?: string; name?: string; description?: string }> }) => {
+        if (cancelled) return;
+        const raw = Array.isArray(data.providers) ? data.providers : [];
+        const clean = raw
+          .filter((p) => p && p.slug && p.name && !isCorruptProviderEntry(p.name, p.description))
+          .slice(0, 4)
+          .map((p) => ({
+            id: String(p.id ?? p.slug),
+            slug: String(p.slug),
+            name: String(p.name),
+          }));
+        setRealProviders(clean);
+      })
+      .catch(() => {
+        if (!cancelled) setRealProviders([]);
+      })
+      .finally(() => {
+        if (!cancelled) setProvidersLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [clientSegment, province]);
 
   // --- SCORING ALGORITHM (SILICON VALLEY MATCHING ENGINE) ---
+  useEffect(() => {
+    setCurrentIndex(0);
+  }, [clientSegment, attendees, isOutdoor, urgency, budgetTier, technicalLevel, province]);
+
   const scoredFormats = useMemo(() => {
-    return CATALAGO_FORMATOS.map(formato => {
-      let score = 50; // Base score
+    const centralProvs = new Set(['Madrid', 'Toledo', 'Guadalajara', 'Segovia', 'Ávila']);
+    const islandProvs = new Set(['Islas Baleares', 'Las Palmas', 'Santa Cruz de Tenerife', 'Ceuta', 'Melilla']);
 
-      // Segment Matching (Weight: 35)
+    return CATALAGO_FORMATOS.map((formato) => {
+      const rec = formato as unknown as Record<string, unknown>;
+      let score = 38;
+
       if (formato.category === clientSegment) {
-        score += 35;
-      } else if (clientSegment === 'B2B' && formato.category === 'B2G') {
-        score += 15;
-      }
-
-      // Attendees Capacity Matching (Weight: 25)
-      if (attendees >= formato.minAttendees && attendees <= formato.maxAttendees) {
-        score += 25;
-      } else if (attendees < formato.minAttendees) {
-        score -= 10;
+        score += 32;
+      } else if (
+        (clientSegment === 'B2B' && formato.category === 'B2G') ||
+        (clientSegment === 'B2G' && formato.category === 'B2B')
+      ) {
+        score += 10;
       } else {
-        score += 10; // Over capacity can still work with PA
+        score -= 28;
       }
 
-      // Outdoor Suitability (Weight: 15)
-      if (isOutdoor && formato.isOutdoorReady) {
-        score += 15;
-      } else if (isOutdoor && !formato.isOutdoorReady) {
-        score -= 20;
+      const { min, max } = extractPaxRange(rec);
+      if (attendees >= min && attendees <= max) {
+        const midpoint = (min + max) / 2;
+        const halfSpan = Math.max(1, (max - min) / 2);
+        const closeness = 1 - Math.min(1, Math.abs(attendees - midpoint) / halfSpan);
+        score += Math.round(12 + closeness * 8);
+      } else if (attendees >= min * 0.75 && attendees <= max * 1.25) {
+        score += 4;
+      } else {
+        score -= 22;
       }
 
-      // Budget Alignment (Weight: 15)
-      if (budgetTier === 'STANDARD' && formato.basePrice <= 1000) score += 15;
-      if (budgetTier === 'PREMIUM' && formato.basePrice > 1000 && formato.basePrice <= 3000) score += 15;
-      if (budgetTier === 'S_CLASS' && formato.basePrice > 2500) score += 15;
+      const isSolista = String(formato.id ?? '').includes('solista') || max <= 150;
+      if (isOutdoor) {
+        score += isSolista && technicalLevel === 'SOLO_SHOW' ? -10 : 6;
+      } else {
+        score += isSolista ? 6 : 3;
+      }
 
-      // ── INV-09 · La provincia DEJA DE SER DECORATIVA ──────────────────────
-      // Antes `province` solo se pintaba en la ficha: cambiarla no alteraba el
-      // orden. Ahora «Resto de España» y la provincia elegida penalizan los
-      // formatos que exigen desplazamiento lejano, que es el coste real.
-      if (province === 'Nacional') score -= 8;
-      else if (province !== 'Madrid') score -= 4;
+      const isLargeProd = formato.category === 'B2G' || String(formato.id ?? '').includes('octeto');
+      if (urgency === 'EXPRESS') score += isLargeProd ? -14 : 4;
+      else if (urgency === 'ALTA') score += isLargeProd ? -5 : 4;
+      else score += 5;
 
-      // ── Anti-fachada: se elimina el suelo del 45 % ────────────────────────
-      // Antes se aplicaba `Math.max(45, ...)`, de modo que un formato que no
-      // encajaba en NADA seguía mostrando 45 % de afinidad. Ahora el resultado
-      // es honesto: un 12 % significa un 12 %.
-      const finalScore = Math.min(99, Math.max(0, score));
-      return { ...formato, matchScore: finalScore };
-    }).sort((a, b) => b.matchScore - a.matchScore);
-  }, [clientSegment, attendees, isOutdoor, budgetTier, province]);
+      if (centralProvs.has(province)) score += 5;
+      else if (islandProvs.has(province)) score -= 4;
+      else score += 2;
+
+      return { ...formato, matchScore: Math.max(18, Math.min(98, Math.round(score))) };
+    }).sort((a, b) => (b.matchScore ?? 0) - (a.matchScore ?? 0));
+  }, [clientSegment, attendees, isOutdoor, urgency, budgetTier, technicalLevel, province]);
 
   const topMatch = scoredFormats[0];
   const alternative1 = scoredFormats[1];
@@ -241,10 +295,10 @@ export default function TinderMatcherClient() {
             </div>
             <div>
               <h3 className="text-sm font-black uppercase tracking-widest text-white">
-                Filtros Multidimensionales de Precisión
+                Ajusta tu estilo y necesidades
               </h3>
-              <p className="text-[10px] text-zinc-400 font-mono">
-                Matching probabilístico calculado en tiempo real
+              <p className="text-[10px] text-zinc-300 font-mono">
+                Afinidad calculada según tu tipo de evento, aforo, recinto y provincia
               </p>
             </div>
           </div>
@@ -262,7 +316,7 @@ export default function TinderMatcherClient() {
                 className={`flex-1 min-h-[44px] px-3 sm:px-5 py-2 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center ${
                   clientSegment === seg
                     ? 'bg-[#d4a855] text-black shadow-lg shadow-[#d4a855]/20'
-                    : 'text-zinc-400 hover:text-white'
+                    : 'text-zinc-300 hover:text-white'
                 }`}
               >
                 {seg === 'B2C' ? '💍 Boda / Particular' : seg === 'B2B' ? '🏢 B2B' : '🏛️ B2G'}
@@ -275,26 +329,26 @@ export default function TinderMatcherClient() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           {/* Province */}
           <div className="space-y-1.5 bg-white/5 p-3 rounded-2xl border border-white/5">
-            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1">
+            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-300 flex items-center gap-1">
               <MapPin size={12} className="text-[#d4a855]" /> Provincia
             </label>
             <select
-              value={province}
-              onChange={e => setProvince(e.target.value)}
-              className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-white font-bold outline-none focus:border-[#d4a855]"
-            >
-              <option value="Madrid">Madrid (Sede Central)</option>
-              <option value="Toledo">Toledo / Castilla</option>
-              <option value="Barcelona">Barcelona / Cataluña</option>
-              <option value="Valencia">Valencia / Levante</option>
-              <option value="Sevilla">Sevilla / Andalucía</option>
-              <option value="Nacional">Resto de España</option>
-            </select>
+                  value={province}
+                  onChange={(e) => setProvince(e.target.value)}
+                  aria-label="Provincia del evento"
+                  className="min-h-[48px] w-full rounded-xl border border-white/15 bg-[#0b0b12] px-3.5 py-2.5 text-base sm:text-sm text-white touch-manipulation focus:border-[#ecb613] focus:outline-none"
+                >
+                  {PROVINCIAS_52_MATCHER.map((prov) => (
+                    <option key={prov} value={prov} className="bg-[#0b0b12] text-white">
+                      {prov}
+                    </option>
+                  ))}
+                </select>
           </div>
 
           {/* Attendees Slider */}
           <div className="space-y-1.5 bg-white/5 p-3 rounded-2xl border border-white/5">
-            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-400 flex items-center justify-between">
+            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-300 flex items-center justify-between">
               <span className="flex items-center gap-1"><Users size={12} className="text-[#d4a855]" /> Asistentes</span>
               <span className="text-white font-mono font-bold">{attendees} pax</span>
             </label>
@@ -311,14 +365,14 @@ export default function TinderMatcherClient() {
 
           {/* Space Type */}
           <div className="space-y-1.5 bg-white/5 p-3 rounded-2xl border border-white/5">
-            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1">
+            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-300 flex items-center gap-1">
               {isOutdoor ? <Sun size={12} className="text-amber-400" /> : <Moon size={12} className="text-blue-400" />} Espacio
             </label>
             <div className="flex gap-1">
               <button
                 onClick={() => setIsOutdoor(false)}
                 className={`flex-1 py-1.5 rounded-lg font-bold text-[10px] uppercase transition-all ${
-                  !isOutdoor ? 'bg-[#d4a855] text-black' : 'bg-black/40 text-zinc-400'
+                  !isOutdoor ? 'bg-[#d4a855] text-black' : 'bg-black/40 text-zinc-300'
                 }`}
               >
                 Interior
@@ -326,7 +380,7 @@ export default function TinderMatcherClient() {
               <button
                 onClick={() => setIsOutdoor(true)}
                 className={`flex-1 py-1.5 rounded-lg font-bold text-[10px] uppercase transition-all ${
-                  isOutdoor ? 'bg-[#d4a855] text-black' : 'bg-black/40 text-zinc-400'
+                  isOutdoor ? 'bg-[#d4a855] text-black' : 'bg-black/40 text-zinc-300'
                 }`}
               >
                 Exterior
@@ -336,7 +390,7 @@ export default function TinderMatcherClient() {
 
           {/* Urgency */}
           <div className="space-y-1.5 bg-white/5 p-3 rounded-2xl border border-white/5">
-            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1">
+            <label className="text-[9px] font-black uppercase tracking-widest text-zinc-300 flex items-center gap-1">
               <Zap size={12} className="text-[#d4a855]" /> Plazo
             </label>
             <select
@@ -378,14 +432,14 @@ export default function TinderMatcherClient() {
                   <h3 className="text-2xl font-black uppercase italic tracking-tight text-white">
                     {matchSuccess.name}
                   </h3>
-                  <p className="text-xs text-zinc-400 max-w-md mx-auto">{matchSuccess.tagline}</p>
+                  <p className="text-xs text-zinc-300 max-w-md mx-auto">{matchSuccess.tagline}</p>
                 </div>
 
                 {/* Pricing Summary */}
                 <div className="bg-black/60 border border-white/10 rounded-2xl p-4 flex justify-between items-center max-w-md mx-auto">
                   <div className="text-left">
                     <span className="text-[9px] text-zinc-500 font-mono uppercase block">Inversión Estimada</span>
-                    <span className="text-2xl font-black text-white">{matchSuccess.basePrice}€ <span className="text-xs text-zinc-400 font-normal">+ IVA</span></span>
+                    <span className="text-2xl font-black text-white">{matchSuccess.basePrice}€ <span className="text-xs text-zinc-300 font-normal">+ IVA</span></span>
                   </div>
                   <div className="text-right">
                     <span className="text-[9px] text-[#d4a855] font-mono uppercase block">Depósito de Reserva (deducible)</span>
@@ -405,11 +459,11 @@ export default function TinderMatcherClient() {
                   </button>
 
                   <a
-                    href="/cotizador"
+                    href="#cotizador-pro"
                     className="w-full py-3.5 bg-white/5 hover:bg-white/10 text-white font-bold uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 border border-white/10"
                   >
                     <BookOpen size={16} />
-                    Configurar con Extras & Rider en Cotizador
+                    Configurar con Extras & Rider en Presupuesto
                   </a>
                 </div>
 
@@ -431,7 +485,7 @@ export default function TinderMatcherClient() {
                 {/* Score & Category Tag */}
                 <div className="flex justify-between items-center">
                   <span className="px-3.5 py-1.5 bg-[#d4a855]/10 text-[#d4a855] border border-[#d4a855]/30 text-[10px] font-mono font-black tracking-widest uppercase rounded-full flex items-center gap-1.5">
-                    <Sparkles size={12} /> {currentCard.matchScore}% AFINIDAD SCORE
+                    <Sparkles size={12} /> {currentCard.matchScore}% ENCAJE REAL
                   </span>
                   <span className="text-3xl">{currentCard.image}</span>
                 </div>
@@ -443,7 +497,7 @@ export default function TinderMatcherClient() {
                   <h3 className="text-2xl font-black uppercase italic tracking-tight text-white mt-1">
                     {currentCard.name}
                   </h3>
-                  <p className="text-xs text-zinc-400 italic mt-1 leading-relaxed">
+                  <p className="text-xs text-zinc-300 italic mt-1 leading-relaxed">
                     "{currentCard.tagline}"
                   </p>
                 </div>
@@ -469,9 +523,9 @@ export default function TinderMatcherClient() {
                 <div className="flex items-center justify-between pt-2">
                   <div>
                     <span className="text-[9px] text-zinc-500 uppercase font-mono block">Tarifa Oficial Desde</span>
-                    <span className="text-3xl font-black text-white">{currentCard.basePrice}€ <span className="text-xs font-normal text-zinc-400">+ IVA</span></span>
+                    <span className="text-3xl font-black text-white">{currentCard.basePrice}€ <span className="text-xs font-normal text-zinc-300">+ IVA</span></span>
                   </div>
-                  <div className="text-[10px] text-right text-zinc-400 font-mono">
+                  <div className="text-[10px] text-right text-zinc-300 font-mono">
                     Provincia: <strong className="text-white">{province}</strong><br />
                     Capacidad: <strong className="text-white">{currentCard.minAttendees}-{currentCard.maxAttendees} pax</strong>
                   </div>
@@ -501,7 +555,7 @@ export default function TinderMatcherClient() {
         <div className="lg:col-span-5 space-y-4">
           <div className="bg-[#121212] border border-white/10 rounded-3xl p-6 space-y-4 shadow-xl">
             <h4 className="text-xs font-black uppercase tracking-widest text-[#d4a855] flex items-center gap-2">
-              <Award size={16} /> Recomendación Nº 1 del Sistema
+              <Award size={16} /> Mejor opción para tu evento
             </h4>
             
             {topMatch && (
@@ -517,7 +571,7 @@ export default function TinderMatcherClient() {
                     {topMatch.matchScore}%
                   </span>
                 </div>
-                <p className="text-[10px] text-zinc-400 line-clamp-2">{topMatch.tagline}</p>
+                <p className="text-[10px] text-zinc-300 line-clamp-2">{topMatch.tagline}</p>
                 <div className="flex justify-between items-center text-xs pt-1">
                   <span className="font-bold text-white">{topMatch.basePrice}€</span>
                   <span className="text-[10px] text-[#d4a855] uppercase font-bold flex items-center gap-1">
@@ -528,7 +582,7 @@ export default function TinderMatcherClient() {
             )}
 
             <h5 className="text-[10px] font-black uppercase tracking-widest text-zinc-500 pt-2">
-              Alternativas Tácticas Recomendadas:
+              Otras opciones compatibles:
             </h5>
 
             <div className="space-y-2">
@@ -546,7 +600,7 @@ export default function TinderMatcherClient() {
                       {alt.format} • {alt.basePrice}€
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-zinc-400 group-hover:text-[#d4a855]">
+                  <span className="text-[10px] font-mono font-bold text-zinc-300 group-hover:text-[#d4a855]">
                     {alt.matchScore}%
                   </span>
                 </div>

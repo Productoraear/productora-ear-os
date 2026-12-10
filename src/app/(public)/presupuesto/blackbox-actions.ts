@@ -39,7 +39,6 @@ export async function computeBlackBoxPackAction(
   return matchBlackBoxPack(input);
 }
 
-
 function isValidMediaUrl(url: unknown): url is string {
   if (typeof url !== 'string') return false;
   const t = url.trim();
@@ -84,6 +83,46 @@ function asNum(v: unknown): number | null {
   return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null;
 }
 
+function isCorruptCatalogEntry(name: string, desc: string): boolean {
+  const txt = `${name} ${desc}`.toLowerCase();
+  return /100 canciones|agencias? de viajes|fot[oó]grafos?|detalles de boda|reportaje de boda|gu[ií]a de/.test(txt);
+}
+
+function occasionAffinityAdjust(
+  occasion: string,
+  category: string,
+  name: string,
+): { delta: number; reason?: string; warning?: string } {
+  const occ = (occasion || '').toLowerCase();
+  const cat = (category || '').toLowerCase();
+  const nm = (name || '').toLowerCase();
+
+  if (occ.includes('b2b') || occ.includes('empresa') || occ.includes('corporativ')) {
+    if (cat.includes('sonido') || cat.includes('music') || cat.includes('artista') || nm.includes('edwin')) {
+      return { delta: 12, reason: 'Formato idóneo para evento de empresa' };
+    }
+    if (cat.includes('finca') && /boda|nupcial/.test(nm)) {
+      return { delta: -12, warning: 'Espacio orientado principalmente a bodas' };
+    }
+    return { delta: 4, reason: 'Apto para evento corporativo' };
+  }
+
+  if (occ.includes('b2g') || occ.includes('ayuntamiento') || occ.includes('institucional') || occ.includes('fiesta')) {
+    if (cat.includes('sonido') || cat.includes('music') || cat.includes('artista')) {
+      return { delta: 15, reason: 'Cobertura técnica y artística para acto público' };
+    }
+    if (cat.includes('finca')) {
+      return { delta: -15, warning: 'Recinto privado menos habitual en actos públicos' };
+    }
+    return { delta: 2 };
+  }
+
+  if (cat.includes('finca') || cat.includes('catering') || cat.includes('music') || nm.includes('edwin')) {
+    return { delta: 8, reason: 'Alta afinidad con celebración privada / boda' };
+  }
+  return { delta: 3 };
+}
+
 function categorySharePct(cat: string): number {
   const c = cat.toLowerCase();
   if (c.includes('finca') || c.includes('catering')) return 0.5;
@@ -98,20 +137,34 @@ export async function matchProvidersForPackAction(
     ? input.date.slice(0, 10)
     : new Date().toISOString().slice(0, 10);
 
-  const search = await searchProvidersServer({
-    province: input.provinceOrLocation || null,
-    page: 1,
-    limit: 36,
-  });
+  const [fincasRes, cateringRes, musicaRes, sonidoRes] = await Promise.all([
+    searchProvidersServer({ province: input.provinceOrLocation || null, category: 'fincas', page: 1, limit: 6 }),
+    searchProvidersServer({ province: input.provinceOrLocation || null, category: 'catering', page: 1, limit: 6 }),
+    searchProvidersServer({ province: input.provinceOrLocation || null, category: 'musica', page: 1, limit: 6 }),
+    searchProvidersServer({ province: input.provinceOrLocation || null, category: 'sonido', page: 1, limit: 6 }),
+  ]);
 
-  const rawList = Array.isArray(search.providers) ? search.providers : [];
+  const seen = new Set<string>();
+  const combined: unknown[] = [];
+  for (const res of [musicaRes, fincasRes, cateringRes, sonidoRes]) {
+    const list = Array.isArray(res.providers) ? res.providers : [];
+    for (const p of list) {
+      const rec = p as unknown as Record<string, unknown>;
+      const slug = asStr(rec.slug) || asStr(rec.id);
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      combined.push(p);
+    }
+  }
+
   const evaluated: BlackBoxMatchedProvider[] = [];
 
-  for (const item of rawList.slice(0, 18)) {
+  for (const item of combined.slice(0, 20)) {
     const rec = item as unknown as Record<string, unknown>;
     const id = asStr(rec.id) || asStr(rec.slug);
     const slug = asStr(rec.slug) || id;
     const name = asStr(rec.name) || 'Proveedor verificado';
+    const desc = asStr(rec.description) || asStr(rec.summary);
     const category = asStr(rec.category) || 'servicios';
     const province = asStr(rec.province) || input.provinceOrLocation;
     const basePrice = asNum(rec.basePrice);
@@ -121,7 +174,7 @@ export async function matchProvidersForPackAction(
     const verified = rec.verified === true || rec.isPreferred === true;
     const image = extractRealProviderImage(rec);
 
-    if (!slug) continue;
+    if (!slug || isCorruptCatalogEntry(name, desc)) continue;
 
     let score = 0;
     const reasons: string[] = [];
@@ -145,7 +198,18 @@ export async function matchProvidersForPackAction(
       score += 10;
     }
 
-    const targetCatBudget = Math.max(350, input.targetBudgetEur * categorySharePct(category));
+    const occLow = String(input.occasion ?? '').toLowerCase();
+    const isCorpOrPub =
+      occLow.includes('b2b') ||
+      occLow.includes('empresa') ||
+      occLow.includes('corporativ') ||
+      occLow.includes('b2g') ||
+      occLow.includes('ayuntamiento');
+    const shareFactor =
+      isCorpOrPub && (category.toLowerCase().includes('sonido') || category.toLowerCase().includes('music'))
+        ? 0.25
+        : categorySharePct(category);
+    const targetCatBudget = Math.max(350, input.targetBudgetEur * shareFactor);
     if (basePrice !== null) {
       if (basePrice <= targetCatBudget) {
         score += 25;
@@ -161,6 +225,11 @@ export async function matchProvidersForPackAction(
       score += 12;
       warnings.push('Tarifa bajo presupuesto personalizado');
     }
+
+    const occAdj = occasionAffinityAdjust(String(input.occasion ?? ''), category, name);
+    score += occAdj.delta;
+    if (occAdj.reason) reasons.push(occAdj.reason);
+    if (occAdj.warning) warnings.push(occAdj.warning);
 
     if (verified) {
       score += 8;
@@ -202,9 +271,7 @@ export async function matchProvidersForPackAction(
         warnings.push(`Agenda ocupada el ${dateIso}`);
       } else {
         calendarAvailable = true;
-        calendarLabel = isEdwin
-          ? 'Agenda en vivo libre (Paciente Cero)'
-          : 'Agenda en vivo libre';
+        calendarLabel = isEdwin ? 'Agenda en vivo libre (Paciente Cero)' : 'Agenda en vivo libre';
         score += 10;
         reasons.push(`Disponible el ${dateIso}`);
       }
@@ -230,16 +297,16 @@ export async function matchProvidersForPackAction(
       priceLabel: basePrice !== null ? `Desde ${basePrice.toLocaleString('es-ES')} €` : 'Bajo consulta',
       reasons: reasons.slice(0, 3),
       warnings: warnings.slice(0, 2),
-      calendarHref: buildEntityCalendarHref(kind, entitySlug, {
-        date: dateIso,
-        intent: 'bloquear',
-      }),
+      calendarHref: buildEntityCalendarHref(kind, entitySlug, { date: dateIso, intent: 'bloquear' }),
       image,
     });
   }
 
   return evaluated
     .sort((a, b) => {
+      const aEdwin = a.slug === 'edwin-agudelo' ? 1 : 0;
+      const bEdwin = b.slug === 'edwin-agudelo' ? 1 : 0;
+      if (aEdwin !== bEdwin) return bEdwin - aEdwin;
       if (a.calendarAvailable !== b.calendarAvailable) return a.calendarAvailable ? -1 : 1;
       if (b.affinityScore !== a.affinityScore) return b.affinityScore - a.affinityScore;
       return a.name.localeCompare(b.name, 'es');

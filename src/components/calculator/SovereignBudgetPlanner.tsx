@@ -56,6 +56,8 @@ import Link from 'next/link';
 
 import { CANONICAL_QUOTE_PATH, type FormSnapshot, type FormSnapshotItem } from '@/lib/budget/form-bridge';
 import { useMcpConciergeBridge } from '@/hooks/useMcpConciergeBridge';
+import { ALL_SPANISH_PROVINCES } from '@/lib/constants/spain-regions-and-categories';
+import { isCorruptProviderEntry } from '@/lib/presupuesto/provider-catalog-sanity';
 
 // ── DEFINICIÓN DE TIPOS S-CLASS ──
 export interface BudgetCategory {
@@ -546,7 +548,8 @@ export default function SovereignBudgetPlanner() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!isCancelled) {
-          const list: LiveProviderItem[] = data.providers || data.items || [];
+          const rawList: LiveProviderItem[] = data.providers || data.items || [];
+          const list = rawList.filter((p) => !isCorruptProviderEntry(p.name, p.description));
           setRadarProviders(list);
           setRadarTotal(data.total || list.length);
         }
@@ -1024,7 +1027,7 @@ export default function SovereignBudgetPlanner() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono font-black uppercase tracking-[0.2em]">
                 <ShieldCheck size={13} className="text-[#ecb613]" />
-                <span>TERMINAL SOBERANO MULTI-GREMIO // S-CLASS OMEGA</span>
+                <span>CONFIGURADOR PARTIDA A PARTIDA</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-syne uppercase tracking-tight text-white leading-none">
                 Planificador Maestro <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">de Alta Producción</span>
@@ -1127,7 +1130,7 @@ export default function SovereignBudgetPlanner() {
                 aria-label="Provincia del evento"
                 className="w-full bg-transparent text-lg sm:text-xl font-black font-mono text-white outline-none cursor-pointer"
               >
-                {['Madrid', 'Toledo', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Alicante', 'Cádiz', 'Segovia', 'Ávila', 'Guadalajara', 'Zaragoza', 'A Coruña', 'Baleares', 'Granada', 'Murcia', 'Valladolid'].map((p) => (
+                {ALL_SPANISH_PROVINCES.map((p) => (
                   <option key={p} value={p} className="bg-[#0e0e17] text-white">{p}</option>
                 ))}
               </select>
@@ -1734,11 +1737,12 @@ export default function SovereignBudgetPlanner() {
                         </a>
 
                         <Link
-                          href={`/proveedores?categoria=${activeRadarTrade}&provincia=${encodeURIComponent(province)}`}
-                          aria-label="Explorar más proveedores de este gremio en el catálogo"
-                          className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white transition flex items-center justify-center"
-                          title="Explorar más de este gremio"
+                          href={p.slug ? `/proveedores/${encodeURIComponent(p.slug)}` : `/proveedores?categoria=${activeRadarTrade}&provincia=${encodeURIComponent(province)}`}
+                          aria-label={`Ver ficha de ${p.name}`}
+                          className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-200 hover:text-white transition flex items-center justify-center gap-1"
+                          title={`Ver ficha de ${p.name}`}
                         >
+                          <span>Ficha</span>
                           <ExternalLink size={12} aria-hidden="true" />
                         </Link>
                       </div>
@@ -1766,14 +1770,14 @@ export default function SovereignBudgetPlanner() {
               Los 100,00 € no son un pago: se descuentan íntegros del importe final y bloquean la fecha en calendario con recibo verificable (Stripe Price-Lock). El resto se liquida el día del evento con cada proveedor.
             </p>
             <p className="text-[11px] font-mono text-zinc-400 leading-relaxed">
-              Sin coste previo: el presupuesto viaja firmado con huella SHA-256 de estas cifras, y la consulta por WhatsApp no se cobra.
+              Sin coste previo: el presupuesto viaja con garantía verificable de estas cifras, y la consulta por WhatsApp no se cobra.
             </p>
           </div>
 
           <div className="text-right font-mono space-y-1">
             <span className="text-xs text-zinc-400 uppercase tracking-wider block">Fianza de Bloqueo Oficial</span>
             <span className="text-4xl sm:text-5xl font-black text-[#ecb613]">100,00 €</span>
-            <span className="text-[10px] text-zinc-500 block">Stripe Price-Lock SHA-256</span>
+            <span className="text-[10px] text-zinc-500 block">Tarifa garantizada deducible</span>
           </div>
         </div>
 

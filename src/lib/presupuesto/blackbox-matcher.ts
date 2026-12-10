@@ -120,12 +120,29 @@ const MASKED_TITLE_BY_CATEGORY: Readonly<Record<'finca' | 'catering' | 'musica' 
   finca: 'Espacio / Finca Homologada',
   catering: 'Catering Gastronómico Auditado',
   musica: 'Ensamble Musical S-Class',
-  sonido: 'Producción Acústica EAR 1P (Hub Méntrida)',
+  sonido: 'Producción Acústica Propia EAR',
 };
+
+function getOccasionWeights(
+  occasion: BlackBoxInput['occasion'],
+): Readonly<Record<'finca' | 'catering' | 'musica' | 'sonido', number>> {
+  switch (occasion) {
+    case 'corporativo':
+      return { finca: 0.22, catering: 0.34, musica: 0.22, sonido: 0.22 };
+    case 'ayuntamiento_b2g':
+      return { finca: 0.1, catering: 0.15, musica: 0.38, sonido: 0.37 };
+    case 'familia':
+    case 'fiesta_privada':
+      return { finca: 0.24, catering: 0.4, musica: 0.22, sonido: 0.14 };
+    case 'boda':
+    default:
+      return { finca: 0.3, catering: 0.48, musica: 0.12, sonido: 0.1 };
+  }
+}
 
 export function matchBlackBoxPack(rawInput: BlackBoxInput): BlackBoxPackResult {
   const input = BlackBoxInputSchema.parse(rawInput);
-  const catalog = loadCuratedCatalog();
+  const catalog = loadCuratedCatalog().filter((r) => !/100 canciones|agencias? de viajes|fot[oó]grafos?|detalles de boda|gu[ií]a de/i.test(r.name));
   const targetTotalCents = Math.round(input.targetBudgetEur * 100);
   const locationFold = normalizeFold(input.provinceOrLocation);
   const requiredWatts = input.pax * WATTS_PER_PAX;
@@ -133,12 +150,7 @@ export function matchBlackBoxPack(rawInput: BlackBoxInput): BlackBoxPackResult {
 
   const isHighSeason = /^\d{4}-(05|06|07|09|10)-/.test(input.date);
 
-  const weights: Readonly<Record<'finca' | 'catering' | 'musica' | 'sonido', number>> = {
-    finca: 0.3,
-    catering: 0.48,
-    musica: 0.12,
-    sonido: 0.1,
-  };
+  const weights = getOccasionWeights(input.occasion);
 
   const lines: BlackBoxPackLine[] = [];
   let totalFieldsEvaluated = 0;
@@ -189,7 +201,7 @@ export function matchBlackBoxPack(rawInput: BlackBoxInput): BlackBoxPackResult {
         logisticsCents,
         lineTotalCents,
         logisticsStatus: snapshot.uber.logisticsStatus,
-        logisticsOriginLabel: snapshot.uber.logisticsOriginLabel,
+        logisticsOriginLabel: 'Equipo propio EAR',
         evaluatedFieldsCount: publicFieldsCount,
         attributesSummary: [
           `${requiredWatts} W (${WATTS_PER_PAX} W/pax)`,
