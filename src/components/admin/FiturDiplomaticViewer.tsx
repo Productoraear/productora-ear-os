@@ -26,6 +26,7 @@ import {
   Clock
 } from 'lucide-react';
 import rawDispatches from '@/data/b2g/diplomatic_dispatches_fitur26.json';
+import { AJUSTE_PREVENTIVO_B2G_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface NavigableUrls {
   ifema_exhibitor_url?: string;
@@ -204,7 +205,7 @@ export function FiturDiplomaticViewer() {
               )}
               {closedCount > 0 && (
                 <span className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-full text-xs font-mono font-bold">
-                  🏆 {closedCount} Adjudicados ({(closedCount * 14250).toLocaleString('es-ES')} €)
+                  🏆 {closedCount} Adjudicados ({(closedCount * AJUSTE_PREVENTIVO_B2G_EUR).toLocaleString('es-ES')} €)
                 </span>
               )}
             </div>

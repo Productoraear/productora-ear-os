@@ -36,6 +36,7 @@ import {
   SPLIT_SOBERANO,
   SUPLEMENTO_HOTEL_EUR,
   TARIFA_BASE_SOLISTA_EUR,
+  TARIFA_ESTANDAR_SOLISTA_EUR,
   WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
 import {
@@ -390,7 +391,7 @@ export function simulateUniversalProviderQuote(
       subtotalServiceEur = Math.round(unitBasePriceEur * guestsPax);
     } else if (hasVerifiedBasePrice && provider.basePriceEur !== null && provider.basePriceEur !== undefined) {
       // Si el basePrice es <= 300 suele ser precio por cubierto; si es > 300 es alquiler de espacio o paquete base
-      if (provider.basePriceEur <= 350) {
+      if (provider.basePriceEur <= TARIFA_BASE_SOLISTA_EUR) {
         unitBasePriceEur = provider.basePriceEur;
         unitLabel = 'Cubierto base ficha (€/comensal)';
         subtotalServiceEur = Math.round(unitBasePriceEur * guestsPax);
@@ -414,7 +415,7 @@ export function simulateUniversalProviderQuote(
       unitBasePriceEur = TARIFA_BASE_SOLISTA_EUR;
       unitLabel = 'Tarifa Base Solista SSOT (350 €)';
     } else {
-      unitBasePriceEur = 550;
+      unitBasePriceEur = TARIFA_ESTANDAR_SOLISTA_EUR;
       unitLabel = 'Partida base estimada de producción musical';
     }
     const extraHours = Math.max(0, durationHours - 2);

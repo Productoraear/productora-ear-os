@@ -35,6 +35,8 @@ import {
 import { PROVINCIAS } from '@/lib/constants/seo-data';
 import { GEO_DATABASE } from '@/lib/seo/semantic-engine';
 import { InventoryEngine } from '@/lib/constants/inventory-catalog';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
 
 export interface OrganizerProfile {
   type: 'WEDDING_PLANNER' | 'EMPRESA_B2B' | 'AYUNTAMIENTO_B2G' | 'PARTICULAR_VIP';
@@ -175,7 +177,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
             pax,
             m2,
             totalBudget: soundBudget + lightingBudget + musicBudget + avBudget,
-            deposit: 0.50
+            deposit: DEPOSITO_STRIPE_EUR
           }
         })
       });
@@ -690,7 +692,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
               <div>
                 <h4 className="text-xl font-black text-white uppercase">Bloqueo de Roster & Tarifa 72h</h4>
                 <p className="text-xs text-slate-400 max-w-xl mt-1">
-                  Congela este equipo de proveedores y equipamiento para la fecha seleccionada ({eventDate}) mediante un depósito de garantía de 0.50 € con firma SHA-256.
+                  Congela este equipo de proveedores y equipamiento para la fecha seleccionada ({eventDate}) mediante un depósito de garantía de {formatEurCopy(DEPOSITO_STRIPE_EUR)} con firma SHA-256.
                 </p>
               </div>
 

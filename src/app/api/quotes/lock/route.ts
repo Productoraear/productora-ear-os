@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { prisma } from '@/lib/prisma';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,7 +67,7 @@ export async function POST(req: Request) {
       lockTimestamp,
       expiresAt: expiresAtDate.toISOString(),
       expiresAtMs,
-      depositRequired: 100, // 100€ Pay-to-Lock
+      depositRequired: DEPOSITO_STRIPE_EUR, // Price-Lock
       ledgerId: ledgerEntry?.id || null,
     }, { status: 200 });
 

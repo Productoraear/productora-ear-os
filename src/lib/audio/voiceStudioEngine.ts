@@ -1,3 +1,5 @@
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 /**
  * Productora EAR OS :: Voice Studio AI Engine
  * Integración con VoiceStudio (https://voicestudio.sh / github.com/debpalash/VoiceStudio)
@@ -273,13 +275,13 @@ export async function personalizeSongWithVoice(
     lyrics: `[INTRO INSTRUMENTAL BOSE S1 PRO]\n(Voz Lírica Edwin Agudelo):\n"${processedVerse}"\n\n[ESTRIBILLO DE GALA PERSONALIZADO]\n"Porque el amor verdadero no se apaga,\nbrillará para ${req.honorees} en esta noche sagrada..."`,
     acousticSpecs: {
       splLimitDb: req.occasion === 'vimume_terapia' ? 74 : 92,
-      wattsPerPax: 12,
+      wattsPerPax: WATTS_PER_PAX,
       soundSystem: 'Bose F1 Model 812 + Subwoofer 1.000W / S1 Pro Wireless',
       micProfile: 'Shure Beta 87A Supercardioide (Vocal Lírica Calibrada)'
     },
     governance: {
       baseRateEur: 350.00,
-      depositPriceLockEur: 100.00,
+      depositPriceLockEur: DEPOSITO_STRIPE_EUR,
       split: '80% Artista (280€) / 10% EAR OS (35€) / 10% VIMUME (35€)'
     },
     timestamp: new Date().toISOString()

@@ -18,6 +18,14 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { TWELVE_CANONICAL_HUBS } from '@/lib/config/twelve-canonical-hubs';
+import {
+  AJUSTE_PREVENTIVO_B2G_EUR,
+  DEPOSITO_STRIPE_EUR,
+  LOGISTICA_EUR_PER_KM,
+  SUPLEMENTO_HOTEL_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
 
 export type IntentVertical = 'ARTISTAS' | 'FINCAS' | 'PROVEEDORES' | 'B2G';
 
@@ -40,13 +48,15 @@ export interface SovereignIntentHubViewProps {
 const OFFICIAL_WHATSAPP = 'https://wa.me/34693693048';
 const OFFICIAL_PHONE_DISPLAY = '+34 693 693 048';
 
-// SSOT Inmutable (AGENTS.md §4) — Aplica EXCLUSIVAMENTE a Edwin Agudelo / Productora EAR (Hub Méntrida)
-const SOLOIST_BASE_CENTS = 35000; // 350,00 €
+// SSOT Inmutable (AGENTS.md §4) — Aplica EXCLUSIVAMENTE a Edwin Agudelo / Productora EAR (Hub Méntrida).
+// T3 · F-10: en CÉNTIMOS ENTEROS, derivados de la Zona Cero (cero literales mágicos).
+const eurToCents = (eur: number): number => Math.round(eur * 100);
+const SOLOIST_BASE_CENTS = eurToCents(TARIFA_BASE_SOLISTA_EUR);
 const EDWIN_FREE_KM = 50;
-const EDWIN_KM_RATE_CENTS = 150; // 0,50 €/km
-const HOTEL_SUPPLEMENT_CENTS = 12000; // 120,00 €
-const DEPOSIT_CENTS = 10000; // 100,00 €
-const B2G_MAX_CENTS = 1425000; // 14.250,00 €
+const EDWIN_KM_RATE_CENTS = eurToCents(LOGISTICA_EUR_PER_KM);
+const HOTEL_SUPPLEMENT_CENTS = eurToCents(SUPLEMENTO_HOTEL_EUR);
+const DEPOSIT_CENTS = eurToCents(DEPOSITO_STRIPE_EUR);
+const B2G_MAX_CENTS = eurToCents(AJUSTE_PREVENTIVO_B2G_EUR);
 
 function detectVertical(serviceId?: string, category?: string, title?: string): IntentVertical {
   const combined = `${serviceId || ''} ${category || ''} ${title || ''}`.toLowerCase();
@@ -218,7 +228,7 @@ export function SovereignIntentHubView({
               <span>Cobertura Verificada · {location}{province && province !== location ? ` (${province})` : ''}</span>
             </div>
             <div className="font-mono text-xs text-white/60">
-              Match Bilateral de Expectativas · Fianza Deducible 100,00 € · Centralita {OFFICIAL_PHONE_DISPLAY}
+              Match Bilateral de Expectativas · Fianza Deducible {formatEurCopy(DEPOSITO_STRIPE_EUR)} · Centralita {OFFICIAL_PHONE_DISPLAY}
             </div>
           </div>
 

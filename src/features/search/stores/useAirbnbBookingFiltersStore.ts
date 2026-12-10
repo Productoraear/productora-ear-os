@@ -1,11 +1,17 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { 
+import {
   getDistanceKmFromMentrida, 
   calculateLogisticsFee, 
   calculateAcousticRequirements,
   LogisticsCostBreakdown 
 } from '../utils/mentridaDistanceEngine';
+import {
+  AJUSTE_PREVENTIVO_B2G_EUR,
+  LIMITE_B2G_LCSP_EUR,
+  LIMITE_SPL_DB,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
 
 export type EventType = 'BODA' | 'CORPORATIVO' | 'B2G' | 'PRIVADO' | 'CONCIERTO';
 
@@ -53,7 +59,8 @@ const DEFAULT_STATE = {
   endHour: 3,
   eventType: 'BODA' as EventType,
   selectedCategories: [],
-  priceRange: [350, 15000] as [number, number],
+  // T3 · F-11: suelo y techo del rango se LEEN de la Zona Cero.
+  priceRange: [TARIFA_BASE_SOLISTA_EUR, LIMITE_B2G_LCSP_EUR] as [number, number],
   sClassOnly: false,
   b2gMode: false,
   maxSplDb: null
@@ -79,8 +86,9 @@ export const useAirbnbBookingFiltersStore = create<AirbnbBookingFiltersState>()(
         set({ 
           eventType, 
           b2gMode: isB2G,
-          maxSplDb: isB2G ? 75 : null,
-          priceRange: isB2G ? [1000, 14250] : get().priceRange
+          // T3 · F-11: límite acústico y techo preventivo desde la Zona Cero.
+          maxSplDb: isB2G ? LIMITE_SPL_DB : null,
+          priceRange: isB2G ? [TARIFA_BASE_SOLISTA_EUR, AJUSTE_PREVENTIVO_B2G_EUR] : get().priceRange
         });
       },
 
@@ -100,7 +108,7 @@ export const useAirbnbBookingFiltersStore = create<AirbnbBookingFiltersState>()(
       setB2gMode: (b2gMode: boolean) => {
         set({ 
           b2gMode, 
-          maxSplDb: b2gMode ? 75 : null,
+          maxSplDb: b2gMode ? LIMITE_SPL_DB : null,
           eventType: b2gMode ? 'B2G' : get().eventType
         });
       },

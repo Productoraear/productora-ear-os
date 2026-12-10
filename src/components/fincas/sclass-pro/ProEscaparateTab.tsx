@@ -33,6 +33,7 @@ import {
   CertifiedSClassProfileData,
 } from "../../help/ProfileInteractiveHelpModal";
 import { PRODUCTORA_EAR_E78903_PROFILE } from "@/data/artists/productora-ear-e78903-full";
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface SectionStatus {
   id: string;
@@ -59,7 +60,7 @@ export function ProEscaparateTab() {
     city: "Méntrida",
     province: "Toledo (Cobertura Madrid & Castilla-La Mancha)",
     basePrice: 350.0,
-    depositPrice: 100.0,
+    depositPrice: DEPOSITO_STRIPE_EUR,
     kmRate: 1.5,
     hotelSurcharge: 120.0,
     acousticPower: 12, // W/pax

@@ -2080,7 +2080,8 @@ export async function runVimumeRscDiagnostics(): Promise<VimumeRscDiagnosticRepo
       dir3Code: 'L01180734'
     });
     const fueraTecho = evaluateLicitacionB2G({
-      importe: SAFE_LCSP_CEILING_EUR + 550,
+      // Un euro por encima del techo: el guard debe rechazar (MONEY-4).
+      importe: SAFE_LCSP_CEILING_EUR + 1,
       pliego: 'EXP-PLIEGO-2026-001',
       dir3Code: 'L01180734'
     });

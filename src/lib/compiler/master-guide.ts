@@ -23,8 +23,13 @@
 import {
   DEPOSITO_STRIPE_EUR,
   SAFE_LCSP_CEILING_EUR,
-  TARIFA_BASE_SOLISTA_EUR,
 } from '../constants/ear-os-ssot';
+import { formatSplitCopy } from '@/lib/ssot-v15/00-constitution';
+import {
+  AJUSTE_PREVENTIVO_B2G_EUR,
+  SOLISTA_KM_INCLUIDOS,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
 
 /** Formato monetario español sin depender de Intl en el servidor. */
 function formatEur(amount: number): string {
@@ -32,6 +37,30 @@ function formatEur(amount: number): string {
 }
 
 export const MASTER_OBJECTIVE_IDS = ['VENTAS', 'FINCAS', 'B2G', 'ARQUITECTURA'] as const;
+
+/**
+ * T3 · F-23: sello de verificación construido por INTERPOLACIÓN.
+ *
+ * Antes esta expresión regular llevaba las cifras escritas a mano
+ * (`100|350|14.250|80/10/10`), de modo que mover el SSOT dejaba la auditoría
+ * buscando importes caducados. Ahora se compone con los valores vivos.
+ */
+function buildSelloRegex(): RegExp {
+    const alternatives = [
+        String(SOLISTA_KM_INCLUIDOS),
+        String(TARIFA_BASE_SOLISTA_EUR),
+        String(AJUSTE_PREVENTIVO_B2G_EUR),
+        formatSplitCopy(),
+        'deposito',
+        'reserva',
+        'contrato',
+        'cuota',
+        'visitas',
+        'conversion',
+        'exit code 0',
+    ].map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return new RegExp(`(${alternatives.join('|')})`);
+}
 export type MasterObjectiveId = (typeof MASTER_OBJECTIVE_IDS)[number];
 
 export const MASTER_TACTIC_IDS = [
@@ -541,7 +570,7 @@ export function evaluatePromptReadiness(text: string): {
     {
       id: 'KPI_OR_PRICE',
       label: 'Métrica de negocio o regla económica presente',
-      passed: /(100|350|14\.?250|80\/10\/10|deposito|reserva|contrato|cuota|visitas|conversion|exit code 0)/.test(lower),
+      passed: buildSelloRegex().test(lower),
       tip: 'Menciona qué resultado medible esperas (ej. depósito 100 €, igualar cuota, Exit Code 0).',
     },
     {

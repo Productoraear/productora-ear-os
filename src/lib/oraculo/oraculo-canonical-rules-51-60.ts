@@ -18,7 +18,13 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import { type OraculoCanonicalRule } from './oraculo-canonical-rules-1-50';
+import { ORACULO_CANONICAL_COPY } from './oraculo-canonical-rules-1-50';
+import {
+  EZKERTZA_BERRIA_ENTITY,
+  EZKERTZA_BERRIA_SEATING_PRESET,
+} from '@/lib/constants/ezkertza-berria-entity';
+
+const COPY = ORACULO_CANONICAL_COPY;
 
 export interface OraculoCanonicalRuleBloque6 {
   readonly id: number;
@@ -36,8 +42,7 @@ export const ORACULO_RULES_BLOQUE_6: readonly OraculoCanonicalRuleBloque6[] = Ob
     block: 6,
     blockTitle: 'Gobernanza Operativa, Neutralidad & Cierre Atómico',
     title: 'Depósito Price-Lock con Cerrojo Atómico de Agenda',
-    directive:
-      'El depósito de 100,00 € actúa como fianza deducible al 100% en Stripe activando un cerrojo atómico serializable en base de datos: la fecha queda congelada sin riesgo de colisión ni doble reserva.',
+    directive: `El depósito de ${COPY.deposito} actúa como fianza deducible al 100% en Stripe activando un cerrojo atómico serializable en base de datos: la fecha queda congelada sin riesgo de colisión ni doble reserva.`,
     rationale:
       'El aislamiento atómico (1 ganador HTTP 200, N-1 bloqueados HTTP 409) elimina mecánicamente el fraude o la sobreventa de fechas.',
     invariantRef: 'ear-os-ssot.ts:DEPOSITO_STRIPE_EUR',
@@ -58,8 +63,7 @@ export const ORACULO_RULES_BLOQUE_6: readonly OraculoCanonicalRuleBloque6[] = Ob
     block: 6,
     blockTitle: 'Gobernanza Operativa, Neutralidad & Cierre Atómico',
     title: 'Artista Paciente Cero como Validador Nacional',
-    directive:
-      'Edwin Agudelo (e78903) actúa como Artista Paciente Cero: su tarifa canónica de 550,00 € (con 100 km incluidos desde Méntrida) y split 80/10/10 valida la logística y la pureza lírica en las 52 provincias españolas.',
+    directive: `Edwin Agudelo (e78903) actúa como Artista Paciente Cero: su tarifa canónica de ${COPY.tarifaEstandar} (con ${COPY.kmIncluidos} incluidos desde Méntrida) y split ${COPY.split} valida la logística y la pureza lírica en las 52 provincias españolas.`,
     rationale:
       'Toda regla de negocio debe ser probada y resistida en el artista fundador antes de extrapolarse a terceros proveedores.',
     invariantRef: 'AGENTS.md §3',
@@ -69,8 +73,7 @@ export const ORACULO_RULES_BLOQUE_6: readonly OraculoCanonicalRuleBloque6[] = Ob
     block: 6,
     blockTitle: 'Gobernanza Operativa, Neutralidad & Cierre Atómico',
     title: 'Certeza Climática y de Aforo en Otzarreta',
-    directive:
-      'Garantizar el plan B climático sin sobrecoste en el Caserío Otzarreta de 1902 (Derio, Bizkaia): comedor acristalado de 50 a 200 comensales ampliable a 350 en carpa/jardín, brasa de carbón de encina y sarmiento, y 120 plazas de aparcamiento privado.',
+    directive: `Garantizar el plan B climático sin sobrecoste en el Caserío Ezkertza Berria de ${EZKERTZA_BERRIA_ENTITY.foundedYear} (Derio, Bizkaia): comedor acristalado de 50 a ${EZKERTZA_BERRIA_SEATING_PRESET.interiorSalon.capacityPax} comensales ampliable a ${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} en carpa/jardín, brasa de carbón de encina y sarmiento, y ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas de aparcamiento privado.`,
     rationale:
       'La climatología en el norte de España no puede arruinar un banquete; el comensal debe tener la certeza del espacio cerrado homologado.',
     invariantRef: 'otzarreta-entity.ts:OTZARRETA_ENTITY',
@@ -91,8 +94,7 @@ export const ORACULO_RULES_BLOQUE_6: readonly OraculoCanonicalRuleBloque6[] = Ob
     block: 6,
     blockTitle: 'Gobernanza Operativa, Neutralidad & Cierre Atómico',
     title: 'Barra Libre Regida por Ficha de Proveedor',
-    directive:
-      'Las condiciones de barra libre, horarios y primeras marcas se rigen exclusivamente por los campos auditados en la ficha oficial del asador/finca, con garantía acústica estricta por debajo de 75 dB SPL.',
+    directive: `Las condiciones de barra libre, horarios y primeras marcas se rigen exclusivamente por los campos auditados en la ficha oficial del asador/finca, con garantía acústica estricta ${COPY.spl}.`,
     rationale:
       'Cero sorpresas ni costes ocultos por copa o prolongación horaria que no figuren en el contrato original.',
     invariantRef: 'ear-os-ssot.ts:LIMITE_SPL_DB',
@@ -102,8 +104,7 @@ export const ORACULO_RULES_BLOQUE_6: readonly OraculoCanonicalRuleBloque6[] = Ob
     block: 6,
     blockTitle: 'Gobernanza Operativa, Neutralidad & Cierre Atómico',
     title: 'Captación de Creadores Audiovisuales sin Subasta a la Baja',
-    directive:
-      'La homologación de fotógrafos y videógrafos en EAR OS prohíbe las subastas a la baja; se garantiza el acceso a eventos de alto ticket con menús de 145 € a 185 € a cambio de entrega de máster en resolución nativa y puntualidad de gala.',
+    directive: `La homologación de fotógrafos y videógrafos en EAR OS prohíbe las subastas a la baja; se garantiza el acceso a eventos de alto ticket con menús de ${COPY.menusCatalog} a cambio de entrega de máster en resolución nativa y puntualidad de gala.`,
     rationale:
       'La calidad cinematográfica de una boda requiere retribución digna para exigir material impecable y entrega rápida.',
     invariantRef: null,
@@ -135,8 +136,7 @@ export const ORACULO_RULES_BLOQUE_6: readonly OraculoCanonicalRuleBloque6[] = Ob
     block: 6,
     blockTitle: 'Gobernanza Operativa, Neutralidad & Cierre Atómico',
     title: 'Cierre por Autoridad Técnica, Fianza Atómica y Escasez Real',
-    directive:
-      'El cierre contractual se culmina conjugando la autoridad de los datos técnicos verificados en disco, la fianza atómica de 100 € como barrera de entrada y la escasez real de solo 1 fecha por día y recinto por temporada.',
+    directive: `El cierre contractual se culmina conjugando la autoridad de los datos técnicos verificados en disco, la fianza atómica de ${COPY.deposito} como barrera de entrada y la escasez real de solo 1 fecha por día y recinto por temporada.`,
     rationale:
       'La tríada perfecta de alta conversión: certeza indiscutible, micro-compromiso formal y urgencia natural por cupo limitado.',
     invariantRef: 'AGENTS.md §1.2',

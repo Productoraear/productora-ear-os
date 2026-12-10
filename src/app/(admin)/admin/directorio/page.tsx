@@ -42,9 +42,10 @@ import {
   resolveEntityContext,
 } from '@/lib/oraculo/entity-resolver';
 import {
-  OTZARRETA_WEDDING_MENUS,
-  formatOtzarretaMenuPrice,
-} from '@/lib/constants/otzarreta-entity';
+  EZKERTZA_BERRIA_ENTITY,
+  EZKERTZA_BERRIA_WEDDING_MENUS,
+  formatEzkertzaBerriaMenuPrice,
+} from '@/lib/constants/ezkertza-berria-entity';
 import {
   executeOrdenSalaCocina,
   executeEidasContract,
@@ -186,23 +187,24 @@ export default function AdminCultDirectoryPage(): ReactNode {
 
   const handleTriggerOrdenSala = () => {
     const res = executeOrdenSalaCocina({
-      eventId: `OTZARRETA-SALA-${Date.now().toString(36).toUpperCase()}`,
-      clientName: 'Pareja VIP / Banquete Otzarreta 2026',
+      eventId: `EZKERTZA-SALA-${Date.now().toString(36).toUpperCase()}`,
+      // T3 · F-13: una sola marca en toda la superficie (`EZKERTZA_BERRIA_ENTITY`).
+      clientName: `Pareja VIP / Banquete ${EZKERTZA_BERRIA_ENTITY.commercialName} 2026`,
       venue: otzarretaContext.displayName,
       eventDate: new Date().toISOString().slice(0, 10),
       grossEur: 18500.0,
       dimensionId: 'HOSTELERIA_FINCAS',
       entityContext: otzarretaContext,
-      pepitaDeOro: 'Orden Oficial de Sala y Cocina Caserío Ezkertza Berria',
-      rawVision: `Distribución de mesas, 120 plazas párking, límite < ${LIMITE_SPL_DB} dB y menús ${formatOtzarretaMenuPrice(OTZARRETA_WEDDING_MENUS[0]?.priceEur ?? 145)} a ${formatOtzarretaMenuPrice(OTZARRETA_WEDDING_MENUS[3]?.priceEur ?? 185)} sin suplemento de intolerancias`,
+      pepitaDeOro: `Orden Oficial de Sala y Cocina ${EZKERTZA_BERRIA_ENTITY.commercialName}`,
+      rawVision: `Distribución de mesas, ${EZKERTZA_BERRIA_ENTITY.parkingSpaces} plazas párking, límite < ${LIMITE_SPL_DB} dB y menús ${formatEzkertzaBerriaMenuPrice(EZKERTZA_BERRIA_WEDDING_MENUS[0]?.priceEur ?? null)} a ${formatEzkertzaBerriaMenuPrice(EZKERTZA_BERRIA_WEDDING_MENUS[3]?.priceEur ?? null)} sin suplemento de intolerancias`,
     });
     setActiveResult(res);
   };
 
   const handleTriggerEidasContrato = () => {
     const res = executeEidasContract({
-      eventId: `OTZARRETA-AGREEMENT-2026`,
-      clientName: 'Eduardo Martínez / Restaurante Otzarreta',
+      eventId: `EZKERTZA-AGREEMENT-2026`,
+      clientName: `Eduardo Martínez / ${EZKERTZA_BERRIA_ENTITY.commercialName}`,
       venue: 'Derio (Bizkaia · Txorierri)',
       eventDate: new Date().toISOString().slice(0, 10),
       dimensionId: 'HOSTELERIA_FINCAS',
@@ -236,7 +238,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
             </span>
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Control de homologación de nodos • Ficha aislada Otzarreta • Límite acústico &lt; {LIMITE_SPL_DB} dB SPL
+            Control de homologación de nodos • Ficha canónica {EZKERTZA_BERRIA_ENTITY.commercialName} • Límite acústico &lt; {LIMITE_SPL_DB} dB SPL
           </p>
         </div>
 
@@ -371,7 +373,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
           }`}
         >
           <UtensilsCrossed className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Paciente Cero Otzarreta (Derio)</span>
+          <span>Paciente Cero {EZKERTZA_BERRIA_ENTITY.commercialName} (Derio)</span>
         </button>
       </div>
 
@@ -475,7 +477,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
             </div>
           </div>
 
-          {/* Tarjetas Invariantes Otzarreta */}
+          {/* Tarjetas Invariantes · ficha canónica única (F-13) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1">
               <span className="text-zinc-500 text-[10px] uppercase block">Aparcamiento Privado</span>
@@ -515,7 +517,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {OTZARRETA_WEDDING_MENUS.map((menu) => (
+              {EZKERTZA_BERRIA_WEDDING_MENUS.map((menu) => (
                 <div
                   key={menu.name}
                   className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 hover:border-[#ecb613]/40 transition-colors space-y-2"
@@ -523,7 +525,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-white text-xs">{menu.name}</span>
                     <span className="font-extrabold text-[#ecb613] text-sm">
-                      {formatOtzarretaMenuPrice(menu.priceEur)} + IVA
+                      {formatEzkertzaBerriaMenuPrice(menu.priceEur)} + IVA
                     </span>
                   </div>
                   <div className="text-[11px] text-zinc-400">

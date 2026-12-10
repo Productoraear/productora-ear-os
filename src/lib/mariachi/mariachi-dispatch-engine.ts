@@ -13,7 +13,7 @@ import {
   DEPOSITO_STRIPE,
   computeSovereignLogistics,
 } from '../pricing/sovereign-pricing';
-import { CENTRALITA_EAR_OS } from '../constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, SPLIT_SOBERANO } from '../constants/ear-os-ssot';
 import { CENTRALITA } from '../phone-constants';
 
 /* ------------------------------------------------------------------ */
@@ -95,8 +95,9 @@ export function calculateMariachiDispatch(input: MariachiOrderInput): MariachiDi
   const depositAmountEur = DEPOSITO_STRIPE;
   const remainingOnArrivalEur = totalPriceEur - depositAmountEur;
 
-  const musicians80 = Math.round(totalPriceEur * 0.8);
-  const earOs10 = Math.round(totalPriceEur * 0.1);
+  // T3 · F-10: el reparto se LEE del Split Soberano (INV-02), no se escribe.
+  const musicians80 = Math.round(totalPriceEur * SPLIT_SOBERANO.artista);
+  const earOs10 = Math.round(totalPriceEur * SPLIT_SOBERANO.earOs);
   const vimume10 = totalPriceEur - musicians80 - earOs10;
 
   // Generación de Hash Price-Lock SHA-256 (0 marcas de terceros)

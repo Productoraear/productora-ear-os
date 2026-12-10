@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { LIMITE_SPL_DB } from '@/lib/constants/ear-os-ssot';
 import {
   MapPin,
   ShieldCheck,
@@ -304,7 +305,7 @@ export default async function ProvinciaFincasPage({ params }: ProvinciaFincasPro
               Acústica Legal
             </p>
             <p className="font-body text-sm text-white/60 mt-2 leading-relaxed">
-              Rider Bose F1 812 / S1 Pro y Shure Beta 87A. Límite B2G {'<'} 75 dB SPL.
+              Rider Bose F1 812 / S1 Pro y Shure Beta 87A. Límite B2G {'<'} {LIMITE_SPL_DB} dB SPL.
             </p>
           </div>
         </section>

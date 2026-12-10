@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export interface MariachiPack {
   id: 'trio-serenata' | 'quinteto-nupcial' | 'mariachi-monumental';
@@ -20,7 +21,7 @@ export const MARIACHI_PACKS: Record<string, MariachiPack> = {
     name: 'Trío Serenata Íntima',
     musiciansCount: 3,
     basePrice: 450,
-    depositAmount: 100,
+    depositAmount: DEPOSITO_STRIPE_EUR,
     durationMinutes: 45,
     acousticRiderWatts: 480, // Bose S1 Pro (hasta 40 pax)
     maxSplLimitDb: 74,
@@ -38,7 +39,7 @@ export const MARIACHI_PACKS: Record<string, MariachiPack> = {
     name: 'Quinteto Imperial Nupcial (S-Class)',
     musiciansCount: 5,
     basePrice: 750,
-    depositAmount: 100,
+    depositAmount: DEPOSITO_STRIPE_EUR,
     durationMinutes: 60,
     acousticRiderWatts: 1200, // Bose F1 812
     maxSplLimitDb: 74.8,
@@ -56,7 +57,7 @@ export const MARIACHI_PACKS: Record<string, MariachiPack> = {
     name: 'Mariachi Monumental de Gala',
     musiciansCount: 8,
     basePrice: 1300,
-    depositAmount: 100,
+    depositAmount: DEPOSITO_STRIPE_EUR,
     durationMinutes: 90,
     acousticRiderWatts: 2400,
     maxSplLimitDb: 74.9,
@@ -88,6 +89,6 @@ export function generatePriceLockToken(packId: string, eventDate: string, client
   return {
     token,
     expiresAt,
-    depositRequired: 100 // Depósito inmutable de 100,00 € en Stripe
+    depositRequired: DEPOSITO_STRIPE_EUR // Depósito inmutable de 100,00 € en Stripe
   };
 }

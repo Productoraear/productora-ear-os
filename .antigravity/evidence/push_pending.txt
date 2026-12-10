@@ -1,0 +1,6 @@
+﻿f9052cfc docs(cierre): acta SIGMA://CLOSE/v1 del cableado del centinela y arneses de BD con guard --apply
+5c599e39 feat(seguridad): cablear centinela anti-fraude en el alta de afiliados (postgres, fail-closed)
+97f46a06 chore(db-scripts): versionar 3 arneses de BD con guard --apply (dry-run por defecto)
+e3d1edba docs(huerfanos): clasificar los 423 archivos del grafo por peso y categoria
+55462eb2 chore(auditoria): versionar arneses de solo lectura y evidencia de tarifas 2026
+09fe4c61 feat(cierre-tier4): purgar jerga tecnica, endurecer tipos y eliminar any residual

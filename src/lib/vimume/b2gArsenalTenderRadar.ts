@@ -29,6 +29,7 @@ import {
   LIMITE_B2G_LCSP_EUR,
   SAFE_LCSP_CEILING_EUR
 } from '@/lib/constants/ear-os-ssot';
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONSTANTES CANÓNICAS INMUTABLES (SSOT S-CLASS)
@@ -125,7 +126,7 @@ export function resolveAcousticRider(
   profile: AcousticProfile,
   isSensitiveZone: boolean
 ): B2GArsenalBidPackage['acousticRider'] {
-  const wattsPerPax = profile === 'PATRONAL_18W' ? 18 : 12;
+  const wattsPerPax = profile === 'PATRONAL_18W' ? 18 : WATTS_PER_PAX;
   const acoustic = calculateAcousticRequirements(pax);
   const totalWattsRms = Math.max(10, pax) * wattsPerPax;
   const splLimitDb = isSensitiveZone ? SPL_SENSITIVE_DB : SPL_LIMIT_DB;

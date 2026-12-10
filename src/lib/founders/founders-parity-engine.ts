@@ -31,6 +31,7 @@ import {
   SPLIT_SOBERANO,
 } from '@/lib/constants/ear-os-ssot';
 import { centsToEur, eurToCents } from '@/lib/budget/budget-allocator-engine';
+import { TARIFA_ESTANDAR_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
 
 /** Cupo máximo inmutable del Pacto de los 100 Fundadores Vitalicios. */
 export const MAX_FOUNDERS_SLOTS = 100 as const;
@@ -90,7 +91,7 @@ export const MARKET_REFERENCE_TIERS: readonly MarketReferenceTier[] = Object.fre
   {
     id: 'factura_personalizada',
     label: 'Importe Exacto de mi Factura Actual',
-    monthlyCents: 15000,
+    monthlyCents: eurToCents(TARIFA_ESTANDAR_SOLISTA_EUR),
     monthlyEur: 150.0,
     annualCents: 180000,
     annualEur: 1800.0,

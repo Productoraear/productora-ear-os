@@ -1,3 +1,4 @@
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 /**
  * 🏛️ MATRIZ pSEO HIDRATADA DE 30 NIVELES SEMÁNTICOS (52 PROVINCIAS DE ESPAÑA)
  * ELEVACIÓN METODOLÓGICA: ROMUALD FONS (TSA / SEO ORBITAL) ──> EAR OS V2 S-CLASS 2026
@@ -44,7 +45,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Almería',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Almería'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'cadiz': {
     slug: 'cadiz',
@@ -62,7 +63,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cádiz',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cádiz'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'cordoba': {
     slug: 'cordoba',
@@ -80,7 +81,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Córdoba',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Córdoba'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'granada': {
     slug: 'granada',
@@ -98,7 +99,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Granada',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Granada'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'huelva': {
     slug: 'huelva',
@@ -116,7 +117,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Huelva',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Huelva'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'jaen': {
     slug: 'jaen',
@@ -134,7 +135,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Jaén',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Jaén'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'malaga': {
     slug: 'malaga',
@@ -152,7 +153,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Málaga',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Málaga'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'sevilla': {
     slug: 'sevilla',
@@ -170,7 +171,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Sevilla',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Sevilla'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'huesca': {
     slug: 'huesca',
@@ -188,7 +189,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Huesca',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Huesca'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'teruel': {
     slug: 'teruel',
@@ -206,7 +207,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Teruel',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Teruel'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'zaragoza': {
     slug: 'zaragoza',
@@ -224,7 +225,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Zaragoza',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Zaragoza'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'asturias': {
     slug: 'asturias',
@@ -242,7 +243,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Asturias',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Asturias'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'baleares': {
     slug: 'baleares',
@@ -260,7 +261,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Islas Baleares',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Islas Baleares'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'las-palmas': {
     slug: 'las-palmas',
@@ -278,7 +279,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Las Palmas',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Las Palmas'
     },
-    logisticsSpecs: { soundSlaHours: 5, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 5, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'santa-cruz-de-tenerife': {
     slug: 'santa-cruz-de-tenerife',
@@ -296,7 +297,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Santa Cruz de Tenerife',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Santa Cruz de Tenerife'
     },
-    logisticsSpecs: { soundSlaHours: 5, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 5, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'cantabria': {
     slug: 'cantabria',
@@ -314,7 +315,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cantabria',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cantabria'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'avila': {
     slug: 'avila',
@@ -332,7 +333,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ávila',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ávila'
     },
-    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: 12, guaranteeType: 'Despliegue Exprés desde Hub Central' }
+    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Despliegue Exprés desde Hub Central' }
   },
   'burgos': {
     slug: 'burgos',
@@ -350,7 +351,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Burgos',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Burgos'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'leon': {
     slug: 'leon',
@@ -368,7 +369,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en León',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de León'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'palencia': {
     slug: 'palencia',
@@ -386,7 +387,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Palencia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Palencia'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'salamanca': {
     slug: 'salamanca',
@@ -404,7 +405,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Salamanca',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Salamanca'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'segovia': {
     slug: 'segovia',
@@ -422,7 +423,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Segovia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Segovia'
     },
-    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: 12, guaranteeType: 'Despliegue Exprés desde Hub Central' }
+    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Despliegue Exprés desde Hub Central' }
   },
   'soria': {
     slug: 'soria',
@@ -440,7 +441,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Soria',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Soria'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'valladolid': {
     slug: 'valladolid',
@@ -458,7 +459,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Valladolid',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Valladolid'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'zamora': {
     slug: 'zamora',
@@ -476,7 +477,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Zamora',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Zamora'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'albacete': {
     slug: 'albacete',
@@ -494,7 +495,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Albacete',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Albacete'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'ciudad-real': {
     slug: 'ciudad-real',
@@ -512,7 +513,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ciudad Real',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ciudad Real'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'cuenca': {
     slug: 'cuenca',
@@ -530,7 +531,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cuenca',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cuenca'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'guadalajara': {
     slug: 'guadalajara',
@@ -548,7 +549,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Guadalajara',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Guadalajara'
     },
-    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'toledo': {
     slug: 'toledo',
@@ -566,7 +567,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Toledo',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Toledo'
     },
-    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: 12, guaranteeType: 'Despliegue Exprés desde Hub Central' }
+    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Despliegue Exprés desde Hub Central' }
   },
   'barcelona': {
     slug: 'barcelona',
@@ -584,7 +585,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Barcelona',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Barcelona'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'girona': {
     slug: 'girona',
@@ -602,7 +603,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Girona',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Girona'
     },
-    logisticsSpecs: { soundSlaHours: 5, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 5, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'lleida': {
     slug: 'lleida',
@@ -620,7 +621,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Lleida',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Lleida'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'tarragona': {
     slug: 'tarragona',
@@ -638,7 +639,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Tarragona',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Tarragona'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'alicante': {
     slug: 'alicante',
@@ -656,7 +657,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Alicante',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Alicante'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'castellon': {
     slug: 'castellon',
@@ -674,7 +675,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Castellón',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Castellón'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'valencia': {
     slug: 'valencia',
@@ -692,7 +693,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Valencia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Valencia'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'badajoz': {
     slug: 'badajoz',
@@ -710,7 +711,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Badajoz',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Badajoz'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'caceres': {
     slug: 'caceres',
@@ -728,7 +729,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cáceres',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cáceres'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'a-coruna': {
     slug: 'a-coruna',
@@ -746,7 +747,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en A Coruña',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de A Coruña'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'lugo': {
     slug: 'lugo',
@@ -764,7 +765,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Lugo',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Lugo'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'ourense': {
     slug: 'ourense',
@@ -782,7 +783,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ourense',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ourense'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'pontevedra': {
     slug: 'pontevedra',
@@ -800,7 +801,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Pontevedra',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Pontevedra'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'madrid': {
     slug: 'madrid',
@@ -818,7 +819,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Madrid',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Madrid'
     },
-    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: 12, guaranteeType: 'Despliegue Exprés desde Hub Central' }
+    logisticsSpecs: { soundSlaHours: 2, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Despliegue Exprés desde Hub Central' }
   },
   'murcia': {
     slug: 'murcia',
@@ -836,7 +837,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Murcia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Murcia'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'navarra': {
     slug: 'navarra',
@@ -854,7 +855,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Navarra',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Navarra'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'alava': {
     slug: 'alava',
@@ -872,7 +873,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Álava',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Álava'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'guipuzcoa': {
     slug: 'guipuzcoa',
@@ -890,7 +891,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Guipúzcoa',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Guipúzcoa'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'vizcaya': {
     slug: 'vizcaya',
@@ -908,7 +909,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Vizcaya',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Vizcaya'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'la-rioja': {
     slug: 'la-rioja',
@@ -926,7 +927,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en La Rioja',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de La Rioja'
     },
-    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: 12, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
+    logisticsSpecs: { soundSlaHours: 3, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía 0 Fallos y Técnico In Situ' }
   },
   'ceuta': {
     slug: 'ceuta',
@@ -944,7 +945,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ceuta',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ceuta'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
   'melilla': {
     slug: 'melilla',
@@ -962,7 +963,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
       brasas: 'Catering de brasas y showcooking a fuego vivo en Melilla',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Melilla'
     },
-    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: 12, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
+    logisticsSpecs: { soundSlaHours: 4, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Rider Homologado con Transporte Dedicado' }
   },
 };
 

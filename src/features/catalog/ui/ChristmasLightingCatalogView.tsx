@@ -11,6 +11,8 @@ import {
 import type { ChristmasLightingProduct } from '@/data/luces-navidad';
 import { createB2GLightingCheckout } from '@/app/actions/vipCheckoutActions';
 import { buildDemandWhatsappUrl } from '@/lib/providers/sovereign-lead-gate';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
 
 interface Props {
   products: ChristmasLightingProduct[];
@@ -614,7 +616,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                     className="w-full py-3 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 disabled:opacity-50 font-mono uppercase tracking-wider cursor-pointer"
                   >
                     {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-                    Smart-Lock 72h (100 € Depósito SHA-256)
+                    Smart-Lock 72h ({formatEurCopy(DEPOSITO_STRIPE_EUR)} Depósito SHA-256)
                   </button>
 
                   <div className="flex gap-2">

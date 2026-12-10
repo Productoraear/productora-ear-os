@@ -1,4 +1,5 @@
 import { getDistanceKmFromMentrida, calculateLogisticsFee } from '@/features/search/utils/mentridaDistanceEngine';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export interface TimeSlotBooking {
   id: string;
@@ -65,7 +66,7 @@ export function calculateFullTaxBreakdown(
     distanceKm,
     requiresLodging: logistics.requiresLodging,
     totalGrossPrice,
-    stripeDeposit: 100.0
+    stripeDeposit: DEPOSITO_STRIPE_EUR
   };
 }
 

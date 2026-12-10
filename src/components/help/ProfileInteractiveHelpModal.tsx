@@ -278,10 +278,10 @@ export function ProfileInteractiveHelpModal({
       bioSClass:
         "Música en directo de alta fidelidad para bodas exclusivas y fincas de élite en Madrid y Toledo.",
       baseTariffEur: 350,
-      depositAcceptedEur: 100,
+      depositAcceptedEur: DEPOSITO_STRIPE_EUR,
       audioRider: {
         brand: "Bose F1 Model 812",
-        wattsPerPax: 12,
+        wattsPerPax: WATTS_PER_PAX,
         maxSplDb: 75,
       },
       powerConnection: "CETAC_32A",

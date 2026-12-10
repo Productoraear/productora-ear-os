@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { Role } from '@prisma/client';
@@ -143,18 +142,21 @@ export async function DELETE(): Promise<NextResponse> {
  * 🔐 SEC-1 · GET devuelve el estado de sesión del operador. Sin sesión admin
  * válida NO se responde: se cierra con 401 (default-deny) para no filtrar el
  * inventario de cookies ni el rol a un visitante anónimo.
+ *
+ * El rol se informa desde la identidad YA VERIFICADA por `requireAdmin`
+ * (Rama RBAC en PostgreSQL), no desde la cookie `ear_role`: esa cookie es sólo
+ * una pista de shell para el middleware y jamás debe leerse como autoridad.
  */
 export async function GET(request: NextRequest): Promise<NextResponse> {
     const auth = await requireAdmin(request);
     if (!auth.ok) return auth.response;
 
-    const cookieStore = await cookies();
-    const session = cookieStore.get(FIREBASE_SESSION_COOKIE)?.value;
-    const role = cookieStore.get(EAR_ROLE_COOKIE)?.value;
-
+    // Sin lecturas de cookie en esta respuesta: `auth` es la única fuente.
     return jsonResponse({
         ok: true,
-        authenticated: Boolean(session) || auth.uid.length > 0,
-        role: role ?? 'admin',
+        authenticated: true,
+        uid: auth.uid,
+        email: auth.email,
+        role: 'admin',
     });
 }

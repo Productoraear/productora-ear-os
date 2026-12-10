@@ -24,6 +24,7 @@ import { runMariachiDispatchDiagnostics } from '../mariachi/mariachi-dispatch-en
 import { runDealCloserDiagnostics } from '../orchestrators/deal-closer';
 import { runSelfDiagnostics } from '../pricing/price-lock-verifier';
 import { calculateSovereignQuote, BASE_SOLISTA, DEPOSITO_STRIPE } from '../pricing/sovereign-pricing';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 /* ------------------------------------------------------------------ */
 /* Paleta OLED Luxury (ANSI 24-bit) — True Black / Oro / Púrpura       */
@@ -130,7 +131,7 @@ function auditBusinessMoats(): MoatAudit {
 
   // Depósito Stripe reembolsable inmutable.
   const depositStripeEur = DEPOSITO_STRIPE;
-  const depositOk = depositStripeEur === 100 && quote.depositRequired === 100;
+  const depositOk = depositStripeEur === DEPOSITO_STRIPE_EUR && quote.depositRequired === DEPOSITO_STRIPE_EUR;
 
   return {
     baseRateSolistaEur,

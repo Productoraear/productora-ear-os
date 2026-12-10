@@ -167,7 +167,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
             category: p.category,
             base_price: p.pricing?.rentalBasePrice || 450,
             location: p.location?.province || 'Madrid',
-            deposit: 0.50
+            deposit: DEPOSITO_STRIPE_EUR
           }
         })
       });

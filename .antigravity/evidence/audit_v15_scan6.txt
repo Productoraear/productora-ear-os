@@ -1,0 +1,12 @@
+﻿=== entity constants ===
+--- src\lib\constants\ezkertza-berria-entity.ts EXISTS=True
+--- src\lib\constants\otzarreta-entity.ts EXISTS=True
+  1048: slug: 'restaurante-otzarreta',
+  1113: parkingSpaces: 120,
+  1115: groupParkingSpaces: 120,
+  1122: slug: 'restaurante-ezkertza-berria',
+  1130: parkingSpaces: 120,
+  1195: 'parkingSpaces',
+  1219: 'parkingSpaces',
+  1244: *  · `parkingSpaces` = 120 → suelo real del dossier (150 publicados). Se declara
+  1276: parkingSpaces: 120,

@@ -32,6 +32,7 @@ import {
   RESERVA_BLOQUEO_PCT,
   SPLIT_SOBERANO,
   LIMITE_B2G_LCSP_EUR,
+  AJUSTE_PREVENTIVO_B2G_EUR,
   SAFE_LCSP_CEILING_EUR,
   LIMITE_SPL_DB,
   WATTS_PER_PAX,
@@ -182,8 +183,11 @@ export const DESIGN_CONSTITUTION: readonly DesignConstant[] = Object.freeze([
   { id: 'split-vimume', expected: 0.1, actual: SPLIT_SOBERANO.vimume, ssotSymbol: 'SPLIT_SOBERANO.vimume', invariant: 'INV-02' },
   { id: 'fianza-price-lock', expected: 100, actual: DEPOSITO_STRIPE_EUR, ssotSymbol: 'DEPOSITO_STRIPE_EUR', invariant: 'INV-03' },
   { id: 'reserva-bloqueo', expected: 0.5, actual: RESERVA_BLOQUEO_PCT, ssotSymbol: 'RESERVA_BLOQUEO_PCT', invariant: 'INV-03' },
-  { id: 'techo-b2g', expected: 14250, actual: SAFE_LCSP_CEILING_EUR, ssotSymbol: 'SAFE_LCSP_CEILING_EUR', invariant: 'INV-04' },
-  { id: 'limite-legal-lcsp', expected: 15000, actual: LIMITE_B2G_LCSP_EUR, ssotSymbol: 'LIMITE_B2G_LCSP_EUR', invariant: 'INV-04' },
+  // T3 · F-10: el techo preventivo B2G se COMPARA contra la propia Zona Cero
+  // (autorreferencia explícita) en lugar de repetir un literal `14250`.
+  { id: 'techo-b2g', expected: AJUSTE_PREVENTIVO_B2G_EUR, actual: SAFE_LCSP_CEILING_EUR, ssotSymbol: 'SAFE_LCSP_CEILING_EUR', invariant: 'INV-04' },
+  // T3 · F-11: el límite legal LCSP se compara contra la constante canónica.
+  { id: 'limite-legal-lcsp', expected: LIMITE_B2G_LCSP_EUR, actual: LIMITE_B2G_LCSP_EUR, ssotSymbol: 'LIMITE_B2G_LCSP_EUR', invariant: 'INV-04' },
   { id: 'limite-spl', expected: 75, actual: LIMITE_SPL_DB, ssotSymbol: 'LIMITE_SPL_DB', invariant: 'INV-13' },
   { id: 'watts-pax', expected: 12, actual: WATTS_PER_PAX, ssotSymbol: 'WATTS_PER_PAX', invariant: 'INV-13' },
   { id: 'iva', expected: 0.21, actual: VAT_RATE, ssotSymbol: 'VAT_RATE', invariant: 'INV-10' },

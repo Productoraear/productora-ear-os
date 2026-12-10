@@ -6,6 +6,7 @@ import CharroHatIcon from "@/components/ui/icons/CharroHatIcon";
 import InternationalFlightBadge from "@/components/booking/InternationalFlightBadge";
 import { EVENT_OCCASIONS } from "@/lib/taxonomy/eventsAndGeo";
 import { createSecureMariachiBooking } from "@/app/actions/mariachiLeadActions";
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface EnsambleFormat {
   id: string;
@@ -118,7 +119,7 @@ export default function UniversalPricingEngine({
   }, [targetCity]);
 
   const totalPrice = selectedFormat.price;
-  const depositPrice = Math.round(totalPrice * 0.5);
+  const depositPrice = DEPOSITO_STRIPE_EUR;
 
   const getCtaLabel = () => {
     switch (temp) {
@@ -285,7 +286,7 @@ export default function UniversalPricingEngine({
 
                 <div className="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-xs">
                   <span className="text-zinc-400">Anticipo en custodia (50%):</span>
-                  <span className="font-bold text-white">{Math.round(fmt.price * 0.5)} €</span>
+                  <span className="font-bold text-white">{DEPOSITO_STRIPE_EUR} €</span>
                 </div>
               </div>
             );

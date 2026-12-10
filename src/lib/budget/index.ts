@@ -6,20 +6,39 @@
  * - /api/budget/payments (Payment tracking)
  * - Budget page components
  *
- * SSOT: Tarifa Base Solista = 350,00 €
- * Split: 80% Artista / 10% EAR OS / 10% VIMUME
- * Logística: 0,50 €/km desde Méntrida a partir del km 50
- * Suplemento hotel: +80 € si fin >= 1:00 AM o > 200 km
+ * T3 · F-10 / F-11: este módulo YA NO declara cifras propias. Cada constante es
+ * un ALIAS de la Zona Cero (`src/lib/constants/ear-os-ssot.ts`). Antes había
+ * aquí una SEGUNDA verdad que ya había derivado:
+ *   · `LOGISTICA_EUR_PER_KM = 1.5`  → el SSOT dice 0,50 €/km (3× de más).
+ *   · `SUPLEMENTO_HOTEL    = 120`   → el SSOT dice 80,00 €.
+ * Cualquier motor que consumiera este módulo facturaba de más.
  */
 
-export const TARIFA_BASE_SOLISTA = 350 as const;
-export const SPLIT_ARTISTA = 0.8 as const;
-export const SPLIT_EAR = 0.1 as const;
-export const SPLIT_VIMUME = 0.1 as const;
-export const LOGISTICA_EUR_PER_KM = 1.5 as const;
-export const LOGISTICA_KM_FREE = 50 as const;
-export const SUPLEMENTO_HOTEL = 120 as const;
-export const DEPOSITO_MINIMO = 100 as const;
+import {
+    DEPOSITO_STRIPE_EUR,
+    LIMITE_SPL_DB,
+    LOGISTICA_EUR_PER_KM as SSOT_LOGISTICA_EUR_PER_KM,
+    LOGISTICA_KM_EXENTOS,
+    LOGISTICA_KM_HOTEL,
+    SPLIT_SOBERANO,
+    SUPLEMENTO_HOTEL_EUR,
+    TARIFA_BASE_SOLISTA_EUR,
+    WATTS_PER_PAX,
+} from '@/lib/constants/ear-os-ssot';
+
+export const TARIFA_BASE_SOLISTA = TARIFA_BASE_SOLISTA_EUR;
+export const SPLIT_ARTISTA = SPLIT_SOBERANO.artista;
+export const SPLIT_EAR = SPLIT_SOBERANO.earOs;
+export const SPLIT_VIMUME = SPLIT_SOBERANO.vimume;
+export const LOGISTICA_EUR_PER_KM = SSOT_LOGISTICA_EUR_PER_KM;
+export const LOGISTICA_KM_FREE = LOGISTICA_KM_EXENTOS;
+export const SUPLEMENTO_HOTEL = SUPLEMENTO_HOTEL_EUR;
+export const DEPOSITO_MINIMO = DEPOSITO_STRIPE_EUR;
+
+/** Reexportados para que los motores de presupuesto lean del SSOT y no de aquí. */
+export const DISTANCIA_HOTEL_KM = LOGISTICA_KM_HOTEL;
+export const RIDER_LIMITE_SPL_DB = LIMITE_SPL_DB;
+export const RIDER_WATTS_PER_PAX = WATTS_PER_PAX;
 
 export interface BudgetBreakdown {
   readonly baseFee: number;

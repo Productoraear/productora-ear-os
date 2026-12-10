@@ -1,0 +1,46 @@
+﻿=== ORACLE RULES: numeric constants ===
+oraculo-canonical-rules-1-50.ts:125: 'Citar el caso canónico de Edwin Agudelo (550 € con 100 km) o Eduardo Martínez (Otzarreta 1902) como estándares reales e inmutables de producción.',
+oraculo-canonical-rules-1-50.ts:285: title: 'Depósito Stripe Price-Lock de 100,00 €',
+oraculo-canonical-rules-1-50.ts:287: 'Congelar la fecha en el calendario mediante un depósito universal de 100,00 € deducible al 100% de la liquidación final.',
+oraculo-canonical-rules-1-50.ts:401: 'Declarar con exactitud el aforo del Asador Otzarreta: comedor acristalado para 50–200 comensales (ampliable a 350 en jardín exterior).',
+oraculo-canonical-rules-1-50.ts:421: title: 'Confort Acústico Legal (< 75 dB SPL)',
+oraculo-canonical-rules-1-50.ts:434: 'Regalar la licencia del organizador tridimensional de mesas circulares (2 a 12 comensales), valorado en 190,00 €, con cada banquete.',
+oraculo-canonical-rules-1-50.ts:443: title: 'Disciplina del Split Soberano 80/10/10',
+oraculo-canonical-rules-1-50.ts:456: 'Aplicar los 100 km de transporte incluidos desde Méntrida en la tarifa oficial de 550,00 €; cobrar a 0,50 €/km adicional a partir del km 101.',
+oraculo-canonical-rules-1-50.ts:467: 'Prohibido formalizar contratos por debajo del suelo canónico de 350,00 € para la actuación de Edwin Agudelo.',
+oraculo-canonical-rules-51-60.ts:8: *   - Regla 51: Depósito 100 € como fianza deducible + cerrojo atómico.
+oraculo-canonical-rules-51-60.ts:10: *   - Regla 53: Artista Paciente Cero (Edwin Agudelo) y split 80/10/10.
+oraculo-canonical-rules-51-60.ts:11: *   - Regla 54: Certeza climática en Otzarreta (50-200 / 350 pax, 120 párking).
+oraculo-canonical-rules-51-60.ts:13: *   - Regla 56: Barra libre regida por ficha oficial (< 75 dB SPL).
+oraculo-canonical-rules-51-60.ts:40: 'El depósito de 100,00 € actúa como fianza deducible al 100% en Stripe activando un cerrojo atómico serializable en base de datos: la fecha queda congelada sin riesgo de colisión ni doble reserva.',
+oraculo-canonical-rules-51-60.ts:62: 'Edwin Agudelo (e78903) actúa como Artista Paciente Cero: su tarifa canónica de 550,00 € (con 100 km incluidos desde Méntrida) y split 80/10/10 valida la logística y la pureza lírica en las 52 provincias españolas.',
+oraculo-canonical-rules-51-60.ts:73: 'Garantizar el plan B climático sin sobrecoste en el Caserío Otzarreta de 1902 (Derio, Bizkaia): comedor acristalado de 50 a 200 comensales ampliable a 350 en carpa/jardín, brasa de carbón de encina y sarmiento, y 120 plazas de aparcamiento privado.',
+oraculo-canonical-rules-51-60.ts:84: 'En caso de causa mayor sobrevenida debidamente acreditada (meteorológica extrema, salud o catástrofe), se garantiza el cambio de fecha a 0,00 € de penalización conservando el 100% de la fianza abonada.',
+oraculo-canonical-rules-51-60.ts:95: 'Las condiciones de barra libre, horarios y primeras marcas se rigen exclusivamente por los campos auditados en la ficha oficial del asador/finca, con garantía acústica estricta por debajo de 75 dB SPL.',
+oraculo-canonical-rules-51-60.ts:139: 'El cierre contractual se culmina conjugando la autoridad de los datos técnicos verificados en disco, la fianza atómica de 100 € como barrera de entrada y la escasez real de solo 1 fecha por día y recinto por temporada.',
+oraculo-canonical-rules-71-80.ts:10: *   - Regla 73: Cumplimiento Ley 37/2003 (< 75 dB SPL) y sonometría preventiva.
+oraculo-canonical-rules-71-80.ts:12: *   - Regla 75: Montaje concluido 2h antes y soundcheck silencioso in-ear.
+oraculo-canonical-rules-71-80.ts:62: 'Todo evento se dimensiona bajo la ratio de 10-12 W/pax y se calibra estrictamente por debajo de los 75 dB SPL ponderados conforme a la Ley 37/2003 del Ruido; se aplica monitorización sonométrica en tiempo real y queda prohibida cualquier promesa de inmunidad legal o elusión de sonómetros municipales.',
+oraculo-canonical-rules-71-80.ts:79: id: 75,
+oraculo-canonical-rules-71-80.ts:84: 'La infraestructura técnica, iluminación y cableado deben quedar 100% ensamblados y verificados un mínimo de 2 horas antes de la recepción de invitados; las pruebas de sonido previas al show se ejecutan mediante sistemas in-ear o monitorización silenciosa para no contaminar la atmósfera del cóctel.',
+oraculo-canonical-rules-81-90.ts:9: *   - Regla 82: Propinas digitales en Stripe Connect 100% íntegras para sala.
+oraculo-canonical-rules-81-90.ts:13: *   - Regla 86: Conciliación transparente del Split 80/10/10 y exportación contable.
+oraculo-canonical-rules-81-90.ts:14: *   - Regla 87: Caducidad de presupuesto a 15 días y bloqueo Price-Lock 100 €.
+oraculo-canonical-rules-81-90.ts:49: title: 'Propinas Digitales 100% Íntegras Vía Stripe Connect',
+oraculo-canonical-rules-81-90.ts:51: 'El sistema habilita módulo voluntario de gratificación digital transparente a través de Stripe Connect, transfiriendo el 100% del importe donado al equipo de sala, camareros y técnicos sin retención ni comisión de plataforma, conviviendo con el abono tradicional en mano.',
+oraculo-canonical-rules-81-90.ts:62: 'El motor de scoring asigna prioridad máxima («VIP_HOT») a toda cotización con aforo superior a 100 comensales o importe superior a 5.000 €, disparando una alerta instantánea a la Centralita WhatsApp (+34 693 693 048) con llamada o mensaje del Maître en menos de 15 minutos.',
+oraculo-canonical-rules-81-90.ts:93: title: 'Transparencia Contable del Split Soberano 80/10/10',
+oraculo-canonical-rules-81-90.ts:106: 'Las propuestas económicas tienen una validez legal estricta de 15 días naturales; el bloqueo de la fecha y la congelación de la tarifa frente a revisiones estacionales (Price-Lock) exigen la formalización del depósito canónico de 100,00 € deducible al 100%.',
+oraculo-canonical-rules-81-90.ts:139: 'Si una pareja o institución necesita aplazar su fecha por causa debidamente acreditada, el 100% de los anticipos y depósitos formalizados se custodia intacto para la nueva fecha acordada dentro de los siguientes 12 meses, disfrutando de prioridad absoluta de calendario sin recargo alguno.',
+oraculo-canonical-rules-91-100.ts:3: * REGLAS COGNITIVAS CANÓNICAS DEL ORÁCULO CEO (REGLAS 91 A 100) · EAR OS S-CLASS
+oraculo-canonical-rules-91-100.ts:7: * CULMINACIÓN CANÓNICA 100/100 · SELLADO FINAL POR EL DIRECTOR GENERALISTA:
+oraculo-canonical-rules-91-100.ts:8: *   - Regla 91: Exclusividad Territorial (100 km de blindaje para recintos fundadores).
+oraculo-canonical-rules-91-100.ts:14: *   - Regla 97: Saturación de Calendario: orden estricto de fianza 100 € sin subastas.
+oraculo-canonical-rules-91-100.ts:17: *   - Regla 100: El Juramento de Soberanía EAR OS (anti-intermediación parasitaria).
+oraculo-canonical-rules-91-100.ts:38: title: 'Exclusividad Territorial & Blindaje Comarcal de 100 km',
+oraculo-canonical-rules-91-100.ts:40: 'Los recintos fundadores catalogados como Paciente Cero (estándar Restaurante Otzarreta) disfrutan de un blindaje territorial estricto de 100 km de no-competencia dentro de su categoría, impidiendo la admisión de sedes rivales directas mientras mantengan activa su cuota de infraestructura y excelencia operativa.',
+oraculo-canonical-rules-91-100.ts:51: 'La centralita telefónica y de mensajería (+34 693 693 048) opera con asistencia de voz contextualizada que informa menús, aforos y disponibilidad técnica; ante eventos cualificados de alto impacto (> 5.000 € o > 100 pax), transfiere la llamada o el chat al Director Generalista / Maître en menos de 60 segundos con enlace directo a fianza Stripe.',
+oraculo-canonical-rules-91-100.ts:73: 'El núcleo de software, los modelos de optimización y la pasarela de pagos permanecen 100% centralizados bajo la arquitectura EAR OS; la expansión física y ejecución técnica se delega a coordinadores provinciales homologados en las 52 provincias españolas, regidos estrictamente por el Split Soberano 80/10/10.',
+oraculo-canonical-rules-91-100.ts:106: 'Queda prohibida toda subasta o especulación de fechas cuando un recinto esté ocupado; la asignación de calendario se rige por orden de fianza (100 €), y ante fechas completas, el sistema deriva al cliente a recintos federados afines con acuerdo de corretaje bilateral.',
+oraculo-canonical-rules-91-100.ts:108: 'Mantiene la pureza ética del ecosistema, evita fricción con clientes y monetiza el 100% de la sobredemanda generada.',
+oraculo-canonical-rules-91-100.ts:134: id: 100,

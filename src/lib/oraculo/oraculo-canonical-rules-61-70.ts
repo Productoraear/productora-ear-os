@@ -18,7 +18,9 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import { type OraculoCanonicalRule } from './oraculo-canonical-rules-1-50';
+import { ORACULO_CANONICAL_COPY } from './oraculo-canonical-rules-1-50';
+
+const COPY = ORACULO_CANONICAL_COPY;
 
 export interface OraculoCanonicalRuleBloque7 {
   readonly id: number;
@@ -36,8 +38,7 @@ export const ORACULO_RULES_BLOQUE_7: readonly OraculoCanonicalRuleBloque7[] = Ob
     block: 7,
     blockTitle: 'Alumbrado Monumental, Licitaciones LCSP & Alquiler de Alto Formato',
     title: 'Doble Vertiente: Contrato Menor B2G & Alto Ticket Privado',
-    directive:
-      'El catálogo de iluminación monumental opera bajo bifurcación estricta: canalización de contratos menores para Ayuntamientos e instituciones (< 14.250 / 14.500 € bajo LCSP) y paquetes de alquiler o venta para bodas de lujo, fincas y hoteles.',
+    directive: `El catálogo de iluminación monumental opera bajo bifurcación estricta: canalización de contratos menores para Ayuntamientos e instituciones (< ${COPY.techoB2g} / ${COPY.limiteLegalB2g} bajo LCSP) y paquetes de alquiler o venta para bodas de lujo, fincas y hoteles.`,
     rationale:
       'Permite monetizar el mismo arsenal de activos lumínicos tanto en la campaña invernal de instituciones públicas como en enlaces nupciales y galas corporativas de alta alcurnia.',
     invariantRef: 'src/data/luces-navidad.ts:CHRISTMAS_LIGHTING_PRODUCTS',

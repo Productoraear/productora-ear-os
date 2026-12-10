@@ -26,6 +26,7 @@ import {
   Modelo182Draft,
   VIMUME_FISCAL_SSOT 
 } from '@/lib/vimume-mecenazgo-engine';
+import { AJUSTE_PREVENTIVO_B2G_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface MecenazgoFiscalCalculatorProps {
   initialAmount?: number;
@@ -68,7 +69,12 @@ const PRESET_AMOUNTS = [
   { value: 500, label: '500 €', note: 'Bono Trimestral' },
   { value: 1200, label: '1.200 €', note: 'Programa Anual Sala' },
   { value: 3800, label: '3.800 €', note: 'Patrocinio Silver B2B' },
-  { value: 14250, label: '14.250 €', note: 'Tope Art. 118 LCSP' }
+  // T3 · F-10: el tope Art. 118 LCSP se LEE de la Zona Cero.
+  {
+    value: AJUSTE_PREVENTIVO_B2G_EUR,
+    label: `${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €`,
+    note: 'Tope Art. 118 LCSP'
+  }
 ];
 
 export function MecenazgoFiscalCalculator({

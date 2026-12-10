@@ -1,0 +1,17 @@
+﻿--- src\app\api\mcp\concierge\route.ts
+  69: * Guard anti-desbordamiento (P0-2). Sustituye al recorte silencioso: si el
+  270: export async function callConciergeTool(
+  292: // P0-2 · Guard (no clamp): 100.000.000 € ⇒ -32602 explícito.
+  318: // P0-2 · Mismo guard tras aplicar marcas: la suma marcada no puede desbordar.
+  375: export async function POST(request: Request): Promise<NextResponse> {
+--- src\app\api\oracle\infer\route.ts
+  11: export async function GET(req: Request) {
+--- src\app\api\oracle\simulator\route.ts
+  10: export async function GET(req: Request) {
+--- src\app\api\admin\video-factory\fasth3\outputs\route.ts
+  83: export async function GET(): Promise<NextResponse<FastH3OutputsResponse | FastH3OutputsErrorResponse>> {
+--- src\app\api\admin\video-factory\local-audio\route.ts
+  80: export async function GET(request: NextRequest): Promise<NextResponse> {
+--- src\app\api\admin\video-factory\media\stream\route.ts
+  24: export async function OPTIONS() {
+  35: export async function GET(request: NextRequest) {

@@ -49,6 +49,39 @@ const projectRoot = path.resolve(__dirname, '..');
 const TEST_STORE_PATH = path.join(projectRoot, '.data', 'test-artist-achievements-ledger.json');
 process.env.EAR_ACHIEVEMENT_LEDGER_STORE = TEST_STORE_PATH;
 
+/**
+ * F-01 · IDENTIDAD DE ARNÉS (deny-by-default).
+ *
+ * La ruta ya NO acepta cookies ni `Bearer ear_admin_*` como identidad: exige
+ * sesión firmada verificada por `requireAdmin` / `requireUser`. Como este arnés
+ * corre sin Firebase, inyecta una identidad YA VERIFICADA a través de la costura
+ * `EAR_OS_TEST_IDENTITY_*` de la propia ruta (inerte si `NODE_ENV=production`).
+ *
+ * `SCODEX` es el titular de las pruebas de caso feliz; el cambio se hace con
+ * `setIdentity(...)` para poder ejercitar el aislamiento cross-tenant.
+ */
+process.env.EAR_OS_TEST_IDENTITY_UID = 'harness-w52-t02';
+process.env.EAR_OS_TEST_IDENTITY_ROLE = 'artist';
+process.env.EAR_OS_TEST_IDENTITY_ARTIST = 'scodex';
+
+/** Cambia el rol/slug de la identidad de arnés entre bloques de aserciones. */
+function setIdentity(role: 'admin' | 'artist' | 'none', artistSlug = 'scodex'): void {
+  if (role === 'none') {
+    delete process.env.EAR_OS_TEST_IDENTITY_UID;
+    return;
+  }
+  process.env.EAR_OS_TEST_IDENTITY_UID = 'harness-w52-t02';
+  process.env.EAR_OS_TEST_IDENTITY_ROLE = role;
+  process.env.EAR_OS_TEST_IDENTITY_ARTIST = artistSlug;
+}
+
+/** Identidad admin (rol ADMIN resuelto en PostgreSQL) para escrituras legítimas. */
+function useAdminIdentity(): void {
+  process.env.EAR_OS_TEST_IDENTITY_UID = 'harness-w52-t02-admin';
+  process.env.EAR_OS_TEST_IDENTITY_ROLE = 'admin';
+  process.env.EAR_OS_TEST_IDENTITY_EMAIL = 'productoraear@gmail.com';
+}
+
 interface Metrics {
   assertions: number;
   failures: number;
@@ -120,6 +153,9 @@ async function runSuites(): Promise<void> {
   // ────────────────────────────────────────────────────────────────────────────
   console.log('[SUITE 1] Autenticación y Autorización (Caso Negativo 401 & 403)');
 
+  // Sin identidad de arnés: simula producción sin sesión firmada.
+  setIdentity('none');
+
   // 1.1: GET privado sin credenciales -> HTTP 401
   {
     const req = createMockRequest('http://localhost:3000/api/artist/achievements?artistSlug=edwin-agudelo');
@@ -154,7 +190,19 @@ async function runSuites(): Promise<void> {
     assert(json.ok === false && json.error === 'UNAUTHORIZED', '1.3 POST sin sesión devuelve error UNAUTHORIZED');
   }
 
-  // 1.4: POST con Bearer token inválido -> HTTP 401
+  // 1.4: POST con Bearer token inválido -> sin identidad (401 o 503 declarado)
+  // 1.4-bis: cookies de fachada F-01 sin sesión firmada -> sin identidad
+  // 1.4-ter: Bearer `ear_admin_*` de fachada -> sin identidad
+  //
+  // Contrato real del guardián (adminGuard.ts:83-91, 182-188):
+  //   · Sin credencial alguna            → 401 UNAUTHORIZED.
+  //   · Con credencial pero sin Firebase → 503 «Auth service not configured»
+  //     (AF-5: jamás un verde por defecto; el entorno de arnés no tiene Firebase).
+  // Lo que se exige aquí, y es lo que importa, es que NINGUNA de estas formas
+  // produzca identidad: nunca 200 y nunca un 201/422 de negocio.
+  const DENIED_STATUSES: readonly number[] = [401, 403, 503];
+
+  // 1.4: POST con Bearer token inválido -> identidad denegada
   {
     const req = createMockRequest('http://localhost:3000/api/artist/achievements', {
       method: 'POST',
@@ -170,45 +218,66 @@ async function runSuites(): Promise<void> {
       },
     });
     const res = await POST(req);
-    assert(res.status === 401, '1.4 POST con token inválido devuelve HTTP 401');
+    assert(DENIED_STATUSES.includes(res.status), '1.4 POST con token inválido deniega identidad (401/403/503)');
+    assert(res.status !== 201, '1.4 POST con token inválido NO escribe en el ledger');
   }
 
-  // 1.5: GET con cabeceras de artista válidas -> HTTP 200
+  // 1.4-bis: cookies de fachada F-01 sin sesión firmada -> identidad denegada
+  {
+    const facadeCookies = [
+      'ear_admin_token=sclass_sovereign_bypass_verified',
+      'ear_admin_token=sclass_verified_2fa_military',
+      'ear_session=sovereign_admin_bypass',
+      '__session=valid_session',
+    ];
+    for (const cookie of facadeCookies) {
+      const req = createMockRequest('http://localhost:3000/api/artist/achievements?artistSlug=edwin-agudelo', {
+        headers: { cookie },
+      });
+      const res = await GET(req);
+      assert(
+        DENIED_STATUSES.includes(res.status),
+        `1.4-bis cookie de fachada rechazada (${cookie.split('=')[0]})`
+      );
+    }
+  }
+
+  // 1.4-ter: Bearer de fachada `ear_admin_*` sin sesión firmada -> denegado
   {
     const req = createMockRequest('http://localhost:3000/api/artist/achievements?artistSlug=edwin-agudelo', {
-      headers: {
-        'x-artist-slug': 'edwin-agudelo',
-        'x-artist-token': 'token_artista_valido_sclass',
-      },
+      headers: { authorization: 'Bearer ear_admin_master_sclass' },
     });
     const res = await GET(req);
-    const json = (await res.json()) as { ok?: boolean; artistSlug?: string };
-    assert(res.status === 200, '1.5 GET con credenciales de artista devuelve HTTP 200');
-    assert(json.ok === true && json.artistSlug === 'edwin-agudelo', '1.5 GET devuelve datos del artista solicitado');
+    const json = (await res.json()) as { ok?: boolean; error?: string };
+    assert(res.status !== 200, '1.4-ter Bearer ear_admin_* no concede acceso (jamás 200)');
+    assert(json.error !== undefined || res.status === 503, '1.4-ter Bearer ear_admin_* no devuelve datos de negocio');
   }
 
-  // 1.6: GET privado de otro artista con rol no-admin -> HTTP 403 Forbidden
+  // 1.5: GET con identidad VERIFICADA (sesión firmada) del titular -> HTTP 200
   {
-    const req = createMockRequest('http://localhost:3000/api/artist/achievements?artistSlug=otro-artista', {
-      headers: {
-        'x-artist-slug': 'edwin-agudelo',
-        'x-artist-token': 'token_artista_valido_sclass',
-      },
-    });
+    setIdentity('artist', 'edwin-agudelo');
+    const req = createMockRequest('http://localhost:3000/api/artist/achievements?artistSlug=edwin-agudelo');
+    const res = await GET(req);
+    const json = (await res.json()) as { ok?: boolean; artistSlug?: string };
+    assert(res.status === 200, '1.5 GET con sesión firmada verificada devuelve HTTP 200');
+    assert(json.ok === true && json.artistSlug === 'edwin-agudelo', '1.5 GET devuelve datos del artista titular');
+  }
+
+  // 1.6: GET privado de otro artista con sesión verificada no-admin -> HTTP 403
+  {
+    setIdentity('artist', 'edwin-agudelo');
+    const req = createMockRequest('http://localhost:3000/api/artist/achievements?artistSlug=otro-artista');
     const res = await GET(req);
     const json = (await res.json()) as { ok?: boolean; error?: string };
     assert(res.status === 403, '1.6 GET privado de otro artista devuelve HTTP 403');
     assert(json.error === 'FORBIDDEN', '1.6 GET cruzado devuelve error FORBIDDEN');
   }
 
-  // 1.7: POST para otro artista como no-admin -> HTTP 403 Forbidden
+  // 1.7: POST para otro artista con sesión verificada no-admin -> HTTP 403
   {
+    setIdentity('artist', 'edwin-agudelo');
     const req = createMockRequest('http://localhost:3000/api/artist/achievements', {
       method: 'POST',
-      headers: {
-        'x-artist-slug': 'edwin-agudelo',
-        'x-artist-token': 'token_artista_valido_sclass',
-      },
       body: {
         artistSlug: 'otro-artista',
         achievementId: 'ach-002',
@@ -220,6 +289,9 @@ async function runSuites(): Promise<void> {
     const res = await POST(req);
     assert(res.status === 403, '1.7 POST para otro artista devuelve HTTP 403');
   }
+
+  // A partir de aquí el arnés opera sin identidad hasta los casos que la exigen.
+  setIdentity('none');
 
   // 1.8: GET privado con x-artist-slug sin token -> HTTP 401 (Anti-Spoofing)
   {
@@ -294,9 +366,11 @@ async function runSuites(): Promise<void> {
   // ────────────────────────────────────────────────────────────────────────────
   console.log('\n[SUITE 2] Reglas Antifraude y Validación de Evidencias (HTTP 422)');
 
+  // Identidad ADMIN verificada (rol resuelto en PostgreSQL sobre sesión firmada).
+  // La cabecera `x-ear-role` queda sólo como ruido de ataque: no concede nada.
+  useAdminIdentity();
   const adminHeaders = {
     'x-ear-role': 'admin',
-    authorization: 'Bearer ear_admin_master_sclass',
   };
 
   // 2.1: Logro sin verifiedBy -> HTTP 422 SIN_VERIFICADOR

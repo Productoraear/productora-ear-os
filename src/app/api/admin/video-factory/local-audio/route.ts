@@ -3,6 +3,8 @@ import fs from "fs";
 import path from "path";
 import { z } from "zod";
 
+import { requireAdmin } from "@/lib/security/adminGuard";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -78,6 +80,12 @@ function formatSize(size: number): string {
 }
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
+  // 🔐 F-08 · SEC-1 (default-deny): el índice de audio local expone rutas
+  // absolutas del sistema de archivos del compositor. Exige sesión firmada con
+  // rol ADMIN (`requireAdmin`): 401 sin credencial, 403 sin rol, 503 sin Firebase.
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const parsed = QuerySchema.safeParse({

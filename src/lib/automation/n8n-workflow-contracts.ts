@@ -34,6 +34,7 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
+import { VAT_RATE } from '@/lib/constants/ear-os-ssot';
 
 // ────────────────────────────────────────────────────────────────────────────
 // 1. CONSTANTES DEL CONTRATO
@@ -252,7 +253,7 @@ export const Wf02PaymentDispatchedSchema = z
     invoiceNumber: z
       .string()
       .regex(/^EAR-2027-\d{4}$/, 'Número de factura correlativo con formato EAR-2027-XXXX.'),
-    vatRatePct: z.union([z.literal(21), z.literal(10)]),
+    vatRatePct: z.union([z.literal(Math.round(VAT_RATE * 100)), z.literal(10)]),
     clientName: z.string().min(1).max(160),
     clientEmail: z.string().email().max(254),
     clientPhone: PhoneE164Schema.optional(),

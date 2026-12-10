@@ -23,6 +23,7 @@ import {
   type OtzarretaWeddingMenu,
 } from '@/lib/constants/otzarreta-entity';
 import { resolveProviderCalendarHref } from '@/lib/providers/provider-cta-engine';
+import { EZKERTZA_BERRIA_ENTITY } from '@/lib/constants/ezkertza-berria-entity';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 
 export interface MenuItem {
@@ -919,7 +920,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                   Consultar Disponibilidad
                 </SovereignWhatsAppButton>
                 <a
-                  href={resolveProviderCalendarHref({ slug: 'restaurante-otzarreta', category: 'catering' }, { intent: 'bloquear' })}
+                  href={resolveProviderCalendarHref({ slug: EZKERTZA_BERRIA_ENTITY.slug, category: 'catering' }, { intent: 'bloquear' })}
                   className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-5 py-2.5 text-xs font-extrabold text-black shadow-lg shadow-[#ecb613]/20 transition-all hover:bg-[#ffe066] sm:w-auto"
                 >
                   <CreditCard className="w-4 h-4 shrink-0" />
@@ -1089,7 +1090,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
 
                 <div className="space-y-2.5">
                   <a
-                    href={resolveProviderCalendarHref({ slug: 'restaurante-otzarreta', category: 'catering' }, { intent: 'bloquear' })}
+                    href={resolveProviderCalendarHref({ slug: EZKERTZA_BERRIA_ENTITY.slug, category: 'catering' }, { intent: 'bloquear' })}
                     className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 py-3.5 text-center text-xs font-extrabold text-black shadow-lg shadow-[#ecb613]/20 transition-all hover:bg-[#ffe066]"
                   >
                     <CreditCard className="w-4 h-4 shrink-0" />

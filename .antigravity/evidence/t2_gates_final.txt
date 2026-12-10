@@ -1,0 +1,48 @@
+[RUN] npm run verify:pricing
+  -> PASS (Exit 0)
+[RUN] npm run audit:ssot
+  -> FAIL (Exit 1)
+[RUN] npm run verify:logistics
+  -> PASS (Exit 0)
+[RUN] npm run verify:budget
+  -> PASS (Exit 0)
+[RUN] npm run verify:confianza
+  -> PASS (Exit 0)
+[RUN] npm run audit:cta-matrix
+  -> PASS (Exit 0)
+[RUN] npm run verify:provider-ctas
+  -> PASS (Exit 0)
+[RUN] npm run audit:phone
+  -> PASS (Exit 0)
+[RUN] npm run audit:admin
+  -> PASS (Exit 0)
+[RUN] npm run audit:http
+  -> PASS (Exit 0)
+[RUN] npm run audit:tariff-copy
+  -> PASS (Exit 0)
+[RUN] npm run audit:gates
+  -> PASS (Exit 0)
+[RUN] node scripts/verify_sonometro_pwa.cjs
+  -> PASS (Exit 0)
+[RUN] npm run audit:admin-ecosystem
+  -> PASS (Exit 0)
+[RUN] npm run verify:db-failure
+  -> PASS (Exit 0)
+[RUN] npm run verify:iban
+  -> PASS (Exit 0)
+[RUN] npm run audit:integrity
+  -> PASS (Exit 0)
+[RUN] npm run audit:metacompiler-enterprise:probe
+  -> FAIL (Exit 1)
+[RUN] npm run verify:middleware-reachability
+  -> PASS (Exit 0)
+[RUN] npm run verify:concierge-chips
+  -> PASS (Exit 0)
+[RUN] npm run lint
+  -> PASS (Exit 0)
+[RUN] npm run typecheck
+  -> PASS (Exit 0)
+
+============================================================
+FALLARON: npm run audit:ssot (exit 1), npm run audit:metacompiler-enterprise:probe (exit 1)
+============================================================

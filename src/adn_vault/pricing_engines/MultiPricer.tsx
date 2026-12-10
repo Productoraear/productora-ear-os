@@ -282,7 +282,7 @@ const MultiPricerContent = () => {
     try {
       const serviceObj = Object.values(SERVICES_CATALOG).flat().find(s => s.id === selectedServices[0]);
       const serviceName = serviceObj?.name || 'Mariachi Cuarteto Imperial';
-      const depositVal = quote?.depositAmount ?? 0.50;
+      const depositVal = quote?.depositAmount ?? DEPOSITO_STRIPE_EUR;
 
       const res = await fetch('/api/payments/checkout', {
         method: 'POST',
@@ -669,7 +669,7 @@ const MultiPricerContent = () => {
                   </div>
                   <div className="flex justify-between text-white/60">
                     <span>Depósito Garantía:</span>
-                    <span className="text-emerald-400 font-bold">{quote.depositAmount ?? 100} €</span>
+                    <span className="text-emerald-400 font-bold">{quote.depositAmount ?? DEPOSITO_STRIPE_EUR} €</span>
                   </div>
                 </div>
 
@@ -705,7 +705,7 @@ const MultiPricerContent = () => {
                 disabled={loading}
                 className="w-full py-4 bg-[#ecb613] hover:bg-amber-300 text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20 active:scale-95"
               >
-                <CreditCard size={16} /> Bloquear Fecha con Depósito ({quote?.depositAmount ?? 100}€)
+                <CreditCard size={16} /> Bloquear Fecha con Depósito ({quote?.depositAmount ?? DEPOSITO_STRIPE_EUR}€)
               </button>
 
               <button
@@ -1002,7 +1002,7 @@ const MultiPricerContent = () => {
             </span>
             <div className="flex items-baseline gap-1">
               <span className="text-2xl font-black text-white italic font-mono">{adjustedFinalTotal}€</span>
-              <span className="text-[10px] text-[#ecb613] font-mono">(Garantía: {quote?.depositAmount ?? 100}€)</span>
+              <span className="text-[10px] text-[#ecb613] font-mono">(Garantía: {quote?.depositAmount ?? DEPOSITO_STRIPE_EUR}€)</span>
             </div>
           </div>
           <div className="flex items-center gap-2">

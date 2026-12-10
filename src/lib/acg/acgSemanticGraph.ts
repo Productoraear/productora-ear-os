@@ -17,6 +17,7 @@ import {
   type FincaHomologada,
 } from '@/lib/constants/fincas-catalog';
 import type { AcgArtistOffer } from './acgDecisionEngine';
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
 
 /* ------------------------------------------------------------------ */
 /* Tipos                                                                */
@@ -187,7 +188,10 @@ export function buildMusicGroupJsonLd(offer: AcgArtistOffer): JsonLdMusicGroup {
   };
 }
 
-export function buildPriceJsonLd(priceEur: number, minPriceEur = 350): JsonLdPriceSpecification {
+export function buildPriceJsonLd(
+  priceEur: number,
+  minPriceEur: number = TARIFA_BASE_SOLISTA_EUR,
+): JsonLdPriceSpecification {
   return {
     '@type': 'PriceSpecification',
     price: priceEur,

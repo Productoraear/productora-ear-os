@@ -22,6 +22,7 @@ import {
   DISPLAY_PHONE,
   DispatchTemplateType
 } from '@/lib/whatsapp/whatsapp-dispatch';
+import { AJUSTE_PREVENTIVO_B2G_EUR, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -191,7 +192,7 @@ function WhatsAppDispatchContent(): ReactNode {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => { setTemplateType('solista'); setCustomPrice(350); }}
+                onClick={() => { setTemplateType('solista'); setCustomPrice(TARIFA_BASE_SOLISTA_EUR); }}
                 className={`p-3 rounded-xl border text-left font-mono text-xs flex items-center gap-2 transition-all ${templateType === 'solista'
                   ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]'
                   : 'bg-white/5 border-white/5 text-zinc-400 hover:text-white'
@@ -227,7 +228,7 @@ function WhatsAppDispatchContent(): ReactNode {
 
               <button
                 type="button"
-                onClick={() => { setTemplateType('b2g'); setCustomPrice(14250); }}
+                onClick={() => { setTemplateType('b2g'); setCustomPrice(AJUSTE_PREVENTIVO_B2G_EUR); }}
                 className={`p-3 rounded-xl border text-left font-mono text-xs flex items-center gap-2 transition-all ${templateType === 'b2g'
                   ? 'bg-cyan-950/30 border-cyan-500 text-cyan-400'
                   : 'bg-white/5 border-white/5 text-zinc-400 hover:text-white'

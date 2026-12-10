@@ -1,0 +1,12 @@
+﻿=== otzarreta-entity.ts key lines ===
+    return `${priceEur.toFixed(2).replace('.', ',')} â‚¬`;
+    slug: 'restaurante-otzarreta',
+    commercialName: 'Restaurante Ezkertza Berria',
+    weddingPriceFromEur: OTZARRETA_WEDDING_MENUS[0]?.priceEur ?? 0,
+    parkingSpaces: 120,
+    /** Plazas de la sede canÃ³nica en Derio (Bizkaia). */
+        {
+            slug: 'restaurante-ezkertza-berria',
+            address: 'Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia)',
+            parkingSpaces: 120,
+            features: Object.freeze([

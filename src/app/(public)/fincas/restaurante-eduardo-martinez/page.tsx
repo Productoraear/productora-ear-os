@@ -46,10 +46,17 @@ import {
 } from '@/lib/seo/otzarreta-dominance-engine';
 import { AlturaRestaurantInteractiveTour } from '@/components/venues/AlturaRestaurantInteractiveTour';
 import { EZKERTZA_STORYTELLING_CHAPTERS } from '@/lib/constants/ezkertza-storytelling-chapters';
+import { EZKERTZA_BERRIA_ENTITY } from '@/lib/constants/ezkertza-berria-entity';
 import { SovereignCollectiveEventBuilder } from '@/components/checkout/SovereignCollectiveEventBuilder';
 
+/**
+ * T3 · F-12: el CTA de reserva usa el SLUG CANÓNICO (mismo `id` que el
+ * checkout y la telemetría). Antes apuntaba a `restaurante-otzarreta`, un
+ * identificador que ya no existe en la ficha: el enlace generaba una URL de
+ * bloqueo de fecha para un proveedor inexistente.
+ */
 const EZKERTZA_CTA_SOURCE = {
-  slug: 'restaurante-otzarreta',
+  slug: EZKERTZA_BERRIA_ENTITY.slug,
   category: 'catering',
 } as const;
 

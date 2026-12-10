@@ -26,11 +26,21 @@
  *   · Cero llamadas a red: función determinista, sin I/O externa.
  *
  * SEC-1 (default-deny): sólo POST; el resto de verbos responde 405.
+ *
+ * 🔐 F-02 (P0) — AUTENTICACIÓN OBLIGATORIA + RATE-LIMIT POR USUARIO
+ *   · `requireUser`: sin sesión firmada (Bearer ID token de Firebase o cookie
+ *     `__session` verificada) la ruta responde 401. Una cookie `ear_role`
+ *     fabricada en el navegador ya NO abre esta puerta.
+ *   · Rate-limit POR USUARIO (no por IP): una IP compartida (oficina, 4G)
+ *     no puede agotar la cuota de otros operadores, y rotar IPs no multiplica
+ *     la cuota de un mismo `uid`.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+
+import { requireUser } from '@/lib/security/adminGuard';
 
 import { DEPOSITO_STRIPE_EUR, MAX_TOTAL_ESTIMADO_EUR, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
 import { computeSplit, type SplitBreakdown } from '@/lib/agents/pricing';
@@ -51,6 +61,79 @@ import { JSON_RPC_ERRORS } from '@/lib/mcp/concierge-tools';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
+
+/* ──────────────────────────────────────────────────────────────────────────── */
+/* Rate-limit por usuario (token-bucket en memoria)                            */
+/* ──────────────────────────────────────────────────────────────────────────── */
+
+/** Cuota de la casa: 60 tools/call por minuto y usuario autenticado. */
+const RATE_LIMIT_MAX_REQUESTS: number = 60;
+const RATE_LIMIT_WINDOW_MS: number = 60_000;
+const RATE_LIMIT_REFILL_MS: number = RATE_LIMIT_WINDOW_MS / RATE_LIMIT_MAX_REQUESTS;
+
+interface UserBucket {
+  tokens: number;
+  updatedAt: number;
+}
+
+const userBuckets = new Map<string, UserBucket>();
+
+/**
+ * Consume un token de la cuota del usuario. La clave es el `uid` verificado,
+ * nunca la IP: dos operadores tras el mismo NAT no se penalizan entre sí y el
+ * mismo `uid` no multiplica cuota cambiando de red.
+ */
+function consumeUserQuota(uid: string): { allowed: boolean; remaining: number; retryAfterSec: number } {
+  const now: number = Date.now();
+  const existing: UserBucket | undefined = userBuckets.get(uid);
+
+  let tokens: number = RATE_LIMIT_MAX_REQUESTS;
+  if (existing !== undefined) {
+    const elapsed: number = now - existing.updatedAt;
+    const refill: number = elapsed > 0 ? Math.floor(elapsed / RATE_LIMIT_REFILL_MS) : 0;
+    tokens = Math.min(RATE_LIMIT_MAX_REQUESTS, existing.tokens + Math.max(0, refill));
+  }
+
+  if (tokens <= 0) {
+    const retryAfterMs: number = Math.max(0, RATE_LIMIT_REFILL_MS - (now - (existing?.updatedAt ?? now)));
+    userBuckets.set(uid, { tokens: 0, updatedAt: now });
+    return { allowed: false, remaining: 0, retryAfterSec: Math.max(1, Math.ceil(retryAfterMs / 1000)) };
+  }
+
+  const nextTokens: number = tokens - 1;
+  userBuckets.set(uid, { tokens: nextTokens, updatedAt: now });
+
+  // Cota de memoria: purga de buckets inactivos dos ventanas completas.
+  if (userBuckets.size > 5_000) {
+    const cutoff: number = now - RATE_LIMIT_WINDOW_MS * 2;
+    for (const [key, bucket] of userBuckets) {
+      if (bucket.updatedAt < cutoff) userBuckets.delete(key);
+    }
+  }
+
+  return { allowed: true, remaining: nextTokens, retryAfterSec: 0 };
+}
+
+/** Sobre de error JSON-RPC con cabeceras de cuota y sin cacheo. */
+function quotaResponse(
+  id: string | number | null,
+  code: number,
+  message: string,
+  retryAfterSec: number,
+): NextResponse {
+  return NextResponse.json(
+    { jsonrpc: '2.0', id, error: { code, message } },
+    {
+      status: 429,
+      headers: {
+        'Cache-Control': 'no-store',
+        'Retry-After': String(retryAfterSec),
+        'X-RateLimit-Limit': String(RATE_LIMIT_MAX_REQUESTS),
+        'X-RateLimit-Remaining': '0',
+      },
+    },
+  );
+}
 
 /* ──────────────────────────────────────────────────────────────────────────── */
 /* Esquemas Zod estrictos (SEC-4): el cliente no cuela campos                  */
@@ -373,6 +456,20 @@ export function listConciergeTools(): { readonly tools: readonly unknown[] } {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  // 🔐 F-02 · SEC-1 (default-deny): identidad verificada ANTES de leer el body.
+  const auth = await requireUser(request);
+  if (!auth.ok) return auth.response;
+
+  const quota = consumeUserQuota(auth.uid);
+  if (!quota.allowed) {
+    return quotaResponse(
+      null,
+      JSON_RPC_ERRORS.INVALID_REQUEST,
+      `RATE_LIMIT_EXCEDIDO: máximo ${String(RATE_LIMIT_MAX_REQUESTS)} llamadas por minuto y usuario. Reintenta en ${String(quota.retryAfterSec)} s.`,
+      quota.retryAfterSec,
+    );
+  }
+
   let payload: unknown;
   try {
     payload = await request.json();

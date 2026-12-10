@@ -7,7 +7,8 @@ import { CENTRALITA } from '@/lib/phone-constants';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const TEST_DEPOSIT_CENTS = 100; // 1,00 €
+/** Importe de PRUEBA de pasarela (1,00 €): NO es el depósito canónico. */
+const TEST_DEPOSIT_CENTS = 1 * 100;
 
 export async function POST(req: NextRequest) {
   try {

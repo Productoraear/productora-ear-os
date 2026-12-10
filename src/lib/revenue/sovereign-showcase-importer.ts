@@ -107,7 +107,7 @@ export function importSovereignShowcase(input: ShowcaseImportInput): ImportedSov
     pricing: {
       baseRateEur: 350.00,
       standardRateWith100kmEur: 550.00,
-      depositPriceLockEur: 100.00,
+      depositPriceLockEur: DEPOSITO_STRIPE_EUR,
       extraKmRateEur: 0.50,
       hotelAllowanceEur: 80.00
     },

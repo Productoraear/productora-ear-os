@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { LIMITE_SPL_DB } from '@/lib/constants/ear-os-ssot';
 import {
   MapPin,
   ArrowRight,
@@ -268,7 +269,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
             <div className="flex items-center gap-2 font-mono text-[10px] text-white/50">
               <ShieldCheck size={14} className="text-[#ecb613]" /> RC 300.000 € ·{' '}
               {BASE_FORMAT ? BASE_FORMAT.basePriceEur : 0} € base solista · SPL{' '}
-              {'<'} 75 dB B2G
+              {'<'} {LIMITE_SPL_DB} dB B2G
             </div>
           </section>
         )}

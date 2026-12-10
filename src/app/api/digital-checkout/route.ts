@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,7 +65,7 @@ export async function POST(request: Request) {
       priceLock,
       validFrom: timestamp,
       validThrough: new Date(Date.now() + 72 * 60 * 60 * 1000).toISOString(),
-      depositPriceLockEur: 100,
+      depositPriceLockEur: DEPOSITO_STRIPE_EUR,
       splitSoberano: { artista: "80%", earOs: "10%", vimume: "10%" },
       details,
     },

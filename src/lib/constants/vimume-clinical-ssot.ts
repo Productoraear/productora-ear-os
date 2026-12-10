@@ -1,3 +1,4 @@
+import { LIMITE_SPL_DB } from '@/lib/constants/ear-os-ssot';
 /**
  * 🧬 VIMUME CLINICAL, NEUROACOUSTIC & SOVEREIGN SSOT
  * Fuente: Bloque 7 del Cuestionario Maestro de 200 Preguntas (Preguntas 121 a 140)
@@ -23,7 +24,7 @@ export interface VimumeSovereignFAQ {
 export const VIMUME_CLINICAL_SSOT = {
   // 1. Umbrales Neuroacústicos y Frecuencias
   FREQUENCY_GAMMA_HZ: 40,
-  ACOUSTIC_CEILING_DB_SPL: 75,
+  ACOUSTIC_CEILING_DB_SPL: LIMITE_SPL_DB,
   SESSION_MAX_MINUTES: 50,
   SESSION_OPTIMAL_MINUTES: 45,
   COHORT_SIZE_N: 45,

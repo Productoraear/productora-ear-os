@@ -18,7 +18,11 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import { type OraculoCanonicalRule } from './oraculo-canonical-rules-1-50';
+import { ORACULO_CANONICAL_COPY } from './oraculo-canonical-rules-1-50';
+import { CENTRALITA_EAR_OS, SOLISTA_KM_INCLUIDOS } from '@/lib/constants/ear-os-ssot';
+import { EZKERTZA_BERRIA_ENTITY, EZKERTZA_BERRIA_SEATING_PRESET } from '@/lib/constants/ezkertza-berria-entity';
+
+const COPY = ORACULO_CANONICAL_COPY;
 
 export interface OraculoCanonicalRuleBloque10 {
   readonly id: number;
@@ -35,9 +39,8 @@ export const ORACULO_RULES_BLOQUE_10: readonly OraculoCanonicalRuleBloque10[] = 
     id: 91,
     block: 10,
     blockTitle: 'Gobernanza Máxima, Constitución Tripartita & Juramento de Soberanía',
-    title: 'Exclusividad Territorial & Blindaje Comarcal de 100 km',
-    directive:
-      'Los recintos fundadores catalogados como Paciente Cero (estándar Restaurante Otzarreta) disfrutan de un blindaje territorial estricto de 100 km de no-competencia dentro de su categoría, impidiendo la admisión de sedes rivales directas mientras mantengan activa su cuota de infraestructura y excelencia operativa.',
+    title: `Exclusividad Territorial & Blindaje Comarcal de ${SOLISTA_KM_INCLUIDOS} km`,
+    directive: `Los recintos fundadores catalogados como Paciente Cero (estándar ${EZKERTZA_BERRIA_ENTITY.commercialName}) disfrutan de un blindaje territorial estricto de ${SOLISTA_KM_INCLUIDOS} km de no-competencia dentro de su categoría, impidiendo la admisión de sedes rivales directas mientras mantengan activa su cuota de infraestructura y excelencia operativa.`,
     rationale:
       'Fideliza al socio hostelero fundador convirtiéndolo en el bastión gastronómico y escénico indiscutible de su demarcación geográfica.',
     invariantRef: 'src/lib/constants/otzarreta-entity.ts:OTZARRETA_IDENTITY',
@@ -47,8 +50,7 @@ export const ORACULO_RULES_BLOQUE_10: readonly OraculoCanonicalRuleBloque10[] = 
     block: 10,
     blockTitle: 'Gobernanza Máxima, Constitución Tripartita & Juramento de Soberanía',
     title: 'Centralita de Voz Híbrida 24/7 con Despacho Express en < 60 Segundos',
-    directive:
-      'La centralita telefónica y de mensajería (+34 693 693 048) opera con asistencia de voz contextualizada que informa menús, aforos y disponibilidad técnica; ante eventos cualificados de alto impacto (> 5.000 € o > 100 pax), transfiere la llamada o el chat al Director Generalista / Maître en menos de 60 segundos con enlace directo a fianza Stripe.',
+    directive: `La centralita telefónica y de mensajería (${CENTRALITA_EAR_OS}) opera con asistencia de voz contextualizada que informa menús, aforos y disponibilidad técnica; ante eventos cualificados de alto impacto (> ${COPY.hitlUmbral} o > ${EZKERTZA_BERRIA_SEATING_PRESET.interiorSalon.capacityPax} pax), transfiere la llamada o el chat al Director Generalista / Maître en menos de 60 segundos con enlace directo a fianza Stripe.`,
     rationale:
       'Combina la inmediatez de la IA conversacional con el cierre cálido y de máxima autoridad del ser humano en transacciones de alto ticket.',
     invariantRef: 'ear-os-ssot.ts:TELEFONO_CENTRALITA',
@@ -102,8 +104,7 @@ export const ORACULO_RULES_BLOQUE_10: readonly OraculoCanonicalRuleBloque10[] = 
     block: 10,
     blockTitle: 'Gobernanza Máxima, Constitución Tripartita & Juramento de Soberanía',
     title: 'Saturación de Calendario & Derivación Fraterna a Fincas Aliadas',
-    directive:
-      'Queda prohibida toda subasta o especulación de fechas cuando un recinto esté ocupado; la asignación de calendario se rige por orden de fianza (100 €), y ante fechas completas, el sistema deriva al cliente a recintos federados afines con acuerdo de corretaje bilateral.',
+    directive: `Queda prohibida toda subasta o especulación de fechas cuando un recinto esté ocupado; la asignación de calendario se rige por orden de fianza (${COPY.deposito}), y ante fechas completas, el sistema deriva al cliente a recintos federados afines con acuerdo de corretaje bilateral.`,
     rationale:
       'Mantiene la pureza ética del ecosistema, evita fricción con clientes y monetiza el 100% de la sobredemanda generada.',
     invariantRef: 'ear-os-ssot.ts:DEPOSITO_STRIPE_EUR',

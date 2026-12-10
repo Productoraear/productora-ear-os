@@ -8,6 +8,7 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
+  AJUSTE_PREVENTIVO_B2G_EUR,
 } from '@/lib/constants/ear-os-ssot';
 
 interface PageProps {
@@ -19,7 +20,12 @@ interface PageProps {
 export const dynamicParams = true;
 export const revalidate = 3600;
 
-const B2G_TECHO_PREVENTIVO_EUR = 14250;
+/**
+ * T3 · F-10: el techo preventivo NO se escribe aquí.
+ * Se importa de la Zona Cero (`AJUSTE_PREVENTIVO_B2G_EUR` · INV-04) y se
+ * renombra localmente para no cambiar los puntos de uso.
+ */
+const B2G_TECHO_PREVENTIVO_EUR = AJUSTE_PREVENTIVO_B2G_EUR;
 const B2G_SEGURO_RC_EUR = 600000;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

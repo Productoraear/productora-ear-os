@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
+import { requireAdminFromHeaders } from "@/lib/security/adminGuard";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -81,6 +83,16 @@ function isSafeFilename(filename: string): boolean {
 }
 
 export async function GET(): Promise<NextResponse<FastH3OutputsResponse | FastH3OutputsErrorResponse>> {
+  // 🔐 F-08 · SEC-1 (default-deny): el listado de artefactos generados en disco
+  // no es un recurso público. `requireAdmin` exige Bearer ID token de Firebase o
+  // cookie `__session` verificada + rol ADMIN en PostgreSQL. 401/403/500/503.
+  // (El handler no recibe `Request` aguas abajo; se reconstruye desde el scope
+  // de la ruta para no alterar la firma consumida por el cliente.)
+  const auth = await requireAdminFromHeaders();
+  if (!auth.ok) return auth.response as unknown as NextResponse<
+    FastH3OutputsResponse | FastH3OutputsErrorResponse
+  >;
+
   try {
     const outputDir = path.join("H:", "ComfyUI", "output");
 

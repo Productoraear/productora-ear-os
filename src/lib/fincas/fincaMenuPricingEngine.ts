@@ -360,7 +360,7 @@ export function calculateFincaEventPricing(input: FincaMenuPricingInput): FincaM
   // 8. Rider Acústico y Sistema de Sonido Recomendado
   const recommendedWatts = guests * WATTS_PER_PAX;
   const maxDbSpl = LIMITE_SPL_DB;
-  const isCompliant = maxDbSpl <= 75;
+  const isCompliant = maxDbSpl <= LIMITE_SPL_DB;
   const systemRecommended = resolveAcousticSystem(recommendedWatts);
 
   // 9. Depósito de Bloqueo Deducible

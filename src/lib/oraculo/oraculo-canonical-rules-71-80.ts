@@ -18,7 +18,10 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import { type OraculoCanonicalRule } from './oraculo-canonical-rules-1-50';
+import { ORACULO_CANONICAL_COPY } from './oraculo-canonical-rules-1-50';
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
+
+const COPY = ORACULO_CANONICAL_COPY;
 
 export interface OraculoCanonicalRuleBloque8 {
   readonly id: number;
@@ -58,8 +61,7 @@ export const ORACULO_RULES_BLOQUE_8: readonly OraculoCanonicalRuleBloque8[] = Ob
     block: 8,
     blockTitle: 'Seguridad Operativa, Cumplimiento Normativo & Arbitraje Soberano',
     title: 'Cumplimiento Estricto Ley del Ruido & Sonometría Preventiva',
-    directive:
-      'Todo evento se dimensiona bajo la ratio de 10-12 W/pax y se calibra estrictamente por debajo de los 75 dB SPL ponderados conforme a la Ley 37/2003 del Ruido; se aplica monitorización sonométrica en tiempo real y queda prohibida cualquier promesa de inmunidad legal o elusión de sonómetros municipales.',
+    directive: `Todo evento se dimensiona bajo la ratio de ${WATTS_PER_PAX} W/pax y se calibra estrictamente por debajo de ${COPY.spl} ponderados conforme a la Ley 37/2003 del Ruido; se aplica monitorización sonométrica en tiempo real y queda prohibida cualquier promesa de inmunidad legal o elusión de sonómetros municipales.`,
     rationale:
       'Protege la licencia municipal de la finca o recinto y blinda jurídicamente al cliente contra denuncias vecinales o paralizaciones policiales in situ.',
     invariantRef: 'ear-os-ssot.ts:LIMITE_SPL_DB',

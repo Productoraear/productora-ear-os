@@ -2,19 +2,29 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Calculator, 
-  RotateCcw, 
-  PieChart, 
-  TrendingUp, 
-  Target, 
-  ShieldCheck, 
+import {
+  Calculator,
+  RotateCcw,
+  PieChart,
+  TrendingUp,
+  Target,
+  ShieldCheck,
   Sparkles,
   DollarSign
 } from 'lucide-react';
 
+import { SAFE_LCSP_CEILING_EUR } from '@/lib/constants/ear-os-ssot';
+
+/**
+ * Presupuesto de simulacion por defecto: techo seguro LCSP del SSOT.
+ * INV-10 - cero precios hardcodeados fuera de la Zona Cero. Un `15000` literal
+ * aterrizaba JUSTO por encima del techo B2G (14.250 EUR) y simulaba una
+ * operacion no licitable; ahora el valor nace del SSOT.
+ */
+const DEFAULT_BUDGET_EUR = Math.round(SAFE_LCSP_CEILING_EUR);
+
 export function FinancialSimulatorPanel() {
-  const [budget, setBudget] = useState(15000);
+  const [budget, setBudget] = useState(DEFAULT_BUDGET_EUR);
   const [productionPct, setProductionPct] = useState(40);
   const [talentPct, setTalentPct] = useState(40);
   const [contingencyPct, setContingencyPct] = useState(20);
@@ -32,7 +42,7 @@ export function FinancialSimulatorPanel() {
   const vimume10 = talentBudget * 0.1;
 
   const handleReset = () => {
-    setBudget(15000);
+    setBudget(DEFAULT_BUDGET_EUR);
     setProductionPct(40);
     setTalentPct(40);
     setContingencyPct(20);

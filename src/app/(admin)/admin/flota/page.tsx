@@ -43,6 +43,7 @@ import {
   type MultiRailExecutionResult,
 } from '@/lib/compiler/multi-rail-execution';
 import { INITIAL_INVENTORY, InventoryEngine, InventoryItem } from '@/lib/constants/inventory-catalog';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 /* ========================================================================== */
 /* CONTRATO DE DATOS ZOD ESTRICTO (NIVEL 5)                                   */
@@ -473,7 +474,7 @@ export default function FlotaAdminCatminPage() {
             <tbody className="divide-y divide-zinc-900">
               {INITIAL_INVENTORY.map((item) => {
                 const available = InventoryEngine.getAvailableStock(item.id);
-                const fianzaMinima = Math.max(50, Math.round(item.dailyPrice * 0.5));
+                const fianzaMinima = DEPOSITO_STRIPE_EUR;
                 return (
                   <tr key={item.id} className="hover:bg-white/[0.02] transition-colors">
                     <td className="py-3 pr-4">

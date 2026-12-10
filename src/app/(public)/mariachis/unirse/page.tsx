@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import MariachiJoinNetwork from '@/components/mariachi/MariachiJoinNetwork';
 import { isInvitationCode } from '@/lib/mariachi/network-outreach';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 const BASE_URL =
     process.env.NEXT_PUBLIC_BASE_URL || 'https://www.productoraear.com';
@@ -28,7 +30,7 @@ function sanitizeProvince(raw: string | undefined): string {
 export const metadata: Metadata = {
     title: 'Alta de agrupaciones de mariachi · 0 € de cuota fija',
     description:
-        'Registra tu agrupación de mariachi: sin alta, sin mensualidad y sin coste por contacto. Solo compartes el 10 % de infraestructura cuando el bolo se cobra y el depósito de 100 € es deducible para el cliente.',
+        'Registra tu agrupación de mariachi: sin alta, sin mensualidad y sin coste por contacto. Solo compartes el 10 % de infraestructura cuando el bolo se cobra y el depósito de ${formatEurCopy(DEPOSITO_STRIPE_EUR)} es deducible para el cliente.',
     alternates: { canonical: `${BASE_URL}/mariachis/unirse` },
     openGraph: {
         type: 'website',

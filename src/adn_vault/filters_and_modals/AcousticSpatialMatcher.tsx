@@ -75,7 +75,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
               m2,
               pax,
               eventDate,
-              deposit: 0.50
+              deposit: DEPOSITO_STRIPE_EUR
             }
           })
         });

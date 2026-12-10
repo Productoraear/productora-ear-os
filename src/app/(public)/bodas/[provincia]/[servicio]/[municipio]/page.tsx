@@ -27,6 +27,8 @@ import {
   getCanonicalService
 } from '@/lib/navigation/canonical-taxonomy';
 import { composeIntentLanding } from '@/lib/seo/intent-70-30-composer';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 // ISR ligero para proteger el presupuesto de build (< 60s, INV-15)
 export const dynamicParams = true;
@@ -356,7 +358,7 @@ export default async function LocalMunicipalityPage({ params }: PageProps) {
                 ¿Celebras tu Evento en {townName}?
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 font-light">
-                Presupuesto estimado de {composed.quoteSummary.totalEstimatedEur} € con {distanceKm} km auditados. Bloquea la fecha con el depósito de 100 € deducible o solicita confirmación inmediata vía WhatsApp.
+                Presupuesto estimado de {composed.quoteSummary.totalEstimatedEur} € con {distanceKm} km auditados. Bloquea la fecha con el depósito de {formatEurCopy(DEPOSITO_STRIPE_EUR)} deducible o solicita confirmación inmediata vía WhatsApp.
               </p>
             </div>
 

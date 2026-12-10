@@ -1,0 +1,10 @@
+﻿=== CONSENTIMIENTO/DSAR/RGPD ===
+consentGiven = 0
+consentimiento = 67
+DSAR = 0
+dsar = 0
+derechoAlOlvido = 0
+erasureRequest = 0
+gdprConsent = 0
+--- MATH RANDOM in money/identity paths ---
+src\app\api\affiliates\register\route.ts:77: const uniqueSuffix = Math.floor(1000 + Math.random() * 9000);

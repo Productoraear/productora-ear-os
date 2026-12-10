@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 import { fetchTedNotices } from './ted-connector';
+import { LIMITE_B2G_LCSP_EUR } from '@/lib/constants/ear-os-ssot';
 
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
@@ -65,7 +66,8 @@ function escapeHtml(text: string): string {
 }
 
 function formatAlertMessageHtml(item: Licitacion): string {
-  const isMenor = item.presupuestoMaximo <= 15000;
+  // T3 · F-11: el umbral del contrato menor (Art. 118 LCSP) se LEE del SSOT.
+  const isMenor = item.presupuestoMaximo <= LIMITE_B2G_LCSP_EUR;
   const ofertaSugerida = isMenor 
     ? (item.presupuestoMaximo * 0.95).toFixed(2)
     : (item.presupuestoMaximo * 0.92).toFixed(2);
@@ -112,7 +114,8 @@ export async function runHunterB2GScan() {
   for (const notice of scan.notices) {
     const cpvCode = notice.classificationCpvs[0] ?? '92300000-4';
     const baseValue = notice.baseValueEur ?? 0;
-    const isMenor = baseValue > 0 && baseValue <= 15000;
+    // T3 · F-11: umbral LCSP desde la Zona Cero (INV-04).
+    const isMenor = baseValue > 0 && baseValue <= LIMITE_B2G_LCSP_EUR;
 
     const item: Licitacion = {
       id: `TED-${notice.publicationNumber || 'UNKNOWN'}`,
@@ -122,7 +125,7 @@ export async function runHunterB2GScan() {
       cpv: cpvCode,
       tipoContrato: isMenor
         ? 'Menor (Art. 118)'
-        : baseValue > 15000
+        : baseValue > LIMITE_B2G_LCSP_EUR
           ? 'Licitación Mayor Gran Formato'
           : 'Abierto Simplificado',
       linkPliego: notice.noticeUrl ?? 'https://ted.europa.eu',

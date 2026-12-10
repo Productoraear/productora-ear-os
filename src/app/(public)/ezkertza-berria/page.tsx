@@ -12,8 +12,12 @@ import {
   EZKERTZA_BERRIA_ENTITY,
   EZKERTZA_BERRIA_SEATING_PRESET,
   EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM,
-  EZKERTZA_BERRIA_PHOTOS,
 } from '@/lib/constants/ezkertza-berria-entity';
+/**
+ * T3 · F-12: las fotografías siguen en el catálogo histórico del adaptador
+ * (se migrarán con el resto de activos visuales en T4).
+ */
+import { EZKERTZA_BERRIA_PHOTOS } from '@/lib/constants/otzarreta-entity';
 import {
   buildDemandWhatsappUrl,
   sanitizeSchemaContact,

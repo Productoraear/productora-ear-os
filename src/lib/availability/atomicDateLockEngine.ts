@@ -25,6 +25,7 @@ import { prisma } from '@/lib/prisma';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { reserveEntitySlot, releaseEntitySlot } from '@/lib/calendar/entity-calendar-store';
 import { CALENDAR_ENTITY_KINDS, type CalendarEntityKind } from '@/lib/calendar/entity-calendar-types';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 // ============================================================================
 // TIPOS Y CONTRATOS PÚBLICOS
@@ -385,7 +386,7 @@ function computePriceLockSha256(data: {
     data.entitySlug || 'edwin-agudelo',
     data.clientName || 'Cliente EAR OS',
     (data.totalAmountEur ?? 350).toFixed(2),
-    (data.depositAmountEur ?? 100).toFixed(2),
+    (data.depositAmountEur ?? DEPOSITO_STRIPE_EUR).toFixed(2),
     data.stripeSessionId || 'OFFLINE_PRICE_LOCK_SEAL',
   ].join('::');
   return createHash('sha256').update(payload).digest('hex');

@@ -1,3 +1,4 @@
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 // EAR OS V2.4 // AtmosphereMatcher Engine
 
 export interface VenueSpecs {
@@ -29,7 +30,7 @@ export interface FinancialSplit {
   vimumeShare: number;
 }
 
-const WATTS_PER_GUEST_BASE: number = 12;
+const WATTS_PER_GUEST_BASE: number = WATTS_PER_PAX;
 const OUTDOOR_MULTIPLIER: number = 1.4;
 const INDOOR_MULTIPLIER: number = 1.0;
 const DENSITY_WARNING_THRESHOLD: number = 3;

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import * as Slider from "@radix-ui/react-slider";
 import { LockIcon, SparklesIcon, Lock as CandadoIcon } from "lucide-react";
 import { motion } from "framer-motion";
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 const mockProviders = [
   { id: 1, name: "Artista A", category: "Artistas", price: 500, rating: 4.8, image: "/abstract-dark-1.jpg" },
@@ -13,7 +14,7 @@ const mockProviders = [
 ];
 
 const NeuralJourney = () => {
-  const [deposit, setDeposit] = useState(100);
+  const [deposit, setDeposit] = useState(DEPOSITO_STRIPE_EUR);
   const [artists, setArtists] = useState(350);
   const [logistica, setLogistica] = useState(50);
   const [presupuestoTotal, setPresupuestoTotal] = useState(5000);

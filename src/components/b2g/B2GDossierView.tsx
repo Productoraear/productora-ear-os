@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { Landmark, Printer, CheckCircle, FileText } from "lucide-react";
+import { AJUSTE_PREVENTIVO_B2G_EUR } from "@/lib/constants/ear-os-ssot";
 
 interface DesgloseEconomico {
   techoPresupuestario: number;
@@ -42,7 +43,14 @@ interface B2GDossierViewProps {
   presupuestoMax?: number;
 }
 
-const DEFAULT_CEILING_EUR = 14250;
+/**
+ * Techo por defecto del dossier B2G.
+ *
+ * T3 · F-10: se LEE de la Zona Cero (`AJUSTE_PREVENTIVO_B2G_EUR`, Art. 118 LCSP
+ * -5%). Si el CEO mueve el techo, este componente no puede quedarse publicando
+ * el importe antiguo.
+ */
+const DEFAULT_CEILING_EUR: number = AJUSTE_PREVENTIVO_B2G_EUR;
 
 const eur = (value: number): string =>
   new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(value);

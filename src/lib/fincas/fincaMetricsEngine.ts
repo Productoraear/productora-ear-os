@@ -1,27 +1,29 @@
 /**
  * MOTOR DE MÉTRICAS EJECUTIVAS PARA FINCAS (SSOT BLOQUE 5 + REGLAS S-CLASS)
  *
- * Reglas de negocio inmutables usadas por este motor:
- * - Tarifa Base Solista (Edwin Agudelo): 350,00 €.
- * - Logística: 0,50 €/km desde Méntrida a partir del km 50. +80 € (Hotel) si
- *   hora fin >= 1:00 AM o distancia > 200 km.
- * - Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME.
- * - Cierre: Depósito de 100,00 € en Stripe (Price-Lock SHA-256 válido 24h-72h).
- * - Rider Acústico: 12 W/pax (Bose F1 812 / S1 Pro, Shure Beta 87A).
- * - Límite B2G (Art. 118 LCSP): < 15.000,00 € (ajuste preventivo 14.250,00 €) y < 75 dB SPL.
+ * T3 · F-10 / F-11: las reglas NO se escriben aquí; se LEEN de la Zona Cero.
+ * El objeto `SSOT` que sigue es un ALIAS tipado, no una segunda verdad.
  */
-
 import {
   FincaHomologada,
   SCLASS_12_FINCAS_HOMOLOGADAS,
 } from '@/lib/constants/fincas-catalog';
 import {
-  LIMITE_B2G_LCSP_EUR,
-  SAFE_LCSP_CEILING_EUR,
+  AJUSTE_PREVENTIVO_B2G_EUR,
   DEPOSITO_STRIPE_EUR,
+  HORA_FIN_HOTEL as SSOT_HORA_FIN_HOTEL,
+  LIMITE_B2G_LCSP_EUR,
+  LIMITE_SPL_DB as SSOT_LIMITE_SPL_DB,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SAFE_LCSP_CEILING_EUR,
   SPLIT_SOBERANO,
+  SUPLEMENTO_HOTEL_EUR,
+  TARIFA_BASE_SOLISTA_EUR as SSOT_TARIFA_BASE_SOLISTA_EUR,
+  WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
-import { eurToCents, centsToEur } from '@/lib/budget/budget-allocator-engine';
+import { eurToCents } from '@/lib/budget/budget-allocator-engine';
 
 export const PACTO_100_FUNDADORES_SSOT = {
   MAX_FUNDADORES_CUPO: 100,
@@ -36,21 +38,33 @@ export const PACTO_100_FUNDADORES_SSOT = {
   DIAS_LIQUIDACION_SLA: 7,
 } as const;
 
+/**
+ * Alias tipado del SSOT para los consumidores de este motor.
+ *
+ * Cada campo es una REFERENCIA a la Zona Cero: mover un precio en
+ * `ear-os-ssot.ts` mueve este objeto sin editar nada aquí (INV-10).
+ * `LIMITE_B2G_LCSV_EUR` (typo histórico) se conserva como alias deprecado para
+ * no romper a sus consumidores.
+ */
 export const SSOT = {
-  TARIFA_BASE_SOLISTA_EUR: 350,
-  LOGISTICA_EUR_KM: 0.5,
-  UMBRAL_KM_GRATIS: 50,
-  HOTEL_EUR: 80,
-  HORA_FIN_HOTEL: 1,
-  DISTANCIA_HOTEL_KM: 200,
-  SPLIT_ARTISTA_PCT: 0.8,
-  SPLIT_EAR_PCT: 0.1,
-  SPLIT_VIMUME_PCT: 0.1,
-  DEPOSITO_STRIPE_EUR: 100,
-  RIDER_W_PAX: 12,
+  TARIFA_BASE_SOLISTA_EUR: SSOT_TARIFA_BASE_SOLISTA_EUR,
+  LOGISTICA_EUR_KM: LOGISTICA_EUR_PER_KM,
+  UMBRAL_KM_GRATIS: LOGISTICA_KM_EXENTOS,
+  HOTEL_EUR: SUPLEMENTO_HOTEL_EUR,
+  HORA_FIN_HOTEL: SSOT_HORA_FIN_HOTEL,
+  DISTANCIA_HOTEL_KM: LOGISTICA_KM_HOTEL,
+  SPLIT_ARTISTA_PCT: SPLIT_SOBERANO.artista,
+  SPLIT_EAR_PCT: SPLIT_SOBERANO.earOs,
+  SPLIT_VIMUME_PCT: SPLIT_SOBERANO.vimume,
+  DEPOSITO_STRIPE_EUR,
+  RIDER_W_PAX: WATTS_PER_PAX,
+  LIMITE_B2G_LCSP_EUR,
+  /** @deprecated typo histórico (`LCSV`); usa `LIMITE_B2G_LCSP_EUR`. */
   LIMITE_B2G_LCSV_EUR: LIMITE_B2G_LCSP_EUR,
-  AJUSTE_PREVENTIVO_B2G_EUR: SAFE_LCSP_CEILING_EUR,
-  LIMITE_SPL_DB: 75,
+  /** El techo operativo es el ajuste preventivo (95 % del límite legal). */
+  AJUSTE_PREVENTIVO_B2G_EUR,
+  SAFE_LCSP_CEILING_EUR,
+  LIMITE_SPL_DB: SSOT_LIMITE_SPL_DB,
   PRECIO_SONIDO_POR_PAX_B2C: 6.5,
   COMISION_MEDIA_BODAS_NET_PCT: 0.18,
   TICKET_MEDIO_BODA_EUR: 18000,
@@ -186,7 +200,7 @@ export function calcularProfitability(finca: FincaHomologada, eventosAnio = 28):
 }
 
 export function buildComparativaBodasNetVsEarOs(): BodasNetVsEarOsRow[] {
-  const depositoCierreEarOs = 100;
+  const depositoCierreEarOs = DEPOSITO_STRIPE_EUR;
 
   return [
     {

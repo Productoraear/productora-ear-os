@@ -1,0 +1,25 @@
+﻿=== PBT / property tests ===
+fast-check = 3
+fc.assert = 8
+fc.property = 8
+property-based = 13
+Math.random\(\) = 207
+safeParse = 243
+--- seating-planner ---
+
+FullName                                                                           
+--------                                                                           
+D:\EAR_OS_V2\EAR_OS_V2\src\components\ezkertza-berria\EzkertzaSeatingWowSection.tsx
+D:\EAR_OS_V2\EAR_OS_V2\src\components\seating\SeatingBoard.tsx                     
+D:\EAR_OS_V2\EAR_OS_V2\src\components\seating\SeatingGuestPanel.tsx                
+D:\EAR_OS_V2\EAR_OS_V2\src\components\seating\SeatingHeaderActions.tsx             
+D:\EAR_OS_V2\EAR_OS_V2\src\components\seating\SeatingPlanner.tsx                   
+D:\EAR_OS_V2\EAR_OS_V2\src\components\seating\SeatingPrintSheet.tsx                
+D:\EAR_OS_V2\EAR_OS_V2\src\components\seating\SeatingValuePanel.tsx                
+D:\EAR_OS_V2\EAR_OS_V2\src\components\vanguardia\SeatingPlannerPreview.tsx         
+D:\EAR_OS_V2\EAR_OS_V2\src\lib\seating\seating-codec.ts                            
+D:\EAR_OS_V2\EAR_OS_V2\src\lib\seating\seating-plan.ts                             
+D:\EAR_OS_V2\EAR_OS_V2\src\lib\seating\seating-pricing.ts                          
+D:\EAR_OS_V2\EAR_OS_V2\src\lib\seating\seating-room.ts                             
+
+

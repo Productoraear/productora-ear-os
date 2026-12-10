@@ -399,7 +399,7 @@ const MultiPricerContent = () => {
     return Array.from({ length: stressServiceCount }, (_, idx) => ({
       id: `stress-svc-${idx + 1}`,
       label: `Servicio Modular S-Class #${String(idx + 1).padStart(2, '0')}`,
-      priceCents: 100, // 1,00 € en céntimos enteros
+      priceCents: Math.round(DEPOSITO_STRIPE_EUR * 100), // 1,00 € en céntimos enteros
     }));
   }, [stressServiceCount]);
 

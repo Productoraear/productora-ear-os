@@ -1,3 +1,4 @@
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 export type VenueType = 'OPEN_AIR' | 'GLASS_DOME' | 'THEATER_HALL' | 'TENT';
 
 export interface MicrophoneOption {
@@ -554,7 +555,7 @@ export function generateOrchestra(size: number): MusicianPosition[] {
 }
 
 export function calculateAcoustics(size: number, venue: VenueType) {
-  const baseWattsPerPax = 12;
+  const baseWattsPerPax = WATTS_PER_PAX;
   const estimatedAudience = size * 25;
   const totalWatts = estimatedAudience * baseWattsPerPax;
   

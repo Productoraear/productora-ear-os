@@ -1,0 +1,9 @@
+﻿=== consent/affiliateProfile in sentinel ===
+124: * Persistencia real en PostgreSQL (`providerProfile` + `AffiliateProfile`).
+134: export type SentinelPrisma = Pick<PrismaClient, 'providerProfile' | 'affiliateProfile'>;
+202: db.providerProfile.findMany({
+207: db.affiliateProfile.findMany({
+219: penaltyRequired: !suspendedProvider.slug?.startsWith('blk-'),
+220: level: suspendedProvider.slug?.startsWith('blk-')
+223: reason: 'providerProfile.status=SUSPENDED',
+238: reason: 'AffiliateProfile.isActive=false',

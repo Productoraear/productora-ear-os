@@ -1,0 +1,29 @@
+﻿export const OTZARRETA_ENTITY = Object.freeze({
+    /** Identificador estable usado por checkout y telemetrÃ­a. */
+    id: 'restaurante-otzarreta',
+    slug: 'restaurante-otzarreta',
+    commercialName: 'Restaurante Ezkertza Berria',
+    legalName: 'Restaurante Ezkertza Berria',
+    /** Municipio canÃ³nico publicado por el restaurante. */
+    municipality: 'Derio',
+    municipalityAliases: Object.freeze(['Derio', 'Txorierri', 'Gran Bilbao']),
+    /** Provincia canÃ³nica en euskera + alias castellano usado en el censo. */
+    province: 'Bizkaia',
+    provinceAlias: 'Vizcaya',
+    autonomousCommunity: 'PaÃ­s Vasco',
+    country: 'EspaÃ±a',
+    postalCode: '48160',
+    streetAddress: 'Santo Domingo Hiribidea, 13',
+    fullAddress: 'Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia)',
+    geo: Object.freeze({ lat: 43.2928, lng: -2.8833 }),
+    /** TelÃ©fonos reales publicados en dominio propio (NO centralita). */
+    phones: Object.freeze(['+34 944 544 476', '+34 619 455 396']),
+    primaryPhone: '+34 944 544 476',
+    primaryPhoneRaw: '+34944544476',
+--- EZKERTZA entity head ---
+export {
+  OTZARRETA_ENTITY as EZKERTZA_BERRIA_ENTITY,
+  OTZARRETA_SEATING_PRESET as EZKERTZA_BERRIA_SEATING_PRESET,
+  OTZARRETA_WEDDING_MENUS_CLAIM as EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM,
+  OTZARRETA_PHOTOS as EZKERTZA_BERRIA_PHOTOS,
+} from './otzarreta-entity';

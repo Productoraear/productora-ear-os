@@ -304,3 +304,7 @@ EAR_OS_GENOMA_TOTAL_*.md
 # Exportaciones crudas de workflows reales de n8n (nunca subir al repo)
 n8n-workflows/live_export/
 
+
+# T3 · dumps de build/lint (ruido, no evidencia contractual)
+.antigravity/evidence/build_tail.txt
+.antigravity/evidence/t2_lint.txt

@@ -1,0 +1,9 @@
+﻿=== MCP: signed manifest / traceparent / HITL ===
+traceparent = 0
+signedManifest = 0
+toolManifest = 0
+manifestSha256 = 4
+hitl = 325
+HITL = 325
+resource_indicator = 0
+resourceIndicator = 0

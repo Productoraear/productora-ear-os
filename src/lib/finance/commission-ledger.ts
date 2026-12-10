@@ -12,6 +12,7 @@
 
 import crypto from 'node:crypto';
 import { SPLIT_SOBERANO } from '@/lib/constants/ear-os-ssot';
+import { VAT_RATE } from '@/lib/constants/ear-os-ssot';
 
 export interface SplitCentsBreakdown {
   totalBaseCents: number;
@@ -36,7 +37,7 @@ export interface SplitCalculationInput {
 export function calculateCommissionLedgerSplitCents(input: SplitCalculationInput): SplitCentsBreakdown {
   const totalBaseCents = Math.round(input.totalBaseEur * 100);
   const depositCents = Math.round((input.depositPaidEur ?? 0) * 100);
-  const vatRate = input.vatRatePercent ?? 21;
+  const vatRate = input.vatRatePercent ?? Math.round(VAT_RATE * 100);
 
   // Exact 80/10/10 split in integer cents
   const earOsCents = Math.floor(totalBaseCents * SPLIT_SOBERANO.earOs);

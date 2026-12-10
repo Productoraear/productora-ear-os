@@ -10,6 +10,7 @@
  */
 
 import crypto from 'node:crypto';
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 
 export interface AcousticEvaluationInput {
   venueName: string;
@@ -45,7 +46,7 @@ export interface AcousticCertificateReport {
 
 export function evaluateAcousticCompliance(input: AcousticEvaluationInput): AcousticCertificateReport {
   const legalMaxSplDb = 75.0;
-  const maxAllowedWattsPerPax = 12.0;
+  const maxAllowedWattsPerPax = WATTS_PER_PAX;
 
   const pax = Math.max(1, input.attendeesCount);
   const wattsPerPax = Math.round((input.totalSystemPowerWattsRms / pax) * 100) / 100;

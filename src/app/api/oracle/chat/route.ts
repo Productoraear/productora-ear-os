@@ -141,11 +141,27 @@ function buildDeterministicExecutiveReply(query: string): string {
   ].join('\n');
 }
 
-export async function GET() {
-  return NextResponse.json({
-    status: 'ok',
-    route: '/api/oracle/chat',
-  });
+/**
+ * 🔐 SEC-1 · Health-check del Oráculo. La ruta completa vive en un prefijo
+ * privilegiado y consume motores de pago, así que el sondeo NO es público:
+ * exige sesión verificada antes de confirmar que el endpoint existe (un 401 en
+ * anónimo no confirma ni niega la ruta).
+ */
+export async function GET(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  return NextResponse.json(
+    {
+      status: 'ok',
+      route: '/api/oracle/chat',
+      probed: true,
+      source: 'live',
+      mode: 'REAL',
+      checkedAt: new Date().toISOString(),
+    },
+    { headers: { 'Cache-Control': 'no-store' } },
+  );
 }
 
 /**

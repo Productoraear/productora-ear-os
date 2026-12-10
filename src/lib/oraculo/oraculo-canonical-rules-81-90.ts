@@ -18,7 +18,9 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-import { type OraculoCanonicalRule } from './oraculo-canonical-rules-1-50';
+import { ORACULO_CANONICAL_COPY } from './oraculo-canonical-rules-1-50';
+
+const COPY = ORACULO_CANONICAL_COPY;
 
 export interface OraculoCanonicalRuleBloque9 {
   readonly id: number;
@@ -90,9 +92,8 @@ export const ORACULO_RULES_BLOQUE_9: readonly OraculoCanonicalRuleBloque9[] = Ob
     id: 86,
     block: 9,
     blockTitle: 'Experiencia VIP, Resiliencia de Sala, Split & Fianza Soberana',
-    title: 'Transparencia Contable del Split Soberano 80/10/10',
-    directive:
-      'El portal del proveedor refleja en tiempo real la liquidación exacta de cada servicio desglosada bajo el canon SSOT: 80% artista/ejecutor, 10% plataforma/centralita y 10% fondo de contingencia/reinversión, con exportación contable en PDF/CSV y payout directo en Stripe Connect.',
+    title: `Transparencia Contable del Split Soberano ${COPY.split}`,
+    directive: `El portal del proveedor refleja en tiempo real la liquidación exacta de cada servicio desglosada bajo el canon SSOT: ${COPY.splitArtista} artista/ejecutor, ${COPY.splitEarOs} plataforma/centralita y ${COPY.splitVimume} fondo de contingencia/reinversión, con exportación contable en PDF/CSV y payout directo en Stripe Connect.`,
     rationale:
       'Garantiza la lealtad incondicional de los mejores artistas y fincas de España gracias a una transparencia financiera total e inviolable.',
     invariantRef: 'ear-os-ssot.ts:SPLIT_SOBERANO',
@@ -102,8 +103,7 @@ export const ORACULO_RULES_BLOQUE_9: readonly OraculoCanonicalRuleBloque9[] = Ob
     block: 9,
     blockTitle: 'Experiencia VIP, Resiliencia de Sala, Split & Fianza Soberana',
     title: 'Caducidad de Oferta a 15 Días & Price-Lock Condicionado a Depósito',
-    directive:
-      'Las propuestas económicas tienen una validez legal estricta de 15 días naturales; el bloqueo de la fecha y la congelación de la tarifa frente a revisiones estacionales (Price-Lock) exigen la formalización del depósito canónico de 100,00 € deducible al 100%.',
+    directive: `Las propuestas económicas tienen una validez legal estricta de 15 días naturales; el bloqueo de la fecha y la congelación de la tarifa frente a revisiones estacionales (Price-Lock) exigen la formalización del depósito canónico de ${COPY.deposito} deducible al 100%.`,
     rationale:
       'Genera una frontera temporal real que evita negociaciones dilatadas y asegura el flujo de caja operativo sin descuentos deshonestos.',
     invariantRef: 'ear-os-ssot.ts:VALIDEZ_PRESUPUESTO_DIAS',

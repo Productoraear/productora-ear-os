@@ -6,13 +6,15 @@
  * cualquier manipulación rompa la cadena de forma detectable. Tipado estricto,
  * cero "any", cero dependencias externas (solo `node:crypto`).
  *
- * Leyes inmutables heredadas de PHASE_1..4_SSOT (Aprobado por CEO — Octubre 2026):
- *   - Depósito Stripe inmutable: 100,00 € (Price-Lock).
- *   - Comisión EAR OS: 20% de la transacción.
- *   - Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME.
+ * T3 · F-10: las leyes financieras NO se escriben aquí; se LEEN de la Zona Cero.
+ * El objeto `LEDGER_SSOT` es un alias inmutable, no una segunda verdad.
  */
 
 import { createHash, randomUUID } from 'crypto';
+import {
+    DEPOSITO_STRIPE_EUR,
+    SPLIT_SOBERANO,
+} from '@/lib/constants/ear-os-ssot';
 
 /** Divisas soportadas por el ledger (misma superficie que el Vendor Engine). */
 export type LedgerCurrency = 'EUR' | 'USD' | 'GBP';
@@ -25,13 +27,13 @@ export type LedgerEntryKind =
     | 'COMISION'
     | 'REEMBOLSO';
 
-/** SSOT financiero inmutable del ledger. */
+/** SSOT financiero del ledger — alias inmutable de la Zona Cero (INV-02/INV-03). */
 export const LEDGER_SSOT = {
-    DEPOSIT_STRIPE_EUR: 100,
-    EAR_COMMISSION_PCT: 0.2,
-    SPLIT_ARTIST_PCT: 0.8,
-    SPLIT_EAR_PCT: 0.1,
-    SPLIT_VIMUME_PCT: 0.1
+    DEPOSIT_STRIPE_EUR: DEPOSITO_STRIPE_EUR,
+    EAR_COMMISSION_PCT: SPLIT_SOBERANO.earOs,
+    SPLIT_ARTIST_PCT: SPLIT_SOBERANO.artista,
+    SPLIT_EAR_PCT: SPLIT_SOBERANO.earOs,
+    SPLIT_VIMUME_PCT: SPLIT_SOBERANO.vimume
 } as const;
 
 /** Asiento canónico antes de ser sellado en un bloque. */

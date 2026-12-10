@@ -11,6 +11,7 @@ import {
 import type { AcousticContext } from './pricing';
 import { dispatchToN8n } from './n8nDispatcher';
 import type { N8nBody } from './n8nDispatcher';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 /**
  * 🛰️ SECTOR AGENTS FACTORY (S-Class Collaboration Engine)
@@ -172,7 +173,7 @@ const vimumeImpactHandler: AgentHandler = async (msg: AgentMessage): Promise<Age
 // ─── 7. SALES CLOSER ──────────────────────────────────────────────────────────
 const salesCloserHandler: AgentHandler = async (msg: AgentMessage): Promise<AgentReply> => {
   const totalEur = Number(msg.payload.totalEur ?? 350);
-  const depositEur = Number(msg.payload.depositEur ?? 100);
+  const depositEur = Number(msg.payload.depositEur ?? DEPOSITO_STRIPE_EUR);
 
   return {
     ok: true,

@@ -22,6 +22,7 @@ import { B2GMunicipalityEntry, resolveB2GInfo } from '@/lib/geo/b2g-municipal-re
 import {
   AJUSTE_PREVENTIVO_B2G_EUR,
   LIMITE_B2G_LCSP_EUR,
+  LIMITE_SPL_DB,
   CENTRALITA_EAR_OS,
   VAT_RATE,
   SPLIT_SOBERANO
@@ -105,7 +106,7 @@ export function B2GMunicipalFastTrackPortal() {
 
   // Cálculo acústico según aforo y recinto
   const potenciaRequeridaW = aforoEstimado * 12; // 12 W/pax
-  const limiteDbSpl = recintoTipo === 'plaza_exterior' ? 85 : 75;
+  const limiteDbSpl = recintoTipo === 'plaza_exterior' ? 85 : LIMITE_SPL_DB;
 
   const handleSelectMunicipality = (entry: B2GMunicipalityEntry) => {
     setMunicipio(entry.name);

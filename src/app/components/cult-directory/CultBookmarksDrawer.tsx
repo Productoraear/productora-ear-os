@@ -15,6 +15,8 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { CultDirectoryItem } from './CultResourceCard';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
 
 interface CultBookmarksDrawerProps {
   isOpen: boolean;
@@ -43,7 +45,7 @@ export const CultBookmarksDrawer: React.FC<CultBookmarksDrawerProps> = ({
 
   const namesList = bookmarks.map((b) => `• ${b.name} (${b.province}) - ${b.price}`).join('\n');
   const bulkWhatsappUrl = `https://wa.me/34693693048?text=${encodeURIComponent(
-    `Hola Centralita EAR, he guardado los siguientes ${bookmarks.length} nodos en mi Bóveda S-Class y solicito disponibilidad conjunta y auditoría técnica:\n\n${namesList}\n\n¿Podemos coordinar propuesta unificada con depósito Stripe de 100 €?`
+    `Hola Centralita EAR, he guardado los siguientes ${bookmarks.length} nodos en mi Bóveda S-Class y solicito disponibilidad conjunta y auditoría técnica:\n\n${namesList}\n\n¿Podemos coordinar propuesta unificada con depósito Stripe de ${formatEurCopy(DEPOSITO_STRIPE_EUR)}?`
   )}`;
 
   return createPortal(

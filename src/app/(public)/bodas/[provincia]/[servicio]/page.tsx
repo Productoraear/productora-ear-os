@@ -29,6 +29,9 @@ import {
   getMomentsForCategory,
 } from '@/features/wedding/lib/wedding-provider-facets';
 import type { WeddingProviderCardData } from '@/features/wedding/lib/wedding-provider-facets';
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface Props {
   params: Promise<{ provincia: string; servicio: string }>;
@@ -268,7 +271,7 @@ export default async function BodasServicioProvinciaPage({ params }: Props) {
           </h1>
 
           <p className="text-lg sm:text-xl text-zinc-300 font-light leading-relaxed">
-            {intent.dreamOutcome}. Hardware Bose calibrado a 12 W/pax, artistas y técnicos homologados sin sobrecostes parasitarios y bloqueo de fecha con depósito protegido de 100 €.
+            {intent.dreamOutcome}. Hardware Bose calibrado a {WATTS_PER_PAX} W/pax, artistas y técnicos homologados sin sobrecostes parasitarios y bloqueo de fecha con depósito protegido de {formatEurCopy(DEPOSITO_STRIPE_EUR)}.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -500,7 +503,7 @@ export default async function BodasServicioProvinciaPage({ params }: Props) {
                   <h3 className="text-sm font-bold text-white">{q}</h3>
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed font-light pl-6">
-                  Contratación respaldada por Productora EAR. Cobertura completa en {provData.name}, tarifa base oficial y formalización con depósito inmutable de 100 € en Stripe.
+                  Contratación respaldada por Productora EAR. Cobertura completa en {provData.name}, tarifa base oficial y formalización con depósito inmutable de {formatEurCopy(DEPOSITO_STRIPE_EUR)} en Stripe.
                 </p>
               </div>
             ))}

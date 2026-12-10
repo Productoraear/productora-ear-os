@@ -8,7 +8,7 @@
  */
 
 import { dispatchToN8n } from './n8n-dispatcher';
-import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export interface TrelloLeadPayload {
   dossierId?: string;
@@ -53,7 +53,7 @@ export class TrelloService {
       occasion: payload.occasion,
       province: payload.province ?? null,
       totalAmount: payload.totalAmount ?? null,
-      depositAmount: payload.depositAmount ?? 100,
+      depositAmount: payload.depositAmount ?? DEPOSITO_STRIPE_EUR,
       selectedAssets: payload.selectedAssets,
       priority: payload.priority ?? 'ALTA',
       channel: payload.channel ?? 'INBOUND_WEB',

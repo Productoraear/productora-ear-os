@@ -63,9 +63,9 @@
 | video-factory/fasth3/generate/route.ts | POST+GET | requireAdmin | sí | no |
 | video-factory/fasth3/outputs/route.ts | GET | SIN GUARD | no | no |
 | video-factory/generate/route.ts | POST | requireAdmin | sí | no |
-| video-factory/local-audio/route.ts | GET | SIN GUARD | sí | no |
+| video-factory/local-audio/route.ts | GET | requireAdmin | sí | no |
 | video-factory/media/presets/route.ts | GET | requireAdmin | sí | no |
-| video-factory/media/stream/route.ts | GET | SIN GUARD | no | no |
+| video-factory/media/stream/route.ts | GET | requireAdmin | no | no |
 
 ## Server Actions
 

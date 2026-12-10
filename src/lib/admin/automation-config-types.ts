@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { LOGISTICA_EUR_PER_KM } from '@/lib/constants/ear-os-ssot';
 
 export interface AutomationTaskItem {
   id: string;
@@ -404,7 +405,7 @@ export const AutomationConfigPatchSchema = z.object({
   hotLeadThresholdEur: z.number().int().min(100).max(100000).optional(),
   notificationTarget: z.string().min(5).max(30).optional(),
   b2gEscalationThresholdEur: z.number().int().min(500).max(1000000).optional(),
-  logisticsKmPriceEur: z.number().min(0.1).max(5.0).optional(),
+  logisticsKmPriceEur: z.number().min(LOGISTICA_EUR_PER_KM / 5).max(LOGISTICA_EUR_PER_KM * 10).optional(),
   hotelPerDiemEur: z.number().min(30).max(500).optional(),
   tasks: z.record(z.string(), z.boolean()).optional()
 });
@@ -421,7 +422,7 @@ export function getDefaultAutomationConfig(): AutomationGlobalConfig {
     hotLeadThresholdEur: 1500,
     notificationTarget: '+34693693048',
     b2gEscalationThresholdEur: 5000,
-    logisticsKmPriceEur: 0.50,
+    logisticsKmPriceEur: LOGISTICA_EUR_PER_KM,
     hotelPerDiemEur: 80,
     tasks: tasksMap,
     updatedAt: new Date().toISOString()

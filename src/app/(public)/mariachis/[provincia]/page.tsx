@@ -15,7 +15,14 @@ import {
   Sliders,
   Music,
 } from 'lucide-react';
-import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+  CENTRALITA_EAR_OS,
+  DEPOSITO_STRIPE_EUR,
+  SOLISTA_KM_INCLUIDOS,
+  TARIFA_BASE_SOLISTA_EUR,
+  TARIFA_ESTANDAR_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
 import { MARIACHI_MARKETS } from '@/lib/seo/centralita-mariachis-dominance-engine';
 import { MARIACHI_FORMATS } from '@/lib/mariachi/mariachiDispatchCore';
 import mariachisCatalog from '@/data/mariachis_catalog_clean.json';
@@ -180,9 +187,13 @@ export default async function MariachiProvinciaPage({ params }: PageProps) {
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
             <ShieldCheck size={20} />
           </div>
-          <h3 className="text-lg font-bold text-white mb-2 font-montserrat">Tarifa Canónica 350 € - 550 €</h3>
+          <h3 className="text-lg font-bold text-white mb-2 font-montserrat">
+            Tarifa Canónica {TARIFA_BASE_SOLISTA_EUR} € - {TARIFA_ESTANDAR_SOLISTA_EUR} €
+          </h3>
           <p className="text-zinc-400 text-sm leading-relaxed">
-            Suelo base 350,00 € y tarifa estándar 550,00 € con hasta 100 km incluidos. Reserva segura de {DEPOSITO_STRIPE_EUR} € con Stripe Price-Lock.
+            Suelo base {formatEurCopy(TARIFA_BASE_SOLISTA_EUR)} y tarifa estándar{' '}
+            {formatEurCopy(TARIFA_ESTANDAR_SOLISTA_EUR)} con hasta {SOLISTA_KM_INCLUIDOS} km incluidos.
+            Reserva segura de {DEPOSITO_STRIPE_EUR} € con Stripe Price-Lock.
           </p>
         </div>
       </section>

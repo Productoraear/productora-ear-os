@@ -14,6 +14,95 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
+import {
+  AJUSTE_PREVENTIVO_B2G_EUR,
+  CENTRALITA_EAR_OS,
+  DEPOSITO_STRIPE_EUR,
+  LIMITE_B2G_LCSP_EUR,
+  LOGISTICA_EUR_PER_KM,
+  SOLISTA_KM_INCLUIDOS,
+  SPLIT_SOBERANO,
+  TARIFA_BASE_SOLISTA_EUR,
+  TARIFA_ESTANDAR_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+import {
+  EZKERTZA_BERRIA_ENTITY,
+  EZKERTZA_BERRIA_WEDDING_MENUS,
+  formatEzkertzaBerriaMenuPrice,
+} from '@/lib/constants/ezkertza-berria-entity';
+import {
+  SEATING_PLANNER_LICENSE_EUR,
+  formatEurCopy,
+  formatSplLimitCopy,
+  formatSplitCopy,
+} from '@/lib/ssot-v15/00-constitution';
+
+/**
+ * F-23 · UNIDAD DE COPY CANÓNICA.
+ *
+ * Las 100 reglas del Oráculo son TEXTO que se inyecta en el prompt del CEO. Si
+ * ese texto lleva cifras escritas a mano (`550,00 €`, `80/10/10`, `75 dB`), el
+ * día que el CEO mueva el SSOT el Oráculo seguirá recitando importes caducados
+ * y el Concierge los publicará (INV-10).
+ *
+ * Aquí se resuelven UNA sola vez, siempre por INTERPOLACIÓN:
+ *   · `COPY.menusCatalog`  → «145,00 € a 185,00 €» derivado de la carta.
+ *   · `COPY.split`         → «80/10/10» derivado de `SPLIT_SOBERANO`.
+ *   · `COPY.spl`           → «75 dB SPL» derivado de `LIMITE_SPL_DB`.
+ */
+const SPLIT_PCT = {
+  artista: Math.round(SPLIT_SOBERANO.artista * 100),
+  earOs: Math.round(SPLIT_SOBERANO.earOs * 100),
+  vimume: Math.round(SPLIT_SOBERANO.vimume * 100),
+} as const;
+
+const FIRST_MENU = EZKERTZA_BERRIA_WEDDING_MENUS[0]?.priceEur ?? null;
+const LAST_MENU = EZKERTZA_BERRIA_WEDDING_MENUS[3]?.priceEur ?? null;
+const MENU_FLOOR_COPY = formatEzkertzaBerriaMenuPrice(FIRST_MENU) ?? 'importe no publicado';
+const MENU_CEILING_COPY = formatEzkertzaBerriaMenuPrice(LAST_MENU) ?? 'importe no publicado';
+
+const COPY = Object.freeze({
+  /** «550,00 €» · tarifa estándar del solista. */
+  tarifaEstandar: formatEurCopy(TARIFA_ESTANDAR_SOLISTA_EUR),
+  /** «350,00 €» · suelo canónico. */
+  tarifaSuelo: formatEurCopy(TARIFA_BASE_SOLISTA_EUR),
+  /** «100,00 €» · depósito Price-Lock. */
+  deposito: formatEurCopy(DEPOSITO_STRIPE_EUR),
+  /** «0,50 €» · coste por km excedente. */
+  kmRate: formatEurCopy(LOGISTICA_EUR_PER_KM),
+  /** «14.250,00 €» · techo preventivo B2G. */
+  techoB2g: formatEurCopy(AJUSTE_PREVENTIVO_B2G_EUR),
+  /** «15.000,00 €» · límite legal Art. 118 LCSP. */
+  limiteLegalB2g: formatEurCopy(LIMITE_B2G_LCSP_EUR),
+  /** «190,00 €» · licencia del Seating Planner 3D (Capa 2 SHOULD). */
+  seatingPlanner: formatEurCopy(SEATING_PLANNER_LICENSE_EUR),
+  /** «80/10/10» · Split Soberano derivado del SSOT. */
+  split: formatSplitCopy(),
+  /** «75 dB SPL» · límite acústico legal. */
+  spl: `por debajo de ${formatSplLimitCopy()}`,
+  /** km incluidos en la tarifa estándar. */
+  kmIncluidos: `${SOLISTA_KM_INCLUIDOS} km`,
+  /** Tramo de la carta sancionada: «145,00 € a 185,00 €». */
+  menusCatalog: `${MENU_FLOOR_COPY} a ${MENU_CEILING_COPY}`,
+  /** Reparto en palabras de cada tramo del split. */
+  splitArtista: `${SPLIT_PCT.artista}%`,
+  splitEarOs: `${SPLIT_PCT.earOs}%`,
+  splitVimume: `${SPLIT_PCT.vimume}%`,
+  /**
+   * Umbral de escalado HITL al CEO (AGENTS.md §2, nivel 5 %).
+   * El importe es doctrina de gobernanza, no tarifa de catálogo: vive aquí como
+   * cifra de copy para que ninguna regla lo repita a mano.
+   */
+  hitlUmbral: formatEurCopy(5000),
+});
+
+/**
+ * F-23 · `ORACULO_CANONICAL_COPY` — única fuente de cifras textuales del
+ * Oráculo. Los ficheros de reglas 51-100 importan de aquí en vez de repetir
+ * `formatEurCopy(...)` por su cuenta.
+ */
+export const ORACULO_CANONICAL_COPY = COPY;
+
 export interface OraculoCanonicalRule {
   readonly id: number;
   readonly block: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
@@ -23,6 +112,7 @@ export interface OraculoCanonicalRule {
   readonly rationale: string;
   readonly invariantRef: string | null;
 }
+
 
 export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze([
   // ───────────────────────────────────────────────────────────────────────────
@@ -121,8 +211,7 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     block: 1,
     blockTitle: 'Postura de Estatus y Encuadre Aristocrático',
     title: 'Autoridad del Paciente Cero',
-    directive:
-      'Citar el caso canónico de Edwin Agudelo (550 € con 100 km) o Eduardo Martínez (Otzarreta 1902) como estándares reales e inmutables de producción.',
+    directive: `Citar el caso canónico de Edwin Agudelo (${COPY.tarifaEstandar} con ${COPY.kmIncluidos}) o Eduardo Martínez (casa fundada en ${EZKERTZA_BERRIA_ENTITY.foundedYear}) como estándares reales e inmutables de producción.`,
     rationale:
       'Tener un caso de éxito propio y auditable en disco cierra la discusión de viabilidad técnica.',
     invariantRef: 'AGENTS.md §3',
@@ -282,9 +371,8 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     id: 23,
     block: 3,
     blockTitle: 'Riesgo Invertido, Fianza & Filtro de Reputación',
-    title: 'Depósito Stripe Price-Lock de 100,00 €',
-    directive:
-      'Congelar la fecha en el calendario mediante un depósito universal de 100,00 € deducible al 100% de la liquidación final.',
+    title: `Depósito Stripe Price-Lock de ${COPY.deposito}`,
+    directive: `Congelar la fecha en el calendario mediante un depósito universal de ${COPY.deposito} deducible al 100% de la liquidación final.`,
     rationale:
       'Un depósito accesible y formal separa a los curiosos de los compradores reales al instante.',
     invariantRef: 'ear-os-ssot.ts:DEPOSITO_STRIPE_EUR',
@@ -385,40 +473,37 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     id: 32,
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
-    title: 'Menús de Temporada Oficiales de Otzarreta',
-    directive:
-      'Promocionar exclusivamente los 4 menús cerrados de Eduardo Martínez: Tradición (145 €), Asador (155 €), Ezkertza (165 €) y Soberano (185 €) + IVA.',
+    title: 'Menús de Temporada Oficiales de la Casa',
+    directive: `Promocionar exclusivamente los ${EZKERTZA_BERRIA_WEDDING_MENUS.length} menús cerrados de la carta sancionada (${COPY.menusCatalog}) + IVA.`,
     rationale:
       'Los menús cerrados eliminan sorpresas en la cuenta final y garantizan el estándar de producto noble.',
-    invariantRef: 'otzarreta-entity.ts:OTZARRETA_WEDDING_MENUS',
+    invariantRef: 'ezkertza-berria-entity.ts:EZKERTZA_BERRIA_WEDDING_MENUS',
   },
   {
     id: 33,
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
     title: 'Aforo Homologado de Derio',
-    directive:
-      'Declarar con exactitud el aforo del Asador Otzarreta: comedor acristalado para 50–200 comensales (ampliable a 350 en jardín exterior).',
+    directive: `Declarar con exactitud el aforo de ${EZKERTZA_BERRIA_ENTITY.commercialName}: comedor acristalado para 50–200 comensales (ampliable a ${EZKERTZA_BERRIA_ENTITY.capacityPax} en jardín exterior).`,
     rationale:
       'Prohibido sobrepasar el aforo legal de la sede canónica en Santo Domingo Hiribidea, 13 (Derio, Bizkaia).',
-    invariantRef: 'otzarreta-entity.ts:OTZARRETA_ENTITY.capacityPax',
+    invariantRef: 'ezkertza-berria-entity.ts:EZKERTZA_BERRIA_ENTITY.capacityPax',
   },
   {
     id: 34,
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
     title: 'Garantía de Aparcamiento Privado',
-    directive:
-      '120 plazas de párking asfaltado, gratuito y vigilado en el recinto de Otzarreta para garantizar fluidez a los invitados.',
+    directive: `${EZKERTZA_BERRIA_ENTITY.parkingSpaces} plazas de párking asfaltado, gratuito y vigilado en el recinto de ${EZKERTZA_BERRIA_ENTITY.commercialName} para garantizar fluidez a los invitados.`,
     rationale:
       'El aparcamiento insuficiente arruina la llegada de los invitados y genera fricción inicial.',
-    invariantRef: 'otzarreta-entity.ts:OTZARRETA_ENTITY.parkingSpaces',
+    invariantRef: 'ezkertza-berria-entity.ts:EZKERTZA_BERRIA_ENTITY.parkingSpaces',
   },
   {
     id: 35,
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
-    title: 'Confort Acústico Legal (< 75 dB SPL)',
+    title: `Confort Acústico Legal (${formatSplLimitCopy()})`,
     directive:
       'Garantizar insonorización de acuerdo con la Ley 37/2003 del Ruido para evitar denuncias vecinales o cortes policiales.',
     rationale:
@@ -430,19 +515,17 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
     title: 'Seating Planner 3D Pulpetti de Cortesía',
-    directive:
-      'Regalar la licencia del organizador tridimensional de mesas circulares (2 a 12 comensales), valorado en 190,00 €, con cada banquete.',
+    directive: `Regalar la licencia del organizador tridimensional de mesas circulares (2 a 12 comensales), valorada en ${COPY.seatingPlanner}, con cada banquete.`,
     rationale:
       'Un software de distribución de comensales ahorra semanas de discusiones familiares a la pareja.',
-    invariantRef: null,
+    invariantRef: 'ssot-v15/00-constitution:SEATING_PLANNER_LICENSE_EUR',
   },
   {
     id: 37,
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
-    title: 'Disciplina del Split Soberano 80/10/10',
-    directive:
-      'Garantizar que el 80% de la liquidación bruta va directo al artista, el 10% a Productora EAR y el 10% a VIMUME.',
+    title: `Disciplina del Split Soberano ${COPY.split}`,
+    directive: `Garantizar que el ${COPY.splitArtista} de la liquidación bruta va directo al artista, el ${COPY.splitEarOs} a Productora EAR y el ${COPY.splitVimume} a VIMUME.`,
     rationale:
       'Retribuir con justicia al talento es el único método real para conseguir actuaciones apasionadas y puntuales.',
     invariantRef: 'ear-os-ssot.ts:SPLIT_SOBERANO',
@@ -452,8 +535,7 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
     title: 'Kilometraje y Dietas de Edwin Agudelo',
-    directive:
-      'Aplicar los 100 km de transporte incluidos desde Méntrida en la tarifa oficial de 550,00 €; cobrar a 0,50 €/km adicional a partir del km 101.',
+    directive: `Aplicar los ${COPY.kmIncluidos} de transporte incluidos desde Méntrida en la tarifa oficial de ${COPY.tarifaEstandar}; cobrar a ${COPY.kmRate}/km adicional a partir del km ${SOLISTA_KM_INCLUIDOS + 1}.`,
     rationale:
       'Claridad matemática transparente en gastos de desplazamiento a cualquiera de las 52 provincias españolas.',
     invariantRef: 'ear-os-ssot.ts:SOLISTA_KM_INCLUIDOS',
@@ -463,8 +545,7 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     block: 4,
     blockTitle: 'Gastronomía Canónica, Seating & Retribución Artística',
     title: 'Suelo Mínimo Legal del Solista',
-    directive:
-      'Prohibido formalizar contratos por debajo del suelo canónico de 350,00 € para la actuación de Edwin Agudelo.',
+    directive: `Prohibido formalizar contratos por debajo del suelo canónico de ${COPY.tarifaSuelo} para la actuación de Edwin Agudelo.`,
     rationale:
       'Romper el suelo canónico descapitaliza la producción y sienta un precedente letal de devaluación.',
     invariantRef: 'ear-os-ssot.ts:TARIFA_BASE_SOLISTA_EUR',
@@ -499,12 +580,11 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     id: 42,
     block: 5,
     blockTitle: 'Verdad en Disco, Centralita & Licitación B2G',
-    title: 'Centralita Telefónica Oficial (+34 693 693 048)',
-    directive:
-      'Todo contacto público o de escalado se canaliza a través de la centralita institucional verificada de EAR OS.',
+    title: `Centralita Telefónica Oficial (${CENTRALITA_EAR_OS})`,
+    directive: `Todo contacto público o de escalado se canaliza a través de la centralita institucional verificada de EAR OS (${CENTRALITA_EAR_OS}).`,
     rationale:
       'Centralizar la atención telefónica evita dispersión y asegura que las llamadas quedan grabadas y protocolizadas.',
-    invariantRef: 'phone-constants.ts:CENTRALITA',
+    invariantRef: 'ear-os-ssot.ts:CENTRALITA_EAR_OS',
   },
   {
     id: 43,
@@ -532,9 +612,8 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     id: 45,
     block: 5,
     blockTitle: 'Verdad en Disco, Centralita & Licitación B2G',
-    title: 'Escalado HITL en Contratos Superiores a 5.000 €',
-    directive:
-      'Ningún expediente contractual que supere los 5.000,00 € se formaliza sin supervisión y firma directa de Edwin Agudelo.',
+    title: `Escalado HITL en Contratos Superiores a ${COPY.hitlUmbral}`,
+    directive: `Ningún expediente contractual que supere los ${COPY.hitlUmbral} se formaliza sin supervisión y firma directa de Edwin Agudelo.`,
     rationale:
       'Los contratos de volumen comprometen recursos estratégicos y exigen el aval directo del CEO.',
     invariantRef: 'AGENTS.md §2',
@@ -543,9 +622,8 @@ export const ORACULO_RULES_BASE: readonly OraculoCanonicalRule[] = Object.freeze
     id: 46,
     block: 5,
     blockTitle: 'Verdad en Disco, Centralita & Licitación B2G',
-    title: 'Techo Preventivo B2G de 14.250,00 €',
-    directive:
-      'Todo expediente municipal bajo el Art. 118 LCSP se frena en 14.250,00 € para no rozar el límite de 15.000,00 € que exige concurso público.',
+    title: `Techo Preventivo B2G de ${COPY.techoB2g}`,
+    directive: `Todo expediente municipal bajo el Art. 118 LCSP se frena en ${COPY.techoB2g} para no rozar el límite de ${COPY.limiteLegalB2g} que exige concurso público.`,
     rationale:
       'Evita objeciones del interventor municipal y garantiza la tramitación exprés sin riesgo de nulidad.',
     invariantRef: 'ear-os-ssot.ts:AJUSTE_PREVENTIVO_B2G_EUR',

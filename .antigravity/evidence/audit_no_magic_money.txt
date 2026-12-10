@@ -1,0 +1,14 @@
+=== P-01 · AUDIT:NO-MAGIC-MONEY (T3 · F-10 / F-11) ===
+ficheros escaneados : 2233
+valores prohibidos  : [350, 550, 14250, 15000, 0.8, 0.1, 75]
+exenciones          : 6 prefijos + tests/seeds/fixtures/mocks
+
+[PASS] 0 literales mágicos de dinero fuera del SSOT.
+VEREDICTO: PASS
+=== P-01 · AUDIT:NO-MAGIC-MONEY (T3 · F-10 / F-11) ===
+ficheros escaneados : 2233
+valores prohibidos  : [350, 550, 14250, 15000, 0.8, 0.1, 75]
+exenciones          : 6 prefijos + tests/seeds/fixtures/mocks
+
+[PASS] 0 literales mágicos de dinero fuera del SSOT.
+VEREDICTO: PASS

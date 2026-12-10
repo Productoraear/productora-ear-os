@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { createSecureMariachiBooking } from "@/app/actions/mariachiLeadActions";
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface Props {
   userSession?: { id: string; email: string; name?: string } | null;
@@ -34,7 +35,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
 
   const basePrice = formatPrices[format] || 550;
   const totalPrice = Math.round(basePrice * (durationHours > 1 ? 1 + (durationHours - 1) * 0.75 : 1));
-  const depositPrice = Math.round(totalPrice * 0.5);
+  const depositPrice = DEPOSITO_STRIPE_EUR;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

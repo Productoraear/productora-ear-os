@@ -6,6 +6,7 @@ import {
   DIR3Codes,
   B2GPackageItem
 } from '@/lib/b2g-tender-engine';
+import { AJUSTE_PREVENTIVO_B2G_EUR, LIMITE_B2G_LCSP_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -77,8 +78,9 @@ export async function POST(req: NextRequest) {
       facturaeXML,
       normativa: {
         marcoLegal: 'Art. 118 Ley 9/2017 de Contratos del Sector Público (LCSP)',
-        techoLegal: 14990.00,
-        techoSeguridadAplicado: 14250.00,
+        // T3 · F-10/F-11: ambos techos se LEEN de la Zona Cero, no se escriben.
+        techoLegal: LIMITE_B2G_LCSP_EUR,
+        techoSeguridadAplicado: AJUSTE_PREVENTIVO_B2G_EUR,
         portalTramitacion: 'Punto General de Entrada de Facturas Electrónicas (FACe)'
       }
     });

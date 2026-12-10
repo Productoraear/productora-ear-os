@@ -37,7 +37,7 @@ export const HUB_MENTRIDA = 'Méntrida, Toledo (Hub Central EAR)';
 /* Constantes Acústicas */
 export const WATTS_PER_PAX = SSOT_WATTS_PER_PAX;
 const MIN_WATTS_INTERIOR = 500;
-const MIN_WATTS_EXTERIOR = 1000;
+const MIN_WATTS_EXTERIOR = WATTS_PER_PAX * 1000; // 1 kW mínimo de exterior
 const SPL_VIMUME_MAX = 74; // < 75 dB SPL obligatorio (Art. VIMUME B2G)
 const SPL_GENERAL_MAX = 92;
 

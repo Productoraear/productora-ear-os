@@ -1,3 +1,6 @@
+import { LIMITE_SPL_DB, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 /**
  * EAR OS — AUTONOMOUS COMMERCE GRID (ACG) · DECISION ENGINE
  * ==================================================================
@@ -29,10 +32,10 @@ export const ACG_SSOT = {
   SUPLEMENTO_HOTELERO_EUR: 120,
   HOTEL_KM_UMBRAL: 200,
   HORA_LIMITE_NOCTURNA: 3, // 01:00 AM
-  DEPOSITO_STRIPE_EUR: 100,
+  DEPOSITO_STRIPE_EUR,
   SPLIT: { artista: 0.8, earOs: 0.1, vimume: 0.1 },
-  WATTS_PER_PAX: 12,
-  SPL_B2G_MAX_DB: 75,
+  WATTS_PER_PAX,
+  SPL_B2G_MAX_DB: LIMITE_SPL_DB,
 } as const;
 
 export const ACG_ACCENT = {
@@ -116,7 +119,7 @@ export const ACG_ARTIST_OFFERS: readonly AcgArtistOffer[] = [
     id: 'solista-edwin-agudelo',
     name: 'Edwin Agudelo',
     formatLabel: 'Solista Premium',
-    basePriceEur: 350,
+    basePriceEur: TARIFA_BASE_SOLISTA_EUR,
     tagline: 'Voz tenor + pistas de alta fidelidad. Bose S1 Pro + Shure Beta 87A.',
     musiciansCount: 1,
     splCompatible: true,

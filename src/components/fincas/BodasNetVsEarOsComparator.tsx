@@ -6,6 +6,8 @@ import {
   formatEuros,
 } from '@/lib/fincas/fincaMetricsEngine';
 import { CheckCircle2, XCircle, TrendingUp, Scale } from 'lucide-react';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
 
 interface BodasNetVsEarOsComparatorProps {
   rows: BodasNetVsEarOsRow[];
@@ -144,7 +146,7 @@ const BodasNetVsEarOsComparator: React.FC<BodasNetVsEarOsComparatorProps> = ({ r
         />
         <p className="text-xs font-body text-white/70 leading-relaxed">
           <strong className="text-[#ecb613]">EAR OS transforma el directorio en un motor de cierre real:</strong>{' '}
-          depósito inmutable de 100 €, liquidación en 7 días hábiles y blindaje acústico certificado
+          depósito inmutable de {formatEurCopy(DEPOSITO_STRIPE_EUR)}, liquidación en 7 días hábiles y blindaje acústico certificado
           que elimina multas y quejas vecinales. Sin cuotas, sin leads fríos.
         </p>
       </div>

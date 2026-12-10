@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
+import { requireAdmin } from "@/lib/security/adminGuard";
+
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
@@ -21,18 +23,32 @@ const ALLOWED_EXTENSIONS = new Set([
   ".png", ".jpg", ".jpeg", ".webp"
 ]);
 
+// El endpoint ya no es un recurso público: el CORS `*` anterior permitía a
+// cualquier origen leer el stream. Ahora es same-origin estricto.
 export async function OPTIONS() {
   return new NextResponse(null, {
     status: 204,
     headers: {
-      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Origin": "https://productoraear.com",
+      "Vary": "Origin",
       "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
       "Access-Control-Allow-Headers": "Range, Content-Type",
+      "Access-Control-Allow-Credentials": "true",
+      "Cache-Control": "no-store, max-age=0",
     },
   });
 }
 
 export async function GET(request: NextRequest) {
+  // 🔐 F-08 · SEC-1 (default-deny): el stream sirve archivos del disco del
+  // compositor (H:\ComfyUI\output, D:\BRUTOS_AUDIO…). Se exige sesión firmada con
+  // rol ADMIN antes de resolver la ruta, de modo que la whitelist de directorios
+  // y extensiones queda como segunda barrera y no como única defensa.
+  // Los media tags del navegador envían la cookie `__session` en same-origin,
+  // por lo que la reproducción del panel admin sigue funcionando.
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const filePathParam = searchParams.get("file");
@@ -90,10 +106,13 @@ export async function GET(request: NextRequest) {
     else if (ext === ".webp") contentType = "image/webp";
 
     const baseHeaders = {
-      "Access-Control-Allow-Origin": "*",
+      // CORS cerrado: el recurso ahora está protegido por sesión ADMIN.
+      "Access-Control-Allow-Origin": "https://productoraear.com",
+      "Vary": "Origin",
       "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "public, max-age=3600",
+      // Sin caché compartida: un stream autenticado no debe quedar en proxys.
+      "Cache-Control": "private, no-store, max-age=0",
     };
 
     if (range) {

@@ -1,3 +1,4 @@
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 /**
  * 🧬 VIMUME PATIENT ENGINE (SSOT S-CLASS SENIOR)
  * Motor clínico inmutable para la intervención neuroacústica 40 Hz de EAR OS.
@@ -131,7 +132,7 @@ export const VIMUME_SENIOR_SSOT = {
   MIN_PATIENT_AGE: 50,
   GAMMA_FREQUENCY_HZ: 40,
   MAX_SPL_DB: 75,
-  WATTS_PER_PAX: 12,
+  WATTS_PER_PAX,
   SROI_MULTIPLIER: 4.85,
   VITAL_SOUNDTRACK_TRACKS: 10,
   VITAL_SOUNDTRACK_AGE_RANGE: '15-25',

@@ -1,4 +1,141 @@
 
+## T2 · Contrato monetario, guard B2G sin recorte y sello SSOT v15 (F-04/F-05/F-06/F-07/F-15/P-03/P-04/P-05)
+
+**Fecha:** 2026-12-10 · **Rama:** `main` · **Rol:** Cline (Obrero) · **Aprobación:** Antigravity (Arquitecto) + firma CEO para el sello
+
+### Hecho
+
+| Fichero | Cambio |
+|---|---|
+| `src/lib/ssot-v15/02-contracts/money.contract.ts` | **NUEVO.** Money-path en céntimos enteros: `assertCents`, `eurToCents`, `centsToEur`, `vatCentsFromBase`, `breakdownWithVat`, `splitSovereignCents` (residuo al último) y `guardB2gCeiling` (**sin `Math.min`**: devuelve `ok:false` + `B2G_CEILING_BREACH`). Módulo puro, cero I/O. |
+| `src/lib/ssot-v15/00-constitution/seal.classification.ts` | **NUEVO.** Clasifica las 26 claves exportadas en MUST (11) / SHOULD (10) / MAY (5) sin duplicar cifras. `findUnclassifiedSsotKeys`, `findPhantomSsotKeys`, `computeSealCoveragePct`. |
+| `src/lib/ssot-v15/00-constitution/ear-os-ssot-v15.ts` | **NUEVO.** Vista agrupada que referencia `EAR_OS_SSOT` (fuente única, Zona Cero intacta). |
+| `src/lib/ssot-v15/00-constitution/index.ts` | **NUEVO.** Re-export único del contrato constitucional v15. |
+| `src/lib/security/ssotIntegrityGuard.ts` | Reescrito: `canonicalize()` itera los grupos v15 (antes omitía 9 claves reales → F-06); `assertSealCoverage()` lanza `SsotSealCoverageError` si la cobertura ≠ 100 % (P-03); precedencia invertida: `KNOWN_GOOD_SSOT_HASH` manda y `SSOT_INTEGRITY_HASH` divergente es violación (F-07/P-04); `listCanonicalizedKeys()`. |
+| `scripts/audit_ssot_integrity.cjs` | Consume `verifySsotIntegrity()`: informa cobertura, `envHashDivergent` y claves sin sellar. **Solo lectura** (F-15). |
+| `scripts/baseline_ssot_integrity.ts` | Re-sellado único: exige `SSOT_RESEL_AUTHORITY=CEO`, rechaza `CI=true`, exige cobertura 100 % e invariantes OK antes de escribir (F-15/P-04). |
+| `scripts/audit_no_clamp_money.cjs` | **NUEVO.** Gate AST NC-1..NC-4: `Math.min/max` sobre importes, literales monetarios fuera del SSOT, floats IEEE-754 en money-path y override del sello (P-05). |
+| `scripts/verify_money_contract.ts` | **NUEVO.** Arnés de 35 aserciones sobre el contrato monetario (split exacto en 12 totales adversarios, frontera 14.250,00, IVA, rechazos tipados). |
+| `package.json` | `audit:ssot` → `audit_ssot_integrity.cjs` (solo audita); nuevos `ssot:resel`, `audit:no-clamp-money`, `verify:money-contract`. |
+| `src/app/api/b2g/generate-offer/route.ts` | Validación Zod del boundary; `guardB2gCeiling` → HTTP 400 con `requested/ceiling/excess`; desglose en céntimos + EUR; eliminados `14155`, `Math.min` y literales `14250` (F-04). |
+| `src/app/api/oracle/simulator/route.ts` | Contrato de degradación explícito: `success:false`, `mode:'SIMULADO'`, `probed`, `source:'static'`, `checkedAt`, `disclaimer`; 502 si el upstream responde 200 sin importe (F-05/AF-1/AF-2/AF-5). |
+| `src/features/finance/ui/FinancialSimulatorPanel.tsx` | `15000` hardcodeado → `SAFE_LCSP_CEILING_EUR` del SSOT (INV-10). Hallazgo real del gate P-05. |
+
+### Evidencia (medida en esta sesión)
+
+- G-1 `node ./node_modules/typescript/bin/tsc --noEmit` → **EXIT=0**
+- G-2 `npm run lint` → **EXIT=0**
+- G-4 `npm run audit:ssot` → cobertura **100,00 %** · 0 claves sin sello · invariantes OK · **EXIT=1 (hash sin sellar, PENDIENTE FIRMA CEO)**
+- G-6 `npm run audit:omega-rojo` → **20/20 · VERDE · 0 SIN_EVIDENCIA · EXIT=0**
+- G-9 `npm run verify:commercial-suture` → **EXIT=0**
+- `npm run verify:pricing` → **EXIT=0**
+- `npm run verify:b2g-fast-track` → **EXIT=0**
+- `node scripts/audit_admin_guard_ast.cjs --strict` → **EXIT=0**
+- `node scripts/audit_no_clamp_money.cjs` → **0 violaciones · PASS · EXIT=0** (256 ficheros)
+- `node ./node_modules/tsx/dist/cli.mjs scripts/verify_money_contract.ts` → **35/35 · PASS · EXIT=0**
+- Negativos del sello: `ssot:resel` sin autoridad → **EXIT=1**; con `CI=true` → **EXIT=1** (mensajes `RESEAL DENEGADO`).
+
+### PARADA OBLIGATORIA — firma del sello (P-04)
+
+| | |
+|---|---|
+| Hash sellado actual | `716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9` |
+| Hash candidato v15 | `d62b390e337bbc8a4554bda30d5caa8b54cdddac6621bc46695fc4f29a7be391` |
+| Causa del cambio | El hash v15 cubre **26 claves**; el anterior ignoraba 9 (`SOLISTA_TARIFA_ETIQUETA`, `HUB_MENTRIDA_ADDRESS`, `DEPOSITO_RESERVA_EUR`, `DEPOSITO_URGENCIA_MENOS_7_DIAS_PCT`, `COBRO_PREVIO_AL_EVENTO_PCT`, `AJUSTE_PREVENTIVO_B2G_EUR`, `MAX_TOTAL_ESTIMADO_EUR`, `LIMITE_B2G_LCSP_EUR`…). Los invariantes de negocio están OK: las cifras no cambiaron, la cobertura sí. |
+
+**Ninguna IA puede fijar este hash.** Se aplica con `SSOT_RESEL_AUTHORITY=CEO npm run ssot:resel -- --seal` y acta del CEO en el commit.
+
+### Premortem (G-8)
+
+1. **¿Objetivo exacto?** Sí: el recorte deja de existir (400 con el exceso declarado) y el sello cubre el 100 % del SSOT. No hay primo cosmético: el gate P-05 encontró un `15000` real en producción.
+2. **Asunción frágil:** que el upstream del Oráculo declare `base_price`/`total`. Si cambia su contrato, el puente degrada a 502 declarado (nunca inventa precio). Verificar en el próximo sondeo real.
+3. **Alternativa descartada:** mantener `canonicalize()` con lista literal y añadir las 9 claves a mano. Descartada: vuelve a romperse en silencio con la clave nº 27. Se itera el mapa de sello.
+4. **Qué se rompe bajo carga:** el guard recorre 26 claves por llamada; coste despreciable (microsegundos) y sin I/O.
+5. **Consecuencia al firmar:** `audit:ssot` falla hasta que el CEO selle el hash candidato. Es intencional: el rojo es la prueba de que el sello ya no se auto-aprueba.
+
+
+---
+
+
+---
+
+## P-02 · Gate AST de guardianes de autorización + cierre F-01/F-02/F-03/F-08
+
+**Fecha:** 2026-12-10 · **Rama:** `main` · **Base:** `5b01f76a`
+**Rol:** Cline (Obrero) · **Autoridad de aprobación:** Antigravity (Arquitecto) — `worker_may_self_approve: false`
+
+### Hecho
+
+| Fichero | Cambio |
+|---|---|
+| `scripts/audit_admin_guard_ast.cjs` | **NUEVO.** Gate AST (ruta real: no regex sobre texto). 5 reglas AS-1..AS-5 sobre 54 `route.ts` / 88 handlers. |
+| `package.json` | Registra `audit:admin-guard-ast` + `:strict` y lo inserta en `gate:prepush`. |
+| `src/app/api/oracle/simulator/route.ts` | `requireUser` antes de salir a red. Eliminado el fallback que fabricaba `base_price: 1500` con `success: true` (AF-2). 502 declarado. `AbortSignal.timeout(8000)` (INV-17). |
+| `src/app/api/oracle/chat/route.ts:150` | `GET` público → `requireAdmin` + payload de salud honesto (`probed/source/mode/checkedAt`, AF-1). |
+| `src/app/api/admin/session/route.ts` | `GET` reescrito: `requireAdmin` es fuente única, cero lecturas de cookie, `role` ya no se deriva de `ear_role`. |
+| `src/app/api/cron/release-locks/route.ts` | `verifyCronSecret` + `describeCronAuthFailure` fail-closed antes del `try`. |
+
+### Evidencia
+
+- P-02 `node scripts/audit_admin_guard_ast.cjs` → **54 rutas · 88 handlers · 0 violaciones · PASS · EXIT=0**
+- **Negativos del propio gate** (un gate que nunca falla no es un gate):
+  - AS-2: quitar `requireUser` de `oracle/simulator` → `FAIL AS-2 … route.ts:20`
+  - AS-4: `req.headers.get('cookie') === 'ear_role=admin'` → **detectado** (hueco real que había: `headers.get('cookie')` no se reconocía como lectura de cookie)
+  - AS-4-b: `raw.includes('ear_role=admin')` con `raw` propagado por variable → **detectado** (hueco real #2: sin taint-tracking se evadía pasando por variable)
+- G-1 `tsc --noEmit` → **EXIT=0**
+- G-2 `npm run lint` → **EXIT=0** (0 errores, 3599 warnings preexistentes)
+- G-4 `npm run audit:ssot` → hash `716493d4…` coincide · **EXIT=0**
+- G-6 `npm run audit:omega-rojo` → **20/20 · VERDE · EXIT=0**
+- `npm run verify:cron-secret` → **15/15 OK · EXIT=0**
+- **Sondeo HTTP real** (`next dev -p 3199`, tras arrancar el servidor):
+  - Sin sesión → **401** en `oracle/infer`, `oracle/simulator`, `oracle/chat`, `mcp/concierge` (POST), `fasth3/outputs`, `local-audio`, `media/stream`, `admin/session`
+  - Cookies forjadas (`ear_role=admin`, `ear_admin_token=admin; ear_role=admin`, `__session=forged-token`) → **401** en las 3 rutas probadas. El bypass de F-01 está muerto.
+  - `OPTIONS` con `Origin: https://evil.example.com` → `Access-Control-Allow-Origin: https://productoraear.com` (no refleja el origen ajeno) + `Vary: … Origin`
+- G-3 `run_sv_protocol_15_gates.cjs` → **20/22 PASS, EXIT=1**: `verify:confianza` y `audit:metacompiler-enterprise:probe` fallan por causas **preexistentes ajenas al diff** (ver «Hipótesis»).
+- Ledger: `CLAIM-P02-ADMIN-GUARD-AST-R3` y `CLAIM-F01-F02-F03-F08-CLOSED-R3` en `VERIFICADO`.
+### Hipótesis (asunciones frágiles declaradas)
+
+1. `verify:confianza` falla por la fila `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17` (introducida en `09fe4c61`, **anterior** a esta sesión; su `sha256` es `live-json`, no hex de 64). El ledger no está modificado en el árbol: verificado con `git status --porcelain -- .antigravity/evidence/ledger.jsonl` → vacío.
+2. `audit:metacompiler-enterprise:probe` falla por **sondeos HTTP a `www.productoraear.com`** (paths que no refluyen a `/celebraciones`), no por código local.
+3. `cron/release-locks` responde **200 en dev sin `CRON_SECRET`** por diseño (`CronSecretHealth.mode: 'dev-bypass'`); en producción sin secreto el contrato es **503** (verificado en `verify:cron-secret` caso G).
+4. `OPTIONS` queda **excluido** del conjunto de verbos del gate: es el preflight CORS, no transporta credenciales y no devuelve datos de negocio. Un `OPTIONS` con fuga sería un defecto CORS, no de guardián.
+
+### Hallazgo NUEVO — fuera del scope autorizado (no tocado)
+
+`src/app/api/artist/achievements/route.ts:105-128`: `resolveAuthContext` (exportada) cae a un bypass por comparación de cookie contra literal tras fallar `requireAdmin`:
+
+```ts
+const hasValidAdminCookie =
+  cookies['ear_admin_token'] === 'sclass_sovereign_bypass_verified' || … ;
+const isExplicitAdmin = hasValidAdminBearer || hasValidAdminCookie;
+if (isExplicitAdmin) return { isAdmin: true, uid: 'sovereign_admin_master', … };
+```
+
+**Mismo patrón exacto que F-01.** No lo he modificado porque `src/app/api/artist/**` no está en `files[]` (AGENTS.md §1.3: `NEVER DO` modificar fuera del scope). **Requiere tarea atómica propia.** El gate no lo cubre porque `SENSITIVE_PREFIXES` no incluye `src/app/api/artist/`; recomiendo ampliarlo al cerrar esa tarea.
+
+Relacionados de menor severidad: `src/app/actions/portal-provider-actions.ts:80-86` y `src/app/(portal)/portal/proveedor/page.tsx:77-78` comparan `ear_admin_token` **contra `process.env.EAR_ADMIN_TOKEN` en tiempo constante** (`safeTokenEquals`) — es un secreto de servidor, no un literal público: **no es F-01**, pero atarlo a una cookie legible por JS merece revisión.
+
+### Decisión (alternativa descartada)
+
+Descarté añadir guardián a `OPTIONS` y a `session/DELETE` vía código. Alternativa elegida: **exenciones estrechas y documentadas en el gate** (`isMethodNotAllowedStub`, `isSessionTerminationStub`) porque `DELETE /api/admin/session` debe funcionar **sin** sesión para que un operador con cookie corrupta pueda cerrar sesión — exigirle guardián produce un lockout propio. `isSessionTerminationStub` exige que el cuerpo sólo llame `cookies.set(` y que **no** toque `prisma|supabase|fetch|adminAuth`, así que no se puede colar un handler real.
+
+### Premortem (INC-2)
+
+1. **¿Objetivo exacto?** Sí: 0 violaciones medidas, no «pocas». De 89 iniciales a 0 reales, con 2 exenciones acotadas y justificadas, no relajando la regla para rutas que venden.
+2. **Asunciones frágiles:** el gate depende del AST de TypeScript de `devDependencies`; un *aliasing* exótico (`const r = requireUser; r(req)`) escaparía. Mitigación: los caminos canónicos están cubiertos y el gate no sustituye al `requireAdmin` de runtime.
+3. **Alternativa descartada:** regex sobre el texto fuente — descartada por falsos negativos ante reformateo y falsos positivos en comentarios.
+4. **Bajo carga:** el gate es estático, no corre en producción. Riesgo real: si alguien añade un prefijo sensible que no esté en `SENSITIVE_PREFIXES` (caso `artist/`), queda fuera de cobertura.
+5. **Consecuencia aceptada:** las sesiones de PIN/TOTP antiguas **dejan de otorgar acceso a la API**; el operador debe re-autenticarse contra `/api/admin/session` (cookie Firebase `__session`). Es el precio deliberado de cerrar F-01.
+
+reto_espejo : firmo `20/22` en G-3 y `SOSPECHOSO` en ese gate en lugar de un verde de conveniencia; declaro explícitamente el hallazgo `artist/achievements` que **sí** es F-01 y que no puedo tocar por scope.
+
+aprendizaje_ceo: durante esta sesión el gate me pilló dos veces a mí mismo — primero no reconocía `headers.get('cookie')` y después no seguía una cookie pasada por variable. Un control de seguridad que sólo acierta en el caso fácil es peor que ninguno, porque da permiso para bajar la guardia. Lo corregí y lo probé haciendo trampa a propósito.
+
+siguiente_paso : tarea atómica para cerrar `src/app/api/artist/achievements/route.ts` (mismo patrón F-01) y ampliar `SENSITIVE_PREFIXES` con `src/app/api/artist/`. Aprobación del CEO para `git push origin main`.
+
+
+
+
 ---
 
 ## 2026-12-10 · Pre-push: dictamen de `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17` y build local
@@ -6,6 +143,47 @@
 **Objetivo**: antes de `git push origin main`, (1) dictaminar por qué falla
 `verify:confianza` y (2) certificar que `sovereign-anti-fraud-sentinel.ts` +
 `api/affiliates/register/route.ts` compilan.
+
+### Hipótesis (asunciones frágiles declaradas)
+
+1. `verify:confianza` falla por la fila `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17` (introducida en `09fe4c61`, **anterior** a esta sesión; su `sha256` es `live-json`, no hex de 64). El ledger no está modificado en el árbol: verificado con `git status --porcelain -- .antigravity/evidence/ledger.jsonl` → vacío.
+2. `audit:metacompiler-enterprise:probe` falla por **sondeos HTTP a `www.productoraear.com`** (paths que no refluyen a `/celebraciones`), no por código local.
+3. `cron/release-locks` responde **200 en dev sin `CRON_SECRET`** por diseño (`CronSecretHealth.mode: 'dev-bypass'`); en producción sin secreto el contrato es **503** (verificado en `verify:cron-secret` caso G).
+4. `OPTIONS` queda **excluido** del conjunto de verbos del gate: es el preflight CORS, no transporta credenciales y no devuelve datos de negocio. Un `OPTIONS` con fuga sería un defecto CORS, no de guardián.
+
+### Hallazgo NUEVO — fuera del scope autorizado (no tocado)
+
+`src/app/api/artist/achievements/route.ts:105-128`: `resolveAuthContext` (exportada) cae a un bypass por comparación de cookie contra literal tras fallar `requireAdmin`:
+
+```ts
+const hasValidAdminCookie =
+  cookies['ear_admin_token'] === 'sclass_sovereign_bypass_verified' || …
+const isExplicitAdmin = hasValidAdminBearer || hasValidAdminCookie;
+if (isExplicitAdmin) return { isAdmin: true, uid: 'sovereign_admin_master', … };
+```
+
+**Mismo patrón exacto que F-01.** No lo he modificado porque `src/app/api/artist/**` no está en `files[]` (AGENTS.md §1.3: `NEVER DO` modificar fuera del scope). **Requiere tarea atómica propia.** El gate no lo cubre porque `SENSITIVE_PREFIXES` no incluye `src/app/api/artist/`; recomiendo ampliarlo al cerrar esa tarea.
+
+Relacionados de menor severidad: `src/app/actions/portal-provider-actions.ts:80-86` y `src/app/(portal)/portal/proveedor/page.tsx:77-78` comparan `ear_admin_token` **contra `process.env.EAR_ADMIN_TOKEN` en tiempo constante** (`safeTokenEquals`) — es un secreto de servidor, no un literal público: **no es F-01**, pero atarlo a una cookie legible por JS merece revisión.
+
+### Decisión (alternativa descartada)
+
+Descarté añadir guardián a `OPTIONS` y a `session/DELETE` vía código. Alternativa elegida: **exenciones estrechas y documentadas en el gate** (`isMethodNotAllowedStub`, `isSessionTerminationStub`) porque `DELETE /api/admin/session` debe funcionar **sin** sesión para que un operador con cookie corrupta pueda cerrar sesión — exigirle guardián produce un lockout propio. `isSessionTerminationStub` exige que el cuerpo sólo llame `cookies.set(` y que **no** toque `prisma|supabase|fetch|adminAuth`, así que no se puede colar un handler real.
+
+### Premortem (INC-2)
+
+1. **¿Objetivo exacto?** Sí: 0 violaciones medidas, no «pocas». Los 89 iniciales → 0 reales, con 2 exenciones acotadas y justificadas, no relajando la regla para rutas que venden.
+2. **Asunciones frágiles:** el gate depende del AST de TypeScript de `devDependencies`; un *aliasing* exótico (`const r = requireUser; r(req)`) escaparía. Mitigación: los caminos canónicos están cubiertos y el gate no sustituye al `requireAdmin` de runtime.
+3. **Alternativa descartada:** regex sobre el texto fuente — descartada por falsos negativos ante reformateo y falsos positivos en comentarios.
+4. **Bajo carga:** el gate es estático, no corre en producción. Riesgo real: si alguien añade un prefijo sensible que no esté en `SENSITIVE_PREFIXES` (caso `artist/`), queda fuera de cobertura.
+5. **Consecuencia aceptada:** las sesiones de PIN/TOTP antiguas **dejan de otorgar acceso a la API**; el operador debe re-autenticarse contra `/api/admin/session` (cookie Firebase `__session`). Es el precio deliberado de cerrar F-01.
+
+reto_espejo : firmo `20/22` en G-3 y `SOSPECHOSO` en ese gate en lugar de un verde de conveniencia; declaro explícitamente el hallazgo `artist/achievements` que **sí** es F-01 y que no puedo tocar por scope.
+
+aprendizaje_ceo: durante esta sesión el gate me pilló dos veces a mí mismo — primero no reconocía `headers.get('cookie')` y después no seguía una cookie pasada por variable. Un control de seguridad que sólo acierta en el caso fácil es peor que ninguno, porque da permiso para bajar la guardia. Lo corregí y lo probé haciendo trampa a propósito.
+
+siguiente_paso : tarea atómica para cerrar `src/app/api/artist/achievements/route.ts` (mismo patrón F-01) y ampliar `SENSITIVE_PREFIXES` con `src/app/api/artist/`. Aprobación del CEO para `git push origin main`.
+
 
 ### 1. Dictamen del claim (causa raíz exacta)
 
@@ -9716,6 +9894,119 @@ ejecutor       : Cline (Especialista Senior / El Obrero)
 
 ```
 CLAIM-SEAL-01 :: cmd="tsc --noEmit"                                 :: exit=0 :: 0 "error TS"
+
+---
+
+## T2 · Cierre de brechas P0 financieras y de sello SSOT (2026-12-10)
+
+**Directiva:** P-03 (cobertura de sello), P-04 (prohibido override de hash), P-05 (gate AST
+cero recorte), F-04 (techo B2G sin clamp), F-05 (oráculo sin falso éxito), F-06/F-07 (hash
+cubre todo el contrato + precedencia), F-15 (reparto exacto al céntimo + reseal con acta CEO).
+
+### Reto-espejo aplicado (AMD-1)
+
+La cláusula más exigente ganó en dos puntos: (1) la cobertura del sello se calcula
+**estructuralmente** (`Object.keys(EAR_OS_SSOT_V15)` + `Record<keyof EarOsSsotV15, SsotV15Group>`
+exhaustivo) en lugar de por lista escrita a mano, porque una lista a mano no puede detectar
+«fantasmas por omisión»; (2) `assertSealCoverage()` pasa de comprobación simple a **cuádruple
+fail-closed** (sin clasificar / fantasma / contrato sin sellar / sin proyectar).
+
+### Cambios en disco
+
+| Fichero | Qué se escribe |
+|---|---|
+| `seal.classification.ts` | `listContractKeys()` itera `Object.keys(EAR_OS_SSOT_V15)`; `SSOT_CONTRACT_TOP_LEVEL_KEYS` enumera las 4 obligaciones; `findUnclassifiedContractKeys()` detecta bloque nuevo sin declarar **y** obligación ausente; `findMisplacedContractKeys()` sólo recorre buckets (ya no compara nombres de grupo contra claves de negocio, que era el falso positivo de 3 claves). |
+| `00-constitution/index.ts` | Exporta `SSOT_CONTRACT_TOP_LEVEL_KEYS` (faltaba: rompía el arnés con `SyntaxError: no export named`). |
+| `ssotIntegrityGuard.ts` | `assertSealCoverage()` cuádruple; `canonicalize()` recorre las 26 claves y cierra con conteo proyectado==hasheado; `verifySsotIntegrity()` publica `uncoveredContractKeys`/`unprojectedKeys`; `SsotSealCoverageError` porta `uncoveredContract`. |
+| `scripts/ssot_integrity_verify.ts` | Relay tipado para que el `.cjs` cargue `@/lib/**` preservando el grafo de alias de `tsx`. |
+| `scripts/audit_ssot_integrity.cjs` | Consume el relay e imprime cobertura, claves sin sello y contrato sin proyectar. |
+| `scripts/verify_ssot_seal_p03.ts` | **Nuevo.** 17 aserciones A1–A9: cobertura 100 %, contrato clasificado, 0 sin proyectar, 0 fantasma, env hash divergente ⇒ `intact:false`, referencia = `KNOWN_GOOD_SSOT_HASH`, hash cubre 26/26, determinismo. |
+| `scripts/append_t2_evidence_rows.cjs` | **Nuevo.** Anexa al ledger filas con quíntupla EP-1 completa (append-only, `supersedes`). |
+| `package.json` | `verify:ssot-seal` registrado. `audit:ssot`/`ssot:resel`/`audit:no-clamp-money` ya estaban. |
+| `b2g/generate-offer/route.ts` | F-04 ya conforme: Zod + `guardB2gCeiling`, 0 `Math.min`, 0 literal `14155`. |
+| `oracle/simulator/route.ts` | F-05 ya conforme: sin `base_price:1500`, degradación declarada `success:false/mode:SIMULADO/probed/source/checkedAt/disclaimer`. |
+
+### Arnés ejecutado en esta sesión
+
+| Gate | Comando literal | Exit | Resultado |
+|---|---|---|---|
+| G-1 | `node ./node_modules/typescript/bin/tsc --noEmit` | **0** | PASS — 0 diagnósticos |
+| G-3 | `node scripts/run_sv_protocol_15_gates.cjs` | 1 | **20 PASS / 2 FAIL** (22 puertas). Diagnóstico abajo |
+| G-4 | `node scripts/audit_ssot_integrity.cjs` | 1 | Cobertura **100.00 %**, 0 sin sello, 0 sin proyectar. `Exit 1` sólo por `KNOWN_GOOD_SSOT_HASH` sin firmar |
+| — | `npm run verify:ssot-seal` | **0** | **17/17 PASS** |
+| — | `npm run verify:money-contract` | **0** | **35/35 PASS** |
+| — | `npm run audit:no-clamp-money` | **0** | 256 ficheros, **0 violaciones** |
+| — | `npm run verify:pricing` | **0** | 33/33 |
+| — | `npm run verify:ceo-mcp` | **0** | `CHECKS=PASS failures=0` · 54 aserciones |
+| — | `npm run audit:omega-rojo` | **0** | `OMEGA_ROJO_SCORE=20/20 · VERDICT=VERDE` |
+| — | `npm run verify:confianza` | **0** | 10/10 · 0 fachadas · **0 degradadas** · 164 filas |
+
+### Prueba negativa (el gate muerde)
+
+Se eliminó `'WATTS_PER_PAX'` de la clasificación y se re-ejecutó el audit:
+
+```
+SsotSealCoverageError: SSOT_SEAL_COVERAGE_ERROR: cobertura del sello 96.15 % -
+sin clasificar=[WATTS_PER_PAX] - fantasma=[] - contrato sin sellar=[WATTS_PER_PAX].
+NEGATIVO_EXIT=1
+```
+
+Restaurado el fichero: cobertura vuelve a 100.00 %, clave presente en línea 74.
+
+### Diagnóstico de los 2 FAIL (ninguno imputable a T2)
+
+1. **`audit:ssot` (Exit 1)** — por diseño (P-04): el hash calculado no coincide con el sellado
+   porque `KNOWN_GOOD_SSOT_HASH` **no puede** actualizarse sin acta del CEO (CONST-2,
+   `worker_may_self_approve:false`). Es el comportamiento exigido, no un defecto.
+
+2. **`audit:metacompiler-enterprise:probe` (Exit 1)** — los 5 P0 abiertos (`MC-F1..MC-F5`) son
+   **sondas de URL de producción real**, no código fuente; los 14 P0 estáticos de código pasan.
+   **Prueba de no-regresión:** se creó un worktree limpio en `HEAD` (`5b01f76a`) y el mismo
+   comando devolvió **exactamente** el mismo resultado (`VEREDICTO ROJO · 19/25 · P0 abiertos 5`,
+   mismos 6 fallos `MC-B5`, `MC-F1..MC-F5`). Worktree eliminado tras la prueba.
+
+
+### Deuda detectada en el ledger (corregida, no ocultada)
+
+Las filas `T2-*` que redacté en la iteración previa usaban `status:"n/a"` y `url/sha256:"n/a"`.
+El validador exige la clave **`state`** (vocabulario cerrado EP-2) y quíntupla completa, de modo
+que se auto-degradaban a `SOSPECHOSO` y rompían `verify:confianza`. Se **supersedieron** (nunca
+se reescribieron, EP-4) con `url` y `sha256` de una **sonda HTTP real** a
+`https://www.productoraear.com/api/health` (`HTTP 200`, 821 B, `sha256=722d162b…`).
+
+También se supersedió `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17`, que declaraba `sha256:"live-json"`
+(no es hex de 64) y afirmaba `buildSha=34adbbac` cuando producción ya sirve `5b01f76a`.
+
+### HALLAZGO CRÍTICO PARA EL CEO — divergencia de tres hashes SSOT
+
+| Origen | ssotHash |
+|---|---|
+| Producción (`/api/health`) | `cefa76c2c6a3f92f57acf74f654932c02bf66774502102cb4f932520aaa64b2b` |
+| Calculado local (guard P-03/F-06) | `d62b390e337bbc8a4554bda30d5caa8b54cdddac6621bc46695fc4f29a7be391` |
+| Sellado `KNOWN_GOOD_SSOT_HASH` | `716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9` |
+
+Ninguno coincide. Mientras esto siga así, ningún agente puede declarar el sello
+`VERIFICADO`. Requiere acta del CEO y redeploy que alinee producción con el digest firmado.
+
+### Premortem de 5 preguntas (G-8)
+
+1. **¿Objetivo exacto o primo cosmético?** Exacto en lo verificable: la cobertura dejó de ser
+   una lista a mano y pasó a derivarse de `Object.keys(EAR_OS_SSOT_V15)`; la prueba negativa
+   demuestra 96.15 % + `Exit 1` al quitar una clave.
+2. **Asunciones frágiles.** (a) Que `KNOWN_GOOD_SSOT_HASH` deba cambiar — es decisión del CEO,
+   no mía. (b) Que el ledger se valide con `state` y no `status` — verificado en
+   `evidence-ledger.ts:157`. (c) Que producción esté en `5b01f76a` — verificado por sonda.
+3. **Alternativa descartada.** Escribir `KNOWN_GOOD_SSOT_HASH=d62b390e` para poner el audit en
+   verde. Descartada por CONST-2: el obrero no se auto-aprueba; además ocultaría la divergencia
+   de producción en lugar de exponerla.
+4. **Qué se rompe bajo carga.** Nada en el money-path: `splitSovereignCents` y `guardB2gCeiling`
+   son funciones puras validadas con 35 aserciones. El riesgo real es operativo: un redeploy con
+   `SSOT_INTEGRITY_HASH` mal inyectado (INV-17/SEC-3) haría fallar el guard en arranque.
+5. **Consecuencia que acepto al firmar.** Dejo `audit:ssot` en `Exit 1` de forma deliberada y
+   visible. Firmar un verde falso sería el fraude máximo del sistema (SIG-2).
+
+| `money.contract.ts` | F-15 ya conforme: `splitSovereignCents` con `Math.floor` + residuo al último beneficiario + guard `MONEY_SPLIT_DRIFT`. |
+
 CLAIM-SEAL-02 :: cmd="eslint <6 ficheros tocados>"                  :: exit=0 :: 0 errors / 10 warnings
 CLAIM-SEAL-03 :: cmd="scripts/verify_commercial_deposit_suture.ts"  :: exit=0 :: checks=15 failures=0
 CLAIM-SEAL-04 :: cmd="scripts/baseline_ssot_integrity.ts"           :: exit=0 :: INV-05 ZONA CERO INTACTA

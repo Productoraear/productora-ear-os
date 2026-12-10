@@ -1,0 +1,48 @@
+﻿=== api routes in admin/oracle/mcp WITHOUT requireAdmin ===
+GUARDED : src\app\api\admin\affiliates\route.ts
+GUARDED : src\app\api\admin\artists\route.ts
+GUARDED : src\app\api\admin\automation-config\route.ts
+GUARDED : src\app\api\admin\cockpit\route.ts
+GUARDED : src\app\api\admin\compile-intent\route.ts
+GUARDED : src\app\api\admin\compiler\connectors\route.ts
+GUARDED : src\app\api\admin\compiler\fsm\route.ts
+GUARDED : src\app\api\admin\compiler\seal\route.ts
+GUARDED : src\app\api\admin\demand-map\route.ts
+GUARDED : src\app\api\admin\dispatch\lock\route.ts
+GUARDED : src\app\api\admin\dispatch\route.ts
+GUARDED : src\app\api\admin\fleet\route.ts
+GUARDED : src\app\api\admin\gpu-status\route.ts
+GUARDED : src\app\api\admin\home-acts\route.ts
+GUARDED : src\app\api\admin\infrastructure\dual-engine\route.ts
+GUARDED : src\app\api\admin\legal\route.ts
+GUARDED : src\app\api\admin\managed-vendors\route.ts
+GUARDED : src\app\api\admin\media\route.ts
+GUARDED : src\app\api\admin\mobile-studio\config\route.ts
+GUARDED : src\app\api\admin\ollama-shield\route.ts
+GUARDED : src\app\api\admin\oracle\dispatch-n8n\route.ts
+GUARDED : src\app\api\admin\oraculo\approve\route.ts
+GUARDED : src\app\api\admin\proveedores\[slug]\fields\route.ts
+GUARDED : src\app\api\admin\providers\toggle-visibility\route.ts
+GUARDED : src\app\api\admin\providers\route.ts
+GUARDED : src\app\api\admin\route-governance\route.ts
+GUARDED : src\app\api\admin\sentinel\route.ts
+GUARDED : src\app\api\admin\session\route.ts
+GUARDED : src\app\api\admin\skills\route.ts
+GUARDED : src\app\api\admin\sysinfo\route.ts
+GUARDED : src\app\api\admin\system\run-script\route.ts
+GUARDED : src\app\api\admin\tasks\inject\route.ts
+GUARDED : src\app\api\admin\telemetry\route.ts
+GUARDED : src\app\api\admin\therapists\route.ts
+GUARDED : src\app\api\admin\treasury\route.ts
+GUARDED : src\app\api\admin\vampire-telemetry\route.ts
+GUARDED : src\app\api\admin\video-factory\fasth3\generate\route.ts
+NO_GUARD: src\app\api\admin\video-factory\fasth3\outputs\route.ts
+GUARDED : src\app\api\admin\video-factory\generate\route.ts
+NO_GUARD: src\app\api\admin\video-factory\local-audio\route.ts
+GUARDED : src\app\api\admin\video-factory\media\presets\route.ts
+NO_GUARD: src\app\api\admin\video-factory\media\stream\route.ts
+NO_GUARD: src\app\api\mcp\concierge\route.ts
+GUARDED : src\app\api\mcp\route.ts
+GUARDED : src\app\api\oracle\chat\route.ts
+NO_GUARD: src\app\api\oracle\infer\route.ts
+NO_GUARD: src\app\api\oracle\simulator\route.ts

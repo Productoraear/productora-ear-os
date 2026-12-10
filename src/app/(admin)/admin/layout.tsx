@@ -47,7 +47,7 @@ const KPI_METRICS: AdminMetric[] = [
   staticMetric('tarifa-solista', 'Tarifa Solista (Exclusiva Edwin)', TARIFA_BASE_SOLISTA_EUR, 'Tarifas oficiales · Hub Méntrida', '€'),
   staticMetric('deposito-price-lock', 'Reserva Garantizada', DEPOSITO_STRIPE_EUR, 'Tarifas oficiales', '€'),
   staticMetric('techo-b2g', 'Límite contratación directa', AJUSTE_PREVENTIVO_B2G_EUR, 'Normativa vigente Art. 118', '€'),
-  staticMetric('split-soberano', 'Acuerdo de reparto', 100, 'Tarifas oficiales', '', undefined, SPLIT_LABEL),
+  staticMetric('split-soberano', 'Acuerdo de reparto', Math.round((SPLIT_SOBERANO.artista + SPLIT_SOBERANO.earOs + SPLIT_SOBERANO.vimume) * 100), 'Tarifas oficiales', '', undefined, SPLIT_LABEL),
 ];
 
 export default function CatminAdminMasterLayout({ children }: { children: React.ReactNode }) {

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
+  AJUSTE_PREVENTIVO_B2G_EUR,
   SAFE_LCSP_CEILING_EUR,
   SPLIT_SOBERANO,
   CENTRALITA_EAR_OS,
@@ -214,13 +215,13 @@ export const INVESTOR_SCENARIOS: readonly InvestorSimulationScenario[] = Object.
   {
     id: 'C',
     name: 'Escenario C: Licitación Municipal B2G VIMUME',
-    tagline: 'Contrato Menor Art. 118 LCSP (< 14.250 €) + SROI 4.85x Certificado',
+    tagline: `Contrato Menor Art. 118 LCSP (< ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €) + SROI 4.85x Certificado`,
     description: 'Demostración de expediente municipal B2G con tope legal seguro y retorno social certificado.',
-    expectedTotalEur: 14250.0,
+    expectedTotalEur: AJUSTE_PREVENTIVO_B2G_EUR,
     expectedDepositEur: DEPOSITO_STRIPE_EUR,
     lcspCeilingCheck: {
       compliant: true,
-      ceilingEur: SAFE_LCSP_CEILING_EUR, // 14.250,00 €
+      ceilingEur: SAFE_LCSP_CEILING_EUR,
       sroi: '4.85x',
     },
     items: [

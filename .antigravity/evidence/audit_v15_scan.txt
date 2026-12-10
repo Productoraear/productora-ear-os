@@ -1,0 +1,130 @@
+﻿=== B2G ceilings ===
+src\adn_vault\filters_and_modals\ConfiguradorBespoke.tsx:12: { id: 4, name: 'Catering Gourmet (Sello EAR)', price: 15000 },
+src\adn_vault\pricing_engines\ProveedorDirectory.tsx:292: max="15000"
+src\app\(admin)\admin\whatsapp\page.tsx:230: onClick={() => { setTemplateType('b2g'); setCustomPrice(14250); }}
+src\app\(dashboard)\panel\agentes\page.tsx:82: const interval = setInterval(() => void loadTelemetry(), 15000);
+src\app\(public)\ayuntamientospremium\page.tsx:177: type="range" min="5000" max="15000" step="500"
+src\app\(public)\b2g\[...slug]\page.tsx:22: const B2G_TECHO_PREVENTIVO_EUR = 14250;
+src\app\(public)\categorias\page.tsx:14: { id: '4', title: 'Protocolo VIMUME B2G', provider: 'Licitaciones GOLD', roi: '210%', price: 15000 },
+src\app\(public)\vimume\b2g\page.tsx:33: 'Musicoterapia Geriatria Menor 15000'
+src\app\api\admin\sysinfo\route.ts:24: const DEFAULT_CONTEXT_SIZE = 215000;
+src\app\api\admin\video-factory\fasth3\generate\route.ts:27: const COMFY_RUN_TIMEOUT_MS = 15000;
+src\app\api\artist\career\metrics\route.ts:50: const HEARTBEAT_INTERVAL_MS = 15_000;
+src\app\api\b2g\facturae\route.ts:81: techoSeguridadAplicado: 14250.00,
+src\app\api\b2g\generate-offer\route.ts:19: if (amount !== undefined && (typeof amount !== 'number' || amount >= 14250)) {
+src\app\api\b2g\generate-offer\route.ts:36: const baseAmount = Math.min(rawBase, 14250);
+src\app\api\telephony\voice-stream\route.ts:190: territory.currency === 'USD' ? 15000 : Math.round(DEPOSITO_STRIPE_EUR * 100);
+src\app\components\ProveedorDirectory.tsx:292: max="15000"
+src\components\admin\FiturDiplomaticViewer.tsx:207: 🏆 {closedCount} Adjudicados ({(closedCount * 14250).toLocaleString('es-ES')} €)
+src\components\b2g\B2GDossierView.tsx:45: const DEFAULT_CEILING_EUR = 14250;
+src\components\b2g\B2GMunicipalFastTrackPortal.tsx:442: max={15000}
+src\components\checkout\CartDrawer.tsx:47: priceCents: Math.round(SUPLEMENTO_RIDER_ELITE * 100), // 150,00 € -> 15000 céntimos
+src\components\checkout\InvestorShowcaseSimulator.tsx:219: expectedTotalEur: 14250.0,
+src\components\concierge\SovereignConciergeWidget.tsx:648: signal: AbortSignal.timeout(15000),
+src\components\dashboard\LiveBookingsRadar.tsx:103: autoRefreshIntervalMs = 15000
+src\components\fincas\FincasB2BPortal.tsx:928: max="15000"
+src\components\fincas\NeuralFincaTinderMatch.tsx:261: min={15000}
+src\components\hubs\SovereignIntentHubView.tsx:49: const B2G_MAX_CENTS = 1425000; // 14.250,00 €
+src\components\mariachi\MariachiDispatchConsole.tsx:43: priceCents: 15000,
+src\components\proposals\ProposalTelemetryTracker.tsx:14: const INTERVALO_VOLCADO_MS = 15000;
+src\components\providers\NeuralProviderTinderMatch.tsx:234: max={15000}
+src\components\sclass\NeuroFunnelSClass.tsx:175: return daysUntilEvent <= 14 || estimatedBudget >= 15000;
+src\components\spatial\SpatialBentoHub.tsx:19: /** Formato es-ES determinista (igual en servidor y cliente): 14250 -> "14.250,00 €". */
+src\components\telemetry\LiveFleetTracker.tsx:52: const POLL_INTERVAL_MS = 15_000;
+src\components\vimume\MecenazgoFiscalCalculator.tsx:71: { value: 14250, label: '14.250 €', note: 'Tope Art. 118 LCSP' }
+src\context\EventEngineContext.tsx:34: budget: 15000,
+src\features\finance\ui\FinancialSimulatorPanel.tsx:17: const [budget, setBudget] = useState(15000);
+src\features\finance\ui\FinancialSimulatorPanel.tsx:35: setBudget(15000);
+src\features\search\stores\useAirbnbBookingFiltersStore.ts:56: priceRange: [350, 15000] as [number, number],
+src\features\search\stores\useAirbnbBookingFiltersStore.ts:83: priceRange: isB2G ? [1000, 14250] : get().priceRange
+src\lib\agents\orchestration\sovereign-saga-fsm.ts:231: params.currency === 'USD' ? 15000 : Math.round(DEPOSITO_STRIPE_EUR * 100);
+src\lib\agents\orchestration\sovereign-saga-fsm.ts:594: depositCents: currency === 'USD' ? 15000 : 10000,
+src\lib\automation\n8n-workflow-contracts.ts:141: /** Techo preventivo B2G en céntimos (14.250,00 € → 1425000). */
+src\lib\compiler\metacompiler-spec.ts:185: { id: 'techo-b2g', expected: 14250, actual: SAFE_LCSP_CEILING_EUR, ssotSymbol: 'SAFE_LCSP_CEILING_EUR', invariant: 'INV-04' },
+src\lib\compiler\metacompiler-spec.ts:186: { id: 'limite-legal-lcsp', expected: 15000, actual: LIMITE_B2G_LCSP_EUR, ssotSymbol: 'LIMITE_B2G_LCSP_EUR', invariant: 'INV-04' },
+src\lib\constants\artist-career-ssot.ts:99: established: 15_000,
+src\lib\constants\ear-os-ssot.ts:86: export const LIMITE_B2G_LCSP_EUR: number = 15000.0;
+src\lib\constants\ear-os-ssot.ts:89: export const AJUSTE_PREVENTIVO_B2G_EUR: number = 14250.0;
+src\lib\engines\customer-journey-audit.ts:166: { stepNumber: 1, label: 'Búsqueda / Catálogo Comparativo', url: `/proveedores?q=${intent.id}`, timeSpentMs: 15000, isNeuralJourneyStep: true },
+src\lib\engines\semantic-intent-matrix.ts:186: intent('contrato-menor-118-lcsp-sonido', 'Contrato menor cultural Art. 118 LCSP < 15.000€', 'B2G_TENDER', ['contrato menor cultura 15000', 'art 118 lcsp sonido', 'actuacion directo ayuntamiento'], 'HOT'),
+src\lib\fincas\fincaMenus2026Catalog.ts:239: pricePerPaxCents: 14250,
+src\lib\founders\founders-parity-engine.ts:93: monthlyCents: 15000,
+src\lib\matching\calibratorPresets.ts:31: { slug: 'cortijo-rural', name: 'Cortijo Rural', icon: '🌾', sweetSpot: 130, ticketMin: 15000, ticketMax: 35000, partyHour: '05:00', kitchen: 'Catering', rooms: [6, 10] },
+src\lib\matching\calibratorPresets.ts:96: 101: 15000, 102: 45000, 103: 110, 104: 50, 105: 2500, 106: 15000,
+src\lib\matching\calibratorPresets.ts:178: 139: 15000, 140: true, 141: 4, 142: true, 143: '100-300', 144: true,
+src\lib\matching\calibratorTypes.ts:346: ['Ticket Medio Mínimo por Boda (€)', 'slider', { min: 5000, max: 80000, step: 500, defaultValue: 15000, weight: 3 }],
+src\lib\matching\calibratorTypes.ts:347: ['Ticket Medio Máximo por Boda (€)', 'slider', { min: 15000, max: 150000, step: 500, defaultValue: 60000, weight: 2 }],
+src\lib\matching\calibratorTypes.ts:350: ['Canon de Alquiler Fijo (€)', 'slider', { min: 0, max: 15000, step: 250, defaultValue: 2500, weight: 1 }],
+src\lib\matching\calibratorTypes.ts:351: ['Gasto Mínimo Obligatorio en Sábado (€)', 'slider', { min: 0, max: 40000, step: 500, defaultValue: 15000, weight: 2 }],
+src\lib\services\b2g-hunter.ts:68: const isMenor = item.presupuestoMaximo <= 15000;
+src\lib\services\b2g-hunter.ts:115: const isMenor = baseValue > 0 && baseValue <= 15000;
+src\lib\services\b2g-hunter.ts:125: : baseValue > 15000
+src\modules\SClassScreens\ConfiguradorBespoke.tsx:12: { id: 4, name: 'Catering Gourmet (Sello EAR)', price: 15000 },
+src\services\EmpireLoop.ts:56: }, 15000); // Un ciclo cada 15 segundos
+src\store\useCalculatorStore.ts:88: const finalAura = Math.min(10, auraBase + (budget > 15000 ? 0.5 : 0));
+scripts\lib\ephemeral-postgres.cjs:103: const client = new Client({ connectionString: url, connectionTimeoutMillis: 3000, query_timeout: 15000 });
+scripts\unified\simulate_sclass_journey.ts:124: { stepNumber: 5, label: 'Bloqueo Provisional de Fecha (72h)', url: '/checkout/bloqueo-72h', timeSpentMs: 15000, isNeuralJourneyStep: true }
+scripts\vampirization\night_image_downloader.mjs:36: signal: AbortSignal.timeout(15000),
+scripts\workers\seal_master_constitution.cjs:166: LIMITE_B2G_LCSP_EUR: { value: 15000.0 },
+scripts\workers\seal_master_constitution.cjs:167: SAFE_LCSP_CEILING_EUR: { value: 14250.0 },
+scripts\adversarial_artist_360_test.ts:182: const qB2GHigh = calculateArtistQuote({ format: 'ORQUESTA', distanceKm: 100, customBaseCacheEur: 14250 });
+scripts\audit_admin_conformance.cjs:98: /\b14250\b/,
+scripts\audit_cta_trace_matrix.ts:88: { label: 'AJUSTE_PREVENTIVO_B2G_EUR', value: AJUSTE_PREVENTIVO_B2G_EUR, literals: ['14.250', '14250', '14250,00'] },
+scripts\audit_cta_trace_matrix.ts:89: { label: 'LIMITE_B2G_LCSP_EUR', value: LIMITE_B2G_LCSP_EUR, literals: ['15.000', '15000', '15000,00'] },
+scripts\audit_cta_trace_matrix.ts:931: AJUSTE_PREVENTIVO_B2G_EUR === 14250 &&
+scripts\audit_cta_trace_matrix.ts:932: LIMITE_B2G_LCSP_EUR === 15000 &&
+scripts\audit_estres_estadio.mjs:525: const garbage = await postJson('/api/mcp/concierge', '__NOT_JSON__', { timeoutMs: 15000 });
+scripts\audit_estres_estadio.mjs:527: const flood = await postJson('/api/mcp/concierge', 'X'.repeat(2 * 1024 * 1024), { timeoutMs: 15000 });
+scripts\audit_metacompiler_enterprise.cjs:540: timeout: 15000,
+scripts\audit_platform_integrity_sota.ts:478: sameEur(LIMITE_B2G_LCSP_EUR, 15000.0) &&
+scripts\audit_platform_integrity_sota.ts:479: sameEur(AJUSTE_PREVENTIVO_B2G_EUR, 14250.0) &&
+scripts\audit_swarm_3000_escaparates.cjs:273: signal: AbortSignal.timeout(15000),
+scripts\e2e_stress_13_services_1eur.ts:349: { timeout: 15_000 },
+scripts\e2e_tier1_p0_suite.ts:1271: requestedAmountEur: 14250,
+scripts\e2e_tier1_p0_suite.ts:1279: requestedAmountEur: 14250.01,
+scripts\e2e_tier1_p0_suite.ts:1284: return { ok, detail: `14250=${pass.ok}, 14250.01=${fail.ok}` };
+scripts\e2e_tier1_p0_suite.ts:1863: requestedAmountEur: 14250,
+scripts\e2e_tier1_p0_suite.ts:1871: requestedAmountEur: 15000,
+scripts\enrich_providers_overture.cjs:76: const probe = spawnSync(candidate, ['--version'], { encoding: 'utf8', timeout: 15000 });
+scripts\forensic_code_sweep.mjs:106: { id: 'B2G_14250', re: /14[.,]250|14250/, desc: 'B2G < 14.250 €' },
+scripts\forensic_deep_sweep.mjs:65: signal: AbortSignal.timeout(15000),
+scripts\ingest_external_showcase.cjs:60: b2g: Object.freeze({ ceilingEur: 14250, legalLimitEur: 15000, article: 'Art. 118 LCSP' }), // AJUSTE_PREVENTIVO_B2G_EUR / LIMITE_B2G_LCSP_EUR
+scripts\prod_deploy_freshness.cjs:35: const INTERVAL = 15000;
+scripts\simulate_browser_live.mjs:203: attempts.push({ headless, executablePath: exe, timeout: 15_000 });
+scripts\simulate_browser_live.mjs:206: attempts.push({ headless, timeout: 15_000 });
+scripts\simulate_otzarreta_closing.cjs:76: await dialog.waitFor({ state: 'visible', timeout: 15000 });
+scripts\simulate_otzarreta_closing.cjs:87: await page.waitForSelector('div[role="dialog"] button[type="submit"]:not([disabled])', { timeout: 15000 });
+scripts\simulate_otzarreta_closing.cjs:132: await sleep(15000);
+scripts\simulate_whatsapp_agent.mjs:114: ['Techo B2G preventivo = 14.250 €', SSOT.SAFE_LCSP_CEILING_EUR === 14250.0],
+scripts\stress_financial_invariants_challenger_1.ts:112: grossAmountEur = 15000.0 + prng() * 85000.0;
+scripts\stress_financial_invariants_challenger_1.ts:612: requestedBaseCacheEur: 14250.00,
+scripts\stress_financial_invariants_challenger_1.ts:623: qLogisticsPushB2G.totalEventEur === 14250.00 && qLogisticsPushB2G.b2gCeilingAlert === true,
+scripts\stress_financial_invariants_challenger_1.ts:631: requestedBaseCacheEur: 15000.00,
+scripts\sync_fichas_to_db.cjs:49: '  --timeout=<ms>   timeout de conexión (por defecto 15000)',
+scripts\sync_fichas_to_db.cjs:56: const args = { dryRun: false, json: false, limit: null, chunk: 100, timeoutMs: 15000 };
+scripts\test-dominancia-page.ts:42: const B2G_CEILING = 14250.0;
+scripts\test-vampirize-vimume-and-shells.ts:89: const b2gOk = !!b2g && b2g.ceiling === 15000 && b2g.preventiveCeiling === 14250 && b2g.splLimit === 75;
+scripts\test-vampirize-vimume-and-shells.ts:90: check('B2G Art. 118 LCSP (14.250 € / 75 dB)', b2gOk, b2gOk ? 'ceiling 15000 · preventive 14250 · spl 75' : 'Parámetros B2G incorrectos');
+scripts\test_concierge_30_questions.cjs:60: timeout: 15000
+scripts\validate_mvp_readiness.cjs:127: const hasCap = content.includes('14250') || content.includes('15000') || content.includes('14.250');
+scripts\vampirize_vimume_hostinger.ts:381: ceiling: 15000,
+scripts\vampirize_vimume_hostinger.ts:382: preventiveCeiling: 14250,
+scripts\verify_20_fire_probes.ts:623: validExpediente.preventiveCeilingEur === 14250 &&
+scripts\verify_coach_doctrine.ts:156: check('sin cifras canónicas tecleadas (350,0 / 14250)', !moduleSource.includes('350.0') && !moduleSource.includes('14250'));
+scripts\verify_financial_reactor_suture.ts:66: 7919, 10000, 10007, 35000, 35003, 55000, 99991, 123457, 1425000, 9999991,
+scripts\verify_live_portal_and_seating_cad.mjs:131: .waitFor({ state: 'visible', timeout: 15000 });
+scripts\verify_live_portal_and_seating_cad.mjs:192: await undoBtn.waitFor({ state: 'visible', timeout: 15000 });
+scripts\verify_live_portal_and_seating_cad.mjs:202: await floorSelector.waitFor({ state: 'visible', timeout: 15000 });
+scripts\verify_live_portal_and_seating_cad.mjs:204: await floorSurface.waitFor({ state: 'visible', timeout: 15000 });
+scripts\verify_local_classifier.cjs:87: signal: AbortSignal.timeout(15000),
+scripts\verify_master_guide.ts:117: { text: 'Tramitar un contrato menor para el ayuntamiento con techo de 14250', objective: 'B2G', tactic: DEFAULT_MASTER_GUIDE.tactic },
+scripts\verify_metacompiler.ts:184: check('D_AST', 'D7_techo_b2g', first.artifact.includes('techoB2GEur: 14250.00'), 'techo B2G 14.250,00 EUR interpolado del SSOT');
+scripts\verify_n8n_contract_guards.ts:61: check(TECHO_B2G_PREVENTIVO_CENTS === 1425000, 'Techo preventivo B2G = 1.425.000 céntimos (14.250,00 €)');
+scripts\verify_n8n_contract_guards.ts:78: check(centsToEur(1425000) === 14250, 'centsToEur(1425000) = 14250');
+scripts\verify_n8n_contract_guards.ts:105: check(validateB2gCeiling(1425000) === null, 'Guarda B2G acepta exactamente el techo preventivo');
+scripts\verify_n8n_contract_guards.ts:106: const ceilingBreach = validateB2gCeiling(1425001);
+scripts\verify_prod_alignment.cjs:60: const INTERVAL = 15000;
+scripts\verify_provider_origin_separation.ts:152: coupleTotalBudgetEur: 15000,
+scripts\verify_provider_origin_separation.ts:260: coupleTotalBudgetEur: 15000,
+scripts\verify_sovereign_saga_titan.ts:94: const totalCents = 15000 + i * 97 + (i % 11);
+scripts\visual_qa_runner.cjs:102: await page.goto(targetUrl, { waitUntil: 'networkidle2', timeout: 15000 });

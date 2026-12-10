@@ -1,0 +1,46 @@
+﻿
+> EAR_OS_V2_GOLD@1.0.0 verify:ssot-seal
+> node ./node_modules/tsx/dist/cli.mjs scripts/verify_ssot_seal_p03.ts
+
+=== A1 ┬À P-03 cobertura exacta 100,00 % ===
+  PASS cobertura = 100 (recibido 100)
+  PASS assertSealCoverage() devuelve 100 (recibido 100)
+
+=== A2 ┬À P-03 Object.keys(EAR_OS_SSOT_V15) clasificado ===
+  PASS Object.keys(EAR_OS_SSOT_V15) = [MAY, MUST, SELLO, SHOULD]
+  PASS 0 claves del contrato sin obligaci├│n (recibido 0)
+
+=== A3 ┬À P-03 cero claves exportadas sin proyectar ===
+  PASS 0 claves sin proyectar (recibido 0)
+
+=== A4 ┬À P-03 cero clasificaciones fantasma ===
+  PASS 0 claves exportadas sin clasificar (recibido 0)
+
+=== A5 ┬À P-04 SSOT_INTEGRITY_HASH divergente => rojo ===
+  PASS envHashDivergent = true
+  PASS intact = false (sin override posible)
+
+=== A6 ┬À P-04 SSOT_INTEGRITY_HASH igual al sello => no rompe ===
+  PASS envHashDivergent = false
+
+=== A7 ┬À F-07 referencia primaria = KNOWN_GOOD_SSOT_HASH ===
+  PASS KNOWN_GOOD_SSOT_HASH es SHA-256 hex (64)
+  PASS referenceHash === KNOWN_GOOD_SSOT_HASH
+
+=== A8 ┬À F-06 el hash cubre las 26 claves de negocio ===
+  PASS claves exportadas por la Zona Cero = 26 (recibido 26)
+  PASS claves proyectadas en el contrato v15 = 26 (recibido 26)
+  PASS claves hasheadas = 26 (recibido 26)
+  PASS hash cubre TODAS las claves exportadas (antes omitia 9)
+
+=== A9 ┬À F-06 canonicalize() determinista ===
+  PASS dos invocaciones producen el mismo hash
+  PASS invariantes de negocio OK (0 violaciones)
+
+-------------------------------------------------------------------
+hash calculado : d62b390e337bbc8a4554bda30d5caa8b54cdddac6621bc46695fc4f29a7be391
+hash sellado   : 716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9
+estado sello   : PENDIENTE DE FIRMA CEO (P-04)
+Aserciones: 17 - Fallos: 0
+VEREDICTO: PASS
+-------------------------------------------------------------------

@@ -117,7 +117,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
               <MapPin className="w-4 h-4 text-[#ecb613]" /> Cobertura en: {semanticData.venues?.slice(0, 3).join(', ')}
             </div>
             <div className="text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-4 py-2 rounded-xl">
-              Rango Tarifario: {semanticData.priceRange} (Garantía 0.50 €)
+              Rango Tarifario: {semanticData.priceRange} (Garantía {formatEurCopy(DEPOSITO_STRIPE_EUR)})
             </div>
             {isWeddingPlannerIntent && (
               <div className="text-xs font-mono text-amber-400 bg-amber-950/40 border border-amber-500/30 px-4 py-2 rounded-xl">

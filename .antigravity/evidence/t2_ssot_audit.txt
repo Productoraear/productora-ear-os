@@ -1,0 +1,27 @@
+﻿-- SSOT INTEGRITY AUDIT (v15) ------------------------------------
+cobertura sello  : 100.00 %
+claves sin sello : 0
+contrato v15     : 0 sin grupo / 0 sin proyectar
+hash calculado   : d62b390e337bbc8a4554bda30d5caa8b54cdddac6621bc46695fc4f29a7be391
+hash referencia  : 716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9
+coincide         : NO
+envOverride      : ausente/igual
+invariantes      : OK
+node : 
+En línea: 1 Carácter: 28
++ ... R_OS_V2\EAR_OS_V2; node scripts/audit_ssot_integrity.cjs 2>&1 | Out-F ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[FAIL] SSOT integrity mismatch: {
+  computedHash: 'd62b390e337bbc8a4554bda30d5caa8b54cdddac6621bc46695fc4f29a7be391',
+  referenceHash: '716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9',
+  envHashDivergent: false,
+  sealCoveragePct: 100,
+  unclassifiedKeys: [],
+  uncoveredContractKeys: [],
+  unprojectedKeys: [],
+  violations: []
+}
+SSOT_EXIT=1

@@ -8,6 +8,7 @@ import {
   Award, Clock, Zap, FileText, ChevronRight
 } from 'lucide-react';
 import { createVipChauffeurCheckout } from '@/app/actions/vipCheckoutActions';
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface LaserTunnelFunnelProps {
   vertical: string;
@@ -362,7 +363,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
         subtitle: `Servicio esencial para ${formattedTitle}`,
         price: basePrice || 350,
         deposit10: 10,
-        deposit30: Math.round((basePrice || 350) * 0.3),
+        deposit30: Math.round((basePrice || TARIFA_BASE_SOLISTA_EUR) * 0.3),
         features: [
           'Equipamiento oficial verificado S-Class',
           'Montaje y transporte asegurado',
@@ -375,9 +376,9 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
         subtitle: `Formato recomendado para ${formattedTitle}`,
         badge: 'MÁS POPULAR',
         recommended: true,
-        price: Math.round((basePrice || 350) * 1.5),
+        price: Math.round((basePrice || TARIFA_BASE_SOLISTA_EUR) * 1.5),
         deposit10: 10,
-        deposit30: Math.round((basePrice || 350) * 1.5 * 0.3),
+        deposit30: Math.round((basePrice || TARIFA_BASE_SOLISTA_EUR) * 1.5 * 0.3),
         features: [
           'Mayor cobertura técnica y asistencia in-situ',
           'Plan B de contingencia técnica sin coste extra',
@@ -389,9 +390,9 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
         name: 'Pack Élite Total',
         subtitle: `Máxima potencia y exclusividad para ${formattedTitle}`,
         badge: 'PREMIUM',
-        price: Math.round((basePrice || 350) * 2.8),
+        price: Math.round((basePrice || TARIFA_BASE_SOLISTA_EUR) * 2.8),
         deposit10: 10,
-        deposit30: Math.round((basePrice || 350) * 2.8 * 0.3),
+        deposit30: Math.round((basePrice || TARIFA_BASE_SOLISTA_EUR) * 2.8 * 0.3),
         features: [
           'Producción técnica integral con stage manager',
           'Atención prioritaria Concierge 24/7',

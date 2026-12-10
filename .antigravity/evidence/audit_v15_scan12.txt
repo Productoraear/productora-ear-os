@@ -1,0 +1,14 @@
+﻿=== prisma models ===
+100: model User {
+130: model UserSpace {
+325: model providerProfile {
+687: model VendorProfile {
+1109: model AffiliateProfile {
+1401: model ProviderProfileField {
+--- audit:admin script ---
+70: "audit:ssot": "node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts",
+74: "audit:admin": "node scripts/audit_admin_control_forensics.cjs --strict --write",
+75: "audit:admin-ecosystem": "node scripts/audit_admin_ecosystem.cjs --write",
+107: "gate:prepush": "npm run audit:agent-skills && npm run audit:seo && node scripts/audit_queue_counter_integrity.cjs && npm run audit:mcp-hygiene && npm run verify:build-memory && node scripts/audit_orphan_imports.cjs && npm run audit:http && npm run audit:routes && npm run audit:cta-matrix && npm run verify:provider-ctas && npm run audit:phone && npm run audit:edge && npm run verify:pricing && npm run verify:logistics && npm run verify:context && npm run verify:leadgate && npm run audit:ssot && npm run verify:iban && npm run audit:integrity && npm run lint && npm run audit:contrast:core && npm run typecheck:landings && node ./node_modules/typescript/bin/tsc --noEmit && npm run audit:admin && npm run audit:ci-gate && npm run verify:voice && npm run verify:cron-secret && npm run verify:domains && npm run verify:confianza && npm run verify:concierge-saga && npm run verify:concentric-conversion && npm run audit:tariff-copy && npm run audit:residues && node scripts/verify_sonometro_pwa.cjs && node scripts/verify_price_lock_flow.cjs && node scripts/verify_cashtunnel_idempotency_scope.cjs && npm run verify:cashtunnel-alternation && npm run verify:master-guide && npm run audit:admin-ecosystem && npm run verify:b2g-fast-track && npm run audit:omega-rojo && node scripts/audit_cls_budget.cjs",
+157: "audit:omega-rojo": "node scripts/audit_omega_rojo_scorecard.cjs",
+158: "audit:omega-rojo:strict": "node scripts/audit_omega_rojo_scorecard.cjs --strict",

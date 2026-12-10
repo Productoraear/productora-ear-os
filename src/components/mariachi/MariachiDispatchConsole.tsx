@@ -15,6 +15,7 @@ import {
 import MariachiRepertoireSelector from './MariachiRepertoireSelector';
 import MariachiUberLiveTracker from './MariachiUberLiveTracker';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface MariachiExtraOption {
   id: 'cancion_estudio' | 'video_dedicatoria' | 'hora_extra';
@@ -40,7 +41,7 @@ const MARIACHI_EXTRA_OPTIONS: readonly MariachiExtraOption[] = [
     id: 'hora_extra',
     label: 'Ampliación +1 Hora Extra',
     description: 'Extiende la serenata o sobremesa sin cortes',
-    priceCents: 15000,
+    priceCents: Math.round(DEPOSITO_STRIPE_EUR * 100),
   },
 ];
 

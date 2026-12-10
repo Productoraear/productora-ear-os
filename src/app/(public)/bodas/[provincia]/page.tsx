@@ -11,6 +11,7 @@ import { DarkFeatureGrid, FeatureCardItem } from '@/components/ui/DarkFeatureGri
 import { StatDisplayBand, StatItem } from '@/components/ui/StatDisplayBand';
 import { isCanonicalProvinceSlug, resolveGeoSegment } from '@/lib/navigation/canonical-taxonomy';
 import { LOGISTICS_ORIGIN_COPY } from '@/lib/pricing/logistics-origin';
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 
 interface Props {
   params: Promise<{ provincia: string }>;
@@ -85,7 +86,7 @@ export default async function ProvincialWeddingPage({ params }: Props) {
       brasas: `Catering de brasas y showcooking a la brasa en ${provincia}`,
       ayuntamientos: `Espectáculos de gala para celebraciones en ${provincia}`
     },
-    logisticsSpecs: { soundSlaHours: 2.5, wattsPerPax: 12, guaranteeType: 'Garantía Técnica S-Class' }
+    logisticsSpecs: { soundSlaHours: 2.5, wattsPerPax: WATTS_PER_PAX, guaranteeType: 'Garantía Técnica S-Class' }
   };
 
   const schemaJson = generateGeoSchema(provKey, 'mariachi');

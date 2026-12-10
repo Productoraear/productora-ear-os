@@ -19,6 +19,7 @@ import {
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { CONDICIONES_CONTRATO_SOLISTA } from '@/lib/pricing/solista-pricing';
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
 
 /**
  * Cláusulas contractuales que el resumen previo al pago declara SIEMPRE.
@@ -55,7 +56,7 @@ export function SovereignFullCheckoutExperience() {
           if (Array.isArray(parsed) && parsed.length > 0) {
             const list = parsed.map((item: CartItem) => ({
               ...item,
-              unitPriceEur: item.unitPriceEur ?? item.priceEur ?? 350,
+              unitPriceEur: item.unitPriceEur ?? item.priceEur ?? TARIFA_BASE_SOLISTA_EUR,
               quantity: typeof item.quantity === 'number' && item.quantity > 0 ? item.quantity : 1,
             }));
             setItems(list);

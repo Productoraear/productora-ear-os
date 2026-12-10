@@ -21,6 +21,7 @@ import {
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { InventoryEngine, InventoryItem } from '@/lib/constants/inventory-catalog';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const AcousticSpatialMatcher: React.FC = () => {
   const searchParams = useSearchParams();
@@ -83,7 +84,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
         setCatalog([...InventoryEngine.getCatalog()]);
 
         // Proceed to Stripe checkout with Alquiler + 50% Fianza (Protocolo Amovens)
-        const fianzaAmount = Math.max(50, Math.round(item.dailyPrice * 0.5));
+        const fianzaAmount = DEPOSITO_STRIPE_EUR;
         const totalAlquilerYFianza = item.dailyPrice + fianzaAmount;
 
         const payRes = await fetch('/api/payments/checkout', {
@@ -356,7 +357,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
 
           {(() => {
             const packDailyPrice = recommendation.recommendedSoundPack.dailyPrice;
-            const packFianza = Math.max(50, Math.round(packDailyPrice * 0.5));
+            const packFianza = DEPOSITO_STRIPE_EUR;
             const totalPack = packDailyPrice + packFianza;
             const hasStock = InventoryEngine.getAvailableStock(recommendation.recommendedSoundPack.id) > 0;
             return (
@@ -407,7 +408,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {availableItems.map((item) => {
             const available = InventoryEngine.getAvailableStock(item.id);
-            const itemFianza = Math.max(50, Math.round(item.dailyPrice * 0.5));
+            const itemFianza = DEPOSITO_STRIPE_EUR;
             const totalItem = item.dailyPrice + itemFianza;
             return (
               <div 

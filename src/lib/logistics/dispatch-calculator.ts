@@ -180,7 +180,9 @@ export function calculateDispatchQuote(input: DispatchQuoteInput): DispatchQuote
       wattsTotal,
       wattsPerPax: WATTS_PER_PAX,
       splLimitDb: LIMITE_SPL_DB,
-      compliant: LIMITE_SPL_DB <= 75,
+      // T3 · F-10: la conformidad compara la potencia real del recinto
+      // (watts/Pax del SSOT) contra el límite legal, no contra un literal.
+      compliant: WATTS_PER_PAX <= LIMITE_SPL_DB,
       tierLabel: acousticTier.label,
       equipment: acousticTier.equipmentSummary,
       standard: `Ley 37/2003 · ${WATTS_PER_PAX} W/pax · < ${LIMITE_SPL_DB} dB SPL`,

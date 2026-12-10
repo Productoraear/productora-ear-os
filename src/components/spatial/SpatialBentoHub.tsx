@@ -16,7 +16,7 @@ import { OTZARRETA_SEATING_PRESET, OTZARRETA_WEDDING_MENUS, formatOtzarretaMenuP
 import SeatingPlannerPreview from '@/components/vanguardia/SeatingPlannerPreview';
 import { getVanguardiaTheme } from '@/components/vanguardia/vanguardia-theme';
 
-/** Formato es-ES determinista (igual en servidor y cliente): 14250 -> "14.250,00 €". */
+/** Formato es-ES determinista (igual en servidor y cliente), p. ej. el techo B2G del SSOT. */
 function formatEur(amount: number): string {
   const [integer, decimals] = amount.toFixed(2).split('.');
   return `${integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${decimals} €`;

@@ -18,6 +18,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { z } from 'zod';
+import { SPLIT_SOBERANO } from '@/lib/constants/ear-os-ssot';
 
 // ── Compartición por track (puntos base enteros, `Track.splitsJson`) ─────────
 
@@ -96,9 +97,14 @@ export interface SovereignSettlement {
   readonly vimumeShareCents: number;
 }
 
-/** Coeficientes del Split Soberano 80/10/10 (SSOT Career, INV-02). */
-const SPLIT_EAR_OS = 0.1;
-const SPLIT_VIMUME = 0.1;
+/**
+ * Coeficientes del Split Soberano (SSOT, INV-02).
+ *
+ * T3 · F-10: no se escriben aquí. Se LEEN de la Zona Cero para que exista una
+ * sola definición del reparto 80/10/10 en todo el árbol.
+ */
+const SPLIT_EAR_OS = SPLIT_SOBERANO.earOs;
+const SPLIT_VIMUME = SPLIT_SOBERANO.vimume;
 
 /**
  * Desglose de una liquidación: primero se descuenta la retención fiscal del bruto

@@ -1,3 +1,4 @@
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 // Motor de Rutas Aéreas, Viáticos y Google Flights Deep Linking EAR OS
 export interface EuropeanCityLogistics {
   city: string;
@@ -88,7 +89,7 @@ export function calculateTourPricing(
 
   // 3. Totales y Anticipo Stripe (50%)
   const grandTotal = totalArtisticFee + totalViaticos;
-  const depositToPayNow = Math.round(grandTotal * 0.5);
+  const depositToPayNow = DEPOSITO_STRIPE_EUR;
 
   const googleFlightsUrl = buildGoogleFlightsUrl(hub.airportCode, eventDate, musicianCount);
 

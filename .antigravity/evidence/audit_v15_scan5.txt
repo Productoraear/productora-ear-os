@@ -1,0 +1,61 @@
+﻿=== EZKERTZA vs OTZARRETA ===
+src\app\(admin)\admin\agentes\page.tsx:71: 'Custodiar el margen B2B de fincas (Otzarreta 2026)',
+src\app\(admin)\admin\components\showcase-registry.ts:35: usage: 'Ficha de Otzarreta y catalogo de artistas',
+src\app\(admin)\admin\components\showcase-registry.ts:40: `import SovereignBentoGrid from '@/components/vanguardia/SovereignBentoGrid';\n\n<SovereignBentoGrid variant="
+src\app\(admin)\admin\directorio\page.tsx:45: OTZARRETA_WEDDING_MENUS,
+src\app\(admin)\admin\directorio\page.tsx:46: formatOtzarretaMenuPrice,
+src\app\(admin)\admin\directorio\page.tsx:47: } from '@/lib/constants/otzarreta-entity';
+src\app\(admin)\admin\directorio\page.tsx:69: isOtzarretaIsolated: z.boolean(),
+src\app\(admin)\admin\directorio\page.tsx:182: const [activeTab, setActiveTab] = useState<'pipeline' | 'fincas' | 'otzarreta'>('pipeline');
+src\app\(admin)\admin\directorio\page.tsx:185: const otzarretaContext = resolveEntityContext('otzarreta-finca', 'HOSTELERIA_FINCAS');
+src\app\(admin)\admin\directorio\page.tsx:189: eventId: `OTZARRETA-SALA-${Date.now().toString(36).toUpperCase()}`,
+src\app\(admin)\admin\directorio\page.tsx:190: clientName: 'Pareja VIP / Banquete Otzarreta 2026',
+src\app\(admin)\admin\directorio\page.tsx:191: venue: otzarretaContext.displayName,
+src\app\(admin)\admin\directorio\page.tsx:195: entityContext: otzarretaContext,
+src\app\(admin)\admin\directorio\page.tsx:196: pepitaDeOro: 'Orden Oficial de Sala y Cocina Caserío Ezkertza Berria',
+src\app\(admin)\admin\directorio\page.tsx:197: rawVision: `Distribución de mesas, 120 plazas párking, límite < ${LIMITE_SPL_DB} dB y menús ${formatOtzarretaM
+src\app\(admin)\admin\directorio\page.tsx:204: eventId: `OTZARRETA-AGREEMENT-2026`,
+src\app\(admin)\admin\directorio\page.tsx:205: clientName: 'Eduardo Martínez / Restaurante Otzarreta',
+src\app\(admin)\admin\directorio\page.tsx:209: entityContext: otzarretaContext,
+src\app\(admin)\admin\directorio\page.tsx:239: Control de homologación de nodos • Ficha aislada Otzarreta • Límite acústico &lt; {LIMITE_SPL_DB} dB SPL
+src\app\(admin)\admin\directorio\page.tsx:366: onClick={() => setActiveTab('otzarreta')}
+src\app\(admin)\admin\directorio\page.tsx:368: activeTab === 'otzarreta'
+src\app\(admin)\admin\directorio\page.tsx:374: <span>Paciente Cero Otzarreta (Derio)</span>
+src\app\(admin)\admin\directorio\page.tsx:439: {activeTab === 'otzarreta' && (
+src\app\(admin)\admin\directorio\page.tsx:450: {otzarretaContext.displayName}
+src\app\(admin)\admin\directorio\page.tsx:453: {otzarretaContext.locationBase} • {otzarretaContext.legalProvenance}
+src\app\(admin)\admin\directorio\page.tsx:478: {/* Tarjetas Invariantes Otzarreta */}
+src\app\(admin)\admin\directorio\page.tsx:484: <span>{otzarretaContext.parkingSpaces} plazas</span>
+src\app\(admin)\admin\directorio\page.tsx:493: <span>&lt; {otzarretaContext.acousticLimitDb} dB SPL</span>
+src\app\(admin)\admin\directorio\page.tsx:518: {OTZARRETA_WEDDING_MENUS.map((menu) => (
+src\app\(admin)\admin\directorio\page.tsx:526: {formatOtzarretaMenuPrice(menu.priceEur)} + IVA
+src\app\(admin)\admin\documentacion\page.tsx:501: Motor interactivo para banquetes y fincas (Eduardo Martínez - Ezkertza Berria / Otzarreta).
+src\app\(admin)\admin\documentacion\page.tsx:644: <p className="text-white font-bold">Paciente Cero Otzarreta (Eduardo Martínez)</p>
+src\app\(admin)\admin\legal\page.tsx:352: <span>Certificado acústico activo en Otzarreta</span>
+src\app\(admin)\admin\war-room\page.tsx:242: { label: 'OTZARRETA (Fincas 2026)', id: 'DOMAIN-OTZARRETA' },
+src\app\(admin)\admin\war-room\page.tsx:408: <span>Dominio (Paciente Cero / Otzarreta)</span>
+src\app\(admin)\admin\AdminDashboardClient.tsx:7: import { PartnerShowcaseMetricsPanel } from '@/components/otzarreta/PartnerShowcaseMetricsPanel';
+src\app\(admin)\admin\AdminDashboardClient.tsx:328: {/* 2.05. RESUMEN EJECUTIVO FLAGSHIP (EZKERTZA BERRIA · ALIADO BIZKAIA)    */}
+src\app\(admin)\admin\AdminDashboardClient.tsx:330: <PartnerShowcaseTelemetryCard detailHref="/ezkertza-berria#ficha-ezkertza-derio" />
+src\app\(admin)\admin\AdminDashboardClient.tsx:654: {/* 👑 TELEMETRÍA DE ESCAPARATES FLAGSHIP (EZKERTZA BERRIA & GLOBAL EAR OS)   */}
+src\app\(portal)\portal\proveedor\page.tsx:157: // siempre `finca` + `restaurante-ezkertza-berria` para sincronizar con /api/agents/chat.
+src\app\(portal)\portal\proveedor\page.tsx:159: const CALENDAR_SLUG = 'restaurante-ezkertza-berria';
+src\app\(portal)\portal\proveedor\page.tsx:160: const CALENDAR_DISPLAY_NAME = 'Restaurante Ezkertza Berria';
+src\app\(public)\alianza-otzarreta\page.tsx:3: export default function AlianzaOtzarretaRedirectPage(): never {
+src\app\(public)\alianza-otzarreta\page.tsx:4: permanentRedirect('/ezkertza-berria');
+src\app\(public)\bodas\guipuzcoa\restaurante-otzarreta\page.tsx:3: export default function OtzarretaLegacyRedirectPage(): never {
+src\app\(public)\bodas\guipuzcoa\restaurante-otzarreta\page.tsx:4: permanentRedirect('/ezkertza-berria');
+src\app\(public)\calendario\catering\restaurante-ezkertza-berria\page.tsx:5: export default function EzkertzaBerriaCalendarPage() {
+src\app\(public)\calendario\catering\restaurante-ezkertza-berria\page.tsx:9: slug="restaurante-ezkertza-berria"
+src\app\(public)\calendario\catering\restaurante-otzarreta\page.tsx:3: export default function RestauranteOtzarretaCalendarRedirectPage(): never {
+src\app\(public)\calendario\catering\restaurante-otzarreta\page.tsx:4: permanentRedirect('/ezkertza-berria');
+src\app\(public)\checkout\presupuesto\page.tsx:67: .replace(/Restaurante Ezkertza Berria/gi, 'Restaurante Ezkertza Berria');
+src\app\(public)\checkout\presupuesto\page.tsx:74: return n.includes('restaurante') || n.includes('ezkertza') || n.includes('otzarreta') || n.includes('finca') |
+src\app\(public)\checkout\presupuesto\page.tsx:77: // Si es un establecimiento fijo como Ezkertza Berria u Otzarreta, fijamos su ubicación real en Derio automáti
+src\app\(public)\checkout\presupuesto\page.tsx:80: if (cleanLower.includes('ezkertza') || cleanLower.includes('otzarreta')) {
+src\app\(public)\ezkertza-berria\page.tsx:12: EZKERTZA_BERRIA_ENTITY,
+src\app\(public)\ezkertza-berria\page.tsx:13: EZKERTZA_BERRIA_SEATING_PRESET,
+src\app\(public)\ezkertza-berria\page.tsx:14: EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM,
+src\app\(public)\ezkertza-berria\page.tsx:15: EZKERTZA_BERRIA_PHOTOS,
+src\app\(public)\ezkertza-berria\page.tsx:16: } from '@/lib/constants/ezkertza-berria-entity';
+src\app\(public)\ezkertza-berria\page.tsx:22: import BentoMenuSection from '@/components/ezkertza-berria/BentoMenuSection';

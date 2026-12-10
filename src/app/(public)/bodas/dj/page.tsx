@@ -16,12 +16,13 @@ import {
 } from 'lucide-react';
 import { CENTRALITA } from '@/lib/phone-constants';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
+import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 
 export const revalidate = 900; // 15 min ISR
 
 export const metadata: Metadata = {
   title: 'DJ para Bodas · Depósito 100€ Price-Lock Directo | EAR OS',
-  description: 'Los mejores DJs para bodas en España con cabina Pioneer, sonido Bose calibrado a 12 W/pax, iluminación robótica y garantía 0% cancelaciones. Congela tu fecha con 100 € en Stripe (Split Soberano 80/10/10). Contacto directo: +34 693 693 048.',
+  description: 'Los mejores DJs para bodas en España con cabina Pioneer, sonido Bose calibrado a {WATTS_PER_PAX} W/pax, iluminación robótica y garantía 0% cancelaciones. Congela tu fecha con 100 € en Stripe (Split Soberano 80/10/10). Contacto directo: +34 693 693 048.',
   keywords: [
     'dj para bodas',
     'dj bodas espana',

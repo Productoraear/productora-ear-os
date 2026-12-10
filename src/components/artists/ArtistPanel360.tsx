@@ -43,6 +43,7 @@ import {
   ARTIST_360_TRACKS,
 } from '@/lib/artists/artist-360-contract';
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { formatEurCopy } from '@/lib/ssot-v15/00-constitution';
 
 export interface ArtistPanel360Props {
   initialProfile?: Partial<ArtistProfile360>;
@@ -311,7 +312,7 @@ export default function ArtistPanel360({
           distanceKm,
           endHour24,
           totalBudgetEur: quote.totalEventEur,
-          depositEur: 100,
+          depositEur: DEPOSITO_STRIPE_EUR,
           priceLockHash: simulatedHash,
         }),
         signal: controller.signal,
@@ -335,11 +336,11 @@ export default function ArtistPanel360({
 
   const cleanPhone = CENTRALITA_EAR_OS.replace(/\D/g, '');
   const whatsAppBookingUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-    `Hola Productora EAR, deseo confirmar la reserva con depósito de 100,00 € para el artista ${artistName}.\n` +
+    `Hola Productora EAR, deseo confirmar la reserva con depósito de ${formatEurCopy(DEPOSITO_STRIPE_EUR)} para el artista ${artistName}.\n` +
       `Formato: ${selectedFormat}\n` +
       `Distancia: ${distanceKm} km (50 km exentos)\n` +
       `Presupuesto Total: ${quote.totalEventEur.toFixed(2)} €\n` +
-      `Fianza deducible: 100,00 €\n` +
+      `Fianza deducible: ${formatEurCopy(DEPOSITO_STRIPE_EUR)}\n` +
       `Saldo pendiente tras fianza: ${quote.pendingFinalSettlementEur.toFixed(2)} €\n` +
       `Firma Price-Lock: ${simulatedSha256Lock || 'SHA256-PRICELOCK-2026'}`
   )}`;
@@ -1142,7 +1143,7 @@ export default function ArtistPanel360({
                   Bloqueo Atómico de Fecha con Depósito de 100,00 €
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-300 font-mono mt-1 max-w-2xl">
-                  El depósito de 100,00 € es <strong>100% deducible</strong> del importe total del evento (se resta íntegro de la liquidación final). Bloquea la fecha de forma inmutable en el calendario de {artistName}.
+                  El depósito de ${formatEurCopy(DEPOSITO_STRIPE_EUR)} es <strong>100% deducible</strong> del importe total del evento (se resta íntegro de la liquidación final). Bloquea la fecha de forma inmutable en el calendario de {artistName}.
                 </p>
               </div>
 
