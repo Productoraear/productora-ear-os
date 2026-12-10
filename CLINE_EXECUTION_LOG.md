@@ -1,3 +1,63 @@
+
+---
+
+## 2026-12-10 · Pre-push: dictamen de `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17` y build local
+
+**Objetivo**: antes de `git push origin main`, (1) dictaminar por qué falla
+`verify:confianza` y (2) certificar que `sovereign-anti-fraud-sentinel.ts` +
+`api/affiliates/register/route.ts` compilan.
+
+### 1. Dictamen del claim (causa raíz exacta)
+
+- `verify:confianza` (→ `scripts/verify_trust_ledger.ts`) ejecuta 10 checks.
+  Resultado real: 9 `[OK]` y **1 `[FAIL] QUINTUPLA`**.
+  `SUMMARY {"exit_code":1,"rows":156,"facades":0,"degraded":1,"anomalies":0,"checks":10,"failed":["QUINTUPLA"]}`
+- Fila culpable: **`.antigravity/evidence/ledger.jsonl:1`** → `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17`.
+- Causa raíz: `sha256:"live-json"` NO casa con `SHA256_HEX = /^[0-9a-f]{64}$/`
+  (`src/lib/evidence/evidence-ledger.ts:45,184`) ⇒ `reasons` no vacío ⇒
+  `state` degradado `VERIFICADO → SOSPECHOSO` (`evidence-ledger.ts:187`) ⇒
+  `downgraded:true` ⇒ bloqueo en `verify_trust_ledger.ts:143-146`.
+- **No es desfase de SHA.** La fila declara `buildSha=34adbbac…` y producción
+  sirve exactamente `buildSha=34adbbace4c9459eaf9c5b359ac661924a79c0cb`
+  (`HTTP 200`, `ssotIntegrity.status=VERIFIED`, `computedSha256=716493d4…`).
+  El claim se refiere a un commit ya desplegado (el de `/presupuesto`), no a HEAD.
+  Lo que falta es la forma de la quíntupla: el campo `sha256` guarda la etiqueta
+  `live-json` en lugar de un digest hex de 64 (EP-1).
+- Nota de honestidad: la fila anterior `SEC-NODE-BASE-IMAGE` es `SIN_EVIDENCIA`
+  pero **no** degradada (la regla de quíntupla solo se aplica a `VERIFICADO`,
+  `evidence-ledger.ts:175`). No es la causa del fallo.
+- Corrección correcta (no ejecutada en este bloque, requiere escritura del ledger):
+  añadir fila append-only `CLAIM-PRESUPUESTO-PROD-BUILDSHA-18` que supersede a
+  `-17` y guarde el `sha256` del cuerpo de `/api/health` (64 hex) en lugar de
+  `live-json`, con `url` https sobre el host final.
+
+### 2. Build local
+
+| Gate | Comando | Exit | Evidencia |
+|---|---|---|---|
+| G-1 | `node ./node_modules/typescript/bin/tsc --noEmit` | **0** | `.antigravity/evidence/tsc_pre_push.log` (vacío) |
+| build | `npm run build` | **0** | `.antigravity/evidence/build_pre_push.exit` = `0`; log 95 660 B |
+
+Contenido verificado del log de build:
+`Compiled successfully` = presente · `affiliates/register` = presente ·
+`confianza` = presente · `Failed to compile` = **ausente** · `Error:` = **ausente** ·
+tabla de rutas completa y `◯ (Static) / ƒ (Dynamic)` + `ƒ Proxy (Middleware)`.
+`buildSha` productivo intacto: no se escribió ningún canal de despliegue.
+
+### 3. Premortem G-8
+
+1. **¿Objetivo exacto?** Sí para el build (demostrado con exit marker + tabla de rutas).
+   El dictamen del claim es de diagnóstico, **no** de reparación: `verify:confianza`
+   seguirá en Exit 1 hasta corregir la fila `-17`.
+2. **Asunción frágil:** que `34adbbac` sea el commit que contiene `/presupuesto`;
+   se apoya en el `note` del propio ledger, no en un `git log` del commit desplegado.
+3. **Alternativa descartada:** reescribir la línea 1 del ledger. Descartada por
+   EP-4 (append-only): se corrige añadiendo, nunca editando.
+4. **Riesgo en producción:** el build local no toca el VPS; el riesgo real se
+   activa en `git push` → Coolify, y se mide con `audit:metacompiler-enterprise:probe`.
+5. **Consecuencia aceptada:** desplegar con `verify:confianza` en rojo conocido y
+   acotado a un defecto de forma de dato, no de sustancia.
+
 # SIGMA://CLOSE/v1 · CIERRE Y VERIFICACIÓN EN VIVO DE `/presupuesto` (MVP)
 - **Task ID:** `PRESUPUESTO_MVP_CIERRE_Y_SONDEO_PRODUCCION`
 - **Fecha:** 2026-12-10T16:40:00+01:00 (CET)
