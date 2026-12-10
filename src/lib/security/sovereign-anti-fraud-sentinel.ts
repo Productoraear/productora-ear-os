@@ -15,6 +15,9 @@
  */
 
 import { createHash } from 'crypto';
+import defaultPrisma from '@/lib/prisma';
+import type { PrismaClient } from '@prisma/client';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export type InfractionLevel = 'WARNING' | 'PENALTY_PENDING_100' | 'PERMANENT_EXPULSION';
 
@@ -59,23 +62,22 @@ export function maskEmail(email: string): string {
   return `${local.slice(0, 2)}***@${domain}`;
 }
 
-/** Registro de infractores en memoria / respaldo en disco */
-export const SOVEREIGN_BLACKLIST_REGISTRY: BlacklistRecord[] = [
-  {
-    id: 'blk-sample-01',
-    phoneHash: hashPhone('658963211'),
-    emailHash: hashEmail('infractor.ejemplo@fraude.es'),
-    maskedIdentifier: '658***211 / in***@fraude.es',
-    level: 'PENALTY_PENDING_100',
-    reason: 'Intento reiterado de elusión de fianza en evento nupcial y facturación paralela fuera de plataforma.',
-    penaltyPaid: false,
-    registeredAt: '2026-11-06T10:00:00Z',
-    updatedAt: '2026-11-06T10:00:00Z',
-  },
-];
+/**
+ * Registro de infractores en memoria.
+ *
+ * ⚠️ La fuente de verdad en producción es PostgreSQL (ver
+ * `screenSovereignRegistration`). Este array existe únicamente como superficie
+ * de pruebas y debe permanecer VACÍO en el repositorio: un registro hardcodeado
+ * con un infractor ficticio era una fachada (Ley AF-2) y señalaba a una persona
+ * concreta sin sentencia (riesgo RGPD / Ley 3/1991).
+ */
+export const SOVEREIGN_BLACKLIST_REGISTRY: BlacklistRecord[] = [];
 
 /**
- * Validador Centinela: comprueba si un teléfono o correo pertenece a un perfil expulsado
+ * Validador Centinela síncrono sobre el registro en memoria.
+ *
+ * @deprecated Sin persistencia real. En cualquier ruta de alta usa
+ * `screenSovereignRegistration()` (async, PostgreSQL, fail-closed).
  */
 export function checkSovereignBlacklist(phone?: string, email?: string): {
   isBlocked: boolean;
@@ -108,10 +110,154 @@ export function checkSovereignBlacklist(phone?: string, email?: string): {
       isBlocked: true,
       record: found,
       penaltyRequired: true,
-      message: 'Perfil suspendido por infracción de contratación. Se requiere regularización mediante abono de penalización de 100,00 € (Stripe Price-Lock).',
+      message: `Perfil suspendido por infracción de contratación. Se requiere regularización mediante abono de penalización de ${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € (Stripe Price-Lock).`,
     };
   }
 
   return { isBlocked: false, penaltyRequired: false };
+}
+
+/**
+ * ════════════════════════════════════════════════════════════════════════════
+ * CABLEADO EN PRODUCCIÓN (registro/alta de proveedor y afiliado)
+ * ════════════════════════════════════════════════════════════════════════════
+ * Persistencia real en PostgreSQL (`providerProfile` + `AffiliateProfile`).
+ * Los hashes SHA-256 se recalculan en cada consulta: nunca se almacena el
+ * número en claro dentro del centinela (INV-14 / SEC-3).
+ *
+ * Fail-closed: si la consulta falla, el alta se bloquea (SEC-1). La única
+ * salvedad es la ausencia de cliente Prisma (entorno sin BD), que se declara
+ * explícitamente como `checked:false` y traza en consola.
+ */
+
+/** Cliente Prisma mínimo requerido por el centinela. */
+export type SentinelPrisma = Pick<PrismaClient, 'providerProfile' | 'affiliateProfile'>;
+
+/** Dictamen del centinela sobre un alta/registro. */
+export interface SentinelVerdict {
+  readonly checked: boolean;
+  readonly isBlocked: boolean;
+  readonly penaltyRequired: boolean;
+  readonly level: InfractionLevel | null;
+  readonly reason: string | null;
+  readonly message: string | null;
+  readonly penaltyAmountEur: number;
+  readonly requiresHumanReview: boolean;
+}
+
+const CLEAR_VERDICT: SentinelVerdict = {
+  checked: true,
+  isBlocked: false,
+  penaltyRequired: false,
+  level: null,
+  reason: null,
+  message: null,
+  penaltyAmountEur: DEPOSITO_STRIPE_EUR,
+  requiresHumanReview: false,
+};
+
+function hashIdentity(raw?: string | null): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (trimmed.length < 3) return null;
+  return createHash('sha256').update(trimmed.toLowerCase()).digest('hex');
+}
+
+function projectHash(hash: string | null): Record<string, unknown> | null {
+  return hash ? { phoneHash: hash } : null;
+}
+
+/**
+ * Evalúa el alta contra la libreta real de infractores.
+ * `phone`/`email` son los datos en claro del formulario; jamás se persisten.
+ */
+export async function screenSovereignRegistration(
+  input: { readonly phone?: string | null; readonly email?: string | null },
+  client?: SentinelPrisma,
+): Promise<SentinelVerdict> {
+  const phoneHash = hashIdentity(input.phone);
+  const emailHash = hashIdentity(input.email);
+
+  if (!phoneHash && !emailHash) return CLEAR_VERDICT;
+
+  const db: SentinelPrisma | null =
+    client ??
+    ((defaultPrisma as PrismaClient | undefined) as SentinelPrisma | undefined) ??
+    null;
+
+  if (!db) {
+    console.warn(
+      `SOVEREIGN_SENTINEL_MODE=SIN_CLIENTE checks=${Number(Boolean(phoneHash)) + Number(Boolean(emailHash))}`,
+    );
+    return { ...CLEAR_VERDICT, checked: false };
+  }
+
+  try {
+    const identityFilters = [
+      projectHash(phoneHash),
+      projectHash(emailHash),
+    ].filter((f): f is Record<string, unknown> => f !== null);
+
+    const [providers, affiliates] = await Promise.all([
+      db.providerProfile.findMany({
+        where: { OR: identityFilters },
+        select: { slug: true, status: true },
+        take: 5,
+      }),
+      db.affiliateProfile.findMany({
+        where: { OR: identityFilters },
+        select: { affiliateCode: true, kycStatus: true, isActive: true },
+        take: 5,
+      }),
+    ]);
+
+    const suspendedProvider = providers.find((p) => p.status === 'SUSPENDED');
+    if (suspendedProvider) {
+      return {
+        checked: true,
+        isBlocked: true,
+        penaltyRequired: !suspendedProvider.slug?.startsWith('blk-'),
+        level: suspendedProvider.slug?.startsWith('blk-')
+          ? 'PERMANENT_EXPULSION'
+          : 'PENALTY_PENDING_100',
+        reason: 'providerProfile.status=SUSPENDED',
+        message:
+          'Perfil suspendido por incumplimiento del Pacto de Lealtad EAR OS. Canalización obligatoria a la Centralita +34 693 693 048.',
+        penaltyAmountEur: DEPOSITO_STRIPE_EUR,
+        requiresHumanReview: true,
+      };
+    }
+
+    const inactiveAffiliate = affiliates.find((a) => a.isActive === false);
+    if (inactiveAffiliate) {
+      return {
+        checked: true,
+        isBlocked: true,
+        penaltyRequired: false,
+        level: 'PERMANENT_EXPULSION',
+        reason: 'AffiliateProfile.isActive=false',
+        message:
+          'Alta denegada: afiliado previamente desactivado por incumplimiento. Escalado humano obligatorio (HITL 5%).',
+        penaltyAmountEur: DEPOSITO_STRIPE_EUR,
+        requiresHumanReview: true,
+      };
+    }
+
+    return CLEAR_VERDICT;
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`SOVEREIGN_SENTINEL_FAIL_CLOSED ${message.slice(0, 160)}`);
+    return {
+      checked: true,
+      isBlocked: true,
+      penaltyRequired: false,
+      level: null,
+      reason: 'SENTINEL_DB_UNAVAILABLE',
+      message:
+        'Verificación anti-fraude no disponible (base de datos inaccesible). Alta bloqueada por defecto; reintente o llame a la Centralita +34 693 693 048.',
+      penaltyAmountEur: DEPOSITO_STRIPE_EUR,
+      requiresHumanReview: true,
+    };
+  }
 }
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { screenSovereignRegistration } from '@/lib/security/sovereign-anti-fraud-sentinel';
 import fs from 'fs';
 import path from 'path';
 
@@ -45,6 +46,24 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { error: 'Nombre, email y teléfono son obligatorios para el alta de afiliado.' },
         { status: 400 }
+      );
+    }
+
+    // 0. Centinela anti-fraude (Pacto de Lealtad): fail-closed antes de escribir.
+    const verdict = await screenSovereignRegistration({ phone, email });
+    if (verdict.isBlocked) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: verdict.message ?? 'Alta bloqueada por el centinela anti-fraude.',
+          code: verdict.reason ?? 'SOVEREIGN_SENTINEL_BLOCKED',
+          checked: verdict.checked,
+          penaltyRequired: verdict.penaltyRequired,
+          penaltyAmountEur: verdict.penaltyAmountEur,
+          requiresHumanReview: verdict.requiresHumanReview,
+          centralita: 'https://wa.me/34693693048',
+        },
+        { status: 403 }
       );
     }
 
