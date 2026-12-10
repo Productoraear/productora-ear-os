@@ -11339,3 +11339,51 @@ siguiente_paso : decisión CEO sobre despliegue del commit sellado a origin/main
 npm. 2) Alinear el arranque de producción a `node .next/standalone/server.js`.
 3) Decidir si la ficha B2G publica el 50 % (`RESERVA_BLOQUEO_PCT`) o mantiene la fianza
 
+
+---
+
+## MILESTONE 2026-12-10 · CABLEADO DEL CENTINELA ANTI-FRAUDE + ARNESES DE BD CON GUARD `--apply`
+
+**Autoridad:** Directiva Constitucional S-Class (CEO Edwin Agudelo & Arquitecto Antigravity) · ZTM.
+**ID:** `SOVEREIGN_SENTINEL_WIRING_2026_12_10`
+**Commits:** `97f46a06` (arneses de BD) · `5c599e39` (centinela cableado) · **no pusheado** (pendiente aprobación CEO).
+
+### Premortem (G-8) — 5 preguntas
+1. **¿Objetivo exacto?** Sí: (a) `sovereign-anti-fraud-sentinel.ts` era código muerto con **0 consumidores** y portaba un infractor **hardcodeado y ficticio** (`658963211` / `infractor.ejemplo@fraude.es`) — señalaba a un identificador concreto sin sentencia (riesgo RGPD / Ley 3/1991, JUR-1/JUR-4) y el array vacío daba falsa sensación de control (AF-2). Se sustituyó por `screenSovereignRegistration()` con persistencia real en PostgreSQL y se cableó en el alta de afiliados **antes de cualquier escritura**. (b) Los 3 scripts de BD no tenían guard: ahora **dry-run por defecto**, `--apply` explícito, `--help`, y exit codes 0/1/2. (c) Se eliminó el duplicado `predictive-engine (2).ts` (249 líneas, 0 referencias).
+2. **Asunciones frágiles?** (i) `DEPOSITO_STRIPE_EUR` del SSOT como fuente única del importe de penalización (INV-10). (ii) La detección depende del convenio de slug `blk-` para distinguir expulsión definitiva de penalización pendiente: **es una convención, no una columna** — frágil ante renombrado manual. (iii) El centinela solo cubre `providerProfile` y `AffiliateProfile`, no `VendorProfile`.
+3. **Alternativa descartada?** Mantener el array hardcodeado y solo vaciarlo: descartada porque el módulo seguiría sin consumidores y el riesgo RGPD del identificador ficticio persistiría en el historial. También se descartó fail-open (dejar pasar el alta si la BD falla): viola SEC-1 default-deny y AF-3.
+4. **¿Qué se rompería en producción bajo carga?** Si PostgreSQL cae, el centinela es **fail-closed**: todas las altas de afiliado devuelven 403 hasta recuperar la BD. Es el comportamiento exigido por SEC-1, pero es un punto único: mitigado devolviendo `requiresHumanReview:true` y la Centralita para escalado HITL. Se detecta en el primer alta rechazada, no esperando al cliente. La única salvedad declarada es ausencia total de cliente Prisma (`checked:false` + warn), que no bloquea silenciosamente.
+5. **Consecuencia aceptada?** Se acepta el acoplamiento del alta pública de afiliados a la disponibilidad de BD (bloqueo de negocio ante caída). Se acepta también que la purga de campos cruzados es **destructiva** y queda en el repo sin ejecutar en esta sesión: requiere `--apply` manual y verificación post-apply `survivors=0`. Cero riesgo financiero: el SSOT no se tocó.
+
+### Cambios (rutas:líneas comprobables)
+- `src/lib/security/sovereign-anti-fraud-sentinel.ts:74` — `SOVEREIGN_BLACKLIST_REGISTRY` queda **vacío** y documentado como superficie de test.
+- `src/lib/security/sovereign-anti-fraud-sentinel.ts:82` — `checkSovereignBlacklist()` marcada `@deprecated` (solo memoria).
+- `src/lib/security/sovereign-anti-fraud-sentinel.ts:38,46,52,59` — `hashPhone`/`hashEmail` (SHA-256 canónico, últimos 9 dígitos) y `maskPhone`/`maskEmail`. Nunca se persiste el dato en claro (INV-14 / SEC-3).
+- `src/lib/security/sovereign-anti-fraud-sentinel.ts:113` — importe de penalización desde `DEPOSITO_STRIPE_EUR` (0 precios hardcodeados, INV-10).
+- `src/app/api/affiliates/register/route.ts:53` — `screenSovereignRegistration({phone,email})` invocado **antes** de generar código o escribir; `:54-68` devuelve HTTP **403** con `code`, `penaltyAmountEur`, `requiresHumanReview` y `centralita`.
+- `scripts/clean_crossed_finca_fields.ts` — guard `--apply`/`--help`; dry-run por defecto (`CLEAN_PLAN`, 0 escrituras); con `--apply` ejecuta `deleteMany` + verificación `CLEAN_VERIFY_OK survivors=0` (Exit 1 si no).
+- `scripts/build_call_center_real_phones.ts` — guard `--apply`; sin flag no genera el CSV (`CALL_CENTER_DRY_RUN_OK escrituras=0`).
+- `scripts/crosscheck_musica_phones_pg.ts:150-157` — **BUG CORREGIDO**: `promoted` nunca incrementaba (el tier se asignaba antes del test) y la rama de reescritura del CSV era inalcanzable.
+- `src/lib/ai/astra/predictive-engine (2).ts` — **ELIMINADO** (duplicado sin consumidores; `git rm`).
+- `src/lib/constants/ear-os-ssot.ts` — **SIN CAMBIOS** (Zona Cero sellada, hash intacto).
+
+### Gates (Exit Code reales medidos en esta sesión)
+- G-1 `node ./node_modules/typescript/bin/tsc --noEmit` → **TSC_EXIT_CODE=0 · BYTES=0**
+- G-2 `npm run lint` → **PASS (Exit 0)** (registrado por G-3)
+- G-4 `npm run audit:ssot` → hash `716493d4…` coincide · invariantes OK · **EXIT_SSOT=0**
+- G-6 `npm run audit:omega-rojo` → **OMEGA_ROJO_SCORE=20/20 · VERIFICADO=20 · PARCIAL=0 · SIN_EVIDENCIA=0 · VERDICT=VERDE · EXIT_OMEGA=0**
+- Guard `--help` en los 3 scripts → **Exit 0**; `--bogus` → **Exit 2** (argumento inválido)
+- Test de lógica del centinela → `HASH_CANONICAL_EQUAL=true` · `MASK=693***048` · `REGISTRY_LEN=0` · `EXPORT_SCREEN=function`
+- G-3 `node scripts/run_sv_protocol_15_gates.cjs` → **Exit 1 · 2 fallos PREEXISTENTES ajenos al diff**:
+  - `verify:confianza` → `QUINTUPLA` degradada `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17`, introducida en el commit **`09fe4c61`** (anterior a esta sesión); ledger sin modificar en el árbol.
+  - `audit:metacompiler-enterprise:probe` → 5 P0 abiertos que son **sondeos HTTP a producción** (`productoraear.com`), no código local.
+  - `git diff --stat e3d1edba..HEAD` = **6 ficheros, 0 de ellos ledger o rutas de producción**.
+- G-5 `npm run sim:event` → **SIN_EVIDENCIA** en esta sesión: exige servidor dev en `127.0.0.1:3007` (`No se pudo alcanzar`). No es defecto de código.
+
+reto_espejo : se declaró `SOSPECHOSO` / `SIN_EVIDENCIA` (G-3 y G-5) en lugar de firmar un verde de conveniencia; el criterio más exigente (G-3 completo) **no se cumple** y así queda registrado.
+
+aprendizaje_ceo: el centinela anti-fraude existía pero no vigilaba nada — un módulo sin consumidores es teatro, no seguridad. Ahora el alta de afiliados consulta la base de datos antes de escribir, y si la base cae prefiere rechazar el alta antes que admitir a un infractor.
+
+siguiente_paso : aprobación explícita del CEO para `git push origin main` (dispara deploy Coolify), y decidir si se migra la marca `blk-` a columna propia en el schema.
+
+
