@@ -48,20 +48,20 @@ import { AlturaRestaurantInteractiveTour } from '@/components/venues/AlturaResta
 import { EZKERTZA_STORYTELLING_CHAPTERS } from '@/lib/constants/ezkertza-storytelling-chapters';
 import { SovereignCollectiveEventBuilder } from '@/components/checkout/SovereignCollectiveEventBuilder';
 
-const OTZARRETA_CTA_SOURCE = {
+const EZKERTZA_CTA_SOURCE = {
   slug: 'restaurante-otzarreta',
   category: 'catering',
 } as const;
 
-const OTZARRETA_ASIN = resolveEntityAsin('finca', 'restaurante-eduardo-martinez');
+const EZKERTZA_ASIN = resolveEntityAsin('finca', 'restaurante-eduardo-martinez');
 
 export const metadata: Metadata = {
   title: 'Restaurante Eduardo Martínez · Finca Canónica | EAR OS',
   description:
-    'Dossier maestro para Eduardo Martínez: Caserío Ezkertza Berria & Restaurante Otzarreta en Derio (Bizkaia · Txorierri). Recorrido cinematográfico Altura, storytelling interactivo, análisis ROI vs portales pasivos y malla de 126 landings propietarias.',
+    'Dossier maestro para Eduardo Martínez: Caserío Ezkertza Berria en Derio (Bizkaia · Txorierri). Recorrido cinematográfico Altura, storytelling interactivo, análisis ROI vs portales pasivos y malla de 126 landings propietarias.',
   other: {
-    'ear:asin': OTZARRETA_ASIN,
-    'ear:entity-name': 'Ezkertza Berria & Otzarreta',
+    'ear:asin': EZKERTZA_ASIN,
+    'ear:entity-name': 'Ezkertza Berria',
     'ear:category': 'Fincas',
   },
 };
@@ -75,20 +75,20 @@ export default async function EduardoMartinezMasterPage({
   const mallaDemo = sp.malla === '1';
 
   const whatsappConciergeUrl = buildDemandWhatsappUrl({
-    entityName: 'Ezkertza Berria & Otzarreta · Eduardo Martínez',
+    entityName: 'Ezkertza Berria · Eduardo Martínez',
     intent: 'disponibilidad',
     detail: 'alianza estratégica y banquete',
-    asin: OTZARRETA_ASIN,
+    asin: EZKERTZA_ASIN,
   });
 
-  const calendarBlockHref = resolveProviderCalendarHref(OTZARRETA_CTA_SOURCE, { intent: 'bloquear' });
-  const calendarVisitHref = resolveProviderCalendarHref(OTZARRETA_CTA_SOURCE, { intent: 'ver' });
-  const contractHref = resolveProviderContractHref(OTZARRETA_CTA_SOURCE);
+  const calendarBlockHref = resolveProviderCalendarHref(EZKERTZA_CTA_SOURCE, { intent: 'bloquear' });
+  const calendarVisitHref = resolveProviderCalendarHref(EZKERTZA_CTA_SOURCE, { intent: 'ver' });
+  const contractHref = resolveProviderContractHref(EZKERTZA_CTA_SOURCE);
 
   return (
     <main
-      data-ear-asin={OTZARRETA_ASIN}
-      data-ear-entity-name="Ezkertza Berria & Otzarreta"
+      data-ear-asin={EZKERTZA_ASIN}
+      data-ear-entity-name="Ezkertza Berria"
       data-ear-category="Fincas"
       className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-28 pb-24 overflow-x-hidden font-sans"
     >
@@ -110,7 +110,7 @@ export default async function EduardoMartinezMasterPage({
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-display leading-[1.08]">
-            Ezkertza Berria & Otzarreta
+            Ezkertza Berria
             <span className="block text-xl sm:text-3xl lg:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613] font-serif italic font-normal mt-2">
               Parrilla Vasca de Autor & Banquetes Nupciales en Derio (Txorierri · Bizkaia)
             </span>
@@ -119,7 +119,7 @@ export default async function EduardoMartinezMasterPage({
           <p className="text-zinc-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed font-sans">
             El caserío definitivo para bodas inolvidables: <strong>350 comensales</strong> en comedores climatizados e insonorizados,
             jardines botánicos con carpa y oficiante civil, parking privado gratuito de <strong>150 plazas</strong> y la auténtica parrilla al
-            carbón de encina de <strong>Eduardo (Dirección Gastronómica de Ezkertza Berria & Otzarreta)</strong>, con sonorización homologada Bose S-Class de Productora EAR.
+            carbón de encina de <strong>Eduardo (Dirección Gastronómica de Ezkertza Berria)</strong>, con sonorización homologada Bose S-Class de Productora EAR.
           </p>
 
           {/* Quick Metrics Bar */}
@@ -291,7 +291,7 @@ export default async function EduardoMartinezMasterPage({
               <span>ANÁLISIS DE RETORNO DE INVERSIÓN (ROI) · PROPUESTA EJECUTIVA PARA EDUARDO</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight font-display">
-              Por Qué EAR OS es la Mejor Opción para Ezkertza & Otzarreta
+              Por Qué EAR OS es la Mejor Opción para Ezkertza Berria
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613] text-2xl sm:text-4xl mt-2 font-serif italic font-normal">
                 Cero Fuga de Parejas a la Competencia y 126 Landings Propietarias
               </span>
@@ -427,7 +427,7 @@ export default async function EduardoMartinezMasterPage({
               ENCLAVE PRIVILEGIADO EN TXORIERRI · BIZKAIA
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
-              Sede Canónica de Eduardo Martínez: Ezkertza Berria & Otzarreta (Derio)
+              Sede Canónica de Eduardo Martínez: Ezkertza Berria (Derio)
             </h2>
             <p className="text-gray-400 text-sm sm:text-base">
               Espacio emblemático en el valle de Derio diseñado para bodas íntimas y banquetes de hasta 350 comensales, con servicio directo a Bilbao, Txorierri, Mungia, Uribe Kosta y Bizkaia central.
@@ -499,7 +499,7 @@ export default async function EduardoMartinezMasterPage({
               </h2>
 
               <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                Cuando <strong>Eduardo Martínez</strong> enciende las brasas en Ezkertza Berria y Otzarreta, custodia más de
+                Cuando <strong>Eduardo Martínez</strong> enciende las brasas en Ezkertza Berria, custodia más de
                 dos décadas de sabiduría en el trato de las carnes seleccionadas de ganado mayor, los rodaballos salvajes del Cantábrico y la cocina tradicional.
               </p>
 
@@ -700,7 +700,7 @@ export default async function EduardoMartinezMasterPage({
               </div>
 
               <div className="pt-4 text-xs text-zinc-400 font-mono">
-                Contrato respaldado por el Art. 1255 del Código Civil · Split Soberano 80/10/10 · Productora EAR
+                Contrato respaldado por el Art. 1255 del Código Civil · Productora EAR
               </div>
             </div>
           </HorizonXGlow>
@@ -710,10 +710,10 @@ export default async function EduardoMartinezMasterPage({
         <footer className="pt-10 border-t border-white/10 text-xs text-gray-400">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <div className="font-bold text-white text-sm mb-1 font-display">Ezkertza Berria & Otzarreta</div>
+              <div className="font-bold text-white text-sm mb-1 font-display">Ezkertza Berria</div>
               <p>Sede Canónica (Derio, Bizkaia): {OTZARRETA_ENTITY.affiliatedVenues[0].address}</p>
               <p className="mt-2 text-zinc-400 leading-relaxed">
-                {supplierContactWithheldNotice('Ezkertza Berria & Otzarreta')}
+                {supplierContactWithheldNotice('Ezkertza Berria')}
               </p>
             </div>
 
@@ -727,8 +727,8 @@ export default async function EduardoMartinezMasterPage({
             <div className="text-right">
               <div className="font-bold text-white text-sm mb-1 font-display">Alianza Homologada EAR OS</div>
               <p>Garantía de Acústica Legal · Ley 37/2003</p>
-              <p className="mt-1">Impacto Social VIMUME · Split 80/10/10</p>
-              <p>© {new Date().getFullYear()} Ezkertza Berria, Restaurante Otzarreta & Productora EAR</p>
+              <p className="mt-1">Impacto Social VIMUME</p>
+              <p>© {new Date().getFullYear()} Ezkertza Berria, Ezkertza Berria & Productora EAR</p>
             </div>
           </div>
         </footer>

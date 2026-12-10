@@ -51,7 +51,7 @@ import {
  * Fuente única del price-anchor del cotizador: el título de cada ficha, el
  * desglose «Figura Artística», el depósito y la barra fija móvil leen de aquí.
  * Cruce 1:1 con `src/lib/pricing/logistics.ts::basePriceForFormat` (sin duplicar
- * cifras: todas nacen del SSOT sellado).
+ * cifras: todas nacen del tarifa oficial sellado).
  */
 const BOOKING_SERVICE_TO_CATALOG_ID: Record<string, string> = {
   'booking-solista': 'edwin-solista-350',
@@ -150,7 +150,7 @@ function resolveServicePriceEur(serviceId: string): number {
   return TARIFA_BASE_SOLISTA_EUR;
 }
 
-/** Distancia vial estimada (Haversine × 1.2) desde Hub Méntrida a cualquiera de las 52 provincias. */
+/** Distancia vial estimada (Haversine × 1.2) desde base logística central a cualquiera de las 52 provincias. */
 function computeProvinceDistanceKm(province: string): number {
   const dest = geocodeAddressSync(province);
   if (!dest) return 0;
@@ -194,7 +194,7 @@ export interface MobilePriceBreakdown {
   readonly logisticsCents: number;
   /** Total cotizado, en céntimos enteros. */
   readonly totalCents: number;
-  /** Fianza de bloqueo (100,00 € fijos del SSOT), en céntimos. */
+  /** Fianza de bloqueo (100,00 € fijos del tarifa oficial), en céntimos. */
   readonly depositCents: number;
   /** 50% de reserva exacto al céntimo, en céntimos. */
   readonly reserveCents: number;
@@ -209,8 +209,8 @@ const formatCents = (cents: number): string =>
   `${(Math.round(cents) / 100).toFixed(2).replace('.', ',')} €`;
 
 /**
- * Franquicia logística del Hub Méntrida: los primeros 100 km son 0,00 €.
- * Espejo isomorfo de `computeSovereignLogistics` para no arrastrar `node:crypto`
+ * Franquicia logística del base logística central: los primeros 100 km son 0,00 €.
+ * Espejo isomorfo de `computeSovereignLogistics` para no arrastrar criptografía de servidor
  * al bundle cliente (el motor soberano firma con SHA-256 server-side).
  */
 function canonicalTravelCostEur(distanceKm: number): number {
@@ -628,6 +628,7 @@ const MultiPricerContent = () => {
       const chargeAmountEur = chargeNowCents / 100;
 
       const res = await fetch('/api/payments/checkout', {
+        signal: AbortSignal.timeout(10000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

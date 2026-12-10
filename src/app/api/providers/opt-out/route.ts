@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { z } from 'zod';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -8,8 +9,32 @@ export const runtime = 'nodejs';
 const BLACKLIST_PATH = path.join(process.cwd(), 'src', 'data', 'blacklisted_providers.json');
 const PROVIDERS_DB_PATH = path.join(process.cwd(), 'src', 'data', 'vampirized-providers-deep-sclass.json');
 
-function getBlacklistData() {
-  let data: any = {
+interface BlacklistData {
+  policy: string;
+  blacklisted_ids: string[];
+  blacklisted_slugs: string[];
+  optout_records: Record<string, unknown>[];
+}
+
+interface ProviderLookupItem {
+  slug?: string;
+  id?: string;
+  name?: string;
+  phone?: string;
+  location?: string | { city?: string; [key: string]: unknown };
+  province?: string;
+  [key: string]: unknown;
+}
+
+const OptOutPayloadSchema = z.object({
+  slug: z.string().optional(),
+  action: z.string().optional(),
+  verified: z.boolean().optional(),
+  code: z.string().optional(),
+}).passthrough();
+
+function getBlacklistData(): BlacklistData {
+  let data: BlacklistData = {
     policy: 'STRICT_OPTOUT_HONORED',
     blacklisted_ids: [],
     blacklisted_slugs: [],
@@ -26,7 +51,7 @@ function getBlacklistData() {
   return data;
 }
 
-function saveBlacklistData(data: any) {
+function saveBlacklistData(data: BlacklistData) {
   try {
     fs.writeFileSync(BLACKLIST_PATH, JSON.stringify(data, null, 2), 'utf-8');
   } catch (e) {
@@ -41,7 +66,7 @@ function findProviderInfo(slugOrId: string) {
       const raw = fs.readFileSync(PROVIDERS_DB_PATH, 'utf-8');
       const json = JSON.parse(raw);
       const list = json.providers || json.vendors || [];
-      const found = list.find((p: any) => 
+      const found = (list as ProviderLookupItem[]).find((p) => 
         (p.slug && p.slug.toLowerCase() === norm) || 
         (p.id && p.id.toLowerCase() === norm) ||
         (p.name && p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === norm)
@@ -54,7 +79,7 @@ function findProviderInfo(slugOrId: string) {
         }
         return {
           name: found.name || 'Proveedor Registrado',
-          city: found.location?.city || found.province || 'España',
+          city: (typeof found.location === 'object' && found.location !== null ? found.location.city : undefined) || found.province || 'España',
           maskedPhone: maskedPhone || '+34 6•• ••• •048',
           phone: found.phone || '+34 693 693 048'
         };
@@ -500,7 +525,10 @@ export async function GET(req: NextRequest) {
       const cifNif = document.getElementById('cifNif').value;
 
       try {
+        const ac = new AbortController();
+        const tid = setTimeout(() => ac.abort(), 10000);
         const res = await fetch('/api/providers/opt-out', {
+          signal: ac.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -512,6 +540,7 @@ export async function GET(req: NextRequest) {
           })
         });
 
+        clearTimeout(tid);
         if (res.ok) {
           document.getElementById('step2Box').style.display = 'none';
           document.getElementById('step3Box').style.display = 'block';
@@ -585,8 +614,9 @@ export async function POST(req: NextRequest) {
       message: `Perfil ${slug} retirado inmediatamente con acreditación de titularidad.`,
       status: 'OPTED_OUT'
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: 'Error en procesamiento', details: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: 'Error en procesamiento', details: msg }, { status: 500 });
   }
 }
 

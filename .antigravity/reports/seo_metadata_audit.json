@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-01T18:31:02.036Z",
+  "auditedAt": "2026-12-09T21:51:03.060Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -11,19 +11,19 @@
   },
   "brandToken": "EAR",
   "totals": {
-    "pages": 322,
-    "publicPages": 258,
-    "internalPages": 64,
-    "withMetadata": 113,
-    "dynamic": 36,
-    "withoutMetadata": 173,
+    "pages": 344,
+    "publicPages": 262,
+    "internalPages": 82,
+    "withMetadata": 111,
+    "dynamic": 41,
+    "withoutMetadata": 192,
     "errored": 0,
     "layoutsIgnored": 10,
     "jsonLdPages": 83,
-    "violations": 118,
-    "violationsPublic": 104,
-    "violationsInternal": 14,
-    "warnings": 282
+    "violations": 116,
+    "violationsPublic": 100,
+    "violationsInternal": 16,
+    "warnings": 302
   },
   "verdict": "FAIL",
   "violations": [
@@ -54,6 +54,20 @@
       "file": "src/app/(admin)/admin/control/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "56 < 140"
+    },
+    {
+      "route": "/admin/home-cockpit",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/home-cockpit/page.tsx",
+      "code": "TITLE_TOO_SHORT",
+      "detail": "46 < 50"
+    },
+    {
+      "route": "/admin/home-cockpit",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/home-cockpit/page.tsx",
+      "code": "DESC_TOO_SHORT",
+      "detail": "116 < 140"
     },
     {
       "route": "/admin/manual-operaciones",
@@ -117,13 +131,6 @@
       "file": "src/app/(public)/academia/page.tsx",
       "code": "DESC_TOO_LONG",
       "detail": "178 > 160"
-    },
-    {
-      "route": "/alianza-otzarreta",
-      "surface": "public",
-      "file": "src/app/(public)/alianza-otzarreta/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "191 > 160"
     },
     {
       "route": "/alquiler-equipos-sonido-audiovisuales",
@@ -406,6 +413,13 @@
       "detail": "123 < 140"
     },
     {
+      "route": "/ezkertza-berria",
+      "surface": "public",
+      "file": "src/app/(public)/ezkertza-berria/page.tsx",
+      "code": "TITLE_TOO_LONG",
+      "detail": "64 > 60"
+    },
+    {
       "route": "/fincas",
       "surface": "public",
       "file": "src/app/(public)/fincas/page.tsx",
@@ -539,13 +553,6 @@
       "detail": "120 < 140"
     },
     {
-      "route": "/otzarreta",
-      "surface": "public",
-      "file": "src/app/(public)/otzarreta/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "64 > 60"
-    },
-    {
       "route": "/panel/afiliado",
       "surface": "internal",
       "file": "src/app/(public)/panel/afiliado/page.tsx",
@@ -570,8 +577,15 @@
       "route": "/presupuesto",
       "surface": "public",
       "file": "src/app/(public)/presupuesto/page.tsx",
+      "code": "TITLE_TOO_SHORT",
+      "detail": "47 < 50"
+    },
+    {
+      "route": "/presupuesto",
+      "surface": "public",
+      "file": "src/app/(public)/presupuesto/page.tsx",
       "code": "DESC_TOO_SHORT",
-      "detail": "107 < 140"
+      "detail": "115 < 140"
     },
     {
       "route": "/privacidad",
@@ -614,20 +628,6 @@
       "file": "src/app/(public)/profesionales/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "73 < 140"
-    },
-    {
-      "route": "/propuesta-otzarreta",
-      "surface": "public",
-      "file": "src/app/(public)/propuesta-otzarreta/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "163 > 160"
-    },
-    {
-      "route": "/proveedores-servicios",
-      "surface": "public",
-      "file": "src/app/(public)/proveedores-servicios/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "200 > 160"
     },
     {
       "route": "/reservar/contrato",
@@ -777,20 +777,6 @@
       "detail": "161 > 160"
     },
     {
-      "route": "/licitaciones/expediente",
-      "surface": "public",
-      "file": "src/app/licitaciones/expediente/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "126 < 140"
-    },
-    {
-      "route": "/licitaciones",
-      "surface": "public",
-      "file": "src/app/licitaciones/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "240 > 160"
-    },
-    {
       "route": "/",
       "surface": "public",
       "file": "src/app/page.tsx",
@@ -882,6 +868,20 @@
       "file": "src/app/(admin)/admin/control/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "56 < 140"
+    },
+    {
+      "route": "/admin/home-cockpit",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/home-cockpit/page.tsx",
+      "code": "TITLE_TOO_SHORT",
+      "detail": "46 < 50"
+    },
+    {
+      "route": "/admin/home-cockpit",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/home-cockpit/page.tsx",
+      "code": "DESC_TOO_SHORT",
+      "detail": "116 < 140"
     },
     {
       "route": "/admin/manual-operaciones",
@@ -1045,6 +1045,13 @@
       "file": "src/app/(admin)/admin/flota/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/admin/home-cockpit",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/home-cockpit/page.tsx",
+      "code": "CANONICAL_ABSENT",
+      "detail": "sin alternates.canonical"
     },
     {
       "route": "/admin/journey-heatmap",
@@ -1512,8 +1519,8 @@
       "route": "/alianza-otzarreta",
       "surface": "public",
       "file": "src/app/(public)/alianza-otzarreta/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
       "route": "/alianzas",
@@ -1901,6 +1908,13 @@
       "detail": "sin alternates.canonical"
     },
     {
+      "route": "/calendario/catering/restaurante-ezkertza-berria",
+      "surface": "public",
+      "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
       "route": "/calendario/catering/restaurante-otzarreta",
       "surface": "public",
       "file": "src/app/(public)/calendario/catering/restaurante-otzarreta/page.tsx",
@@ -2167,6 +2181,13 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/otzarreta",
+      "surface": "public",
+      "file": "src/app/(public)/otzarreta/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
       "route": "/panel/afiliado",
       "surface": "internal",
       "file": "src/app/(public)/panel/afiliado/page.tsx",
@@ -2212,8 +2233,8 @@
       "route": "/propuesta-otzarreta",
       "surface": "public",
       "file": "src/app/(public)/propuesta-otzarreta/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
       "route": "/proveedores/dashboard",
@@ -2685,6 +2706,20 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/admin/proveedores/:slug",
+      "surface": "internal",
+      "file": "src/app/admin/proveedores/[slug]/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/admin/proveedores/:slug",
+      "surface": "internal",
+      "file": "src/app/admin/proveedores/[slug]/page.tsx",
+      "code": "CANONICAL_ABSENT",
+      "detail": "sin alternates.canonical"
+    },
+    {
       "route": "/artistas/estudio",
       "surface": "public",
       "file": "src/app/artistas/estudio/page.tsx",
@@ -2716,13 +2751,6 @@
       "route": "/budget",
       "surface": "public",
       "file": "src/app/budget/page.tsx",
-      "code": "ROUTE_WITHOUT_METADATA",
-      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/directorio",
-      "surface": "public",
-      "file": "src/app/directorio/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
@@ -2846,6 +2874,20 @@
       "detail": "sin alternates.canonical"
     },
     {
+      "route": "/studio/artist/analitica",
+      "surface": "internal",
+      "file": "src/app/studio/artist/analitica/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/asistente",
+      "surface": "internal",
+      "file": "src/app/studio/artist/asistente/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
       "route": "/studio/artist/bookings",
       "surface": "internal",
       "file": "src/app/studio/artist/bookings/page.tsx",
@@ -2860,6 +2902,20 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/studio/artist/catalogo",
+      "surface": "internal",
+      "file": "src/app/studio/artist/catalogo/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/conexiones",
+      "surface": "internal",
+      "file": "src/app/studio/artist/conexiones/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
       "route": "/studio/artist/config",
       "surface": "internal",
       "file": "src/app/studio/artist/config/page.tsx",
@@ -2867,9 +2923,86 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/studio/artist/datos",
+      "surface": "internal",
+      "file": "src/app/studio/artist/datos/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/distribucion",
+      "surface": "internal",
+      "file": "src/app/studio/artist/distribucion/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/equipo",
+      "surface": "internal",
+      "file": "src/app/studio/artist/equipo/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/fans",
+      "surface": "internal",
+      "file": "src/app/studio/artist/fans/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
       "route": "/studio/artist/finance",
       "surface": "internal",
       "file": "src/app/studio/artist/finance/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/finanzas",
+      "surface": "internal",
+      "file": "src/app/studio/artist/finanzas/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/giras",
+      "surface": "internal",
+      "file": "src/app/studio/artist/giras/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/legal",
+      "surface": "internal",
+      "file": "src/app/studio/artist/legal/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/live",
+      "surface": "internal",
+      "file": "src/app/studio/artist/live/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/marketing",
+      "surface": "internal",
+      "file": "src/app/studio/artist/marketing/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/merch",
+      "surface": "internal",
+      "file": "src/app/studio/artist/merch/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/onboarding",
+      "surface": "internal",
+      "file": "src/app/studio/artist/onboarding/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
@@ -2891,6 +3024,13 @@
       "route": "/studio/artist/riders",
       "surface": "internal",
       "file": "src/app/studio/artist/riders/page.tsx",
+      "code": "ROUTE_WITHOUT_METADATA",
+      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/studio/artist/social",
+      "surface": "internal",
+      "file": "src/app/studio/artist/social/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
@@ -3134,6 +3274,22 @@
       "description": null,
       "titleLength": null,
       "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/admin/home-cockpit",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/home-cockpit/page.tsx",
+      "kind": "static",
+      "title": "Home Cockpit · Gestor Visual de Actos · EAR OS",
+      "description": "Panel de mando del CEO para editar fotos, textos, orden y verticales del scrollytelling de la Home sin tocar código.",
+      "titleLength": 46,
+      "descriptionLength": 116,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -4043,11 +4199,11 @@
       "route": "/alianza-otzarreta",
       "surface": "public",
       "file": "src/app/(public)/alianza-otzarreta/page.tsx",
-      "kind": "static",
-      "title": "Alianza Soberana · Restaurante Otzarreta Derio | EAR OS",
-      "description": "Presentación ejecutiva de cierre para Eduardo Martínez: Infraestructura agéntica 24/7, clúster de dominancia en Bizkaia y comparativa de modelos de alianza para Restaurante Otzarreta (Derio).",
-      "titleLength": 55,
-      "descriptionLength": 191,
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -5092,6 +5248,22 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/calendario/catering/restaurante-ezkertza-berria",
+      "surface": "public",
+      "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/calendario/catering/restaurante-otzarreta",
       "surface": "public",
       "file": "src/app/(public)/calendario/catering/restaurante-otzarreta/page.tsx",
@@ -5311,22 +5483,6 @@
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
-      "canonicalInterpolated": false,
-      "jsonLd": false,
-      "emptyAdjectives": []
-    },
-    {
-      "route": "/cotizador",
-      "surface": "public",
-      "file": "src/app/(public)/cotizador/page.tsx",
-      "kind": "static",
-      "title": "Cotizador Inteligente S-Class · Price-Lock 72h | EAR OS",
-      "description": "Calculadora paramétrica de alta fidelidad, diagnóstico acústico 12 W/pax, equipamiento audiovisual y Price-Lock 72h con tarifas reales verificadas.",
-      "titleLength": 55,
-      "descriptionLength": 147,
-      "interpolated": false,
-      "unresolved": [],
-      "canonical": "https://productoraear.com/cotizador",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5635,6 +5791,22 @@
       "canonical": null,
       "canonicalInterpolated": false,
       "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/ezkertza-berria",
+      "surface": "public",
+      "file": "src/app/(public)/ezkertza-berria/page.tsx",
+      "kind": "static",
+      "title": "Restaurante Ezkertza Berria · Bodas, Asador y Banquetes | EAR OS",
+      "description": "Banquetes nupciales exclusivos para hasta ${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales en caserío tradicional en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas. ${EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM}.",
+      "titleLength": 64,
+      "descriptionLength": null,
+      "interpolated": true,
+      "unresolved": [],
+      "canonical": "https://productoraear.com/ezkertza-berria",
+      "canonicalInterpolated": false,
+      "jsonLd": true,
       "emptyAdjectives": []
     },
     {
@@ -6105,16 +6277,16 @@
       "route": "/otzarreta",
       "surface": "public",
       "file": "src/app/(public)/otzarreta/page.tsx",
-      "kind": "static",
-      "title": "Restaurante Ezkertza Berria · Bodas, Asador y Banquetes | EAR OS",
-      "description": "Banquetes nupciales exclusivos para hasta ${OTZARRETA_SEATING_PRESET.totalPax} comensales en caserío tradicional con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${OTZARRETA_SEATING_PRESET.parkingSpaces} plazas. ${OTZARRETA_WEDDING_MENUS_CLAIM}.",
-      "titleLength": 64,
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
       "descriptionLength": null,
-      "interpolated": true,
+      "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/otzarreta",
+      "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": true,
+      "jsonLd": false,
       "emptyAdjectives": []
     },
     {
@@ -6186,10 +6358,10 @@
       "surface": "public",
       "file": "src/app/(public)/presupuesto/page.tsx",
       "kind": "static",
-      "title": "Diseña tu Presupuesto & Matcher S-Class | Productora EAR",
-      "description": "Sistema interactivo de cotización en tiempo real, perfilado de eventos y matching de artistas de alta gama.",
-      "titleLength": 56,
-      "descriptionLength": 107,
+      "title": "Diseña tu Presupuesto a Medida | Productora EAR",
+      "description": "Calcula tu presupuesto en 30 segundos, explora por estilo o desglosa cada servicio al céntimo en las 52 provincias.",
+      "titleLength": 47,
+      "descriptionLength": 115,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -6281,11 +6453,11 @@
       "route": "/propuesta-otzarreta",
       "surface": "public",
       "file": "src/app/(public)/propuesta-otzarreta/page.tsx",
-      "kind": "static",
-      "title": "Propuesta Ejecutiva · Restaurante Otzarreta | EAR OS",
-      "description": "Alianza estratégica 2026: Infraestructura agéntica 24/7, clúster de 126 landings transaccionales y garantía de retorno para Restaurante Otzarreta (Derio, Bizkaia).",
-      "titleLength": 52,
-      "descriptionLength": 163,
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -6337,22 +6509,6 @@
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
-      "canonicalInterpolated": false,
-      "jsonLd": true,
-      "emptyAdjectives": []
-    },
-    {
-      "route": "/proveedores-servicios",
-      "surface": "public",
-      "file": "src/app/(public)/proveedores-servicios/page.tsx",
-      "kind": "static",
-      "title": "Calibrador Neural 200D Proveedores B2B/B2G · Productora EAR",
-      "description": "Motor de matching bilateral 200 dimensiones entre parejas/instituciones y los mejores proveedores de catering, fotografía, vídeo, sonido B2G y carpas. Price-Lock 100€ Stripe y Split Soberano 80/10/10.",
-      "titleLength": 59,
-      "descriptionLength": 200,
-      "interpolated": false,
-      "unresolved": [],
-      "canonical": "https://productoraear.com/proveedores-servicios",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -7286,6 +7442,70 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/:vertical/musica",
+      "surface": "public",
+      "file": "src/app/(public)/[vertical]/musica/page.tsx",
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/:vertical/musica/:nivel3",
+      "surface": "public",
+      "file": "src/app/(public)/[vertical]/musica/[nivel3]/page.tsx",
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/:vertical/musica/:nivel3/:nivel4",
+      "surface": "public",
+      "file": "src/app/(public)/[vertical]/musica/[nivel3]/[nivel4]/page.tsx",
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/:vertical/musica/:nivel3/:nivel4/:slug",
+      "surface": "public",
+      "file": "src/app/(public)/[vertical]/musica/[nivel3]/[nivel4]/[slug]/page.tsx",
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": true,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/:vertical/:intent",
       "surface": "public",
       "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
@@ -7494,6 +7714,24 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/admin/proveedores/:slug",
+      "surface": "internal",
+      "file": "src/app/admin/proveedores/[slug]/page.tsx",
+      "kind": "static",
+      "title": "Auditoría y Editor de Ficha de Proveedor | Admin EAR OS",
+      "description": null,
+      "titleLength": 55,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/artistas/estudio",
       "surface": "public",
       "file": "src/app/artistas/estudio/page.tsx",
@@ -7590,22 +7828,6 @@
       "emptyAdjectives": []
     },
     {
-      "route": "/directorio",
-      "surface": "public",
-      "file": "src/app/directorio/page.tsx",
-      "kind": "none",
-      "title": null,
-      "description": null,
-      "titleLength": null,
-      "descriptionLength": null,
-      "interpolated": false,
-      "unresolved": [],
-      "canonical": null,
-      "canonicalInterpolated": false,
-      "jsonLd": false,
-      "emptyAdjectives": []
-    },
-    {
       "route": "/emp-menu",
       "surface": "public",
       "file": "src/app/emp-menu/page.tsx",
@@ -7678,10 +7900,10 @@
       "file": "src/app/licitaciones/expediente/page.tsx",
       "kind": "static",
       "title": "Expediente de Contratación Menor B2G | Productora EAR OS",
-      "description": "Dossier oficial de contratación menor LCSP Art. 118 (< 14.250 €) con códigos DIR3, desglose económico e impacto social VIMUME.",
+      "description": "Dossier oficial de contratación menor LCSP Art. 118 (techo preventivo ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € < ${LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €) con códigos CPV oficiales, memoria acústica ${WATTS_PER_PAX} W/pax < ${LIMITE_SPL_DB} dB SPL y retorno social VIMUME ${VIMUME_SPLIT_PCT}%.",
       "titleLength": 56,
-      "descriptionLength": 126,
-      "interpolated": false,
+      "descriptionLength": null,
+      "interpolated": true,
       "unresolved": [],
       "canonical": null,
       "canonicalInterpolated": false,
@@ -7694,10 +7916,10 @@
       "file": "src/app/licitaciones/page.tsx",
       "kind": "static",
       "title": "Licitaciones B2G · Contratación Menor LCSP | EAR OS",
-      "description": "Portal de licitaciones y contratos menores de servicios técnicos y culturales para Ayuntamientos, Diputaciones y Entidades Públicas. Ajuste preventivo a 14.250 € bajo Art. 118 LCSP, facturación FACe con códigos DIR3 y trazabilidad ODS 2030.",
+      "description": "Portal de licitaciones y contratos menores de servicios técnicos y culturales para Ayuntamientos, Diputaciones y Entidades Públicas. Techo preventivo estricto a ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € bajo Art. 118 LCSP (< ${LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €), CPV 92312000-1 / 92312100-2 / 79952100-3 / 85312100-0, acústica ${WATTS_PER_PAX} W/pax < ${LIMITE_SPL_DB} dB SPL y retorno social VIMUME ${VIMUME_SPLIT_PCT}%.",
       "titleLength": 51,
-      "descriptionLength": 240,
-      "interpolated": false,
+      "descriptionLength": null,
+      "interpolated": true,
       "unresolved": [],
       "canonical": "https://productoraear.com/licitaciones",
       "canonicalInterpolated": false,
@@ -7931,6 +8153,38 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/studio/artist/analitica",
+      "surface": "internal",
+      "file": "src/app/studio/artist/analitica/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/asistente",
+      "surface": "internal",
+      "file": "src/app/studio/artist/asistente/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/studio/artist/bookings",
       "surface": "internal",
       "file": "src/app/studio/artist/bookings/page.tsx",
@@ -7963,6 +8217,38 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/studio/artist/catalogo",
+      "surface": "internal",
+      "file": "src/app/studio/artist/catalogo/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/conexiones",
+      "surface": "internal",
+      "file": "src/app/studio/artist/conexiones/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/studio/artist/config",
       "surface": "internal",
       "file": "src/app/studio/artist/config/page.tsx",
@@ -7979,9 +8265,185 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/studio/artist/datos",
+      "surface": "internal",
+      "file": "src/app/studio/artist/datos/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/distribucion",
+      "surface": "internal",
+      "file": "src/app/studio/artist/distribucion/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/equipo",
+      "surface": "internal",
+      "file": "src/app/studio/artist/equipo/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/fans",
+      "surface": "internal",
+      "file": "src/app/studio/artist/fans/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/studio/artist/finance",
       "surface": "internal",
       "file": "src/app/studio/artist/finance/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/finanzas",
+      "surface": "internal",
+      "file": "src/app/studio/artist/finanzas/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/giras",
+      "surface": "internal",
+      "file": "src/app/studio/artist/giras/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/legal",
+      "surface": "internal",
+      "file": "src/app/studio/artist/legal/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/live",
+      "surface": "internal",
+      "file": "src/app/studio/artist/live/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/marketing",
+      "surface": "internal",
+      "file": "src/app/studio/artist/marketing/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/merch",
+      "surface": "internal",
+      "file": "src/app/studio/artist/merch/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/studio/artist/onboarding",
+      "surface": "internal",
+      "file": "src/app/studio/artist/onboarding/page.tsx",
       "kind": "none",
       "title": null,
       "description": null,
@@ -8043,6 +8505,22 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/studio/artist/social",
+      "surface": "internal",
+      "file": "src/app/studio/artist/social/page.tsx",
+      "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/studio",
       "surface": "internal",
       "file": "src/app/studio/page.tsx",
@@ -8063,6 +8541,22 @@
       "surface": "public",
       "file": "src/app/success/page.tsx",
       "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/universo/:vertical",
+      "surface": "public",
+      "file": "src/app/universo/[vertical]/page.tsx",
+      "kind": "dynamic",
       "title": null,
       "description": null,
       "titleLength": null,

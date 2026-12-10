@@ -119,7 +119,7 @@ const LIFECYCLE_STAGES: Stage[] = [
     tagline: 'Tests are proof. Zero tolerance for unverified assumptions.',
     principles: [
       'Validación obligatoria de compilación estricta: npx tsc --noEmit -> Exit Code 0.',
-      'Pruebas sintéticas de contratos de negocio (Tarifa 350€, Split 80/10/10, B2G < 14.250€).',
+      'Pruebas sintéticas de contratos de negocio (Tarifa 350€, Reparto 80/10/10, B2G < 14.250€).',
       'Verificación de endpoints API y proxies de telemetría.'
     ],
     excuses: [
@@ -144,7 +144,7 @@ const LIFECYCLE_STAGES: Stage[] = [
     tagline: 'Gate quality before merge. Auditoría adversarial contra AI Slop y fugas.',
     principles: [
       'Auditoría de seguridad militar: HSTS, CSP estricto y saneamiento de entradas.',
-      'Veto Estratégico inmutable: Prohibido exponer STRIPE_SECRET_KEY en cliente.',
+      'Veto Estratégico inmutable: Prohibido exponer clave privada de Stripe en cliente.',
       'Anti-Slop visual: Prohibidos degradados violeta/azul genéricos; estética OLED pura (#030305).'
     ],
     excuses: [

@@ -21,7 +21,7 @@ import { useCalculatorStore } from '@/stores/useCalculatorStore';
 import PaymentModal from './PaymentModal';
 import { useAtmosphere } from '@/app/context/AtmosphereProvider';
 
-const AtmosphereButton = ({ id, icon: Icon, label, active, onClick }: any) => (
+const AtmosphereButton = <T extends string>({ id, icon: Icon, label, active, onClick }: { id: T; icon: React.ComponentType<{ size?: number; strokeWidth?: number }>; label: string; active: boolean; onClick: (id: T) => void }) => (
   <motion.button
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}

@@ -188,7 +188,8 @@
     "verify:billing-engine": "node scripts/verify_billing_engine.cjs",
     "sentinel:daemon": "node scripts/enterprise_sentinel_daemon.cjs",
     "sentinel:once": "node scripts/enterprise_sentinel_daemon.cjs --once",
-    "audit:anti-titanic": "node scripts/audit_anti_titanic_suite.cjs"
+    "audit:anti-titanic": "node scripts/audit_anti_titanic_suite.cjs",
+    "audit:puzzle": "node scripts/audit_forensic_puzzle_graph.cjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

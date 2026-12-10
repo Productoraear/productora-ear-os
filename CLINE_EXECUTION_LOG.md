@@ -1,3 +1,40 @@
+# SIGMA://CLOSE/v1 · CIERRE Y VERIFICACIÓN EN VIVO DE `/presupuesto` (MVP)
+- **Task ID:** `PRESUPUESTO_MVP_CIERRE_Y_SONDEO_PRODUCCION`
+- **Fecha:** 2026-12-10T16:40:00+01:00 (CET)
+- **Autoridad Ordenante:** Director Generalista / CEO (Edwin Agudelo)
+- **Ejecutor:** Cline (El Obrero) · `worker_may_self_approve: false`
+- **estado_bloque:** `VERIFICADO`
+
+### §0 · Hallazgo previo al commit (reto-espejo)
+`git status --porcelain -- 'src/app/(public)/presupuesto/**' 'src/features/presupuesto/**' 'src/lib/presupuesto/**' 'src/lib/constants/ear-os-ssot.ts'` → **salida vacía**.
+`git diff 34adbbac -- 'src/features/presupuesto' 'src/app/(public)/presupuesto'` → **diff vacío**.
+Conclusión: el trabajo de `/presupuesto` **ya estaba commiteado y empujado** en `34adbbac` («feat(presupuesto): purgar jerga tecnica, discriminar ocasion y vincular fichas reales»). **No existía material nuevo que commitear.** Fabricar un commit vacío (`--allow-empty`) habría sido maquillaje contable; se rechaza (AMD-1, SIG-2).
+
+### §1 · Evidencia de Compuertas (`Exit Code 0`)
+- `CLAIM-PM-01` :: `git rev-parse HEAD origin/main` -> **EXIT 0** (`34adbbace4c9459eaf9c5b359ac661924a79c0cb` en ambos; local == remoto, nada por empujar)
+- `CLAIM-PM-02` :: `git diff --quiet HEAD -- 'src/lib/constants/ear-os-ssot.ts'` -> **EXIT 0** (`SSOT_DIFF_EXIT=0`, Zona Cero intacta)
+- `CLAIM-PM-03` :: `npm run audit:ssot` -> **EXIT 0** (`716493d4224858d62266bf7bd2b4c607a39511def2d4aaa666100e937e6d1ca9`, `coincide: SÍ`, `invariantes: OK`)
+- `CLAIM-PM-04` :: `node ./node_modules/typescript/bin/tsc --noEmit` -> **EXIT 0**
+- `CLAIM-PM-05` :: `npm run verify:pricing` -> **EXIT 0** (`33/33`)
+- `CLAIM-PM-06` :: `npm run verify:calculadora` -> **EXIT 0** (`23/23`, `CALCULADORA_UNIFICADA=PASS`)
+
+### §2 · Sondeo en Vivo de Producción
+- `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17` :: `https://www.productoraear.com/api/health` -> **HTTP 200**, `buildSha=34adbbac...`. **Producción corre exactamente el commit de `/presupuesto`**: no hay deriva de despliegue.
+- `CLAIM-PRESUPUESTO-PROD-HTTP-BYTES-18` :: `https://www.productoraear.com/presupuesto` -> **HTTP 200**, `BYTES=88521` / `CHARS=88233`, `sha256=290f15a4...`. Sustituye los 88.336 B del baseline; renderiza `selector-caminos`, «Propuesta Automática», «Explorar por Estilo» y «Desglose Partida a Partida»; el H1 antiguo «DISEÑA TU PRESUPUESTO» da **0**.
+- `CLAIM-PRESUPUESTO-JERGA-CERO-19` :: conteo regex en el HTML servido -> **SHA-256=0 · Hub Méntrida=0 · Caja Negra=0 · Atrapaviajes=0 · 100 canciones=0**.
+
+### §3 · Matiz declarado (AF-1 / AF-2, verdad cruda)
+Los cinco términos **sí existen en el código fuente**, pero en dos categorías no visibles: (a) comentarios internos (`presupuesto/page.tsx:172`, `provider-catalog-sanity.ts:4-5`) y (b) **regex-blocklist que filtran intrusos activamente** (`blackbox-matcher.ts:145`, `blackbox-actions.ts:88`). Son el mecanismo que garantiza el 0 en pantalla, no una fuga. Eliminarlos rompería el filtro anti-intrusos.
+
+### §4 · Premortem (INC-2)
+1. **¿Objetivo exacto?** Sí: HTTP 200 + jerga a 0 en producción, comprobado en vivo, no simulado.
+2. **Asunciones frágiles:** que Coolify reconstruya al empujar a `main`; que `www.` y apex sirvan el mismo build (se sondeó `www.`).
+3. **Alternativa descartada:** commit vacío `--allow-empty` para «firmar» el cierre. Descartado por fraude de evidencia (SIG-2).
+4. **Bajo carga:** el HTML es estático de RSC; el coste real está en el paso a checkout (`AbortSignal.timeout(10000)` ya presente en `MultiPricer.tsx`).
+5. **Consecuencia aceptada:** nada se despliega en esta sesión porque nada cambió; el riesgo es nulo y el estado queda auditable.
+
+---
+
 # SIGMA://CLOSE/v1 · INTEGRACIÓN LEGAL (/admin/legal), KYC MULTI-OPCIÓN Y AFILIADOS 5% ANUAL
 - **Task ID:** `LEGAL_KYC_MULTI_OPTION_AND_AFFILIATES_5PCT`
 - **Fecha:** 2026-12-05T18:35:00+01:00 (CET)

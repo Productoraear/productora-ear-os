@@ -24,7 +24,7 @@ export function AdjacentMunicipalitiesCrossLinker({
     m => m.provinceSlug === normProvince || m.province.toLowerCase() === normProvince
   );
 
-  // Fallback si no hay suficientes: agregar hubs Tier 1 y Tier 2 de Madrid/Toledo
+  // Alternativa si no hay suficientes: agregar hubs Tier 1 y Tier 2 de Madrid/Toledo
   const displayedMunis: Municipality[] = (
     sameProvinceMunis.length >= 4
       ? sameProvinceMunis
@@ -71,7 +71,7 @@ export function AdjacentMunicipalitiesCrossLinker({
             {matchedService.title} en Municipios Cercanos
           </h3>
           <p className="text-xs text-gray-400 mt-1 max-w-2xl">
-            Despacho logístico directo desde el Hub Central de Méntrida (Toledo). Disponibilidad de cuadrillas, sistemas Bose F1 homologados y póliza de responsabilidad civil de 1.000.000 €.
+            Cobertura logística directa con equipo propio. Disponibilidad de cuadrillas, sistemas Bose F1 homologados y póliza de responsabilidad civil de 1.000.000 €.
           </p>
         </div>
 
@@ -119,7 +119,7 @@ export function AdjacentMunicipalitiesCrossLinker({
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-black/40 border border-white/5 text-xs text-gray-400 font-mono">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-          <span>Garantía de precio congelado con depósito Stripe de 100,00 € (Price-Lock SHA-256).</span>
+          <span>Garantía de precio congelado con depósito Stripe de 100,00 €.</span>
         </div>
         <span>Teléfono Directo: <strong className="text-white">+34 693 693 048</strong></span>
       </div>

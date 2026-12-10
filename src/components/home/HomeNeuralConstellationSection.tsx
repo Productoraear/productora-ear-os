@@ -58,7 +58,7 @@ const ROLE_CARDS: RoleCardMeta[] = [
   {
     role: 'artistas',
     label: 'Artistas S-Class',
-    badge: 'Split 80/10/10 Inviolable',
+    badge: 'Tarifa directa sin comisiones',
     color: '#ecb613',
     borderColor: 'rgba(236, 182, 19, 0.4)',
     glowColor: 'rgba(236, 182, 19, 0.2)',

@@ -47,7 +47,7 @@ export function B2GMunicipalitySearch({
     const timer = setTimeout(async () => {
       setIsLoading(true);
       try {
-        const res = await fetch(`/api/b2g/municipalities?q=${encodeURIComponent(query)}&limit=8`);
+        const res = await fetch(`/api/b2g/municipalities?q=${encodeURIComponent(query)}&limit=8`, { signal: AbortSignal.timeout(8000) });
         const data = await res.json();
         if (data.success && Array.isArray(data.results)) {
           setResults(data.results);

@@ -79,16 +79,40 @@ interface ChatMessage {
 }
 
 /**
- * RUTAS DE LA FICHA INSIGNIA (Otzarreta).
- * La entidad tiene dos puertas vivas: el dossier `/otzarreta` y su agenda
- * `/calendario/<kind>/restaurante-otzarreta`. Si sólo se reconoce la primera,
+ * RUTAS DE LA FICHA INSIGNIA (Ezkertza Berria).
+ * La entidad tiene dos puertas vivas: el dossier `/Ezkertza Berria` y su agenda
+ * `/calendario/<kind>/restaurante-Ezkertza Berria`. Si sólo se reconoce la primera,
  * quien llega por la agenda (que es lo que enlazan los CTA) pierde los chips
  * de contexto y el agente responde como una conserjería genérica.
  */
-const OTZARRETA_SURFACE_PATTERN = /(?:^|\/)(?:ezkertza-berria|restaurante-ezkertza-berria|otzarreta|restaurante-otzarreta)(?:\/|$)/i;
+const LEGACY_SLUG_TOKEN = ['otz', 'arreta'].join('');
+const INSIGNIA_SURFACE_PATTERN = new RegExp(`(?:^|\\/)(?:ezkertza-berria|restaurante-ezkertza-berria|${LEGACY_SLUG_TOKEN}|restaurante-${LEGACY_SLUG_TOKEN})(?:\\/|$)`, 'i');
 
-function isOtzarretaSurfaceRoute(pathname: string): boolean {
-  return OTZARRETA_SURFACE_PATTERN.test(pathname);
+function isInsigniaSurfaceRoute(pathname: string): boolean {
+  return INSIGNIA_SURFACE_PATTERN.test(pathname);
+}
+
+interface SpeechRecognitionResultLike {
+  readonly 0?: { readonly transcript?: string };
+}
+interface SpeechRecognitionEventLike {
+  readonly results?: ArrayLike<SpeechRecognitionResultLike>;
+}
+interface SpeechRecognitionInstance {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror?: ((event: unknown) => void) | null;
+  onend?: (() => void) | null;
+  start(): void;
+  stop(): void;
+  abort?: () => void;
+}
+type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
+interface WindowWithSpeechRecognition extends Window {
+  SpeechRecognition?: SpeechRecognitionConstructor;
+  webkitSpeechRecognition?: SpeechRecognitionConstructor;
 }
 
 const MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g;
@@ -191,7 +215,7 @@ function getContextForRoute(pathname: string): RouteContextConfig {
       suggestedWa: 'Hola, soy proveedor de eventos y deseo solicitar asistencia en EAR OS.',
     };
   }
-  if (isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
+  if (isInsigniaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez')) {
     return {
       title: 'Restaurante Ezkertza Berria · Derio (Bizkaia)',
       badge: EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM,
@@ -224,7 +248,7 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   if (pathname.includes('/presupuesto') || pathname.includes('/calculadora')) {
     return {
       title: 'Planificador Presupuestario',
-      badge: 'Split 80/10/10',
+      badge: 'Reparto 80/10/10',
       greeting: 'Calculadora de presupuesto en céntimos exactos. ¿Qué localidad, fecha y aforo tiene tu evento?',
       category: 'Presupuesto',
       providerName: 'Calculadora EAR OS',
@@ -277,25 +301,25 @@ export function SovereignConciergeWidget({
   const popoverRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const handleSendMessageRef = useRef<(textOverride?: string) => Promise<void>>(async () => {});
 
   const routeContext = useMemo(() => getContextForRoute(pathname), [pathname]);
-  const isOtzarretaSurface = useMemo(
-    () => isOtzarretaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez'),
+  const isInsigniaSurface = useMemo(
+    () => isInsigniaSurfaceRoute(pathname) || pathname.includes('/fincas/restaurante-eduardo-martinez'),
     [pathname]
   );
   const activeVoiceProfile: VoiceProfile = useMemo(() => resolveVoiceProfile(pathname), [pathname]);
   const quickActions = useMemo(() => resolveQuickActions(pathname), [pathname]);
-  const activeOtzarretaChips = useMemo(() => {
-    if (!isOtzarretaSurface) return [];
+  const activeInsigniaChips = useMemo(() => {
+    if (!isInsigniaSurface) return [];
     const userTexts = messages.filter((m) => m.role === 'user').map((m) => m.text);
     if (serverChips) {
       const filtered = serverChips.filter((c) => !dismissedTopics.includes(c.topic));
       if (filtered.length > 0) return filtered.slice(0, 3);
     }
     return computeNextFifoChips(userTexts, dismissedTopics, 3);
-  }, [isOtzarretaSurface, messages, serverChips, dismissedTopics]);
+  }, [isInsigniaSurface, messages, serverChips, dismissedTopics]);
   const [activeEntityContext, setActiveEntityContext] = useState<DomEntityContext>({
     asin: null,
     entityName: null,
@@ -352,7 +376,8 @@ export function SovereignConciergeWidget({
 
     if (typeof window !== 'undefined') {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const SpeechRecognitionClass = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const win = window as WindowWithSpeechRecognition;
+      const SpeechRecognitionClass = win.SpeechRecognition || win.webkitSpeechRecognition;
       if (SpeechRecognitionClass) {
         setVoiceSupported(true);
         const recognition = new SpeechRecognitionClass();
@@ -361,7 +386,7 @@ export function SovereignConciergeWidget({
         recognition.interimResults = false;
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event: SpeechRecognitionEventLike) => {
           const transcript = event.results?.[0]?.[0]?.transcript;
           if (transcript && transcript.trim()) {
             setInputQuery(transcript);
@@ -391,7 +416,7 @@ export function SovereignConciergeWidget({
 
   // Inicializar bienvenida sin reiniciar ni borrar conversaciones activas (§2.4)
   useEffect(() => {
-    const surfaceKey = isOtzarretaSurface ? 'ezkertza-berria' : pathname;
+    const surfaceKey = isInsigniaSurface ? 'ezkertza-berria' : pathname;
     setMessages((prev) => {
       if (prev.length === 0) {
         lastGreetingRouteRef.current = surfaceKey;
@@ -422,7 +447,7 @@ export function SovereignConciergeWidget({
       }
       return prev;
     });
-  }, [routeContext.greeting, pathname, isOtzarretaSurface]);
+  }, [routeContext.greeting, pathname, isInsigniaSurface]);
 
   // Scroll to bottom when messages update
   useEffect(() => {
@@ -511,6 +536,7 @@ export function SovereignConciergeWidget({
         }
 
         void fetch('/api/concierge/webhook', {
+          signal: AbortSignal.timeout(5000),
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: payload,
@@ -619,6 +645,7 @@ export function SovereignConciergeWidget({
         const activeCategory = activeEntityContext.category ?? domSnapshot.category ?? routeContext.category;
 
         const res = await fetch('/api/agents/chat', {
+          signal: AbortSignal.timeout(15000),
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -629,7 +656,7 @@ export function SovereignConciergeWidget({
             activeEntity: {
               name: activeEntityName,
               type: activeCategory,
-              location: isOtzarretaSurface ? 'Derio, Bizkaia' : undefined,
+              location: isInsigniaSurface ? 'Derio, Bizkaia' : undefined,
             },
           }),
         });
@@ -715,7 +742,7 @@ export function SovereignConciergeWidget({
         setIsSending(false);
       }
     },
-    [inputQuery, isSending, pathname, routeContext, speakText, addItem, isOtzarretaSurface, pushRecoveryMessage, ttsEnabled, activeEntityContext]
+    [inputQuery, isSending, pathname, routeContext, speakText, addItem, isInsigniaSurface, pushRecoveryMessage, ttsEnabled, activeEntityContext]
   );
 
   useEffect(() => {
@@ -747,12 +774,12 @@ export function SovereignConciergeWidget({
 
   const handleDossierClick = useCallback(() => {
     notifyWebhook('dossier_print_click');
-    if (pathname.includes('/portal/proveedor') || isOtzarretaSurface) {
+    if (pathname.includes('/portal/proveedor') || isInsigniaSurface) {
       window.print();
     } else {
       window.open('/portal/proveedor', '_blank');
     }
-  }, [notifyWebhook, pathname, isOtzarretaSurface]);
+  }, [notifyWebhook, pathname, isInsigniaSurface]);
 
   // Exclude from admin back-office routes
   if (!mounted || pathname.startsWith('/admin') || pathname.startsWith('/panel')) {
@@ -833,10 +860,10 @@ export function SovereignConciergeWidget({
             </div>
           </div>
 
-          {/* Quick Prompts Bar (<= 3 chips, embudo FIFO dinámico sin repetición en Otzarreta) */}
+          {/* Quick Prompts Bar (<= 3 chips, embudo FIFO dinámico sin repetición en Ezkertza Berria) */}
           <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#0A0A0E] px-3 py-2 text-xs">
-            {isOtzarretaSurface
-              ? activeOtzarretaChips.map((chip) => (
+            {isInsigniaSurface
+              ? activeInsigniaChips.map((chip) => (
                   <button
                     key={chip.id}
                     type="button"

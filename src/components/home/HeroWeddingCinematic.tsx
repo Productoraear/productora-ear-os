@@ -121,6 +121,7 @@ export function HeroWeddingCinematic() {
 
     try {
       fetch('https://n8n.productoraear.com/webhook/call-center-intake', {
+        signal: AbortSignal.timeout(8000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -319,7 +320,7 @@ export function HeroWeddingCinematic() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin size={12} className="text-[#ecb613]" aria-hidden="true" />
-                Hub Méntrida · {CENTRALITA_EAR_OS}
+                Equipo propio EAR · {CENTRALITA_EAR_OS}
               </span>
             </div>
           </div>
