@@ -201,6 +201,27 @@ async function resolveVerifiedIdentity(
 }
 
 /**
+ * Identidad criptográfica verificada de una petición, ya validada por Firebase.
+ * Se exporta para que las rutas de artista puedan atar el recurso a su
+ * PROPIETARIO sin volver a verificar el token (una sola verificación por
+ * petición) y sin inventar cabeceras de confianza.
+ */
+export interface VerifiedSessionIdentity {
+    readonly uid: string;
+    readonly email: string;
+}
+
+/**
+ * Variante pública de `resolveVerifiedIdentity` para rutas que necesitan el
+ * `uid` DESPUÉS de `requireUser`. Mismo criterio fail-closed: sin token
+ * verificable devuelve `null`; nunca se acepta una cookie de rol sin firma.
+ */
+export async function getVerifiedIdentity(request: Request): Promise<VerifiedSessionIdentity | null> {
+    const identity = await resolveVerifiedIdentity(request);
+    return 'reason' in identity ? null : { uid: identity.uid, email: identity.email };
+}
+
+/**
  * Exige un usuario autenticado (rol mínimo `USER`) sobre sesión firmada.
  * Fail-closed: 401 sin credencial / credencial inválida, 503 sin Firebase,
  * 403 si el rol en base de datos no alcanza `USER`.

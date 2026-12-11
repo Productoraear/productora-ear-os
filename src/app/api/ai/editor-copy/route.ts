@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomInt } from 'node:crypto';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -71,14 +72,14 @@ Instrucción adicional: ${prompt || 'Mejora este texto para máxima autoridad y 
         'FINCAS AUDITADAS & GALA MUSICAL · TRANSPARENCIA EN TIEMPO REAL',
         'INGENIERÍA ACÚSTICA HOMOLOGADA (LEY 37/2003) & ARTISTAS S-CLASS'
       ];
-      generatedCopy = titles[Math.floor(Math.random() * titles.length)];
+      generatedCopy = titles[randomInt(0, titles.length)];
     } else if (style === 'propuesta_valor' || cleanTag === 'p') {
       const paragraphs = [
         'Diseñamos atmósferas acústicas impecables con microfonía Shure Axient y sistemas Bose F1 Model 812 a 12 W/pax. Cada evento cuenta con calibración acústica legal, rider verificado y soporte técnico in situ para garantizar una cobertura sonora envolvente sin estridencias.',
         'Contrata directamente con el artista o la finca bajo el Split Soberano 80/10/10. Tu fecha queda blindada al instante con un depósito inmutable de 100,00 € en Stripe (Price-Lock SHA-256), asegurando la tarifa pactada sin incrementos de última hora.',
         'Desde el cóctel más íntimo a 75 dBA hasta festejos de gran formato a 98 dBA con limitadores telemáticos homologados. Control milimétrico de la dispersión sonora para que cada nota emocione sin saturar el espacio.'
       ];
-      generatedCopy = paragraphs[Math.floor(Math.random() * paragraphs.length)];
+      generatedCopy = paragraphs[randomInt(0, paragraphs.length)];
     } else if (style === 'boton_cta' || cleanTag === 'a' || cleanTag === 'button') {
       const ctas = [
         'RESERVAR FECHA CON DEPÓSITO 100€ (PRICE-LOCK)',
@@ -86,7 +87,7 @@ Instrucción adicional: ${prompt || 'Mejora este texto para máxima autoridad y 
         'BLOQUEAR TARIFA 350€ · GARANTÍA S-CLASS',
         'CONSULTAR DISPONIBILIDAD INMEDIATA'
       ];
-      generatedCopy = ctas[Math.floor(Math.random() * ctas.length)];
+      generatedCopy = ctas[randomInt(0, ctas.length)];
     } else if (style === 'rider_acustico') {
       generatedCopy = 'RIDER HOMOLOGADO (Ley 37/2003): Cobertura 120° · 12 W/pax · Bose F1 / Sub1 · Presión Controlada según Ordenanza Municipal (Festejos 90-102 dBA / Bodas 85-90 dBA)';
     } else {

@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
+import { randomBytes, randomInt } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { screenSovereignRegistration } from '@/lib/security/sovereign-anti-fraud-sentinel';
+import { validateCifNif, validateIbanIso13616 } from '@/lib/providers/trojan-horse-schema';
 import fs from 'fs';
 import path from 'path';
 
@@ -49,6 +51,22 @@ export async function POST(req: Request) {
       );
     }
 
+    // Validación fiscal y bancaria real (default-deny, SEC-4). Un CIF/NIF que no
+    // pasa el módulo 23 de la AEAT o un IBAN que no pasa el módulo 97 de ISO
+    // 13616 no entra al ledger de afiliados: es dinero y responsabilidad fiscal.
+    if (typeof cifNif === 'string' && cifNif.trim().length > 0 && !validateCifNif(cifNif)) {
+      return NextResponse.json(
+        { error: 'Identificador fiscal inválido (NIF/CIF/NIE no supera el módulo 23 de la AEAT).' },
+        { status: 422 }
+      );
+    }
+    if (payoutMethod === 'IBAN' && typeof payoutDetails === 'string' && payoutDetails.trim().length > 0 && !validateIbanIso13616(payoutDetails)) {
+      return NextResponse.json(
+        { error: 'IBAN inválido: no supera la verificación módulo 97 de ISO 13616.' },
+        { status: 422 }
+      );
+    }
+
     // 0. Centinela anti-fraude (Pacto de Lealtad): fail-closed antes de escribir.
     const verdict = await screenSovereignRegistration({ phone, email });
     if (verdict.isBlocked) {
@@ -74,15 +92,23 @@ export async function POST(req: Request) {
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]/g, '')
       .slice(0, 8);
-    const uniqueSuffix = Math.floor(1000 + Math.random() * 9000);
+    // Sufijo criptográficamente seguro (`crypto.randomInt`): un código de
+    // afiliado con `Math.random()` es predecible y permite adivinar el referido
+    // de otro para robarle la atribución de comisión (Split 80/10/10).
+    const uniqueSuffix = randomInt(1000, 10000);
+
     const affiliateCode = `EAR-${cleanCompany.toUpperCase()}-${uniqueSuffix}`;
 
+    // P-10 · id con CSPRNG: `aff_${Date.now()}` colisionaba con dos altas en el
+    // mismo milisegundo y la segunda sobrescribía la primera en la bóveda JSON.
     const affiliateRecord: AffiliateRecord = {
-      id: `aff_${Date.now()}`,
+      id: `aff_${randomBytes(8).toString('hex')}`,
       affiliateCode,
       name,
       companyName: companyName || name,
-      cifNif: cifNif || 'PENDIENTE_VERIFICACION',
+      // El CIF se normaliza y ya ha pasado `validateCifNif`; si el cliente no lo
+      // aporta, se declara la falta en lugar de inventar un identificador.
+      cifNif: cifNif && cifNif.trim().length > 0 ? cifNif.trim().toUpperCase() : 'PENDIENTE_VERIFICACION',
       email: email.trim().toLowerCase(),
       phone: phone.trim(),
       category,

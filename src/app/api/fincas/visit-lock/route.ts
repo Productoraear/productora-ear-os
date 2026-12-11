@@ -351,7 +351,8 @@ export async function POST(req: NextRequest) {
         console.warn(`[FINCA_VISIT_LOCK] Stripe API falló: ${errMessage}. Evaluando fallback CI/Test.`);
 
         if (process.env.NODE_ENV !== 'production' || process.env.CI === 'true') {
-          sessionId = `cs_test_mock_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 8)}`;
+          // P-10 · sessionId de mock con CSPRNG (`crypto`), no `Math.random()`.
+          sessionId = `cs_test_mock_${Date.now().toString(36)}_${crypto.randomBytes(4).toString('hex')}`;
           checkoutUrl = `${baseUrl}/fincas/reserva-confirmada?session_id=${sessionId}&mock=true`;
           isMockSession = true;
         } else {
@@ -368,7 +369,8 @@ export async function POST(req: NextRequest) {
       }
     } else {
       // Fallback para entornos CI / Tests automatizados sin acceso a claves vivas
-      sessionId = `cs_test_mock_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 8)}`;
+      // P-10 · sessionId de mock con CSPRNG (`crypto`), no `Math.random()`.
+      sessionId = `cs_test_mock_${Date.now().toString(36)}_${crypto.randomBytes(4).toString('hex')}`;
       checkoutUrl = `${baseUrl}/fincas/reserva-confirmada?session_id=${sessionId}&mock=true`;
       isMockSession = true;
     }

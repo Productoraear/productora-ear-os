@@ -35,6 +35,13 @@ import { createInterface } from 'node:readline';
 
 import { handleCeoJsonRpc, listCeoTools } from '@/lib/mcp/ceo-query-tools';
 import { createPrismaCeoReadPort } from '@/lib/mcp/ceo-prisma-port';
+import {
+  createAuditEvent,
+  continueOrStartTrace,
+  newTraceContext,
+  type AuditEvent,
+  type TraceContext,
+} from '@/lib/observability/trace-context';
 
 /** Escribe una línea JSON-RPC en stdout (único canal del protocolo). */
 function writeReply(payload: unknown): void {
@@ -54,7 +61,16 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient();
   const deps = { port: createPrismaCeoReadPort(prisma) };
 
+  // P-07 · El transporte stdio no tiene cabeceras, así que la traza entra por
+  // `params._meta.traceparent` (la convención MCP) y, si no llega, se abre una
+  // nueva. El ledger de auditoría es append-only en memoria del proceso y solo
+  // guarda `payloadSha256`: cero PII (INV-14).
+  const auditTrail: AuditEvent[] = [];
+  const lastHash = (): string | undefined =>
+    auditTrail.length === 0 ? undefined : auditTrail[auditTrail.length - 1].eventHash;
+
   const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
+  let seq = 0;
 
   for await (const line of rl) {
     const trimmed: string = line.trim();
@@ -69,6 +85,34 @@ async function main(): Promise<void> {
     }
 
     const reply = await handleCeoJsonRpc(request, deps);
+
+    // Registro de auditoría: acción, decisión y hash del payload. El servidor MCP
+    // del CEO es de SOLO LECTURA, así que la autonomía declarada es 0 % y la
+    // decisión nunca escala; queda la huella para forense.
+    const method = (request as { method?: unknown }).method;
+    const params = (request as { params?: { name?: unknown; _meta?: { traceparent?: unknown } } }).params;
+    const traceparentRaw = params?._meta?.traceparent;
+    const trace: TraceContext =
+      typeof traceparentRaw === 'string' && traceparentRaw.length > 0
+        ? continueOrStartTrace(
+            new Request('http://localhost/mcp', { headers: { traceparent: traceparentRaw } }),
+          )
+        : newTraceContext();
+
+    seq += 1;
+    auditTrail.push(
+      createAuditEvent({
+        seq,
+        target: 'mcp',
+        action: typeof method === 'string' ? method : 'unknown',
+        autonomyPct: 0,
+        payload: { method, name: params?.name ?? null, reply },
+        trace,
+        previousHash: lastHash(),
+        blocked: 'error' in (reply as Record<string, unknown>),
+      }),
+    );
+
     writeReply(reply);
   }
 

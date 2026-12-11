@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { verifySsotIntegrity } from "@/lib/security/ssotIntegrityGuard";
 import { requireAdmin } from "@/lib/security/adminGuard";
 import { execFile } from "child_process";
+import { randomBytes } from "node:crypto";
 import path from "path";
 import os from "os";
 import fs from "fs";
@@ -152,7 +153,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     tempPropsPath = path.join(
       os.tmpdir(),
-      `remotion_job_${Date.now()}_${Math.random().toString(36).slice(2)}.json`
+      `remotion_job_${Date.now()}_${randomBytes(8).toString('hex')}.json`
     );
 
     fs.writeFileSync(tempPropsPath, JSON.stringify(payload.props ?? {}), {

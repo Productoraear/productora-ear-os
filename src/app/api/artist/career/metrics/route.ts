@@ -1,6 +1,8 @@
 import type { PrismaClient } from '@prisma/client';
 
 import { prisma } from '@/lib/prisma';
+import { resolveCareerOwner } from '@/lib/career/owner-guard';
+import { requireUser, getVerifiedIdentity } from '@/lib/security/adminGuard';
 import { METRIC_KEYS, type MetricKey } from '@/lib/career/platform-registry';
 import {
   WINDOW_KEYS,
@@ -33,10 +35,12 @@ export const maxDuration = 300;
  *      `probed` / `source` / `mode` / `checkedAt`. Si la sonda de PostgreSQL
  *      falla, `source: "unavailable"` con `errorCode`: jamás un verde por
  *      defecto ni un demo disfrazado de error.
- *   3. SIN SESIÓN NO HAY DATOS: el artista se resuelve con
- *      `CAREER_OWNER_ARTIST_ID` (variable de servidor). Sin ella, `artistId`
- *      es `null`, `probed: false` y `source: "demo"`: se declara el hueco en
- *      lugar de inventar una identidad. Ningún secreto viaja al cliente.
+ *   3. SIN SESIÓN NO HAY DATOS: el titular se resuelve con `requireUser` +
+ *      propiedad del `artistProfile` (`resolveCareerOwner`, W53_T06b cierra la
+ *      deuda AS-2). Antes se leía `CAREER_OWNER_ARTIST_ID` del entorno y un
+ *      anónimo podía ver las métricas. Sin sesión verificable → 401; sin
+ *      `artistProfile` en propiedad → 403; base inaccesible → 503. Nunca un
+ *      `artistId` por defecto y ningún secreto al cliente.
  *   4. CADENCIA: agregación cada 5 s, heartbeat cada 15 s, cierre al abort.
  *   5. CONSULTA QUIRÚRGICA (INV-20): `select` explícito, ventana acotada por
  *      `capturedAt` y tope de filas por tick.
@@ -93,7 +97,15 @@ function errorCodeOf(error: unknown): string {
   return 'UNKNOWN_ERROR';
 }
 
-/** Identidad del artista en servidor. Sin variable => null (no se inventa). */
+/**
+ * Identidad del artista en servidor.
+ *
+ * @deprecated W53_T06b: la lectura de `CAREER_OWNER_ARTIST_ID` permitía a un
+ * anónimo recibir las métricas y subir media a nombre del titular. El único
+ * camino válido es `resolveCareerOwner` (`src/lib/career/owner-guard.ts`).
+ * Se conserva exportada porque el arnés de W53_T05 la usa como referencia de
+ * «sin configuración no hay identidad»; ninguna ruta la invoca ya.
+ */
 export function resolveOwnerArtistId(): string | null {
   const raw = process.env.CAREER_OWNER_ARTIST_ID;
   if (raw === undefined) return null;
@@ -256,7 +268,29 @@ export async function GET(req: Request): Promise<Response> {
     }
   }
 
-  const artistId = resolveOwnerArtistId();
+  // GUARDIÁN DE SESIÓN (AS-2 · primer nivel): sin identidad verificada por
+  // Firebase no se lee ni una fila. El 401/503 sale antes de tocar Prisma.
+  const auth = await requireUser(req);
+  if (!auth.ok) {
+    return new Response(auth.response.body, {
+      status: auth.response.status,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
+
+  // W53_T06b · SEC-1 default-deny: 401 sin sesión verificable, 403 si la cuenta
+  // no posee el `artistProfile` pedido, 503 si la base no responde. El SSE jamás
+  // se abre para un anónimo.
+  const owner = await resolveCareerOwner(
+    req,
+    url.searchParams.get('artist'),
+    undefined,
+    { uid: auth.uid, email: auth.email },
+  );
+  if (!owner.ok) {
+    return owner.response;
+  }
+  const artistId: string = owner.artistId;
   // El singleton `prisma` ES un PrismaClient completo; el handle declara el
   // subconjunto que el endpoint consume (mismo criterio que el cron de W53_T05).
   const client = prisma as PrismaClient as unknown as MetricsPrismaHandle;

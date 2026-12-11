@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { dispatchToN8n, CampusLeadMagnetPayload, ConciergeWhatsAppDispatchPayload } from '@/lib/services/n8n-dispatcher';
 import { CENTRALITA } from '@/lib/phone-constants';
@@ -139,7 +140,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const whatsappMsg = `Hola Edwin, solicito la guía oficial de Campus EAR OS: "${cleanTitle}" (Ref: ${assetId}, Categoría: ${categoria}, Perfil: ${audienceLabel}). ¿Podéis enviármela por WhatsApp o email?`;
     const whatsappUrl = `https://wa.me/${CENTRALITA.raw}?text=${encodeURIComponent(whatsappMsg)}`;
 
-    const leadId = `campus_lead_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const leadId = `campus_lead_${Date.now()}_${randomBytes(3).toString('hex')}`;
     const timestamp = new Date().toISOString();
 
     // 7. Preparación de payloads estrictamente tipados para n8n

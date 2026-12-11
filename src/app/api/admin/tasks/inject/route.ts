@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
+import { randomBytes } from 'node:crypto';
 import path from 'path';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/security/adminGuard';
@@ -388,7 +389,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     const suffix = Date.now().toString().slice(-4);
     let finalId = `${baseId}-${suffix}`;
     if (queue.tasks.some((t) => t.id === finalId)) {
-      finalId = `${finalId}-${Math.random().toString(36).slice(2, 6)}`;
+      finalId = `${finalId}-${randomBytes(2).toString('hex')}`;
     }
     task.id = finalId;
 

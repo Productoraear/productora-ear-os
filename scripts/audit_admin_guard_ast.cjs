@@ -88,43 +88,18 @@ const SENSITIVE_PREFIXES = [
  *   2. Si el fichero cambia (hash SHA-256 distinto del sellado aquí) → el gate
  *      falla con `WAIVER_EXPIRED`: la excusa no se hereda a código nuevo.
  *
- * `bypass` de las cuatro: el handler exportado no invoca guardián de sesión en
- * su primer nivel (AS-2). En `metrics` y `upload` la "identidad" proviene de la
+ * `bypass` de las cuatro: el handler exportado no invocaba guardián de sesión en
+ * su primer nivel (AS-2). En `metrics` y `upload` la "identidad" provenía de la
  * variable de entorno `CAREER_OWNER_ARTIST_ID`; en `connect` y `callback` el
- * único control es el `state` HMAC del flujo OAuth con un registro de
- * adaptadores vacío. Ninguna verifica firma de sesión: son SOSPECHOSO, no
- * VERIFICADO, y requieren tarea propia (owner + fecha).
+ * único control era el `state` HMAC con un registro de adaptadores vacío.
+ *
+ * W53_T06b · PERÍMETRO CERRADO: las cuatro rutas ya invocan `requireUser` +
+ * `resolveCareerOwner` (propiedad del `artistProfile`) en su primera línea. La
+ * lista queda VACÍA a propósito: reinstaurar una entrada reabriría una exención
+ * que ya no existe. Si una ruta vuelve a perder el guardián, el gate la marca
+ * como violación AS-2 y el build cae.
  */
-const DECLARED_DEBT = [
-    {
-        file: 'src/app/api/artist/career/connect/[provider]/route.ts',
-        sha256: 'ff11df4bb61ba434e45c26ce51b8e432812bf71f4e9a96be79296f14766de44c',
-        owner: 'Antigravity',
-        task: 'W53_T07..T11 · conectores OAuth con sesión firmada',
-        reason: 'AS-2: GET sin guardián; identidad por `?artist=` de query.',
-    },
-    {
-        file: 'src/app/api/artist/career/callback/[provider]/route.ts',
-        sha256: '34407cb9022d272f6100360fa5c1e75e00a8f19535a266f6f65a8591ed1b3476',
-        owner: 'Antigravity',
-        task: 'W53_T07..T11 · conectores OAuth con sesión firmada',
-        reason: 'AS-2: GET sin guardián; sólo `state` HMAC, registro vacío.',
-    },
-    {
-        file: 'src/app/api/artist/career/metrics/route.ts',
-        sha256: '23377135dda9866a81c69ae0051d5a9ce1b787ca709394dbac8e7d426d456738',
-        owner: 'Antigravity',
-        task: 'W53_T06b · SSE de métricas atado a requireUser',
-        reason: 'AS-2: GET sin guardián; titular desde `CAREER_OWNER_ARTIST_ID`.',
-    },
-    {
-        file: 'src/app/api/artist/career/upload/route.ts',
-        sha256: '35c0bf0f868c4f3e3c114101c8b486ce89c5c9a8a5d86c6e6690c3698315ccd9',
-        owner: 'Antigravity',
-        task: 'W53_T06b · upload atado a requireUser + tenant',
-        reason: 'AS-2: POST sin guardián; titular desde env o `?artistId`.',
-    },
-];
+const DECLARED_DEBT = [];
 
 
 /** Guardianes aceptados como frontera de autorización verificable en servidor. */

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { randomInt } from "node:crypto";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/security/adminGuard";
 
@@ -182,7 +183,7 @@ export async function POST(
     const height = data.height;
     const durationSeconds = data.durationSeconds;
     const seed =
-      data.seed ?? Math.floor(Math.random() * 1_000_000_000);
+      data.seed ?? randomInt(0, 1_000_000_000);
 
     if (prompt.length === 0) {
       return jsonResponse<ErrorResponse>(

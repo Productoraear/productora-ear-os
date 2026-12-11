@@ -18,6 +18,8 @@
  * ----------------------------------------------------------------------------
  */
 
+import { newTraceContext, traceHeaders } from '@/lib/observability/trace-context';
+
 export type N8nWebhookSlug =
     | 'b2b-quote'
     | 'stripe-price-lock'
@@ -98,12 +100,17 @@ function attemptFetch(slug: N8nWebhookSlug, payload: Record<string, unknown>): P
     const url = buildN8nWebhookUrl(slug);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), N8N_DISPATCH_TIMEOUT_MS);
+    // P-07 · traceparent W3C: el webhook de n8n recibe la traza del flujo que lo
+    // originó. Sin esta cabecera, correlacionar un lead con su despacho exige
+    // cruzar timestamps a mano. Se abre una traza nueva por intento para que un
+    // reintento no comparta span con el fallido.
+    const trace = newTraceContext();
 
     return (async () => {
         try {
             const res = await fetch(url, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', ...traceHeaders(trace) },
                 body: JSON.stringify(payload),
                 signal: controller.signal
             });

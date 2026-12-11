@@ -130,8 +130,30 @@ export function checkSovereignBlacklist(phone?: string, email?: string): {
  * explícitamente como `checked:false` y traza en consola.
  */
 
-/** Cliente Prisma mínimo requerido por el centinela. */
-export type SentinelPrisma = Pick<PrismaClient, 'providerProfile' | 'affiliateProfile'>;
+/**
+ * Estado tipado de un perfil vigilado por el centinela. Cierra el hueco de
+ * inferir la expulsión del PREFIJO del slug: un slug nuevo rompía la regla en
+ * silencio y un slug con prefijo reservado casual marcaba inocentes. El nivel
+ * se decide por la COLUMNA `status`, que es dato, no texto decorativo.
+ */
+export type SentinelProfileStatus = 'ACTIVE' | 'SUSPENDED' | 'BLOCKED';
+
+/**
+ * Cliente Prisma mínimo requerido por el centinela.
+ *
+ * Cubre las TRES tablas donde puede vivir un infractor, no solo dos:
+ *   · `providerProfile`   — proveedor del directorio.
+ *   · `affiliateProfile`  — afiliado/prescriptor.
+ *   · `vendorProfile`     — proveedor del CRM (modelo Prisma `VendorProfile`,
+ *     delegate en camelCase `vendorProfile`; ver `prisma/schema.prisma:687`).
+ *
+ * Antes de T4 un `VendorProfile` con `status: "BANNED"` podía volver a
+ * registrarse: el centinela no miraba esa tabla.
+ */
+export type SentinelPrisma = Pick<
+  PrismaClient,
+  'providerProfile' | 'affiliateProfile' | 'vendorProfile'
+>;
 
 /** Dictamen del centinela sobre un alta/registro. */
 export interface SentinelVerdict {
@@ -177,6 +199,14 @@ export async function screenSovereignRegistration(
 ): Promise<SentinelVerdict> {
   const phoneHash = hashIdentity(input.phone);
   const emailHash = hashIdentity(input.email);
+  /**
+   * Candidatos de email para la consulta sobre `VendorProfile.user`. Se usa el
+   * valor normalizado (trim + minúsculas), que es como se persiste en `User`.
+   */
+  const emailCandidates: string[] =
+    typeof input.email === 'string' && input.email.trim().length >= 3
+      ? [input.email.trim().toLowerCase()]
+      : [];
 
   if (!phoneHash && !emailHash) return CLEAR_VERDICT;
 
@@ -198,7 +228,7 @@ export async function screenSovereignRegistration(
       projectHash(emailHash),
     ].filter((f): f is Record<string, unknown> => f !== null);
 
-    const [providers, affiliates] = await Promise.all([
+    const [providers, affiliates, vendors] = await Promise.all([
       db.providerProfile.findMany({
         where: { OR: identityFilters },
         select: { slug: true, status: true },
@@ -209,25 +239,54 @@ export async function screenSovereignRegistration(
         select: { affiliateCode: true, kycStatus: true, isActive: true },
         take: 5,
       }),
+      // `VendorProfile` no guarda teléfono/email en claro: la identidad se
+      // resuelve por el `User` del CRM. Se consulta con `select` quirúrgico
+      // (INV-20) y sólo el estado, que es lo que decide el dictamen.
+      db.vendorProfile.findMany({
+        where: { user: { OR: [{ email: { in: emailCandidates } }] } },
+        select: { id: true, status: true },
+        take: 5,
+      }),
     ]);
 
-    const suspendedProvider = providers.find((p) => p.status === 'SUSPENDED');
-    if (suspendedProvider) {
+    // 1. Proveedor del directorio. `BLOCKED`/`SUSPENDED` ⇒ bloqueo; el nivel se
+    //    decide por la COLUMNA `status`, no por un prefijo del slug.
+    const sanctionedProvider = providers.find(
+      (p) => p.status === 'SUSPENDED' || p.status === 'BLOCKED',
+    );
+    if (sanctionedProvider) {
+      const isBlocked: boolean = sanctionedProvider.status === 'BLOCKED';
       return {
         checked: true,
         isBlocked: true,
-        penaltyRequired: !suspendedProvider.slug?.startsWith('blk-'),
-        level: suspendedProvider.slug?.startsWith('blk-')
-          ? 'PERMANENT_EXPULSION'
-          : 'PENALTY_PENDING_100',
-        reason: 'providerProfile.status=SUSPENDED',
-        message:
-          'Perfil suspendido por incumplimiento del Pacto de Lealtad EAR OS. Canalización obligatoria a la Centralita +34 693 693 048.',
+        penaltyRequired: !isBlocked,
+        level: isBlocked ? 'PERMANENT_EXPULSION' : 'PENALTY_PENDING_100',
+        reason: `providerProfile.status=${sanctionedProvider.status}`,
+        message: isBlocked
+          ? 'Acceso denegado de forma definitiva por expulsión firme del Pacto de Lealtad EAR OS. Canalización a la Centralita +34 693 693 048.'
+          : 'Perfil suspendido por incumplimiento del Pacto de Lealtad EAR OS. Canalización obligatoria a la Centralita +34 693 693 048.',
         penaltyAmountEur: DEPOSITO_STRIPE_EUR,
         requiresHumanReview: true,
       };
     }
 
+    // 2. Proveedor del CRM: `BANNED`/`BLOCKED` ⇒ bloqueo permanente.
+    const bannedVendor = vendors.find((v) => v.status === 'BANNED' || v.status === 'BLOCKED');
+    if (bannedVendor) {
+      return {
+        checked: true,
+        isBlocked: true,
+        penaltyRequired: false,
+        level: 'PERMANENT_EXPULSION',
+        reason: `VendorProfile.status=${bannedVendor.status}`,
+        message:
+          'Alta denegada: proveedor del CRM previamente bloqueado. Escalado humano obligatorio (HITL 5%).',
+        penaltyAmountEur: DEPOSITO_STRIPE_EUR,
+        requiresHumanReview: true,
+      };
+    }
+
+    // 3. Afiliado desactivado ⇒ expulsión.
     const inactiveAffiliate = affiliates.find((a) => a.isActive === false);
     if (inactiveAffiliate) {
       return {

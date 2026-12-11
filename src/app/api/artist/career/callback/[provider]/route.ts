@@ -3,6 +3,11 @@
  * GET /api/artist/career/callback/[provider]?code=...&state=...
  *
  * Orden de ejecución (SEC-1 default-deny):
+ *   0. `requireUser` + titularidad (`resolveCareerOwner`): el callback ESCRIBE
+ *      `PlatformConnection`, así que exige sesión verificada y que el
+ *      `artistProfile` del `state` sea el de la cuenta autenticada. Se lee el
+ *      `artist` embebido en el `state` sin fiarse de él: la firma HMAC del paso
+ *      2 lo autentica; aquí solo se comprueba PROPIEDAD antes de canjear nada.
  *   1. `error` del proveedor → rechazo SIN canjear código.
  *   2. `state` firmado (HMAC + TTL 10 min) → 400 si está manipulado o caducado.
  *   3. `code` ausente → 400.
@@ -24,6 +29,8 @@ import {
   type OAuthPersistHandle,
   type OAuthProviderAdapter,
 } from '@/lib/career/oauth-flow';
+import { resolveCareerOwner } from '@/lib/career/owner-guard';
+import { requireUser } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -33,6 +40,27 @@ const OAUTH_ADAPTERS = new Map<string, OAuthProviderAdapter>();
 
 function resolveAdapter(platformId: string): OAuthProviderAdapter | null {
   return OAUTH_ADAPTERS.get(platformId) ?? null;
+}
+
+/**
+ * `artist` declarado DENTRO del `state` (`<payloadBase64url>.<hmac>`). Se lee
+ * sin validar: la autenticidad la decide `processCallback` con `timingSafeEqual`.
+ * Aquí solo sirve para comprobar PROPIEDAD antes de canjear el código; un
+ * `state` manipulado falla la firma y muere con `state_bad_signature`.
+ */
+function artistIdFromState(state: string | null): string | null {
+  if (state === null) return null;
+  const segment = state.split('.')[0];
+  if (segment.length === 0) return null;
+  try {
+    const padded = segment.replace(/-/g, '+').replace(/_/g, '/');
+    const parsed: unknown = JSON.parse(Buffer.from(padded, 'base64').toString('utf8'));
+    if (typeof parsed !== 'object' || parsed === null) return null;
+    const candidate = (parsed as { a?: unknown }).a;
+    return typeof candidate === 'string' && candidate.length > 0 ? candidate : null;
+  } catch {
+    return null;
+  }
 }
 
 function prismaHandle(): OAuthPersistHandle {
@@ -55,11 +83,35 @@ export async function GET(
 ): Promise<NextResponse> {
   const { provider } = await ctx.params;
   const params = new URL(request.url).searchParams;
+  const state = params.get('state');
+
+  // GUARDIÁN DE SESIÓN (AS-2 · primer nivel): el callback canjea el `code` y
+  // persiste credenciales cifradas; sin sesión verificada no hay canje.
+  const auth = await requireUser(request);
+  if (!auth.ok) {
+    return new NextResponse(auth.response.body, {
+      status: auth.response.status,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
+
+  // SEC-1 · Caso negativo primero: el callback persiste credenciales, así que
+  // exige sesión verificada y propiedad del artista declarado en el `state`.
+  const owner = await resolveCareerOwner(request, artistIdFromState(state), undefined, {
+    uid: auth.uid,
+    email: auth.email,
+  });
+  if (!owner.ok) {
+    return new NextResponse(owner.response.body, {
+      status: owner.status,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
 
   try {
     const result = await processCallback(provider, {
       code: params.get('code'),
-      state: params.get('state'),
+      state,
       providerError: params.get('error'),
       requestUrl: request.url,
       deps: { adapters: resolveAdapter, client: prismaHandle() },

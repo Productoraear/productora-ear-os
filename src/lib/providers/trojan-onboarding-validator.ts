@@ -14,7 +14,11 @@ export const TrojanOnboardingFormSchema = z.object({
     .string()
     .min(3, 'El slug debe tener al menos 3 caracteres')
     .max(80)
-    .regex(/^[a-z0-9-]+$/, 'El slug solo puede contener letras minúsculas, números y guiones'),
+    .regex(/^[a-z0-9-]+$/, 'El slug solo puede contener letras minúsculas, números y guiones')
+    // El prefijo `blk-` está RESERVADO al estado de bloqueo. Permitirlo en un
+    // alta dejaría que un usuario se autoetiquetara como bloqueado (o que
+    // suplantara a un bloqueado real). Negativo por regex: `/^(?!blk-)/`.
+    .regex(/^(?!blk-)/, 'El prefijo `blk-` está reservado al sistema de bloqueos'),
   businessName: z.string().min(2, 'El nombre comercial es obligatorio').max(160),
   category: ProviderProfileCategoryEnum,
   cifNif: z

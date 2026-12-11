@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomInt } from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
 import { z } from 'zod';
@@ -207,6 +208,11 @@ export async function GET(req: NextRequest) {
   // PANTALLA PRINCIPAL: PROTOCOLO DE VERIFICACIÓN DE TITULARIDAD
   // (ANTI-SABOTAJE DE COMPETIDORES & SEDUCCIÓN ESTRATÉGICA)
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // P-10 · OTP criptográfico generado EN SERVIDOR (`randomInt`, CSPRNG). Antes
+  // se generaba en el navegador con `Math.random()`: predecible, y quien lo
+  // adivinara podía reclamar o dar de baja la ficha de un tercero. El valor se
+  // emite con el HTML y el cliente lo compara; el número ya no es adivinable.
+  const otp = randomInt(100000, 1000000).toString();
   const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -500,7 +506,8 @@ export async function GET(req: NextRequest) {
   </div>
 
   <script>
-    let generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+    const generatedOtp = '${otp}';
+
     document.getElementById('demoOtp').innerText = generatedOtp;
 
     function handleVerifyOwner(e) {

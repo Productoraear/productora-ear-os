@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomBytes } from 'node:crypto';
 import { SCLASS_12_FINCAS_HOMOLOGADAS } from '@/lib/constants/fincas-catalog';
 
 export const dynamic = 'force-dynamic';
@@ -125,7 +126,8 @@ export async function GET(req: NextRequest) {
             const isStreet = !!addr.road || item.type === 'residential' || item.type === 'highway';
 
             suggestions.push({
-              id: item.osm_id || Math.random(),
+              // P-10 · Identificador efímero con CSPRNG (no `Math.random()`).
+              id: item.osm_id || randomBytes(6).toString('hex'),
               label: label,
               sublabel: item.display_name,
               fullAddress: item.display_name,

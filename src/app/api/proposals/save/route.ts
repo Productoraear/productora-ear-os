@@ -6,6 +6,7 @@
  */
 
 import { NextResponse } from 'next/server';
+import { randomBytes, randomInt } from 'node:crypto';
 import crypto from 'crypto';
 import { guardarPropuesta } from '@/lib/proposals/proposal-store';
 import type { SovereignProposal } from '@/lib/proposals/proposal-types';
@@ -30,7 +31,9 @@ export async function POST(req: Request) {
 
     const token = crypto.randomBytes(12).toString('hex');
     const id = `prop-${Date.now()}`;
-    const randomSuffix = Math.floor(100 + Math.random() * 900);
+    // P-10 · Número de propuesta con CSPRNG. `Math.random()` permitía enumerar
+    // propuestas ajenas adivinando el sufijo (900 combinaciones).
+    const randomSuffix = randomInt(100, 1000);
     const numero = `EAR-2026-${randomSuffix}`;
 
     const ahora = new Date();

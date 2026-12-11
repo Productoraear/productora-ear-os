@@ -44,16 +44,38 @@ import {
   safeFileName,
   type MediaKind,
 } from '@/lib/career/storage';
-import { resolveOwnerArtistId } from '@/app/api/artist/career/metrics/route';
+import { resolveCareerOwner } from '@/lib/career/owner-guard';
+import { requireUser } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-/** Identidad canónica del Paciente Cero para el modo local (AGENTS.md §3). */
-const PATIENT_ZERO_ARTIST_ID = 'e78903';
-
 const SHA256_PATTERN = /^[0-9a-f]{64}$/i;
 const PRESIGN_EXPIRES_SEC = 900;
+
+/**
+ * Rechazo del guardián de titularidad, ya en el envelope AF-1 de esta ruta
+ * (probed / source / mode / persisted / checkedAt). El cuerpo del guardián no
+ * se reenvía tal cual: se re-sella con el tríptico de persistencia del modo.
+ */
+async function enforceOwner(
+  req: NextRequest,
+  requestedId: string | null | undefined,
+  persistence: typeof S3_PERSISTENCE | typeof LOCAL_PERSISTENCE,
+  identity: { readonly uid: string; readonly email: string },
+): Promise<{ readonly ok: true; readonly artistId: string } | { readonly ok: false; readonly response: NextResponse }> {
+  const owner = await resolveCareerOwner(req, requestedId, undefined, identity);
+  if (owner.ok) return { ok: true, artistId: owner.artistId };
+  const body = (await owner.response.json().catch(() => ({}))) as Record<string, unknown>;
+  const code = typeof body.code === 'string' ? body.code : 'OWNER_NOT_RESOLVED';
+  return {
+    ok: false,
+    response: json(
+      { ok: false, probed: false, ...persistence, checkedAt: new Date().toISOString(), error: code },
+      owner.status,
+    ),
+  };
+}
 
 /** Tríptico honesto del modo S3 (ARNÉS de elevación: modo/source/persistido). */
 const S3_PERSISTENCE = { mode: 'REAL', source: 'live', persisted: true } as const;
@@ -97,7 +119,10 @@ function json(
 }
 // ── Modo multipart: fallback SOLO desarrollo (sin S3) ───────────────────────
 
-async function handleLocalUpload(req: NextRequest): Promise<NextResponse> {
+async function handleLocalUpload(
+  req: NextRequest,
+  identity: { readonly uid: string; readonly email: string },
+): Promise<NextResponse> {
   const checkedAt = new Date().toISOString();
   if (!isLocalFallbackAllowed()) {
     return json(
@@ -136,7 +161,11 @@ async function handleLocalUpload(req: NextRequest): Promise<NextResponse> {
   }
 
   const artistRaw = String(form.get('artistId') ?? '').trim();
-  const artistId = artistRaw.length > 0 ? artistRaw : (resolveOwnerArtistId() ?? PATIENT_ZERO_ARTIST_ID);
+  // W53_T06b · el titular se resuelve por sesión verificada + propiedad del
+  // `artistProfile`. `artistId` del formulario SOLO se acepta si es el propio.
+  const owner = await enforceOwner(req, artistRaw.length > 0 ? artistRaw : null, LOCAL_PERSISTENCE, identity);
+  if (!owner.ok) return owner.response;
+  const artistId: string = owner.artistId;
   const id = randomUUID();
   const safeName = safeFileName(file.name);
   const ext = extensionOf(safeName);
@@ -171,7 +200,10 @@ async function handleLocalUpload(req: NextRequest): Promise<NextResponse> {
 }
 // ── Modo JSON: init con URL prefirmada de PUT (S3/R2) ───────────────────────
 
-async function handlePresignInit(req: NextRequest): Promise<NextResponse> {
+async function handlePresignInit(
+  req: NextRequest,
+  identity: { readonly uid: string; readonly email: string },
+): Promise<NextResponse> {
   const checkedAt = new Date().toISOString();
 
   const config = loadS3Config();
@@ -212,17 +244,12 @@ async function handlePresignInit(req: NextRequest): Promise<NextResponse> {
     );
   }
 
-  const artistId = body.artist?.trim() ?? resolveOwnerArtistId();
-  if (artistId === null || artistId === '') {
-    return json({ ok: false, probed: false, ...S3_PERSISTENCE, checkedAt, error: 'ARTIST_REQUIRED' }, 400);
-  }
-  const artist = await prisma.artistProfile.findUnique({
-    where: { id: artistId },
-    select: { id: true },
-  });
-  if (artist === null) {
-    return json({ ok: false, probed: false, ...S3_PERSISTENCE, checkedAt, error: 'ARTIST_UNKNOWN' }, 404);
-  }
+  // W53_T06b · SEC-1: el `artist` del JSON jamás se acepta tal cual. Se resuelve
+  // por sesión verificada + propiedad (`resolveCareerOwner`), que ya devuelve 403
+  // si el `artistProfile` pedido no pertenece a la cuenta autenticada.
+  const owner = await enforceOwner(req, body.artist, S3_PERSISTENCE, identity);
+  if (!owner.ok) return owner.response;
+  const artistId: string = owner.artistId;
 
   const id = randomUUID();
   const safeName = safeFileName(body.fileName);
@@ -268,9 +295,20 @@ async function handlePresignInit(req: NextRequest): Promise<NextResponse> {
 // ── POST: dispatch por Content-Type ─────────────────────────────────────────
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  // GUARDIÁN DE SESIÓN (AS-2 · primer nivel): la subida registra `MediaAsset`
+  // a nombre de un artista; sin identidad verificada no se procesa el cuerpo.
+  const auth = await requireUser(req);
+  if (!auth.ok) {
+    return new NextResponse(auth.response.body, {
+      status: auth.response.status,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
+  const identity = { uid: auth.uid, email: auth.email };
+
   const contentType = req.headers.get('content-type') ?? '';
   if (contentType.includes('multipart/form-data')) {
-    return handleLocalUpload(req);
+    return handleLocalUpload(req, identity);
   }
-  return handlePresignInit(req);
+  return handlePresignInit(req, identity);
 }

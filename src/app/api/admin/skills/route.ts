@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import { catalogForRole, dispatchSkill, SKILL_TIMEOUT_MS } from '@/lib/skills/dispatcher';
@@ -205,7 +206,9 @@ export async function POST(request: Request): Promise<Response> {
     const nowMs = Date.now();
     pruneExpired(nowMs);
     const artifacts = result.execution.artifacts.map((artifact) => {
-      const token = `${nowMs.toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+      // P-10 · Token de artefacto con CSPRNG (96 bits). Un token adivinable
+      // permitía descargar el artefacto de otra ejecución de admin.
+      const token = `${nowMs.toString(36)}-${randomBytes(12).toString('hex')}`;
       artifactStore.set(token, {
         bytes: artifact.bytes,
         filename: artifact.filename,

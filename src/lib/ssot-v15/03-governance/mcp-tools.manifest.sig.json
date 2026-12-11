@@ -1,0 +1,5 @@
+{
+  "alg": "Ed25519",
+  "publicKeySpkiBase64": "MCowBQYDK2VwAyEAegp2dnCpdE9lfQzBwbZGQek4MwXAPTH56B7PvKjGd/Y=",
+  "signature": "3QGCE5c7CaK8pEdkQgM8T6l0jXl8Gp7BRt/nS0ofMrnEWGy0cHJH4gIzohePupOLnjBon/eGLV1iMd5sgsytCQ=="
+}

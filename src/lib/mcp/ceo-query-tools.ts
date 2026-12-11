@@ -47,6 +47,7 @@ import {
   type JsonRpcSuccess,
 } from '@/lib/mcp/concierge-tools';
 import { maskPhone, type ToolEnvelope } from '@/lib/mcp/concierge-policy';
+import { verifyMcpManifest } from '@/lib/mcp/mcp-manifest';
 
 /* ──────────────────────────────────────────────────────────────────────────── */
 /* Vocabulario cerrado                                                          */
@@ -160,6 +161,24 @@ export interface CeoMcpDeps {
   readonly port: CeoReadPort;
   /** Inyectable para test determinista y ventanas reproducibles. */
   readonly now?: () => number;
+  /**
+   * Raíz del proyecto para localizar el manifiesto firmado. Inyectable para
+   * que el arnés pueda apuntar a un directorio gemelo y demostrar el caso
+   * negativo (manifiesto ausente ⇒ superficie vacía ⇒ -32601).
+   */
+  readonly manifestRoot?: string;
+}
+
+/**
+ * Superficie SANCIONADA por el manifiesto firmado (P-06). Devuelve el conjunto
+ * de tools autorizadas. Fail-closed: si el manifiesto falta, está manipulado o
+ * un `inputSchema` ya no coincide con su hash firmado, la superficie es VACÍA y
+ * el servidor responde -32601 a cualquier `tools/call`. Cero «verde por
+ * defecto» (AF-5): sin firma válida no hay herramientas.
+ */
+export function sanctionedToolSurface(deps: CeoMcpDeps): ReadonlySet<CeoToolName> {
+  const verification = verifyMcpManifest(deps.manifestRoot ?? process.cwd());
+  return new Set<CeoToolName>(verification.sanctioned);
 }
 
 /* ──────────────────────────────────────────────────────────────────────────── */
@@ -672,7 +691,12 @@ export async function handleCeoJsonRpc(
   }
 
   if (envelope.method === 'tools/list') {
-    return { jsonrpc: '2.0', id, result: listCeoTools() };
+    // P-06 · `tools/list` publica SOLO la superficie firmada. Sin firma válida
+    // la lista sale vacía: mejor un cliente sin herramientas que un cliente con
+    // herramientas que nadie sancionó.
+    const surface = sanctionedToolSurface(deps);
+    const manifest = listCeoTools().tools.filter((tool) => surface.has(tool.name));
+    return { jsonrpc: '2.0', id, result: { tools: manifest } };
   }
 
   if (envelope.method !== 'tools/call') {
@@ -702,6 +726,23 @@ export async function handleCeoJsonRpc(
 
   if (!isCeoToolName(name)) {
     return { jsonrpc: '2.0', id, error: { code: JSON_RPC_ERRORS.METHOD_NOT_FOUND, message: `Herramienta desconocida: ${name}` } };
+  }
+
+  // P-06 · La herramienta debe estar en el manifiesto FIRMADO (Ed25519) y su
+  // `inputSchema` debe coincidir con el hash sancionado. Un manifiesto ilegible,
+  // manipulado o desincronizado deja la superficie vacía ⇒ -32601, no un 500 ni
+  // una ejecución a ciegas.
+  const surface = sanctionedToolSurface(deps);
+  if (!surface.has(name)) {
+    return {
+      jsonrpc: '2.0',
+      id,
+      error: {
+        code: JSON_RPC_ERRORS.METHOD_NOT_FOUND,
+        message: `Herramienta no sancionada por el manifiesto firmado: ${name}.`,
+        data: { tool: name, reason: 'MCP_MANIFEST_REJECTED' },
+      },
+    };
   }
 
   try {

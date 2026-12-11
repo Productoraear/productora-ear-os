@@ -1,0 +1,27 @@
+{
+  "body": {
+    "version": 1,
+    "alg": "Ed25519",
+    "issuedAt": "2026-12-11T09:34:51.734Z",
+    "issuer": "EAR-OS-ARCHITECT",
+    "serverName": "ear-os-ceo-mcp",
+    "mutationsBlocked": 8,
+    "tools": [
+      {
+        "name": "mcp_consultar_bloqueos_agenda",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "451b1c683667be7481de5ff496ec1c3b8ce06a5b8d2e43cf3aa4d8dbf183afdd"
+      },
+      {
+        "name": "mcp_consultar_ventas_ledger",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "451b1c683667be7481de5ff496ec1c3b8ce06a5b8d2e43cf3aa4d8dbf183afdd"
+      },
+      {
+        "name": "mcp_sonda_centralita",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "9fcbadbb9543ca8f39e176aa77f8f2ed3e82aef3122901bfef2d64fea01bff86"
+      }
+    ]
+  }
+}
