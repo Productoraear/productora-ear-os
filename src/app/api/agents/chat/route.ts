@@ -75,6 +75,7 @@ import {
   syncExternalIcalToEntity,
 } from '@/lib/calendar/entity-calendar-store';
 import {
+  ASSISTANT_QUOTE_HREF,
   readClientClaimedTier,
   type AssistantCapabilityContract,
 } from '@/lib/assistant/capability-policy';
@@ -770,6 +771,18 @@ export async function POST(req: Request): Promise<NextResponse> {
     });
     const capability: AssistantCapabilityContract = resolvedCapabilities.contract;
 
+    // ── MODO INFORMATIVO (`CHATBOT_INFO`): CANDADOS DUROS ────────────────────
+    // El interruptor ya devuelve `canTriggerProactiveAutomation=false` y
+    // `canRememberSession=false`, pero el candado se declara aquí de forma
+    // explícita y unilateral: ni el cuerpo, ni la página activa, ni un motor
+    // posterior pueden reabrir el envío a automatizaciones (n8n) ni la memoria
+    // operativa de sesión mientras el modo sea informativo (SEC-1, AF-5).
+    // Las dos constantes son las ÚNICAS puertas que consultan el despacho a
+    // n8n y el almacén de sesión en este turno.
+    const infoMode: boolean = capability.mode === 'CHATBOT_INFO';
+    const allowSessionMemory: boolean = !infoMode && capability.canRememberSession;
+    const allowN8nAutomation: boolean = !infoMode && capability.canTriggerProactiveAutomation;
+
     if (readClientClaimedTier(body) !== null && resolvedCapabilities.resolution.source === 'not_found') {
       return NextResponse.json(
         {
@@ -829,7 +842,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     // MEMORIA DE SESIÓN: EXCLUSIVA DEL MODO OPERATIVO. Sin plan de pago no se
     // abre ni se actualiza la ficha del lead: el turno se responde con el
     // historial que envía el propio navegador y nada se persiste.
-    const sessionBefore = capability.canRememberSession ? getOrCreateLeadSession(leadSessionKey) : null;
+    const sessionBefore = allowSessionMemory ? getOrCreateLeadSession(leadSessionKey) : null;
     const extracted = sessionBefore === null ? null : extractParamsFromText(message, sessionBefore);
     const leadSession =
       extracted === null
@@ -1550,6 +1563,23 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     const safeReply: string = sanitizeAiOutput(aiReply);
 
+    // 📞 MODO INFORMATIVO (directiva del CEO, 2026-12-12): la respuesta se
+    // limita a los datos ya verificados en ficha y se remata con la derivación
+    // canónica —presupuesto y centralita—. El deduplicado evita repetir el
+    // bloque cuando el texto determinista ya trae la misma ruta o el teléfono.
+    const phoneDigits: string = CENTRALITA_EAR_OS.replace(/\D/g, '');
+    const infoHasQuoteHref: boolean = safeReply.includes(ASSISTANT_QUOTE_HREF);
+    const infoHasPhone: boolean =
+      safeReply.includes(CENTRALITA_EAR_OS) || safeReply.includes(phoneDigits);
+    const infoHandoffBlock: string = infoMode
+      ? `\n\n${capability.cta.message}${
+          infoHasQuoteHref && infoHasPhone
+            ? `\n\n[💬 Hablar con la Conserjería EAR OS (${CENTRALITA_EAR_OS}) ➔](https://wa.me/${phoneDigits})`
+            : ''
+        }`
+      : '';
+    const replyText: string = `${safeReply}${infoHandoffBlock}`;
+
     // Escalado humano fail-closed conectado al deslizador 5%-90% + registro n8n.
     const { config: automationCfg } = await getConsolidatedAutomationConfig();
     const amountInPlay: number | null =
@@ -1607,13 +1637,15 @@ export async function POST(req: Request): Promise<NextResponse> {
         reason: handoff.reason,
         brief: handoff.handoffBrief,
       };
-      void dispatchToN8n('call-center-intake', escalationPayload).catch(() => {});
-      void dispatchToN8n('autonomous-escalation', escalationPayload).catch(() => {});
+      if (allowN8nAutomation) {
+        void dispatchToN8n('call-center-intake', escalationPayload).catch(() => {});
+        void dispatchToN8n('autonomous-escalation', escalationPayload).catch(() => {});
+      }
     }
 
     return NextResponse.json({
       success: true,
-      reply: safeReply,
+      reply: replyText,
       source: replySource,
       fallbackReason,
       sessionId: sessionIdForReply,

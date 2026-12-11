@@ -32,6 +32,10 @@
  *   C21 · RUTA_400_ESCALADA    · /api/concierge/chat: 400 con errorCode.
  *   C22 · RUTA_400_FICHA       · ficha inexistente declarada => 400 publico.
  *   C23 · RUTA_MODO_INFO       · turno normal de ficha sin reclamar = 200 info.
+ *   C24..C30 · PRECEDENCIA ESTRICTA DEL CEO y punto de enlace protegido.
+ *   C31 · RUTA_AGENTES_SIN_N8N   · /api/agents/chat informativo: 0 envíos a n8n.
+ *   C32 · RUTA_AGENTES_SIN_SESION· /api/agents/chat informativo: 0 escrituras de sesión.
+ *   C33 · RUTA_AGENTES_DERIVACION · el modo informativo deriva a /presupuesto y a la centralita.
  *
  * Uso:
  *   node ./node_modules/tsx/dist/cli.mjs scripts/verify_assistant_capability_switch.ts
@@ -43,6 +47,9 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { registerHooks, type Module } from 'node:module';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '../src/lib/constants/ear-os-ssot';
 import {
@@ -595,6 +602,174 @@ async function main(): Promise<number> {
         pickerSource.includes('/api/admin/agents/capability-override') &&
         wired.every((ok: boolean) => ok),
       `guardian=${String(routeSource.includes('requireAdmin'))} rutas_conectadas=${String(wired.filter((ok: boolean) => ok).length)}/${String(endpoints.length)}`,
+    );
+  }
+
+  /* ── /api/agents/chat · MODO INFORMATIVO SIN n8n NI MEMORIA DE SESIÓN ─────
+     Directiva del CEO (2026-12-12). La ruta `src/app/api/agents/chat/route.ts`
+     atiende al asistente único de la web: en modo `CHATBOT_INFO` no puede
+     disparar automatizaciones de n8n ni abrir ni actualizar la memoria
+     operativa de sesión.
+
+     Se prueba sobre la RUTA REAL, no sobre una copia de su lógica: se
+     intercepta el CARGADOR de módulos (`module.registerHooks`) para sustituir
+     el puente n8n (nunca se toca la red) y envolver las dos funciones de
+     memoria (cada llamada se cuenta y delega en el original). El nivel real lo
+     resuelve el propio servidor contra el catálogo en disco, sin forzar nada. */
+
+  /** Llamadas de escritura al almacén de sesión (alta y actualización). */
+  const sessionWrites: string[] = [];
+  /** Envíos registrados al puente n8n (jamás ejecutados). */
+  const n8nDispatches: string[] = [];
+  /** Módulos interceptados que el turno real ha consumido (sonda antifachada). */
+  const intercepted: string[] = [];
+
+  const filePathOf = (url: string): string => {
+    const href: string = url.startsWith('file:') ? url : pathToFileURL(url).href;
+    const raw: string = decodeURIComponent(new URL(href).pathname);
+    return path.normalize(raw.replace(/^\/([A-Za-z]:)/, '$1'));
+  };
+  const stripped = (url: string, suffix: string): string => url.slice(0, -suffix.length);
+
+  registerHooks({
+    resolve(specifier, context, nextResolve): Module.ResolveResult {
+      const resolved: Module.ResolveResult = nextResolve(specifier, context);
+      if (!resolved.url.startsWith('file:')) return resolved;
+      const base: string = path.basename(filePathOf(resolved.url));
+      if (base === 'lead-session-memory.ts') {
+        intercepted.push(base);
+        return { ...resolved, url: `${resolved.url}?arnes-sesion`, shortCircuit: true };
+      }
+      if (base === 'n8n-dispatcher.ts') {
+        intercepted.push(base);
+        return { ...resolved, url: `${resolved.url}?arnes-n8n`, shortCircuit: true };
+      }
+      return resolved;
+    },
+    load(url, context, nextLoad): Module.LoadResult {
+      if (url.endsWith('?arnes-n8n')) {
+        const realUrl: string = stripped(url, '?arnes-n8n');
+        return {
+          format: 'module',
+          shortCircuit: true,
+          source:
+            `import * as mArnesN8n from ${JSON.stringify(realUrl)};\n` +
+            `export * from ${JSON.stringify(realUrl)};\n` +
+            `export const dispatchToN8n = (workflow, payload) => { ` +
+            `globalThis.__arnesN8n(String(workflow)); void payload; ` +
+            `return Promise.reject(new Error('n8n interceptado por el arnes')); };\n` +
+            `export const fireAndForgetN8n = (workflow, payload) => { ` +
+            `globalThis.__arnesN8n(String(workflow)); void payload; };\n` +
+            `export const getDeadLetterQueue = (...a) => mArnesN8n.getDeadLetterQueue(...a);\n` +
+            `export const flushDeadLetterQueue = (...a) => mArnesN8n.flushDeadLetterQueue(...a);\n` +
+            `export const buildN8nWebhookUrl = (...a) => mArnesN8n.buildN8nWebhookUrl(...a);\n` +
+            `export const pingN8nInstance = (...a) => mArnesN8n.pingN8nInstance(...a);\n` +
+            `export default { dispatchToN8n, fireAndForgetN8n, buildN8nWebhookUrl, pingN8nInstance };\n`,
+        };
+      }
+      if (url.endsWith('?arnes-sesion')) {
+        const realUrl: string = stripped(url, '?arnes-sesion');
+        return {
+          format: 'module',
+          shortCircuit: true,
+          source:
+            `import * as mArnesSesion from ${JSON.stringify(realUrl)};\n` +
+            `export * from ${JSON.stringify(realUrl)};\n` +
+            `export const getOrCreateLeadSession = (...a) => { ` +
+            `globalThis.__arnesSesion('getOrCreateLeadSession'); return mArnesSesion.getOrCreateLeadSession(...a); };\n` +
+            `export const updateLeadSession = (...a) => { ` +
+            `globalThis.__arnesSesion('updateLeadSession'); return mArnesSesion.updateLeadSession(...a); };\n` +
+            `export const extractParamsFromText = (...a) => mArnesSesion.extractParamsFromText(...a);\n` +
+            `export const shouldSkipGreeting = (...a) => mArnesSesion.shouldSkipGreeting(...a);\n` +
+            `export const generateSessionHandoffToken = (...a) => mArnesSesion.generateSessionHandoffToken(...a);\n` +
+            `export const restoreSessionFromHandoffToken = (...a) => mArnesSesion.restoreSessionFromHandoffToken(...a);\n`,
+        };
+      }
+      return nextLoad(url, context);
+    },
+  });
+
+  Object.assign(globalThis as unknown as Record<string, unknown>, {
+    __arnesSesion: (name: string): number => sessionWrites.push(name),
+    __arnesN8n: (workflow: string): number => n8nDispatches.push(workflow),
+  });
+
+  /* C31 / C32 / C33 · turno real de `/api/agents/chat` en modo informativo */
+  {
+    let status: number = 0;
+    let infoReply: string = '';
+    let infoMode: string | undefined;
+    let infoTurns: number = -1;
+    let failure: string | null = null;
+
+    const previousDeepSeek: string | undefined = process.env.DEEPSEEK_API_KEY;
+    try {
+      // Sin LLM: el turno se resuelve de forma determinista y jamás se toca la red.
+      delete process.env.DEEPSEEK_API_KEY;
+
+      const routeModule = (await import('../src/app/api/agents/chat/route')) as {
+        POST: (req: Request) => Promise<Response>;
+      };
+
+      const response: Response = await routeModule.POST(
+        new Request('http://localhost/api/agents/chat', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-forwarded-for': '10.0.0.31' },
+          body: JSON.stringify({
+            message: 'Quiero hablar ahora con una persona para cerrar la reserva de mi boda',
+            agent: 'omni-supervisor-daemon',
+          }),
+        }),
+      );
+      status = response.status;
+      const payload = (await response.json()) as {
+        capabilityMode?: string;
+        reply?: string;
+        leadSessionSummary?: { turnsCount?: number };
+      };
+      infoReply = payload.reply ?? '';
+      infoMode = payload.capabilityMode;
+      infoTurns = payload.leadSessionSummary?.turnsCount ?? -1;
+    } catch (routeError: unknown) {
+      failure = routeError instanceof Error ? routeError.message : String(routeError);
+    } finally {
+      if (previousDeepSeek !== undefined) process.env.DEEPSEEK_API_KEY = previousDeepSeek;
+    }
+
+    const detailOf = (extra: string): string =>
+      failure !== null
+        ? `excepcion=${failure}`
+        : `status=${String(status)} modo=${String(infoMode)} ${extra}`;
+
+    /* C31 · el modo informativo NO dispara automatizaciones de n8n */
+    check(
+      'C31_RUTA_AGENTES_SIN_N8N',
+      failure === null && status === 200 && infoMode === 'CHATBOT_INFO' && n8nDispatches.length === 0,
+      detailOf(
+        `envios_n8n=${String(n8nDispatches.length)} puente_interceptado=${String(
+          intercepted.includes('n8n-dispatcher.ts'),
+        )}`,
+      ),
+    );
+
+    /* C32 · el modo informativo NO abre ni actualiza la memoria de sesión */
+    check(
+      'C32_RUTA_AGENTES_SIN_SESION',
+      failure === null && sessionWrites.length === 0 && infoTurns === 0,
+      detailOf(
+        `escrituras_sesion=${String(sessionWrites.length)} turnos=${String(infoTurns)} `
+          + `memoria_interceptada=${String(intercepted.includes('lead-session-memory.ts'))}`,
+      ),
+    );
+
+    /* C33 · el modo informativo deriva a /presupuesto y a la centralita */
+    check(
+      'C33_RUTA_AGENTES_DERIVACION',
+      failure === null && infoReply.includes('/presupuesto') && infoReply.includes(CENTRALITA_EAR_OS),
+      detailOf(
+        `presupuesto=${String(infoReply.includes('/presupuesto'))} `
+          + `centralita=${String(infoReply.includes(CENTRALITA_EAR_OS))}`,
+      ),
     );
   }
 

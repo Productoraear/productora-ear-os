@@ -8,7 +8,12 @@
  * Regla Innegociable del CEO: Cero precios de terceros sin validación expresa.
  */
 
-import { buscarEnBancoPrecios, BANCO_PRECIOS_EAR } from './ear-pricing-bank';
+import {
+  buscarEnBancoPrecios,
+  BANCO_PRECIOS_EAR,
+  ETIQUETA_COTIZACION_PERSONALIZADA,
+  REVISION_TARIFAS_PERSONALIZADAS,
+} from './ear-pricing-bank';
 import type { EventPhase, ProposalClientData, ProposalLineItem } from './proposal-types';
 
 export interface ExtractedVoiceProposal {
@@ -114,22 +119,32 @@ export async function procesarDictadoVisita(
 
     if (partida) {
       if (!lineas.some(l => l.codigo === partida.codigo)) {
-        const medicion = partida.unidad === 'pax' ? paxEstimado : 1;
-        const totalCéntimos = partida.precioCéntimos * medicion;
+        // COTIZACIÓN PERSONALIZADA provisional (CEO 2026-12-12): el escaparate
+        // no publica el importe cerrado. La línea sale «amarilla» (por
+        // presupuestar) conservando su referencia interna, de modo que la
+        // propuesta deriva al presupuesto sin romper el expediente.
+        const esPersonalizada = partida.cotizacionPersonalizada === true;
+        const medicion = esPersonalizada ? 1 : partida.unidad === 'pax' ? paxEstimado : 1;
+        const totalCéntimos = esPersonalizada ? 0 : partida.precioCéntimos * medicion;
 
         lineas.push({
           id: `linea-${idCounter++}`,
           codigo: partida.codigo,
           fase: partida.fase,
           capitulo: partida.capitulo,
-          descripcion: partida.nombre,
+          descripcion: esPersonalizada
+            ? `${partida.nombre} · ${ETIQUETA_COTIZACION_PERSONALIZADA}`
+            : partida.nombre,
           unidad: partida.unidad,
           medicion,
-          precioUnitarioCéntimos: partida.precioCéntimos,
+          precioUnitarioCéntimos: esPersonalizada ? 0 : partida.precioCéntimos,
           totalCéntimos,
           esOpcional,
-          seleccionada: !esOpcional,
-          esAmarilla: false,
+          seleccionada: !esOpcional && !esPersonalizada,
+          esAmarilla: esPersonalizada,
+          motivoIa: esPersonalizada
+            ? `${ETIQUETA_COTIZACION_PERSONALIZADA} provisional (referencia interna ${partida.codigo}): importe cerrado en revisión hasta ${REVISION_TARIFAS_PERSONALIZADAS}. Se deriva al presupuesto personalizado.`
+            : undefined,
           proveedorVerificado: true,
           proveedorNombre: partida.proveedorNombre,
           proveedorGremio: partida.proveedorGremio,
@@ -163,67 +178,44 @@ export async function procesarDictadoVisita(
     const barraLibre = BANCO_PRECIOS_EAR.find(p => p.codigo === 'SND-DIS-01')!;
     const horaExtra = BANCO_PRECIOS_EAR.find(p => p.codigo === 'SND-HRX-01')!;
 
+    /**
+     * Línea base normalizada: si la partida está en COTIZACIÓN PERSONALIZADA
+     * provisional (CEO 2026-12-12), el escaparate publica el rótulo y cero
+     * importe conservando la referencia interna; si no, el importe cerrado.
+     */
+    const lineaBase = (
+      partida: typeof solista,
+      id: string,
+      esOpcional: boolean,
+    ): ProposalLineItem => {
+      const esPersonalizada = partida.cotizacionPersonalizada === true;
+      return {
+        id,
+        codigo: partida.codigo,
+        fase: partida.fase,
+        capitulo: partida.capitulo,
+        descripcion: esPersonalizada
+          ? `${partida.nombre} · ${ETIQUETA_COTIZACION_PERSONALIZADA}`
+          : partida.nombre,
+        unidad: partida.unidad,
+        medicion: 1,
+        precioUnitarioCéntimos: esPersonalizada ? 0 : partida.precioCéntimos,
+        totalCéntimos: esPersonalizada ? 0 : partida.precioCéntimos,
+        esOpcional,
+        seleccionada: !esOpcional && !esPersonalizada,
+        esAmarilla: esPersonalizada,
+        motivoIa: esPersonalizada
+          ? `${ETIQUETA_COTIZACION_PERSONALIZADA} provisional (referencia interna ${partida.codigo}): importe cerrado en revisión hasta ${REVISION_TARIFAS_PERSONALIZADAS}. Se deriva al presupuesto personalizado.`
+          : undefined,
+        proveedorVerificado: true,
+      };
+    };
+
     lineas.push(
-      {
-        id: 'linea-1',
-        codigo: sonidoCeremonia.codigo,
-        fase: sonidoCeremonia.fase,
-        capitulo: sonidoCeremonia.capitulo,
-        descripcion: sonidoCeremonia.nombre,
-        unidad: sonidoCeremonia.unidad,
-        medicion: 1,
-        precioUnitarioCéntimos: sonidoCeremonia.precioCéntimos,
-        totalCéntimos: sonidoCeremonia.precioCéntimos,
-        esOpcional: false,
-        seleccionada: true,
-        esAmarilla: false,
-        proveedorVerificado: true,
-      },
-      {
-        id: 'linea-2',
-        codigo: solista.codigo,
-        fase: solista.fase,
-        capitulo: solista.capitulo,
-        descripcion: solista.nombre,
-        unidad: solista.unidad,
-        medicion: 1,
-        precioUnitarioCéntimos: solista.precioCéntimos,
-        totalCéntimos: solista.precioCéntimos,
-        esOpcional: false,
-        seleccionada: true,
-        esAmarilla: false,
-        proveedorVerificado: true,
-      },
-      {
-        id: 'linea-3',
-        codigo: barraLibre.codigo,
-        fase: barraLibre.fase,
-        capitulo: barraLibre.capitulo,
-        descripcion: barraLibre.nombre,
-        unidad: barraLibre.unidad,
-        medicion: 1,
-        precioUnitarioCéntimos: barraLibre.precioCéntimos,
-        totalCéntimos: barraLibre.precioCéntimos,
-        esOpcional: false,
-        seleccionada: true,
-        esAmarilla: false,
-        proveedorVerificado: true,
-      },
-      {
-        id: 'linea-4',
-        codigo: horaExtra.codigo,
-        fase: horaExtra.fase,
-        capitulo: horaExtra.capitulo,
-        descripcion: horaExtra.nombre,
-        unidad: horaExtra.unidad,
-        medicion: 1,
-        precioUnitarioCéntimos: horaExtra.precioCéntimos,
-        totalCéntimos: horaExtra.precioCéntimos,
-        esOpcional: true,
-        seleccionada: false,
-        esAmarilla: false,
-        proveedorVerificado: true,
-      }
+      lineaBase(sonidoCeremonia, 'linea-1', false),
+      lineaBase(solista, 'linea-2', false),
+      lineaBase(barraLibre, 'linea-3', false),
+      lineaBase(horaExtra, 'linea-4', true),
     );
   }
 

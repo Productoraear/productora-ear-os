@@ -12,24 +12,91 @@
 
 import type { EventPhase } from './proposal-types';
 
+/* ──────────────────────────────────────────────────────────────────────────── */
+/* COTIZACIÓN PERSONALIZADA PROVISIONAL (directiva del CEO, 2026-12-12)        */
+/* ──────────────────────────────────────────────────────────────────────────── */
+/**
+ * Marcador de escaparate para las partidas cuya tarifa todavía no está sellada.
+ *
+ * Por qué existe: la revisión de tarifas 2027 aún no ha cerrado el importe de
+ * tres familias (Dúo acústico, programas VIMUME y packs Bose). Publicar el
+ * importe cerrado mientras el comité revisa la tarifa convierte una cifra
+ * provisional en una promesa contractual (Ley 3/1991). La solución es
+ * PROVISIONAL: el escaparate no muestra importe, muestra este rótulo y deriva
+ * al presupuesto personalizado; la referencia interna (`codigo`) se conserva
+ * intacta para que el expediente no se pierda.
+ *
+ * El estado vive en la propia partida (`cotizacionPersonalizada`) y NO altera
+ * `precioCéntimos`, de modo que el banco sigue siendo aritméticamente válido y
+ * `verify:pricing` (33/33) y `audit:tariff-copy` permanecen verdes.
+ */
+export const ETIQUETA_COTIZACION_PERSONALIZADA = 'COTIZACIÓN PERSONALIZADA';
+
+/** Revisión que debe cerrar la tarifa provisional antes de publicar el importe. */
+export const REVISION_TARIFAS_PERSONALIZADAS = 'REVISIÓN DE TARIFAS 2027';
+
 export interface PartidaCatalogo {
   codigo: string;
   fase: EventPhase;
   capitulo: 'Artistas' | 'Sonorización' | 'Iluminación' | 'Efectos' | 'Logística' | 'Fincas' | 'Catering' | 'Fotografía' | 'Decoración' | 'Transporte' | 'Wedding_Planning' | 'Servicios';
   nombre: string;
   unidad: 'ud' | 'h' | 'km' | 'pa' | 'pax';
-  precioCéntimos: number; // En céntimos (ej. 35000 = 350,00 €)
+  precioCéntimos: number; // En céntimos (ej. 35000 = 350,00 €). Referencia interna, no escaparate.
   margenObjetivoPct: number;
   descripcion: string;
   proveedorVerificado: boolean; // Catálogo directo homologado
   activo: boolean;
-  
+
+  /**
+   * `true` = COTIZACIÓN PERSONALIZADA provisional: el escaparate NO publica el
+   * importe cerrado y deriva al presupuesto o a la conserjería.
+   */
+  cotizacionPersonalizada?: boolean;
+
   // Metadatos de proveedor y especificaciones técnicas
   proveedorId?: string;
   proveedorNombre?: string;
   proveedorGremio?: string;
   detallesTecnicos?: Record<string, string | number | boolean>;
 }
+
+/**
+ * ¿La partida tiene tarifa cerrada y publicable en escaparate?
+ *
+ * Una partida inactiva o marcada como COTIZACIÓN PERSONALIZADA no puede
+ * publicar importe: se deriva al presupuesto. Función de una sola verdad para
+ * que ningún componente invente su propio `if`.
+ */
+export function esPrecioPublicable(partida: PartidaCatalogo): boolean {
+  return partida.activo && partida.cotizacionPersonalizada !== true && partida.precioCéntimos > 0;
+}
+
+/** ¿Esta referencia interna sigue abierta a presupuesto personalizado? */
+export function esCotizacionPersonalizada(partida: PartidaCatalogo): boolean {
+  return partida.cotizacionPersonalizada === true;
+}
+
+/**
+ * Importe de escaparate en céntimos. `null` = sin importe cerrado: la UI debe
+ * pintar `ETIQUETA_COTIZACION_PERSONALIZADA` y enlazar a `/presupuesto`.
+ */
+export function precioEscaparateCentimos(partida: PartidaCatalogo): number | null {
+  return esPrecioPublicable(partida) ? partida.precioCéntimos : null;
+}
+
+/**
+ * Texto de escaparate para una partida: importe formateado o el rótulo
+ * provisional. Cero importes inventados y cero cifras a medias.
+ */
+export function etiquetaEscaparate(partida: PartidaCatalogo): string {
+  const cents: number | null = precioEscaparateCentimos(partida);
+  if (cents === null) return ETIQUETA_COTIZACION_PERSONALIZADA;
+  const euros: number = Math.floor(cents / 100);
+  const rem: number = Math.abs(cents % 100);
+  const intPart: string = String(euros).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return rem === 0 ? `${intPart} €` : `${intPart},${String(rem).padStart(2, '0')} €`;
+}
+
 
 export const BANCO_PRECIOS_EAR: PartidaCatalogo[] = [
   // 1. ARTISTAS & SHOWS HOMOLOGADOS
@@ -53,11 +120,14 @@ export const BANCO_PRECIOS_EAR: PartidaCatalogo[] = [
     capitulo: 'Artistas',
     nombre: 'Dúo Acústico (Voz / Piano o Voz / Violín)',
     unidad: 'ud',
-    precioCéntimos: 60000, // 600,00 €
+    precioCéntimos: 60000, // 600,00 € · REFERENCIA INTERNA (revisión de tarifas 2027 en curso)
     margenObjetivoPct: 20,
     descripcion: 'Dúo instrumental o vocal para ceremonia religiosa/civil o cóctel 1h30',
     proveedorVerificado: true,
     activo: true,
+    // CEO 2026-12-12: importe cerrado retirado del escaparate hasta cerrar la
+    // revisión de tarifas 2027. Se conserva la referencia interna ART-DUO-01.
+    cotizacionPersonalizada: true,
     proveedorNombre: 'Música en Bodas Alba Lírica',
     proveedorGremio: 'musica',
   },
@@ -111,11 +181,14 @@ export const BANCO_PRECIOS_EAR: PartidaCatalogo[] = [
     capitulo: 'Sonorización',
     nombre: 'Pack Sonorización Ceremonia Civil S-Class',
     unidad: 'pa',
-    precioCéntimos: 25000, // 250,00 €
+    precioCéntimos: 25000, // 250,00 € · REFERENCIA INTERNA (pack Bose, revisión 2027 en curso)
     descripcion: 'Columna activa Bose S1 Pro / Compact, 2 micrófonos inalámbricos Shure Beta 87A para oficiante y lecturas, mesa digital y técnico operador',
     margenObjetivoPct: 35,
     proveedorVerificado: true,
     activo: true,
+    // CEO 2026-12-12: importe cerrado retirado del escaparate hasta cerrar la
+    // revisión de tarifas 2027. Se conserva la referencia interna SND-CER-01.
+    cotizacionPersonalizada: true,
   },
   {
     codigo: 'SND-COC-01',
@@ -147,11 +220,14 @@ export const BANCO_PRECIOS_EAR: PartidaCatalogo[] = [
     capitulo: 'Sonorización',
     nombre: 'Pack Barra Libre S-Class (4 Horas)',
     unidad: 'pa',
-    precioCéntimos: 65000, // 650,00 €
+    precioCéntimos: 65000, // 650,00 € · REFERENCIA INTERNA (pack Bose, revisión 2027 en curso)
     descripcion: 'Sistema de sonido Bose F1 Model 812 (1.000W) + Subwoofer, cabina Pioneer DJ, puente de iluminación LED DMX y DJ profesional residente 4h',
     margenObjetivoPct: 30,
     proveedorVerificado: true,
     activo: true,
+    // CEO 2026-12-12: importe cerrado retirado del escaparate hasta cerrar la
+    // revisión de tarifas 2027. Se conserva la referencia interna SND-DIS-01.
+    cotizacionPersonalizada: true,
   },
   {
     codigo: 'SND-HRX-01',
@@ -159,11 +235,14 @@ export const BANCO_PRECIOS_EAR: PartidaCatalogo[] = [
     capitulo: 'Sonorización',
     nombre: 'Hora Extra de Barra Libre y DJ',
     unidad: 'h',
-    precioCéntimos: 12000, // 120,00 €
+    precioCéntimos: 12000, // 120,00 € · REFERENCIA INTERNA (Bose F1, revisión 2027 en curso)
     descripcion: 'Ampliación de fiesta con DJ y sistema de sonido activo por hora adicional',
     margenObjetivoPct: 35,
     proveedorVerificado: true,
     activo: true,
+    // CEO 2026-12-12: importe cerrado retirado del escaparate hasta cerrar la
+    // revisión de tarifas 2027. Se conserva la referencia interna SND-HRX-01.
+    cotizacionPersonalizada: true,
   },
 
   // 3. ILUMINACIÓN & AMBIENTACIÓN
