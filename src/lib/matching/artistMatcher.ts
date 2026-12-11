@@ -10,6 +10,7 @@ import {
     type ArtistCalibration,
     type ArtistMatchResult
 } from './artistCalibratorTypes';
+import { DEPOSITO_STRIPE_EUR, LIMITE_SPL_DB } from '@/lib/constants/ear-os-ssot';
 import type {
     CalibrationDimension,
     CoupleCalibration,
@@ -180,12 +181,12 @@ export function calculateArtistMatch(input: ArtistMatchInput): ArtistMatchResult
 
     // Price-Lock 100 € Stripe (artista 75, pareja 28)
     if (bool(75) && !bool(28)) {
-        penalize(100, 'El artista exige Price-Lock 100 € Stripe y la pareja no lo acepta', true);
+        penalize(100, `El artista exige Price-Lock ${DEPOSITO_STRIPE_EUR} € Stripe y la pareja no lo acepta`, true);
     }
 
     // Cumplimiento acústico <75 dBA (artista 85, pareja 35)
     if (bool(85) && !bool(35)) {
-        penalize(100, 'El artista exige cumplimiento acústico <75 dBA y la pareja no lo acepta', true);
+        penalize(100, `El artista exige cumplimiento acústico <${LIMITE_SPL_DB} dBA y la pareja no lo acepta`, true);
     }
 
     artistScore = clampScore(artistScore);

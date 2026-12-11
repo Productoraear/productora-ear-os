@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { generateArtistSEOMeta, generateEventSchema } from '@/lib/artists/seo';
@@ -130,7 +130,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
               href="/reservar/solista"
               className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#ecb613] text-black text-sm font-black uppercase tracking-widest transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:scale-[1.03] hover:shadow-[0_12px_40px_-10px_rgba(236,182,19,0.7)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
             >
-              Bloquear Fecha (Stripe 100 €)
+              Bloquear Fecha (Stripe {DEPOSITO_STRIPE_EUR} €)
               <ArrowRight
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-x-1"

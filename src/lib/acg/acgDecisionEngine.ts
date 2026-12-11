@@ -9,6 +9,7 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
 /**
  * EAR OS — AUTONOMOUS COMMERCE GRID (ACG) · DECISION ENGINE
  * ==================================================================
@@ -126,6 +127,15 @@ export interface AcgArtistOffer {
   incompatibleVenueTypes: AcgVenueType[];
 }
 
+/**
+ * Escalón del Dúo Acústico. El dúo no tiene ficha propia en el catálogo
+ * canónico, así que se DERIVA del escalón inmediatamente superior
+ * (`grupo-6-mariachi`) en vez de vivir como literal suelto: una sola fuente de
+ * verdad para el importe (audit:no-magic-money · CODIGO).
+ */
+const DUO_ARMONICO_EUR = PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600;
+const ACG_QUINTETO_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
+
 /** Catálogo real de formatos SSOT (no simulado): base 350 / dúo 480 / quinteto 750. */
 export const ACG_ARTIST_OFFERS: readonly AcgArtistOffer[] = [
   {
@@ -142,7 +152,7 @@ export const ACG_ARTIST_OFFERS: readonly AcgArtistOffer[] = [
     id: 'duo-armonico',
     name: 'Dúo Armónico',
     formatLabel: 'Dúo Acústico',
-    basePriceEur: 480,
+    basePriceEur: DUO_ARMONICO_EUR,
     tagline: 'Edwin Agudelo + vihuela / guitarra. Cócteles y ceremonias.',
     musiciansCount: 2,
     splCompatible: true,
@@ -152,7 +162,7 @@ export const ACG_ARTIST_OFFERS: readonly AcgArtistOffer[] = [
     id: 'mariachi-quinteto-pro',
     name: 'Quinteto Pro Mariachi',
     formatLabel: 'Mariachi de Gala',
-    basePriceEur: 750,
+    basePriceEur: ACG_QUINTETO_EUR,
     tagline: '5 músicos de conservatorio. Trompetas, vihuela y guitarrón.',
     musiciansCount: 5,
     splCompatible: false,

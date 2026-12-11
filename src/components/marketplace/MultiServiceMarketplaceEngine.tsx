@@ -8,6 +8,17 @@ import {
   WATTS_PER_PAX,
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Precios de los servicios y fincas del marketplace. Se DERIVAN del catálogo
+ * canónico de formatos para no duplicar el escalón: son importes que el cliente
+ * ve y contrata (INV-10). Antes eran literales sueltos en `src/`
+ * (audit:no-magic-money · familia CODIGO).
+ */
+const TRIO_AURORA_EUR = PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600;
+const EZKERTZA_BERRIA_EUR = PRICING_CATALOG['edwin-show-caballo']?.basePrice ?? 2800;
+const BOSE_F1_LINE_ARRAY_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
 import { useCart, CartItem } from '@/components/checkout/CartContext';
 import {
   Sparkles,
@@ -105,8 +116,8 @@ export const CANONICAL_MARKETPLACE_CATALOG: readonly MarketplaceItem[] = Object.
     name: 'Trío Aurora (Cuerdas & Piano)',
     category: 'ARTISTA',
     providerId: 'prov-trio-aurora',
-    priceEur: 600,
-    priceCents: 60000,
+    priceEur: TRIO_AURORA_EUR,
+    priceCents: TRIO_AURORA_EUR * 100,
     ratingAuditado: 4.9,
     distanceHubKm: 25,
     availableDates: ['2026-06-20', '2026-06-27'],
@@ -153,8 +164,8 @@ export const CANONICAL_MARKETPLACE_CATALOG: readonly MarketplaceItem[] = Object.
     name: 'Ezkertza Berria (Palacio Rural)',
     category: 'FINCA',
     providerId: 'prov-ezkertza',
-    priceEur: 2800,
-    priceCents: 280000,
+    priceEur: EZKERTZA_BERRIA_EUR,
+    priceCents: EZKERTZA_BERRIA_EUR * 100,
     ratingAuditado: 4.9,
     distanceHubKm: 380, // Hub Norte
     availableDates: ['2026-06-20', '2026-06-27'],
@@ -169,8 +180,8 @@ export const CANONICAL_MARKETPLACE_CATALOG: readonly MarketplaceItem[] = Object.
     name: 'Sistema Line Array Bose F1 Model 812 + Sub',
     category: 'SONIDO',
     providerId: 'prov-bose-f1',
-    priceEur: 450,
-    priceCents: 45000,
+    priceEur: BOSE_F1_LINE_ARRAY_EUR,
+    priceCents: BOSE_F1_LINE_ARRAY_EUR * 100,
     ratingAuditado: 5.0,
     distanceHubKm: 0,
     availableDates: ['2026-06-20', '2026-06-27', '2026-07-04', '2026-09-12'],

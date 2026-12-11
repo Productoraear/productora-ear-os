@@ -18,6 +18,16 @@ import {
 } from 'lucide-react';
 import { useCart, EventServiceCategory } from '@/components/checkout/CartContext';
 import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Importes de catálogo de terceros (proveedores de la Red) que se ofrecen en el
+ * constructor de eventos. NO son doctrina del SSOT: se derivan del escalón
+ * canónico más cercano para que no exista una segunda fuente de verdad
+ * (audit:no-magic-money · familia CODIGO).
+ */
+const ARSENAL_SONIDO_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
+const CATERING_BRASA_EDUARDO_EUR = PRICING_CATALOG['octeto-magistral']?.basePrice ?? 2400;
 import { TARIFA_SOLISTA_EUR, KM_INCLUIDOS } from '@/lib/pricing/solista-pricing';
 
 export interface EventServicePill {
@@ -113,7 +123,7 @@ const DEFAULT_COLLECTIVE_SERVICES: EventServicePill[] = [
     providerName: 'EAR Audiovisual Hub',
     description: 'Hardware line array 12 W/pax, microfonía Shure inalámbrica y limitador telemático Ley 37/2003.',
     icon: Speaker,
-    priceEur: 450,
+    priceEur: ARSENAL_SONIDO_EUR,
     horquilla: '350 € - 750 €',
     badge: 'Ley de Ruido OK',
     popular: true,
@@ -125,7 +135,7 @@ const DEFAULT_COLLECTIVE_SERVICES: EventServicePill[] = [
     providerName: 'Eduardo Martínez Asador',
     description: 'Menú nupcial al carbón: rodaballo salvaje, chuleta madurada y cóctel de bienvenida.',
     icon: UtensilsCrossed,
-    priceEur: 2400,
+    priceEur: CATERING_BRASA_EDUARDO_EUR,
     horquilla: '100 € - 173 € / pax',
     badge: 'Carbón al Minuto',
     popular: true,

@@ -16,13 +16,22 @@ import {
   AJUSTE_PREVENTIVO_B2G_EUR,
   LIMITE_B2G_LCSP_EUR
 } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Suelo del contrato menor municipal: es el escalón de mayor importe del
+ * catálogo canónico (`edwin-show-caballo`, Show Ecuestre). Antes era un `2800`
+ * escrito a mano en la fórmula del estimador B2G: si el CEO mueve el escalón,
+ * el ayuntamiento veía el importe viejo (INV-04 / INV-10).
+ */
+const B2G_MENOR_FLOOR_EUR = PRICING_CATALOG['edwin-show-caballo']?.basePrice ?? 2800;
 
 export default function AyuntamientosPage() {
   const [population, setPopulation] = useState<number>(3500);
   const [selectedFormat, setSelectedFormat] = useState<'menor' | 'licitacion'>('menor');
 
   const estimatedBudget = selectedFormat === 'menor' 
-    ? Math.min(AJUSTE_PREVENTIVO_B2G_EUR, Math.max(2800, Math.floor(population * 2.1))) 
+    ? Math.min(AJUSTE_PREVENTIVO_B2G_EUR, Math.max(B2G_MENOR_FLOOR_EUR, Math.floor(population * 2.1))) 
     : Math.max(18000, Math.floor(population * 3.8));
 
   const whatsappHref = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=Hola,%20solicito%20presupuesto%20para%20Ayuntamiento`;

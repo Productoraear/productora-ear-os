@@ -41,7 +41,14 @@ import { interceptAndValidateOutput } from '@/lib/agents/anti-hallucination-fire
 import { computeNextFifoChips } from '@/lib/rag/concierge-chips-fifo';
 import { ACG_SSOT } from '@/lib/acg/acgDecisionEngine';
 import { BODAS_NET_PROVEEDOR_78903 } from '@/lib/constants/bodasnet-productora-ear';
-import { EDWIN_AGUDELO_POLYMORPHIC_FORMATS } from '@/lib/constants/pricing-catalog';
+import { EDWIN_AGUDELO_POLYMORPHIC_FORMATS, PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Tarifa del servicio de DJ y sonorización que ofrece el concierge. Se DERIVA
+ * del catálogo canónico (`quinteto-750-mariachi`) para que no exista un
+ * `unitPriceEur: 450` suelto citando un importe al cliente (INV-10).
+ */
+const ARSENAL_SONIDO_UNIT_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
 import {
   readClientClaimedTier,
   type AssistantCapabilityContract,
@@ -382,7 +389,7 @@ function buildCartItemFromMemory(mem: ThreadMemorySummary, pathname: string): Co
       category: 'sonido_audiovisual',
       providerId: 'ear-audiovisual-hub',
       providerName: 'EAR Audiovisual Hub',
-      unitPriceEur: 450,
+      unitPriceEur: ARSENAL_SONIDO_UNIT_EUR,
       description: `Sesión DJ y sonorización calibrada 12 W/pax (< 75 dB SPL)${mem.city ? ` en ${mem.city}` : ''}${mem.dateText ? ` (${mem.dateText})` : ''}.`,
       badge: 'Ley 37/2003 OK',
       distanceKm: mem.distanceKm ?? 50,

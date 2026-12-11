@@ -23,6 +23,16 @@ import {
   type TrojanOnboardingFormData,
 } from '@/lib/providers/trojan-onboarding-validator';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
+import {
+  DEPOSITO_STRIPE_EUR,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SUPLEMENTO_HOTEL_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+  TARIFA_ESTANDAR_SOLISTA_EUR,
+  SOLISTA_KM_INCLUIDOS,
+} from '@/lib/constants/ear-os-ssot';
 
 const CATEGORY_NAMES: Record<ProviderProfileCategory, string> = {
   FINCA_ALQUILER: 'Fincas & Espacios para Eventos',
@@ -268,11 +278,11 @@ export function TrojanOnboardingModal({
                   <div className="text-[11px] text-zinc-300 leading-relaxed">
                     • Plaza Base: Méntrida (Toledo) · Categoría: Música en Directo
                     <br />
-                    • Tarifa Estándar: 550,00 € (100 km incl.) | Suelo Cupón: 350,00 €
+                    • Tarifa Estándar: <strong className="text-emerald-200">{TARIFA_ESTANDAR_SOLISTA_EUR.toFixed(2).replace('.', ',')} €</strong> ({SOLISTA_KM_INCLUIDOS} km incl.) | Suelo Cupón: <strong className="text-emerald-200">{TARIFA_BASE_SOLISTA_EUR.toFixed(2).replace('.', ',')} €</strong>
                     <br />
-                    • Logística adicional: 0,50 €/km (&gt;100 km) | Hotel: 80,00 € (&ge; 01:00 AM o &gt;200 km)
+                    • Logística adicional: <strong className="text-emerald-200">{LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km</strong> (&gt;{LOGISTICA_KM_EXENTOS} km) | Hotel: <strong className="text-emerald-200">{SUPLEMENTO_HOTEL_EUR.toFixed(2).replace('.', ',')} €</strong> (&ge; 01:00 AM o &gt;{LOGISTICA_KM_HOTEL} km)
                     <br />
-                    • Depósito Price-Lock: 100,00 € deducible (100% liquidación directa)
+                    • Depósito Price-Lock: <strong className="text-emerald-200">{DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €</strong> deducible (100% liquidación directa)
                     <br />
                     • Régimen: Socio Fundador VIP (100% neto del caché, 0% comisión)
                   </div>

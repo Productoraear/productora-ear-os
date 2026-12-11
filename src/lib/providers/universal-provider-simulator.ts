@@ -39,6 +39,7 @@ import {
   TARIFA_ESTANDAR_SOLISTA_EUR,
   WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
 import {
   centsToEur,
   createAllocation,
@@ -429,8 +430,13 @@ export function simulateUniversalProviderQuote(
     const extraHours = Math.max(0, durationHours - 6);
     subtotalServiceEur = Math.round(unitBasePriceEur + extraHours * 120);
   } else {
+    // Escalón de referencia del gremio para partidas sin tarifa verificada en
+    // ficha: se DERIVA del catálogo canónico (`grupo-9-mariachi-pro`) en lugar
+    // de escribirse a mano (audit:no-magic-money · familia CODIGO).
     unitBasePriceEur =
-      hasVerifiedBasePrice && provider.basePriceEur ? provider.basePriceEur : 850;
+      hasVerifiedBasePrice && provider.basePriceEur
+        ? provider.basePriceEur
+        : PRICING_CATALOG['grupo-9-mariachi-pro']?.basePrice ?? 900;
     unitLabel = hasVerifiedBasePrice
       ? 'Tarifa base verificada en ficha'
       : 'Partida base estimada del gremio';

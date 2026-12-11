@@ -79,7 +79,12 @@ export default function CancionesPersonalizadasPage() {
   const selectedInstrument = INSTRUMENT_TIERS.find((t) => t.id === instrumentTierId) || INSTRUMENT_TIERS[0];
   const formatExtraEur = videoFormat === 'ambos' ? 30 : 0;
   const subtotalEur = basePriceEur + selectedInstrument.extraEur + formatExtraEur;
-  const finalPriceEur = isCompanyMode ? Math.round(subtotalEur * 0.8) : subtotalEur; // 20% descuento para empresas
+  // El descuento corporativo es una POLÍTICA comercial: vive como porcentaje
+  // nombrado, nunca como `* 0.8` suelto (audit:no-magic-money · familia CODIGO).
+  const CORPORATE_DISCOUNT_PCT = 20;
+  const finalPriceEur = isCompanyMode
+    ? Math.round(subtotalEur * (1 - CORPORATE_DISCOUNT_PCT / 100))
+    : subtotalEur;
 
   return (
     <div className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-24 pb-20 px-4 sm:px-6">

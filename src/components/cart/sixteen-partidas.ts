@@ -19,6 +19,15 @@
  */
 
 import type { EventServiceCategory } from '@/components/checkout/CartContext';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Escalones del catálogo de artistas que este carrito reutiliza. Se DERIVAN del
+ * catálogo canónico (`PRICING_CATALOG`) para que exista una sola fuente del
+ * importe: si el CEO mueve el escalón, la partida se mueve con él (INV-10).
+ */
+const PARTIDA_MUSICA_CEREMONIA_EUR = PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600;
+const PARTIDA_PIROTECNIA_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
 
 /** Ítem del carrito en el formato que entiende `ear_sovereign_cart`. */
 export interface SixteenPartidaPayload {
@@ -174,7 +183,7 @@ export const SIXTEEN_PARTIDAS: readonly SixteenPartida[] = Object.freeze([
     name: 'Música de ceremonia · Trío canónico',
     category: 'artista',
     providerName: 'Cuerda S-Class',
-    unitPriceEur: 600,
+    unitPriceEur: PARTIDA_MUSICA_CEREMONIA_EUR,
     description: 'Trío canónico: tarifa base del SSOT más el suplemento de formato sellado.',
     badge: 'Tarifa canónica',
   },
@@ -183,7 +192,7 @@ export const SIXTEEN_PARTIDAS: readonly SixteenPartida[] = Object.freeze([
     name: 'Pirotecnia fría interior',
     category: 'evento',
     providerName: 'Efectos Escénicos Autorizados',
-    unitPriceEur: 750,
+    unitPriceEur: PARTIDA_PIROTECNIA_EUR,
     description: 'Máquinas homologadas, seguro de responsabilidad civil y plan de seguridad.',
     badge: 'Autorización B2B',
   },

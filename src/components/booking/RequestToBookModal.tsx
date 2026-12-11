@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -20,7 +20,7 @@ import {
   Utensils,
   X,
 } from 'lucide-react';
-import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { createIntakeKey, submitFormToAgents } from '@/lib/agents/formIntakeClient';
 import type { FormIntakeResult } from '@/lib/agents/formIntakeTypes';
 import { AgentIntakeReceipt } from '@/components/agents/AgentIntakeReceipt';
@@ -838,13 +838,13 @@ export function RequestToBookModal({
                     <>
                       Sin cargo ahora. Eduardo revisará tu propuesta y dispondrá de{' '}
                       <strong className="text-white">{confirmation.acceptWindowHours} horas</strong> para
-                      confirmarla; solo entonces se habilitará la fianza deducible de 100 €.
+                      confirmarla; solo entonces se habilitará la fianza deducible de {DEPOSITO_STRIPE_EUR} €.
                     </>
                   ) : (
                     <>
                       Sin cargo ahora. {providerName} dispone de{' '}
                       <strong className="text-white">{confirmation.acceptWindowHours} horas</strong> para
-                      confirmar tu fecha; solo entonces se habilitará la fianza deducible de 100 €.
+                      confirmar tu fecha; solo entonces se habilitará la fianza deducible de {DEPOSITO_STRIPE_EUR} €.
                     </>
                   )}
                 </p>
@@ -1350,8 +1350,8 @@ export function RequestToBookModal({
               </div>
               <p className="text-[11px] text-white/60 leading-relaxed pt-1">
                 {isEzkertzaHospitality
-                  ? 'Sin cargo ahora. Eduardo revisará tu propuesta y dispondrá de 24 h para confirmarla; solo entonces se habilitará la fianza deducible de 100 €.'
-                  : `Sin cargo ahora. ${providerName} revisará tu propuesta y dispondrá de 24 h para confirmarla; solo entonces se habilitará la fianza deducible de 100 €.`}
+                  ? `Sin cargo ahora. Eduardo revisará tu propuesta y dispondrá de 24 h para confirmarla; solo entonces se habilitará la fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`
+                  : `Sin cargo ahora. ${providerName} revisará tu propuesta y dispondrá de 24 h para confirmarla; solo entonces se habilitará la fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`}
               </p>
             </div>
 

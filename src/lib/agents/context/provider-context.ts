@@ -79,6 +79,7 @@ export function triageWhatsAppVerticalContext(
   const quintetoEur = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
   const grupo6Eur = PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600;
   const grupo9Eur = PRICING_CATALOG['grupo-9-mariachi-pro']?.basePrice ?? 900;
+  const grupoMonumentalEur = PRICING_CATALOG['grupo-13-mariachi-premium']?.basePrice ?? 1300;
 
   // 1. Ayuntamientos / Gobiernos / B2G Art. 118 LCSP + VIMUME
   if (
@@ -91,7 +92,7 @@ export function triageWhatsAppVerticalContext(
       matched: true,
       protocolCode: 'PROTOCOLO_B2G_LCSP_VIMUME',
       centralitaPhone: CENTRALITA_EAR_OS,
-      recommendedBasePriceEur: 1300,
+      recommendedBasePriceEur: grupoMonumentalEur,
       depositEur: DEPOSITO_STRIPE_EUR,
       splitRatio: SPLIT_SOBERANO,
       reply: `Centralita Institucional EAR OS (${CENTRALITA_EAR_OS}): prescribimos expediente directo de Contrato Menor Art. 118 LCSP (techo preventivo ${SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} € sin IVA) con facturación electrónica FACe/DIR3 y Programa Doble Impacto (Concierto en Plaza Mayor + sesión terapéutica VIMUME en Centro de Mayores).`,

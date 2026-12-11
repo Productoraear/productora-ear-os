@@ -19,6 +19,15 @@
  */
 
 import { SAFE_LCSP_CEILING_EUR, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Tarifas diarias del alquiler técnico (line array exterior y puente de
+ * iluminación). Se DERIVAN del catálogo canónico para no publicar dos veces el
+ * mismo escalón (audit:no-magic-money · familia CODIGO / INV-10).
+ */
+const LINE_ARRAY_EXTERIOR_EUR = PRICING_CATALOG['sinfonico-royal']?.basePrice ?? 1800;
+const PUENTE_ILUMINACION_DMX_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
 
 export interface OrquestaArtisticProfile {
   readonly id: 'gran-orquesta-tropical-latina';
@@ -114,7 +123,7 @@ export const GRAN_ORQUESTA_TROPICAL_ACCOUNT: Readonly<OrquestaCorporateAccount> 
         name: 'Sistema Line Array Suspendido para Exteriores y Plazas',
         powerWattsRms: 18000,
         maxPaxCoverage: 5000,
-        dailyPriceEur: 1800,
+        dailyPriceEur: LINE_ARRAY_EXTERIOR_EUR,
         description:
           'Arreglo lineal suspendido con subwoofers de doble 18 pulgadas, procesador digital DSP y tiro de largo alcance para plazas de toros, recintos feriales y festivales abiertos.',
       },
@@ -132,7 +141,7 @@ export const GRAN_ORQUESTA_TROPICAL_ACCOUNT: Readonly<OrquestaCorporateAccount> 
         name: 'Puente de Iluminación Robótica DMX & Efectos',
         powerWattsRms: 3500,
         maxPaxCoverage: 3000,
-        dailyPriceEur: 450,
+        dailyPriceEur: PUENTE_ILUMINACION_DMX_EUR,
         description:
           'Estructura truss de 6 a 12 metros, cabezas móviles beam/spot wash, barras LED y máquina de niebla para ambientación de escenario y pista.',
       },

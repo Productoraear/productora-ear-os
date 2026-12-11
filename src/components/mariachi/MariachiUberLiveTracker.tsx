@@ -20,6 +20,7 @@ import {
   type MariachiBookingSimulated,
   type MariachiSimulationReport,
 } from '@/lib/matchmaker/mariachiHighTrafficSimulator';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import type { MariachiQuoteCalculation } from '@/lib/mariachi/mariachiDispatchCore';
 
 const UberFleetVisualizer = dynamic(
@@ -142,7 +143,7 @@ export default function MariachiUberLiveTracker({
             <p className="text-xs text-white/60 font-sans">
               Salida desde <strong className="text-[#00E5FF]">{quote.hub.name}</strong> hasta{' '}
               <strong className="text-white">{quote.destinationName}</strong> ({quote.distanceKm} km).
-              Tras bloquear con 100 € recibes el enlace de radar activo y contacto directo del jefe de cuadrilla.
+              Tras bloquear con <strong className="text-[#00E5FF]">{DEPOSITO_STRIPE_EUR} €</strong> recibes el enlace de radar activo y contacto directo del jefe de cuadrilla.
             </p>
           </div>
 

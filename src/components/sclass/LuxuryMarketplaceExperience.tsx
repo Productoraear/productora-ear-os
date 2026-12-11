@@ -10,6 +10,7 @@ import {
   Tv, Award, Zap, Compass, Search, Filter, Layers
 } from 'lucide-react';
 import Link from 'next/link';
+import { DEPOSITO_STRIPE_EUR, WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 
 export interface LuxuryItem {
   id: string;
@@ -236,8 +237,8 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
     ? Math.round(selectedItem.basePrice * paxCount + (distanceKm > 30 ? (distanceKm - 30) * 0.95 : 0))
     : Math.round(selectedItem.basePrice + (distanceKm > 30 ? (distanceKm - 30) * 0.95 : 0));
 
-  const deposit = 100;
-  const watts = paxCount * 12;
+  const deposit = DEPOSITO_STRIPE_EUR;
+  const watts = paxCount * WATTS_PER_PAX;
 
   return (
     <div className={`w-full bg-[#050505] text-white flex flex-col justify-between overflow-x-hidden font-sans select-none ${isSimulator ? 'p-3 h-full' : 'p-4 sm:p-8 min-h-screen'}`}>

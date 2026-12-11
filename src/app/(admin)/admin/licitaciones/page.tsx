@@ -267,7 +267,8 @@ function KpiCards(): ReactNode {
           &lt; {SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €
         </div>
         <p className="text-[11px] text-zinc-400 mt-1">
-          Art. 118 LCSP (Límite legal {LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € con margen 750 €)
+          Art. 118 LCSP (Límite legal {LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € con margen{' '}
+          {(LIMITE_B2G_LCSP_EUR - SAFE_LCSP_CEILING_EUR).toLocaleString('es-ES')} €)
         </p>
         <div className="mt-2 flex items-center text-xs font-mono text-emerald-400 font-medium">
           <TrendingUp className="mr-1 h-3.5 w-3.5" />

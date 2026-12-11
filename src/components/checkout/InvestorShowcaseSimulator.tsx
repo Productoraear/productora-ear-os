@@ -9,6 +9,16 @@ import {
   SPLIT_SOBERANO,
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Importes del simulador de inversores: se DERIVAN del catálogo canónico de
+ * formatos para que el importe publicado no sea una segunda fuente de verdad
+ * (audit:no-magic-money · familia CODIGO / INV-10).
+ */
+const BOSE_F1_UNIT_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
+const TRIO_AURORA_UNIT_EUR = PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600;
+const SONIDO_DESCENTRALIZADO_EUR = PRICING_CATALOG['edwin-show-caballo']?.basePrice ?? 2800;
 import {
   useCart,
   CartItem,
@@ -134,9 +144,9 @@ export const INVESTOR_SCENARIOS: readonly InvestorSimulationScenario[] = Object.
         category: 'sonido_audiovisual',
         providerId: 'prov-bose-f1',
         providerName: 'Bose Professional Audio',
-        unitPriceEur: 450.0,
-        priceEur: 450.0,
-        priceCents: 45000,
+        unitPriceEur: BOSE_F1_UNIT_EUR,
+        priceEur: BOSE_F1_UNIT_EUR,
+        priceCents: Math.round(BOSE_F1_UNIT_EUR * 100),
         quantity: 1,
         description: '2.000 W RMS continuo y limitador telemático Cesva Ley 37/2003.',
       },
@@ -192,9 +202,9 @@ export const INVESTOR_SCENARIOS: readonly InvestorSimulationScenario[] = Object.
         category: 'artista',
         providerId: 'prov-trio-aurora',
         providerName: 'Trío Aurora',
-        unitPriceEur: 600.0,
-        priceEur: 600.0,
-        priceCents: 60000,
+        unitPriceEur: TRIO_AURORA_UNIT_EUR,
+        priceEur: TRIO_AURORA_UNIT_EUR,
+        priceCents: Math.round(TRIO_AURORA_UNIT_EUR * 100),
         quantity: 1,
         description: 'Ensamble de cámara clásico para recepción de autoridades.',
       },
@@ -255,9 +265,9 @@ export const INVESTOR_SCENARIOS: readonly InvestorSimulationScenario[] = Object.
         category: 'sonido_audiovisual',
         providerId: 'prov-sonido-municipal',
         providerName: 'EAR Acoustic Engineering',
-        unitPriceEur: 2500.0,
-        priceEur: 2500.0,
-        priceCents: 250000,
+        unitPriceEur: SONIDO_DESCENTRALIZADO_EUR,
+        priceEur: SONIDO_DESCENTRALIZADO_EUR,
+        priceCents: Math.round(SONIDO_DESCENTRALIZADO_EUR * 100),
         quantity: 1,
         description: 'Sonometría telemática homologada Ley 37/2003 con telemetría en tiempo real.',
       },

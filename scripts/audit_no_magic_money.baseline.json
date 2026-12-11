@@ -1,0 +1,2913 @@
+{
+  "generatedAt": "2026-12-11T21:35:06.396Z",
+  "sanctionedBy": "CEO Edwin Agudelo (orden directiva 2026-12-11) · sellado por el Arquitecto",
+  "reason": "Deuda historica de copy monetario escrito en strings (247 ficheros). Se congela para destrabar el commit y avanzar hacia el Agente Operativo; la limpieza se ejecuta por lotes quirurgicos.",
+  "note": "Solo se congela deuda de COPY (strings y texto JSX). Cualquier literal en CODIGO/JSX ejecutable y cualquier copy NUEVO rompen el gate. Prohibido ampliar este fichero sin sancion del CEO.",
+  "totalDebt": 484,
+  "entries": [
+    {
+      "file": "src/app/(admin)/admin/agentes/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(admin)/admin/agentes/page.tsx|350|'autorizar contratos de edwin agudelo por debajo del suelo de # €',",
+      "example": "'Autorizar contratos de Edwin Agudelo por debajo del suelo de 350 €',"
+    },
+    {
+      "file": "src/app/(admin)/admin/call-center/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(admin)/admin/call-center/page.tsx|100|const prompt = customprompt || `actúa como asesor senior de productora ear. genera un guión telefónico de prospección comercial de # pasos d",
+      "example": "const prompt = customPrompt || `Actúa como asesor senior de Productora EAR. Genera un guión telefónico de prospección comercial de 3 pasos d"
+    },
+    {
+      "file": "src/app/(admin)/admin/compiler/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(admin)/admin/compiler/page.tsx|100|</div>",
+      "example": "</div>"
+    },
+    {
+      "file": "src/app/(admin)/admin/documentacion/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(admin)/admin/documentacion/page.tsx|350|</p>",
+      "example": "</p>"
+    },
+    {
+      "file": "src/app/(admin)/admin/sourcing/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(admin)/admin/sourcing/page.tsx|350|pitch_recomendado: (item.pitch_recomendado as string) || 'vimume neuroacústica & directo de gala edwin agudelo (# €)',",
+      "example": "pitch_recomendado: (item.pitch_recomendado as string) || 'VIMUME Neuroacústica & Directo de Gala Edwin Agudelo (350 €)',"
+    },
+    {
+      "file": "src/app/(admin)/admin/training/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(admin)/admin/training/page.tsx|100|counterscript: '\"ese depósito de # € no es un cargo extra: es tu garantía de price-lock con hash sha-#. bloquea la fecha exclusiva del a",
+      "example": "counterScript: '\"Ese depósito de 100 € no es un cargo extra: es tu garantía de Price-Lock con hash SHA-256. Bloquea la fecha exclusiva del a"
+    },
+    {
+      "file": "src/app/(admin)/admin/training/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(admin)/admin/training/page.tsx|100|objection: '\"¿por qué tengo que pagar un depósito de # € por adelantado en stripe?\"',",
+      "example": "objection: '\"¿Por qué tengo que pagar un depósito de 100 € por adelantado en Stripe?\"',"
+    },
+    {
+      "file": "src/app/(admin)/admin/training/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(admin)/admin/training/page.tsx|350|objection: '\"# € por un solista me parece elevado para un cóctel.\"',",
+      "example": "objection: '\"350 € por un solista me parece elevado para un cóctel.\"',"
+    },
+    {
+      "file": "src/app/(admin)/agent-skills/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(admin)/agent-skills/page.tsx|350|'pruebas sintéticas de contratos de negocio (tarifa #€, reparto #/#/#, b#g < #.#€).',",
+      "example": "'Pruebas sintéticas de contratos de negocio (Tarifa 350€, Reparto 80/10/10, B2G < 14.250€).',"
+    },
+    {
+      "file": "src/app/(admin)/sourcing/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(admin)/sourcing/page.tsx|350|pitch_recomendado: item.pitch_recomendado || 'vimume neuroacústica & directo de gala edwin agudelo (# €)',",
+      "example": "pitch_recomendado: item.pitch_recomendado || 'VIMUME Neuroacústica & Directo de Gala Edwin Agudelo (350 €)',"
+    },
+    {
+      "file": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx",
+      "value": 0.5,
+      "fingerprint": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx|0.5|depositamount: '#.# €',",
+      "example": "depositAmount: '0.50 €',"
+    },
+    {
+      "file": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx|100|depositamount: '#.# €',",
+      "example": "depositAmount: '100.00 €',"
+    },
+    {
+      "file": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx|350|amount: '# €',",
+      "example": "amount: '350 €',"
+    },
+    {
+      "file": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx",
+      "value": 550,
+      "fingerprint": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx|550|amount: '# €',",
+      "example": "amount: '550 €',"
+    },
+    {
+      "file": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx",
+      "value": 750,
+      "fingerprint": "src/app/(dashboard)/dashboard/paciente-cero/page.tsx|750|amount: '# €',",
+      "example": "amount: '750 €',"
+    },
+    {
+      "file": "src/app/(dashboard)/dashboard/proveedor/page.tsx",
+      "value": 0.5,
+      "fingerprint": "src/app/(dashboard)/dashboard/proveedor/page.tsx|0.5|change: 'depósitos de #.#€ en stripe escrow',",
+      "example": "change: 'Depósitos de 0.50€ en Stripe Escrow',"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 12,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|12|{ vertical: 'ayuntamientos', intent: 'conciertos-fiestas-patronales-lcsp', title: 'conciertos para fiestas patronales | lcsp', description:",
+      "example": "{ vertical: 'ayuntamientos', intent: 'conciertos-fiestas-patronales-lcsp', title: 'Conciertos para Fiestas Patronales | LCSP', description: "
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|350|{ vertical: 'bodas', intent: 'madrid-precios-musica-directo', title: 'música en directo para bodas en madrid | precios #', description: '",
+      "example": "{ vertical: 'bodas', intent: 'madrid-precios-musica-directo', title: 'Música en Directo para Bodas en Madrid | Precios 2026', description: '"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|350|{ vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'mariachi para bodas en españa | precios y repertorio', description: 'g",
+      "example": "{ vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'Mariachi para Bodas en España | Precios y Repertorio', description: 'G"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|350|{ vertical: 'bodas', intent: 'mariachi-para-bodas-en-barcelona', title: 'mariachi para bodas en barcelona | edwin agudelo tenor', descriptio",
+      "example": "{ vertical: 'bodas', intent: 'mariachi-para-bodas-en-barcelona', title: 'Mariachi para Bodas en Barcelona | Edwin Agudelo Tenor', descriptio"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|350|{ vertical: 'bodas', intent: 'serenata-sorpresa-pedida-mano', title: 'serenata sorpresa para pedida de mano | edwin agudelo', description: '",
+      "example": "{ vertical: 'bodas', intent: 'serenata-sorpresa-pedida-mano', title: 'Serenata Sorpresa para Pedida de Mano | Edwin Agudelo', description: '"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|350|{ vertical: 'cumpleanos', intent: 'mariachi-sorpresa-domicilio-madrid', title: 'mariachi sorpresa a domicilio en madrid', description: 'sere",
+      "example": "{ vertical: 'cumpleanos', intent: 'mariachi-sorpresa-domicilio-madrid', title: 'Mariachi Sorpresa a Domicilio en Madrid', description: 'Sere"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 450,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|450|{ vertical: 'bodas', intent: 'alquiler-coche-boda-chofer-madrid', title: 'alquiler de coche de boda con conductor en madrid | clase s & mayb",
+      "example": "{ vertical: 'bodas', intent: 'alquiler-coche-boda-chofer-madrid', title: 'Alquiler de Coche de Boda con Conductor en Madrid | Clase S & Mayb"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 450,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|450|{ vertical: 'quinceaneras', intent: 'fiestas-#-anos-dj-iluminacion', title: 'dj e iluminación para fiestas de # años', description: 'set h",
+      "example": "{ vertical: 'quinceaneras', intent: 'fiestas-15-anos-dj-iluminacion', title: 'DJ e Iluminación para Fiestas de 15 Años', description: 'Set h"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 550,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|550|{ vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'mariachi para bodas en españa | precios y repertorio', description: 'g",
+      "example": "{ vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'Mariachi para Bodas en España | Precios y Repertorio', description: 'G"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 600,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|600|{ vertical: 'ayuntamientos', intent: 'alumbrado-navideno-luces-licitacion-lcsp', title: 'alumbrado navideño para ayuntamientos | licitacione",
+      "example": "{ vertical: 'ayuntamientos', intent: 'alumbrado-navideno-luces-licitacion-lcsp', title: 'Alumbrado Navideño para Ayuntamientos | Licitacione"
+    },
+    {
+      "file": "src/app/(public)/[vertical]/[intent]/page.tsx",
+      "value": 600,
+      "fingerprint": "src/app/(public)/[vertical]/[intent]/page.tsx|600|{ vertical: 'ayuntamientos', intent: 'conciertos-fiestas-patronales-lcsp', title: 'conciertos para fiestas patronales | lcsp', description:",
+      "example": "{ vertical: 'ayuntamientos', intent: 'conciertos-fiestas-patronales-lcsp', title: 'Conciertos para Fiestas Patronales | LCSP', description: "
+    },
+    {
+      "file": "src/app/(public)/acg/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/acg/page.tsx|100|'cinta de decisión s-class: ruta uber desde méntrida, match tinder con audio en caliente, reserva airbnb con price-lock # € y plan bodas.n",
+      "example": "'Cinta de Decisión S-Class: Ruta Uber desde Méntrida, Match Tinder con audio en caliente, Reserva Airbnb con Price-Lock 100 € y Plan Bodas.n"
+    },
+    {
+      "file": "src/app/(public)/acg/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/acg/page.tsx|100|metric: '# € · sha-#',",
+      "example": "metric: '100 € · SHA-256',"
+    },
+    {
+      "file": "src/app/(public)/afiliados/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/afiliados/page.tsx|100|'programa de afiliación para wedding planners, fincas y prescriptores de eventos. depósito deducible de # € y liquidación en #h.',",
+      "example": "'Programa de afiliación para wedding planners, fincas y prescriptores de eventos. Depósito deducible de 100 € y liquidación en 24h.',"
+    },
+    {
+      "file": "src/app/(public)/arroces/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/arroces/page.tsx|100|`🔒 deseo verificar disponibilidad de fecha con depósito de #€ price-lock.`",
+      "example": "`🔒 Deseo verificar disponibilidad de fecha con depósito de 100€ Price-Lock.`"
+    },
+    {
+      "file": "src/app/(public)/arsenal/[...slug]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/arsenal/[...slug]/page.tsx|350|title: `alquiler de ${equipmentname} en ${location} — precios # (desde #€) | productora ear`,",
+      "example": "title: `Alquiler de ${equipmentName} en ${location} — Precios 2026 (Desde 350€) | Productora EAR`,"
+    },
+    {
+      "file": "src/app/(public)/artistas/aniversarios/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/artistas/aniversarios/page.tsx|100|'hola, quiero bloquear mi fecha para un aniversario con edwin agudelo (depósito # € deducible).'",
+      "example": "'Hola, quiero bloquear mi fecha para un aniversario con Edwin Agudelo (Depósito 100 € deducible).'"
+    },
+    {
+      "file": "src/app/(public)/artistas/djs/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/artistas/djs/page.tsx|350|'contrata djs profesionales y servicios de diseño de iluminación y sonido de gala para eventos corporativos, institucionales y fiestas exclu",
+      "example": "'Contrata DJs profesionales y servicios de diseño de iluminación y sonido de gala para eventos corporativos, institucionales y fiestas exclu"
+    },
+    {
+      "file": "src/app/(public)/artistas/ferias/page.tsx",
+      "value": 600,
+      "fingerprint": "src/app/(public)/artistas/ferias/page.tsx|600|const ferias_requisitos: readonlyarray<string> = [",
+      "example": "const FERIAS_REQUISITOS: ReadonlyArray<string> = ["
+    },
+    {
+      "file": "src/app/(public)/artistas/mariachis/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/artistas/mariachis/page.tsx|100|'contrata las mejores agrupaciones de mariachis en españa con productora ear. # formatos oficiales (solista #€, cuarteto #€, gran ensamb",
+      "example": "'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb"
+    },
+    {
+      "file": "src/app/(public)/artistas/mariachis/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/artistas/mariachis/page.tsx|350|'contrata las mejores agrupaciones de mariachis en españa con productora ear. # formatos oficiales (solista #€, cuarteto #€, gran ensamb",
+      "example": "'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb"
+    },
+    {
+      "file": "src/app/(public)/artistas/mariachis/page.tsx",
+      "value": 600,
+      "fingerprint": "src/app/(public)/artistas/mariachis/page.tsx|600|'contrata las mejores agrupaciones de mariachis en españa con productora ear. # formatos oficiales (solista #€, cuarteto #€, gran ensamb",
+      "example": "'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb"
+    },
+    {
+      "file": "src/app/(public)/artistas/mariachis/page.tsx",
+      "value": 900,
+      "fingerprint": "src/app/(public)/artistas/mariachis/page.tsx|900|'contrata las mejores agrupaciones de mariachis en españa con productora ear. # formatos oficiales (solista #€, cuarteto #€, gran ensamb",
+      "example": "'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb"
+    },
+    {
+      "file": "src/app/(public)/artistas/provincias/page.tsx",
+      "value": 750,
+      "fingerprint": "src/app/(public)/artistas/provincias/page.tsx|750|description: `cobertura nacional de edwin agudelo y formatos s-class (solista ${tarifa_base_solista_eur} €, dúo # €, quinteto # €) en to",
+      "example": "description: `Cobertura nacional de Edwin Agudelo y formatos S-Class (Solista ${TARIFA_BASE_SOLISTA_EUR} €, Dúo 480 €, Quinteto 750 €) en to"
+    },
+    {
+      "file": "src/app/(public)/artistas/representacion/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/artistas/representacion/page.tsx|100|'representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. tarifa solista # € con",
+      "example": "'Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. Tarifa Solista 350 € con "
+    },
+    {
+      "file": "src/app/(public)/artistas/representacion/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/artistas/representacion/page.tsx|350|'representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. tarifa solista # € con",
+      "example": "'Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. Tarifa Solista 350 € con "
+    },
+    {
+      "file": "src/app/(public)/artistas/shows/page.tsx",
+      "value": 600,
+      "fingerprint": "src/app/(public)/artistas/shows/page.tsx|600|{ label: \"seguridad y seguro rc\", value: \"completo de #.#€ incluido en la logística del show\" },",
+      "example": "{ label: \"Seguridad y Seguro RC\", value: \"Completo de 600.000€ incluido en la logística del show\" },"
+    },
+    {
+      "file": "src/app/(public)/artistas/shows/page.tsx",
+      "value": 600,
+      "fingerprint": "src/app/(public)/artistas/shows/page.tsx|600|value: \"#.#€\",",
+      "example": "value: \"600.000€\","
+    },
+    {
+      "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx|100|description: `contratación oficial y logística cerrada de ${servtitle.tolowercase()} en ${townname} (${provname}). desglose de desplazamient",
+      "example": "description: `Contratación oficial y logística cerrada de ${servTitle.toLowerCase()} en ${townName} (${provName}). Desglose de desplazamient"
+    },
+    {
+      "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx|100|title: `${servtitle} en ${townname} (${provname}) | cotización ssot & depósito # €`,",
+      "example": "title: `${servTitle} en ${townName} (${provName}) | Cotización SSOT & Depósito 100 €`,"
+    },
+    {
+      "file": "src/app/(public)/bodas/[provincia]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/bodas/[provincia]/page.tsx|350|category: 'música de gala · desde # €'",
+      "example": "category: 'Música de Gala · Desde 350 €'"
+    },
+    {
+      "file": "src/app/(public)/bodas/[provincia]/page.tsx",
+      "value": 750,
+      "fingerprint": "src/app/(public)/bodas/[provincia]/page.tsx|750|category: 'formación completa · desde # €'",
+      "example": "category: 'Formación Completa · Desde 750 €'"
+    },
+    {
+      "file": "src/app/(public)/bodas/dj/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/bodas/dj/page.tsx|100|title: 'dj para bodas · depósito #€ price-lock directo | ear os',",
+      "example": "title: 'DJ para Bodas · Depósito 100€ Price-Lock Directo | EAR OS',"
+    },
+    {
+      "file": "src/app/(public)/calculadora/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/calculadora/page.tsx|100|'calculador oficial de presupuestos para bodas, mariachis, fincas y eventos corporativos con logística desde méntrida, split #/#/# y fian",
+      "example": "'Calculador oficial de presupuestos para bodas, mariachis, fincas y eventos corporativos con logística desde Méntrida, Split 80/10/10 y fian"
+    },
+    {
+      "file": "src/app/(public)/centralita-mariachis/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/centralita-mariachis/page.tsx|100|'centralita de mariachis: contratación directa de mariachi con edwin agudelo. # landings, # mercados en españa y europa, depósito de #",
+      "example": "'Centralita de Mariachis: contratación directa de mariachi con Edwin Agudelo. 220 landings, 40 mercados en España y Europa, depósito de 100 "
+    },
+    {
+      "file": "src/app/(public)/centralita-mariachis/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/centralita-mariachis/page.tsx|100|'mariachi en directo con contratación directa: # mercados, depósito de # € deducible y rider acústico homologado.',",
+      "example": "'Mariachi en directo con contratación directa: 40 mercados, depósito de 100 € deducible y rider acústico homologado.',"
+    },
+    {
+      "file": "src/app/(public)/checkout/presupuesto/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/checkout/presupuesto/page.tsx|100|`🎭 formato: ${currentformat.name} (${currentformat.baseprice} €)\\n` +",
+      "example": "`🎭 Formato: ${currentFormat.name} (${currentFormat.basePrice} €)\\n` +"
+    },
+    {
+      "file": "src/app/(public)/comparar/page.tsx",
+      "value": 75,
+      "fingerprint": "src/app/(public)/comparar/page.tsx|75|earos: 'filtro b#g art. # lcsp (<#.# € y <# db spl)',",
+      "example": "earOs: 'Filtro B2G Art. 118 LCSP (<15.000 € y <75 dB SPL)',"
+    },
+    {
+      "file": "src/app/(public)/dominancia/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/dominancia/page.tsx|100|#. bloqueo atómico de fecha con fianza oficial de #,# € en stripe (price-lock sha-#).",
+      "example": "2. Bloqueo atómico de fecha con fianza oficial de 100,00 € en Stripe (Price-Lock SHA-256)."
+    },
+    {
+      "file": "src/app/(public)/dominancia/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/dominancia/page.tsx|100|</p>",
+      "example": "</p>"
+    },
+    {
+      "file": "src/app/(public)/dominancia/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/dominancia/page.tsx|100|q: '¿por qué es obligatorio pagar una fianza de # € en stripe para cerrar?',",
+      "example": "q: '¿Por qué es obligatorio pagar una fianza de 100 € en Stripe para cerrar?',"
+    },
+    {
+      "file": "src/app/(public)/dominancia/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/dominancia/page.tsx|100|rebuttal: 'la fianza de # € con price-lock sha-# sella el compromiso legal mutuo: la fecha queda matemáticamente bloqueada en nuestro mo",
+      "example": "rebuttal: 'La fianza de 100 € con Price-Lock SHA-256 sella el compromiso legal mutuo: la fecha queda matemáticamente bloqueada en nuestro mo"
+    },
+    {
+      "file": "src/app/(public)/dominancia/page.tsx",
+      "value": 21,
+      "fingerprint": "src/app/(public)/dominancia/page.tsx|21|• subtotal: ${simcalculations.subtotal.tofixed(#)} € (+#% iva).",
+      "example": "• Subtotal: ${simCalculations.subtotal.toFixed(2)} € (+21% IVA)."
+    },
+    {
+      "file": "src/app/(public)/dominancia/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/dominancia/page.tsx|350|q: 'un solista o dj me cobra # € en otro portal, ¿por qué edwin agudelo cuesta # €?',",
+      "example": "q: 'Un solista o DJ me cobra 150 € en otro portal, ¿por qué Edwin Agudelo cuesta 350 €?',"
+    },
+    {
+      "file": "src/app/(public)/dominancia/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/dominancia/page.tsx|350|rebuttal: 'la tarifa de # € de edwin agudelo es un estándar de concierto en vivo con microfonía shure beta #a y sistema bose f#. incluye",
+      "example": "rebuttal: 'La tarifa de 350 € de Edwin Agudelo es un estándar de concierto en vivo con microfonía Shure Beta 87A y sistema Bose F1. Incluye "
+    },
+    {
+      "file": "src/app/(public)/evento/page.tsx",
+      "value": 75,
+      "fingerprint": "src/app/(public)/evento/page.tsx|75|'barrido completo del ecosistema: cada servicio de un evento busca proveedor real con afinidad mínima del # %, entra al carrito y bloquea s",
+      "example": "'Barrido completo del ecosistema: cada servicio de un evento busca proveedor real con afinidad mínima del 75 %, entra al carrito y bloquea s"
+    },
+    {
+      "file": "src/app/(public)/fincas/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/fincas/page.tsx|100|'pacto de los # fundadores para propietarios de fincas: igualamos tu cuota anterior con tarifa vitalicia y #% de fuga a competidores. ' +",
+      "example": "'Pacto de los 100 Fundadores para propietarios de fincas: igualamos tu cuota anterior con tarifa vitalicia y 0% de fuga a competidores. ' +"
+    },
+    {
+      "file": "src/app/(public)/infraestructura/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/infraestructura/page.tsx|350|'infraestructura técnica de productora ear: frontend, apis, datos y despliegue. reserva directa desde # €.',",
+      "example": "'Infraestructura técnica de Productora EAR: frontend, APIs, datos y despliegue. Reserva directa desde 350 €.',"
+    },
+    {
+      "file": "src/app/(public)/instituciones/catalogo-360/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/instituciones/catalogo-360/page.tsx|350|'catálogo integral # de servicios técnicos para entidades públicas y privadas: escenarios, sonido, iluminación, pirotecnia y personal técn",
+      "example": "'Catálogo integral 360 de servicios técnicos para entidades públicas y privadas: escenarios, sonido, iluminación, pirotecnia y personal técn"
+    },
+    {
+      "file": "src/app/(public)/instituciones/catalogo-360/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/instituciones/catalogo-360/page.tsx|350|'servicios técnicos integrales para entidades públicas y privadas. tarifa solista # € y packs de inventario con pliegos b#g.',",
+      "example": "'Servicios técnicos integrales para entidades públicas y privadas. Tarifa Solista 350 € y packs de inventario con pliegos B2G.',"
+    },
+    {
+      "file": "src/app/(public)/instituciones/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/instituciones/page.tsx|350|'gabinete técnico para administraciones locales, ayuntamientos y diputaciones. contratación menor simplificada, facturación face y programas",
+      "example": "'Gabinete técnico para Administraciones Locales, Ayuntamientos y Diputaciones. Contratación menor simplificada, facturación FACe y programas"
+    },
+    {
+      "file": "src/app/(public)/mariachis/[provincia]/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/mariachis/[provincia]/page.tsx|350|pricerange: '#€ - #€',",
+      "example": "priceRange: '350€ - 850€',"
+    },
+    {
+      "file": "src/app/(public)/mariachis/[provincia]/page.tsx",
+      "value": 850,
+      "fingerprint": "src/app/(public)/mariachis/[provincia]/page.tsx|850|pricerange: '#€ - #€',",
+      "example": "priceRange: '350€ - 850€',"
+    },
+    {
+      "file": "src/app/(public)/mariachis/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/mariachis/page.tsx|100|description: 'mariachis profesionales en toda españa con precio cerrado desde #€. edwin agudelo (mariachi de gala) como voz de referencia,",
+      "example": "description: 'Mariachis profesionales en toda España con precio cerrado desde 350€. Edwin Agudelo (Mariachi de Gala) como voz de referencia,"
+    },
+    {
+      "file": "src/app/(public)/mariachis/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/mariachis/page.tsx|100|description: 'precio cerrado, voz de edwin agudelo, trajes de charro de gran gala y reserva con depósito de # € en stripe.'",
+      "example": "description: 'Precio cerrado, voz de Edwin Agudelo, trajes de charro de gran gala y reserva con depósito de 100 € en Stripe.'"
+    },
+    {
+      "file": "src/app/(public)/mariachis/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/mariachis/page.tsx|350|description: 'mariachis profesionales en toda españa con precio cerrado desde #€. edwin agudelo (mariachi de gala) como voz de referencia,",
+      "example": "description: 'Mariachis profesionales en toda España con precio cerrado desde 350€. Edwin Agudelo (Mariachi de Gala) como voz de referencia,"
+    },
+    {
+      "file": "src/app/(public)/productora-ear/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/productora-ear/page.tsx|100|'producción de bodas y eventos en toda españa: # landings provinciales, música en directo, sonido homologado ley #/#, depósito de #",
+      "example": "'Producción de bodas y eventos en toda España: 268 landings provinciales, música en directo, sonido homologado Ley 37/2003, depósito de 100 "
+    },
+    {
+      "file": "src/app/(public)/proveedores/[slug]/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/proveedores/[slug]/page.tsx|100|? `servicio profesional homologado de ${category} para bodas y eventos en ${location}. gestión centralizada vía productora ear con split sob",
+      "example": "? `Servicio profesional homologado de ${category} para bodas y eventos en ${location}. Gestión centralizada vía Productora EAR con Split Sob"
+    },
+    {
+      "file": "src/app/(public)/proveedores/[slug]/page.tsx",
+      "value": 900,
+      "fingerprint": "src/app/(public)/proveedores/[slug]/page.tsx|900|const pricedisplay = rawprovider.atomic_specs?.price || `precio desde ${rawprovider.baseprice || #}€`;",
+      "example": "const priceDisplay = rawProvider.atomic_specs?.price || `Precio desde ${rawProvider.basePrice || 900}€`;"
+    },
+    {
+      "file": "src/app/(public)/proveedores/layout.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/proveedores/layout.tsx|100|'directorio de fincas, música en directo, catering y sonido para bodas. el sello s-class se acredita ficha a ficha con teléfono real verific",
+      "example": "'Directorio de fincas, música en directo, catering y sonido para bodas. El sello S-Class se acredita ficha a ficha con teléfono real verific"
+    },
+    {
+      "file": "src/app/(public)/rider-tecnico/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/rider-tecnico/page.tsx|350|'rider técnico para producción de eventos ear. tarifa solista # € con audio, iluminación y electricidad profesional.',",
+      "example": "'Rider técnico para producción de eventos EAR. Tarifa Solista 350 € con audio, iluminación y electricidad profesional.',"
+    },
+    {
+      "file": "src/app/(public)/simulacion-mariachis/layout.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(public)/simulacion-mariachis/layout.tsx|100|'simulador de alta demanda de mariachis con flota en tiempo real. caché desde # € con depósito de # € en stripe (price-lock).',",
+      "example": "'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',"
+    },
+    {
+      "file": "src/app/(public)/simulacion-mariachis/layout.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/simulacion-mariachis/layout.tsx|350|'simulador de alta demanda de mariachis con flota en tiempo real. caché desde # € con depósito de # € en stripe (price-lock).',",
+      "example": "'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',"
+    },
+    {
+      "file": "src/app/(public)/vimume/faq/page.tsx",
+      "value": 12,
+      "fingerprint": "src/app/(public)/vimume/faq/page.tsx|12|q: \"#. ¿cómo se estructuran los costes y cuál es la base de precios?\",",
+      "example": "q: \"12. ¿Cómo se estructuran los costes y cuál es la base de precios?\","
+    },
+    {
+      "file": "src/app/(public)/vimume/inversion/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/(public)/vimume/inversion/page.tsx|350|{ type: \"piloto institucional (solista)\", price: \"#€ - #€\", desc: \"incluye diseño experiencial, ejecución y ajuste inicial de protocolo.",
+      "example": "{ type: \"Piloto Institucional (Solista)\", price: \"350€ - 450€\", desc: \"Incluye diseño experiencial, ejecución y ajuste inicial de protocolo."
+    },
+    {
+      "file": "src/app/(public)/vimume/inversion/page.tsx",
+      "value": 450,
+      "fingerprint": "src/app/(public)/vimume/inversion/page.tsx|450|{ type: \"piloto institucional (solista)\", price: \"#€ - #€\", desc: \"incluye diseño experiencial, ejecución y ajuste inicial de protocolo.",
+      "example": "{ type: \"Piloto Institucional (Solista)\", price: \"350€ - 450€\", desc: \"Incluye diseño experiencial, ejecución y ajuste inicial de protocolo."
+    },
+    {
+      "file": "src/app/(public)/vimume/inversion/page.tsx",
+      "value": 600,
+      "fingerprint": "src/app/(public)/vimume/inversion/page.tsx|600|{ type: \"ensemble institucional (grupo)\", price: \"#€ - #€\", desc: \"formato mariachi/agrupación para cierres de ciclo o eventos de gran e",
+      "example": "{ type: \"Ensemble Institucional (Grupo)\", price: \"600€ - 900€\", desc: \"Formato mariachi/agrupación para cierres de ciclo o eventos de gran e"
+    },
+    {
+      "file": "src/app/(public)/vimume/inversion/page.tsx",
+      "value": 900,
+      "fingerprint": "src/app/(public)/vimume/inversion/page.tsx|900|{ type: \"ensemble institucional (grupo)\", price: \"#€ - #€\", desc: \"formato mariachi/agrupación para cierres de ciclo o eventos de gran e",
+      "example": "{ type: \"Ensemble Institucional (Grupo)\", price: \"600€ - 900€\", desc: \"Formato mariachi/agrupación para cierres de ciclo o eventos de gran e"
+    },
+    {
+      "file": "src/app/(vendor)/vendor/inbox/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/(vendor)/vendor/inbox/page.tsx|100|insta_booked: { label: 'reservada #€', cls: 'bg-emerald-#/# border-emerald-#/# text-emerald-#' },",
+      "example": "INSTA_BOOKED: { label: 'Reservada 100€', cls: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' },"
+    },
+    {
+      "file": "src/app/actions/checkoutActions.ts",
+      "value": 100,
+      "fingerprint": "src/app/actions/checkoutActions.ts|100|throw new error(\"price_lock_rejected: engine_divergence. el depósito firmado no coincide con el price-lock inmutable del ssot (#,# €).\");",
+      "example": "throw new Error(\"PRICE_LOCK_REJECTED: ENGINE_DIVERGENCE. El depósito firmado no coincide con el Price-Lock inmutable del SSOT (100,00 €).\");"
+    },
+    {
+      "file": "src/app/actions/mariachiCheckoutActions.ts",
+      "value": 100,
+      "fingerprint": "src/app/actions/mariachiCheckoutActions.ts|100|return { ok: false, error: \"ssot_violation: el depósito calculado diverge del canónico (#,# €).\" };",
+      "example": "return { ok: false, error: \"SSOT_VIOLATION: El depósito calculado diverge del canónico (100,00 €).\" };"
+    },
+    {
+      "file": "src/app/actions/matcherActions.ts",
+      "value": 600,
+      "fingerprint": "src/app/actions/matcherActions.ts|600|budget: \"desde #€\",",
+      "example": "budget: \"Desde 600€\","
+    },
+    {
+      "file": "src/app/actions/matcherActions.ts",
+      "value": 850,
+      "fingerprint": "src/app/actions/matcherActions.ts|850|budget: \"desde #€\",",
+      "example": "budget: \"Desde 850€\","
+    },
+    {
+      "file": "src/app/actions/vendorActions.ts",
+      "value": 100,
+      "fingerprint": "src/app/actions/vendorActions.ts|100|notes: 'sesión neuro-musicoterapia # hz gamma. depósito stripe #€ price-lock pagado.',",
+      "example": "notes: 'Sesión Neuro-Musicoterapia 40 Hz Gamma. Depósito Stripe 100€ Price-Lock pagado.',"
+    },
+    {
+      "file": "src/app/actions/vendorActions.ts",
+      "value": 350,
+      "fingerprint": "src/app/actions/vendorActions.ts|350|notes: 'confirmado presupuesto base de #€. pendiente envío de repertorio.',",
+      "example": "notes: 'Confirmado presupuesto base de 350€. Pendiente envío de repertorio.',"
+    },
+    {
+      "file": "src/app/api/academy/download/route.ts",
+      "value": 600,
+      "fingerprint": "src/app/api/academy/download/route.ts|600|- efectos pista: #x cabezas móviles beam #r dmx + #x máquina de humo vertical led geyser.",
+      "example": "- Efectos Pista: 2x Cabezas Móviles Beam 7R DMX + 1x Máquina de Humo Vertical LED Geyser."
+    },
+    {
+      "file": "src/app/api/admin/artists/route.ts",
+      "value": 350,
+      "fingerprint": "src/app/api/admin/artists/route.ts|350|price: a.price || '# €',",
+      "example": "price: a.price || '350 €',"
+    },
+    {
+      "file": "src/app/api/admin/treasury/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/admin/treasury/route.ts|100|.min(deposit_min_eur, 'el depósito price-lock no puede ser inferior a #,# €')",
+      "example": ".min(DEPOSIT_MIN_EUR, 'El depósito Price-Lock no puede ser inferior a 100,00 €')"
+    },
+    {
+      "file": "src/app/api/ai/editor-copy/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/ai/editor-copy/route.ts|100|",
+      "example": ""
+    },
+    {
+      "file": "src/app/api/ai/editor-copy/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/ai/editor-copy/route.ts|100|- cierre: depósito stripe de #,# € (price-lock sha-#).",
+      "example": "- Cierre: Depósito Stripe de 100,00 € (Price-Lock SHA-256)."
+    },
+    {
+      "file": "src/app/api/ai/editor-copy/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/ai/editor-copy/route.ts|100|'desde el cóctel más íntimo a # dba hasta festejos de gran formato a # dba con limitadores telemáticos homologados. control milimétrico de",
+      "example": "'Desde el cóctel más íntimo a 75 dBA hasta festejos de gran formato a 98 dBA con limitadores telemáticos homologados. Control milimétrico de"
+    },
+    {
+      "file": "src/app/api/ai/editor-copy/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/ai/editor-copy/route.ts|100|];",
+      "example": "];"
+    },
+    {
+      "file": "src/app/api/ai/editor-copy/route.ts",
+      "value": 350,
+      "fingerprint": "src/app/api/ai/editor-copy/route.ts|350|- tarifa solista edwin agudelo: #,# €.",
+      "example": "- Tarifa solista Edwin Agudelo: 350,00 €."
+    },
+    {
+      "file": "src/app/api/ai/editor-copy/route.ts",
+      "value": 350,
+      "fingerprint": "src/app/api/ai/editor-copy/route.ts|350|generatedcopy = paragraphs[randomint(#, paragraphs.length)];",
+      "example": "generatedCopy = paragraphs[randomInt(0, paragraphs.length)];"
+    },
+    {
+      "file": "src/app/api/astra/systemPrompt.ts",
+      "value": 350,
+      "fingerprint": "src/app/api/astra/systemPrompt.ts|350|- **cierre inmediato:** eres un closer de ventas s-class, no una wikipedia. si el usuario pregunta precios, debes dar la cifra exacta inmedi",
+      "example": "- **Cierre Inmediato:** ERES UN CLOSER DE VENTAS S-CLASS, NO UNA WIKIPEDIA. Si el usuario pregunta PRECIOS, debes dar la cifra exacta inmedi"
+    },
+    {
+      "file": "src/app/api/concierge/chat/route.ts",
+      "value": 350,
+      "fingerprint": "src/app/api/concierge/chat/route.ts|350|- celíacos, veganos e intolerancias: elaboración adaptada en partida separada con suplemento de #,# € (sin suplemento). cuando pregunten po",
+      "example": "- Celíacos, veganos e intolerancias: elaboración adaptada en partida separada con suplemento de 0,00 € (sin suplemento). Cuando pregunten po"
+    },
+    {
+      "file": "src/app/api/concierge/chat/route.ts",
+      "value": 450,
+      "fingerprint": "src/app/api/concierge/chat/route.ts|450|label: `🛒 añadir dj & sonido bose (# €) · bloquear con ${deposito_stripe_eur} €`,",
+      "example": "label: `🛒 Añadir DJ & Sonido Bose (450 €) · Bloquear con ${DEPOSITO_STRIPE_EUR} €`,"
+    },
+    {
+      "file": "src/app/api/oracle/chat/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/oracle/chat/route.ts|100|' • **fecha solicitada** (para verificar bloqueo en calendario con depósito stripe de #,# €).',",
+      "example": "'   • **Fecha solicitada** (para verificar bloqueo en calendario con depósito Stripe de 100,00 €).',"
+    },
+    {
+      "file": "src/app/api/oracle/chat/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/oracle/chat/route.ts|100|'#. **doctrina cero trabajo gratis (identidad protegida):** nunca entregues el nombre comercial ni teléfono de un proveedor no reclamado (`d",
+      "example": "'2. **Doctrina Cero Trabajo Gratis (Identidad Protegida):** Nunca entregues el nombre comercial ni teléfono de un proveedor no reclamado (`D"
+    },
+    {
+      "file": "src/app/api/vendor/crm/leads/route.ts",
+      "value": 100,
+      "fingerprint": "src/app/api/vendor/crm/leads/route.ts|100|body: 'perfecto, os envío el enlace de price-lock de #€ para sellar fecha.',",
+      "example": "body: 'Perfecto, os envío el enlace de Price-Lock de 100€ para sellar fecha.',"
+    },
+    {
+      "file": "src/app/artistas/ArtistasNationalCatalogClient.tsx",
+      "value": 100,
+      "fingerprint": "src/app/artistas/ArtistasNationalCatalogClient.tsx|100|cantante, tenor lírico y compositor con más de # años de oficio escénico. show solista premium (# €, # km incluidos) con acústica bose",
+      "example": "Cantante, tenor lírico y compositor con más de 25 años de oficio escénico. Show Solista Premium (550 €, 100 km incluidos) con acústica Bose "
+    },
+    {
+      "file": "src/app/artistas/ArtistasNationalCatalogClient.tsx",
+      "value": 350,
+      "fingerprint": "src/app/artistas/ArtistasNationalCatalogClient.tsx|350|badge: '#€ base',",
+      "example": "badge: '350€ Base',"
+    },
+    {
+      "file": "src/app/artistas/ArtistasNationalCatalogClient.tsx",
+      "value": 550,
+      "fingerprint": "src/app/artistas/ArtistasNationalCatalogClient.tsx|550|cantante, tenor lírico y compositor con más de # años de oficio escénico. show solista premium (# €, # km incluidos) con acústica bose",
+      "example": "Cantante, tenor lírico y compositor con más de 25 años de oficio escénico. Show Solista Premium (550 €, 100 km incluidos) con acústica Bose "
+    },
+    {
+      "file": "src/app/boda/reserva-confirmada/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/boda/reserva-confirmada/page.tsx|100|'tu fianza de # € está verificada. sigue en vivo el convoy logístico hacia tu finca.',",
+      "example": "'Tu fianza de 100 € está verificada. Sigue en vivo el convoy logístico hacia tu finca.',"
+    },
+    {
+      "file": "src/app/pro/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/pro/page.tsx|100|\"stripe price lock deposito #\"",
+      "example": "\"stripe price lock deposito 100\""
+    },
+    {
+      "file": "src/app/reservar/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/reservar/page.tsx|100|\"reserva oficial con garantía contractual y depósito de # € en stripe. elige entre el solista insignia edwin agudelo (# €) o explora el",
+      "example": "\"Reserva oficial con garantía contractual y depósito de 100 € en Stripe. Elige entre el Solista Insignia Edwin Agudelo (350 €) o explora el "
+    },
+    {
+      "file": "src/app/reservar/page.tsx",
+      "value": 350,
+      "fingerprint": "src/app/reservar/page.tsx|350|\"reserva oficial con garantía contractual y depósito de # € en stripe. elige entre el solista insignia edwin agudelo (# €) o explora el",
+      "example": "\"Reserva oficial con garantía contractual y depósito de 100 € en Stripe. Elige entre el Solista Insignia Edwin Agudelo (350 €) o explora el "
+    },
+    {
+      "file": "src/app/reservar/solista/layout.tsx",
+      "value": 100,
+      "fingerprint": "src/app/reservar/solista/layout.tsx|100|'solista de gala para bodas y cócteles. caché # € con depósito de # € en stripe (price-lock). acústica #-# dba y relevo inmediato < #",
+      "example": "'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock). Acústica 70-80 dBA y relevo inmediato < 90"
+    },
+    {
+      "file": "src/app/reservar/solista/layout.tsx",
+      "value": 100,
+      "fingerprint": "src/app/reservar/solista/layout.tsx|100|'solista de gala para bodas y cócteles. caché # € con depósito de # € en stripe (price-lock).',",
+      "example": "'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock).',"
+    },
+    {
+      "file": "src/app/reservar/solista/layout.tsx",
+      "value": 350,
+      "fingerprint": "src/app/reservar/solista/layout.tsx|350|'solista de gala para bodas y cócteles. caché # € con depósito de # € en stripe (price-lock). acústica #-# dba y relevo inmediato < #",
+      "example": "'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock). Acústica 70-80 dBA y relevo inmediato < 90"
+    },
+    {
+      "file": "src/app/reservar/solista/layout.tsx",
+      "value": 350,
+      "fingerprint": "src/app/reservar/solista/layout.tsx|350|'solista de gala para bodas y cócteles. caché # € con depósito de # € en stripe (price-lock).',",
+      "example": "'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock).',"
+    },
+    {
+      "file": "src/app/reservar/solista/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/reservar/solista/page.tsx|100|`hola edwin, he seleccionado a *${selectedartist.name}* (${selectedartist.role}) para la fecha del ${formattedselecteddate} a ${loctext} (fi",
+      "example": "`Hola Edwin, he seleccionado a *${selectedArtist.name}* (${selectedArtist.role}) para la fecha del ${formattedSelectedDate} a ${locText} (fi"
+    },
+    {
+      "file": "src/app/reservar/solista/page.tsx",
+      "value": 100,
+      "fingerprint": "src/app/reservar/solista/page.tsx|100|animate={{ opacity: #, y: # }}",
+      "example": "animate={{ opacity: 1, y: 0 }}"
+    },
+    {
+      "file": "src/components/admin/MobileExperienceSelectorOLED.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/MobileExperienceSelectorOLED.tsx|100|let reply = 'edwin agudelo garantiza el rider bose f# # y microfonía shure beta #a con split soberano #/#/# y reserva de #€ en strip",
+      "example": "let reply = 'Edwin Agudelo garantiza el rider Bose F1 812 y microfonía Shure Beta 87A con split soberano 80/10/10 y reserva de 100€ en Strip"
+    },
+    {
+      "file": "src/components/admin/MobileExperienceSelectorOLED.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/MobileExperienceSelectorOLED.tsx|100|reply = 'la reserva se formaliza con #,# € mediante stripe con firma price-lock sha-# inmutable por # horas.';",
+      "example": "reply = 'La reserva se formaliza con 100,00 € mediante Stripe con firma Price-Lock SHA-256 inmutable por 48 horas.';"
+    },
+    {
+      "file": "src/components/admin/MobileExperienceSelectorOLED.tsx",
+      "value": 350,
+      "fingerprint": "src/components/admin/MobileExperienceSelectorOLED.tsx|350|reply = `tarifa base solista: #,# €. distancia calculada (${simkm} km desde méntrida): +${kmcost} € en transporte. total actual: ${totals",
+      "example": "reply = `Tarifa Base Solista: 350,00 €. Distancia calculada (${simKm} km desde Méntrida): +${kmCost} € en transporte. Total actual: ${totalS"
+    },
+    {
+      "file": "src/components/admin/MobileExperienceSelectorOLED.tsx",
+      "value": 75,
+      "fingerprint": "src/components/admin/MobileExperienceSelectorOLED.tsx|75|reply = 'en b#g y residencias: límite acústico < # db spl y contrato menor art. # lcsp fijado preventivamente en < #.#,# € (#%).';",
+      "example": "reply = 'En B2G y residencias: Límite acústico < 75 dB SPL y contrato menor Art. 118 LCSP fijado preventivamente en < 14.250,00 € (95%).';"
+    },
+    {
+      "file": "src/components/admin/MobileFusionAdminStudio.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/MobileFusionAdminStudio.tsx|100|{opt.label}",
+      "example": "{opt.label}"
+    },
+    {
+      "file": "src/components/admin/MobileFusionAdminStudio.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/MobileFusionAdminStudio.tsx|100|</label>",
+      "example": "</label>"
+    },
+    {
+      "file": "src/components/admin/MobileFusionAdminStudio.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/MobileFusionAdminStudio.tsx|100|desc: 'dynamic island + tinder swipe + timeline bodas.net + slide-to-lock #€ directo en la home.',",
+      "example": "desc: 'Dynamic Island + Tinder Swipe + Timeline Bodas.net + Slide-to-Lock 100€ directo en la Home.',"
+    },
+    {
+      "file": "src/components/admin/MobileFusionAdminStudio.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/MobileFusionAdminStudio.tsx|100|tagline: 'dynamic island + tinder swipe + timeline bodas.net + slide-to-lock #€',",
+      "example": "tagline: 'Dynamic Island + Tinder Swipe + Timeline Bodas.net + Slide-to-Lock 100€',"
+    },
+    {
+      "file": "src/components/admin/OmegaHybridCompilerPanel.tsx",
+      "value": 350,
+      "fingerprint": "src/components/admin/OmegaHybridCompilerPanel.tsx|350|<textarea",
+      "example": "<textarea"
+    },
+    {
+      "file": "src/components/admin/OperationalTrainingManual.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/OperationalTrainingManual.tsx|100|'“lo entendemos perfectamente. la diferencia es que en bodas.net pagas una tarifa fija mensual compitiendo con otros # proveedores por el m",
+      "example": "'“Lo entendemos perfectamente. La diferencia es que en Bodas.net pagas una tarifa fija mensual compitiendo con otros 40 proveedores por el m"
+    },
+    {
+      "file": "src/components/admin/OperationalTrainingManual.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/OperationalTrainingManual.tsx|100|'“porque el tiempo de nuestros artistas y el de los novios es sagrado. el depósito de #€ bloquea la fecha con un hash sha-# criptográfic",
+      "example": "'“Porque el tiempo de nuestros artistas y el de los novios es sagrado. El depósito de 100€ bloquea la fecha con un hash SHA-256 criptográfic"
+    },
+    {
+      "file": "src/components/admin/OperationalTrainingManual.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/OperationalTrainingManual.tsx|100|<button",
+      "example": "<button"
+    },
+    {
+      "file": "src/components/admin/OperationalTrainingManual.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/OperationalTrainingManual.tsx|100|objection: '“¿por qué pedís un depósito de # € antes de hablar?”',",
+      "example": "objection: '“¿Por qué pedís un depósito de 100 € antes de hablar?”',"
+    },
+    {
+      "file": "src/components/admin/PartnerShowcaseTelemetryCard.tsx",
+      "value": 100,
+      "fingerprint": "src/components/admin/PartnerShowcaseTelemetryCard.tsx|100|{ label: 'bloqueos # €', value: live ? live.deposit_lock_clicks : null, icon: lock },",
+      "example": "{ label: 'Bloqueos 100 €', value: live ? live.deposit_lock_clicks : null, icon: Lock },"
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 100,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|100|},",
+      "example": "},"
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 100,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|100|totalvalueestimate: \"#,# €\",",
+      "example": "totalValueEstimate: \"750,00 €\","
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 350,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|350|detail: \"entregado en mano durante el tema de apertura para que se lo ofrezcas a tu pareja, madre o persona homenajeada.\"",
+      "example": "detail: \"Entregado en mano durante el tema de apertura para que se lo ofrezcas a tu pareja, madre o persona homenajeada.\""
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 350,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|350|question: \"¿se puede ampliar a grupo o mariachi completo si decidimos crecer?\",",
+      "example": "question: \"¿Se puede ampliar a Grupo o Mariachi completo si decidimos crecer?\","
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 350,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|350|title: \"sonido bose #.#w impecable\",",
+      "example": "title: \"Sonido Bose 2.000W Impecable\","
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 600,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|600|question: \"¿qué ocurre si la ceremonia o la cena se retrasa?\",",
+      "example": "question: \"¿Qué ocurre si la ceremonia o la cena se retrasa?\","
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 750,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|750|spec: \"ramo de flores de cortesía\",",
+      "example": "spec: \"Ramo de Flores de Cortesía\","
+    },
+    {
+      "file": "src/components/artists/ArtistCinematicProfile.tsx",
+      "value": 900,
+      "fingerprint": "src/components/artists/ArtistCinematicProfile.tsx|900|question: \"¿qué ocurre si la ceremonia o la cena se retrasa?\",",
+      "example": "question: \"¿Qué ocurre si la ceremonia o la cena se retrasa?\","
+    },
+    {
+      "file": "src/components/artists/ArtistPanel360.tsx",
+      "value": 100,
+      "fingerprint": "src/components/artists/ArtistPanel360.tsx|100|</div>",
+      "example": "</div>"
+    },
+    {
+      "file": "src/components/Astra/EarConcierge.tsx",
+      "value": 100,
+      "fingerprint": "src/components/Astra/EarConcierge.tsx|100|aria-label={isprocessing ? 'procesando pago de reserva' : 'confirmar reserva s-class por # euros'}",
+      "example": "aria-label={isProcessing ? 'Procesando pago de reserva' : 'Confirmar reserva S-Class por 100 euros'}"
+    },
+    {
+      "file": "src/components/b2g/B2GMunicipalFastTrackPortal.tsx",
+      "value": 21,
+      "fingerprint": "src/components/b2g/B2GMunicipalFastTrackPortal.tsx|21|- iva aplicable (#%): ${cuotaiva.tolocalestring('es-es', { minimumfractiondigits: # })} €",
+      "example": "- IVA Aplicable (21%): ${cuotaIva.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €"
+    },
+    {
+      "file": "src/components/calculator/SovereignBudgetPlanner.tsx",
+      "value": 100,
+      "fingerprint": "src/components/calculator/SovereignBudgetPlanner.tsx|100|`quiero verificar disponibilidad con este presupuesto cerrado y coordinar los # € de price-lock.`",
+      "example": "`Quiero verificar disponibilidad con este presupuesto cerrado y coordinar los 100 € de Price-Lock.`"
+    },
+    {
+      "file": "src/components/calculator/SovereignBudgetPlanner.tsx",
+      "value": 350,
+      "fingerprint": "src/components/calculator/SovereignBudgetPlanner.tsx|350|description: 'solista edwin agudelo (#€), mariachis, cuartetos de cuerda, djs y sonido bose f#.'",
+      "example": "description: 'Solista Edwin Agudelo (350€), Mariachis, Cuartetos de cuerda, DJs y sonido Bose F1.'"
+    },
+    {
+      "file": "src/components/calculator/SovereignBudgetPlanner.tsx",
+      "value": 350,
+      "fingerprint": "src/components/calculator/SovereignBudgetPlanner.tsx|350|text: `música: el caché mínimo oficial de un solista acústico lírico con sonido bose es de # €. con ${musicacat.allocated} € la partida qu",
+      "example": "text: `Música: El caché mínimo oficial de un solista acústico lírico con sonido Bose es de 350 €. Con ${musicaCat.allocated} € la partida qu"
+    },
+    {
+      "file": "src/components/catalog/DynamicIntentSelector.tsx",
+      "value": 350,
+      "fingerprint": "src/components/catalog/DynamicIntentSelector.tsx|350|badge: \"solista # € • bose f#\",",
+      "example": "badge: \"Solista 350 € • Bose F1\","
+    },
+    {
+      "file": "src/components/chat/AIConciergeDock.tsx",
+      "value": 100,
+      "fingerprint": "src/components/chat/AIConciergeDock.tsx|100|</span>",
+      "example": "</span>"
+    },
+    {
+      "file": "src/components/checkout/SovereignCollectiveEventBuilder.tsx",
+      "value": 350,
+      "fingerprint": "src/components/checkout/SovereignCollectiveEventBuilder.tsx|350|horquilla: '# € - # €',",
+      "example": "horquilla: '350 € - 550 €',"
+    },
+    {
+      "file": "src/components/checkout/SovereignCollectiveEventBuilder.tsx",
+      "value": 450,
+      "fingerprint": "src/components/checkout/SovereignCollectiveEventBuilder.tsx|450|horquilla: '# € - # €',",
+      "example": "horquilla: '450 € - 700 €',"
+    },
+    {
+      "file": "src/components/checkout/SovereignCollectiveEventBuilder.tsx",
+      "value": 550,
+      "fingerprint": "src/components/checkout/SovereignCollectiveEventBuilder.tsx|550|horquilla: '# € - # €',",
+      "example": "horquilla: '350 € - 550 €',"
+    },
+    {
+      "file": "src/components/checkout/SovereignCollectiveEventBuilder.tsx",
+      "value": 600,
+      "fingerprint": "src/components/checkout/SovereignCollectiveEventBuilder.tsx|600|horquilla: '# € - # €',",
+      "example": "horquilla: '300 € - 600 €',"
+    },
+    {
+      "file": "src/components/checkout/SovereignCollectiveEventBuilder.tsx",
+      "value": 750,
+      "fingerprint": "src/components/checkout/SovereignCollectiveEventBuilder.tsx|750|horquilla: '# € - # €',",
+      "example": "horquilla: '350 € - 750 €',"
+    },
+    {
+      "file": "src/components/concierge/SovereignConciergeWidget.tsx",
+      "value": 350,
+      "fingerprint": "src/components/concierge/SovereignConciergeWidget.tsx|350|greeting: `bienvenido a restaurante ezkertza berria (santo domingo hiribidea, # · derio, bizkaia). alta brasa al carbón de encina y sarmien",
+      "example": "greeting: `Bienvenido a Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia). Alta brasa al carbón de encina y sarmien"
+    },
+    {
+      "file": "src/components/dev/DevVisualAuditor.tsx",
+      "value": 100,
+      "fingerprint": "src/components/dev/DevVisualAuditor.tsx|100|value={directive}",
+      "example": "value={directive}"
+    },
+    {
+      "file": "src/components/editor/GlobalLiveVisualEditor.tsx",
+      "value": 100,
+      "fingerprint": "src/components/editor/GlobalLiveVisualEditor.tsx|100|<button",
+      "example": "<button"
+    },
+    {
+      "file": "src/components/ezkertza-berria/EzkertzaSeatingWowSection.tsx",
+      "value": 350,
+      "fingerprint": "src/components/ezkertza-berria/EzkertzaSeatingWowSection.tsx|350|hint: 'desde # € · cabina y sonido de sala',",
+      "example": "hint: 'Desde 350 € · Cabina y sonido de sala',"
+    },
+    {
+      "file": "src/components/ezkertza-berria/EzkertzaSeatingWowSection.tsx",
+      "value": 600,
+      "fingerprint": "src/components/ezkertza-berria/EzkertzaSeatingWowSection.tsx|600|hint: 'desde # € · traslado nupcial',",
+      "example": "hint: 'Desde 600 € · Traslado nupcial',"
+    },
+    {
+      "file": "src/components/fincas/FincasParabodaBridgeModal.tsx",
+      "value": 100,
+      "fingerprint": "src/components/fincas/FincasParabodaBridgeModal.tsx|100|disabled={estado === 'loading'}",
+      "example": "disabled={estado === 'loading'}"
+    },
+    {
+      "file": "src/components/fincas/JardinesLaCartujaGrandSlam.tsx",
+      "value": 100,
+      "fingerprint": "src/components/fincas/JardinesLaCartujaGrandSlam.tsx|100|subtext: \"garantía de depósito #,# € con inmutabilidad de tarifa sha-#.\",",
+      "example": "subtext: \"Garantía de depósito 100,00 € con inmutabilidad de tarifa SHA-256.\","
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProCampusTab.tsx",
+      "value": 100,
+      "fingerprint": "src/components/fincas/sclass-pro/ProCampusTab.tsx|100|\"«para garantizaros que ningún otro evento pueda ocupar vuestro [fecha], generamos un enlace seguro de stripe con el depósito oficial de #",
+      "example": "\"«Para garantizaros que ningún otro evento pueda ocupar vuestro [Fecha], generamos un enlace seguro de Stripe con el depósito oficial de 100"
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProCampusTab.tsx",
+      "value": 100,
+      "fingerprint": "src/components/fincas/sclass-pro/ProCampusTab.tsx|100|\"el #% del tiempo de los músicos se pierde con parejas que no tienen intención real de compra o comparan a ciegas. el depósito de # € sep",
+      "example": "\"El 80% del tiempo de los músicos se pierde con parejas que no tienen intención real de compra o comparan a ciegas. El depósito de 100 € sep"
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProCampusTab.tsx",
+      "value": 100,
+      "fingerprint": "src/components/fincas/sclass-pro/ProCampusTab.tsx|100|title: \"el filtro del depósito de #,# € stripe price-lock\",",
+      "example": "title: \"El Filtro del Depósito de 100,00 € Stripe Price-Lock\","
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProCampusTab.tsx",
+      "value": 350,
+      "fingerprint": "src/components/fincas/sclass-pro/ProCampusTab.tsx|350|\"«comprendo vuestro presupuesto. mi tarifa de # € está blindada porque incluye no solo la voz en directo, sino el sistema bose f# de alta",
+      "example": "\"«Comprendo vuestro presupuesto. Mi tarifa de 350 € está blindada porque incluye no solo la voz en directo, sino el sistema Bose F1 de alta "
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProCampusTab.tsx",
+      "value": 350,
+      "fingerprint": "src/components/fincas/sclass-pro/ProCampusTab.tsx|350|title: \"defensa inquebrantable de la tarifa de #,# € sin descuentos\",",
+      "example": "title: \"Defensa Inquebrantable de la Tarifa de 350,00 € Sin Descuentos\","
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx",
+      "value": 100,
+      "fingerprint": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx|100|reply = `hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaevento} es de altísima demanda y solo mantenemos un e",
+      "example": "reply = `Hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaEvento} es de altísima demanda y solo mantenemos un e"
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx",
+      "value": 350,
+      "fingerprint": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx|350|reply = `hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaevento} es de altísima demanda y solo mantenemos un e",
+      "example": "reply = `Hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaEvento} es de altísima demanda y solo mantenemos un e"
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx",
+      "value": 350,
+      "fingerprint": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx|350|reply = `hola ${item.novios}, un placer saludarte. soy edwin agudelo de productora ear. para tu fecha del ${item.fechaevento}${item.comensal",
+      "example": "reply = `Hola ${item.novios}, un placer saludarte. Soy Edwin Agudelo de Productora EAR. Para tu fecha del ${item.fechaEvento}${item.comensal"
+    },
+    {
+      "file": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx",
+      "value": 75,
+      "fingerprint": "src/components/fincas/sclass-pro/ProSolicitudesTab.tsx|75|reply = `hola ${item.novios}, un placer saludarte. soy edwin agudelo de productora ear. para tu fecha del ${item.fechaevento}${item.comensal",
+      "example": "reply = `Hola ${item.novios}, un placer saludarte. Soy Edwin Agudelo de Productora EAR. Para tu fecha del ${item.fechaEvento}${item.comensal"
+    },
+    {
+      "file": "src/components/harvested/SovereignAnalyticsKitView.tsx",
+      "value": 100,
+      "fingerprint": "src/components/harvested/SovereignAnalyticsKitView.tsx|100|{ step: '#. depósito # € stripe', count: '#% sin fuga', width: '#%', color: 'bg-[#ecb#]' },",
+      "example": "{ step: '04. Depósito 100 € Stripe', count: '100% Sin Fuga', width: '25%', color: 'bg-[#ecb613]' },"
+    },
+    {
+      "file": "src/components/harvested/SovereignAppUiKitCollection.tsx",
+      "value": 100,
+      "fingerprint": "src/components/harvested/SovereignAppUiKitCollection.tsx|100|description: 'cajón de carrito recuperable, pasos de fianza deducible de # €, upsell de sonido y recibo claro.',",
+      "example": "description: 'Cajón de carrito recuperable, pasos de fianza deducible de 100 €, upsell de sonido y recibo claro.',"
+    },
+    {
+      "file": "src/components/help/ProfileInteractiveHelpModal.tsx",
+      "value": 100,
+      "fingerprint": "src/components/help/ProfileInteractiveHelpModal.tsx|100|label: \"depósito price-lock (# €)\",",
+      "example": "label: \"Depósito Price-Lock (100 €)\","
+    },
+    {
+      "file": "src/components/help/ProfileInteractiveHelpModal.tsx",
+      "value": 350,
+      "fingerprint": "src/components/help/ProfileInteractiveHelpModal.tsx|350|label: \"tarifa base oficial (≥ # €)\",",
+      "example": "label: \"Tarifa Base Oficial (≥ 350 €)\","
+    },
+    {
+      "file": "src/components/home/SovereignHomeHeroNodes.tsx",
+      "value": 100,
+      "fingerprint": "src/components/home/SovereignHomeHeroNodes.tsx|100|assistantgreeting: 'hola, te ayudo a calcular el presupuesto exacto [aforo x menú + alquiler + depósito # €] con fincas verificadas #fa.',",
+      "example": "assistantGreeting: 'Hola, te ayudo a calcular el presupuesto exacto [Aforo x Menú + Alquiler + Depósito 100 €] con fincas verificadas 2FA.',"
+    },
+    {
+      "file": "src/components/home/SovereignHomeHeroNodes.tsx",
+      "value": 100,
+      "fingerprint": "src/components/home/SovereignHomeHeroNodes.tsx|100|assistantgreeting: 'reserva artistas sin inflar cachés. el #% va directo al artista ejecutor con fianza de # € deducible.',",
+      "example": "assistantGreeting: 'Reserva artistas sin inflar cachés. El 80% va directo al artista ejecutor con fianza de 100 € deducible.',"
+    },
+    {
+      "file": "src/components/home/SovereignHomeHeroNodes.tsx",
+      "value": 350,
+      "fingerprint": "src/components/home/SovereignHomeHeroNodes.tsx|350|<span>abrir visor del dossier clínico (pdf)</span>",
+      "example": "<span>Abrir Visor del Dossier Clínico (PDF)</span>"
+    },
+    {
+      "file": "src/components/home/SovereignHomeHeroNodes.tsx",
+      "value": 350,
+      "fingerprint": "src/components/home/SovereignHomeHeroNodes.tsx|350|desc: 'voz lírica y repertorio de gala. tarifa base inviolable de #,# €.',",
+      "example": "desc: 'Voz lírica y repertorio de gala. Tarifa base inviolable de 350,00 €.',"
+    },
+    {
+      "file": "src/components/home/SovereignThreeDoorsDistributor.tsx",
+      "value": 100,
+      "fingerprint": "src/components/home/SovereignThreeDoorsDistributor.tsx|100|`solistas de conservatorio desde ${tarifa_base_solista_eur} € (# km incluidos)`,",
+      "example": "`Solistas de conservatorio desde ${TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos)`,"
+    },
+    {
+      "file": "src/components/mariachi/MariachiB2GProduction.tsx",
+      "value": 900,
+      "fingerprint": "src/components/mariachi/MariachiB2GProduction.tsx|900|{ item: 'grupo electrógeno (si no hay acometida)', rangeeur: '# – # €' },",
+      "example": "{ item: 'Grupo electrógeno (si no hay acometida)', rangeEUR: '300 – 900 €' },"
+    },
+    {
+      "file": "src/components/mariachi/MariachiDispatchConsole.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mariachi/MariachiDispatchConsole.tsx|100|`\\n¿podemos confirmar disponibilidad antes de bloquear con la fianza de # €?`,",
+      "example": "`\\n¿Podemos confirmar disponibilidad antes de bloquear con la fianza de 100 €?`,"
+    },
+    {
+      "file": "src/components/mariachi/MariachiJoinNetwork.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mariachi/MariachiJoinNetwork.tsx|100|title: '# · deposita # €',",
+      "example": "title: '2 · Deposita 100 €',"
+    },
+    {
+      "file": "src/components/mariachi/MariachiLandingCta.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mariachi/MariachiLandingCta.tsx|100|{loading ? 'conectando...' : 'bloquear fecha (# €)'}",
+      "example": "{loading ? 'Conectando...' : 'Bloquear Fecha (100 €)'}"
+    },
+    {
+      "file": "src/components/mariachi/MariachiPricingPacks.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mariachi/MariachiPricingPacks.tsx|100|'depósito # € con bloqueo atómico de fecha',",
+      "example": "'Depósito 100 € con bloqueo atómico de fecha',"
+    },
+    {
+      "file": "src/components/mariachi/MariachiPricingPacks.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mariachi/MariachiPricingPacks.tsx|100|'depósito # € descontado íntegro del total',",
+      "example": "'Depósito 100 € descontado íntegro del total',"
+    },
+    {
+      "file": "src/components/mariachi/MariachiPricingPacks.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mariachi/MariachiPricingPacks.tsx|100|`• tarifa: ${pack.baseprice} € (depósito # € deducible)\\n` +",
+      "example": "`• Tarifa: ${pack.basePrice} € (depósito 100 € deducible)\\n` +"
+    },
+    {
+      "file": "src/components/mariachi/MariachiReviews.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mariachi/MariachiReviews.tsx|100|comment: \"poder bloquear la fecha al instante con #€ en stripe y hablar por whatsapp con edwin nos dio una tranquilidad total. llegaron ex",
+      "example": "comment: \"Poder bloquear la fecha al instante con 100€ en Stripe y hablar por WhatsApp con Edwin nos dio una tranquilidad total. Llegaron ex"
+    },
+    {
+      "file": "src/components/marketplace/SovereignRosterGrid.tsx",
+      "value": 100,
+      "fingerprint": "src/components/marketplace/SovereignRosterGrid.tsx|100|{ label: \"depósito stripe · # € sha-#\", color: \"#aad#cd\" },",
+      "example": "{ label: \"DEPÓSITO STRIPE · 100 € SHA-256\", color: \"#AAD6CD\" },"
+    },
+    {
+      "file": "src/components/mobile-fusion/Archetype10_SovereignFusionMaster.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/Archetype10_SovereignFusionMaster.tsx|100|`👑 ear os sovereign master fusion (all-in-one):\\n- artista: ${sovereign_artist.name} (${sovereign_artist.badge})\\n- formato: ${selectedform",
+      "example": "`👑 EAR OS SOVEREIGN MASTER FUSION (ALL-IN-ONE):\\n- Artista: ${SOVEREIGN_ARTIST.name} (${SOVEREIGN_ARTIST.badge})\\n- Formato: ${selectedForm"
+    },
+    {
+      "file": "src/components/mobile-fusion/Archetype10_SovereignFusionMaster.tsx",
+      "value": 12,
+      "fingerprint": "src/components/mobile-fusion/Archetype10_SovereignFusionMaster.tsx|12|`👑 ear os sovereign master fusion (all-in-one):\\n- artista: ${sovereign_artist.name} (${sovereign_artist.badge})\\n- formato: ${selectedform",
+      "example": "`👑 EAR OS SOVEREIGN MASTER FUSION (ALL-IN-ONE):\\n- Artista: ${SOVEREIGN_ARTIST.name} (${SOVEREIGN_ARTIST.badge})\\n- Formato: ${selectedForm"
+    },
+    {
+      "file": "src/components/mobile-fusion/Archetype2_UberRadar.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/Archetype2_UberRadar.tsx|100|`🚨 despacho uber s-class ear os\\n- formato: ${activeformat.name}\\n- destino: ${citytarget} (${distancekm} km)\\n- asistentes: ${paxcount} pa",
+      "example": "`🚨 DESPACHO UBER S-CLASS EAR OS\\n- Formato: ${activeFormat.name}\\n- Destino: ${cityTarget} (${distanceKm} km)\\n- Asistentes: ${paxCount} pa"
+    },
+    {
+      "file": "src/components/mobile-fusion/Archetype3_AirbnbBento.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/Archetype3_AirbnbBento.tsx|100|`hola edwin, deseo reservar la experiencia airbnb s-class:\\n- formato: ${selectedformat.name} (${selectedformat.baseprice}€)\\n- fecha: ${eve",
+      "example": "`Hola Edwin, deseo reservar la Experiencia Airbnb S-Class:\\n- Formato: ${selectedFormat.name} (${selectedFormat.basePrice}€)\\n- Fecha: ${eve"
+    },
+    {
+      "file": "src/components/mobile-fusion/Archetype5_CyberGlassDock.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/Archetype5_CyberGlassDock.tsx|100|`⚡ cyber-luxe dock s-class:\\n- formato: ${currenttier.name}\\n- tarifa base: ${currenttier.baseprice}€\\n- asistentes: ${pax} pax\\n- potencia:",
+      "example": "`⚡ CYBER-LUXE DOCK S-CLASS:\\n- Formato: ${currentTier.name}\\n- Tarifa Base: ${currentTier.basePrice}€\\n- Asistentes: ${pax} pax\\n- Potencia:"
+    },
+    {
+      "file": "src/components/mobile-fusion/Archetype5_CyberGlassDock.tsx",
+      "value": 12,
+      "fingerprint": "src/components/mobile-fusion/Archetype5_CyberGlassDock.tsx|12|`⚡ cyber-luxe dock s-class:\\n- formato: ${currenttier.name}\\n- tarifa base: ${currenttier.baseprice}€\\n- asistentes: ${pax} pax\\n- potencia:",
+      "example": "`⚡ CYBER-LUXE DOCK S-CLASS:\\n- Formato: ${currentTier.name}\\n- Tarifa Base: ${currentTier.basePrice}€\\n- Asistentes: ${pax} pax\\n- Potencia:"
+    },
+    {
+      "file": "src/components/mobile-fusion/Archetype7_WeddingMoodboardConcierge.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/Archetype7_WeddingMoodboardConcierge.tsx|100|`✨ concierge moodboard s-class:\\n- estética elegida: ${currentaesthetic.name}\\n- formato recomendado: ${matchedformat.name}\\n- presión acúst",
+      "example": "`✨ CONCIERGE MOODBOARD S-CLASS:\\n- Estética Elegida: ${currentAesthetic.name}\\n- Formato Recomendado: ${matchedFormat.name}\\n- Presión Acúst"
+    },
+    {
+      "file": "src/components/mobile-fusion/Combo1_VipWeddingGala.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/Combo1_VipWeddingGala.tsx|100|`depósito stripe: # € (price-lock atómico)\\n` +",
+      "example": "`DEPÓSITO STRIPE: 100 € (Price-Lock Atómico)\\n` +"
+    },
+    {
+      "file": "src/components/mobile-fusion/LeadTemperatureRouter.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/LeadTemperatureRouter.tsx|100|badge: 'price-lock stripe #€',",
+      "example": "badge: 'PRICE-LOCK STRIPE 100€',"
+    },
+    {
+      "file": "src/components/mobile-fusion/LeadTemperatureRouter.tsx",
+      "value": 100,
+      "fingerprint": "src/components/mobile-fusion/LeadTemperatureRouter.tsx|100|desc: 'tengo fecha confirmada y quiero bloquear la exclusividad con #€ de depósito',",
+      "example": "desc: 'Tengo fecha confirmada y quiero bloquear la exclusividad con 100€ de depósito',"
+    },
+    {
+      "file": "src/components/onboarding/SovereignMobileOnboardingAndPaywall.tsx",
+      "value": 100,
+      "fingerprint": "src/components/onboarding/SovereignMobileOnboardingAndPaywall.tsx|100|{ label: 'calculando fianza deducible stripe price-lock (#,# €)', status: 'in_progress' },",
+      "example": "{ label: 'Calculando fianza deducible Stripe Price-Lock (100,00 €)', status: 'in_progress' },"
+    },
+    {
+      "file": "src/components/oraculo/OraculoPublicDrawer.tsx",
+      "value": 100,
+      "fingerprint": "src/components/oraculo/OraculoPublicDrawer.tsx|100|{ label: '🔒 depósito y reserva de fecha', query: '¿cómo funciona el depósito de reserva de # €?' }",
+      "example": "{ label: '🔒 Depósito y Reserva de Fecha', query: '¿Cómo funciona el depósito de reserva de 100 €?' }"
+    },
+    {
+      "file": "src/components/oraculo/OraculoPublicDrawer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/oraculo/OraculoPublicDrawer.tsx|350|botresponse = `gracias por tu consulta. edwin agudelo ofrece formatos desde solista (# €) hasta gran ensamble imperial (#.# €). puedes c",
+      "example": "botResponse = `Gracias por tu consulta. Edwin Agudelo ofrece formatos desde Solista (350 €) hasta Gran Ensamble Imperial (1.400 €). Puedes c"
+    },
+    {
+      "file": "src/components/otzarreta/OtzarretaExecutiveDeck.tsx",
+      "value": 100,
+      "fingerprint": "src/components/otzarreta/OtzarretaExecutiveDeck.tsx|100|subtitle: 'atención en < # segundos y cobro de fianza stripe # €',",
+      "example": "subtitle: 'Atención en < 60 segundos y cobro de fianza Stripe 100 €',"
+    },
+    {
+      "file": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx",
+      "value": 100,
+      "fingerprint": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx|100|desc: 'desde # € según dossier oficial: sonorización adicional y pantalla para discursos o vídeo'",
+      "example": "desc: 'Desde 100 € según dossier oficial: sonorización adicional y pantalla para discursos o vídeo'"
+    },
+    {
+      "file": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx",
+      "value": 100,
+      "fingerprint": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx|100|tag: '# € + iva · clásico nupcial',",
+      "example": "tag: '100 € + IVA · CLÁSICO NUPCIAL',"
+    },
+    {
+      "file": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx",
+      "value": 550,
+      "fingerprint": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx|550|desc: 'desde # € según dossier oficial: traslado de ida y vuelta para invitados desde bilbao, txorierri, mungia, uribe kosta y bizkaia cen",
+      "example": "desc: 'Desde 550 € según dossier oficial: traslado de ida y vuelta para invitados desde Bilbao, Txorierri, Mungia, Uribe Kosta y Bizkaia cen"
+    },
+    {
+      "file": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx",
+      "value": 600,
+      "fingerprint": "src/components/otzarreta/OtzarretaExperienceExplorer.tsx|600|desc: 'desde # € según dossier oficial: vehículo histórico restaurado con chófer de gala para el traslado de los novios'",
+      "example": "desc: 'Desde 600 € según dossier oficial: vehículo histórico restaurado con chófer de gala para el traslado de los novios'"
+    },
+    {
+      "file": "src/components/pricing/SClassPricingTerminal.tsx",
+      "value": 100,
+      "fingerprint": "src/components/pricing/SClassPricingTerminal.tsx|100|",
+      "example": ""
+    },
+    {
+      "file": "src/components/pricing/SClassPricingTerminal.tsx",
+      "value": 350,
+      "fingerprint": "src/components/pricing/SClassPricingTerminal.tsx|350|{ id: 'solista_edwin' as mariachiformat, label: 'solista edwin', price: '#€', badge: 'ssot base' },",
+      "example": "{ id: 'solista_edwin' as MariachiFormat, label: 'Solista Edwin', price: '350€', badge: 'SSOT Base' },"
+    },
+    {
+      "file": "src/components/pricing/SClassPricingTerminal.tsx",
+      "value": 600,
+      "fingerprint": "src/components/pricing/SClassPricingTerminal.tsx|600|{ id: 'trio_clasico' as mariachiformat, label: 'trío clásico', price: '#€', badge: 'top bodas' },",
+      "example": "{ id: 'trio_clasico' as MariachiFormat, label: 'Trío Clásico', price: '600€', badge: 'Top Bodas' },"
+    },
+    {
+      "file": "src/components/pricing/SClassPricingTerminal.tsx",
+      "value": 750,
+      "fingerprint": "src/components/pricing/SClassPricingTerminal.tsx|750|{ id: 'cuarteto_tradicional' as mariachiformat, label: 'cuarteto', price: '#€' },",
+      "example": "{ id: 'cuarteto_tradicional' as MariachiFormat, label: 'Cuarteto', price: '750€' },"
+    },
+    {
+      "file": "src/components/pricing/SClassPricingTerminal.tsx",
+      "value": 900,
+      "fingerprint": "src/components/pricing/SClassPricingTerminal.tsx|900|{ id: 'quinteto_gala' as mariachiformat, label: 'quinteto gala', price: '#€' },",
+      "example": "{ id: 'quinteto_gala' as MariachiFormat, label: 'Quinteto Gala', price: '900€' },"
+    },
+    {
+      "file": "src/components/programmatic/LaserTunnelFunnel.tsx",
+      "value": 600,
+      "fingerprint": "src/components/programmatic/LaserTunnelFunnel.tsx|600|'memoria técnica visada y seguro rc #.# €',",
+      "example": "'Memoria técnica visada y seguro RC 600.000 €',"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 12,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|12|{ q: '¿se puede reservar por horas para ferias en ifema o congresos?', a: 'sí. ofrecemos traslados punto a punto (desde #€), disposiciones",
+      "example": "{ q: '¿Se puede reservar por horas para ferias en IFEMA o congresos?', a: 'Sí. Ofrecemos traslados punto a punto (desde 120€), disposiciones"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|{ q: '¿cómo se organiza la actuación de edwin agudelo en barcelona y comarcas?', a: 'coordinamos el viaje y disponemos de soporte técnico de",
+      "example": "{ q: '¿Cómo se organiza la actuación de Edwin Agudelo en Barcelona y comarcas?', a: 'Coordinamos el viaje y disponemos de soporte técnico de"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|sub: 'declara tu amor con una serenata privada de máxima categoría. canciones a la carta para cenas románticas, pedidas y aniversarios íntim",
+      "example": "sub: 'Declara tu amor con una serenata privada de máxima categoría. Canciones a la carta para cenas románticas, pedidas y aniversarios íntim"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|sub: 'el homenaje definitivo para papá con sus rancheras y boleros favoritos en directo. potencia vocal, emoción y categoría desde #€.',",
+      "example": "sub: 'El homenaje definitivo para papá con sus rancheras y boleros favoritos en directo. Potencia vocal, emoción y categoría desde 350€.',"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|sub: 'el momento del \"sí, quiero\" orquestado con máxima emoción. llegada secreta sincronizada por gps, repertorio romántico y sonido hifi a",
+      "example": "sub: 'El momento del \"Sí, quiero\" orquestado con máxima emoción. Llegada secreta sincronizada por GPS, repertorio romántico y sonido HiFi a "
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|sub: 'el regalo más emocionante para el día de la madre. una serenata íntima en directo en su domicilio, restaurante o jardín con las cancio",
+      "example": "sub: 'El regalo más emocionante para el Día de la Madre. Una serenata íntima en directo en su domicilio, restaurante o jardín con las cancio"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|sub: 'sorprende al homenajeado con la voz en directo de edwin agudelo. entrada sorpresa, repertorio personalizado (rancheras, boleros, pop l",
+      "example": "sub: 'Sorprende al homenajeado con la voz en directo de Edwin Agudelo. Entrada sorpresa, repertorio personalizado (Rancheras, Boleros, Pop L"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|sub: 'tarifa solista con edwin agudelo desde #€ (#-# min). dúos líricos, tríos y gran show mariachi con sonido bose f# y microfonía shur",
+      "example": "sub: 'Tarifa solista con Edwin Agudelo desde 350€ (45-60 min). Dúos líricos, tríos y Gran Show Mariachi con sonido Bose F1 y microfonía Shur"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 350,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|350|sub: `producción técnica homologada y artistas de élite para ${formattedintent} en ${extractedcity}. garantía de solvencia y cero fallos des",
+      "example": "sub: `Producción técnica homologada y artistas de élite para ${formattedIntent} en ${extractedCity}. Garantía de solvencia y cero fallos des"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 450,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|450|sub: 'vehículos nupciales de representación (mercedes clase s, maybach y clase v) con chófer de gala uniformado. traslado de novios, sesión",
+      "example": "sub: 'Vehículos nupciales de representación (Mercedes Clase S, Maybach y Clase V) con chófer de gala uniformado. Traslado de novios, sesión "
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 550,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|550|{ q: '¿cómo se organiza la actuación de edwin agudelo en barcelona y comarcas?', a: 'coordinamos el viaje y disponemos de soporte técnico de",
+      "example": "{ q: '¿Cómo se organiza la actuación de Edwin Agudelo en Barcelona y comarcas?', a: 'Coordinamos el viaje y disponemos de soporte técnico de"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 600,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|600|'factura electrónica inmediata con nif, desglose de iva y seguro rc de #.# €.',",
+      "example": "'Factura electrónica inmediata con NIF, desglose de IVA y seguro RC de 600.000 €.',"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 600,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|600|'montaje homologado en truss con certificado de solidez y seguro de rc de #.# €.',",
+      "example": "'Montaje homologado en truss con certificado de solidez y seguro de RC de 600.000 €.',"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 600,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|600|{ q: '¿qué garantías legales se incluyen?', a: 'todo servicio cuenta con contrato mercantil, factura electrónica oficial, seguro rc de #.#",
+      "example": "{ q: '¿Qué garantías legales se incluyen?', a: 'Todo servicio cuenta con contrato mercantil, factura electrónica oficial, seguro RC de 600.0"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 600,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|600|geardetail: 'montaje profesional, seguro de rc de #.#€ y cobertura técnica completa.',",
+      "example": "gearDetail: 'Montaje profesional, seguro de RC de 600.000€ y cobertura técnica completa.',"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 600,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|600|sub: 'instalación integral de arcos de calle led, motivos en farolas y figuras #d gigantes transitables. expediente técnico visado bajo cont",
+      "example": "sub: 'Instalación integral de arcos de calle LED, motivos en farolas y figuras 3D gigantes transitables. Expediente técnico visado bajo cont"
+    },
+    {
+      "file": "src/components/programmatic/SemanticBlockRenderer.tsx",
+      "value": 750,
+      "fingerprint": "src/components/programmatic/SemanticBlockRenderer.tsx|750|sub: 'formato oficial de agrupación en directo con edwin agudelo + # trompetas + vihuela + guitarrón. gran potencia y empaque visual para bo",
+      "example": "sub: 'Formato oficial de agrupación en directo con Edwin Agudelo + 2 Trompetas + Vihuela + Guitarrón. Gran potencia y empaque visual para bo"
+    },
+    {
+      "file": "src/components/providers/BentoProviderCard.tsx",
+      "value": 100,
+      "fingerprint": "src/components/providers/BentoProviderCard.tsx|100|href={reservationurl}",
+      "example": "href={reservationUrl}"
+    },
+    {
+      "file": "src/components/providers/ClaimProfileTrigger.tsx",
+      "value": 100,
+      "fingerprint": "src/components/providers/ClaimProfileTrigger.tsx|100|badge: 'reserva blindada · stripe price-lock #€',",
+      "example": "badge: 'RESERVA BLINDADA · STRIPE PRICE-LOCK 100€',"
+    },
+    {
+      "file": "src/components/providers/ClaimProfileTrigger.tsx",
+      "value": 100,
+      "fingerprint": "src/components/providers/ClaimProfileTrigger.tsx|100|description: 'cada cliente formaliza su fecha congelando un depósito de garantía inmutable de #€ en stripe. tu perfil homologado en la red",
+      "example": "description: 'Cada cliente formaliza su fecha congelando un depósito de garantía inmutable de 100€ en Stripe. Tu perfil homologado en la red"
+    },
+    {
+      "file": "src/components/providers/ProveedoresDirectoryClient.tsx",
+      "value": 100,
+      "fingerprint": "src/components/providers/ProveedoresDirectoryClient.tsx|100|const msg = `hola edwin, solicito asistencia vip desde productora ear para coordinar con el proveedor \"${safename}\" (${category || 'servicio",
+      "example": "const msg = `Hola Edwin, solicito asistencia VIP desde Productora EAR para coordinar con el proveedor \"${safeName}\" (${category || 'Servicio"
+    },
+    {
+      "file": "src/components/sclass/AcousticAtlasSClassExperience.tsx",
+      "value": 350,
+      "fingerprint": "src/components/sclass/AcousticAtlasSClassExperience.tsx|350|price: 'desde # €',",
+      "example": "price: 'Desde 350 €',"
+    },
+    {
+      "file": "src/components/sclass/AuraCinematicPortfolio.tsx",
+      "value": 100,
+      "fingerprint": "src/components/sclass/AuraCinematicPortfolio.tsx|100|{ label: '# € depósito stripe sha-#', icon: lock },",
+      "example": "{ label: '100 € Depósito Stripe SHA-256', icon: Lock },"
+    },
+    {
+      "file": "src/components/sclass/AuraCinematicPortfolio.tsx",
+      "value": 100,
+      "fingerprint": "src/components/sclass/AuraCinematicPortfolio.tsx|100|{ num: '# €', label: 'price-lock sha-#', desc: 'depósito inmutable stripe' }",
+      "example": "{ num: '100 €', label: 'Price-Lock SHA-256', desc: 'Depósito inmutable Stripe' }"
+    },
+    {
+      "file": "src/components/sclass/AuraCinematicPortfolio.tsx",
+      "value": 350,
+      "fingerprint": "src/components/sclass/AuraCinematicPortfolio.tsx|350|{ label: '#,# € tarifa base', icon: award },",
+      "example": "{ label: '350,00 € Tarifa Base', icon: Award },"
+    },
+    {
+      "file": "src/components/sclass/CinematicHeroSClass.tsx",
+      "value": 100,
+      "fingerprint": "src/components/sclass/CinematicHeroSClass.tsx|100|{ label: 'fianza protegida', value: '# € stripe' },",
+      "example": "{ label: 'Fianza Protegida', value: '100 € Stripe' },"
+    },
+    {
+      "file": "src/components/sclass/CinematicHeroSClass.tsx",
+      "value": 100,
+      "fingerprint": "src/components/sclass/CinematicHeroSClass.tsx|100|description: 'ceremonia, cóctel y fiesta de barra libre con sonido de alta fidelidad sin acoples. presupuesto cerrado al instante con fianza",
+      "example": "description: 'Ceremonia, cóctel y fiesta de barra libre con sonido de alta fidelidad sin acoples. Presupuesto cerrado al instante con fianza"
+    },
+    {
+      "file": "src/components/sclass/CinematicHeroSClass.tsx",
+      "value": 350,
+      "fingerprint": "src/components/sclass/CinematicHeroSClass.tsx|350|{ label: 'solista # €', href: '/reservar/solista' },",
+      "example": "{ label: 'Solista 350 €', href: '/reservar/solista' },"
+    },
+    {
+      "file": "src/components/sclass/EditorialCuratedHeroSClass.tsx",
+      "value": 350,
+      "fingerprint": "src/components/sclass/EditorialCuratedHeroSClass.tsx|350|price: '# €',",
+      "example": "price: '350 €',"
+    },
+    {
+      "file": "src/components/sclass/EditorialCuratedHeroSClass.tsx",
+      "value": 550,
+      "fingerprint": "src/components/sclass/EditorialCuratedHeroSClass.tsx|550|price: '# €',",
+      "example": "price: '550 €',"
+    },
+    {
+      "file": "src/components/sclass/EditorialCuratedHeroSClass.tsx",
+      "value": 850,
+      "fingerprint": "src/components/sclass/EditorialCuratedHeroSClass.tsx|850|price: 'desde # €',",
+      "example": "price: 'Desde 850 €',"
+    },
+    {
+      "file": "src/components/sclass/NeuroFunnelSClass.tsx",
+      "value": 350,
+      "fingerprint": "src/components/sclass/NeuroFunnelSClass.tsx|350|basepricerange: '# € – # €',",
+      "example": "basePriceRange: '350 € – 550 €',"
+    },
+    {
+      "file": "src/components/sclass/NeuroFunnelSClass.tsx",
+      "value": 350,
+      "fingerprint": "src/components/sclass/NeuroFunnelSClass.tsx|350|basepricerange: '# € (solista) – #.# € (gran show)',",
+      "example": "basePriceRange: '350 € (Solista) – 1.800 € (Gran Show)',"
+    },
+    {
+      "file": "src/components/sclass/NeuroFunnelSClass.tsx",
+      "value": 450,
+      "fingerprint": "src/components/sclass/NeuroFunnelSClass.tsx|450|basepricerange: '# € – # €',",
+      "example": "basePriceRange: '450 € – 900 €',"
+    },
+    {
+      "file": "src/components/sclass/NeuroFunnelSClass.tsx",
+      "value": 550,
+      "fingerprint": "src/components/sclass/NeuroFunnelSClass.tsx|550|basepricerange: '# € – # €',",
+      "example": "basePriceRange: '350 € – 550 €',"
+    },
+    {
+      "file": "src/components/sclass/NeuroFunnelSClass.tsx",
+      "value": 550,
+      "fingerprint": "src/components/sclass/NeuroFunnelSClass.tsx|550|basepricerange: '# € – #.# €',",
+      "example": "basePriceRange: '550 € – 1.200 €',"
+    },
+    {
+      "file": "src/components/sclass/NeuroFunnelSClass.tsx",
+      "value": 600,
+      "fingerprint": "src/components/sclass/NeuroFunnelSClass.tsx|600|technicalsolution: 'expediente cerrado bajo contrato menor lcsp con memoria técnica, certificado de solidez y seguro rc #.#€.',",
+      "example": "technicalSolution: 'Expediente cerrado bajo contrato menor LCSP con memoria técnica, certificado de solidez y seguro RC 600.000€.',"
+    },
+    {
+      "file": "src/components/sclass/NeuroFunnelSClass.tsx",
+      "value": 900,
+      "fingerprint": "src/components/sclass/NeuroFunnelSClass.tsx|900|basepricerange: '# € – # €',",
+      "example": "basePriceRange: '450 € – 900 €',"
+    },
+    {
+      "file": "src/components/sclass/SovereignMobileHUD.tsx",
+      "value": 350,
+      "fingerprint": "src/components/sclass/SovereignMobileHUD.tsx|350|{ label: 'solista # €', href: '/reservar/solista', icon: music },",
+      "example": "{ label: 'Solista 350 €', href: '/reservar/solista', icon: Music },"
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 100,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|100|answer: 'a través del teléfono y whatsapp oficial #/# al +# # # # o por correo electrónico en productoraear@gmail.com. las cotizacio",
+      "example": "answer: 'A través del teléfono y WhatsApp oficial 24/7 al +34 693 693 048 o por correo electrónico en productoraear@gmail.com. Las cotizacio"
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 100,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|100|paymentaccepted: 'cash, credit card, stripe (price-lock #€)',",
+      "example": "paymentAccepted: 'Cash, Credit Card, Stripe (Price-Lock 100€)',"
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 12,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|12|answer: 'el fin de semana completo en villa escorial park (san lorenzo de el escorial, madrid) tiene una tarifa de #.# € (de viernes #:#",
+      "example": "answer: 'El fin de semana completo en Villa Escorial Park (San Lorenzo de El Escorial, Madrid) tiene una tarifa de 4.500 € (de viernes 14:00"
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 350,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|350|answer: 'la tarifa base de contratación de edwin agudelo en formato solista premium es de # € con equipo de sonido profesional bose f# (#.",
+      "example": "answer: 'La tarifa base de contratación de Edwin Agudelo en formato Solista Premium es de 350 € con equipo de sonido profesional Bose F1 (1."
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 350,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|350|description = 'producción audiovisual, música en vivo, mariachi de gala y alquiler de pantallas led en españa y europa. tarifa base solista",
+      "example": "description = 'Producción audiovisual, música en vivo, mariachi de gala y alquiler de pantallas LED en España y Europa. Tarifa base Solista "
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 75,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|75|answer: 'bajo el artículo # de la lcsp (contratos menores del sector público) con ajuste preventivo de seguridad fijado en menos de #.#",
+      "example": "answer: 'Bajo el Artículo 118 de la LCSP (contratos menores del sector público) con ajuste preventivo de seguridad fijado en menos de 14.250"
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 750,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|750|answer: 'el formato oficial de mariachi de gran gala es de # músicos de conservatorio (quinteto pro) uniformados con trajes charros de gala",
+      "example": "answer: 'El formato oficial de Mariachi de Gran Gala es de 5 músicos de conservatorio (Quinteto Pro) uniformados con trajes charros de gala "
+    },
+    {
+      "file": "src/components/seo/GeoStructuredData.tsx",
+      "value": 750,
+      "fingerprint": "src/components/seo/GeoStructuredData.tsx|750|description = 'producción audiovisual, música en vivo, mariachi de gala y alquiler de pantallas led en españa y europa. tarifa base solista",
+      "example": "description = 'Producción audiovisual, música en vivo, mariachi de gala y alquiler de pantallas LED en España y Europa. Tarifa base Solista "
+    },
+    {
+      "file": "src/components/spatial/SovereignScrollytellingStage.tsx",
+      "value": 350,
+      "fingerprint": "src/components/spatial/SovereignScrollytellingStage.tsx|350|'música en directo de máxima categoría sin comisiones de agencia. tarifa oficial de #,# € con suelo garantizado desde #,# €, sonido pr",
+      "example": "'Música en directo de máxima categoría sin comisiones de agencia. Tarifa oficial de 550,00 € con suelo garantizado desde 350,00 €, sonido pr"
+    },
+    {
+      "file": "src/components/spatial/SovereignScrollytellingStage.tsx",
+      "value": 350,
+      "fingerprint": "src/components/spatial/SovereignScrollytellingStage.tsx|350|'tarifa oficial transparente de #,# € con suelo promocional desde #,# €',",
+      "example": "'Tarifa oficial transparente de 550,00 € con suelo promocional desde 350,00 €',"
+    },
+    {
+      "file": "src/components/spatial/SovereignScrollytellingStage.tsx",
+      "value": 550,
+      "fingerprint": "src/components/spatial/SovereignScrollytellingStage.tsx|550|'música en directo de máxima categoría sin comisiones de agencia. tarifa oficial de #,# € con suelo garantizado desde #,# €, sonido pr",
+      "example": "'Música en directo de máxima categoría sin comisiones de agencia. Tarifa oficial de 550,00 € con suelo garantizado desde 350,00 €, sonido pr"
+    },
+    {
+      "file": "src/components/spatial/SovereignScrollytellingStage.tsx",
+      "value": 550,
+      "fingerprint": "src/components/spatial/SovereignScrollytellingStage.tsx|550|'tarifa oficial transparente de #,# € con suelo promocional desde #,# €',",
+      "example": "'Tarifa oficial transparente de 550,00 € con suelo promocional desde 350,00 €',"
+    },
+    {
+      "file": "src/components/ui/DopamineToast.tsx",
+      "value": 100,
+      "fingerprint": "src/components/ui/DopamineToast.tsx|100|message = 'fianza price-lock de # € registrada en stripe (sha-#).',",
+      "example": "message = 'Fianza Price-Lock de 100 € registrada en Stripe (SHA-256).',"
+    },
+    {
+      "file": "src/components/vendor/LeadsPipeline.tsx",
+      "value": 100,
+      "fingerprint": "src/components/vendor/LeadsPipeline.tsx|100|badge: 'depósito #€',",
+      "example": "badge: 'Depósito 100€',"
+    },
+    {
+      "file": "src/components/widgets/BookingCalculator.tsx",
+      "value": 100,
+      "fingerprint": "src/components/widgets/BookingCalculator.tsx|100|{loading ? 'bloqueando fecha...' : 'bloquear fecha con depósito (# €)'}",
+      "example": "{loading ? 'Bloqueando Fecha...' : 'Bloquear Fecha con Depósito (100 €)'}"
+    },
+    {
+      "file": "src/context/TenantRoleContext.tsx",
+      "value": 350,
+      "fingerprint": "src/context/TenantRoleContext.tsx|350|focuskeywords: ['solista premium #€', 'ensamble # músicos', 'plan b garantizado', 'bodas.net #.#★'],",
+      "example": "focusKeywords: ['Solista Premium 350€', 'Ensamble 6 Músicos', 'Plan B Garantizado', 'Bodas.net 5.0★'],"
+    },
+    {
+      "file": "src/data/global-search-index.ts",
+      "value": 100,
+      "fingerprint": "src/data/global-search-index.ts|100|price: 'depósito # € (price-lock)',",
+      "example": "price: 'Depósito 100 € (Price-Lock)',"
+    },
+    {
+      "file": "src/data/global-search-index.ts",
+      "value": 350,
+      "fingerprint": "src/data/global-search-index.ts|350|price: '# €',",
+      "example": "price: '350 €',"
+    },
+    {
+      "file": "src/data/global-search-index.ts",
+      "value": 350,
+      "fingerprint": "src/data/global-search-index.ts|350|price: 'desde # €',",
+      "example": "price: 'Desde 350 €',"
+    },
+    {
+      "file": "src/data/global-search-index.ts",
+      "value": 550,
+      "fingerprint": "src/data/global-search-index.ts|550|price: '# €',",
+      "example": "price: '550 €',"
+    },
+    {
+      "file": "src/data/global-search-index.ts",
+      "value": 900,
+      "fingerprint": "src/data/global-search-index.ts|900|price: '# €',",
+      "example": "price: '900 €',"
+    },
+    {
+      "file": "src/features/astra/components/tools/IkigaiTool.tsx",
+      "value": 350,
+      "fingerprint": "src/features/astra/components/tools/IkigaiTool.tsx|350|paidfor: 'packs nupciales de alta distinción (#€ a #.#€), licitaciones municipales b#g (<#.#€) y planes de transformación empresaria",
+      "example": "paidFor: 'Packs nupciales de alta distinción (350€ a 10.000€), licitaciones municipales B2G (<15.000€) y planes de transformación empresaria"
+    },
+    {
+      "file": "src/features/b2g/ui/B2GMemoryGenerator.tsx",
+      "value": 21,
+      "fingerprint": "src/features/b2g/ui/B2GMemoryGenerator.tsx|21|- impuesto sobre el valor añadido (iva #%): ${ivacalculado.tolocalestring('es-es')} €",
+      "example": "- Impuesto sobre el Valor Añadido (IVA 21%): ${ivaCalculado.toLocaleString('es-ES')} €"
+    },
+    {
+      "file": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx",
+      "value": 100,
+      "fingerprint": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx|100|responsehtml: `disponibilidad confirmada para actuación estelar en **${loc}**. tarifa base solista oficial: **# €**; formato quinteto impe",
+      "example": "responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Impe"
+    },
+    {
+      "file": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx",
+      "value": 100,
+      "fingerprint": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx|100|secondaryactionlabel: 'reservar con price-lock # €',",
+      "example": "secondaryActionLabel: 'RESERVAR CON PRICE-LOCK 100 €',"
+    },
+    {
+      "file": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx",
+      "value": 350,
+      "fingerprint": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx|350|responsehtml: `disponibilidad confirmada para actuación estelar en **${loc}**. tarifa base solista oficial: **# €**; formato quinteto impe",
+      "example": "responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Impe"
+    },
+    {
+      "file": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx",
+      "value": 75,
+      "fingerprint": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx|75|responsehtml: `protocolo oficial activo para instituciones públicas y actos institucionales en **${loc}**. presupuesto preventivo bajo contr",
+      "example": "responseHtml: `Protocolo oficial activo para instituciones públicas y actos institucionales en **${loc}**. Presupuesto preventivo bajo contr"
+    },
+    {
+      "file": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx",
+      "value": 750,
+      "fingerprint": "src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx|750|responsehtml: `disponibilidad confirmada para actuación estelar en **${loc}**. tarifa base solista oficial: **# €**; formato quinteto impe",
+      "example": "responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Impe"
+    },
+    {
+      "file": "src/features/finance/ui/AirbnbUltraFiltersModal.tsx",
+      "value": 450,
+      "fingerprint": "src/features/finance/ui/AirbnbUltraFiltersModal.tsx|450|",
+      "example": ""
+    },
+    {
+      "file": "src/features/neural-companion/ui/NeuralClientCompanion.tsx",
+      "value": 100,
+      "fingerprint": "src/features/neural-companion/ui/NeuralClientCompanion.tsx|100|badge: 'stripe #€ price-lock',",
+      "example": "badge: 'STRIPE 100€ PRICE-LOCK',"
+    },
+    {
+      "file": "src/features/vendor/ui/EventNetworkingRadar.tsx",
+      "value": 350,
+      "fingerprint": "src/features/vendor/ui/EventNetworkingRadar.tsx|350|freeuntil: 'presupuesto asignado #€',",
+      "example": "freeUntil: 'Presupuesto asignado 350€',"
+    },
+    {
+      "file": "src/lib/academia/oraculoEngine.ts",
+      "value": 12,
+      "fingerprint": "src/lib/academia/oraculoEngine.ts|12|{ day: #, window: 'días #-#', title: 'monetización ltv', action: 'activación de funnels de producto y experiencias.', kpi: 'ltv por fan >",
+      "example": "{ day: 78, window: 'Días 78-91', title: 'Monetización LTV', action: 'Activación de funnels de producto y experiencias.', kpi: 'LTV por fan >"
+    },
+    {
+      "file": "src/lib/agents/chatGuard.ts",
+      "value": 12,
+      "fingerprint": "src/lib/agents/chatGuard.ts|12|#. para recintos, restaurantes y proveedores colaboradores de la red: gestionamos desde la conserjería ear os (${centralita_ear_os}) la sol",
+      "example": "10. Para recintos, restaurantes y proveedores colaboradores de la red: gestionamos desde la Conserjería EAR OS (${CENTRALITA_EAR_OS}) la sol"
+    },
+    {
+      "file": "src/lib/agents/chatGuard.ts",
+      "value": 350,
+      "fingerprint": "src/lib/agents/chatGuard.ts|350|- prohibido citar la tarifa de # € del solista y prohibido enlazar la terminal de reserva de solista en esta ficha.",
+      "example": "- PROHIBIDO citar la tarifa de 350 € del solista y PROHIBIDO enlazar la terminal de reserva de solista en esta ficha."
+    },
+    {
+      "file": "src/lib/agents/chatGuard.ts",
+      "value": 350,
+      "fingerprint": "src/lib/agents/chatGuard.ts|350|#. ante una duda sobre precio o condiciones, explica el valor real incluido (sonido profesional calibrado, garantía de sustitución sin coste",
+      "example": "7. Ante una duda sobre precio o condiciones, explica el valor real incluido (sonido profesional calibrado, garantía de sustitución sin coste"
+    },
+    {
+      "file": "src/lib/agents/omegaFleet.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/omegaFleet.ts|100|{ id: 'sales-closer', division: 'comercial', sector: 'comercial', description: 'cierre de reservas con depósito stripe # €.' },",
+      "example": "{ id: 'sales-closer', division: 'Comercial', sector: 'Comercial', description: 'Cierre de reservas con depósito Stripe 100 €.' },"
+    },
+    {
+      "file": "src/lib/agents/sectorAgents.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sectorAgents.ts|100|{ id: 'sales-closer', sector: 'comercial', description: 'cierre de reservas con depósito stripe # €.' },",
+      "example": "{ id: 'sales-closer', sector: 'Comercial', description: 'Cierre de reservas con depósito Stripe 100 €.' },"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-orchestrator.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sovereign-agentic-orchestrator.ts|100|` · tarifa de catálogo estándar: #,# € (con # km exentos desde hub méntrida)\\n` +",
+      "example": "`  · Tarifa de catálogo estándar: 550,00 € (con 100 km exentos desde Hub Méntrida)\\n` +"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-orchestrator.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sovereign-agentic-orchestrator.ts|100|`\\n🔔 *tu propuesta ha sido remitida a eduardo martínez (dirección de sala). en cuanto valide la disponibilidad del caserío para el ${sessio",
+      "example": "`\\n🔔 *Tu propuesta ha sido remitida a Eduardo Martínez (Dirección de Sala). En cuanto valide la disponibilidad del caserío para el ${sessio"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-orchestrator.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sovereign-agentic-orchestrator.ts|100|`gestionamos reservas directas con menús oficiales y artistas homologados con fianza única de #,# €. ` +",
+      "example": "`Gestionamos reservas directas con menús oficiales y artistas homologados con fianza única de 100,00 €. ` +"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-orchestrator.ts",
+      "value": 350,
+      "fingerprint": "src/lib/agents/sovereign-agentic-orchestrator.ts|350|` · tarifa base suelo canónico: #,# €\\n` +",
+      "example": "`  · Tarifa base suelo canónico: 350,00 €\\n` +"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-orchestrator.ts",
+      "value": 550,
+      "fingerprint": "src/lib/agents/sovereign-agentic-orchestrator.ts|550|` · tarifa de catálogo estándar: #,# € (con # km exentos desde hub méntrida)\\n` +",
+      "example": "`  · Tarifa de catálogo estándar: 550,00 € (con 100 km exentos desde Hub Méntrida)\\n` +"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|100|'banquetes nupciales y de gala con aparcamiento cerrado de # plazas. fianza de #,# € stripe price-lock #h. visita técnica con la direc",
+      "example": "'Banquetes nupciales y de gala con aparcamiento cerrado de 120 plazas. Fianza de 100,00 € Stripe Price-Lock 72h. Visita técnica con la Direc"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|100|conditions: 'reserva centralizada con fianza soberana de #,# €.',",
+      "example": "conditions: 'Reserva centralizada con fianza soberana de 100,00 €.',"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|100|menurangelabel: '#,# € (suelo) a #,# € (estándar con # km incluidos)',",
+      "example": "menuRangeLabel: '350,00 € (suelo) a 550,00 € (estándar con 100 km incluidos)',"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 100,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|100|note: 'tarifa de catálogo estándar (#,# € con # km exentos desde méntrida)',",
+      "example": "note: 'Tarifa de catálogo estándar (550,00 € con 100 km exentos desde Méntrida)',"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 350,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|350|menurangelabel: '#,# € (suelo) a #,# € (estándar con # km incluidos)',",
+      "example": "menuRangeLabel: '350,00 € (suelo) a 550,00 € (estándar con 100 km incluidos)',"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 350,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|350|note: 'tarifa suelo canónica (#,# €)',",
+      "example": "note: 'Tarifa suelo canónica (350,00 €)',"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 550,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|550|menurangelabel: '#,# € (suelo) a #,# € (estándar con # km incluidos)',",
+      "example": "menuRangeLabel: '350,00 € (suelo) a 550,00 € (estándar con 100 km incluidos)',"
+    },
+    {
+      "file": "src/lib/agents/sovereign-agentic-tools.ts",
+      "value": 550,
+      "fingerprint": "src/lib/agents/sovereign-agentic-tools.ts|550|note: 'tarifa de catálogo estándar (#,# € con # km exentos desde méntrida)',",
+      "example": "note: 'Tarifa de catálogo estándar (550,00 € con 100 km exentos desde Méntrida)',"
+    },
+    {
+      "file": "src/lib/ai/adaptive-voice-matrix.ts",
+      "value": 0.5,
+      "fingerprint": "src/lib/ai/adaptive-voice-matrix.ts|0.5|closingarguments: [",
+      "example": "closingArguments: ["
+    },
+    {
+      "file": "src/lib/ai/adaptive-voice-matrix.ts",
+      "value": 0.5,
+      "fingerprint": "src/lib/ai/adaptive-voice-matrix.ts|0.5|rolelabel: 'novios / anfitrión vip / clientes particulares',",
+      "example": "roleLabel: 'Novios / Anfitrión VIP / Clientes Particulares',"
+    },
+    {
+      "file": "src/lib/arena/arena-conversion-engine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/arena/arena-conversion-engine.ts|100|content: 'bloquear fecha con depósito #€ (price-lock sha-#)',",
+      "example": "content: 'BLOQUEAR FECHA CON DEPÓSITO 100€ (PRICE-LOCK SHA-256)',"
+    },
+    {
+      "file": "src/lib/arena/arena-conversion-engine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/arena/arena-conversion-engine.ts|100|content: 'contrata directo con el artista. #% artista, cero intermediarios, depósito #€.',",
+      "example": "content: 'CONTRATA DIRECTO CON EL ARTISTA. 80% ARTISTA, CERO INTERMEDIARIOS, DEPÓSITO 100€.',"
+    },
+    {
+      "file": "src/lib/arena/arena-conversion-engine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/arena/arena-conversion-engine.ts|100|name: 'cta price-lock #€',",
+      "example": "name: 'CTA Price-Lock 100€',"
+    },
+    {
+      "file": "src/lib/astra/astra-conversation-engine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/astra/astra-conversation-engine.ts|100|cases.push({ id: #, name: 'firma sha-# válida para depósito stripe # €', ok: false, detail: string(err) });",
+      "example": "cases.push({ id: 3, name: 'Firma SHA-256 válida para depósito Stripe 100 €', ok: false, detail: String(err) });"
+    },
+    {
+      "file": "src/lib/astra/astra-conversation-engine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/astra/astra-conversation-engine.ts|100|name: 'firma sha-# válida para depósito stripe # €',",
+      "example": "name: 'Firma SHA-256 válida para depósito Stripe 100 €',"
+    },
+    {
+      "file": "src/lib/astra/astra-conversation-engine.ts",
+      "value": 12,
+      "fingerprint": "src/lib/astra/astra-conversation-engine.ts|12|'el otro mariachi cobra menos porque no homologa # w por persona, no garantiza # fallos y no le regala # € en complementos. usted no está",
+      "example": "'El otro mariachi cobra menos porque no homologa 12 W por persona, no garantiza 0 fallos y no le regala 150 € en complementos. Usted no está"
+    },
+    {
+      "file": "src/lib/astra/astra-conversation-engine.ts",
+      "value": 600,
+      "fingerprint": "src/lib/astra/astra-conversation-engine.ts|600|cases.push({ id: #, name: 'parser y cotización instantánea trío (# €) + km', ok: false, detail: string(err) });",
+      "example": "cases.push({ id: 1, name: 'Parser y cotización instantánea Trío (600 €) + km', ok: false, detail: String(err) });"
+    },
+    {
+      "file": "src/lib/astra/astra-conversation-engine.ts",
+      "value": 600,
+      "fingerprint": "src/lib/astra/astra-conversation-engine.ts|600|name: 'parser y cotización instantánea trío (# €) + km',",
+      "example": "name: 'Parser y cotización instantánea Trío (600 €) + km',"
+    },
+    {
+      "file": "src/lib/audit/master-due-diligence-certifier.ts",
+      "value": 350,
+      "fingerprint": "src/lib/audit/master-due-diligence-certifier.ts|350|l.push(` ${badge(m.baserateok)} tarifa base solista edwin agudelo: ${fmteur(m.baseratesolistaeur)} (≥ # €)`);",
+      "example": "L.push(`      ${badge(m.baseRateOk)}  Tarifa base Solista Edwin Agudelo: ${fmtEur(m.baseRateSolistaEur)} (≥ 350 €)`);"
+    },
+    {
+      "file": "src/lib/automation/n8n-workflow-contracts.ts",
+      "value": 100,
+      "fingerprint": "src/lib/automation/n8n-workflow-contracts.ts|100|'wf-#': 'homologación de proveedores (peaje # € + radios)',",
+      "example": "'WF-05': 'Homologación de Proveedores (peaje 100 € + radios)',"
+    },
+    {
+      "file": "src/lib/compiler/ceo-operational-matrix.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/ceo-operational-matrix.ts|100|defaultseedvision: 'cerrar la contratación de gala para novios asegurando exclusividad absoluta de fecha (# evento por día), menú cerrado si",
+      "example": "defaultSeedVision: 'Cerrar la contratación de gala para novios asegurando exclusividad absoluta de fecha (1 evento por día), menú cerrado si"
+    },
+    {
+      "file": "src/lib/compiler/ceo-operational-matrix.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/ceo-operational-matrix.ts|100|summary: 'seating planner, rsvp, alérgenos, fianza # €.',",
+      "example": "summary: 'Seating Planner, RSVP, alérgenos, fianza 100 €.',"
+    },
+    {
+      "file": "src/lib/compiler/master-guide.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/master-guide.ts|100|'pacto de los # fundadores: igualación de cuota previa verificada con tarifa vitalicia.',",
+      "example": "'Pacto de los 100 Fundadores: igualación de cuota previa verificada con tarifa vitalicia.',"
+    },
+    {
+      "file": "src/lib/compiler/master-guide.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/master-guide.ts|100|'redactar respuesta diagnóstica de alta conversión para pareja que consulta fecha de boda: resolver dudas de repertorio y límite sonoro de s",
+      "example": "'Redactar respuesta diagnóstica de alta conversión para pareja que consulta fecha de boda: resolver dudas de repertorio y límite sonoro de s"
+    },
+    {
+      "file": "src/lib/compiler/master-guide.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/master-guide.ts|100|badge: 'depósito # €',",
+      "example": "badge: 'Depósito 100 €',"
+    },
+    {
+      "file": "src/lib/compiler/master-guide.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/master-guide.ts|100|tip: 'menciona qué resultado medible esperas (ej. depósito # €, igualar cuota, exit code #).',",
+      "example": "tip: 'Menciona qué resultado medible esperas (ej. depósito 100 €, igualar cuota, Exit Code 0).',"
+    },
+    {
+      "file": "src/lib/compiler/master-guide.ts",
+      "value": 350,
+      "fingerprint": "src/lib/compiler/master-guide.ts|350|'redactar respuesta diagnóstica de alta conversión para pareja que consulta fecha de boda: resolver dudas de repertorio y límite sonoro de s",
+      "example": "'Redactar respuesta diagnóstica de alta conversión para pareja que consulta fecha de boda: resolver dudas de repertorio y límite sonoro de s"
+    },
+    {
+      "file": "src/lib/compiler/metacompiler-mcp.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/metacompiler-mcp.ts|100|'alias nombrado en la directiva de `verify_ssot_hash`: recalcula el sha-# canónico de ear-os-ssot.ts, lo compara con el hash de referencia",
+      "example": "'Alias nombrado en la directiva de `verify_ssot_hash`: recalcula el SHA-256 canónico de ear-os-ssot.ts, lo compara con el hash de referencia"
+    },
+    {
+      "file": "src/lib/compiler/metacompiler-mcp.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/metacompiler-mcp.ts|100|'calcula el sha-# canónico de ear-os-ssot.ts, lo compara con el hash de referencia y valida los invariantes #/#/#, fianza # eur y tec",
+      "example": "'Calcula el SHA-256 canónico de ear-os-ssot.ts, lo compara con el hash de referencia y valida los invariantes 80/10/10, fianza 100 EUR y tec"
+    },
+    {
+      "file": "src/lib/compiler/multi-rail-execution.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/multi-rail-execution.ts|100|summary: 'levanta sesión stripe de #,# € asociada al id del evento.',",
+      "example": "summary: 'Levanta sesión Stripe de 100,00 € asociada al ID del evento.',"
+    },
+    {
+      "file": "src/lib/compiler/multi-rail-execution.ts",
+      "value": 21,
+      "fingerprint": "src/lib/compiler/multi-rail-execution.ts|21|previewcontent: `[xml facturae #.#.# oficial]\\nnúmero: fac-${eventid}\\ncliente: ${client}\\nbase imponible: ${grosseur.tofixed(#)} €\\niva (#",
+      "example": "previewContent: `[XML Facturae 3.2.2 Oficial]\\nNúmero: FAC-${eventId}\\nCliente: ${client}\\nBase Imponible: ${grossEur.toFixed(2)} €\\nIVA (21"
+    },
+    {
+      "file": "src/lib/compiler/mythos-dual-domain-compiler.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/mythos-dual-domain-compiler.ts|100|'- dinero: reserva cerrada con depósito # €, split #/#/# íntegro y ledger idempotente.',",
+      "example": "'- Dinero: reserva cerrada con depósito 100 €, split 80/10/10 íntegro y ledger idempotente.',"
+    },
+    {
+      "file": "src/lib/compiler/omega-intent-compiler.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/omega-intent-compiler.ts|100|'seguridad de tesorería: verificación de firma criptográfica en stripe webhook. registro de depósitos inmutables de #€ con price-lock de #",
+      "example": "'SEGURIDAD DE TESORERÍA: Verificación de firma criptográfica en Stripe Webhook. Registro de depósitos inmutables de 100€ con Price-Lock de 7"
+    },
+    {
+      "file": "src/lib/compiler/omega-intent-compiler.ts",
+      "value": 75,
+      "fingerprint": "src/lib/compiler/omega-intent-compiler.ts|75|'neuro-musicoterapia vimume: protocolo # hz gamma para mayores con deterioro cognitivo. dossiers b#g ajustados al art. # lcsp (< #.#€)",
+      "example": "'NEURO-MUSICOTERAPIA VIMUME: Protocolo 40 Hz Gamma para mayores con deterioro cognitivo. Dossiers B2G ajustados al Art. 118 LCSP (< 14.250€)"
+    },
+    {
+      "file": "src/lib/compiler/prompt-maestro-forge.ts",
+      "value": 100,
+      "fingerprint": "src/lib/compiler/prompt-maestro-forge.ts|100|motores de dinero · split #/#/# intacto · depósito #€ intacto · rider acústico",
+      "example": "motores de dinero · split 80/10/10 intacto · depósito 100€ intacto · rider acústico"
+    },
+    {
+      "file": "src/lib/config/admin-navigation.ts",
+      "value": 100,
+      "fingerprint": "src/lib/config/admin-navigation.ts|100|name: '💳 tesorería & stripe #€',",
+      "example": "name: '💳 Tesorería & Stripe 100€',"
+    },
+    {
+      "file": "src/lib/config/sovereign-navigation.ts",
+      "value": 100,
+      "fingerprint": "src/lib/config/sovereign-navigation.ts|100|desc: 'catálogo nacional s-class con motor omni-builder # en tiempo real y reserva price-lock de # €',",
+      "example": "desc: 'Catálogo nacional S-Class con Motor Omni-Builder 2030 en tiempo real y reserva Price-Lock de 100 €',"
+    },
+    {
+      "file": "src/lib/config/sovereign-navigation.ts",
+      "value": 350,
+      "fingerprint": "src/lib/config/sovereign-navigation.ts|350|badge: '# €',",
+      "example": "badge: '350 €',"
+    },
+    {
+      "file": "src/lib/config/sovereign-navigation.ts",
+      "value": 350,
+      "fingerprint": "src/lib/config/sovereign-navigation.ts|350|title: 'edwin agudelo · solista premium (# €)',",
+      "example": "title: 'Edwin Agudelo · Solista Premium (350 €)',"
+    },
+    {
+      "file": "src/lib/config/sovereign-navigation.ts",
+      "value": 450,
+      "fingerprint": "src/lib/config/sovereign-navigation.ts|450|desc: 'packs trío (#€), quinteto imperial (#€) o monumental (#.#€)',",
+      "example": "desc: 'Packs Trío (450€), Quinteto Imperial (750€) o Monumental (1.300€)',"
+    },
+    {
+      "file": "src/lib/config/sovereign-navigation.ts",
+      "value": 750,
+      "fingerprint": "src/lib/config/sovereign-navigation.ts|750|desc: 'packs trío (#€), quinteto imperial (#€) o monumental (#.#€)',",
+      "example": "desc: 'Packs Trío (450€), Quinteto Imperial (750€) o Monumental (1.300€)',"
+    },
+    {
+      "file": "src/lib/config/twelve-canonical-hubs.ts",
+      "value": 100,
+      "fingerprint": "src/lib/config/twelve-canonical-hubs.ts|100|summary: 'panel # individual con configurador por formato, reproductor hi-fi, isrc y bloqueo con fianza de # €.',",
+      "example": "summary: 'Panel 360 individual con configurador por formato, reproductor Hi-Fi, ISRC y bloqueo con fianza de 100 €.',"
+    },
+    {
+      "file": "src/lib/config/twelve-canonical-hubs.ts",
+      "value": 350,
+      "fingerprint": "src/lib/config/twelve-canonical-hubs.ts|350|summary: 'contratación musical con caché transparente (suelo # €), cálculo de km y disponibilidad real.',",
+      "example": "summary: 'Contratación musical con caché transparente (suelo 350 €), cálculo de km y disponibilidad real.',"
+    },
+    {
+      "file": "src/lib/constants/admin-system-scripts.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/admin-system-scripts.ts|100|badge: 'stripe # €',",
+      "example": "badge: 'Stripe 100 €',"
+    },
+    {
+      "file": "src/lib/constants/admin-system-scripts.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/admin-system-scripts.ts|100|desc: 'simulación de agentes whatsapp, checkout stripe # € y trazabilidad.',",
+      "example": "desc: 'Simulación de agentes WhatsApp, checkout Stripe 100 € y trazabilidad.',"
+    },
+    {
+      "file": "src/lib/constants/admin-system-scripts.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/admin-system-scripts.ts|100|description: 'comprueba que cada botón de depósito de # € conecte con el stripe price-lock.',",
+      "example": "description: 'Comprueba que cada botón de depósito de 100 € conecte con el Stripe Price-Lock.',"
+    },
+    {
+      "file": "src/lib/constants/admin-system-scripts.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/admin-system-scripts.ts|100|description: 'ejecuta batería multi-turno (# €, #-feb, injection, ># km, escalado humano) en chrome local y copia resumen a ctrl+v.',",
+      "example": "description: 'Ejecuta batería multi-turno (350 €, 31-feb, injection, >100 km, escalado humano) en Chrome local y copia resumen a Ctrl+V.',"
+    },
+    {
+      "file": "src/lib/constants/admin-system-scripts.ts",
+      "value": 350,
+      "fingerprint": "src/lib/constants/admin-system-scripts.ts|350|description: 'ejecuta batería multi-turno (# €, #-feb, injection, ># km, escalado humano) en chrome local y copia resumen a ctrl+v.',",
+      "example": "description: 'Ejecuta batería multi-turno (350 €, 31-feb, injection, >100 km, escalado humano) en Chrome local y copia resumen a Ctrl+V.',"
+    },
+    {
+      "file": "src/lib/constants/ezkertza-derio-venue.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/ezkertza-derio-venue.ts|100|'los menús de boda parten de # € + iva por comensal según el dossier oficial #. la casa ofrece # menús oficiales (cantábrico, vasco, ez",
+      "example": "'Los menús de boda parten de 100 € + IVA por comensal según el dossier oficial 2026. La casa ofrece 7 menús oficiales (Cantábrico, Vasco, Ez"
+    },
+    {
+      "file": "src/lib/constants/ezkertza-storytelling-chapters.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/ezkertza-storytelling-chapters.ts|100|ctatext: 'bloquear fecha vip (# € deducibles)',",
+      "example": "ctaText: 'Bloquear Fecha VIP (100 € Deducibles)',"
+    },
+    {
+      "file": "src/lib/constants/ezkertza-storytelling-chapters.ts",
+      "value": 350,
+      "fingerprint": "src/lib/constants/ezkertza-storytelling-chapters.ts|350|'espacio tratado fonoabsorbentemente con mantelería de gala. el escenario ideal para el directo solista de edwin agudelo (#,# €) y las en",
+      "example": "'Espacio tratado fonoabsorbentemente con mantelería de gala. El escenario ideal para el directo solista de Edwin Agudelo (350,00 €) y las en"
+    },
+    {
+      "file": "src/lib/constants/macro-ecosystem-manifest.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/macro-ecosystem-manifest.ts|100|kpifocus: ['reservas cerradas', 'depósito # €', 'fecha bloqueada'],",
+      "example": "kpiFocus: ['Reservas cerradas', 'Depósito 100 €', 'Fecha bloqueada'],"
+    },
+    {
+      "file": "src/lib/constants/mariachi-faqs.ts",
+      "value": 900,
+      "fingerprint": "src/lib/constants/mariachi-faqs.ts|900|answer: `edwin agudelo está disponible como solista tenor de gran gala (${eur(tarifa_base_solista_eur)} €) o como director del ensamble de g",
+      "example": "answer: `Edwin Agudelo está disponible como solista tenor de gran gala (${eur(TARIFA_BASE_SOLISTA_EUR)} €) o como director del Ensamble de G"
+    },
+    {
+      "file": "src/lib/constants/mariachi-keyword-matrix.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/mariachi-keyword-matrix.ts|100|'que es el deposito de # euros',",
+      "example": "'que es el deposito de 100 euros',"
+    },
+    {
+      "file": "src/lib/constants/mariachi-keyword-matrix.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/mariachi-keyword-matrix.ts|100|'reserva mariachi con # euros',",
+      "example": "'reserva mariachi con 100 euros',"
+    },
+    {
+      "file": "src/lib/constants/mariachi-market-intelligence.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/mariachi-market-intelligence.ts|100|'depósito price-lock de # € deducible + lock atómico idempotente.',",
+      "example": "'Depósito Price-Lock de 100 € deducible + lock atómico idempotente.',"
+    },
+    {
+      "file": "src/lib/constants/mariachi-seo-matrix-400.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/mariachi-seo-matrix-400.ts|100|\"keyword\": \"mariachi pago senal # euros\",",
+      "example": "\"keyword\": \"mariachi pago senal 100 euros\","
+    },
+    {
+      "file": "src/lib/constants/seo-data-hydrated.ts",
+      "value": 2400,
+      "fingerprint": "src/lib/constants/seo-data-hydrated.ts|2400|pricerange: '#€ - #€',",
+      "example": "priceRange: '350€ - 2400€',"
+    },
+    {
+      "file": "src/lib/constants/seo-data-hydrated.ts",
+      "value": 350,
+      "fingerprint": "src/lib/constants/seo-data-hydrated.ts|350|pricerange: '#€ - #€',",
+      "example": "priceRange: '350€ - 2400€',"
+    },
+    {
+      "file": "src/lib/constants/vimume-ecosystem.ts",
+      "value": 100,
+      "fingerprint": "src/lib/constants/vimume-ecosystem.ts|100|narrativethread: \"depósito reembolsable de #€ que congela el precio y la fecha de tu evento.\",",
+      "example": "narrativeThread: \"Depósito reembolsable de 100€ que congela el precio y la fecha de tu evento.\","
+    },
+    {
+      "file": "src/lib/constants/vimume-ecosystem.ts",
+      "value": 350,
+      "fingerprint": "src/lib/constants/vimume-ecosystem.ts|350|narrativethread: \"tarifas base transparentes: solista #€, sexteto #€, imperial #€, sesión vimume #€.\",",
+      "example": "narrativeThread: \"Tarifas base transparentes: Solista 350€, Sexteto 750€, Imperial 1250€, Sesión VIMUME 450€.\","
+    },
+    {
+      "file": "src/lib/constants/vimume-ecosystem.ts",
+      "value": 450,
+      "fingerprint": "src/lib/constants/vimume-ecosystem.ts|450|narrativethread: \"tarifas base transparentes: solista #€, sexteto #€, imperial #€, sesión vimume #€.\",",
+      "example": "narrativeThread: \"Tarifas base transparentes: Solista 350€, Sexteto 750€, Imperial 1250€, Sesión VIMUME 450€.\","
+    },
+    {
+      "file": "src/lib/constants/vimume-ecosystem.ts",
+      "value": 600,
+      "fingerprint": "src/lib/constants/vimume-ecosystem.ts|600|narrativethread: \"adjudicación directa para ayuntamientos en <#h y seguro rc de #.#€.\",",
+      "example": "narrativeThread: \"Adjudicación directa para ayuntamientos en <24h y seguro RC de 600.000€.\","
+    },
+    {
+      "file": "src/lib/constants/vimume-ecosystem.ts",
+      "value": 750,
+      "fingerprint": "src/lib/constants/vimume-ecosystem.ts|750|narrativethread: \"tarifas base transparentes: solista #€, sexteto #€, imperial #€, sesión vimume #€.\",",
+      "example": "narrativeThread: \"Tarifas base transparentes: Solista 350€, Sexteto 750€, Imperial 1250€, Sesión VIMUME 450€.\","
+    },
+    {
+      "file": "src/lib/data/vampire-service.ts",
+      "value": 350,
+      "fingerprint": "src/lib/data/vampire-service.ts|350|pricerange: p.pricerange || (p.baseprice ? `desde ${p.baseprice} €` : 'desde # €'),",
+      "example": "priceRange: p.priceRange || (p.basePrice ? `Desde ${p.basePrice} €` : 'Desde 350 €'),"
+    },
+    {
+      "file": "src/lib/engines/customer-journey-audit.ts",
+      "value": 100,
+      "fingerprint": "src/lib/engines/customer-journey-audit.ts|100|recommendations.push('rediseñar flujo de lead caliente hacia ficha directa de # proveedor (fecha -> rider -> stripe #€).');",
+      "example": "recommendations.push('Rediseñar flujo de lead caliente hacia Ficha Directa de 1 Proveedor (Fecha -> Rider -> Stripe 100€).');"
+    },
+    {
+      "file": "src/lib/engines/customer-journey-audit.ts",
+      "value": 100,
+      "fingerprint": "src/lib/engines/customer-journey-audit.ts|100|violations.push('violacion_cierre: lead de alta temperatura no completó el depósito de #€ (price-lock).');",
+      "example": "violations.push('VIOLACION_CIERRE: Lead de alta temperatura no completó el depósito de 100€ (Price-Lock).');"
+    },
+    {
+      "file": "src/lib/engines/semantic-intent-matrix.ts",
+      "value": 100,
+      "fingerprint": "src/lib/engines/semantic-intent-matrix.ts|100|? `lead ${temp}: intención transaccional detectada. conducción directa a golden path (# clics máx / #s) con price-lock #€.`",
+      "example": "? `Lead ${temp}: Intención transaccional detectada. Conducción directa a Golden Path (3 clics máx / 45s) con Price-Lock 100€.`"
+    },
+    {
+      "file": "src/lib/engines/semantic-intent-matrix.ts",
+      "value": 100,
+      "fingerprint": "src/lib/engines/semantic-intent-matrix.ts|100|intent('reserva-directa-deposito-#', 'bloqueo de fecha con fianza de # euros', 'general', ['pagar fianza #', 'deposito # euros reser",
+      "example": "intent('reserva-directa-deposito-100', 'Bloqueo de fecha con fianza de 100 euros', 'GENERAL', ['pagar fianza 100', 'deposito 100 euros reser"
+    },
+    {
+      "file": "src/lib/generateJsonLd.ts",
+      "value": 0.5,
+      "fingerprint": "src/lib/generateJsonLd.ts|0.5|\"pricerange\": \"#.#€ - #.#€\",",
+      "example": "\"priceRange\": \"0.50€ - 3.500€\","
+    },
+    {
+      "file": "src/lib/governance/constitution-tier1.ts",
+      "value": 100,
+      "fingerprint": "src/lib/governance/constitution-tier1.ts|100|patientzeroref: 'edwin agudelo (e#) · # € base / # € estándar con # km',",
+      "example": "patientZeroRef: 'Edwin Agudelo (e78903) · 350 € base / 550 € estándar con 100 km',"
+    },
+    {
+      "file": "src/lib/governance/constitution-tier1.ts",
+      "value": 100,
+      "fingerprint": "src/lib/governance/constitution-tier1.ts|100|sovereignprinciple: 'persuasión aristocrática, postura de estatus y price-lock con depósito de # €.',",
+      "example": "sovereignPrinciple: 'Persuasión aristocrática, postura de estatus y Price-Lock con depósito de 100 €.',"
+    },
+    {
+      "file": "src/lib/governance/constitution-tier1.ts",
+      "value": 350,
+      "fingerprint": "src/lib/governance/constitution-tier1.ts|350|patientzeroref: 'edwin agudelo (e#) · # € base / # € estándar con # km',",
+      "example": "patientZeroRef: 'Edwin Agudelo (e78903) · 350 € base / 550 € estándar con 100 km',"
+    },
+    {
+      "file": "src/lib/governance/constitution-tier1.ts",
+      "value": 550,
+      "fingerprint": "src/lib/governance/constitution-tier1.ts|550|patientzeroref: 'edwin agudelo (e#) · # € base / # € estándar con # km',",
+      "example": "patientZeroRef: 'Edwin Agudelo (e78903) · 350 € base / 550 € estándar con 100 km',"
+    },
+    {
+      "file": "src/lib/legal/contracts/bilateral-otp-generator.ts",
+      "value": 100,
+      "fingerprint": "src/lib/legal/contracts/bilateral-otp-generator.ts|100|'cláusula price-lock: depósito de #,# € deducible garantizando tarifa y reserva.',",
+      "example": "'Cláusula Price-Lock: Depósito de 100,00 € deducible garantizando tarifa y reserva.',"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|'depósito # € deducible y precio cerrado',",
+      "example": "'Depósito 100 € deducible y precio cerrado',"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|'precio cerrado con depósito # € deducible',",
+      "example": "'Precio cerrado con depósito 100 € deducible',"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|'precio cerrado y depósito # € deducible',",
+      "example": "'Precio cerrado y depósito 100 € deducible',"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|{ title: 'bloquea con # €', detail: 'el depósito price-lock de stripe reserva la fecha y es íntegramente deducible del total.' },",
+      "example": "{ title: 'Bloquea con 100 €', detail: 'El depósito Price-Lock de Stripe reserva la fecha y es íntegramente deducible del total.' },"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|{ title: 'bloquea la fecha', detail: 'depósito de # € que reserva la agenda y se descuenta del total.' },",
+      "example": "{ title: 'Bloquea la fecha', detail: 'Depósito de 100 € que reserva la agenda y se descuenta del total.' },"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|{ title: 'bloquea la fecha', detail: 'depósito price-lock de # € que reserva la agenda del solista.' },",
+      "example": "{ title: 'Bloquea la fecha', detail: 'Depósito Price-Lock de 100 € que reserva la agenda del solista.' },"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|{ title: 'reserva con # €', detail: 'bloqueo de fecha deducible del total.' },",
+      "example": "{ title: 'Reserva con 100 €', detail: 'Bloqueo de fecha deducible del total.' },"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|{ title: 'reserva con # €', detail: 'bloqueo de fecha y coordinación de la entrada sorpresa.' },",
+      "example": "{ title: 'Reserva con 100 €', detail: 'Bloqueo de fecha y coordinación de la entrada sorpresa.' },"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|{ title: 'reserva la fecha', detail: 'depósito de # € deducible que blinda la agenda.' },",
+      "example": "{ title: 'Reserva la fecha', detail: 'Depósito de 100 € deducible que blinda la agenda.' },"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|{ title: 'reserva y coordina', detail: 'depósito de # € deducible y coordinación telefónica permanente hasta el día del evento.' },",
+      "example": "{ title: 'Reserva y coordina', detail: 'Depósito de 100 € deducible y coordinación telefónica permanente hasta el día del evento.' },"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'celebra un aniversario de boda con serenata romántica de mariachi: el bolero de vuestra historia en directo. precio cerrad",
+      "example": "metaDescription: 'Celebra un aniversario de boda con serenata romántica de mariachi: el bolero de vuestra historia en directo. Precio cerrad"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'celebra un cumpleaños con mariachi en directo: las mañanitas, rancheras y serenata sorpresa. formatos desde solista hasta",
+      "example": "metaDescription: 'Celebra un cumpleaños con mariachi en directo: Las Mañanitas, rancheras y serenata sorpresa. Formatos desde solista hasta "
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'celebra unos xv años con mariachi en directo: vals, show sorpresa y rancheras para la quinceañera. precio cerrado, depósit",
+      "example": "metaDescription: 'Celebra unos XV años con mariachi en directo: vals, show sorpresa y rancheras para la quinceañera. Precio cerrado, depósit"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'despedida de soltero o soltera con mariachi sorpresa: animación, rancheras y show en vivo. precio cerrado, formato cuartet",
+      "example": "metaDescription: 'Despedida de soltero o soltera con mariachi sorpresa: animación, rancheras y show en vivo. Precio cerrado, formato cuartet"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'mariachi en directo para bodas y fincas: entrada de novios, cóctel y banquete con ensamble de # músicos de gala. precio ce",
+      "example": "metaDescription: 'Mariachi en directo para bodas y fincas: entrada de novios, cóctel y banquete con ensamble de 6 músicos de gala. Precio ce"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'mariachi en vivo para cenas de empresa, convenciones y eventos corporativos en españa. ensamble de gala con factura, price",
+      "example": "metaDescription: 'Mariachi en vivo para cenas de empresa, convenciones y eventos corporativos en España. Ensamble de gala con factura, price"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'mariachi para comunión o bautizo: celebración familiar con música en vivo adaptada al salón o finca. precio cerrado, forma",
+      "example": "metaDescription: 'Mariachi para comunión o bautizo: celebración familiar con música en vivo adaptada al salón o finca. Precio cerrado, forma"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'organiza una serenata mariachi sorpresa con precio cerrado desde # € y depósito de # € deducible en stripe. llegada a",
+      "example": "metaDescription: 'Organiza una serenata mariachi sorpresa con precio cerrado desde 350 € y depósito de 100 € deducible en Stripe. Llegada a "
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|100|metadescription: 'pide matrimonio con una serenata mariachi sorpresa a domicilio o en el lugar de la pedida. precio cerrado, voz tenor de ga",
+      "example": "metaDescription: 'Pide matrimonio con una serenata mariachi sorpresa a domicilio o en el lugar de la pedida. Precio cerrado, voz tenor de ga"
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 350,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|350|metadescription: 'organiza una serenata mariachi sorpresa con precio cerrado desde # € y depósito de # € deducible en stripe. llegada a",
+      "example": "metaDescription: 'Organiza una serenata mariachi sorpresa con precio cerrado desde 350 € y depósito de 100 € deducible en Stripe. Llegada a "
+    },
+    {
+      "file": "src/lib/mariachi/mariachiLandingCatalog.ts",
+      "value": 900,
+      "fingerprint": "src/lib/mariachi/mariachiLandingCatalog.ts|900|'tarifa cerrada desde # € con bloqueo atómico de agenda',",
+      "example": "'Tarifa cerrada desde 900 € con bloqueo atómico de agenda',"
+    },
+    {
+      "file": "src/lib/mcp/fichas-tools.ts",
+      "value": 100,
+      "fingerprint": "src/lib/mcp/fichas-tools.ts|100|'prepara el enlace determinista de price-lock (# € deducibles, split #/#/#) bajo supervisión hitl sin ejecutar cobro autónomo.',",
+      "example": "'Prepara el enlace determinista de Price-Lock (100 € deducibles, Split 80/10/10) bajo supervisión HITL sin ejecutar cobro autónomo.',"
+    },
+    {
+      "file": "src/lib/media/banana-prompts-gallery.ts",
+      "value": 100,
+      "fingerprint": "src/lib/media/banana-prompts-gallery.ts|100|caption: 'directo de gala con split soberano #% artista. depósito price-lock #€ en stripe.',",
+      "example": "caption: 'Directo de gala con Split Soberano 80% Artista. Depósito Price-Lock 100€ en Stripe.',"
+    },
+    {
+      "file": "src/lib/oracle/quantum-oracle-engine.ts",
+      "value": 1000,
+      "fingerprint": "src/lib/oracle/quantum-oracle-engine.ts|1000|`tarifa base innegociable: edwin agudelo ${tarifa_base_solista_eur.tofixed(#)} € solista con equipamiento bose f# de #w`,",
+      "example": "`Tarifa Base Innegociable: Edwin Agudelo ${TARIFA_BASE_SOLISTA_EUR.toFixed(2)} € solista con equipamiento Bose F1 de 1000W`,"
+    },
+    {
+      "file": "src/lib/oraculo/entity-resolver.ts",
+      "value": 100,
+      "fingerprint": "src/lib/oraculo/entity-resolver.ts|100|`suelo canónico inviolable: ${formateur(tarifa_base_solista_eur)} (con cupón de afiliado a < # km)`,",
+      "example": "`Suelo canónico inviolable: ${formatEur(TARIFA_BASE_SOLISTA_EUR)} (con cupón de afiliado a < 100 km)`,"
+    },
+    {
+      "file": "src/lib/oraculo/oracle-refiner.ts",
+      "value": 100,
+      "fingerprint": "src/lib/oraculo/oracle-refiner.ts|100|",
+      "example": ""
+    },
+    {
+      "file": "src/lib/oraculo/oracle-refiner.ts",
+      "value": 12,
+      "fingerprint": "src/lib/oraculo/oracle-refiner.ts|12|#. seating planner #d pulpetti: incluido de cortesía (valorado en #,# €) para distribuir vuestras mesas de # a # comensales sin fricción",
+      "example": "4. Seating Planner 3D Pulpetti: Incluido de cortesía (valorado en 190,00 €) para distribuir vuestras mesas de 2 a 12 comensales sin fricción"
+    },
+    {
+      "file": "src/lib/oraculo/oracle-refiner.ts",
+      "value": 350,
+      "fingerprint": "src/lib/oraculo/oracle-refiner.ts|350|",
+      "example": ""
+    },
+    {
+      "file": "src/lib/oraculo/oracle-refiner.ts",
+      "value": 550,
+      "fingerprint": "src/lib/oraculo/oracle-refiner.ts|550|",
+      "example": ""
+    },
+    {
+      "file": "src/lib/oraculo/oraculo-canonical-rules-1-50.ts",
+      "value": 600,
+      "fingerprint": "src/lib/oraculo/oraculo-canonical-rules-1-50.ts|600|'el pliego técnico-económico con seguro de rc de #.# € debe entregarse a secretaría municipal en un plazo máximo de # horas hábiles.',",
+      "example": "'El pliego técnico-económico con seguro de RC de 600.000 € debe entregarse a Secretaría municipal en un plazo máximo de 72 horas hábiles.',"
+    },
+    {
+      "file": "src/lib/oraculo/oraculo-canonical-rules-71-80.ts",
+      "value": 600,
+      "fingerprint": "src/lib/oraculo/oraculo-canonical-rules-71-80.ts|600|'toda operativa de montaje, sonido, iluminación monumental y estructuras #d transita amparada por póliza de responsabilidad civil con cobert",
+      "example": "'Toda operativa de montaje, sonido, iluminación monumental y estructuras 3D transita amparada por Póliza de Responsabilidad Civil con cobert"
+    },
+    {
+      "file": "src/lib/oraculo/oraculo-canonical-rules-71-80.ts",
+      "value": 600,
+      "fingerprint": "src/lib/oraculo/oraculo-canonical-rules-71-80.ts|600|title: 'blindaje con póliza de responsabilidad civil (#.# € / #.#.# €)',",
+      "example": "title: 'Blindaje con Póliza de Responsabilidad Civil (600.000 € / 1.200.000 €)',"
+    },
+    {
+      "file": "src/lib/oraculo/oraculo-canonical-rules-81-90.ts",
+      "value": 100,
+      "fingerprint": "src/lib/oraculo/oraculo-canonical-rules-81-90.ts|100|'el motor de scoring asigna prioridad máxima («vip_hot») a toda cotización con aforo superior a # comensales o importe superior a #.# €,",
+      "example": "'El motor de scoring asigna prioridad máxima («VIP_HOT») a toda cotización con aforo superior a 100 comensales o importe superior a 5.000 €,"
+    },
+    {
+      "file": "src/lib/outreach/organic-outreach-engine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/outreach/organic-outreach-engine.ts|100|- cero cuotas de suscripción o alta: solo cobramos el #% de infraestructura técnica cuando el cliente cierra una reserva formal con depósit",
+      "example": "- Cero cuotas de suscripción o alta: Solo cobramos el 10% de infraestructura técnica cuando el cliente cierra una reserva formal con depósit"
+    },
+    {
+      "file": "src/lib/outreach/organic-outreach-engine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/outreach/organic-outreach-engine.ts|100|#. #% infraestructura ear os: cero cuotas de entrada. pasarela blindada con depósito inmutable de #€ (stripe price-lock).",
+      "example": "2. 10% INFRAESTRUCTURA EAR OS: Cero cuotas de entrada. Pasarela blindada con depósito inmutable de 100€ (Stripe Price-Lock)."
+    },
+    {
+      "file": "src/lib/pricing/group-formats.ts",
+      "value": 350,
+      "fingerprint": "src/lib/pricing/group-formats.ts|350|hint: 'voz y guitarra. base del ssot (#,# €).',",
+      "example": "hint: 'Voz y guitarra. Base del SSOT (350,00 €).',"
+    },
+    {
+      "file": "src/lib/providers/universal-provider-simulator.ts",
+      "value": 350,
+      "fingerprint": "src/lib/providers/universal-provider-simulator.ts|350|unitlabel = 'tarifa base solista ssot (# €)';",
+      "example": "unitLabel = 'Tarifa Base Solista SSOT (350 €)';"
+    },
+    {
+      "file": "src/lib/rag/concierge-chips-fifo.ts",
+      "value": 100,
+      "fingerprint": "src/lib/rag/concierge-chips-fifo.ts|100|label: 'bloquear fecha en calendario (# €)',",
+      "example": "label: 'Bloquear Fecha en Calendario (100 €)',"
+    },
+    {
+      "file": "src/lib/rag/concierge-chips-fifo.ts",
+      "value": 100,
+      "fingerprint": "src/lib/rag/concierge-chips-fifo.ts|100|prompt: '¿cómo funciona la fianza price-lock de # € para bloquear fecha?',",
+      "example": "prompt: '¿Cómo funciona la fianza Price-Lock de 100 € para bloquear fecha?',"
+    },
+    {
+      "file": "src/lib/rag/multi-vault-aggregator.ts",
+      "value": 100,
+      "fingerprint": "src/lib/rag/multi-vault-aggregator.ts|100|`- reservas y conserjería: ${otzarreta_knowledge_base.phone} (eventos con señal de # € deducible).`,",
+      "example": "`- Reservas y Conserjería: ${OTZARRETA_KNOWLEDGE_BASE.phone} (eventos con señal de 100 € deducible).`,"
+    },
+    {
+      "file": "src/lib/rag/provider-context.ts",
+      "value": 12,
+      "fingerprint": "src/lib/rag/provider-context.ts|12|`con nuestro seating planner interactivo, incluido sin coste al reservar en el ${institutional_otzarreta_label}, podéis recolocar invitados",
+      "example": "`Con nuestro Seating Planner interactivo, incluido sin coste al reservar en el ${INSTITUTIONAL_OTZARRETA_LABEL}, podéis recolocar invitados "
+    },
+    {
+      "file": "src/lib/rag/provider-context.ts",
+      "value": 12,
+      "fingerprint": "src/lib/rag/provider-context.ts|12|`sabemos que en toda boda hay cambios de última hora en las mesas; por eso incluimos sin coste nuestro seating planner interactivo. os permi",
+      "example": "`Sabemos que en toda boda hay cambios de última hora en las mesas; por eso incluimos sin coste nuestro Seating Planner interactivo. Os permi"
+    },
+    {
+      "file": "src/lib/reservar/solista-catalog.ts",
+      "value": 350,
+      "fingerprint": "src/lib/reservar/solista-catalog.ts|350|'voz lírica de alta tesitura para ceremonias nupciales, boleros de gala y grandes celebraciones. microfonía shure axient de estudio. tarifa",
+      "example": "'Voz lírica de alta tesitura para ceremonias nupciales, boleros de gala y grandes celebraciones. Microfonía Shure Axient de estudio. Tarifa "
+    },
+    {
+      "file": "src/lib/scoring/leadScoreEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/scoring/leadScoreEngine.ts|100|recommendedaction = '⭐ prioridad alta: despachar propuesta formal con depósito price-lock # € en stripe.';",
+      "example": "recommendedAction = '⭐ PRIORIDAD ALTA: Despachar propuesta formal con depósito Price-Lock 100 € en Stripe.';"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`¿cómo se deduce la señal de # € del presupuesto total de ${town}?`,",
+      "example": "`¿Cómo se deduce la señal de 100 € del presupuesto total de ${town}?`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`¿qué garantías contractuales aporta el depósito de # euros en ${town}?`,",
+      "example": "`¿Qué garantías contractuales aporta el depósito de 100 euros en ${town}?`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`asegura tu arsenal en ${town} mediante # euros de reserva en ${town} con firma digital garantizando el convoy en ${prov}.`,",
+      "example": "`Asegura tu Arsenal en ${town} mediante 100 euros de reserva en ${town} con firma digital garantizando el convoy en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`asegura tu dotación para ${town} con un depósito reembolsable en ${town} de # euros en stripe por fuerza mayor en ${prov}.`,",
+      "example": "`Asegura tu dotación para ${town} con un depósito reembolsable en ${town} de 100 euros en Stripe por fuerza mayor en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`asegurar material audiovisual en ${town} es rápido en ${town}: abonas # euros de fianza y recibes el comprobante en ${prov}.`,",
+      "example": "`Asegurar material audiovisual en ${town} es rápido en ${town}: abonas 100 euros de fianza y recibes el comprobante en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`asignamos números de serie para ${town} una vez formalizada en ${town} la fianza de # euros en plataforma en ${prov}.`,",
+      "example": "`Asignamos números de serie para ${town} una vez formalizada en ${town} la fianza de 100 euros en plataforma en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`bloqueamos unidades técnicas en ${town} con # euros de depósito en ${town} garantizando exclusividad en ${prov}.`,",
+      "example": "`Bloqueamos unidades técnicas en ${town} con 100 euros de depósito en ${town} garantizando exclusividad en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`bloquear el equipamiento para ${town} requiere en ${town} únicamente un depósito de # euros en stripe congelando stock en ${prov}.`,",
+      "example": "`Bloquear el equipamiento para ${town} requiere en ${town} únicamente un depósito de 100 euros en Stripe congelando stock en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`bloqueo de calendario en ${town}: tus fechas quedan blindadas en ${town} mediante # € de señal que generan justificante oficial.`,",
+      "example": "`Bloqueo de calendario en ${town}: Tus fechas quedan blindadas en ${town} mediante 100 € de señal que generan justificante oficial.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`bloqueo de presupuesto para ${town}: el pago de # euros de fianza garantiza en ${town} que no existan sobrecostes imprevistos.`,",
+      "example": "`Bloqueo de presupuesto para ${town}: El pago de 100 euros de fianza garantiza en ${town} que no existan sobrecostes imprevistos.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`bloqueo exclusivo de fecha en ${town}: el ingreso de # € de señal asegura que no aceptemos otros eventos en tu franja en ${town}.`",
+      "example": "`Bloqueo exclusivo de fecha en ${town}: El ingreso de 100 € de señal asegura que no aceptemos otros eventos en tu franja en ${town}.`"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`compromiso de servicio en ${town}: el abono de # € en stripe activa reserva de equipos en ${town} y asigna técnico de cabina.`,",
+      "example": "`Compromiso de servicio en ${town}: El abono de 100 € en Stripe activa reserva de equipos en ${town} y asigna técnico de cabina.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`compromiso sin sorpresas en ${town}: sellamos el acuerdo técnico en ${town} tras recibir # euros de señal con condiciones claras.`,",
+      "example": "`Compromiso sin sorpresas en ${town}: Sellamos el acuerdo técnico en ${town} tras recibir 100 euros de señal con condiciones claras.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`confirmación inmediata en ${town}: recibes tu contrato oficial con identificador único tras abonar # euros de fianza para ${town}.`,",
+      "example": "`Confirmación inmediata en ${town}: Recibes tu contrato oficial con identificador único tras abonar 100 euros de fianza para ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`congelación de tarifas en ${town}: aseguramos que el precio no varíe tras formalizar el depósito de # euros para ${town}.`,",
+      "example": "`Congelación de tarifas en ${town}: Aseguramos que el precio no varíe tras formalizar el depósito de 100 euros para ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`congelamos el presupuesto en ${town} durante el proceso formalizando en ${town} # € de señal en stripe en ${prov}.`,",
+      "example": "`Congelamos el presupuesto en ${town} durante el proceso formalizando en ${town} 100 € de señal en Stripe en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`contratación con respaldo en ${town}: los # euros de señal garantizan la asistencia de nuestro técnico y entrega puntual en ${town}.`,",
+      "example": "`Contratación con respaldo en ${town}: Los 100 euros de señal garantizan la asistencia de nuestro técnico y entrega puntual en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`contrato digital en ${town}: la contratación se completa en ${town} al formalizar # € de señal congelando tarifas aprobadas.`,",
+      "example": "`Contrato digital en ${town}: La contratación se completa en ${town} al formalizar 100 € de señal congelando tarifas aprobadas.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`depósito de reserva para ${town}: la fianza de # euros en stripe asegura en ${town} la disponibilidad del arsenal audiovisual.`,",
+      "example": "`Depósito de reserva para ${town}: La fianza de 100 euros en Stripe asegura en ${town} la disponibilidad del Arsenal Audiovisual.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`disponibilidad técnica para ${town}: la fianza de # euros vincula el equipo técnico y pantallas asignadas a tu evento en ${town}.`,",
+      "example": "`Disponibilidad técnica para ${town}: La fianza de 100 euros vincula el equipo técnico y pantallas asignadas a tu evento en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`el abono de # € de reserva en stripe para ${town} activa en ${town} la preparación técnica de material en ${prov}.`,",
+      "example": "`El abono de 100 € de reserva en Stripe para ${town} activa en ${town} la preparación técnica de material en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`el acuerdo técnico para ${town} se sella en ${town} formalmente ingresando # euros de señal con descuento en ${prov}.`",
+      "example": "`El acuerdo técnico para ${town} se sella en ${town} formalmente ingresando 100 euros de señal con descuento en ${prov}.`"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`el bloqueo oficial de fecha en ${town} se tramita en ${town} con # euros de depósito en stripe al instante en ${prov}.`,",
+      "example": "`El bloqueo oficial de fecha en ${town} se tramita en ${town} con 100 euros de depósito en Stripe al instante en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`el compromiso contractual en ${town} queda blindado en ${town} con un depósito de # euros garantizando equipos en ${prov}.`,",
+      "example": "`El compromiso contractual en ${town} queda blindado en ${town} con un depósito de 100 euros garantizando equipos en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`el precio pactado para ${town} queda sellado en ${town} formalizando # € de fianza sin costes ocultos en ${prov}.`,",
+      "example": "`El precio pactado para ${town} queda sellado en ${town} formalizando 100 € de fianza sin costes ocultos en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`el presupuesto para ${town} permanece congelado en ${town} ratificándose con # euros de depósito por stripe en ${prov}.`,",
+      "example": "`El presupuesto para ${town} permanece congelado en ${town} ratificándose con 100 euros de depósito por Stripe en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`equipos homologados con microfonía blindada, reserva de # € en stripe y logística en ${km} km hacia ${town} (${prov}).`,",
+      "example": "`Equipos homologados con microfonía blindada, reserva de 100 € en Stripe y logística en ${km} km hacia ${town} (${prov}).`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`fianza de seguridad para ${town}: con solo # euros de fianza bloqueas el material y garantizas la tarifa para ${town}.`,",
+      "example": "`Fianza de seguridad para ${town}: Con solo 100 euros de fianza bloqueas el material y garantizas la tarifa para ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`fianza protegida para ${town}: tu depósito de # € queda custodiado por pasarela bancaria oficial hasta ejecutar el servicio en ${town}.`,",
+      "example": "`Fianza protegida para ${town}: Tu depósito de 100 € queda custodiado por pasarela bancaria oficial hasta ejecutar el servicio en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`formalización rápida en ${town}: en dos minutos completas la fianza de # euros y recibes el contrato firmado para ${town}.`,",
+      "example": "`Formalización rápida en ${town}: En dos minutos completas la fianza de 100 euros y recibes el contrato firmado para ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`formalizamos la contratación en ${town} deduciendo en ${town} el depósito de # euros de la liquidación final en ${prov}.`,",
+      "example": "`Formalizamos la contratación en ${town} deduciendo en ${town} el depósito de 100 euros de la liquidación final en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`garantía de fecha en ${town}: formalizas la reserva oficial con # € de señal en pasarela segura con price-lock en ${town}.`,",
+      "example": "`Garantía de fecha en ${town}: Formalizas la reserva oficial con 100 € de señal en pasarela segura con Price-Lock en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`garantía price-lock en ${town}: respaldamos tu presupuesto en ${town} con señal de # € que impide revisiones de precio por fecha.`,",
+      "example": "`Garantía Price-Lock en ${town}: Respaldamos tu presupuesto en ${town} con señal de 100 € que impide revisiones de precio por fecha.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`garantiza altavoces y pantallas en ${town} aportando en ${town} # € de señal protegiendo tarifas en ${prov}.`,",
+      "example": "`Garantiza altavoces y pantallas en ${town} aportando en ${town} 100 € de señal protegiendo tarifas en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`garantizamos la fecha en ${town} sellando en ${town} el contrato con # euros de fianza por pasarela bancaria en ${prov}.`,",
+      "example": "`Garantizamos la fecha en ${town} sellando en ${town} el contrato con 100 euros de fianza por pasarela bancaria en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`la contratación en ${town} es transparente en ${town}: abonas # € de fianza inicial y liquidas según hitos en ${prov}.`,",
+      "example": "`La contratación en ${town} es transparente en ${town}: abonas 100 € de fianza inicial y liquidas según hitos en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`la orden de montaje en ${town} se confirma en ${town} tras abonar # euros de garantía oficial en ${prov}.`,",
+      "example": "`La orden de montaje en ${town} se confirma en ${town} tras abonar 100 euros de garantía oficial en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`la reserva del arsenal en ${town} se consolida en ${town} abonando una fianza de # euros en stripe bajo sha-# en ${prov}.`,",
+      "example": "`La reserva del Arsenal en ${town} se consolida en ${town} abonando una fianza de 100 euros en Stripe bajo SHA-256 en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`la reserva técnica en ${town} se formaliza en ${town} mediante pago con tarjeta de # euros activando almacén en ${prov}.`,",
+      "example": "`La reserva técnica en ${town} se formaliza en ${town} mediante pago con tarjeta de 100 euros activando almacén en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`la tranquilidad contractual en ${town} comienza en ${town} con # € de fianza en stripe respaldados por contrato en ${prov}.`,",
+      "example": "`La tranquilidad contractual en ${town} comienza en ${town} con 100 € de fianza en Stripe respaldados por contrato en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`liquidación transparente para ${town}: los # euros de depósito se restan del importe facturado con #% de iva en ${town}.`,",
+      "example": "`Liquidación transparente para ${town}: Los 100 euros de depósito se restan del importe facturado con 21% de IVA en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`orden de carga para ${town}: al pagar # € de fianza, el material queda apartado en almacén para la fecha de tu evento en ${town}.`,",
+      "example": "`Orden de carga para ${town}: Al pagar 100 € de fianza, el material queda apartado en almacén para la fecha de tu evento en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`procedimiento de contratación en ${town}: el depósito de # euros congela el inventario en ${town} y se descuenta del total.`,",
+      "example": "`Procedimiento de contratación en ${town}: El depósito de 100 euros congela el inventario en ${town} y se descuenta del total.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`protege la técnica en ${town} ingresando en ${town} # euros de fianza en stripe con emisión de factura proforma en ${prov}.`,",
+      "example": "`Protege la técnica en ${town} ingresando en ${town} 100 euros de fianza en Stripe con emisión de factura proforma en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`reserva con tarjeta en ${town}: abonando # euros en nuestra web proteges el día de tu evento en ${town} con certificado oficial.`,",
+      "example": "`Reserva con tarjeta en ${town}: Abonando 100 euros en nuestra web proteges el día de tu evento en ${town} con certificado oficial.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`reserva en firme para ${town}: el pago seguro de # € activa la orden de transporte en ${town} y reserva equipo en sistema.`,",
+      "example": "`Reserva en firme para ${town}: El pago seguro de 100 € activa la orden de transporte en ${town} y reserva equipo en sistema.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`reserva y fianza para ${town}: abonando # euros en stripe se bloquea la fecha con precio cerrado y sha-# en ${town}.`,",
+      "example": "`Reserva y fianza para ${town}: Abonando 100 euros en Stripe se bloquea la fecha con precio cerrado y SHA-256 en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`seguridad de reserva en ${town}: protegemos tu celebración en ${town} sellando la fecha en calendario tras el pago de # €.`,",
+      "example": "`Seguridad de reserva en ${town}: Protegemos tu celebración en ${town} sellando la fecha en calendario tras el pago de 100 €.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`seguridad para tu boda en ${town}: el abono de # € en stripe formaliza la reserva en ${town} con confirmación inmediata por correo.`,",
+      "example": "`Seguridad para tu boda en ${town}: El abono de 100 € en Stripe formaliza la reserva en ${town} con confirmación inmediata por correo.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`sellamos tarifas para ${town} mediante sistema price-lock en ${town} tras abonar fianza de # euros en stripe en ${prov}.`,",
+      "example": "`Sellamos tarifas para ${town} mediante sistema Price-Lock en ${town} tras abonar fianza de 100 euros en Stripe en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`suministro de audio y video profesional con contrato garantizado mediante señal de # € en ${town}.`,",
+      "example": "`Suministro de audio y video profesional con contrato garantizado mediante señal de 100 € en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`tranquilidad contractual en ${town}: el depósito de # euros garantiza en ${town} la presencia técnica y material en exclusiva.`,",
+      "example": "`Tranquilidad contractual en ${town}: El depósito de 100 euros garantiza en ${town} la presencia técnica y material en exclusiva.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`tu evento en ${town} queda registrado en ${town} con una fianza de # euros que garantiza el despacho técnico en ${prov}.`,",
+      "example": "`Tu evento en ${town} queda registrado en ${town} con una fianza de 100 euros que garantiza el despacho técnico en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|100|`tu reserva para ${town} queda registrada en ${town} en firme con # € de señal blindando el material en ${prov}.`,",
+      "example": "`Tu reserva para ${town} queda registrada en ${town} en firme con 100 € de señal blindando el material en ${prov}.`,"
+    },
+    {
+      "file": "src/lib/seo/arsenalPoblacionesEngine.ts",
+      "value": 21,
+      "fingerprint": "src/lib/seo/arsenalPoblacionesEngine.ts|21|`liquidación transparente para ${town}: los # euros de depósito se restan del importe facturado con #% de iva en ${town}.`,",
+      "example": "`Liquidación transparente para ${town}: Los 100 euros de depósito se restan del importe facturado con 21% de IVA en ${town}.`,"
+    },
+    {
+      "file": "src/lib/seo/otzarreta-dominance-engine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/seo/otzarreta-dominance-engine.ts|350|hook: 'grupos desde # € por comensal disponen de salones modulables para # a # invitados y hasta # en finca',",
+      "example": "hook: 'grupos desde 40 € por comensal disponen de salones modulables para 50 a 200 invitados y hasta 350 en finca',"
+    },
+    {
+      "file": "src/lib/seo/searchIntentEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/seo/searchIntentEngine.ts|350|dreamoutcome: 'solista de conservatorio (edwin agudelo, #€) con microfonía shure y precio congelado por price-lock sha-#.'",
+      "example": "dreamOutcome: 'Solista de conservatorio (Edwin Agudelo, 350€) con microfonía Shure y precio congelado por Price-Lock SHA-256.'"
+    },
+    {
+      "file": "src/lib/seo/sitemapIntentCrossEngine.ts",
+      "value": 100,
+      "fingerprint": "src/lib/seo/sitemapIntentCrossEngine.ts|100|highlighttext: 'infraestructura técnica para bodas y galas con depósito protegido de # € en stripe y split #/#/#.',",
+      "example": "highlightText: 'Infraestructura técnica para bodas y galas con depósito protegido de 100 € en Stripe y Split 80/10/10.',"
+    },
+    {
+      "file": "src/lib/seo/sitemapIntentCrossEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/seo/sitemapIntentCrossEngine.ts|350|price: '# €',",
+      "example": "price: '350 €',"
+    },
+    {
+      "file": "src/lib/seo/sitemapIntentCrossEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/seo/sitemapIntentCrossEngine.ts|350|priceformatted: 'desde # €',",
+      "example": "priceFormatted: 'Desde 350 €',"
+    },
+    {
+      "file": "src/lib/seo/sitemapIntentCrossEngine.ts",
+      "value": 450,
+      "fingerprint": "src/lib/seo/sitemapIntentCrossEngine.ts|450|price: '# €',",
+      "example": "price: '450 €',"
+    },
+    {
+      "file": "src/lib/seo/sitemapIntentCrossEngine.ts",
+      "value": 750,
+      "fingerprint": "src/lib/seo/sitemapIntentCrossEngine.ts|750|price: '# €',",
+      "example": "price: '750 €',"
+    },
+    {
+      "file": "src/lib/services/ad_engine/AdWordsEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/services/ad_engine/AdWordsEngine.ts|350|'bono directo de #€ en complementos: flores de gala o sombrero charro. reserva #€.', // # chars",
+      "example": "'Bono directo de 150€ en complementos: flores de gala o sombrero charro. Reserva 350€.', // 86 chars"
+    },
+    {
+      "file": "src/lib/services/ad_engine/AdWordsEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/services/ad_engine/AdWordsEngine.ts|350|'edwin agudelo solista #€', // # chars",
+      "example": "'Edwin Agudelo Solista 350€', // 26 chars"
+    },
+    {
+      "file": "src/lib/services/ad_engine/AdWordsEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/services/ad_engine/AdWordsEngine.ts|350|'edwin agudelo tenor: boleros y rancheras inolvidables con sonido bose hifi. tarifa #€.', // # chars",
+      "example": "'Edwin Agudelo Tenor: boleros y rancheras inolvidables con sonido Bose HiFi. Tarifa 350€.', // 88 chars"
+    },
+    {
+      "file": "src/lib/services/ad_engine/AdWordsEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/services/ad_engine/AdWordsEngine.ts|350|'tarifa base #€', // # chars",
+      "example": "'Tarifa Base 350€', // 16 chars"
+    },
+    {
+      "file": "src/lib/services/ad_engine/AdWordsEngine.ts",
+      "value": 350,
+      "fingerprint": "src/lib/services/ad_engine/AdWordsEngine.ts|350|values: ['quinteto pro (#m)', 'ensamble gran gala (#m)', 'solista premium (#€)']",
+      "example": "values: ['Quinteto Pro (5M)', 'Ensamble Gran Gala (7M)', 'Solista Premium (350€)']"
+    },
+    {
+      "file": "src/lib/services/ad_engine/AdWordsEngine.ts",
+      "value": 750,
+      "fingerprint": "src/lib/services/ad_engine/AdWordsEngine.ts|750|'mariachi bodas madrid #€', // # chars",
+      "example": "'Mariachi Bodas Madrid 750€', // 26 chars"
+    },
+    {
+      "file": "src/lib/services/marketplace/buybox-matching-engine.ts",
+      "value": 75,
+      "fingerprint": "src/lib/services/marketplace/buybox-matching-engine.ts|75|? '🔥 it\\'s a match perfecto: aforo, acústica < # db, tarifa ssot y consentimiento bilateral sincronizados con aircover de gala activo.'",
+      "example": "? '🔥 It\\'s a Match Perfecto: Aforo, acústica < 75 dB, tarifa SSOT y consentimiento bilateral sincronizados con AirCover de Gala activo.'"
+    },
+    {
+      "file": "src/lib/video-factory/banana-prompts-library.ts",
+      "value": 100,
+      "fingerprint": "src/lib/video-factory/banana-prompts-library.ts|100|narrativesubtitle: \"garantía mutua · depósito #€ deducible\",",
+      "example": "narrativeSubtitle: \"GARANTÍA MUTUA · DEPÓSITO 100€ DEDUCIBLE\","
+    },
+    {
+      "file": "src/lib/vimume/b2gArsenalTenderRadar.ts",
+      "value": 21,
+      "fingerprint": "src/lib/vimume/b2gArsenalTenderRadar.ts|21|- **iva (#%):** ${vatamount.tolocalestring('es-es', { minimumfractiondigits: # })} €",
+      "example": "- **IVA (21%):** ${vatAmount.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €"
+    },
+    {
+      "file": "src/lib/whatsapp/whatsapp-dispatch.ts",
+      "value": 100,
+      "fingerprint": "src/lib/whatsapp/whatsapp-dispatch.ts|100|• *garantía:* depósito price-lock # € en stripe (sha-#)",
+      "example": "• *Garantía:* Depósito Price-Lock 100 € en Stripe (SHA-256)"
+    }
+  ]
+}

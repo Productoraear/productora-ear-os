@@ -1,7 +1,8 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { Heart, Sparkles, ShieldCheck, Lock, Loader2, ArrowRight, Gift } from 'lucide-react';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 interface DonationPricerProps {
   defaultAmount?: number;
@@ -13,7 +14,7 @@ const PRESETS = [
   { amount: 10, label: '10 €', desc: '1 Sesión Reminiscencia' },
   { amount: 25, label: '25 €', desc: 'Kit Neuroacústico' },
   { amount: 50, label: '50 €', desc: 'Bono Quincenal Mayor' },
-  { amount: 100, label: '100 €', desc: 'Mecenas Protector' },
+  { amount: DEPOSITO_STRIPE_EUR, label: `${DEPOSITO_STRIPE_EUR} €`, desc: 'Mecenas Protector' },
 ];
 
 export function DonationPricer({ defaultAmount = 25, className = '' }: DonationPricerProps) {

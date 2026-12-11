@@ -21,7 +21,21 @@ import {
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
   WATTS_PER_PAX,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SUPLEMENTO_HOTEL_EUR,
 } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Escalones de referencia por tipo de evento. Se DERIVAN del catálogo canónico
+ * (INV-10): el día que el CEO mueva un formato, el escáner publica el importe
+ * vigente en lugar de una copia congelada (audit:no-magic-money · CODIGO).
+ */
+const PLAZA_B2G_EUR = PRICING_CATALOG['grupo-13-mariachi-premium']?.basePrice ?? 1300;
+const GALA_CORPORATIVA_EUR = PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600;
+const VIMUME_SESION_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
 
 interface EventTypeOption {
   id: string;
@@ -46,7 +60,7 @@ const EVENT_TYPES: EventTypeOption[] = [
     name: 'Festejos Populares / Plaza',
     subtitle: 'Plazas municipales, ferias y recintos abiertos',
     splLimitDba: '90 - 102 dBA (Limitador telemático)',
-    basePriceEur: 1200,
+    basePriceEur: PLAZA_B2G_EUR,
     badge: 'B2G LCSP Art. 118',
   },
   {
@@ -54,7 +68,7 @@ const EVENT_TYPES: EventTypeOption[] = [
     name: 'Gala Corporativa / Hotel',
     subtitle: 'Convenciones, galas privadas y cóctel de gala',
     splLimitDba: '70 - 80 dBA',
-    basePriceEur: 650,
+    basePriceEur: GALA_CORPORATIVA_EUR,
     badge: 'Acústica de Confort',
   },
   {
@@ -62,7 +76,7 @@ const EVENT_TYPES: EventTypeOption[] = [
     name: 'Residencia Senior / VIMUME',
     subtitle: 'Sesión neuroacústica clínica no invasiva 40 Hz',
     splLimitDba: '65 - 75 dBA (No invasivo)',
-    basePriceEur: 450,
+    basePriceEur: VIMUME_SESION_EUR,
     badge: 'Deducción 80% Ley 49/2002',
   },
 ];
@@ -98,16 +112,18 @@ export function FreeViabilityScanner() {
     return PROVINCES.find((p) => p.id === selectedProvince) || PROVINCES[1];
   }, [selectedProvince]);
 
-  // Cálculo Canónico de Logística S-Class:
-  // 0,50 €/km a partir del km 50 (+ 80 € hotel si > 200 km)
+  // Cálculo Canónico de Logística S-Class — 100 % desde el SSOT:
+  // franquicia `LOGISTICA_KM_EXENTOS`, tarifa `LOGISTICA_EUR_PER_KM` y
+  // pernocta `SUPLEMENTO_HOTEL_EUR`. Antes eran tres literales escritos a mano
+  // que prometían al cliente una factura que el SSOT no cobra (INV-01 / JUR-1).
   const logisticsCost = useMemo(() => {
     const km = provinceConfig.distanceKm;
     let cost = 0;
-    if (km > 50) {
-      cost += (km - 50) * 1.5;
+    if (km > LOGISTICA_KM_EXENTOS) {
+      cost += (km - LOGISTICA_KM_EXENTOS) * LOGISTICA_EUR_PER_KM;
     }
-    if (km > 200) {
-      cost += 120.0; // Suplemento de pernocta canónico
+    if (km > LOGISTICA_KM_HOTEL) {
+      cost += SUPLEMENTO_HOTEL_EUR; // Suplemento de pernocta canónico
     }
     return cost;
   }, [provinceConfig]);

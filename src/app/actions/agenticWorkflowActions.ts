@@ -2,6 +2,12 @@
 'use server';
 
 import crypto from 'crypto';
+import {
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // TIPOS & INTERFACES
@@ -347,8 +353,8 @@ export async function triggerAgenticSeoDiscoveryAction(
       proposedTitle: `Música en Directo para Fincas en Toledo | Sonorización 12 W/pax & Edwin Agudelo`,
       metaDescription: `Garantiza una acústica impecable en tu boda en Toledo. Microfonía Shure Axient, L-Acoustics y ensamble mariachi/solista desde 350€. Bloquea fecha con señal 30%.`,
       primaryPainPoint: 'Acústica deficiente en espacios abiertos y retrasos por desplazamientos fuera de Madrid.',
-      technicalSolution: 'Desplazamiento directo desde base (radio 50km + 0.35€/km), montaje 2h previas y rider Bose F1 / XR18.',
-      priceAnchor: 'Desde 350 € (Solista) – 900 € (Cuarteto Gala)',
+      technicalSolution: `Desplazamiento directo desde base (radio ${LOGISTICA_KM_EXENTOS} km + ${LOGISTICA_EUR_PER_KM} €/km), montaje 2h previas y rider Bose F1 / XR18.`,
+      priceAnchor: `Desde ${TARIFA_BASE_SOLISTA_EUR} € (Solista) – ${PRICING_CATALOG['grupo-9-mariachi-pro']?.basePrice ?? 900} € (Cuarteto Gala)`,
       approvalToken,
       status: 'PENDING_CEO_APPROVAL',
       createdAt: new Date().toISOString(),

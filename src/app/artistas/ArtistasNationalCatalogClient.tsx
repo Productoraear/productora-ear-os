@@ -36,6 +36,8 @@ import {
   X
 } from 'lucide-react';
 import { CENTRALITA } from '@/lib/phone-constants';
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
 import { dispatchCallCenterIntake } from '@/lib/telemetry/call-center-intake-client';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
 import CinematicVanguardCarousel from '@/components/sclass/CinematicVanguardCarousel';
@@ -198,12 +200,20 @@ const ARTISTIC_FAMILIES = [
   }
 ];
 
+/**
+ * Presets de presupuesto del escaparate nacional.
+ *
+ * Cada importe se DERIVA del catálogo canónico de formatos
+ * (`PRICING_CATALOG`) en lugar de escribirse a mano: el día que el CEO mueva un
+ * escalón, el filtro del escaparate se mueve con él (INV-10). Antes eran cinco
+ * literales sueltos (`350`, `600`, `900`, `1300`, `2500`) en familia CODIGO.
+ */
 const BUDGET_PRESETS = [
-  { label: '350 € Solista', value: 350 },
-  { label: '600 € Mariachi 6p', value: 600 },
-  { label: '900 € 9 Músicos', value: 900 },
-  { label: '1.300 € Gran Ensamble', value: 1300 },
-  { label: '2.500 € Gala B2B', value: 2500 },
+  { label: `${TARIFA_BASE_SOLISTA_EUR} € Solista`, value: TARIFA_BASE_SOLISTA_EUR },
+  { label: `${PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600} € Mariachi 6p`, value: PRICING_CATALOG['grupo-6-mariachi']?.basePrice ?? 600 },
+  { label: `${PRICING_CATALOG['grupo-9-mariachi-pro']?.basePrice ?? 900} € 9 Músicos`, value: PRICING_CATALOG['grupo-9-mariachi-pro']?.basePrice ?? 900 },
+  { label: `${PRICING_CATALOG['grupo-13-mariachi-premium']?.basePrice ?? 1300} € Gran Ensamble`, value: PRICING_CATALOG['grupo-13-mariachi-premium']?.basePrice ?? 1300 },
+  { label: `${PRICING_CATALOG['edwin-show-caballo']?.basePrice ?? 2800} € Show Ecuestre`, value: PRICING_CATALOG['edwin-show-caballo']?.basePrice ?? 2800 },
   { label: 'Todo Presupuesto', value: 5000 }
 ];
 

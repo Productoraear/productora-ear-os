@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import React, { useState, useMemo, Suspense, useEffect } from 'react';
@@ -840,7 +840,9 @@ function EdwinAgudeloGalaCheckout() {
                     <div className="absolute inset-0 bg-gradient-to-r from-amber-400 to-[#ecb613] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <div className="relative px-6 py-4 flex items-center justify-center gap-3">
                       <Lock className="w-5 h-5" />
-                      {isProcessingStripe ? 'EJECUTANDO CUSTODIA...' : 'BLOQUEAR FECHA (100,00 €)'}
+                      {isProcessingStripe
+                        ? 'EJECUTANDO CUSTODIA...'
+                        : `BLOQUEAR FECHA (${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €)`}
                     </div>
                   </button>
 

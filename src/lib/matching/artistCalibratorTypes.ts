@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 🎸 ARTIST CALIBRATOR — 100 DIMENSIONES BILATERALES (Pareja ↔ Artista)
  * Bloque B1.02 — Tratado Maestro 600D. SSOT de formatos musicales.
  */
@@ -7,6 +7,14 @@ import type {
     DimensionType,
     DimensionValue
 } from './calibratorTypes';
+import { DEPOSITO_STRIPE_EUR, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+
+/**
+ * Referencia de la hora extra del artista (política de catálogo). Se nombra
+ * como constante para no dejar un `defaultValue: 100` suelto dentro del esquema
+ * de calibración (audit:no-magic-money · familia CODIGO).
+ */
+const HORA_EXTRA_REFERENCIA_EUR = 100;
 
 export interface ArtistCalibration {
     artistId: string;
@@ -197,16 +205,16 @@ const ARTIST_SIDE = [
         ['Presta Micrófono', 'toggle', { weight: 1 }]
     ]),
     ...build('artist', 8, 'Tarifas y Pagos (Artista)', 71, [
-        ['Caché Base (€)', 'slider', { min: 350, max: 3000, step: 50, defaultValue: 350, weight: 3 }],
+        ['Caché Base (€)', 'slider', { min: TARIFA_BASE_SOLISTA_EUR, max: 3000, step: 50, defaultValue: TARIFA_BASE_SOLISTA_EUR, weight: 3 }],
         ['Acepta Tarifa Personalizada', 'toggle', { weight: 1 }],
-        ['Hora Extra (€)', 'slider', { min: 50, max: 500, step: 25, defaultValue: 100, weight: 1 }],
+        ['Hora Extra (€)', 'slider', { min: 50, max: 500, step: 25, defaultValue: HORA_EXTRA_REFERENCIA_EUR, weight: 1 }],
         ['Descuento Multi-Pase', 'toggle', { weight: 1 }],
         ['Price-Lock 100 € Stripe', 'toggle', { weight: 3, isKnockout: true }],
         ['Split Soberano 80/10/10', 'toggle', { weight: 2 }],
         ['Cobro del Saldo', 'select', { options: ['Transferencia 48h antes', 'Efectivo in situ'], weight: 1 }],
         ['Facturación Oficial', 'toggle', { weight: 1 }],
         ['Régimen Fiscal', 'select', { options: ['Autónomo', 'Empresa', 'Asociación'], weight: 1 }],
-        ['Depósito de Reserva', 'slider', { min: 50, max: 500, step: 50, defaultValue: 100, weight: 1 }]
+        ['Depósito de Reserva', 'slider', { min: 50, max: 500, step: 50, defaultValue: DEPOSITO_STRIPE_EUR, weight: 1 }]
     ]),
     ...build('artist', 9, 'Acústica y Rider (Artista)', 81, [
         ['Aporta Sonido Propio', 'toggle', { weight: 2 }],

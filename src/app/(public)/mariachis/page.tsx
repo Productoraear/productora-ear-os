@@ -16,6 +16,7 @@ import MariachiEventTypes from '@/components/mariachi/MariachiEventTypes';
 import MariachiGeoCoverage from '@/components/mariachi/MariachiGeoCoverage';
 import MariachiFaqSection from '@/components/mariachi/MariachiFaqSection';
 import { MARIACHI_FAQS } from '@/lib/constants/mariachi-faqs';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import MariachiB2GProduction from '@/components/mariachi/MariachiB2GProduction';
 import MariachiCulturalDiplomacy from '@/components/mariachi/MariachiCulturalDiplomacy';
 import MariachiCentralita from '@/components/mariachi/MariachiCentralita';
@@ -402,9 +403,9 @@ export default function MariachisPage() {
 
           <div className="p-8 rounded-3xl bg-[#060609] border border-[#ecb613]/30 space-y-4 relative shadow-xl shadow-[#ecb613]/5">
             <span className="text-5xl font-black font-mono text-[#ecb613]">02</span>
-            <h3 className="text-xl font-bold font-syne text-white">Bloquea con 100 € en Stripe</h3>
+            <h3 className="text-xl font-bold font-syne text-white">Bloquea con <strong className="text-[#ecb613]">{DEPOSITO_STRIPE_EUR} €</strong> en Stripe</h3>
             <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
-              El depósito de 100 € Price-Lock bloquea de forma atómica la fecha y hora en el calendario de los músicos.
+              El depósito de <strong className="text-white">{DEPOSITO_STRIPE_EUR} €</strong> Price-Lock bloquea de forma atómica la fecha y hora en el calendario de los músicos.
               <strong> 100% deducible</strong>: se descuenta íntegro de la liquidación final.
             </p>
           </div>

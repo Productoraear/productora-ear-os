@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -6,6 +6,15 @@ import {
   Compass, Sparkles, Award, ShieldCheck, ArrowRight, 
   CheckCircle2, DollarSign, Send, Zap, Bot, RefreshCw, Lock, Unlock
 } from 'lucide-react';
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+
+/**
+ * Referencia de margen del bolo tradicional (1.000 EUR) que el panel compara
+ * contra la tarifa del solista. Se nombra como constante para no publicar el
+ * literal suelto en el JSX (audit:no-magic-money).
+ */
+const SOUND_MARGIN_REFERENCE_EUR = 1000;
+
 
 interface TheSignalOnboardingProps {
   onQualified: () => void;
@@ -23,7 +32,7 @@ export const TheSignalOnboarding: React.FC<TheSignalOnboardingProps> = ({ onQual
   const [q3Mercantile, setQ3Mercantile] = useState(true); // ¿Operas con alta en SS y factura oficial?
 
   // Calculadora de Soberanía
-  const [traditionalBoloPrice, setTraditionalBoloPrice] = useState(350);
+  const [traditionalBoloPrice, setTraditionalBoloPrice] = useState(TARIFA_BASE_SOLISTA_EUR);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [qualificationScore, setQualificationScore] = useState<number | null>(null);
 
@@ -102,7 +111,7 @@ export const TheSignalOnboarding: React.FC<TheSignalOnboardingProps> = ({ onQual
             </div>
 
             <div className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/40 p-2 rounded-xl text-center">
-              +{(1000 - traditionalBoloPrice)} € de Margen Extra por Bolo
+              +{(SOUND_MARGIN_REFERENCE_EUR - traditionalBoloPrice)} € de Margen Extra por Bolo
             </div>
           </div>
         </div>

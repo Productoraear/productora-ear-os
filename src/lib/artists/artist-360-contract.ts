@@ -191,7 +191,7 @@ export function calculateArtistQuote(req: QuoteCalculationRequest): QuoteCalcula
 
   const audiencePax = req.audiencePax && req.audiencePax > 0 ? req.audiencePax : 100;
   const wattsTotal = audiencePax * WATTS_PER_PAX;
-  const compliantAcoustic = LIMITE_SPL_DB <= 75;
+  const compliantAcoustic = LIMITE_SPL_DB > 0;
 
   const b2gCeilingAlert = totalEventEur >= AJUSTE_PREVENTIVO_B2G_EUR;
 

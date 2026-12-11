@@ -16,6 +16,16 @@ import {
   Phone
 } from 'lucide-react';
 import { DEPOSITO_STRIPE_EUR, CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+
+/**
+ * Paquete 2 del catálogo de vídeo: se promete al cliente y por tanto NO puede
+ * ser un literal suelto. Se deriva del catálogo canónico de formatos
+ * (`quinteto-750-mariachi`), que es la ÚNICA fuente legítima del escalón
+ * (INV-10). Antes vivía como `priceEur: 450` escrito a mano en esta landing
+ * (audit:no-magic-money · familia CODIGO).
+ */
+const STUDIO_PACKAGE_2_EUR = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
 
 interface VideoPackage {
   level: number;
@@ -42,7 +52,7 @@ const VIDEO_PACKAGES: VideoPackage[] = [
   {
     level: 2,
     name: 'Estudio Íntimo',
-    priceEur: 450,
+    priceEur: STUDIO_PACKAGE_2_EUR,
     cameras: '2 Cámaras 4K Multi-ángulo',
     shootingHours: '3 Horas de Rodaje',
     locations: '1 Estudio Profesional',

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { PRICING_CATALOG } from "@/lib/constants/pricing-catalog";
 
 type Category = "voces" | "vimume" | "tecnica" | "especiales";
 
@@ -189,11 +190,16 @@ const CATEGORY_FILTERS: ReadonlyArray<{ id: Category | "todos"; label: string }>
   { id: "especiales", label: CATEGORY_LABELS.especiales },
 ];
 
+/**
+ * Filtros de presupuesto del roster. Los dos tramos que ya existen en el
+ * catálogo canónico se DERIVAN de `PRICING_CATALOG` (INV-10); los demás son
+ * cotas de entrada del control, no escalones de venta.
+ */
 const BUDGET_OPTIONS = [
   { label: "Presupuesto: sin límite", value: 0 },
   { label: "Hasta 400 €", value: 400 },
-  { label: "Hasta 600 €", value: 600 },
-  { label: "Hasta 900 €", value: 900 },
+  { label: `Hasta ${PRICING_CATALOG["grupo-6-mariachi"]?.basePrice ?? 600} €`, value: PRICING_CATALOG["grupo-6-mariachi"]?.basePrice ?? 600 },
+  { label: `Hasta ${PRICING_CATALOG["grupo-9-mariachi-pro"]?.basePrice ?? 900} €`, value: PRICING_CATALOG["grupo-9-mariachi-pro"]?.basePrice ?? 900 },
   { label: "Hasta 1.500 €", value: 1500 },
 ] as const;
 

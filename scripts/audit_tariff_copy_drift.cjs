@@ -103,6 +103,12 @@ const RATE_PATTERNS = [
  *   3. ESCALERA BASE (`TARIFA_BASE_SOLISTA_EUR` = 350 €). Los escalones del
  *      catálogo viven en `pricing-catalog.ts`; aquí sólo se vigila que el
  *      SUELO solista citado en copy no derive.
+ *   4. ESCALÓN DE CATÁLOGO (endurecimiento 2026-12-11). El copy nombra los
+ *      escalones por su nombre comercial («Cuarteto … por 600 €», «Ensamble
+ *      Monumental … por 1.300 €»). Cada nombre se asocia a su ficha real de
+ *      `PRICING_CATALOG` y el importe citado debe coincidir con su `basePrice`.
+ *      Así la sanción del CEO sobre `mariachi-trio-ssot` (600 €) queda
+ *      custodiada: ningún copy puede publicar ese formato a otro precio.
  *
  * Cada detector devuelve el valor NUMÉRICO declarado para poder compararlo con
  * el SSOT, igual que hace `RATE_PATTERNS`. Sin red, sólo disco.
@@ -114,11 +120,74 @@ const KM_FRANCHISE_PATTERNS = [
     /(\d{1,4})\s*km\s*(?:exentos?|incluidos?|gratis|de\s+franquicia)/gi,
     // «franquicia (50 km)», «franquicia de 50 km», «franquicia: 50 km»
     /franquicia[^.\n\d]{0,15}(\d{1,4})\s*km/gi,
+    // «100km incluidos» (sin espacio, real en copy comprimido de landings pSEO)
+    /(\d{1,4})\s?km\s?(?:incluidos?|exentos?)/gi,
 ];
 
-const HOTEL_PATTERN = /(\d{1,4}(?:[.,]\d{2})?)\s*€\s*(?:de\s+)?(?:hotel|hotelero|alojamiento|pernocta|dieta)|suplemento\s+(?:de\s+)?hotel[^.\n\d]{0,15}(\d{1,4}(?:[.,]\d{2})?)\s*€|hotel[^.\n\d]{0,20}(\d{1,4})\s*€/gi;
+const HOTEL_PATTERN = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR\b|euros?\b)\s*(?:de\s+|por\s+)?(?:hotel|hotelero|alojamiento|pernocta|dieta)|suplemento\s+(?:de\s+)?(?:hotel|alojamiento)[^.\n\d]{0,20}(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR\b|euros?\b)|(?:hotel|alojamiento|pernocta)[^.\n\d]{0,25}(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR\b|euros?\b)/gi;
 
-const BASE_LADDER_PATTERN = /(\d{1,5})\s*€\s*(?:de\s+)?(?:base|tarifa\s+base)?[^.\n]{0,12}solista|solista[^.\n\d€]{0,15}(\d{1,5})\s*€|tarifa\s+base[^.\n\d]{0,15}(\d{1,5})\s*€/gi;
+/**
+ * Forma INVERSA del suplemento hotelero: «50 y 120 € de hotel», «hotel de 120
+ * €». La v2 exigía que el `€` precediera a la palabra `hotel`, de modo que el
+ * copy histórico (`dominancia/page.tsx:404`, 36 menciones a 120 €) pasaba
+ * desapercibido. Aquí se captura cualquier importe del tramo que termina en
+ * «de hotel / hotelero / alojamiento / pernocta», sin importar el orden.
+ */
+const HOTEL_PATTERN_EUR_FIRST =
+    /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR\b|euros?\b)\s*(?:de\s+|del\s+)?(?:hotel|hotelero|alojamiento|pernocta)/gi;
+
+/**
+ * Forma INVERSA de la franquicia: «a partir del km 50», «desde el km 50».
+ * La v2 sólo evaluaba líneas que además dijeran `logística`, `franquicia` o
+ * `desplazamiento`; el copy de `ArtistasProvinciasClient.tsx:327` y
+ * `comparar/page.tsx:54` dice «desde Méntrida a partir del km 100» y no
+ * contenía ninguna de esas palabras clave, así que la deriva `km 50` de otras
+ * landings tampoco se veía. Un `km N` en copy comercial es siempre una promesa
+ * de franquicia: se juzga SIEMPRE (salvo `km 0`, que es el caso Red Nacional).
+ */
+const KM_PROMISE_PATTERN = /(?:a\s+partir\s+del|desde\s+el|superados\s+los|primeros)\s*(?:km\.?|kil[oó]metro[s]?)\s*(\d{1,4})/gi;
+
+const BASE_LADDER_PATTERN = /(\d{1,5})(?:[.,]\d{1,2})?\s*(?:€|EUR\b|euros?\b)\s*(?:de\s+)?(?:base|tarifa\s+base)?[^.\n]{0,12}solista|solista[^.\n\d€]{0,15}(\d{1,5})(?:[.,]\d{1,2})?\s*(?:€|EUR\b|euros?\b)|tarifa\s+base[^.\n\d€]{0,15}(\d{1,5})(?:[.,]\d{1,2})?\s*(?:€|EUR\b|euros?\b)/gi;
+
+/**
+ * ESCALERA DE CATÁLOGO en copy (endurecimiento 2026-12-11).
+ *
+ * El copy de la Centralita cita los escalones por su nombre comercial
+ * («Cuarteto Tradicional Ranchero por 600 €», «Ensamble Monumental S-Class …
+ * por 1.300 €», `mariachi-faqs.ts:35-49`). La v2 sólo vigilaba el SUELO
+ * solista, así que un escalón que derivara del catálogo publicaba el importe
+ * viejo sin que el gate dijera nada. Estas entradas asocian cada nombre
+ * comercial con su ficha de `PRICING_CATALOG`; el gate compara el importe
+ * citado en la MISMA línea contra el `basePrice` de esa ficha.
+ *
+ * `catalogKey` es la clave real de `PRICING_CATALOG` (verificado en disco)
+ * para no inventar identificadores (doctrina L2).
+ */
+const TIER_NAME_PATTERNS = [
+    { label: 'cuarteto/trío', catalogKey: 'grupo-6-mariachi', regex: /(?:cuarteto|tr[ií]o)\b/i },
+    { label: 'quinteto', catalogKey: 'quinteto-750-mariachi', regex: /quinteto\b/i },
+    { label: 'ensamble de gala', catalogKey: 'grupo-9-mariachi-pro', regex: /(?:ensamble|gala\s+imperial)\b/i },
+    { label: 'monumental', catalogKey: 'grupo-13-mariachi-premium', regex: /monumental\b/i },
+];
+
+/**
+ * Importe PEGADO al nombre del escalón (endurecimiento 2026-12-11).
+ *
+ * Se captura el nombre y el importe en el MISMO match, con un hueco corto
+ * (`{0,24}`) que NO atraviesa otra cifra. La primera versión del detector
+ * barajaba todos los importes de la línea: una línea con cuatro formatos
+ * legítimos (`Solista 350€, Cuarteto 600€, Ensamble 900€, Monumental 1.300€`)
+ * generaba 99 «derivas» fantasma y el operador aprendía a ignorar el gate.
+ * Con el par nombre→importe sólo se juzga el número que el copy atribuye a
+ * ese formato. El hueco de 40 caracteres seguía cruzando de un formato al
+ * siguiente en listas comprimidas (`Cuarteto 600€, Gran Ensamble 900€`), de
+ * modo que `Gran Ensamble` se comparaba contra el 900 del `Cuarteto`; 24
+ * caracteres es el hueco real entre un nombre y su importe y no llega al
+ * siguiente par.
+ */
+const TIER_AMOUNT_SUFFIX = String.raw`[^\n\d€%]{0,24}?(\d{1,3}(?:\.\d{3})*|\d{1,5})(?:[.,]\d{1,2})?\s*(?:€|EUR\b|euros?\b)`;
+
+const RADIO_PATTERN = /(?:radio|per[ií]metro|entorno)\s*(?:de\s+)?(\d{1,4})\s*km/gi;
 
 /**
  * Lee la tarifa canónica del SSOT por parseo textual (sin transpilador).
@@ -269,6 +338,32 @@ async function scanFile(file) {
             }
         }
 
+        // ── ENDURECIMIENTO 2026-12-11 · PROMESA `km N` en copy comercial ─────
+        // Un `km N` escrito en copy es siempre una franquicia prometida, diga
+        // o no la palabra «logística». `km 0` (Red Nacional) se descarta.
+        KM_PROMISE_PATTERN.lastIndex = 0;
+        let kmMatch;
+        while ((kmMatch = KM_PROMISE_PATTERN.exec(line)) !== null) {
+            const raw = Number(kmMatch[1]);
+            if (!Number.isFinite(raw) || raw <= 0) continue;
+            // «Radio 30 km incluido» no es una franquicia: es el área de
+            // cobertura de una flota (rescate) o de un hub local.
+            RADIO_PATTERN.lastIndex = 0;
+            let radioMatch;
+            let isRadio = false;
+            while ((radioMatch = RADIO_PATTERN.exec(line)) !== null) {
+                if (Number(radioMatch[1]) === raw) { isRadio = true; break; }
+            }
+            if (isRadio) continue;
+            fileFindings.push({
+                file: relFile,
+                line: index + 1,
+                kind: 'franchise',
+                value: raw,
+                text: line.trim().slice(0, 160),
+            });
+        }
+
         // ── P0-6 · SUPLEMENTO DE HOTEL declarado en copy ─────────────────────
         if (/hotel|alojamiento|pernocta|dieta/i.test(line)) {
             HOTEL_PATTERN.lastIndex = 0;
@@ -276,6 +371,20 @@ async function scanFile(file) {
             while ((hotelMatch = HOTEL_PATTERN.exec(line)) !== null) {
                 const rawText = hotelMatch[1] || hotelMatch[2] || hotelMatch[3];
                 const raw = Number(String(rawText).replace(',', '.'));
+                if (!Number.isFinite(raw) || raw <= 0) continue;
+                fileFindings.push({
+                    file: relFile,
+                    line: index + 1,
+                    kind: 'hotel',
+                    value: raw,
+                    text: line.trim().slice(0, 160),
+                });
+            }
+            // Forma inversa («50 y 120 € de hotel»): cualquier importe del tramo
+            // que desemboca en la palabra hotel/alojamiento.
+            HOTEL_PATTERN_EUR_FIRST.lastIndex = 0;
+            while ((hotelMatch = HOTEL_PATTERN_EUR_FIRST.exec(line)) !== null) {
+                const raw = Number(String(hotelMatch[1]).replace(',', '.'));
                 if (!Number.isFinite(raw) || raw <= 0) continue;
                 fileFindings.push({
                     file: relFile,
@@ -293,12 +402,41 @@ async function scanFile(file) {
             let ladderMatch;
             while ((ladderMatch = BASE_LADDER_PATTERN.exec(line)) !== null) {
                 const rawText = ladderMatch[1] || ladderMatch[2] || ladderMatch[3];
-                const raw = Number(String(rawText).replace(',', '.'));
+                const raw = Number(String(rawText).replace(',', '.').replace('.', ''));
                 if (!Number.isFinite(raw) || raw <= 0) continue;
                 fileFindings.push({
                     file: relFile,
                     line: index + 1,
                     kind: 'base',
+                    value: raw,
+                    text: line.trim().slice(0, 160),
+                });
+            }
+        }
+
+        // ── ENDURECIMIENTO 2026-12-11 · ESCALERA DE CATÁLOGO en copy ────────
+        // Se juzga el importe que el copy ATRIBUYE a un nombre de formato
+        // («Cuarteto … por 600 €»). El par nombre→importe se captura en un solo
+        // match con un hueco corto, de modo que una línea con cuatro escalones
+        // legítimos no produce cuatro derivas. El importe se contrasta contra el
+        // `basePrice` de su ficha de `PRICING_CATALOG`.
+        for (const tier of TIER_NAME_PATTERNS) {
+            if (!tier.regex.test(line)) continue;
+            const pair = new RegExp(`${tier.regex.source}${TIER_AMOUNT_SUFFIX}`, 'gi');
+            let pairMatch;
+            while ((pairMatch = pair.exec(line)) !== null) {
+                const thousands = String(pairMatch[1]).includes('.')
+                    ? String(pairMatch[1]).replace(/\./g, '')
+                    : String(pairMatch[1]);
+                const raw = Number(thousands);
+                if (!Number.isFinite(raw) || raw <= 0) continue;
+                fileFindings.push({
+                    file: relFile,
+                    line: index + 1,
+                    kind: 'tier',
+                    tier: tier.label,
+                    catalogKey: tier.catalogKey,
+                    expected: tier.expected,
                     value: raw,
                     text: line.trim().slice(0, 160),
                 });
@@ -315,6 +453,42 @@ async function main() {
     const canonicalHotelEur = readCanonicalNumber('SUPLEMENTO_HOTEL_EUR');
     const canonicalBaseEur = readCanonicalNumber('TARIFA_BASE_SOLISTA_EUR');
     const canonicalHotelKm = readCanonicalNumber('LOGISTICA_KM_HOTEL');
+
+    /**
+     * FRANQUICIA: conjunto CERRADO de valores legítimos (endurecimiento
+     * 2026-12-11). Se compone del SSOT y del umbral hotelero, que el copy cita
+     * en la misma frase («> 200 km»). Un `km 50` no pertenece al conjunto y
+     * sigue siendo deriva. Antes ambos valores eran parámetros sueltos dentro
+     * del filtro y el reporte de deriva nacía con ruido.
+     */
+    const validFranchiseKm = new Set([canonicalFranchiseKm, canonicalHotelKm]);
+
+    /**
+     * ESCALERA: importes canónicos que el copy puede citar junto a un nombre de
+     * formato. Se leen de `pricing-catalog.ts` por parseo textual (el gate corre
+     * en `.cjs`, sin transpilador) y se completan con el suelo solista, el
+     * estándar solista y el depósito. Si una clave no se localiza, el gate
+     * ABORTA en vez de asumir un número (AF-5: nunca verde por defecto).
+     */
+    const catalogSource = readFileSync(
+        path.join(projectRoot, 'src', 'lib', 'constants', 'pricing-catalog.ts'),
+        'utf8',
+    );
+    /** @param {string} key */
+    const readCatalogBasePrice = (key) => {
+        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const match = catalogSource.match(
+            new RegExp(`id:\\s*'${escaped}'[\\s\\S]{0,400}?basePrice:\\s*([0-9.]+)`),
+        );
+        if (!match) {
+            throw new Error(`No se pudo leer basePrice de PRICING_CATALOG['${key}'].`);
+        }
+        return Number(match[1]);
+    };
+    for (const tier of TIER_NAME_PATTERNS) {
+        tier.expected = readCatalogBasePrice(tier.catalogKey);
+    }
+    const validBaseEur = new Set([canonicalBaseEur, ...TIER_NAME_PATTERNS.map((tier) => tier.expected)]);
 
     const [srcFiles, scriptsFiles] = await Promise.all([
         walk(path.join(projectRoot, 'src'), []),
@@ -392,13 +566,25 @@ async function main() {
     const franchiseFindings = findings.filter((finding) => finding.kind === 'franchise');
     const hotelFindings = findings.filter((finding) => finding.kind === 'hotel');
     const baseFindings = findings.filter((finding) => finding.kind === 'base');
-    // La franquicia declarada en copy sólo es correcta si es la del SSOT
-    // (100 km) o el umbral hotelero (200 km), que se cita en la misma frase.
-    const franchiseDrift = franchiseFindings.filter(
-        (finding) => finding.value !== canonicalFranchiseKm && finding.value !== canonicalHotelKm,
+    const tierFindings = findings.filter((finding) => finding.kind === 'tier');
+    // La franquicia declarada en copy sólo es correcta si pertenece al conjunto
+    // CERRADO de franquicias legítimas (SSOT 100 km + umbral hotelero 200 km).
+    // `km 50` queda fuera y sigue siendo deriva (JUR-1).
+    const franchiseDrift = franchiseFindings.filter((finding) => !validFranchiseKm.has(finding.value));
+    // Hotel: comparación numérica EXACTA con `SUPLEMENTO_HOTEL_EUR` (80 €). Se
+    // normaliza el decimal (`80,00`, `80.0`) para no producir deriva fantasma.
+    const hotelDrift = hotelFindings.filter(
+        (finding) => Math.abs(finding.value - canonicalHotelEur) > 1e-9,
     );
-    const hotelDrift = hotelFindings.filter((finding) => finding.value !== canonicalHotelEur);
-    const baseDrift = baseFindings.filter((finding) => finding.value !== canonicalBaseEur);
+    // Suelo solista + escalones de catálogo: cualquier importe citado junto a un
+    // nombre de formato debe existir en la escalera canónica.
+    const baseDrift = baseFindings.filter(
+        (finding) => !validBaseEur.has(finding.value) && Math.abs(finding.value - readCanonicalNumber('TARIFA_ESTANDAR_SOLISTA_EUR')) > 1e-9,
+    );
+    // Escalón nombrado con importe distinto al de su ficha de catálogo.
+    const tierDrift = tierFindings.filter(
+        (finding) => Math.abs(finding.value - finding.expected) > 1e-9,
+    );
 
     const groupByFile = (list) => {
         const map = new Map();
@@ -466,7 +652,16 @@ async function main() {
             topFiles: groupByFile(baseDrift),
             samples: samplesOf(baseDrift),
         },
-        totalDrift: drift.length + franchiseDrift.length + hotelDrift.length + baseDrift.length,
+        tierLadder: {
+            mentions: tierFindings.length,
+            drifted: tierDrift.length,
+            expected: Object.fromEntries(TIER_NAME_PATTERNS.map((tier) => [tier.catalogKey, tier.expected])),
+            values: valueHistogram(tierFindings),
+            topFiles: groupByFile(tierDrift),
+            samples: samplesOf(tierDrift),
+        },
+        totalDrift:
+            drift.length + franchiseDrift.length + hotelDrift.length + baseDrift.length + tierDrift.length,
     };
 
     if (asJson) {
@@ -480,6 +675,7 @@ async function main() {
         console.log(`Menciones franquicia: ${report.franchise.mentions} · en deriva: ${report.franchise.drifted} · valores ${JSON.stringify(report.franchise.values)}`);
         console.log(`Menciones hotel     : ${report.hotel.mentions} · en deriva: ${report.hotel.drifted} · valores ${JSON.stringify(report.hotel.values)}`);
         console.log(`Menciones suelo base: ${report.baseLadder.mentions} · en deriva: ${report.baseLadder.drifted}`);
+        console.log(`Menciones escalón   : ${report.tierLadder.mentions} · en deriva: ${report.tierLadder.drifted} · esperado ${JSON.stringify(report.tierLadder.expected)}`);
         console.log(`Archivos con deriva: ${report.filesWithDrift}`);
         console.log(`Deriva por tarifa: ${JSON.stringify(report.driftByRate)}`);
         if (report.topDriftFiles.length > 0) {
@@ -492,6 +688,7 @@ async function main() {
             ['FRANQUICIA KM', report.franchise],
             ['SUPLEMENTO HOTEL', report.hotel],
             ['SUELO SOLISTA', report.baseLadder],
+            ['ESCALON CATALOGO', report.tierLadder],
         ];
         for (const [label, block] of families) {
             if (block.drifted === 0) continue;
@@ -548,6 +745,9 @@ async function main() {
             ...report.franchise.topFiles.map((entry) => `  franquicia ${entry.count} × ${entry.file}`),
             ...report.hotel.topFiles.map((entry) => `  hotel ${entry.count} × ${entry.file}`),
             ...report.baseLadder.topFiles.map((entry) => `  suelo ${entry.count} × ${entry.file}`),
+            `tierMentions       : ${report.tierLadder.mentions} (deriva ${report.tierLadder.drifted}) esperado ${JSON.stringify(report.tierLadder.expected)}`,
+            ...report.tierLadder.topFiles.map((entry) => `  escalon ${entry.count} × ${entry.file}`),
+            ...report.tierLadder.samples.slice(0, 10).map((sample) => `  L${sample.line} [${sample.value}] ${sample.text}`),
             `totalDrift         : ${report.totalDrift}`,
             `verdict            : ${report.totalDrift === 0 ? 'SIN_DERIVA' : 'DERIVA_DETECTADA'}`,
             '',

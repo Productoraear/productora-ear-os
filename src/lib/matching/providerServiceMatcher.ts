@@ -10,6 +10,7 @@ import {
     type ProviderServiceCalibration,
     type ProviderServiceMatchResult
 } from './providerServiceCalibratorTypes';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import type {
     CalibrationDimension,
     CoupleCalibration,
@@ -188,7 +189,7 @@ export function calculateProviderServiceMatch(
     }
 
     if (bool(63) && !bool(13)) {
-        penalize(100, 'El proveedor exige Price-Lock 100 € Stripe y la pareja no lo acepta', true);
+        penalize(100, `El proveedor exige Price-Lock ${DEPOSITO_STRIPE_EUR} € Stripe y la pareja no lo acepta`, true);
     }
 
     providerScore = clampScore(providerScore);

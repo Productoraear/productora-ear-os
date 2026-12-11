@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Wallet, ArrowDownRight, ShieldCheck, HeartHandshake, History, ExternalLink, CheckCircle2, Lock } from 'lucide-react';
 import { getVendorBillingSummaryAction, requestVendorPayoutAction, VendorFinancialSummary } from '@/app/actions/vendorBillingActions';
+import { SPLIT_SOBERANO } from '@/lib/constants/ear-os-ssot';
 
 export default function VendorBillingPage() {
   const [summary, setSummary] = useState<VendorFinancialSummary | null>(null);
@@ -89,7 +90,7 @@ export default function VendorBillingPage() {
             {summary.totalEarnedMonth.toFixed(2)} €
           </div>
           <div className="text-[11px] text-zinc-400 font-light pt-2">
-            Sobre total devengado de {(summary.totalEarnedMonth / 0.8).toFixed(2)} €
+            Sobre total devengado de {(summary.totalEarnedMonth / SPLIT_SOBERANO.artista).toFixed(2)} €
           </div>
         </div>
 

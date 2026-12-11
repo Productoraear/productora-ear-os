@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -25,7 +25,7 @@ import {
  * Replicación 1:1 de HorizonX Cart Drawer:
  * - Cesta editable con control de cantidad (+ / -).
  * - Eliminación de artículos con notificación y función Deshacer (Undo).
- * - Barra de seguimiento de logística gratuita (< 50 km Hub Méntrida).
+ * - Barra de seguimiento de logística gratuita (< LOGISTICA_KM_EXENTOS km Hub Méntrida).
  * - Total desglosado con Fianza Deducible Stripe de 100,00 € (Price-Lock SHA-256).
  * - Navegación accesible por teclado y pantalla completa.
  */
@@ -87,7 +87,7 @@ export function SovereignCartDrawer() {
               <div className="flex items-center justify-between text-xs font-mono mb-1.5">
                 <span className="flex items-center gap-1.5 text-zinc-300">
                   <Truck className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Hub Méntrida: 50 km Exentos</span>
+                  <span>Hub Méntrida: {LOGISTICA_KM_EXENTOS} km Exentos</span>
                 </span>
                 <span className="text-cyan-400 font-bold">
                   {freeLogisticsProgress >= 100 ? 'Logística 0 € Cubierta' : `${freeLogisticsProgress.toFixed(0)}%`}
