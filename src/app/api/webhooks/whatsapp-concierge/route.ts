@@ -31,6 +31,11 @@ import {
   verifyWebhookSubscription,
   type ConciergePlan,
 } from '@/lib/whatsapp/whatsapp-concierge';
+import {
+  resolveAssistantCapabilitiesForRequest,
+  type ResolvedAssistantTier,
+} from '@/lib/assistant/capability-policy-server';
+import type { AssistantCapabilityContract } from '@/lib/assistant/capability-policy';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -408,42 +413,63 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
+  // ── NIVEL DE LA FICHA: SE RESUELVE EN SERVIDOR, NUNCA DESDE EL PAYLOAD ────
+  // El clic de botón puede transportar `ficha:<slug>`; se resuelve el nivel
+  // real de esa ficha en el catálogo/PostgreSQL. Sin slug localizado, el turno
+  // opera en modo informativo (fail-closed).
+  const capabilities: {
+    readonly contract: AssistantCapabilityContract;
+    readonly resolution: ResolvedAssistantTier;
+  } = await resolveAssistantCapabilitiesForRequest({
+    providerSlug: parsed.event.fichaSlug,
+    clientBody: null,
+  });
+
   const plan: ConciergePlan = planConciergeReply(parsed.event, {
     entries: loadDefaultFichas(),
     now,
+    membershipTier: capabilities.contract.tier,
   });
 
   const origin: string = resolvePublicOrigin(request);
   const mcpEndpoint: string = resolveMcpEndpointUrl(origin);
   const priceLockUrl: string | null = plan.priceLockHref === null ? null : `${origin}${plan.priceLockHref}`;
 
-  const dispatch: DispatchOutcome = await deliverToN8n({
-    channel: 'whatsapp',
-    leadId: plan.waRef,
-    intent: plan.intent.categoryHint === null ? 'whatsapp_concierge' : 'whatsapp_concierge_catalogado',
-    surface: 'inline',
-    origin: '/api/webhooks/whatsapp-concierge',
-    timestamp: new Date(now).toISOString(),
-    replyText: plan.replyText,
-    messageId: plan.messageId,
-    priceLockUrl,
-    toolCalls: plan.toolCalls,
-    mcpEndpoint,
-    createsStripeSession: false,
-    requiresHuman: plan.requiresHuman,
-  });
+  // ── AUTOMATIZACIONES PROACTIVAS: SOLO MODO OPERATIVO ──────────────────────
+  // Una ficha sin reclamar no dispone de automatizaciones n8n. El turno se
+  // responde igual (el cliente recibe su CTA), pero NO se dispara ningún
+  // workflow proactivo ni se encola el lead en la flota.
+  const dispatch: DispatchOutcome = capabilities.contract.canTriggerProactiveAutomation
+    ? await deliverToN8n({
+        channel: 'whatsapp',
+        leadId: plan.waRef,
+        intent: plan.intent.categoryHint === null ? 'whatsapp_concierge' : 'whatsapp_concierge_catalogado',
+        surface: 'inline',
+        origin: '/api/webhooks/whatsapp-concierge',
+        timestamp: new Date(now).toISOString(),
+        replyText: plan.replyText,
+        messageId: plan.messageId,
+        priceLockUrl,
+        toolCalls: plan.toolCalls,
+        mcpEndpoint,
+        createsStripeSession: false,
+        requiresHuman: plan.requiresHuman,
+      })
+    : { delivered: false, lastError: 'PROACTIVE_AUTOMATION_NOT_INCLUDED_IN_CURRENT_PLAN' };
 
   return result(
     200,
     true,
-    dispatch.delivered
-      ? 'evento procesado y entregado a n8n.'
-      : 'evento procesado; la entrega queda en la DLQ.',
+    capabilities.contract.canTriggerProactiveAutomation
+      ? dispatch.delivered
+        ? 'evento procesado y entregado a n8n.'
+        : 'evento procesado; la entrega queda en la DLQ.'
+      : 'evento procesado en modo informativo: sin automatizacion proactiva.',
     {
       endpoint: 'whatsapp-concierge',
       authenticatedBy,
       delivered: dispatch.delivered,
-      deadLettered: !dispatch.delivered,
+      deadLettered: capabilities.contract.canTriggerProactiveAutomation && !dispatch.delivered,
       lastError: dispatch.lastError,
       waRef: plan.waRef,
       messageId: plan.messageId,
@@ -454,6 +480,14 @@ export async function POST(request: Request): Promise<NextResponse> {
       replyText: plan.replyText,
       evidenceSha256: plan.evidenceSha256,
       splitSumsToTotal: plan.splitReport === null ? null : plan.splitReport.splitSumsToTotal,
+      capabilityMode: capabilities.contract.mode,
+      membershipTier: plan.membershipTier,
+      proactiveAutomation: capabilities.contract.canTriggerProactiveAutomation,
+      cta: {
+        label: plan.cta.label,
+        quoteHref: plan.cta.quoteHref,
+        whatsappHref: plan.cta.whatsappHref,
+      },
     },
   );
 }

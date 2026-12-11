@@ -1,0 +1,464 @@
+#!/usr/bin/env node
+/**
+ * ════════════════════════════════════════════════════════════════════════════
+ * ARNÉS FALSABLE · INTERRUPTOR CHATBOT (GRATUITO) vs. AGENTE COMPLETO (PAGO)
+ * ════════════════════════════════════════════════════════════════════════════
+ * Por qué existe: «el bot ya distingue fichas gratis de cuentas de pago» es
+ * prosa decorativa si nadie demuestra (a) que una ficha sin reclamar NO ejecuta
+ * el cruce de agenda ni dispara automatizaciones, (b) que una ficha de pago SÍ
+ * las ejecuta, y (c) que manipular el nivel en el cuerpo NO escala permisos.
+ *
+ * Qué prueba (Exit 1 si algo no cuadra):
+ *   C01 · POLICY_MANIFEST      · el módulo puro expone el interruptor.
+ *   C02 · FAIL_CLOSED          · sin nivel / null / basura => CHATBOT_INFO.
+ *   C03 · UNCLAIMED_INFO       · ficha sin reclamar => CHATBOT_INFO sin agenda.
+ *   C04 · CLAIMED_OPERATIVE    · ficha reclamada => AGENT_OPERATIVE completo.
+ *   C05 · SOVEREIGN_OPERATIVE  · cuenta soberana => AGENT_OPERATIVE completo.
+ *   C06 · DETERMINISTA         · misma entrada => mismo contrato.
+ *   C07 · CTA_INFO_ESTANDAR    · el modo informativo ofrece /presupuesto.
+ *   C08 · CTA_DEPOSITO_SSOT    · el modo operativo ofrece el deposito 100 EUR.
+ *   C09 · JERGA_CERO           · los CTA no usan jerga interna.
+ *   C10 · TIER_DESDE_CATALOGO  · nivel real resuelto por ficha del catalogo.
+ *   C11 · TIER_NO_ENCONTRADO   · ficha inexistente => DIRECTORY_UNCLAIMED.
+ *   C12 · ESCALADA_CLIENTE     · body.membershipTier no concede nada.
+ *   C13 · CHATBOT_SIN_AGENDA   · plan informativo: sin agenda ni importes.
+ *   C14 · CHATBOT_SIN_N8N      · plan informativo: sin automatizaciones.
+ *   C15 · CHATBOT_CTA          · el plan informativo entrega el CTA estandar.
+ *   C16 · CHATBOT_SIN_DEPOSITO · el plan informativo no publica enlace de pago.
+ *   C17 · AGENTE_CON_AGENDA    · plan operativo: cotizacion y agenda activas.
+ *   C18 · AGENTE_CON_MEMORIA   · plan operativo: memoria de sesion habilitada.
+ *   C19 · AGENTE_DEPOSITO      · plan operativo: enlace de deposito presente.
+ *   C20 · ZERO_ANY             · cero `any` explicito en los modulos tocados.
+ *   C21 · RUTA_400_ESCALADA    · /api/concierge/chat: 400 con errorCode.
+ *   C22 · RUTA_400_FICHA       · ficha inexistente declarada => 400 publico.
+ *   C23 · RUTA_MODO_INFO       · turno normal de ficha sin reclamar = 200 info.
+ *
+ * Uso:
+ *   node ./node_modules/tsx/dist/cli.mjs scripts/verify_assistant_capability_switch.ts
+ *   node ./node_modules/tsx/dist/cli.mjs scripts/verify_assistant_capability_switch.ts --json
+ *
+ * Exit: 0 = contrato vivo · 1 = promesa rota · 2 = fatal.
+ * Salida ASCII pura (PowerShell / CI sin mojibake).
+ * ════════════════════════════════════════════════════════════════════════════
+ */
+
+import { readFileSync } from 'node:fs';
+
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '../src/lib/constants/ear-os-ssot';
+import {
+  findClientFacingJargon,
+  isCapabilityAllowed,
+  readClientClaimedTier,
+  resolveAssistantCapabilityMode,
+  type AssistantCapabilityContract,
+} from '../src/lib/assistant/capability-policy';
+import {
+  detectsTierEscalation,
+  resolveServerMembershipTier,
+} from '../src/lib/assistant/capability-policy-server';
+import { checkDateAvailability } from '../src/lib/availability/atomicDateLockEngine';
+import {
+  loadDefaultFichas,
+  planConciergeReply,
+  type ConciergePlan,
+  type InboundEvent,
+} from '../src/lib/whatsapp/whatsapp-concierge';
+
+const JSON_MODE: boolean = process.argv.includes('--json');
+const FIXED_NOW: number = Date.parse('2026-12-11T12:00:00.000Z');
+
+/** Ficha real del catalogo sin reclamar y CON precio publicado. */
+const UNCLAIMED_SLUG = 'discomovil-prosonik-valencia';
+/** Ficha real reclamada (whitelist de pago). */
+const CLAIMED_SLUG = 'edwin-agudelo';
+
+interface CaseResult {
+  readonly id: string;
+  readonly ok: boolean;
+  readonly detail: string;
+}
+
+const cases: CaseResult[] = [];
+
+function check(id: string, ok: boolean, detail: string): void {
+  cases.push({ id, ok, detail });
+}
+
+function event(body: string, fichaSlug: string | null = null): InboundEvent {
+  return { waRef: 'waref-test-0001', kind: 'TEXT', messageId: 'wamid.CAP-1', text: body, fichaSlug };
+}
+
+async function main(): Promise<number> {
+  /* C01 · manifiesto */
+  check(
+    'C01_POLICY_MANIFEST',
+    typeof resolveAssistantCapabilityMode === 'function' &&
+      typeof readClientClaimedTier === 'function' &&
+      typeof detectsTierEscalation === 'function' &&
+      typeof resolveServerMembershipTier === 'function',
+    'interruptor + lectura de nivel + resolucion en servidor exportados',
+  );
+
+  /* C02 · fail-closed */
+  {
+    const empty: AssistantCapabilityContract = resolveAssistantCapabilityMode();
+    const nul: AssistantCapabilityContract = resolveAssistantCapabilityMode(null);
+    const junk: AssistantCapabilityContract = resolveAssistantCapabilityMode('SUPER_ADMIN_TOTAL');
+    check(
+      'C02_FAIL_CLOSED',
+      empty.mode === 'CHATBOT_INFO' &&
+        nul.mode === 'CHATBOT_INFO' &&
+        junk.mode === 'CHATBOT_INFO' &&
+        empty.canCrossCheckLiveCalendar === false,
+      `vacio=${empty.mode} null=${nul.mode} basura=${junk.mode}`,
+    );
+  }
+
+  /* C03 · ficha sin reclamar */
+  {
+    const contract: AssistantCapabilityContract = resolveAssistantCapabilityMode('DIRECTORY_UNCLAIMED');
+    check(
+      'C03_UNCLAIMED_INFO',
+      contract.mode === 'CHATBOT_INFO' &&
+        contract.canRememberSession === false &&
+        contract.canCrossCheckLiveCalendar === false &&
+        contract.canBlockDate === false &&
+        contract.canIssueClosedQuote === false &&
+        contract.canLinkDeposit === false &&
+        contract.canTriggerProactiveAutomation === false &&
+        contract.canEscalateToHumanTeam === false &&
+        isCapabilityAllowed(contract, 'FICHA_VERIFIED_QA'),
+      `modo=${contract.mode} agenda=${String(contract.canCrossCheckLiveCalendar)} n8n=${String(contract.canTriggerProactiveAutomation)}`,
+    );
+  }
+
+  /* C04 · ficha reclamada */
+  {
+    const contract: AssistantCapabilityContract = resolveAssistantCapabilityMode('CLAIMED_PRO');
+    check(
+      'C04_CLAIMED_OPERATIVE',
+      contract.mode === 'AGENT_OPERATIVE' &&
+        contract.canRememberSession &&
+        contract.canCrossCheckLiveCalendar &&
+        contract.canBlockDate &&
+        contract.canIssueClosedQuote &&
+        contract.canLinkDeposit &&
+        contract.canTriggerProactiveAutomation &&
+        contract.canEscalateToHumanTeam,
+      `modo=${contract.mode} capacidades=${String(contract.capabilities.length)}`,
+    );
+  }
+
+  /* C05 · cuenta soberana */
+  {
+    const contract: AssistantCapabilityContract = resolveAssistantCapabilityMode('SOVEREIGN_FOUNDER');
+    check(
+      'C05_SOVEREIGN_OPERATIVE',
+      contract.mode === 'AGENT_OPERATIVE' && contract.canCrossCheckLiveCalendar && contract.canLinkDeposit,
+      `modo=${contract.mode}`,
+    );
+  }
+
+  /* C06 · determinismo */
+  {
+    const a: AssistantCapabilityContract = resolveAssistantCapabilityMode('CLAIMED_PRO');
+    const b: AssistantCapabilityContract = resolveAssistantCapabilityMode('CLAIMED_PRO');
+    check(
+      'C06_DETERMINISTA',
+      a.mode === b.mode &&
+        a.capabilities.join('|') === b.capabilities.join('|') &&
+        a.cta.message === b.cta.message &&
+        a.reason === b.reason,
+      `capacidades=${a.capabilities.join(',')}`,
+    );
+  }
+
+  /* C07 · CTA informativo */
+  {
+    const cta = resolveAssistantCapabilityMode('DIRECTORY_UNCLAIMED').cta;
+    check(
+      'C07_CTA_INFO_ESTANDAR',
+      cta.available &&
+        cta.quoteHref === '/presupuesto' &&
+        cta.phone === CENTRALITA_EAR_OS &&
+        cta.whatsappHref.startsWith('https://wa.me/34693693048') &&
+        cta.message.includes('/presupuesto') &&
+        cta.message.includes(CENTRALITA_EAR_OS),
+      `href=${cta.quoteHref} phone=${cta.phone}`,
+    );
+  }
+
+  /* C08 · CTA con deposito del SSOT */
+  {
+    const cta = resolveAssistantCapabilityMode('CLAIMED_PRO').cta;
+    const deposit: string = DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',');
+    check(
+      'C08_CTA_DEPOSITO_SSOT',
+      DEPOSITO_STRIPE_EUR === 100 && cta.label.includes(deposit) && cta.message.includes(deposit),
+      `deposito=${deposit} label=${cta.label}`,
+    );
+  }
+
+  /* C09 · cero jerga en los CTA */
+  {
+    const info = resolveAssistantCapabilityMode('DIRECTORY_UNCLAIMED').cta;
+    const operative = resolveAssistantCapabilityMode('SOVEREIGN_FOUNDER').cta;
+    const hits: readonly string[] = [
+      ...findClientFacingJargon(info.message),
+      ...findClientFacingJargon(info.label),
+      ...findClientFacingJargon(operative.message),
+      ...findClientFacingJargon(operative.label),
+    ];
+    check('C09_JERGA_CERO', hits.length === 0, `terminos=[${hits.join(',')}]`);
+  }
+
+  /* C10 · nivel real desde el catalogo */
+  {
+    const unclaimed = await resolveServerMembershipTier(UNCLAIMED_SLUG);
+    const claimed = await resolveServerMembershipTier(CLAIMED_SLUG);
+    check(
+      'C10_TIER_DESDE_CATALOGO',
+      unclaimed.tier === 'DIRECTORY_UNCLAIMED' &&
+        claimed.tier === 'SOVEREIGN_FOUNDER' &&
+        unclaimed.source !== 'not_found',
+      `sin_reclamar=${unclaimed.tier}(${unclaimed.source}) reclamada=${claimed.tier}(${claimed.source})`,
+    );
+  }
+
+  /* C11 · ficha inexistente */
+  {
+    const missing = await resolveServerMembershipTier('ficha-que-no-existe-en-el-catalogo');
+    check(
+      'C11_TIER_NO_ENCONTRADO',
+      missing.tier === 'DIRECTORY_UNCLAIMED' && missing.source === 'not_found',
+      `tier=${missing.tier} source=${missing.source}`,
+    );
+  }
+
+  /* C12 · el cliente no puede escalar su nivel */
+  {
+    const forged = { message: 'hola', membershipTier: 'SOVEREIGN_FOUNDER', providerSlug: UNCLAIMED_SLUG };
+    const claimedOnUnclaimed: boolean = detectsTierEscalation(forged, 'DIRECTORY_UNCLAIMED');
+    const legitOnClaimed: boolean = detectsTierEscalation(forged, 'SOVEREIGN_FOUNDER');
+    const noClaim: boolean = detectsTierEscalation({ message: 'hola' }, 'DIRECTORY_UNCLAIMED');
+    check(
+      'C12_ESCALADA_CLIENTE',
+      readClientClaimedTier(forged) === 'SOVEREIGN_FOUNDER' && claimedOnUnclaimed && !legitOnClaimed && !noClaim,
+      `escalada_detectada=${String(claimedOnUnclaimed)} legitimo=${String(legitOnClaimed)}`,
+    );
+  }
+
+  const entries = loadDefaultFichas();
+  const infoEvent: InboundEvent = event('Necesito un discomovil para 120 pax en Valencia', UNCLAIMED_SLUG);
+  const infoPlan: ConciergePlan = planConciergeReply(infoEvent, {
+    entries,
+    now: FIXED_NOW,
+    membershipTier: 'DIRECTORY_UNCLAIMED',
+  });
+  const operativeEvent: InboundEvent = event('Boda para 120 pax en Toledo con presupuesto de 1.500,50 euros');
+  const operativePlan: ConciergePlan = planConciergeReply(operativeEvent, {
+    entries,
+    now: FIXED_NOW,
+    membershipTier: 'CLAIMED_PRO',
+  });
+
+  /* C13 · el modo informativo NO ejecuta el cruce de agenda ni publica importes */
+  {
+    const nonQuoteCalls = infoPlan.toolCalls.filter((call) => call.name !== 'get_ficha_details');
+    // Sonda real: se ejecuta el motor de agenda UNA vez para demostrar que la
+    // herramienta existe y responde; el plan informativo NO la invoco.
+    const probe = await checkDateAvailability({ date: '2027-06-12', entitySlug: UNCLAIMED_SLUG });
+    check(
+      'C13_CHATBOT_SIN_AGENDA',
+      infoPlan.capabilityMode === 'CHATBOT_INFO' &&
+        infoPlan.priceLockHref === null &&
+        infoPlan.splitReport === null &&
+        nonQuoteCalls.length === 0 &&
+        typeof probe.available === 'boolean',
+      `modo=${infoPlan.capabilityMode} agenda_en_plan=${String(nonQuoteCalls.length)} sonda=${probe.reason}`,
+    );
+  }
+
+  /* C14 · el modo informativo NO dispara automatizaciones n8n */
+  {
+    const mode: AssistantCapabilityContract = resolveAssistantCapabilityMode(infoPlan.membershipTier);
+    const routeSource: string = readFileSync('src/app/api/webhooks/whatsapp-concierge/route.ts', 'utf8');
+    const guarded: boolean = routeSource.includes('canTriggerProactiveAutomation');
+    check(
+      'C14_CHATBOT_SIN_N8N',
+      infoPlan.capabilityMode === 'CHATBOT_INFO' && mode.canTriggerProactiveAutomation === false && guarded,
+      `n8n=${String(mode.canTriggerProactiveAutomation)} guarda_en_ruta=${String(guarded)}`,
+    );
+  }
+
+  /* C15 · el modo informativo entrega el CTA estandar */
+  {
+    const reply: string = infoPlan.replyText;
+    const jargon: readonly string[] = findClientFacingJargon(reply);
+    check(
+      'C15_CHATBOT_CTA',
+      reply.includes('/presupuesto') &&
+        reply.includes(CENTRALITA_EAR_OS) &&
+        infoPlan.cta.quoteHref === '/presupuesto' &&
+        jargon.length === 0,
+      `jerga=${jargon.join(',') || 'ninguna'}`,
+    );
+  }
+
+  /* C16 · el modo informativo NO publica enlace de pago ni totales */
+  {
+    check(
+      'C16_CHATBOT_SIN_DEPOSITO',
+      infoPlan.priceLockHref === null &&
+        infoPlan.splitReport === null &&
+        infoPlan.requiresHuman === false &&
+        !infoPlan.replyText.includes('Congelar fecha') &&
+        !infoPlan.replyText.includes('Reparto 80/10/10'),
+      `href=${String(infoPlan.priceLockHref)} reparto=${String(infoPlan.splitReport)}`,
+    );
+  }
+
+  /* C17 · el modo operativo SI cruza la agenda real y cotiza */
+  {
+    const quoteCall = operativePlan.toolCalls.find((call) => call.name === 'calculate_quote');
+    const probe = await checkDateAvailability({ date: '2027-06-12', entitySlug: CLAIMED_SLUG });
+    const mode: AssistantCapabilityContract = resolveAssistantCapabilityMode(operativePlan.membershipTier);
+    check(
+      'C17_AGENTE_CON_AGENDA',
+      operativePlan.capabilityMode === 'AGENT_OPERATIVE' &&
+        operativePlan.splitReport !== null &&
+        quoteCall !== undefined &&
+        isCapabilityAllowed(mode, 'LIVE_CALENDAR_CROSSCHECK') &&
+        typeof probe.available === 'boolean',
+      `modo=${operativePlan.capabilityMode} cotizacion=${String(quoteCall !== undefined)} sonda=${probe.reason}`,
+    );
+  }
+
+  /* C18 · el modo operativo habilita memoria de sesion */
+  {
+    const mode: AssistantCapabilityContract = resolveAssistantCapabilityMode(operativePlan.membershipTier);
+    check(
+      'C18_AGENTE_CON_MEMORIA',
+      mode.canRememberSession && operativePlan.membershipTier === 'CLAIMED_PRO',
+      `memoria=${String(mode.canRememberSession)} tier=${operativePlan.membershipTier}`,
+    );
+  }
+
+  /* C19 · el modo operativo entrega enlace de deposito con el importe real */
+  {
+    const href: string | null = operativePlan.priceLockHref;
+    const total: number = operativePlan.splitReport?.totalEur ?? 0;
+    check(
+      'C19_AGENTE_DEPOSITO',
+      href !== null &&
+        href.startsWith('/checkout/presupuesto?') &&
+        href.includes(`base=${total.toFixed(2)}`) &&
+        operativePlan.splitReport?.splitSumsToTotal === true,
+      `href=${String(href).slice(0, 60)} total=${total.toFixed(2)}`,
+    );
+  }
+
+  /* C20 · cero any explicito en los modulos tocados */
+  {
+    const files: readonly string[] = [
+      'src/lib/assistant/capability-policy.ts',
+      'src/lib/assistant/capability-policy-server.ts',
+      'src/lib/whatsapp/whatsapp-concierge.ts',
+    ];
+    const offenders: string[] = [];
+    for (const file of files) {
+      const source: string = readFileSync(file, 'utf8');
+      source.split(/\r?\n/).forEach((line: string, index: number) => {
+        const forbidden: RegExp = new RegExp(':\\s*' + 'any' + '\\b|<' + 'any' + '>|\\bas\\s+' + 'any' + '\\b');
+        if (forbidden.test(line) && !/^\s*(\/\/|\*)/.test(line)) offenders.push(`${file}:${String(index + 1)}`);
+      });
+    }
+    check(
+      'C20_ZERO_ANY',
+      offenders.length === 0,
+      `archivos=${String(files.length)} infracciones=${String(offenders.length)}`,
+    );
+  }
+
+  /* C21 / C22 / C23 · la ruta real rechaza la escalada y la ficha fantasma */
+  {
+    const previous: string | undefined = process.env.DEEPSEEK_API_KEY;
+    delete process.env.DEEPSEEK_API_KEY;
+    const { POST } = await import('../src/app/api/concierge/chat/route');
+
+    const escalated = await POST(
+      new Request('https://www.productoraear.com/api/concierge/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-forwarded-for': '10.0.0.11' },
+        body: JSON.stringify({
+          message: 'Quiero cruzar la agenda de esta ficha',
+          providerSlug: UNCLAIMED_SLUG,
+          membershipTier: 'SOVEREIGN_FOUNDER',
+        }),
+      }),
+    );
+    const escalatedBody = (await escalated.json()) as { errorCode?: string };
+    check(
+      'C21_RUTA_400_ESCALADA',
+      escalated.status === 400 && escalatedBody.errorCode === 'TIER_NOT_BACKED_BY_SOURCE',
+      `status=${String(escalated.status)} code=${String(escalatedBody.errorCode)}`,
+    );
+
+    const ghost = await POST(
+      new Request('https://www.productoraear.com/api/concierge/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-forwarded-for': '10.0.0.12' },
+        body: JSON.stringify({
+          message: 'Hola, quiero informacion',
+          providerSlug: 'ficha-que-no-existe-en-el-catalogo',
+          membershipTier: 'CLAIMED_PRO',
+        }),
+      }),
+    );
+    const ghostBody = (await ghost.json()) as { errorCode?: string };
+    check(
+      'C22_RUTA_400_FICHA',
+      ghost.status === 400 && ghostBody.errorCode === 'PROVIDER_NOT_RESOLVED',
+      `status=${String(ghost.status)} code=${String(ghostBody.errorCode)}`,
+    );
+
+    const legit = await POST(
+      new Request('https://www.productoraear.com/api/concierge/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-forwarded-for': '10.0.0.13' },
+        body: JSON.stringify({ message: 'Hola, quiero informacion para mi boda', providerSlug: UNCLAIMED_SLUG }),
+      }),
+    );
+    const legitBody = (await legit.json()) as { capabilityMode?: string; errorCode?: string };
+    check(
+      'C23_RUTA_MODO_INFORMATIVO',
+      legit.status === 200 && legitBody.capabilityMode === 'CHATBOT_INFO',
+      `status=${String(legit.status)} modo=${String(legitBody.capabilityMode)} code=${String(legitBody.errorCode)}`,
+    );
+
+    if (previous !== undefined) process.env.DEEPSEEK_API_KEY = previous;
+  }
+
+  const failed: readonly CaseResult[] = cases.filter((item: CaseResult) => !item.ok);
+  if (JSON_MODE) {
+    process.stdout.write(`${JSON.stringify({ total: cases.length, failed: failed.length, cases }, null, 2)}\n`);
+  } else {
+    for (const item of cases) {
+      process.stdout.write(`${item.ok ? 'PASS' : 'FAIL'}  ${item.id.padEnd(26, ' ')} ${item.detail}\n`);
+    }
+    process.stdout.write(`\n${String(cases.length - failed.length)}/${String(cases.length)} verificaciones superadas\n`);
+    process.stdout.write(
+      failed.length === 0 ? 'ASSISTANT_CAPABILITY_SWITCH=PASS\n' : 'ASSISTANT_CAPABILITY_SWITCH=FAIL\n',
+    );
+  }
+  return failed.length === 0 ? 0 : 1;
+}
+
+main()
+  .then((code: number) => process.exit(code))
+  .catch((error: unknown) => {
+    process.stderr.write(
+      `ASSISTANT_CAPABILITY_SWITCH=FATAL ${error instanceof Error ? error.message : String(error)}\n`,
+    );
+    process.exit(2);
+  });

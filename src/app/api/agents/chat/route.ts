@@ -74,6 +74,15 @@ import {
   getEntityCalendar,
   syncExternalIcalToEntity,
 } from '@/lib/calendar/entity-calendar-store';
+import {
+  readClientClaimedTier,
+  type AssistantCapabilityContract,
+} from '@/lib/assistant/capability-policy';
+import {
+  detectsTierEscalation,
+  resolveAssistantCapabilitiesForRequest,
+  type ResolvedAssistantTier,
+} from '@/lib/assistant/capability-policy-server';
 
 
 
@@ -94,6 +103,13 @@ interface ChatRequestBody {
     location?: string;
     price?: string;
   };
+  /**
+   * Nivel que el cliente AFIRMA. Nunca concede modo agente: el servidor lo
+   * contrasta con el nivel real de la ficha y rechaza la escalada con 400.
+   */
+  membershipTier?: string;
+  /** Slug de la ficha en pantalla (el servidor resuelve su nivel real). */
+  providerSlug?: string;
 }
 
 type ChatReplySource = 'deepseek' | 'gemini' | 'deterministic_fallback';
@@ -735,6 +751,46 @@ export async function POST(req: Request): Promise<NextResponse> {
       console.warn('[CONCIERGE_CONTEXT_UNRESOLVED]', pathname);
     }
 
+    // ── INTERRUPTOR CHATBOT vs. AGENTE COMPLETO (SIEMPRE EN SERVIDOR) ────────
+    // El nivel se resuelve contra la ficha real (PostgreSQL / catálogo en
+    // disco). `body.membershipTier` NO concede nada: si el cliente se atribuye
+    // un plan que la fuente no respalda, se devuelve 400 con código público.
+    const requestedProviderSlug: string =
+      typeof body.providerSlug === 'string' && body.providerSlug.trim().length > 0
+        ? body.providerSlug.trim()
+        : pageContext.kind === 'provider'
+          ? String(pageContext.id ?? '')
+          : '';
+    const resolvedCapabilities: {
+      readonly contract: AssistantCapabilityContract;
+      readonly resolution: ResolvedAssistantTier;
+    } = await resolveAssistantCapabilitiesForRequest({
+      providerSlug: requestedProviderSlug.length > 0 ? requestedProviderSlug : null,
+      clientBody: body,
+    });
+    const capability: AssistantCapabilityContract = resolvedCapabilities.contract;
+
+    if (readClientClaimedTier(body) !== null && resolvedCapabilities.resolution.source === 'not_found') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'No hemos podido identificar la ficha indicada.',
+          errorCode: 'PROVIDER_NOT_RESOLVED',
+        },
+        { status: 400 },
+      );
+    }
+    if (detectsTierEscalation(body, resolvedCapabilities.resolution.tier)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'El plan de esta ficha no incluye esa funcion.',
+          errorCode: 'TIER_NOT_BACKED_BY_SOURCE',
+        },
+        { status: 400 },
+      );
+    }
+
     // Rate limit por IP (anti-abuso / DoS).
     const forwarded = req.headers.get('x-forwarded-for');
     const clientIp: string = (forwarded ? forwarded.split(',')[0].trim() : '') ||
@@ -770,23 +826,31 @@ export async function POST(req: Request): Promise<NextResponse> {
           ? body.waRef.trim().slice(0, 80)
           : `web-${createHash('sha256').update(clientIp).digest('hex').slice(0, 16)}`;
     const explicitDate = parseExplicitDate(message);
-    const sessionBefore = getOrCreateLeadSession(leadSessionKey);
-    const extracted = extractParamsFromText(message, sessionBefore);
+    // MEMORIA DE SESIÓN: EXCLUSIVA DEL MODO OPERATIVO. Sin plan de pago no se
+    // abre ni se actualiza la ficha del lead: el turno se responde con el
+    // historial que envía el propio navegador y nada se persiste.
+    const sessionBefore = capability.canRememberSession ? getOrCreateLeadSession(leadSessionKey) : null;
+    const extracted = sessionBefore === null ? null : extractParamsFromText(message, sessionBefore);
     const leadSession =
-      explicitDate && !extracted.updatedSession.eventDate
-        ? updateLeadSession(extracted.updatedSession.sessionId, {
-            eventDate: explicitDate.dateIso,
-          })
-        : extracted.updatedSession;
+      extracted === null
+        ? null
+        : explicitDate && !extracted.updatedSession.eventDate
+          ? updateLeadSession(extracted.updatedSession.sessionId, {
+              eventDate: explicitDate.dateIso,
+            })
+          : extracted.updatedSession;
+    // Identificador de hilo SIEMPRE disponible para la respuesta, pero sin
+    // persistencia cuando el modo es informativo (`leadSession === null`).
+    const sessionIdForReply: string = leadSession === null ? leadSessionKey : leadSession.sessionId;
 
     const baseSlots: ConsultationSlots = collectSlots(history, message);
     const memorySlots: ConsultationSlots = {
       ...baseSlots,
-      eventType: baseSlots.eventType ?? mapLeadEventType(leadSession.eventType),
-      pax: baseSlots.pax ?? leadSession.pax ?? null,
-      city: baseSlots.city ?? leadSession.location ?? null,
-      dateIso: baseSlots.dateIso ?? explicitDate?.dateIso ?? leadSession.eventDate ?? null,
-      dateLabel: baseSlots.dateLabel ?? explicitDate?.formattedSpanish ?? leadSession.eventDate ?? null,
+      eventType: baseSlots.eventType ?? (leadSession === null ? null : mapLeadEventType(leadSession.eventType)),
+      pax: baseSlots.pax ?? leadSession?.pax ?? null,
+      city: baseSlots.city ?? leadSession?.location ?? null,
+      dateIso: baseSlots.dateIso ?? explicitDate?.dateIso ?? leadSession?.eventDate ?? null,
+      dateLabel: baseSlots.dateLabel ?? explicitDate?.formattedSpanish ?? leadSession?.eventDate ?? null,
     };
     const rawConsultation: ConsultationSnapshot = resolveConsultationState(memorySlots, history, message);
     const consultation: ConsultationSnapshot =
@@ -810,18 +874,18 @@ export async function POST(req: Request): Promise<NextResponse> {
         reply: buildImpossibleDateReply(impossibleDate),
         source: 'deterministic_fallback' as ChatReplySource,
         fallbackReason: 'impossible_calendar_date',
-        sessionId: leadSession.sessionId,
+        sessionId: sessionIdForReply,
         agentUsed: agent || 'omni-supervisor-daemon',
         traces: [],
         killSwitch: false,
         timestamp: new Date().toISOString(),
         consultation,
         leadSessionSummary: {
-          sessionId: leadSession.sessionId,
-          location: leadSession.location,
-          eventDate: leadSession.eventDate,
-          pax: leadSession.pax,
-          turnsCount: leadSession.turnsCount,
+          sessionId: sessionIdForReply,
+          location: leadSession?.location ?? null,
+          eventDate: leadSession?.eventDate ?? null,
+          pax: leadSession?.pax ?? null,
+          turnsCount: leadSession?.turnsCount ?? 0,
         },
       });
     }
@@ -837,18 +901,18 @@ export async function POST(req: Request): Promise<NextResponse> {
           reply: ezkertzaQuote.reply,
           source: 'deterministic_fallback' as ChatReplySource,
           fallbackReason: 'ezkertza_menu_calculator',
-          sessionId: leadSession.sessionId,
+          sessionId: sessionIdForReply,
           agentUsed: agent || 'omni-supervisor-daemon',
           traces: [],
           killSwitch: false,
           timestamp: new Date().toISOString(),
           consultation,
           leadSessionSummary: {
-            sessionId: leadSession.sessionId,
-            location: leadSession.location,
-            eventDate: leadSession.eventDate,
+            sessionId: sessionIdForReply,
+            location: leadSession?.location ?? null,
+            eventDate: leadSession?.eventDate ?? null,
             pax: ezkertzaQuote.pax,
-            turnsCount: leadSession.turnsCount,
+            turnsCount: leadSession?.turnsCount ?? 0,
           },
         });
       }
@@ -856,7 +920,8 @@ export async function POST(req: Request): Promise<NextResponse> {
       // 📆 CONSULTA REAL DE AGENDA SOBERANA EZKERTZA BERRIA (ORDEN 2)
       // Si el cliente menciona una fecha válida concreta en /ezkertza-berria,
       // sincroniza iCal externo (fail-open + TTL) y comprueba la agenda real.
-      if (explicitDate !== null) {
+      // Solo en modo operativo: sin plan de pago no se toca la agenda en vivo.
+      if (explicitDate !== null && capability.canCrossCheckLiveCalendar) {
         try {
           await syncExternalIcalToEntity('finca', 'restaurante-ezkertza-berria', {
             displayName: 'Restaurante Ezkertza Berria',
@@ -887,18 +952,18 @@ export async function POST(req: Request): Promise<NextResponse> {
             reply: blockedReply,
             source: 'deterministic_fallback' as ChatReplySource,
             fallbackReason: 'ezkertza_calendar_blocked',
-            sessionId: leadSession.sessionId,
+            sessionId: sessionIdForReply,
             agentUsed: agent || 'omni-supervisor-daemon',
             traces: [],
             killSwitch: false,
             timestamp: new Date().toISOString(),
             consultation,
             leadSessionSummary: {
-              sessionId: leadSession.sessionId,
-              location: leadSession.location,
+              sessionId: sessionIdForReply,
+              location: leadSession?.location ?? null,
               eventDate: dateIso,
-              pax: leadSession.pax,
-              turnsCount: leadSession.turnsCount,
+              pax: leadSession?.pax ?? null,
+              turnsCount: leadSession?.turnsCount ?? 0,
             },
           });
         }
@@ -918,18 +983,18 @@ export async function POST(req: Request): Promise<NextResponse> {
           ],
           source: 'deterministic_fallback' as ChatReplySource,
           fallbackReason: 'ezkertza_calendar_available',
-          sessionId: leadSession.sessionId,
+          sessionId: sessionIdForReply,
           agentUsed: agent || 'omni-supervisor-daemon',
           traces: [],
           killSwitch: false,
           timestamp: new Date().toISOString(),
           consultation,
           leadSessionSummary: {
-            sessionId: leadSession.sessionId,
-            location: leadSession.location,
+            sessionId: sessionIdForReply,
+            location: leadSession?.location ?? null,
             eventDate: dateIso,
-            pax: leadSession.pax,
-            turnsCount: leadSession.turnsCount,
+            pax: leadSession?.pax ?? null,
+            turnsCount: leadSession?.turnsCount ?? 0,
           },
         });
       }
@@ -1078,9 +1143,11 @@ export async function POST(req: Request): Promise<NextResponse> {
     const endHour: number = boundedHour ?? memorySlots.endHour ?? 2;
 
     // 3. Consulta de Disponibilidad Real (Fechas Explícitas vs Próximo Domingo)
+    //    Solo en modo operativo: el cruce con la agenda en vivo es una
+    //    herramienta de pago. En modo informativo no se consulta ni se promete.
     let nextDate: NextAvailableDateResult | null = null;
 
-    if (explicitDate) {
+    if (explicitDate && capability.canCrossCheckLiveCalendar) {
       // CASO A: El usuario pide una fecha específica (ej: "31 de diciembre", "Nochevieja", "15 de agosto")
       nextDate = {
         dateIso: explicitDate.dateIso,
@@ -1112,7 +1179,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     } else {
       // CASO B: El usuario pide explícitamente "el próximo domingo/sábado libre"
       const nextDateKeywords = ['proximo', 'próximo', 'domingo libre', 'sabado libre', 'sábado libre', 'fin de semana libre', 'cuando tiene libre', 'cuándo tiene libre'];
-      if (nextDateKeywords.some((k) => lower.includes(k))) {
+      if (capability.canCrossCheckLiveCalendar && nextDateKeywords.some((k) => lower.includes(k))) {
         const targetDay = lower.includes('sabado') || lower.includes('sábado') ? 'sabado' : 'domingo';
         nextDate = await findNextAvailableDate(targetDay, `${endHour.toString().padStart(2, '0')}:00`);
 
@@ -1525,9 +1592,9 @@ export async function POST(req: Request): Promise<NextResponse> {
         : baseHandoff;
 
     if (handoff.requiresHuman) {
-      updateLeadSession(leadSession.sessionId, { hitlStatus: 'PENDING' });
+      if (leadSession !== null) updateLeadSession(leadSession.sessionId, { hitlStatus: 'PENDING' });
       const escalationPayload = {
-        leadId: leadSession.sessionId,
+        leadId: sessionIdForReply,
         channel: 'whatsapp',
         intent: isHotIntent ? 'agent_hot_lead_escalation' : 'agent_human_handoff',
         surface: 'inline',
@@ -1549,7 +1616,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       reply: safeReply,
       source: replySource,
       fallbackReason,
-      sessionId: leadSession.sessionId,
+      sessionId: sessionIdForReply,
       agentUsed: agent || (traces.length > 0 ? traces[0].message.to : 'omni-supervisor-daemon'),
       traces,
       killSwitch: false,
@@ -1558,11 +1625,18 @@ export async function POST(req: Request): Promise<NextResponse> {
       // siguiente turno (memoria real entre sesiones vía localStorage).
       consultation,
       leadSessionSummary: {
-        sessionId: leadSession.sessionId,
-        location: leadSession.location,
-        eventDate: leadSession.eventDate,
-        pax: leadSession.pax,
-        turnsCount: leadSession.turnsCount,
+        sessionId: sessionIdForReply,
+        location: leadSession?.location ?? null,
+        eventDate: leadSession?.eventDate ?? null,
+        pax: leadSession?.pax ?? null,
+        turnsCount: leadSession?.turnsCount ?? 0,
+      },
+      // Interruptor de capacidades resuelto en servidor (para la UI y el ledger).
+      capabilityMode: capability.mode,
+      cta: {
+        label: capability.cta.label,
+        quoteHref: capability.cta.quoteHref,
+        whatsappHref: capability.cta.whatsappHref,
       },
       automationPolicy: {
         masterHitlAutonomyLevel: automationCfg.masterHitlAutonomyLevel,

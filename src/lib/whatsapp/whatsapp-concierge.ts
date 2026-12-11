@@ -60,6 +60,12 @@ import {
   triageWhatsAppVerticalContext,
   type WhatsAppVerticalTriageResult,
 } from '@/lib/agents/context/provider-context';
+import {
+  isCapabilityAllowed,
+  resolveAssistantCapabilityMode,
+  type AssistantCapabilityContract,
+  type AssistantCapabilityMode,
+} from '@/lib/assistant/capability-policy';
 
 /* ──────────────────────────────────────────────────────────────────────────── */
 /* 0 · Constantes de contrato                                                  */
@@ -565,6 +571,16 @@ export interface ConciergePlanBody {
   readonly trojanShowcaseMatch?: TrojanShowcaseMatch | null;
   /** Triaje polimórfico de las 5 Macro-Verticales (Bodas/Empresas/Gobiernos/Familia/Arsenal). */
   readonly verticalTriage?: WhatsAppVerticalTriageResult | null;
+  /**
+   * Modo operativo del asistente resuelto EN SERVIDOR por nivel de membresía.
+   * `CHATBOT_INFO` = solo datos de ficha + CTA; `AGENT_OPERATIVE` = memoria,
+   * agenda en vivo, cotización cerrada y depósito.
+   */
+  readonly capabilityMode: AssistantCapabilityMode;
+  /** Nivel real de la ficha que origina el turno (nunca el del mensaje). */
+  readonly membershipTier: AssistantCapabilityContract['tier'];
+  /** CTA comercial ya redactado (cero jerga técnica). */
+  readonly cta: AssistantCapabilityContract['cta'];
 }
 
 export interface ConciergePlan extends ConciergePlanBody {
@@ -578,6 +594,13 @@ export interface PlanDeps {
   readonly now: number;
   /** Semilla HMAC de `waRef` (no se registra). */
   readonly waRefSecret?: string;
+  /**
+   * Nivel de membresía YA RESUELTO EN SERVIDOR por el llamador (webhook o
+   * Route Handler, a partir del catálogo/PostgreSQL). Si falta, el planificador
+   * degrada a `DIRECTORY_UNCLAIMED`: nunca se concede el modo agente por
+   * defecto y jamás se lee de un mensaje entrante.
+   */
+  readonly membershipTier?: AssistantCapabilityContract['tier'] | null;
 }
 
 function sha256(value: string): string {
@@ -729,6 +752,7 @@ function eur(value: number): string {
  */
 export function renderWhatsAppReply(plan: ConciergePlanBody): string {
   const lines: string[] = [];
+  const operative: boolean = plan.capabilityMode === 'AGENT_OPERATIVE';
   lines.push('EAR OS · Conserjeria de presupuestos');
   lines.push(`Centralita oficial: ${CENTRALITA_EAR_OS}`);
 
@@ -755,6 +779,29 @@ export function renderWhatsAppReply(plan: ConciergePlanBody): string {
   } else {
     lines.push('');
     lines.push('Sin fichas selladas que casen con ese texto: no invento un proveedor.');
+  }
+
+  if (!operative) {
+    // ── MODO INFORMATIVO (ficha sin reclamar) ────────────────────────────────
+    // Se citan SOLO hechos de la ficha y un CTA estándar. Ni cotización
+    // cerrada, ni reparto, ni enlace al terminal de pago: esas herramientas
+    // exigen plan de pago y no se ofrecen a quien no lo tiene.
+    lines.push('');
+    if (plan.suggestions.length === 0) {
+      lines.push(
+        'Con los datos publicados no puedo confirmar un proveedor para lo que pides.',
+      );
+    } else {
+      lines.push(
+        'Estos son los datos que la ficha publica en abierto; el detalle de cada servicio se confirma con la centralita.',
+      );
+    }
+    lines.push('');
+    lines.push(plan.cta.message);
+    lines.push(`Presupuesto: ${plan.cta.quoteHref}`);
+    lines.push('');
+    lines.push('Cifras y datos citados tal cual figuran en la ficha; ninguno se inventa aqui.');
+    return lines.join('\n');
   }
 
   if (plan.tree !== null && plan.splitReport !== null) {
@@ -819,6 +866,16 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
   const trojanShowcaseMatch: TrojanShowcaseMatch | null = resolveTrojanShowcaseQuery(event.text);
   const verticalTriage: WhatsAppVerticalTriageResult = triageWhatsAppVerticalContext(event.text);
 
+  // ── INTERRUPTOR DE CAPACIDADES (FAIL-CLOSED) ─────────────────────────────
+  // El nivel llega YA RESUELTO desde el servidor. Si el llamador no lo aporta,
+  // se opera como ficha sin reclamar: cero memoria, cero agenda en vivo y cero
+  // enlace de depósito. El texto del cliente no participa en esta decisión.
+  const capability: AssistantCapabilityContract = resolveAssistantCapabilityMode(deps.membershipTier ?? null);
+  const canCrossCheckCalendar: boolean = isCapabilityAllowed(capability, 'LIVE_CALENDAR_CROSSCHECK');
+  const canIssueQuote: boolean = isCapabilityAllowed(capability, 'CLOSED_SSOT_QUOTE');
+  const canLinkDeposit: boolean = isCapabilityAllowed(capability, 'DEPOSIT_LINK');
+  const canEscalate: boolean = isCapabilityAllowed(capability, 'HITL_ESCALATION');
+
   const suggestions: readonly IndexEntry[] =
     event.fichaSlug !== null
       ? deps.entries.filter(
@@ -845,7 +902,9 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
 
   // Nodos del árbol: SOLO fichas con precio declarado (cero precio inventado).
   const nodes: readonly ServiceNode[] = buildServiceNodes(suggestionsWithPrice, intent.pax);
-  const quote = quoteFromPlan(nodes, intent.budgetCents);
+  // La cotización cerrada exige modo operativo: sin plan de pago no se publica
+  // un total, ni reparto, ni enlace al terminal de pago.
+  const quote = canIssueQuote ? quoteFromPlan(nodes, intent.budgetCents) : null;
 
   const format: string = intent.categoryHint !== null ? normalizeText(intent.categoryHint) : 'solista';
   const venue: string = suggestions[0]?.municipality ?? 'por definir';
@@ -864,7 +923,9 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
   const splitReport: SplitReport | null = quote === null ? null : buildSplitReport(quote.totalCents);
   const totalCents: number = quote?.totalCents ?? 0;
   const depositCents: number = Math.round(DEPOSITO_STRIPE_EUR * 100);
-  const requiresHuman: boolean = totalCents > WHATSAPP_HANDOFF_THRESHOLD_CENTS;
+  // El escalado humano por importe solo tiene sentido con cifra cerrada y modo
+  // operativo: en modo informativo no se promete intervención que no hay.
+  const requiresHuman: boolean = canEscalate && totalCents > WHATSAPP_HANDOFF_THRESHOLD_CENTS;
 
   const completedStages: SectoralAgentStageId[] = ['AGENT_1_CALIFICADOR_INBOUND'];
   let currentStage: SectoralAgentStageId = 'AGENT_1_CALIFICADOR_INBOUND';
@@ -872,7 +933,7 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
     completedStages.push('AGENT_2_COTIZADOR_SSOT');
     currentStage = 'AGENT_2_COTIZADOR_SSOT';
   }
-  if (intent.pax !== null && intent.pax > 0) {
+  if (intent.pax !== null && intent.pax > 0 && canCrossCheckCalendar) {
     completedStages.push('AGENT_3_LOGISTICA_ACUSTICA');
     currentStage = 'AGENT_3_LOGISTICA_ACUSTICA';
   }
@@ -901,8 +962,9 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
     tree: quote?.tree ?? null,
     splitReport,
     depositEur: DEPOSITO_STRIPE_EUR,
-    remainderEur: Math.max(0, centsToEurExact(totalCents - depositCents)),
-    priceLockHref: splitReport === null ? null : buildPriceLockHref(splitReport.totalEur, venue, format),
+    remainderEur: quote === null ? 0 : Math.max(0, centsToEurExact(totalCents - depositCents)),
+    priceLockHref:
+      canLinkDeposit && splitReport !== null ? buildPriceLockHref(splitReport.totalEur, venue, format) : null,
     toolCalls,
     createsStripeSession: false,
     requiresHuman,
@@ -910,6 +972,9 @@ export function planConciergeReply(event: InboundEvent, deps: PlanDeps): Concier
     stateMachine,
     trojanShowcaseMatch,
     verticalTriage,
+    capabilityMode: capability.mode,
+    membershipTier: capability.tier,
+    cta: capability.cta,
   };
 
   const replyText: string = renderWhatsAppReply(body);

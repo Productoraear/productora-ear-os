@@ -152,6 +152,7 @@
     "verify:budget": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_budget_allocator.ts",
     "verify:calculadora": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_calculadora_unificada.ts",
     "verify:whatsapp-concierge": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_whatsapp_concierge_webhook.ts",
+    "verify:capability-switch": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_assistant_capability_switch.ts",
     "verify:merit-program": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_merit_program.ts",
     "prepush": "npm run gate:prepush",
     "verify:intent-70-30": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_intent_70_30_engine.ts",

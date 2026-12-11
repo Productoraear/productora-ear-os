@@ -27,6 +27,7 @@
  *   W15 · SPLIT_80_10_10    · el reparto suma el total al céntimo (INV-02).
  *   W16 · DEPOSITO_100      · el depósito es el del SSOT y es deducible.
  *   W17 · PRICE_LOCK_LINK   · el enlace apunta al terminal que honra `base`.
+ *   W17B· INFO_SIN_ENLACE   · el modo informativo NO publica ese enlace.
  *   W18 · NO_COBRA          · createsStripeSession:false en plan y ruta.
  *   W19 · SIN_FICHA_INVENTA · texto sin fichas => no afirma proveedor.
  *   W20 · SIN_PII           · el teléfono del cliente NO aparece en la respuesta.
@@ -37,6 +38,7 @@
  *   W25 · RUTA_NO_AUTH      · POST sin firma ni token => 401, sin procesar.
  *   W26 · RUTA_SIN_SECRETO  · POST con firma y sin secreto => 503.
  *   W27 · RUTA_OK           · POST firmado => 200 con plan, sello y DLQ.
+ *   W27B· RUTA_MODO_AGENTE  · clic en ficha de pago => modo agente + n8n.
  *   W28 · MCP_ENDPOINT      · el endpoint MCP se compone del origen inyectado.
  *   W29 · SSOT_BASE         · la tarifa base del SSOT sigue siendo 350 EUR.
  *
@@ -302,7 +304,23 @@ async function main(): Promise<number> {
   }
 
   const entry: InboundEvent | null = textEvent;
-  const plan = entry === null ? null : planConciergeReply(entry, { entries: loadDefaultFichas(), now: FIXED_NOW });
+  // Nivel resuelto EN SERVIDOR por el webhook: sin ficha localizada, el turno
+  // opera como ficha sin reclamar (modo informativo). Este arnés demuestra las
+  // dos caras del interruptor: informativo (por defecto) y operativo (pago).
+  const plan = entry === null
+    ? null
+    : planConciergeReply(entry, {
+        entries: loadDefaultFichas(),
+        now: FIXED_NOW,
+        membershipTier: 'DIRECTORY_UNCLAIMED',
+      });
+  const operativePlan = entry === null
+    ? null
+    : planConciergeReply({ ...entry, messageId: 'wamid.CAP-OP' }, {
+        entries: loadDefaultFichas(),
+        now: FIXED_NOW,
+        membershipTier: 'CLAIMED_PRO',
+      });
 
   if (entry !== null && process.env.EAR_W55_T02_TRACE === '1') {
     process.stdout.write(
@@ -310,15 +328,22 @@ async function main(): Promise<number> {
     );
   }
 
-  /* W17 · enlace Price-Lock */
+  /* W17 · enlace Price-Lock (solo en modo operativo) */
   check(
     'W17_PRICE_LOCK_LINK',
-    plan !== null &&
-      plan.priceLockHref !== null &&
-      plan.priceLockHref.startsWith('/checkout/presupuesto?') &&
-      plan.splitReport !== null &&
-      plan.priceLockHref.includes(`base=${plan.splitReport.totalEur.toFixed(2)}`),
-    plan === null ? 'sin plan' : `href=${String(plan.priceLockHref).slice(0, 70)}`,
+    operativePlan !== null &&
+      operativePlan.priceLockHref !== null &&
+      operativePlan.priceLockHref.startsWith('/checkout/presupuesto?') &&
+      operativePlan.splitReport !== null &&
+      operativePlan.priceLockHref.includes(`base=${operativePlan.splitReport.totalEur.toFixed(2)}`),
+    operativePlan === null ? 'sin plan' : `href=${String(operativePlan.priceLockHref).slice(0, 70)}`,
+  );
+
+  /* W17B · el modo informativo NO publica ese enlace (interruptor cerrado) */
+  check(
+    'W16B_INFO_SIN_PRICE_LOCK',
+    plan !== null && plan.capabilityMode === 'CHATBOT_INFO' && plan.priceLockHref === null,
+    plan === null ? 'sin plan' : `modo=${plan.capabilityMode} href=${String(plan.priceLockHref)}`,
   );
 
   /* W18 · no cobra */
@@ -343,7 +368,7 @@ async function main(): Promise<number> {
       emptyPlan !== null &&
         emptyPlan.suggestions.length === 0 &&
         emptyPlan.tree === null &&
-        emptyPlan.replyText.includes('no invento un proveedor'),
+        emptyPlan.replyText.includes('no puedo confirmar un proveedor'),
       emptyPlan === null ? 'sin plan' : `sugerencias=${String(emptyPlan.suggestions.length)}`,
     );
   }
@@ -371,7 +396,13 @@ async function main(): Promise<number> {
 
   /* W22 · idempotencia del sello */
   {
-    const again = entry === null ? null : planConciergeReply(entry, { entries: loadDefaultFichas(), now: FIXED_NOW });
+    const again = entry === null
+      ? null
+      : planConciergeReply(entry, {
+          entries: loadDefaultFichas(),
+          now: FIXED_NOW,
+          membershipTier: 'DIRECTORY_UNCLAIMED',
+        });
     check(
       'W22_IDEMPOTENCIA',
       plan !== null && again !== null && again.evidenceSha256 === plan.evidenceSha256 && again.replyText === plan.replyText,
@@ -440,15 +471,13 @@ async function main(): Promise<number> {
     check('W26_RUTA_SIN_SECRETO', response.status === 503, `status=${String(response.status)}`);
   }
 
-  /* W27 · POST firmado: procesa y declara la entrega real */
+  /* W27 · POST firmado: modo informativo (ficha sin reclamar) */
   {
     const raw = metaTextPayload('Boda para 120 pax, presupuesto 1.500,50 euros');
     const previousSecret: string | undefined = process.env.WHATSAPP_APP_SECRET;
     const previousBase: string | undefined = process.env.N8N_BASE_URL;
     const previousLaunch: string | undefined = process.env.WHATSAPP_WEBHOOK_TOKEN;
     process.env.WHATSAPP_APP_SECRET = APP_SECRET;
-    // n8n apuntado a un host no enrutable: la respuesta DEBE decir que no
-    // entregó (cero verde por defecto) en vez de fingir un envío.
     process.env.N8N_BASE_URL = 'http://127.0.0.1:1';
     process.env.WHATSAPP_WEBHOOK_TOKEN = LAUNCHER_TOKEN;
 
@@ -468,6 +497,9 @@ async function main(): Promise<number> {
       evidenceSha256?: string;
       mcpEndpoint?: string;
       splitSumsToTotal?: boolean | null;
+      capabilityMode?: string;
+      proactiveAutomation?: boolean;
+      membershipTier?: string;
     };
 
     if (previousSecret === undefined) delete process.env.WHATSAPP_APP_SECRET;
@@ -483,14 +515,15 @@ async function main(): Promise<number> {
       response.status === 200 &&
         body.ok === true &&
         body.authenticatedBy === 'meta-signature' &&
+        body.capabilityMode === 'CHATBOT_INFO' &&
+        body.membershipTier === 'DIRECTORY_UNCLAIMED' &&
+        body.proactiveAutomation === false &&
         body.delivered === false &&
-        body.deadLettered === true &&
-        body.splitSumsToTotal === true &&
-        typeof body.evidenceSha256 === 'string' &&
-        reply.includes('Reparto 80/10/10') &&
+        body.deadLettered === false &&
         reply.includes(CENTRALITA_EAR_OS) &&
+        reply.includes('/presupuesto') &&
         !reply.replace(/\D/g, '').includes(CLIENT_WA_ID),
-      `status=${String(response.status)} delivered=${String(body.delivered)} dlq=${String(body.deadLettered)} split=${String(body.splitSumsToTotal)}`,
+      `status=${String(response.status)} modo=${String(body.capabilityMode)} n8n=${String(body.proactiveAutomation)} dlq=${String(body.deadLettered)}`,
     );
 
     /* W28 · endpoint MCP compuesto del origen inyectado */
@@ -499,6 +532,68 @@ async function main(): Promise<number> {
       body.mcpEndpoint === 'https://www.productoraear.com/api/mcp/concierge' &&
         resolveMcpEndpointUrl('https://productoraear.com/') === 'https://productoraear.com/api/mcp/concierge',
       `mcp=${String(body.mcpEndpoint)}`,
+    );
+  }
+
+  /* W27B · POST firmado con clic en ficha de PAGO: modo agente y entrega real */
+  {
+    const slug = 'edwin-agudelo';
+    const payload = JSON.stringify({
+      waId: CLIENT_WA_ID,
+      messageId: 'n8n-btn-pay-1',
+      type: 'interactive',
+      interactive: { button_reply: { id: `ficha:${slug}`, title: 'Ver ficha' } },
+    });
+    const previousSecret: string | undefined = process.env.WHATSAPP_APP_SECRET;
+    const previousLaunch: string | undefined = process.env.WHATSAPP_WEBHOOK_TOKEN;
+    const previousFetch: typeof globalThis.fetch = globalThis.fetch;
+    process.env.WHATSAPP_APP_SECRET = APP_SECRET;
+    process.env.WHATSAPP_WEBHOOK_TOKEN = LAUNCHER_TOKEN;
+    // El dispatcher resuelve la base de n8n al importarse, así que se intercepta
+    // el fetch: cualquier salida a un webhook n8n falla de forma determinista y
+    // la respuesta DEBE declarar la DLQ en vez de fingir un envío.
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+      const url: string = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (/-dispatcher|n8n|webhook/i.test(url) && !url.includes('/api/webhooks/whatsapp-concierge')) {
+        throw new Error('N8N_UNREACHABLE_TEST');
+      }
+      return previousFetch(input as RequestInfo, init);
+    }) as typeof globalThis.fetch;
+
+    let response: Response;
+    try {
+      response = await routePost(
+        new Request('https://www.productoraear.com/api/webhooks/whatsapp-concierge', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-hub-signature-256': sign(payload, APP_SECRET) },
+          body: payload,
+        }),
+      );
+    } finally {
+      globalThis.fetch = previousFetch;
+      if (previousSecret === undefined) delete process.env.WHATSAPP_APP_SECRET;
+      else process.env.WHATSAPP_APP_SECRET = previousSecret;
+      if (previousLaunch === undefined) delete process.env.WHATSAPP_WEBHOOK_TOKEN;
+      else process.env.WHATSAPP_WEBHOOK_TOKEN = previousLaunch;
+    }
+    const body = (await response.json()) as {
+      ok?: boolean;
+      capabilityMode?: string;
+      membershipTier?: string;
+      proactiveAutomation?: boolean;
+      deadLettered?: boolean;
+      lastError?: string | null;
+    };
+
+    check(
+      'W27B_RUTA_MODO_AGENTE',
+      response.status === 200 &&
+        body.ok === true &&
+        body.capabilityMode === 'AGENT_OPERATIVE' &&
+        body.membershipTier === 'SOVEREIGN_FOUNDER' &&
+        body.proactiveAutomation === true &&
+        body.deadLettered === true,
+      `status=${String(response.status)} modo=${String(body.capabilityMode)} tier=${String(body.membershipTier)} dlq=${String(body.deadLettered)} err=${String(body.lastError)}`,
     );
   }
 

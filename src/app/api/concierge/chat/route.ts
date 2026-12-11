@@ -42,6 +42,15 @@ import { computeNextFifoChips } from '@/lib/rag/concierge-chips-fifo';
 import { ACG_SSOT } from '@/lib/acg/acgDecisionEngine';
 import { BODAS_NET_PROVEEDOR_78903 } from '@/lib/constants/bodasnet-productora-ear';
 import { EDWIN_AGUDELO_POLYMORPHIC_FORMATS } from '@/lib/constants/pricing-catalog';
+import {
+  readClientClaimedTier,
+  type AssistantCapabilityContract,
+} from '@/lib/assistant/capability-policy';
+import {
+  detectsTierEscalation,
+  resolveAssistantCapabilitiesForRequest,
+  type ResolvedAssistantTier,
+} from '@/lib/assistant/capability-policy-server';
 
 /**
  * Línea de menús oficiales del prompt.
@@ -255,6 +264,11 @@ const ChatRequestSchema = z.object({
     .optional(),
   dismissedTopics: z.array(z.string().max(40)).max(24).optional(),
   voiceMode: z.boolean().optional(),
+  /**
+   * Nivel que el cliente AFIRMA. Nunca concede modo agente: el servidor lo
+   * compara con el nivel real de la ficha y rechaza la escalada con 400.
+   */
+  membershipTier: z.string().max(40).optional(),
 });
 
 export interface ConciergeCartItemPayload {
@@ -1311,9 +1325,46 @@ export async function POST(req: NextRequest) {
     const slug = providerSlug || (isOtzarretaTenant(pathname, providerSlug) ? 'restaurante-ezkertza-berria' : '');
     const isOtzarretaContext = hasOtzarretaOrBizkaiaContext(pathname, slug, message, history);
 
-    // Intento de reenvío no bloqueante a n8n si existe webhook configurado
+    // ── INTERRUPTOR CHATBOT vs. AGENTE COMPLETO (SIEMPRE EN SERVIDOR) ────────
+    // El nivel se resuelve contra la ficha real (PostgreSQL / catálogo en disco).
+    // Lo que declare el cuerpo sirve SÓLO para detectar la escalada: si el
+    // cliente se atribuye un plan que la fuente no respalda, se devuelve 400
+    // con código público en lugar de conceder herramientas operativas.
+    const resolvedCapabilities: {
+      readonly contract: AssistantCapabilityContract;
+      readonly resolution: ResolvedAssistantTier;
+    } = await resolveAssistantCapabilitiesForRequest({
+      providerSlug: slug.length > 0 ? slug : null,
+      clientBody: raw,
+    });
+    const capability: AssistantCapabilityContract = resolvedCapabilities.contract;
+
+    if (readClientClaimedTier(raw) !== null && resolvedCapabilities.resolution.source === 'not_found') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'No hemos podido identificar la ficha indicada.',
+          errorCode: 'PROVIDER_NOT_RESOLVED',
+        },
+        { status: 400 },
+      );
+    }
+    if (detectsTierEscalation(raw, resolvedCapabilities.resolution.tier)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'El plan de esta ficha no incluye esa funcion.',
+          errorCode: 'TIER_NOT_BACKED_BY_SOURCE',
+        },
+        { status: 400 },
+      );
+    }
+
+
+    // Intento de reenvío no bloqueante a n8n si existe webhook configurado.
+    // Solo en modo operativo: una ficha sin reclamar no dispara automatizaciones.
     const n8nWebhookUrl = process.env.N8N_WHATSAPP_WEBHOOK_URL;
-    if (n8nWebhookUrl && /^https:\/\//.test(n8nWebhookUrl)) {
+    if (capability.canTriggerProactiveAutomation && n8nWebhookUrl && /^https:\/\//.test(n8nWebhookUrl)) {
       void fetch(n8nWebhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1332,8 +1383,11 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Evaluación de umbral de cualificación 90% (HITL Trigger a Telegram)
-    const qualification = evaluateQualificationThreshold(message, history);
+    // Evaluación de umbral de cualificación 90% (HITL Trigger a Telegram).
+    // Exige modo operativo: sin plan de pago no hay escalado proactivo.
+    const qualification = capability.canEscalateToHumanTeam
+      ? evaluateQualificationThreshold(message, history)
+      : { isQualified: false, details: undefined };
     if (qualification.isQualified && qualification.details) {
       void dispatchTelegramHITLNotification(qualification.details);
     }
@@ -1483,6 +1537,8 @@ export async function POST(req: NextRequest) {
         shouldEscalate: message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio'),
         inferenceEngine: neuralResult.engine satisfies InferenceEngine,
         ...(suggestedChips ? { suggestedChips } : {}),
+        capabilityMode: capability.mode,
+        cta: { label: capability.cta.label, quoteHref: capability.cta.quoteHref, whatsappHref: capability.cta.whatsappHref },
         timestamp: new Date().toISOString(),
       });
     }
@@ -1504,6 +1560,8 @@ export async function POST(req: NextRequest) {
       shouldEscalate: resolution.shouldEscalate,
       inferenceEngine: 'semantic-fallback' satisfies InferenceEngine,
       ...(suggestedChips ? { suggestedChips } : {}),
+      capabilityMode: capability.mode,
+      cta: { label: capability.cta.label, quoteHref: capability.cta.quoteHref, whatsappHref: capability.cta.whatsappHref },
       timestamp: new Date().toISOString(),
     });
   } catch (err) {

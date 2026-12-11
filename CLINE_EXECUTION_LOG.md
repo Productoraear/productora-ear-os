@@ -12188,3 +12188,105 @@ Ningún valor de clave ni `whsec_` impreso: los secretos del arnés son sintáct
 - `Dockerfile`/workflow: los `build-args` se leen de `vars` del repositorio; si esas variables no
   existen en GitHub, la imagen se construye con el default canónico. **No probado** con un build real
   de Docker en esta sesión (`docker build` no se ejecutó): `SIN_EVIDENCIA` para el resultado de la imagen.
+
+
+---
+
+# TAREA — INTERRUPTOR CHATBOT (GRATUITO) vs. AGENTE COMPLETO (PAGO)
+
+**Fecha:** 2026-12-11 · **Autorización:** CEO (diferenciación operativa sobre el asistente único,
+sin chatbots paralelos y sin tocar la Zona Cero financiera).
+**Estado del bloque:** `VERIFICADO` (arnés propio 23/23 + webhook 31/31, ambos Exit 0).
+
+## 1. Qué se escribió y dónde
+
+| Fichero | Rol |
+|---|---|
+| `src/lib/assistant/capability-policy.ts` | **NUEVO** — política pura `resolveAssistantCapabilityMode(tier)`, tabla de capacidades, CTA comercial y guarda de jerga. Cero `node:*`, cero red, cero disco. |
+| `src/lib/assistant/capability-policy-server.ts` | **NUEVO** — resolución del nivel REAL en servidor (PostgreSQL → catálogo en disco → fail-closed) y detección de escalada del cliente. |
+| `src/lib/whatsapp/whatsapp-concierge.ts` | El plan obedece el contrato: `capabilityMode`, `membershipTier`, `cta`; cotización, reparto, enlace de depósito y escalado quedan vetados en modo informativo; `renderWhatsAppReply` ramifica por modo. |
+| `src/app/api/webhooks/whatsapp-concierge/route.ts` | Resuelve el nivel del `ficha:<slug>` y **no despacha a n8n** cuando el modo es informativo. |
+| `src/app/api/concierge/chat/route.ts` | Valida `membershipTier` del cuerpo contra la fuente real (HTTP 400 con `errorCode`), veta n8n y HITL Telegram en modo informativo, expone `capabilityMode` + `cta`. |
+| `src/app/api/agents/chat/route.ts` | Misma resolución + vetos: memoria de sesión, cruce de agenda (`checkDateAvailability`, iCal Ezkertza) y enlaces solo en modo operativo. |
+| `scripts/verify_assistant_capability_switch.ts` | **NUEVO** — arnés falsable de 23 casos. |
+| `scripts/verify_whatsapp_concierge_webhook.ts` | Adaptado a las dos caras del interruptor (31 casos). |
+| `package.json` | `npm run verify:capability-switch`. |
+
+## 2. Evidencia ejecutada en esta sesión
+
+```
+node ./node_modules/tsx/dist/cli.mjs scripts/verify_assistant_capability_switch.ts  -> Exit 0 · 23/23
+node ./node_modules/tsx/dist/cli.mjs scripts/verify_whatsapp_concierge_webhook.ts   -> Exit 0 · 31/31
+npm run typecheck                                                                   -> Exit 0
+npm run audit:ssot                                                                  -> Exit 0
+npm run lint                                                                        -> Exit 0 (0 errors)
+npm run verify:commercial-suture                                                    -> Exit 0
+npm run verify:pricing                                                              -> Exit 0
+```
+
+
+## 3. Premortem obligatorio (G-8 · 5 preguntas)
+
+1. **¿Cumple el objetivo exacto o he entregado un primo hermano cosmético?**
+   Sí cumple: el interruptor no es un rótulo. `DIRECTORY_UNCLAIMED` deja el plan sin `splitReport`,
+   sin `priceLockHref`, sin `calculate_quote` y sin despacho n8n (C13/C14/C16), y el Route Handler
+   devuelve 400 `TIER_NOT_BACKED_BY_SOURCE` cuando el cuerpo se atribuye un plan superior (C21).
+2. **¿Qué asunciones frágiles sostienen el bloque?**
+   (a) El catálogo en disco (`public/data/fichas/fichas_index.json` + whitelist) es la fuente que
+   manda cuando no hay `DATABASE_URL`; si el artefacto no se regenera, una ficha recién reclamada
+   seguiría en modo informativo hasta el siguiente `npm run build:fichas`. (b) La lectura en
+   PostgreSQL es defensiva: si el esquema no expone `membershipTier`/`isClaimed` devuelve `null` y
+   degrada al catálogo, nunca al modo agente. (c) `SOVEREIGN_FOUNDER` no existe como columna: se
+   resuelve por identidad canónica (`productora-ear`, `edwin-agudelo`).
+3. **¿Qué alternativa arquitectónica descarté y por qué?**
+   Un tercer modo `AGENT_FOUNDER` para separar soberano de reclamado. Descartado: los dos niveles
+   comparten exactamente la misma potencia operativa y solo se distinguen en el reparto económico,
+   que ya vive en el SSOT. Añadir un modo sin efecto real habría duplicado superficies de test.
+4. **¿Qué se rompería en producción bajo carga y cómo lo detectamos antes que el cliente?**
+   El punto de fricción es el `fetch` a n8n desde el webhook: con una ficha sin reclamar el turno ya
+   no lo invoca, así que un fallo de n8n no afecta a esos clientes, pero los de pago siguen
+   expuestos a la DLQ. Se detecta con `delivered=false` + `deadLettered=true` en la respuesta, que
+   el arnés W27B vigila forzando el fallo del dispatcher.
+5. **¿Qué consecuencia acepto al firmar este commit?**
+   Acepto que el plan de WhatsApp cambia de forma (`quote`/`splitReport` nulos en modo informativo) y
+   que el arnés previo `verify_whatsapp_concierge_webhook.ts` tuvo que adaptarse en tres aserciones
+   (W17 → modo operativo, W19 → texto del nuevo CTA, W27 → modo informativo + W27B nuevo). Lo
+   declaro aquí en lugar de presentarlo como verde íntegro sin contexto.
+
+## 4. Fronteras respetadas
+
+`src/lib/constants/ear-os-ssot.ts`, `prisma/schema.prisma`, `.env.local` y `2FA_ENROLL.txt`:
+**0 modificaciones**. Sin `git push`. Sin widgets ni chatbots paralelos: el interruptor vive
+exclusivamente dentro de `SovereignConciergeWidget` → `/api/agents/chat`, `/api/concierge/chat` y la
+centralita WhatsApp.
+
+## 5. Pendientes declarados (no maquillados)
+
+- `npm run verify:trojan-harvest` falla en `[FAIL] Categoría FINCA_ALQUILER debe tener exactamente
+  380 campos`. **Preexistente**: reproducido haciendo `git stash` de mis cambios
+  (`BASELINE_TROJAN_EXIT=1`). Fuera del alcance autorizado.
+- El nivel persistido en PostgreSQL no se ejercitó con base real en esta sesión (sin `DATABASE_URL`):
+  `SIN_EVIDENCIA` para la rama `source:"database"`. La rama `catalog` sí está probada (C10).
+- El rol `CLAIMED_PRO` se ejerció por contrato (C04) y vía plan (C17-C19), pero no hay hoy en disco
+  una ficha `CLAIMED_PRO` real que atravesar de punta a punta: `edwin-agudelo` es `SOVEREIGN_FOUNDER`.
+
+## 6. Cierre SIGMA
+
+```
+SIGMA://CLOSE/v1
+task_id        : ASSISTANT_CAPABILITY_SWITCH (chatbot gratuito vs agente de pago)
+estado_bloque  : VERIFICADO
+hecho          : src/lib/assistant/capability-policy.ts:254 resolveAssistantCapabilityMode()
+                 src/lib/assistant/capability-policy-server.ts:175 resolveServerMembershipTier()
+                 src/lib/whatsapp/whatsapp-concierge.ts:907 quote vetada en modo informativo
+                 src/app/api/webhooks/whatsapp-concierge/route.ts:430 n8n vetado en modo informativo
+                 src/app/api/concierge/chat/route.ts:1342 HTTP 400 con errorCode publico
+                 src/app/api/agents/chat/route.ts:1141 agenda vetada en modo informativo
+gates          : G0 PASS · G1 PASS · G2 PASS · G3 n/a (no invocado) · G4 PASS
+                 G5 n/a · G6 n/a · G7 n/a · G8 PASS (este documento)
+                 Harness propio 23/23 PASS · Harness webhook 31/31 PASS
+omega_diamante : pendiente de audit:omega-rojo (no ejecutado en esta sesion)
+siguiente_paso : (1) ficha CLAIMED_PRO real para prueba E2E · (2) espejo del modo en
+                 SovereignConciergeWidget (badge y CTA) · (3) verify:trojan-harvest 380 campos
+```
+
