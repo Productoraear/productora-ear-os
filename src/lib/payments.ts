@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { evaluateStripeAmount } from '@/lib/payments/stripe-amount-guard';
 
 // 🔒 FAIL-CLOSED STRIPE (BLINDAJE SESSION_SECRET P0) — PEREZOSO.
 // El módulo se importa SIEMPRE con éxito (no colapsa build/CI sin clave).
@@ -44,7 +45,50 @@ export const stripe: Stripe = new Proxy({} as Stripe, {
   },
 });
 
+/** Vertical canónica por defecto del checkout genérico (la del SSOT). */
+const DEFAULT_CHECKOUT_VERTICAL = 'bodas';
+
+/** Referencia de Price-Lock cuando el cobro es la fianza directa del SSOT. */
+const DIRECT_DEPOSIT_REFERENCE = 'DIRECT_DEPOSIT';
+
+/**
+ * Garantiza la metadata MÍNIMA que el webhook usa para persistir la venta
+ * (`intentSlug` / `vertical` / `quoteHash`). Los valores ya declarados por el
+ * llamante se respetan; sólo se rellenan los ausentes, sin inventar identidad
+ * (el slug sale del `orderId`/`bookingId` real o del hash de la cotización).
+ */
+function withMinimumMetadata(metadata: Record<string, string> | undefined): Record<string, string> {
+  const base: Record<string, string> = { ...(metadata ?? {}) };
+
+  const quoteHash = (base.quoteHash ?? '').trim();
+  if (quoteHash.length === 0) {
+    base.quoteHash = DIRECT_DEPOSIT_REFERENCE;
+  }
+
+  const vertical = (base.vertical ?? '').trim();
+  if (vertical.length === 0) {
+    base.vertical = DEFAULT_CHECKOUT_VERTICAL;
+  }
+
+  const intentSlug = (base.intentSlug ?? '').trim();
+  if (intentSlug.length === 0) {
+    const orderRef = (base.orderId ?? base.bookingId ?? '').trim();
+    base.intentSlug =
+      orderRef.length > 0 ? `checkout-${orderRef}`.slice(0, 120) : `checkout-${base.quoteHash.slice(0, 12)}`;
+  }
+
+  return base;
+}
+
 export async function createCheckoutSession(params: { amount: number; concept: string; metadata?: Record<string, string>; }) {
+  // P0-1 · El importe se valida en CÉNTIMOS ENTEROS antes de tocar la pasarela.
+  // Un `unit_amount` fraccionario lo rechaza Stripe con un error opaco; aquí se
+  // falla antes y con un motivo legible por el llamante (y por el test).
+  const amountDecision = evaluateStripeAmount(params.amount);
+  if (!amountDecision.ok) {
+    throw new Error(`[STRIPE] Importe rechazado (${amountDecision.errorCode}): ${amountDecision.reason}`);
+  }
+
   try {
     const client = resolveStripe();
     const session = await client.checkout.sessions.create({
@@ -57,12 +101,12 @@ export async function createCheckoutSession(params: { amount: number; concept: s
             product_data: {
               name: params.concept,
             },
-            unit_amount: Math.round(params.amount * 100), // Convert to cents
+            unit_amount: amountDecision.amountCents,
           },
           quantity: 1,
         },
       ],
-      metadata: params.metadata,
+      metadata: withMinimumMetadata(params.metadata),
       success_url: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://productoraear.com'}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://productoraear.com'}/dashboard`,
     });
@@ -73,7 +117,7 @@ export async function createCheckoutSession(params: { amount: number; concept: s
 
     return { id: session.id, url: session.url };
   } catch (error) {
-    console.error('Error creating checkout session:', error);
+    console.error('Error creating checkout session:', error instanceof Error ? error.message : 'unknown');
     throw error;
   }
 }

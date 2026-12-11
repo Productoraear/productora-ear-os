@@ -42,9 +42,65 @@ import {
   type EidasAuditEntry,
   type EidasContractTerms,
 } from '@/lib/security/eidas-audit-trail';
+import { STRIPE_MASTER_CATALOG } from '@/config/stripe-products';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
+
+/**
+ * ¿Hay una URL de PostgreSQL configurada para Prisma?
+ *
+ * MEDIDO (auditoría AUDIT-STRIPE-READONLY-LIVE-PROBE-2026-12-11): el webhook
+ * sólo miraba `POSTGRES_PRISMA_URL`, pero el `datasource` de Prisma del repo
+ * resuelve `DATABASE_URL`. Con la URL real configurada bajo ese nombre, el
+ * ledger NUNCA se escribía y el webhook respondía 200 igualmente: una venta
+ * cobrada en Stripe que no dejaba rastro contable. Se aceptan ambas.
+ */
+function hasPrismaDataSourceUrl(): boolean {
+  return Boolean(process.env.POSTGRES_PRISMA_URL || process.env.DATABASE_URL);
+}
+
+/** Códigos públicos de rechazo del webhook (nunca un `error.message` de Stripe). */
+const WEBHOOK_ERROR_CODES = Object.freeze({
+  PAYMENTS_NOT_CONFIGURED: 'PAYMENTS_NOT_CONFIGURED',
+  SIGNATURE_MISSING: 'WEBHOOK_SIGNATURE_MISSING',
+  SIGNATURE_INVALID: 'WEBHOOK_SIGNATURE_INVALID',
+  SECRET_MISSING: 'WEBHOOK_SECRET_MISSING',
+  LEDGER_PERSIST_FAILED: 'LEDGER_PERSIST_FAILED',
+} as const);
+
+/** Respuesta 4xx/5xx instrumentada: `errorCode` público + `ok:false`. */
+function webhookReject(errorCode: string, details: string, status: 400 | 500 | 503) {
+  return NextResponse.json({ ok: false, error: errorCode, errorCode, details }, { status });
+}
+
+/**
+ * Precedencia de la prueba privada de pasarela (P0-2 · SMOKE_TEST).
+ *
+ * El bug medido: `metadata.mode === 'SMOKE_TEST'` se evaluaba ANTES de saber si
+ * el pago era real, de modo que cualquier checkout público que enviase
+ * `metadata.mode="SMOKE_TEST"` se saltaba el ledger y devolvía 200: un pago real
+ * de un cliente quedaba como "prueba" y no se persistía jamás.
+ *
+ * Regla fail-closed: sólo se aísla la sesión si (a) la metadata declara la
+ * prueba privada, (b) el importe es la tarifa de prueba de 1,00 € y (c) la
+ * sesión NO está en `livemode`. Un `jsonl` de smoke-test en modo live se trata
+ * como pago real: el dinero existe y debe contabilizarse.
+ */
+function isIsolatedSmokeTest(session: Stripe.Checkout.Session, amountCents: number): boolean {
+  const metadata = session.metadata ?? {};
+  const declaresSmokeTest =
+    metadata.mode === 'SMOKE_TEST' || metadata.tipo === 'SMOKE_TEST_LOCK';
+  if (!declaresSmokeTest) return false;
+  if (session.livemode) return false;
+  return amountCents === SMOKE_TEST_AMOUNT_CENTS;
+}
+
+/**
+ * Tarifa de la prueba privada de pasarela (1,00 €): se lee del catálogo
+ * Stripe del repo, no de un literal duplicado (INV-10).
+ */
+const SMOKE_TEST_AMOUNT_CENTS = STRIPE_MASTER_CATALOG.ARTIST_VERIFICATION.unitAmountCents;
 
 /** Línea de servicio deserializada desde `ProductionEvent.serviceLines` (Json). */
 interface ServiceLine {
@@ -170,16 +226,19 @@ export async function POST(req: NextRequest) {
     stripeClient = getStripe();
   } catch {
     // Sin clave legítima no se procesa nada (fail-closed en uso).
-    return NextResponse.json({ error: 'pagos_no_configurados' }, { status: 503 });
+    return webhookReject(
+      WEBHOOK_ERROR_CODES.PAYMENTS_NOT_CONFIGURED,
+      'La pasarela de pago no está configurada en este entorno.',
+      503,
+    );
   }
 
   if (!signature) {
-    return NextResponse.json({ error: 'Missing stripe-signature header' }, { status: 400 });
-  }
-
-  if (!webhookSecret && process.env.NODE_ENV === 'production') {
-    console.error('❌ [SECURITY_VIOLATION] STRIPE_WEBHOOK_SECRET no configurado en producción.');
-    return NextResponse.json({ error: 'CONFIGURACION_SEGURIDAD_INVALIDA' }, { status: 400 });
+    return webhookReject(
+      WEBHOOK_ERROR_CODES.SIGNATURE_MISSING,
+      'Falta la cabecera stripe-signature.',
+      400,
+    );
   }
 
   let event: Stripe.Event;
@@ -190,14 +249,27 @@ export async function POST(req: NextRequest) {
     // Sin secret de firma NO se procesa ningún evento bajo ninguna circunstancia.
     if (!webhookSecret) {
       console.error('❌ [SECURITY_VIOLATION] STRIPE_WEBHOOK_SECRET no configurado. Evento rechazado.');
-      return NextResponse.json({ error: 'CONFIGURACION_SEGURIDAD_INVALIDA' }, { status: 500 });
+      return webhookReject(
+        WEBHOOK_ERROR_CODES.SECRET_MISSING,
+        'El secreto de firma del webhook no está configurado.',
+        400,
+      );
     }
 
+    // `constructEvent` es el ÚNICO camino: verifica HMAC-SHA256 + ventana
+    // anti-replay. Una firma forjada lanza y se responde 400 con código público.
     event = stripeClient.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Invalid payload';
-    console.error('⚠️ [SECURITY_ALERT] Webhook Signature Verification failed:', message);
-    return NextResponse.json({ error: `Webhook Error: ${message}` }, { status: 400 });
+    // INV-14: sin PII ni detalle criptográfico en logs; sólo el tipo de fallo.
+    console.warn(
+      '⚠️ [SECURITY_ALERT] Verificación de firma del webhook fallida:',
+      err instanceof Error ? err.name : 'unknown',
+    );
+    return webhookReject(
+      WEBHOOK_ERROR_CODES.SIGNATURE_INVALID,
+      'La firma del webhook no es válida para este secreto.',
+      400,
+    );
   }
 
   switch (event.type) {
@@ -228,7 +300,13 @@ export async function POST(req: NextRequest) {
       // Sin este corte, un smoke-test de 1,00 € entraría en el ledger de
       // comisiones como si fuera un depósito real y contaminaría el Split
       // 80/10/10 con una cifra sin valor comercial.
-      if (metadata.mode === 'SMOKE_TEST' || metadata.tipo === 'SMOKE_TEST_LOCK') {
+      //
+      // P0-2 · PRECEDENCIA CORREGIDA: la metadata por sí sola NO basta. El
+      // `metadata.mode="SMOKE_TEST"` que cualquier checkout público puede
+      // enviar se evaluaba antes de mirar el importe ni el modo live, de modo
+      // que un pago real se descartaba devolviendo 200. Ahora el aislamiento
+      // exige declaración + tarifa de prueba del catálogo + `livemode=false`.
+      if (isIsolatedSmokeTest(session, amountCents)) {
         console.log(
           `🧪 [STRIPE WEBHOOK] Smoke-test privado confirmado | id=${session.id} | ${amountTotal.toFixed(2)} € | fecha=${metadata.fecha ?? 'sin fecha'}`,
         );
@@ -239,6 +317,14 @@ export async function POST(req: NextRequest) {
           sessionId: session.id,
           amountCents,
         });
+      }
+
+      if (metadata.mode === 'SMOKE_TEST' || metadata.tipo === 'SMOKE_TEST_LOCK') {
+        // Declarado como prueba pero NO aislable (importe distinto o livemode):
+        // se trata como pago REAL. Se deja rastro explícito para auditoría.
+        console.warn(
+          `⚠️ [STRIPE WEBHOOK] metadata declara SMOKE_TEST pero la sesión ${session.id} NO es aislable (livemode=${String(session.livemode)} amountCents=${amountCents}). Se contabiliza como pago real.`,
+        );
       }
 
       // 0bis. RESERVA DE ARTISTA LIQUIDADA (READY-TO-BILL · DIRECTIVA §3.2)
@@ -252,13 +338,32 @@ export async function POST(req: NextRequest) {
         metadata.tipo === 'DEPOSITO_ARTISTA_TRAMO' ||
         Boolean(metadata.reservaRegimen);
 
+      // Datos de la orden Ready-to-Bill. Se calculan ANTES de la escritura única
+      // del ledger para poder inyectarlos en la misma fila (cero doble ledger).
+      let readyToBillExtra: Record<string, unknown> | null = null;
+      let readyToBillAmountEur: number | null = null;
+      let readyToBillSeries: string | null = null;
+
+      // Motivo por el que el ledger NO quedó persistido (null = persistido o no
+      // aplicable). Un pago cobrado sin fila contable NUNCA puede devolver 200;
+      // el error se materializa al final, cuando ya corrieron las tareas
+      // críticas (p. ej. la liquidación 2PC del pedido B2B).
+      let ledgerPersistError: string | null = null;
+
+      // ── READY-TO-BILL · DATOS DE LIQUIDACIÓN (sin escribir el ledger) ───────
+      // P0-2 · ANTI DOBLE-LEDGER: este bloque ANTES hacía su propio
+      // `commissionLedger.upsert({ where: { reference: session.id } })` y el
+      // bloque 80/10/10 volvía a escribir la MISMA fila con otro `amount`: la
+      // segunda escritura pisaba a la primera y la contabilidad quedaba con la
+      // cifra que ganase la carrera. Ahora sólo se calculan los datos de
+      // reserva; la ÚNICA escritura idempotente ocurre en el bloque 80/10/10.
       if (esReservaArtista) {
         const orderId = (metadata.orderId || session.id).slice(0, 120);
         const invoiceSeries = metadata.invoiceSeries || buildInvoiceSeries(orderId);
         const esperadoCents = expectedDepositFromMetadata(metadata);
         // FALSABILIDAD (AF-1): se mide la desviación, no se maquilla.
         const desviacionCents = amountCents - esperadoCents;
-        const pacienteCero = isPacienteCero(metadata.artistId) || metadata.reservaRegimen === 'PACIENTE_CERO_50_PORCENTO';
+        const pacienteCero = isPacienteCero(metadata.artistId) || metadata.reservaRegimen === 'PACIENTE_CERO_50_PORCENTRO';
         const totalPresupuestoCents = Number(metadata.totalPresupuestoCents ?? 0);
         const baseSplitCents =
           Number.isFinite(totalPresupuestoCents) && totalPresupuestoCents > 0
@@ -270,55 +375,19 @@ export async function POST(req: NextRequest) {
           `🧾 [READY-TO-BILL] ${invoiceSeries} | regimen=${metadata.reservaRegimen ?? 'TERCEROS_FIANZA_100'} | cobrado=${amountCents}cts | esperado=${esperadoCents}cts | desviacion=${desviacionCents}cts | estado=${RESERVA_CONFIRMADA_50_ESTADO}`,
         );
 
-        const readyToBillTask = async () => {
-          const reference = session.id;
-          const ledgerNotes = JSON.stringify({
-            reservaEstado: RESERVA_CONFIRMADA_50_ESTADO,
-            invoiceSeries,
-            orderId,
-            regimen: pacienteCero ? 'PACIENTE_CERO_50_PORCENTO' : 'TERCEROS_FIANZA_100',
-            reservaCents: amountCents,
-            reservaEsperadaCents: esperadoCents,
-            desviacionCents,
-            totalPresupuestoCents: baseSplitCents,
-            splitCents: splitSoberano,
-            metadata,
-            customerEmail: clientEmail,
-          });
-
-          await prisma.commissionLedger.upsert({
-            where: { reference },
-            update: {
-              status: 'PAID',
-              amount: baseSplitCents / 100,
-              notes: ledgerNotes,
-            },
-            create: {
-              amount: baseSplitCents / 100,
-              currency: session.currency?.toUpperCase() || 'EUR',
-              status: 'PAID',
-              reference,
-              sourceEvent: `STRIPE_ARTIST_RESERVA_${RESERVA_CONFIRMADA_50_ESTADO}`,
-              description: `Reserva de artista ${invoiceSeries} (${RESERVA_CONFIRMADA_50_ESTADO})`,
-              notes: ledgerNotes,
-            },
-          });
-
-          console.log(
-            `📜 [READY-TO-BILL LEDGER] ${invoiceSeries} · split 80/10/10 sobre ${baseSplitCents}cts → artista=${splitSoberano.artistaCents} earOs=${splitSoberano.earOsCents} vimume=${splitSoberano.vimumeCents}`,
-          );
+        readyToBillExtra = {
+          reservaEstado: RESERVA_CONFIRMADA_50_ESTADO,
+          invoiceSeries,
+          orderId,
+          regimen: pacienteCero ? 'PACIENTE_CERO_50_PORCENTRO' : 'TERCEROS_FIANZA_100',
+          reservaCents: amountCents,
+          reservaEsperadaCents: esperadoCents,
+          desviacionCents,
+          totalPresupuestoCents: baseSplitCents,
+          splitCents: splitSoberano,
         };
-
-        if (process.env.POSTGRES_PRISMA_URL) {
-          tasks.push(
-            readyToBillTask().catch((err: unknown) =>
-              console.warn(
-                '[READY-TO-BILL] Ledger no persistido:',
-                err instanceof Error ? err.message : String(err),
-              ),
-            ),
-          );
-        }
+        readyToBillAmountEur = baseSplitCents / 100;
+        readyToBillSeries = invoiceSeries;
       }
 
       // 1. FLUJO SMARTLOCK (Price-Lock 72h)
@@ -402,40 +471,65 @@ export async function POST(req: NextRequest) {
           console.log(`🏛️ [VIMUME SSOT] Certificado Modelo 182 emitido para ${metadata.affiliateCode} (Hash: ${vimumeCertificate.firmaCriptograficaSha256})`);
         }
 
-        if (process.env.POSTGRES_PRISMA_URL) {
-          const ledgerNotes = JSON.stringify({
-            split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
-            splitCents: hamiltonSplit,
-            depositCollected: amountTotal,
-            depositCents: amountCents,
-            metadata,
-            customerEmail: clientEmail,
-            vimumeCertificate,
-            eidasAuditEntry,
-          });
-          const ledgerWrite = prisma.commissionLedger.upsert({
-            where: { reference: session.id },
+        // ── ESCRITURA ÚNICA E IDEMPOTENTE DEL LEDGER (INV-08) ───────────────
+        // Un solo `upsert` por `stripeSessionId`: N reintentos de Stripe => 1 fila.
+        // El importe contable es el del PRESUPUESTO (base del split 80/10/10); para
+        // una reserva de artista se usa el del motor Ready-to-Bill, que declara ese
+        // mismo presupuesto (cero deriva entre cobro y contabilidad).
+        if (!hasPrismaDataSourceUrl()) {
+          // Fail-closed (AF-1): un pago cobrado SIN fila contable no puede devolver
+          // 200. El error se propaga al cierre para que Stripe reintente.
+          console.error(
+            `❌ [LEDGER] Sin URL de PostgreSQL (POSTGRES_PRISMA_URL/DATABASE_URL): sesión ${session.id} NO persistida.`,
+          );
+          ledgerPersistError = 'No se pudo registrar el pago: la base de datos no está configurada.';
+        }
+
+        const ledgerAmountEur = readyToBillAmountEur ?? splitBase;
+        const ledgerNotes = JSON.stringify({
+          ...(readyToBillExtra ?? {}),
+          split: { provider80: providerAmount, earOsFee10: platformFee, reserveFund10: reserveFund },
+          splitCents: hamiltonSplit,
+          depositCollected: amountTotal,
+          depositCents: amountCents,
+          metadata,
+          customerEmail: clientEmail,
+          vimumeCertificate,
+          eidasAuditEntry,
+        });
+
+        try {
+          const reference = session.id;
+          await prisma.commissionLedger.upsert({
+            where: { reference },
             update: {
               status: 'PAID',
-              amount: splitBase,
+              amount: ledgerAmountEur,
               notes: ledgerNotes,
             },
             create: {
-              amount: splitBase,
+              amount: ledgerAmountEur,
               currency: session.currency?.toUpperCase() || 'EUR',
               status: 'PAID',
-              reference: session.id,
-              sourceEvent: `STRIPE_CHECKOUT_PRICE_LOCK_${quoteHash}`,
-              description: `Depósito de Reserva EAR OS (Price-Lock) - Quote ${quoteHash}`,
+              reference,
+              sourceEvent: readyToBillSeries
+                ? `STRIPE_ARTIST_RESERVA_${RESERVA_CONFIRMADA_50_ESTADO}`
+                : `STRIPE_CHECKOUT_PRICE_LOCK_${quoteHash}`,
+              description: readyToBillSeries
+                ? `Reserva de artista ${readyToBillSeries} (${RESERVA_CONFIRMADA_50_ESTADO})`
+                : `Depósito de Reserva EAR OS (Price-Lock) - Quote ${quoteHash}`,
               notes: ledgerNotes,
-            }
-          }).then(() => console.log(`📜 [LEDGER COMMITTED] Entrada 80/10/10 idempotente para ${session.id}`))
-            .catch(err => console.warn('⚠️ [LEDGER DB NOTICE] Registro en fallback resiliente:', err.message));
-          if (isB2bEscrow) {
-            criticalTasks.push(ledgerWrite);
-          } else {
-            tasks.push(ledgerWrite);
-          }
+            },
+          });
+          console.log(`📜 [LEDGER COMMITTED] Entrada 80/10/10 idempotente para ${session.id}`);
+        } catch (ledgerError: unknown) {
+          // NUNCA se silencia: antes un `.catch` respondía 200 con la BD caída y la
+          // venta desaparecía del ledger sin que nadie lo supiera.
+          console.error(
+            `❌ [LEDGER] Fallo persistiendo ${session.id}:`,
+            ledgerError instanceof Error ? ledgerError.message : String(ledgerError),
+          );
+          ledgerPersistError = 'No se pudo registrar el pago en el ledger.';
         }
       }
 
@@ -730,11 +824,26 @@ export async function POST(req: NextRequest) {
         } catch (err: unknown) {
           const message = err instanceof Error ? err.message : String(err);
           console.error('❌ [B2B ESCROW WEBHOOK] Error crítico persistiendo liquidación B2B:', message);
-          return NextResponse.json(
-            { error: 'B2B_ESCROW_PERSIST_FAILED', message },
-            { status: 500 },
+          return webhookReject(
+            WEBHOOK_ERROR_CODES.LEDGER_PERSIST_FAILED,
+            'No se pudo persistir la liquidación B2B.',
+            500,
           );
         }
+      }
+
+      // GA - PERSISTENCIA CONTABLE OBLIGATORIA (AF-1 / INV-08)
+      // Se evalúa DESPUÉS de las tareas críticas: la liquidación del pedido B2B
+      // (2PC) debe quedar registrada aunque la fila del ledger commissionLedger
+      // falle por base de datos; pero el webhook NO puede responder 200 si el
+      // pago cobrado no dejó rastro contable. Stripe reintenta con la misma
+      // `reference`, de modo que el reintento es idempotente (1 sola fila).
+      if (ledgerPersistError !== null) {
+        return webhookReject(
+          WEBHOOK_ERROR_CODES.LEDGER_PERSIST_FAILED,
+          ledgerPersistError,
+          500,
+        );
       }
 
       if (tasks.length > 0) {

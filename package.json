@@ -159,6 +159,7 @@
     "verify:master-guide": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_master_guide.ts",
     "verify:sonometro": "node scripts/verify_sonometro_pwa.cjs",
     "verify:price-lock-flow": "node scripts/verify_price_lock_flow.cjs",
+    "verify:stripe-contract": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_stripe_checkout_contract.ts",
     "verify:telemetry-persistence": "node scripts/verify_telemetry_persistence.cjs",
     "verify:telemetry-contract": "node --experimental-loader ./scripts/lib/ts-alias-loader.mjs --env-file-if-exists=.env.local scripts/verify_telemetry_ingestor_contract.mjs",
     "audit:public-secrets": "node scripts/audit_public_secret_leaks.cjs",

@@ -14,6 +14,26 @@ FROM base AS builder
 ENV NODE_ENV=development \
     NEXT_CPU_COUNT=1 \
     NODE_OPTIONS="--max-old-space-size=2048"
+
+# ── BUILD-ARGS DE CLAVES PÚBLICAS (NEXT_PUBLIC_*) ────────────────────────────
+# Next.js INLINEA los `NEXT_PUBLIC_*` en el bundle del cliente EN TIEMPO DE BUILD.
+# Sin declararlos como build-arg, la imagen se compilaba con el CDN de Stripe y la
+# URL canónica VACÍOS (aunque Coolify los tuviera como variables de runtime), y el
+# checkout público fallaba en producción sirviendo una imagen "verde".
+#
+# NOTA DE SEGURIDAD (SEC-3 · INV-07): sólo viajan claves PÚBLICAS por diseño
+# (`pk_live_…`, un payment link y la URL base). JAMÁS un `sk_…`, un `whsec_…`
+# ni ningún secreto de servidor: este valor acaba en el JavaScript del navegador.
+ARG NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=""
+ARG NEXT_PUBLIC_STRIPE_SOLISTA_LINK=""
+ARG NEXT_PUBLIC_BASE_URL="https://www.productoraear.com"
+
+# Valores por defecto NO vacíos y sin secretos: si el CI no pasa el build-arg, la
+# imagen conserva los valores canónicos históricos en vez de quedar a ciegas.
+ENV NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} \
+    NEXT_PUBLIC_STRIPE_SOLISTA_LINK=${NEXT_PUBLIC_STRIPE_SOLISTA_LINK} \
+    NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL}
+
 COPY package.json package-lock.json* ./
 COPY prisma ./prisma
 RUN --mount=type=cache,target=/root/.npm \

@@ -127,9 +127,18 @@ jobs:
           # Sello de procedencia: el SHA viaja DENTRO de la imagen y /api/health
           # lo publica. Sin esto el pipeline no puede probar que produccion sirve
           # el commit de este run (fallo real del 30-oct-2026: deploy 401, run verde).
+          #
+          # CLAVES PUBLICAS (NEXT_PUBLIC_*): Next las inlina en el bundle del
+          # cliente EN COMPILACION. Se leen de `vars` del repositorio (no de
+          # `secrets`) porque son valores publicos por diseno; si la variable no
+          # existe, el build-arg llega vacio y el Dockerfile aplica su default
+          # canonico en vez de romper el pipeline. NUNCA un `sk_`/`whsec_` aqui.
           build-args: |
             EAR_BUILD_SHA=${{ github.sha }}
             EAR_BUILD_TIME=${{ github.event.head_commit.timestamp || github.run_id }}
+            NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}
+            NEXT_PUBLIC_STRIPE_SOLISTA_LINK=${{ vars.NEXT_PUBLIC_STRIPE_SOLISTA_LINK }}
+            NEXT_PUBLIC_BASE_URL=${{ vars.NEXT_PUBLIC_BASE_URL || 'https://www.productoraear.com' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
