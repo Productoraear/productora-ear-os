@@ -58,6 +58,22 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules/prisma ./node_modules/prisma
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma ./node_modules/@prisma
+
+# Ω BÓVEDA B2G: /api/b2g/generate-offer lee placsp_harvested_tenders.json con `fs`
+# en tiempo de petición. `outputFileTracingExcludes` (next.config.ts) excluye
+# ./src/data/**/* del trazado standalone por anti-bloat, así que el fichero NO
+# entra por el bundle: se copia explícitamente o el endpoint responde 404
+# TENDERS_VAULT_MISSING en producción con el árbol local perfecto.
+COPY --from=builder --chown=nextjs:nodejs /app/src/data/b2g ./src/data/b2g
+
+# Ω DESPLIEGUE DE MIGRACIONES EXPLÍCITO (fail-closed).
+# `npm run db:migrate:production` debe ser ejecutable desde la terminal de
+# Coolify para aplicar `20261211180000_add_audit_event_consent_dsar`. Sólo viaja
+# este script y su única dependencia (lib/migration-signatures.cjs): el resto de
+# scripts/ sigue fuera de la imagen.
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/deploy_production_migrations.cjs ./scripts/deploy_production_migrations.cjs
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/lib/migration-signatures.cjs ./scripts/lib/migration-signatures.cjs
+
 COPY --chown=nextjs:nodejs docker-entrypoint.cjs ./docker-entrypoint.cjs
 
 USER nextjs

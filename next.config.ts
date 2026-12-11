@@ -148,6 +148,11 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": [
       "./src/data/**/*",
+      // EXCEPCIÓN MEDIDA (F-07): la bóveda B2G se lee con `fs` desde
+      // /api/b2g/generate-offer. Si el trace la excluye, el endpoint responde
+      // 404 TENDERS_VAULT_MISSING en producción. Las negaciones de
+      // .dockerignore no bastan: este glob actúa DESPUÉS, sobre el bundle.
+      "!./src/data/b2g/**/*",
       "./src/lib/NUCLEO_DATA/**/*",
       "./vault/**/*",
       "./vault_absorbed/**/*",
@@ -288,6 +293,53 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(self), microphone=(self), geolocation=()",
+          },
+          // ── AISLAMIENTO DE CONTEXTO (SEC-1 · defensa en profundidad) ──────
+          // `same-origin-allow-popups` y NO `same-origin`: Firebase Auth entra
+          // por `signInWithPopup` (Google/Apple/Facebook en
+          // src/lib/auth/firebase-auth.ts). Con `same-origin` el popup de OAuth
+          // abre con `Cross-Origin-Opener-Policy: same-origin`, pierde la
+          // referencia a la ventana que lo abrió y el `postMessage` del token
+          // nunca llega: el login falla en silencio. Esta directiva corta el
+          // acceso a `window.opener` desde terceros pero mantiene viva la
+          // relación con los popups legítimos del propio origen.
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          // ── CONTENT-SECURITY-POLICY ───────────────────────────────────────
+          // Orígenes enumerados por lectura directa del árbol, no por suposición:
+          //  · 'self'            → Next.js, /_next/static, fuentes propias
+          //  · unsafe-inline     → Next inyecta scripts inline para el bootstrap
+          //                        de hidratación y `next/script` (GA4/Clarity)
+          //  · unsafe-eval       → el runtime de Next usa `eval` para los chunks
+          //                        en dev y en algunos paths de webpack
+          //  · firebase*         → Auth SDK + popup de OAuth (identitytoolkit,
+          //                        securetoken, firebaseapp.com del authDomain)
+          //  · apis.google.com   → endpoints de Firebase Auth
+          //  · js.stripe.com     → Stripe.js
+          //  · clarity.ms        → Microsoft Clarity (layout.tsx, inyecta script)
+          //  · googletagmanager  → GA4 (layout.tsx)
+          //  · fonts.googleapis  → hoja de estilos de Google Fonts
+          //  · fonts.gstatic     → binarios woff2 servidos por esa hoja
+          // `form-action`/`frame-ancestors` se declaran explícitos porque no
+          // heredan de `default-src` en navegadores antiguos y su ausencia es
+          // justo el vector de clickjacking/exfiltración de formularios.
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://scripts.clarity.ms https://js.stripe.com https://*.firebaseapp.com https://*.googleapis.com",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
+              "img-src 'self' data: blob: https:",
+              "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://api.stripe.com",
+              "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://js.stripe.com https://hooks.stripe.com",
+              "worker-src 'self' blob:",
+              "manifest-src 'self'",
+              "form-action 'self'",
+              "frame-ancestors 'self'",
+              "upgrade-insecure-requests",
+            ].join("; "),
           },
         ],
       },

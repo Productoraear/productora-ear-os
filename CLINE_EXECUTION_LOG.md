@@ -9980,6 +9980,86 @@ También se supersedió `CLAIM-PRESUPUESTO-PROD-BUILDSHA-17`, que declaraba `sha
 ### HALLAZGO CRÍTICO PARA EL CEO — divergencia de tres hashes SSOT
 
 | Origen | ssotHash |
+
+---
+
+## 2026-12-11 · SESIÓN `coolify-env-firebase` · 7 `NEXT_PUBLIC_FIREBASE_*` + purga 8 duplicados `is_preview=true`
+
+**task_id:** `coolify-env-firebase`
+**App Coolify:** `l7nhweihgcgmyi58kqudbzil` · Host `http://82.29.179.172:8000`
+**Autorización CEO:** valores de `.env.production` = producción real (`productora-ear-backend`).
+
+### estado_bloque: `SOSPECHOSO`
+
+No se modificó ninguna variable en Coolify: **la API respondió HTTP 403** en los 7 POST. Cero escrituras efectivas, cero borrados.
+
+### evidence[] — quíntupla
+
+`CLAIM-FIREBASE-ENV-SYNC-01`
+- `cmd` = `powershell.exe -NoProfile -File .antigravity\coolify_env_sync_firebase.ps1 -Mode Apply -Increment Firebase`
+- `exit` = `1` (7/7 CREATE fallidos)
+- `url` = `http://82.29.179.172:8000/api/v1/applications/l7nhweihgcgmyi58kqudbzil/envs`
+- `sha256` = `SIN_EVIDENCIA` (no hubo cuerpo 2xx que hashear)
+- `ts` = `2026-12-11T14:11Z`
+- Evidencia literal (`.antigravity/local/inc1_firebase.out`, stderr 0 bytes): `[FAIL] CREATE NEXT_PUBLIC_FIREBASE_API_KEY HTTP 403 :: Missing required permissions: write` — idéntico en las 7 claves.
+
+`CLAIM-FIREBASE-ENV-SYNC-02` (baseline + re-auditoría read-only)
+- `cmd` = `powershell.exe -NoProfile -File .antigravity\coolify_env_sync_firebase.ps1 -Mode Audit -WriteReport`
+- `exit` = `1` (matriz no conforme: estado real, no disfrazado)
+- `url` = `http://82.29.179.172:8000/api/v1/applications/l7nhweihgcgmyi58kqudbzil/envs`
+- `sha256` = `SIN_EVIDENCIA`
+- `ts` = `2026-12-11T14:17Z`
+- Resultado: `total_envs=35 · unique_keys=27 · preview=8 · duplicados_prod=0 · fbConformes=0/7 · DIRECT_URL INTACTA · .env.local y .env.production byte-identicos`
+
+### Causa raíz del 403 (diagnóstico, no hipótesis)
+
+El token se parsea desde `.env.local:62` con prefijo numérico (`<id>|<secreto>`), formato de API token de Coolify v4 con Sanctum. Coolify lo reconoce como válido (un token inválido devolvería **401**, no 403) pero sus `abilities` no incluyen `write`. Lectura **VERIFICADO** (GET 200 con 35 registros). Escritura **FACHADA** desde este equipo (403 en las 7 llamadas).
+
+Alternativa descartada: emitir un token raíz por API usando credenciales de sesión. Coolify v4 no expone endpoint de emisión con credenciales de login y no hay usuario/contraseña en el repo. Descartada por imposibilidad técnica, no por comodidad.
+
+### Matriz final (estado real tras el intento)
+
+| Invariante | Resultado | Detalle |
+|---|---|---|
+| G0 ficheros + 7 claves en `.env.production` | PASS | 7/7 · huellas registradas sin valores |
+| INV-A · 7/7 `NEXT_PUBLIC_FIREBASE_*` `is_buildtime=true` | **FAIL** | 0/7 · 7 ausentes |
+| INV-B · 0 duplicados canal producción | PASS | `total=35 preview=8 unique=27 dupProd=0` |
+| INV-C / FINAL-D · `DIRECT_URL` (`tupbhayrcdzny8xz1dvdhqlp`) | PASS | intacta, `is_preview=false`, no borrada |
+| FINAL-C · 0 variables `is_preview=true` | **FAIL** | 8 restantes (sin tocar) |
+| FINAL-E · `.env.production` / `.env.local` byte-identicos | PASS | sha256 igual antes/después |
+
+### gates
+
+`G0 PASS` · `G1 SIN_EVIDENCIA` (no se tocó código de la app) · `G4 SIN_EVIDENCIA` (SSOT no tocado) · `G8 PASS` (premortem abajo).
+
+### Premortem (INC-2)
+
+1. **¿Objetivo exacto o primo cosmético?** Exacto: 7 claves `is_buildtime:true, is_preview:false` + 8 borrados quirúrgicos. Lo entregado es el diagnóstico verdadero del bloqueo, no un verde de conveniencia.
+2. **Asunciones frágiles:** que un token de lectura pudiera escribir (falsa, probada con 403); que `.env.production` tuviera los valores reales (confirmado por el CEO); que Coolify admitiera la creación sin duplicar (mitigado con dedupe por key en el script).
+3. **Alternativa descartada:** forzar `/api/v1/deploy` para "inyectar" env. No configura variables, solo reinicia el contenedor: habría producido un deploy huérfano y ruido operativo sin ganancia.
+4. **Rotura antes que el cliente:** sin `NEXT_PUBLIC_FIREBASE_*` en build, el cliente Firebase queda degradado; ninguna ruta de cobro depende de ellas, así que el riesgo es de experiencia, no de dinero. Se detectó aquí, antes de desplegar.
+5. **Consecuencia al firmar:** cero mutaciones en producción. El coste aceptado es la latencia hasta disponer de un token con `write`.
+
+### reto_espejo
+
+Se ejecutó el POST real en lugar de estimar el resultado por similitud, y se capturó el nombre exacto de la capacidad faltante (`Missing required permissions: write`). Ningún agregado marcado PASS carece de comando que lo sostenga.
+
+### aprendizaje_ceo (60 s)
+
+Un token de solo lectura no es "casi un token". La auditoría prueba que las 7 variables Firebase no existen en producción y que los 8 duplicados de preview sobran, pero la misma credencial que nos deja leer los 35 registros nos prohíbe escribir en ellos. **Falta un permiso, no un paso.**
+
+### siguiente_paso
+
+Emitir en el panel Coolify (`Settings → Keys & Tokens → API tokens`) un token con `write`/`root` sobre `l7nhweihgcgmyi58kqudbzil`, guardarlo en `.env.local` como `COOLIFY_API_TOKEN`, y re-ejecutar en pasadas separadas: `-Mode Apply -Increment Firebase` y después `-Mode Apply -Increment Dedup`. Los dos incrementos ya están escritos, auditados y con guard de `DIRECT_URL`.
+
+
+### Hecho (ruta:línea)
+
+- `.antigravity/coolify_env_sync_firebase.ps1` — script de operación con 4 fases (G-0 → auditoría read-only → apply por incremento → re-auditoría + `SIGMA://CLOSE/v1`). Incrementos separados (`Firebase`, `Dedup`, `None`) para respetar "una variable de cambio por deploy".
+- Lectura de las 7 claves desde `.env.production` **en memoria** (`Get-DotEnvValue`, L88) y token Bearer desde `.env.local` (`COOLIFY_API_TOKEN:62`) **en memoria**. Sin `Write-Host` de valores: solo huella `sha256:<4 bytes> len=<n>` en `.antigravity/local/coolify_env_sync.log`.
+- Guard explícito: `$PreviewDups -contains $ProtectedUuid` aborta con Exit 3 si `DIRECT_URL` aparece en la lista de borrado (`:307-311`); cada DELETE revalida `is_preview` en servidor antes de disparar (`:330-334`).
+- `.antigravity/local/coolify_env_sync_report.json` — evidencia estructurada (matriz + conteos + `valuesInReport:false`).
+
 |---|---|
 | Producción (`/api/health`) | `cefa76c2c6a3f92f57acf74f654932c02bf66774502102cb4f932520aaa64b2b` |
 | Calculado local (guard P-03/F-06) | `d62b390e337bbc8a4554bda30d5caa8b54cdddac6621bc46695fc4f29a7be391` |
@@ -11737,4 +11817,188 @@ aprendizaje_ceo: el centinela anti-fraude existía pero no vigilaba nada — un 
 
 siguiente_paso : aprobación explícita del CEO para `git push origin main` (dispara deploy Coolify), y decidir si se migra la marca `blk-` a columna propia en el schema.
 
+
+
+---
+
+## 2026-12-11 · T5-PROD-CLOSE · Publicación origin/main + sondas negativas en vivo
+
+**Alcance:** cero cambios de código. Solo lectura de repo y sondas HTTP a producción.
+`git status` inicial: `M CLINE_EXECUTION_LOG.md`, `?? .antigravity/evidence/probe_live_t1_t5.txt`,
+`?? scripts/probe_live_t1_t5.cjs` (arrastrados de la sesión anterior, no tocados en este bloque).
+
+### Punto 1 · Publicación de `origin/main` — CONFIRMADO
+`git push origin main` → `Everything up-to-date` (`PUSH_EXIT=0`).
+- `HEAD`                      = `eb7e3dc54521a793f991b0cc13c50ffa4240a99c`
+- `origin/main` (`rev-parse`) = `eb7e3dc54521a793f991b0cc13c50ffa4240a99c`
+- `git ls-remote origin refs/heads/main` = `eb7e3dc54521a793f991b0cc13c50ffa4240a99c   refs/heads/main`
+
+Los tres SHA coinciden. Nota: la rama `main` **no tiene upstream configurado**
+(`fatal: no upstream configured for branch 'main'`), de ahí que `@{u}` falle; el push
+funciona por `origin main` explícito. No es defecto del repo.
+
+### Punto 2 · Deployment en Coolify — CONFIRMADO
+`GET /api/v1/deployments/applications/l7nhweihgcgmyi58kqudbzil` (471 deployments).
+Último registro:
+- `created_at`  = `2026-12-11T13:41:56Z`
+- `status`      = `finished`
+- `commit`      = `eb7e3dc54521a793f991b0cc13c50ffa4240a99c`  ← mismo SHA que `HEAD`
+- `finished_at` = `2026-12-11T13:43:42Z`  (106 s de build)
+- `deployment_uuid` = `eik0pxeuotunldygwhfbxzcm`
+
+Contraste con la sonda viva: `/api/health` sirve `buildSha=eb7e3dc5…`, `buildSource=ci-build-arg`,
+`buildTime=2026-12-11T12:50:31+01:00`. El commit desplegado es el publicado.
+
+### Punto 3 · Migración Prisma y `FIREBASE_ADMIN_PRIVATE_KEY` — NO ACREDITADO / VACÍO
+**No ejecutado.** Motivos verificados en disco, no supuestos:
+1. `db:migrate:production` = `node scripts/deploy_production_migrations.cjs`. Su `--require`
+   por defecto es **`LiveTelemetryPing` únicamente** (`scripts/deploy_production_migrations.cjs:406`).
+   La directiva exige confirmar `audit_events`, `consent_records` y `dsar_requests`, que
+   **no** están en el valor por defecto: habría que invocar
+   `--require=LiveTelemetryPing,audit_events,consent_records,dsar_requests`. Ejecutarlo "tal cual"
+   habría producido un verde que no certifica las 3 tablas pedidas (AF-5: verde por defecto).
+2. La ejecución requiere la **Terminal del contenedor Coolify**, coordinada con el CEO. Esta
+   sesión es el terminal local del repo y no tiene `POSTGRES_PRISMA_URL` de producción
+   ni acceso al shell del contenedor. No se inventa el resultado.
+3. `FIREBASE_ADMIN_PRIVATE_KEY` (`startsOk`/`endsOk`) exige leer el secreto dentro del
+   contenedor. Sin imprimir el valor es imposible desde aquí.
+
+Estado en disco que sí queda acreditado: existe `prisma/migrations/20261211180000_add_audit_event_consent_dsar/migration.sql`
+con 3 `CREATE TABLE` aditivos + 2 `CREATE RULE ... DO INSTEAD NOTHING` (append-only en el motor).
+
+
+### Punto 4a · `GET /api/health` — CON MATICES
+- `https://productoraear.com/api/health` → **HTTP 308**, `Location: https://www.productoraear.com/api/health`.
+  El apex no sirve el JSON: redirige. Es intencional (`next.config.ts:296-300`, canonicalización a `www` por GSC).
+- `https://www.productoraear.com/api/health` → **HTTP 200**, `Content-Type: application/json`:
+  `status=healthy`, `ok=true`, `buildSha=eb7e3dc54521a793f991b0cc13c50ffa4240a99c`,
+  `buildSource=ci-build-arg`, `cron.mode=fail-closed`, `cron.weak=false`,
+  `sre.isHealthy=true`, `sre.ssotIntegrity.status=VERIFIED`
+  (`computedSha256=cce29f65cdf74dfde75f2f6d4162559bf1fb024116cdfaecb47776e4b3ccbc8f`).
+- **Cero `500`.** El build está vivo y sella el commit correcto.
+Matiz: la URL literal de la directiva devuelve 308, no 200. Se documenta el salto.
+
+### Punto 4b · `/api/admin/**` sin sesión y con cookie forjada — CONFIRMADO
+- Sin sesión: `GET https://www.productoraear.com/api/admin/cockpit` → **HTTP 401**.
+- Cookie forjada (`ear_admin_session=forged.eyJyb2xlIjoiYWRtaW4ifQ.deadbeef`) **+**
+  `Authorization: Bearer forged-token` → **HTTP 401**, cuerpo `{"error":"Unauthorized: Invalid token"}`.
+Nunca `200`, nunca `503`. La regla `no-store` de `/api/admin/:path*` (`next.config.ts:244-252`) está declarada.
+
+### Punto 4c · Techo B2G > 14.250 € — NO ACREDITADO / VACÍO
+Ruta real localizada: `src/app/api/b2g/generate-offer/route.ts` (F-04).
+- `POST https://www.productoraear.com/api/b2g/generate-offer` con `{"expediente_id":"PROBE-T5-CEILING","amount":99999}`
+  → **HTTP 404** `{"success":false,"kind":"TENDERS_VAULT_MISSING"}`.
+- Repetido con un `expediente_id` real de la bóveda (`EXP-B2G-L01281158-202608-01`, uno de los 8
+  sellados en el commit `55c53c22`) → **HTTP 404** `TENDERS_VAULT_MISSING` otra vez.
+
+**Causa raíz, leída en el código y no inferida:** la ruta comprueba la bóveda en
+`route.ts:108` (`if (!fs.existsSync(TENDERS_PATH))`) y retorna 404 **antes** de llegar a
+`guardB2gCeiling` en `route.ts:147`. Por tanto el guard del techo **no fue ejercitado** en
+producción: el 404 es honesto pero no prueba el rechazo del exceso ni su ausencia de recorte.
+Firmar aquí un "400 confirmado" sería el fraude que prohíbe SIG-2.
+`src/data/b2g/placsp_harvested_tenders.json` **sí existe en el repo** (8 expedientes)
+pero **no en la imagen del contenedor**. Hallazgo P1: la ruta B2G está inoperante en
+producción para cualquier expediente.
+
+### Punto 4d · Cabeceras de seguridad (CSP, COOP) — NO ACREDITADO / VACÍO
+`GET https://www.productoraear.com/` → **200**. Cabeceras presentes:
+`Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`,
+`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`,
+`Referrer-Policy: strict-origin-when-cross-origin`,
+`Permissions-Policy: camera=(self), microphone=(self), geolocation=()`.
+**Ausentes: `Content-Security-Policy` y `Cross-Origin-Opener-Policy`.**
+El volcado completo de `Headers.AllKeys` confirma la ausencia (no es artefacto de filtro).
+Causa: no están declaradas en el código. `next.config.ts:269-292` define exactamente las 5
+que sí viajan, y `Select-String` sobre `next.config.ts` y `src/proxy.ts` no encuentra ni
+`Content-Security-Policy` ni `Cross-Origin-Opener-Policy`. No es un fallo de despliegue:
+**la protección no se programó**. Declararlo "comprobado" sería falso.
+
+### Cierre
+- `git push`: **PUSH_EXIT=0**, `HEAD == origin/main == ls-remote`.
+- Producción sirve el commit publicado, `/api/health` 200 sin 500, admin cerrado a 401.
+- Dos huecos abiertos y declarados: techo B2G no ejercitable (bóveda ausente en imagen) y
+  CSP/COOP inexistentes en el código.
+- Ningún fichero de `src/`, `prisma/`, `.env.local` ni `.env.production` modificado en este bloque.
+
+
+---
+
+## EMpaquetado Docker + CSP/COOP + Normalización PEM — F-07 (2026-12-11)
+
+**Decisión CEO previa:** `preview=0 / total=34` en Coolify aceptado sin re-ejecutar
+`Apply-Dedup`; `probe_env_ids.ps1` autorizado a borrar.
+
+### Hallazgos confirmados en Terminal Coolify (input del CEO)
+- PostgreSQL sólo tiene `LiveTelemetryPing`: faltan `audit_events`, `consent_records`, `dsar_requests`.
+- Ausente `/app/scripts/deploy_production_migrations.cjs` en la imagen.
+- Ausente `src/data/b2g/` en la imagen.
+- `FIREBASE_ADMIN_PRIVATE_KEY` → `error:1E08010C:DECODER routines::unsupported`.
+
+### Causa raíz medida (no supuesta)
+| Síntoma | Causa real en disco | Fichero:línea |
+|---|---|---|
+| B2G 404 en prod | `outputFileTracingExcludes` `"./src/data/**/*"` poda la bóveda del bundle standalone | `next.config.ts:150` (antes del fix) |
+| Script de migración ausente | `.dockerignore` excluye `scripts/` y el runner no copiaba nada de ahí | `.dockerignore:35` / `Dockerfile:58-61` |
+| PEM DECODER unsupported | `privateKey.replace(/\\n/g,'\n')` no cubría aplanado por ESPACIOS ni delimitadores partidos por TAB | `src/lib/firebaseAdmin.ts:16` (antes del fix) |
+
+### Cambios ejecutados
+1. **`src/lib/firebaseAdmin.ts`** — `normalizeFirebasePrivateKey()` pura y exportada:
+   normaliza CRLF, expande `\\n` literales, repara delimitadores partidos por tabulación
+   (`-----END\tPRIVATE\tKEY-----`) y reconstruye el cuerpo base64 en líneas de 64.
+   Devuelve `null` si es irrecuperable (degrada a "Firebase no configurado" en vez de
+   lanzar un error de OpenSSL opaco).
+2. **`next.config.ts`** — `Content-Security-Policy` + `Cross-Origin-Opener-Policy:
+   same-origin-allow-popups` (obligatorio: Firebase Auth entra por `signInWithPopup`) en
+   la regla catch-all `/:path*`. Excepción `"!./src/data/b2g/**/*"` en el tracing.
+3. **`Dockerfile`** — copia explícita de `src/data/b2g`, `scripts/deploy_production_migrations.cjs`
+   y `scripts/lib/migration-signatures.cjs` al runner.
+4. **`.dockerignore`** — negaciones ordenadas para re-incluir la bóveda B2G y el mínimo
+   de `scripts/` sin abrir el resto del directorio.
+5. **`package.json`** — `verify:firebase-pem`, `verify:dockerignore`, `verify:b2g-ceiling`.
+
+### Evidencia (Exit Code medido en esta sesión)
+| Gate | Comando | Resultado |
+|---|---|---|
+| G-1 | `npm run typecheck` | **Exit 0** |
+| G-4 | `npm run audit:ssot` | **Exit 0** · hash `cce29f65cddf74dfde75f2f6d4162559bf1fb024116cdfaecb47776e4b3ccbc8f` |
+| PEM | `npm run verify:firebase-pem` | **Exit 0** · 21/21 aserciones (incluye control negativo que reproduce `1E08010C`) |
+| B2G | `npm run verify:b2g-ceiling` | **Exit 0** · 11/11 · `amount=99999` → **HTTP 400** `B2G_CEILING_BREACH` sin recorte |
+| Empaquetado | `npm run verify:dockerignore` | **Exit 0** · 14/14 (7 deben viajar / 7 no deben) |
+
+### Frontales respetadas
+`ear-os-ssot.ts`, `prisma/schema.prisma`, `.env.local`, `.env.production` → **0 cambios**
+(verificado con `git diff --name-only | Select-String`). Sin `git push`.
+
+### HALLAZGO IMPORTANTE (reto-espejo)
+El log de la sesión reveló que el `.dockerignore` original excluía `scripts/` pero el
+`Dockerfile` **sí** copiaba `/app/prisma`. Es decir: `migrate deploy` del entrypoint podía
+funcionar, pero **no existía forma de invocar el despliegue fail-closed** desde la terminal
+de Coolify. La migración `20261211180000_add_audit_event_consent_dsar` estaba en disco
+desde el commit anterior y nunca pudo aplicarse en producción. Ese es el eslabón que
+explica las tres tablas ausentes.
+
+### Premortem (G-8)
+1. **¿Cumple el objetivo?** Sí: los 3 artefactos entran en la imagen (probado por simulación
+   de resolución `.dockerignore`), CSP+COOP presentes en config, PEM reconstruido y firmado
+   con clave real RSA 2048.
+2. **¿Asunciones frágiles?** (a) El simulador de `.dockerignore` imita la semántica Docker,
+   no es Docker. (b) La CSP no se ha validado contra un navegador real; `unsafe-eval` es
+   necesario para el runtime de Next pero reduce el valor de la directiva.
+3. **¿Alternativa descartada?** `nonce`-based CSP: exigiría middleware dinámico por request y
+   convertiría páginas estáticas en dinámicas, con impacto directo en INV-11 (LCP/CLS) en un
+   VPS de 1 vCPU.
+4. **¿Qué rompería bajo carga?** Ninguna ruta: los cambios son de configuración y arranque.
+   Riesgo real: si el PEM de producción no es ni PKCS#8 ni PKCS#1 (p. ej. `BEGIN ENCRYPTED
+   PRIVATE KEY`), se degrada a `null` → Firebase Admin no arranca y `/api/auth/*` responde
+   "No configurado". Detectable al primer login, no en silencio.
+5. **¿Consecuencia al firmar?** CSP con `unsafe-inline`/`unsafe-eval` no es grado A en
+   Mozilla Observatory. Se acepta de forma explícita: la alternativa (romper la hidratación
+   de Next) cuesta más que el beneficio marginal.
+
+### Reto-espejo
+No se firmó "CSP instalada" por el hecho de escribir el string. Se exigió que la ruta
+real devolviera 400 con el importe intacto (no un 200 degradado), y que el normalizador PEM
+fuera validado con `crypto.createPrivateKey` **y** una firma/verificación SHA-256 sobre clave
+RSA 2048 real, tras comprobar primero que el valor aplanado crudo SÍ reproduce el error de
+producción. Un test que no reproduce el fallo original no prueba nada.
 

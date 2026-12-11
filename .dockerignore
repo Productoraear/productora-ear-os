@@ -29,10 +29,31 @@ src/data/vampirized-providers-*.json
 src/data/vampirized_providers*.json
 src/data/staging/
 src/data/wedding_intel_vault/
+# B2G: la bóveda de licitaciones es dato de NEGOCIO que /api/b2g/generate-offer
+# lee por `fs` en tiempo de petición (no es un import que el tracer pueda
+# resolver). Se re-incluye explícitamente tras excluir el resto de bóvedas.
+!src/data/b2g/
 src/lib/NUCLEO_DATA/
 vault/
 vault_absorbed/
+# ── SCRIPTS OPERATIVOS QUE SÍ VIAJAN (F-07 · Coolify) ────────────────────────
+# `scripts/` se excluye para no inflar la imagen con ~400 arneses de auditoría,
+# PERO el contenedor de producción necesita poder ejecutar a mano
+# `npm run db:migrate:production` desde la terminal de Coolify. Sin estos dos
+# ficheros la imagen arrancaba sin el CLI de despliegue de migraciones y la
+# única salida era `migrate deploy` fail-open del entrypoint (invisible: la web
+# sirve igual aunque falte la tabla).
+#
+# ORDEN IMPORTANTE: Docker resuelve `.dockerignore` por el ÚLTIMO patrón que
+# coincide, así que las negaciones van DESPUÉS de la exclusión del directorio y
+# el contenido de `scripts/lib/` se vuelve a excluir antes de re-incluir el
+# único fichero necesario. Sin ese orden, `!scripts/lib/` abriría la puerta a
+# todo el directorio.
 scripts/
+!scripts/deploy_production_migrations.cjs
+!scripts/lib
+scripts/lib/*
+!scripts/lib/migration-signatures.cjs
 docs/
 deploy/
 n8n-workflows/
