@@ -33,11 +33,14 @@ import {
 } from '@/lib/providers/fichaProvider';
 import type { ProviderFicha } from '@/lib/providers/providerFichaTypes';
 import { loadIndexEntries, type IndexEntry } from '@/lib/mcp/fichas-catalog';
+import { readCapabilityOverride } from '@/lib/assistant/capability-override-store';
 import {
   coerceMembershipTier,
   readClientClaimedTier,
-  resolveAssistantCapabilityMode,
+  resolveAssistantPolicy,
   type AssistantCapabilityContract,
+  type AssistantModeDecisionSource,
+  type ManualCapabilityOverride,
   type MembershipTier,
 } from '@/lib/assistant/capability-policy';
 
@@ -51,9 +54,20 @@ export interface ResolvedAssistantTier {
   readonly resolvedSlug: string | null;
   /** `true` si el cliente envió un nivel que el servidor NO ha podido respaldar. */
   readonly clientClaimEscalation: boolean;
+  /** Interruptor manual del Director vigente (`null` = sin anulación). */
+  readonly manualOverride: ManualCapabilityOverride;
+  /** Qué regla decidió el modo final (auditoría interna, nunca al cliente). */
+  readonly decisionSource: AssistantModeDecisionSource;
 }
 
-const SOVEREIGN_SLUGS: readonly string[] = ['productora-ear', 'edwin-agudelo'];
+/**
+ * Identidad canónica del Paciente Cero. Incluye la CLAVE del nodo (`e78903`,
+ * usada como `providerId` en el catálogo y en las cotizaciones) además del
+ * slug y los nombres comerciales: el CEO lo nombró por ambos identificadores y
+ * sin la clave el turno degradaba a informativo desde rutas que llegan con
+ * `activeEntity.id = 'e78903'`.
+ */
+const SOVEREIGN_SLUGS: readonly string[] = ['productora-ear', 'edwin-agudelo', 'e78903'];
 const SOVEREIGN_NAMES: readonly string[] = ['edwin agudelo', 'productora ear'];
 
 /** Identidad canónica de la casa (rango intrínseco, no editable en BD). */
@@ -174,40 +188,84 @@ async function readTierFromDatabase(slug: string): Promise<MembershipTier | null
  */
 export async function resolveServerMembershipTier(providerSlug: unknown): Promise<ResolvedAssistantTier> {
   const slug: string | null = sanitizeSlug(providerSlug);
+  const override: ManualCapabilityOverride = readCapabilityOverride(slug);
+  const base = {
+    manualOverride: override,
+    clientClaimEscalation: false,
+  } as const;
+
   if (slug === null) {
-    return { tier: 'DIRECTORY_UNCLAIMED', source: 'not_found', resolvedSlug: null, clientClaimEscalation: false };
+    return { ...base, tier: 'DIRECTORY_UNCLAIMED', source: 'not_found', resolvedSlug: null, decisionSource: 'FREE_INFO' };
   }
 
   if (isSovereignIdentity({ slug })) {
-    return { tier: 'SOVEREIGN_FOUNDER', source: 'catalog', resolvedSlug: slug, clientClaimEscalation: false };
+    return {
+      ...base,
+      tier: 'SOVEREIGN_FOUNDER',
+      source: 'catalog',
+      resolvedSlug: slug,
+      decisionSource: override === null ? 'SOVEREIGN_OPERATIVE' : 'MANUAL_OVERRIDE',
+    };
   }
 
   const fromDb: MembershipTier | null = await readTierFromDatabase(slug);
   if (fromDb !== null) {
-    return { tier: fromDb, source: 'database', resolvedSlug: slug, clientClaimEscalation: false };
+    return {
+      ...base,
+      tier: fromDb,
+      source: 'database',
+      resolvedSlug: slug,
+      decisionSource: announceDecision(override, fromDb),
+    };
   }
 
   const ficha: ProviderFicha | null = loadCatalogFicha(slug);
   if (ficha === null) {
-    return { tier: 'DIRECTORY_UNCLAIMED', source: 'not_found', resolvedSlug: slug, clientClaimEscalation: false };
+    return {
+      ...base,
+      tier: 'DIRECTORY_UNCLAIMED',
+      source: 'not_found',
+      resolvedSlug: slug,
+      decisionSource: override === null ? 'FREE_INFO' : 'MANUAL_OVERRIDE',
+    };
   }
 
   if (isSovereignIdentity({ slug: ficha.slug, name: ficha.name })) {
-    return { tier: 'SOVEREIGN_FOUNDER', source: 'catalog', resolvedSlug: ficha.slug, clientClaimEscalation: false };
+    return {
+      ...base,
+      tier: 'SOVEREIGN_FOUNDER',
+      source: 'catalog',
+      resolvedSlug: ficha.slug,
+      decisionSource: override === null ? 'SOVEREIGN_OPERATIVE' : 'MANUAL_OVERRIDE',
+    };
   }
 
   const providerTier: string = getProviderTier({ id: ficha.key, slug: ficha.slug, name: ficha.name });
+  const tier: MembershipTier = tierFromProviderTier(providerTier);
   return {
-    tier: tierFromProviderTier(providerTier),
+    ...base,
+    tier,
     source: 'catalog',
     resolvedSlug: ficha.slug,
-    clientClaimEscalation: false,
+    decisionSource: announceDecision(override, tier),
   };
+}
+
+/** Qué regla manda: el interruptor manual si existe; si no, el nivel real. */
+function announceDecision(
+  override: ManualCapabilityOverride,
+  tier: MembershipTier,
+): AssistantModeDecisionSource {
+  if (override !== null) return 'MANUAL_OVERRIDE';
+  return tier === 'DIRECTORY_UNCLAIMED' ? 'FREE_INFO' : 'PAID_PLAN_OPERATIVE';
 }
 
 /**
  * ¿El cuerpo del cliente intenta forzar un modo superior al que respalda la
  * fuente real? Se usa para devolver un error público y para la telemetría.
+ *
+ * El interruptor manual del Director NO se puede forjar desde el cuerpo: nunca
+ * se lee de `clientBody`, sólo del fichero que escribe el panel protegido.
  */
 export function detectsTierEscalation(rawBody: unknown, resolved: MembershipTier): boolean {
   const claimed: MembershipTier | null = readClientClaimedTier(rawBody);
@@ -218,7 +276,17 @@ export function detectsTierEscalation(rawBody: unknown, resolved: MembershipTier
 
 /**
  * Contrato de capacidades listo para el Route Handler / webhook.
- * `clientBody` se inspecciona SÓLO para detectar escalada, nunca para conceder.
+ *
+ * ORDEN ESTRICTO (directiva del CEO, 2026-12-11), resuelto ÍNTEGRAMENTE en
+ * servidor:
+ *   1. Interruptor manual del Director (fichero del panel protegido).
+ *   2. Paciente Cero (`edwin-agudelo` / `e78903`).
+ *   3. Plan de pago activo (`CLAIMED_PRO` / `SOVEREIGN_FOUNDER`).
+ *   4. Modo informativo (`CHATBOT_INFO`).
+ *
+ * `clientBody` se inspecciona SÓLO para detectar la escalada, nunca para
+ * conceder: un `membershipTier` inyectado en la consola del navegador no abre
+ * la agenda ni el enlace de depósito.
  */
 export async function resolveAssistantCapabilitiesForRequest(input: {
   readonly providerSlug?: unknown;
@@ -226,9 +294,13 @@ export async function resolveAssistantCapabilitiesForRequest(input: {
 }): Promise<{ readonly contract: AssistantCapabilityContract; readonly resolution: ResolvedAssistantTier }> {
   const resolution: ResolvedAssistantTier = await resolveServerMembershipTier(input.providerSlug);
   const escalated: boolean = detectsTierEscalation(input.clientBody, resolution.tier);
-  const contract: AssistantCapabilityContract = resolveAssistantCapabilityMode(resolution.tier);
+  const policy = resolveAssistantPolicy({
+    serverResolvedTier: resolution.tier,
+    manualOverride: resolution.manualOverride,
+    sovereignIdentity: resolution.tier === 'SOVEREIGN_FOUNDER',
+  });
   return {
-    contract,
-    resolution: { ...resolution, clientClaimEscalation: escalated },
+    contract: policy.contract,
+    resolution: { ...resolution, clientClaimEscalation: escalated, decisionSource: policy.decisionSource },
   };
 }

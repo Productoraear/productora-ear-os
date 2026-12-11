@@ -1435,6 +1435,24 @@ export async function POST(req: NextRequest) {
       return isOtzTenant ? cleaned.replace(/\*\*/g, '') : cleaned;
     };
 
+    // ── MODO INFORMATIVO: BLOQUEO DE AGENDA EN VIVO Y CIERRE COMERCIAL ───────
+    // El modo lo decide el SERVIDOR (interruptor del Director → Paciente Cero →
+    // plan de pago → informativo). En modo informativo el turno sigue
+    // respondiendo con hechos verificados, pero no se consulta la agenda ni se
+    // emite un enlace de bloqueo/pago: eso es herramienta de pago.
+    const operativeMode: boolean = capability.canCrossCheckLiveCalendar && capability.canLinkDeposit;
+    const downgradeToQuoteFunnel = (action?: ConciergeResolution['action']): ConciergeResolution['action'] => {
+      if (!action) return action;
+      if (action.type === 'add_to_cart' || action.type === 'date_picker') {
+        return {
+          type: 'dossier',
+          label: 'Solicitar presupuesto cerrado',
+          url: capability.cta.quoteHref,
+        };
+      }
+      return action;
+    };
+
     // 0. PIPELINE NEURAL-FIRST + FALLBACK SEMÁNTICO CONFINADO DE TENANT (/otzarreta):
     // Evalúa ANTES del Panic Button por umbral de 5.000 € para que consultas de boda
     // de 120/250 pax con lluvia, picaresca fiscal, comparativa Asador/Soberano,
@@ -1456,12 +1474,15 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({
             success: true,
             reply: sanitizeReplyText(fw.sanitizedText),
-            action: sanitizeActionForContactGate(otzAction),
+            action: sanitizeActionForContactGate(operativeMode ? otzAction : downgradeToQuoteFunnel(otzAction)),
             shouldEscalate:
-              isDirectContactBypassProbe ||
-              /reserv|bloque|fianza|precio|en b|sin iva|tel[eé]fono|m[oó]vil/i.test(message),
+              operativeMode &&
+              (isDirectContactBypassProbe ||
+                /reserv|bloque|fianza|precio|en b|sin iva|tel[eé]fono|m[oó]vil/i.test(message)),
             inferenceEngine: neuralOtz.engine satisfies InferenceEngine,
             ...(suggestedChips ? { suggestedChips } : {}),
+            capabilityMode: capability.mode,
+            cta: { label: capability.cta.label, quoteHref: capability.cta.quoteHref, whatsappHref: capability.cta.whatsappHref },
             timestamp: new Date().toISOString(),
           });
         }
@@ -1473,10 +1494,14 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({
           success: true,
           reply: sanitizeReplyText(fw.sanitizedText),
-          action: sanitizeActionForContactGate(strictOtz.action),
-          shouldEscalate: strictOtz.shouldEscalate,
+          action: sanitizeActionForContactGate(
+            operativeMode ? strictOtz.action : downgradeToQuoteFunnel(strictOtz.action),
+          ),
+          shouldEscalate: operativeMode && strictOtz.shouldEscalate,
           inferenceEngine: 'semantic-fallback' satisfies InferenceEngine,
           ...(suggestedChips ? { suggestedChips } : {}),
+          capabilityMode: capability.mode,
+          cta: { label: capability.cta.label, quoteHref: capability.cta.quoteHref, whatsappHref: capability.cta.whatsappHref },
           timestamp: new Date().toISOString(),
         });
       }
@@ -1506,6 +1531,8 @@ export async function POST(req: NextRequest) {
           url: `tel:+${CLEAN_PHONE}`,
         },
         ...(suggestedChips ? { suggestedChips } : {}),
+        capabilityMode: capability.mode,
+        cta: { label: capability.cta.label, quoteHref: capability.cta.quoteHref, whatsappHref: capability.cta.whatsappHref },
         timestamp: new Date().toISOString(),
       });
     }
@@ -1540,8 +1567,10 @@ export async function POST(req: NextRequest) {
             firewallScope,
           ).sanitizedText,
         ),
-        action: sanitizeActionForContactGate(action),
-        shouldEscalate: message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio'),
+        action: sanitizeActionForContactGate(operativeMode ? action : downgradeToQuoteFunnel(action)),
+        shouldEscalate:
+          operativeMode &&
+          (message.toLowerCase().includes('reserva') || message.toLowerCase().includes('precio')),
         inferenceEngine: neuralResult.engine satisfies InferenceEngine,
         ...(suggestedChips ? { suggestedChips } : {}),
         capabilityMode: capability.mode,
@@ -1563,8 +1592,10 @@ export async function POST(req: NextRequest) {
           firewallScope,
         ).sanitizedText,
       ),
-      action: sanitizeActionForContactGate(resolution.action),
-      shouldEscalate: resolution.shouldEscalate,
+      action: sanitizeActionForContactGate(
+        operativeMode ? resolution.action : downgradeToQuoteFunnel(resolution.action),
+      ),
+      shouldEscalate: operativeMode && resolution.shouldEscalate,
       inferenceEngine: 'semantic-fallback' satisfies InferenceEngine,
       ...(suggestedChips ? { suggestedChips } : {}),
       capabilityMode: capability.mode,

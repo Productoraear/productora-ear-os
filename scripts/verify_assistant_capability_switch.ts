@@ -50,12 +50,17 @@ import {
   isCapabilityAllowed,
   readClientClaimedTier,
   resolveAssistantCapabilityMode,
+  resolveAssistantPolicy,
   type AssistantCapabilityContract,
 } from '../src/lib/assistant/capability-policy';
 import {
   detectsTierEscalation,
   resolveServerMembershipTier,
 } from '../src/lib/assistant/capability-policy-server';
+import {
+  readCapabilityOverride,
+  writeCapabilityOverride,
+} from '../src/lib/assistant/capability-override-store';
 import { checkDateAvailability } from '../src/lib/availability/atomicDateLockEngine';
 import {
   loadDefaultFichas,
@@ -437,6 +442,160 @@ async function main(): Promise<number> {
     );
 
     if (previous !== undefined) process.env.DEEPSEEK_API_KEY = previous;
+  }
+
+  /* ── PRECEDENCIA ESTRICTA DEL CEO (2026-12-11) ────────────────────────────
+     Orden obligatorio: interruptor manual -> Paciente Cero -> plan de pago ->
+     modo informativo. Se prueba cada eslabón por separado para que un cambio
+     futuro no pueda alterar el orden sin romper el arnés. */
+
+  /* C24 · Paciente Cero => agente operativo (por identidad, sin tabla) */
+  {
+    const bySlug = resolveAssistantPolicy({ serverResolvedTier: 'SOVEREIGN_FOUNDER', sovereignIdentity: true });
+    const byKey = resolveAssistantPolicy({ serverResolvedTier: 'DIRECTORY_UNCLAIMED', sovereignIdentity: true });
+    const resolvedSlug = await resolveServerMembershipTier('edwin-agudelo');
+    const resolvedKey = await resolveServerMembershipTier('e78903');
+    check(
+      'C24_PACIENTE_CERO_OPERATIVO',
+      bySlug.contract.mode === 'AGENT_OPERATIVE' &&
+        byKey.contract.mode === 'AGENT_OPERATIVE' &&
+        bySlug.decisionSource === 'SOVEREIGN_OPERATIVE' &&
+        resolvedSlug.tier === 'SOVEREIGN_FOUNDER' &&
+        resolvedKey.tier === 'SOVEREIGN_FOUNDER',
+      `slug=${resolvedSlug.tier} clave=${resolvedKey.tier} modo=${byKey.contract.mode}`,
+    );
+  }
+
+  /* C25 · ficha gratuita => informativo, y NUNCA inventa precio si falta */
+  {
+    const contract = resolveAssistantPolicy({ serverResolvedTier: 'DIRECTORY_UNCLAIMED' });
+    const noPriceEntry = entries.find((entry) => entry.priceEur === null);
+    // La ficha real de ESTE slug no declara tarifa. Los importes de OTRAS fichas
+    // que aparecen en el listado son precios publicados (no invención); lo que
+    // se prohíbe es publicar un total cerrado para la ficha sin tarifa.
+    const planConSinPrecio =
+      noPriceEntry === undefined
+        ? null
+        : planConciergeReply(event('Necesito presupuesto para mi evento', noPriceEntry.slug), {
+            entries,
+            now: FIXED_NOW,
+            membershipTier: 'DIRECTORY_UNCLAIMED',
+          });
+    const inventaTotal = /Presupuesto simulado\s*:/i.test(planConSinPrecio?.replyText ?? '') ||
+      /Congelar fecha\s*:/i.test(planConSinPrecio?.replyText ?? '');
+    check(
+      'C25_FICHA_GRATUITA_INFORMATIVA',
+      contract.contract.mode === 'CHATBOT_INFO' &&
+        contract.decisionSource === 'FREE_INFO' &&
+        contract.contract.canIssueClosedQuote === false &&
+        planConSinPrecio !== null &&
+        planConSinPrecio.splitReport === null &&
+        planConSinPrecio.priceLockHref === null &&
+        !inventaTotal,
+      `modo=${contract.contract.mode} ficha_sin_precio=${noPriceEntry?.slug ?? 'ninguna'} total_inventado=${String(inventaTotal)}`,
+    );
+  }
+
+  /* C26 · rol de pago => operativo */
+  {
+    const claimed = resolveAssistantPolicy({ serverResolvedTier: 'CLAIMED_PRO' });
+    const sovereign = resolveAssistantPolicy({ serverResolvedTier: 'SOVEREIGN_FOUNDER' });
+    check(
+      'C26_ROL_DE_PAGO_OPERATIVO',
+      claimed.contract.mode === 'AGENT_OPERATIVE' &&
+        claimed.decisionSource === 'PAID_PLAN_OPERATIVE' &&
+        sovereign.contract.mode === 'AGENT_OPERATIVE' &&
+        claimed.contract.canCrossCheckLiveCalendar &&
+        claimed.contract.canLinkDeposit,
+      `reclamada=${claimed.contract.mode}(${claimed.decisionSource}) soberana=${sovereign.contract.mode}`,
+    );
+  }
+
+  /* C27 · interruptor manual del Director => cambia el estado en ambos sentidos */
+  {
+    const TEST_SLUG = 'discomovil-prosonik-valencia';
+    const on = resolveAssistantPolicy({ serverResolvedTier: 'DIRECTORY_UNCLAIMED', manualOverride: true });
+    const off = resolveAssistantPolicy({ serverResolvedTier: 'CLAIMED_PRO', manualOverride: false });
+    const previous = readCapabilityOverride(TEST_SLUG);
+    const wrote = writeCapabilityOverride({ key: TEST_SLUG, agentEnabled: true, actor: 'arnes@ear-os' });
+    const appliedOn = await resolveServerMembershipTier(TEST_SLUG);
+    const restored = writeCapabilityOverride({ key: TEST_SLUG, agentEnabled: previous, actor: 'arnes@ear-os' });
+    const afterRestore = await resolveServerMembershipTier(TEST_SLUG);
+    check(
+      'C27_INTERRUPTOR_MANUAL',
+      on.contract.mode === 'AGENT_OPERATIVE' &&
+        on.decisionSource === 'MANUAL_OVERRIDE' &&
+        off.contract.mode === 'CHATBOT_INFO' &&
+        off.decisionSource === 'MANUAL_OVERRIDE' &&
+        wrote.ok &&
+        appliedOn.manualOverride === true &&
+        restored.ok &&
+        afterRestore.manualOverride === previous,
+      `forzado_on=${on.contract.mode} forzado_off=${off.contract.mode} disco=${String(appliedOn.manualOverride)} restaurado=${String(afterRestore.manualOverride)}`,
+    );
+  }
+
+  /* C28 · el interruptor manual no se puede forjar desde el cuerpo del cliente */
+  {
+    const forged = { message: 'hola', manualOverride: true, agentEnabled: true, providerSlug: UNCLAIMED_SLUG };
+    const policy = resolveAssistantPolicy({
+      serverResolvedTier: 'DIRECTORY_UNCLAIMED',
+      manualOverride: undefined,
+    });
+    const serverResolved = await resolveServerMembershipTier(UNCLAIMED_SLUG);
+    check(
+      'C28_MANIPULACION_IGNORADA',
+      policy.contract.mode === 'CHATBOT_INFO' &&
+        policy.decisionSource === 'FREE_INFO' &&
+        serverResolved.manualOverride === null &&
+        readClientClaimedTier(forged) === null,
+      `modo=${policy.contract.mode} override_servidor=${String(serverResolved.manualOverride)}`,
+    );
+  }
+
+  /* C29 · orden de precedencia: el manual gana al Paciente Cero y al plan */
+  {
+    const manualBeatsSovereign = resolveAssistantPolicy({
+      serverResolvedTier: 'SOVEREIGN_FOUNDER',
+      manualOverride: false,
+      sovereignIdentity: true,
+    });
+    const manualBeatsPaid = resolveAssistantPolicy({
+      serverResolvedTier: 'CLAIMED_PRO',
+      manualOverride: false,
+    });
+    check(
+      'C29_ORDEN_PRECEDENCIA',
+      manualBeatsSovereign.contract.mode === 'CHATBOT_INFO' &&
+        manualBeatsSovereign.decisionSource === 'MANUAL_OVERRIDE' &&
+        manualBeatsPaid.contract.mode === 'CHATBOT_INFO' &&
+        manualBeatsPaid.decisionSource === 'MANUAL_OVERRIDE',
+      `soberano_forzado=${manualBeatsSovereign.contract.mode} pago_forzado=${manualBeatsPaid.contract.mode}`,
+    );
+  }
+
+  /* C30 · punto de enlace protegido y conexión de las tres superficies únicas */
+  {
+    const routeSource: string = readFileSync('src/app/api/admin/agents/capability-override/route.ts', 'utf8');
+    const pickerSource: string = readFileSync(
+      'src/app/(admin)/admin/proveedores/AssistantModeSelector.tsx',
+      'utf8',
+    );
+    const endpoints: readonly string[] = [
+      'src/app/api/agents/chat/route.ts',
+      'src/app/api/concierge/chat/route.ts',
+      'src/app/api/webhooks/whatsapp-concierge/route.ts',
+    ];
+    const wired: readonly boolean[] = endpoints.map((file: string) =>
+      readFileSync(file, 'utf8').includes('resolveAssistantCapabilitiesForRequest'),
+    );
+    check(
+      'C30_ENLACE_ADMIN_PROTEGIDO',
+      routeSource.includes('requireAdmin') &&
+        pickerSource.includes('/api/admin/agents/capability-override') &&
+        wired.every((ok: boolean) => ok),
+      `guardian=${String(routeSource.includes('requireAdmin'))} rutas_conectadas=${String(wired.filter((ok: boolean) => ok).length)}/${String(endpoints.length)}`,
+    );
   }
 
   const failed: readonly CaseResult[] = cases.filter((item: CaseResult) => !item.ok);

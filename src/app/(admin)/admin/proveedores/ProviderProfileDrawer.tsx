@@ -34,6 +34,7 @@ import type {
   ProviderProfileSnapshot,
   SaveProfileResult,
 } from '@/lib/providers/provider-profile-store';
+import { AssistantModeSelector } from './AssistantModeSelector';
 
 const PAYMENT_KIND_LABELS: readonly { value: string; label: string }[] = [
   { value: 'bizum', label: 'Bizum' },
@@ -633,6 +634,11 @@ export function ProviderProfileDrawer({
         ) : (
           <div className="flex-1 overflow-y-auto px-6 py-5">{renderPayments()}</div>
         )}
+        {/* Interruptor manual del Director: activa el agente en pruebas o
+            devuelve la ficha a la politica automatica por plan. */}
+        <div className="px-6 py-4 border-t border-white/10 bg-black/40">
+          <AssistantModeSelector slug={providerSlug} label={providerName} />
+        </div>
       </div>
     </div>
   );

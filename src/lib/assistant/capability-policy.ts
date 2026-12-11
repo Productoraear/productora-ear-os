@@ -236,6 +236,27 @@ export function buildAgentOperativeCta(): AssistantCta {
 /* 5 · Resolución de la política                                              */
 /* ──────────────────────────────────────────────────────────────────────────── */
 
+/**
+ * Interruptor manual del Director (CEO) para muestras puntuales.
+ *
+ * `null` significa «sin anulación»: manda la política automática (Paciente Cero
+ * / plan de pago). Un booleano FUERZA el modo para esa ficha concreta, tanto
+ * para encender el agente en una muestra gratuita como para apagarlo en una
+ * ficha de pago.
+ *
+ * FAIL-CLOSED: el valor se normaliza aquí, en el módulo puro. Cualquier cosa que
+ * no sea `true`/`false` real (cadenas, números, objetos, `undefined`) degrada a
+ * `null`; y la lectura desde disco/red la hace sólo el servidor.
+ */
+export type ManualCapabilityOverride = boolean | null;
+
+/** Origen de la decisión final (telemetría interna, nunca se pinta al cliente). */
+export type AssistantModeDecisionSource =
+  | 'MANUAL_OVERRIDE'
+  | 'SOVEREIGN_OPERATIVE'
+  | 'PAID_PLAN_OPERATIVE'
+  | 'FREE_INFO';
+
 export interface ResolveCapabilityInput {
   /**
    * Nivel resuelto EN SERVIDOR (catálogo/whitelist/PostgreSQL). Lo que envíe el
@@ -243,6 +264,82 @@ export interface ResolveCapabilityInput {
    * reclamar y el modo agente queda cerrado.
    */
   readonly serverResolvedTier?: MembershipTier | string | null;
+  /** Interruptor manual del Director ya leído en servidor (`null` = sin anular). */
+  readonly manualOverride?: ManualCapabilityOverride | unknown;
+  /** ¿La identidad es el Paciente Cero canónico (`edwin-agudelo` / `e78903`)? */
+  readonly sovereignIdentity?: boolean;
+}
+
+/** Normaliza el interruptor manual: sólo `true`/`false` cuentan. */
+export function coerceManualOverride(raw: unknown): ManualCapabilityOverride {
+  if (raw === true) return true;
+  if (raw === false) return false;
+  return null;
+}
+
+/**
+ * ORDEN ESTRICTO DE PRECEDENCIA (directiva del CEO, 2026-12-11):
+ *   1. Interruptor manual del Director (CEO) → fuerza el modo.
+ *   2. Paciente Cero (`edwin-agudelo` / `e78903`) → AGENT_OPERATIVE.
+ *   3. Plan de pago activo (`CLAIMED_PRO` / `SOVEREIGN_FOUNDER`) → AGENT_OPERATIVE.
+ *   4. Resto (ficha gratuita, sin reclamar, nivel desconocido) → CHATBOT_INFO.
+ *
+ * `resolveAssistantCapabilityMode()` sigue aceptando un nivel suelto (firma
+ * histórica) y aplica la tabla por nivel; `resolveAssistantPolicy()` expone la
+ * precedencia completa para las rutas que ya resuelven identidad y anulación.
+ */
+export function resolveAssistantPolicy(input: ResolveCapabilityInput): {
+  readonly contract: AssistantCapabilityContract;
+  readonly decisionSource: AssistantModeDecisionSource;
+} {
+  const tier: MembershipTier = coerceMembershipTier(input.serverResolvedTier);
+  const manual: ManualCapabilityOverride = coerceManualOverride(input.manualOverride);
+  const sovereign: boolean = input.sovereignIdentity === true || tier === 'SOVEREIGN_FOUNDER';
+
+  if (manual !== null) {
+    return {
+      contract: buildContract(
+        manual ? 'AGENT_OPERATIVE' : 'CHATBOT_INFO',
+        tier,
+        manual ? 'interruptor manual del Director: activado' : 'interruptor manual del Director: desactivado',
+      ),
+      decisionSource: 'MANUAL_OVERRIDE',
+    };
+  }
+  if (sovereign) {
+    return { contract: buildContract('AGENT_OPERATIVE', tier, 'soberano'), decisionSource: 'SOVEREIGN_OPERATIVE' };
+  }
+  if (tier === 'CLAIMED_PRO') {
+    return { contract: buildContract('AGENT_OPERATIVE', tier, 'plan de pago'), decisionSource: 'PAID_PLAN_OPERATIVE' };
+  }
+  return { contract: buildContract('CHATBOT_INFO', tier, 'ficha gratuita'), decisionSource: 'FREE_INFO' };
+}
+
+/** Construye el contrato para un modo ya decidido (una sola tabla de verdad). */
+function buildContract(
+  mode: AssistantCapabilityMode,
+  tier: MembershipTier,
+  reasonSuffix: string,
+): AssistantCapabilityContract {
+  const operative: boolean = mode === 'AGENT_OPERATIVE';
+  const row: TierCapabilityRow = TIER_CAPABILITY_TABLE[operative ? 'CLAIMED_PRO' : 'DIRECTORY_UNCLAIMED'];
+  return {
+    mode,
+    tier,
+    canChatAboutFicha: true,
+    canRememberSession: operative,
+    canCrossCheckLiveCalendar: operative,
+    canBlockDate: operative,
+    canIssueClosedQuote: operative,
+    canLinkDeposit: operative,
+    canTriggerProactiveAutomation: operative,
+    canEscalateToHumanTeam: operative,
+    capabilities: operative ? OPERATIVE_FULL : row.capabilities,
+    reason: operative
+      ? `modo agente operativo (${reasonSuffix})`
+      : `modo asistente informativo (${reasonSuffix}): solo datos verificados`,
+    cta: operative ? buildAgentOperativeCta() : buildChatbotInfoCta(),
+  };
 }
 
 /**
@@ -256,23 +353,7 @@ export function resolveAssistantCapabilityMode(
 ): AssistantCapabilityContract {
   const tier: MembershipTier = coerceMembershipTier(membershipTier);
   const row: TierCapabilityRow = TIER_CAPABILITY_TABLE[tier];
-  const operative: boolean = row.mode === 'AGENT_OPERATIVE';
-
-  return {
-    mode: row.mode,
-    tier,
-    canChatAboutFicha: true,
-    canRememberSession: row.canRememberSession,
-    canCrossCheckLiveCalendar: operative,
-    canBlockDate: operative,
-    canIssueClosedQuote: operative,
-    canLinkDeposit: operative,
-    canTriggerProactiveAutomation: operative,
-    canEscalateToHumanTeam: operative,
-    capabilities: row.capabilities,
-    reason: row.reason,
-    cta: operative ? buildAgentOperativeCta() : buildChatbotInfoCta(),
-  };
+  return buildContract(row.mode, tier, row.mode === 'AGENT_OPERATIVE' ? tier : 'ficha sin reclamar');
 }
 
 /** Atajo legible: ¿este modo puede tocar herramientas operativas? */

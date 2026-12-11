@@ -758,8 +758,8 @@ export async function POST(req: Request): Promise<NextResponse> {
     const requestedProviderSlug: string =
       typeof body.providerSlug === 'string' && body.providerSlug.trim().length > 0
         ? body.providerSlug.trim()
-        : pageContext.kind === 'provider'
-          ? String(pageContext.id ?? '')
+        : pageContext.kind !== 'none' && pageContext.id !== null
+          ? String(pageContext.id)
           : '';
     const resolvedCapabilities: {
       readonly contract: AssistantCapabilityContract;

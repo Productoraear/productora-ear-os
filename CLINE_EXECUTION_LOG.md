@@ -1,3 +1,66 @@
+## T4 · Interruptor único del asistente + anulación manual del Director (CEO)
+
+**Fecha:** 2026-12-11 · **Rama:** `main` · **Rol:** Cline (Obrero) · **Decisión CEO:** un solo asistente con dos modos y precedencia estricta
+
+### 1. Qué se escribió (ruta:línea)
+
+- `src/lib/assistant/capability-policy.ts` — añade `resolveAssistantPolicy()` con el ORDEN
+  ESTRICTO (manual → Paciente Cero → plan de pago → informativo), `coerceManualOverride()`
+  y `buildContract()`. `resolveAssistantCapabilityMode()` conserva su firma.
+- `src/lib/assistant/capability-override-store.ts` (nuevo) — persistencia del interruptor
+  manual en `src/data/assistant_capability_overrides.json` (patrón `providers/visibility.ts`,
+  sin tocar `prisma/schema.prisma`). FAIL-CLOSED ante fichero ausente/corrupto.
+- `src/lib/assistant/capability-policy-server.ts` — `ResolvedAssistantTier` expone
+  `manualOverride` y `decisionSource`; el contrato se resuelve con la precedencia completa.
+  **`e78903` entra en `SOVEREIGN_SLUGS`** (el Paciente Cero se nombraba por slug y por clave).
+- `src/app/api/admin/agents/capability-override/route.ts` (nuevo) — GET/POST protegidos con
+  `requireAdmin`, cuerpo Zod estricto, cabeceras sin caché.
+- `src/app/(admin)/admin/proveedores/AssistantModeSelector.tsx` (nuevo) — interruptor por rol.
+- `src/app/(admin)/admin/proveedores/AssistantGeneralRolePicker.tsx` (nuevo) — selector de
+  cualquier rol para muestras puntuales.
+- `src/app/(admin)/admin/proveedores/ProviderProfileDrawer.tsx` — interruptor incrustado en la
+  ficha de cada rol.
+- `src/app/(admin)/admin/proveedores/page.tsx` — bloque «Modo del asistente · Control manual
+  del Director» en el panel general.
+- `src/app/api/concierge/chat/route.ts` — en modo informativo `date_picker`/`add_to_cart` se
+  degradan a `/presupuesto`, `shouldEscalate=false`; `capabilityMode`/`cta` viajan en todas
+  las ramas de respuesta.
+- `src/app/api/agents/chat/route.ts` — el slug de la ficha ya no depende del cliente: se toma
+  del contexto de página resuelto en servidor para cualquier tipo de entidad.
+- `scripts/verify_assistant_capability_switch.ts` — C24..C30 nuevas (23 → 30 aserciones).
+
+### Premortem (G-8)
+
+1. **¿Objetivo exacto o primo cosmético?** Exacto: un solo modo por turno, resuelto en servidor.
+   No hay asistente paralelo; las tres superficies autorizadas leen el MISMO interruptor.
+2. **¿Asunciones frágiles?** (a) El fichero JSON vive en el sistema de ficheros del contenedor:
+   si Coolify no persiste `src/data/`, la anulación se pierde al redesplegar. (b) `e78903` como
+   clave soberana depende del contrato del catálogo, no de una columna en base de datos.
+3. **¿Alternativa descartada?** Una columna nueva en `prisma/schema.prisma`: rechazada por
+   orden expresa del CEO en esta directiva.
+4. **¿Qué se rompe bajo carga?** Una lectura de fichero por turno. `readCapabilityOverrideFile()`
+   ya se invoca en cada resolución, igual que la whitelist de pagos; el fichero es pequeño y la
+   ruta es `force-dynamic`.
+5. **¿Qué consecuencia acepto?** Que el modo «informativo» NO elimina la memoria de sesión ni el
+   envío a n8n en `/api/agents/chat` (esas rutas ya estaban cerradas en el webhook y en el plan
+   WhatsApp), y que el interruptor manual exige sesión de administrador para funcionar.
+
+### Compuertas (medidas en esta sesión)
+
+```
+npm run typecheck                       -> PASS (Exit 0)
+npm run audit:ssot                      -> PASS (hash cce29f65… intacto)
+npm run verify:pricing                  -> PASS 33/33 (Exit 0)
+npm run lint                            -> PASS (0 errors · 3592 warnings preexistentes)
+verify:assistant-capability-switch      -> PASS 30/30 (Exit 0)
+npm run verify:whatsapp-concierge       -> PASS 31/31 (Exit 0)
+npm run audit:admin-guard-ast           -> PASS (0 violaciones)
+npm run verify:concierge-tools          -> PASS 18/18 (Exit 0)
+npm run verify:agent-standard           -> PASS (Exit 0)
+npm run audit:http                      -> PASS (0 huérfanos)
+```
+
+
 ﻿## T3 Â· P0-5/P0-6 endurecimiento de compuertas + blindaje del escaparate Mariachi / Edwin Agudelo
 
 **Fecha:** 2026-12-11 Â· **Rama:** `main` Â· **Commit:** `5a157863` Â· **Rol:** Cline (Obrero) Â· **DecisiÃ³n CEO:** `SUPLEMENTO_HOTEL_EUR` = **80 â‚¬** (SSOT intacto), sÃ³lo copy y literales divergentes

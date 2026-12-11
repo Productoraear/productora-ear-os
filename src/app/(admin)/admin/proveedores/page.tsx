@@ -54,6 +54,7 @@ import {
 import { ProviderProfileFieldSchema } from '@/lib/providers/trojan-horse-schema';
 import { resolveEarAsin } from '@/lib/catalog/asin-standard';
 import { applyCallCenterEnrichment } from '@/lib/services/marketplace/asin-catalog-service';
+import { AssistantGeneralRolePicker } from './AssistantGeneralRolePicker';
 
 /* ========================================================================== */
 /* CONTRATO DE DATOS ZOD ESTRICTO (NIVEL 5)                                   */
@@ -468,6 +469,22 @@ function ProveedoresSyncContent(): React.ReactElement {
             <span className="text-purple-400">B2G Menor</span> &lt; 14.250 €
           </div>
         </div>
+      </div>
+
+      {/* Interruptor general del asistente · control manual del Director (CEO).
+          Permite encender el agente operativo en cualquier rol durante una
+          muestra puntual, o devolverlo a la politica automatica por plan. */}
+      <div className="space-y-3 bg-[#050508] p-4 rounded-2xl border border-[#1a1a24]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#ecb613]" />
+            Modo del asistente · Control manual del Director
+          </h2>
+          <span className="text-[10px] font-mono text-zinc-500">
+            Paciente Cero y planes de pago nacen en agente operativo · el resto, en asistente informativo
+          </span>
+        </div>
+        <AssistantGeneralRolePicker providers={providers} />
       </div>
 
       {/* Barra de Filtros & Búsqueda */}
