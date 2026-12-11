@@ -11,7 +11,8 @@
  *   que nadie audita.
  *
  * QUÉ SE PROHÍBE (valor numérico del token, no subcadena):
- *   350 · 550 · 100 · 1000 · 14250 · 15000 · 0.5 · 0.8 · 0.1 · 75 · 12 · 21
+ *   350 · 450 · 550 · 600 · 750 · 850 · 900 · 1300 · 1800 · 2400 · 2500 · 2800
+ *   14250 · 15000 · 100 · 1000 · 0.5 · 0.8 · 0.1 · 75 · 12 · 21
  *
  *   El motor tokeniza el número y compara su VALOR: `142.5`, `1425000`,
  *   `0.15`, `4350` o la fecha `2026-11-21` no producen falsos positivos, pero
@@ -38,10 +39,32 @@ import path from 'node:path';
  * Estos números, fuera del SSOT, sólo pueden significar una cosa: la tarifa,
  * el techo B2G, el reparto o el límite acústico. No existe uso cosmético de
  * `14250` ni de `550`.
+ *
+ * ESCALERA BASE (endurecimiento P0-5): los escalones comerciales de la
+ * Centralita, del catálogo polimórfico de Edwin Agudelo y de los packs de
+ * mariachi viven en `pricing-catalog.ts` / `mariachi-formats.ts`. Escritos a
+ * mano en una landing son una promesa que nadie audita: el día que el CEO
+ * mueva el escalón, el copy sigue publicando el importe viejo (INV-10).
+ *   450 → Trío Serenata / Cuarteto de cuerdas
+ *   600 → Cuarteto Ranchero         750 → Quinteto Imperial
+ *   850 → Mariachi de 6             900 → Ensamble de Gala
+ *   1300 → Monumental S-Class       1800 → Sinfónico Royal
+ *   2400 → Octeto Magistral         2500 → escalón B2G alto
+ *   2800 → Show Ecuestre (suelo)
  */
 const FORBIDDEN_VALUES: readonly number[] = Object.freeze([
     350, // TARIFA_BASE_SOLISTA_EUR
+    450, // Escalón Trío Serenata / Cuarteto de cuerdas
     550, // TARIFA_ESTANDAR_SOLISTA_EUR
+    600, // Escalón Cuarteto Ranchero
+    750, // Escalón Quinteto Imperial
+    850, // Escalón Mariachi de 6
+    900, // Escalón Ensamble de Gala
+    1300, // Escalón Monumental S-Class
+    1800, // Escalón Sinfónico Royal
+    2400, // Escalón Octeto Magistral
+    2500, // Escalón B2G alto
+    2800, // Suelo del Show Ecuestre (EDWIN_AGUDELO_POLYMORPHIC_FORMATS)
     14250, // AJUSTE_PREVENTIVO_B2G_EUR
     15000, // LIMITE_B2G_LCSP_EUR
     0.8, // SPLIT_SOBERANO.artista
@@ -111,6 +134,18 @@ const EXEMPT_CATALOGUE_PATHS: readonly string[] = Object.freeze([
     'src/types/transductive-schemas.ts',
     // Set de calibración y datos de artistas para simuladores internos.
     'src/data/artists/productora-ear-e78903-full.ts',
+    // ════════════════════════════════════════════════════════════════════════
+    // CATÁLOGOS ESCALÓN (endurecimiento P0-5). No son copias del SSOT: son el
+    // ORIGEN legítimo del que `stripe-products.ts`, las landings y los packs
+    // deben derivar sus importes. Un escalón de catálogo (`600`, `750`, `900`,
+    // `1300`) NO está canonizado en `ear-os-ssot.ts` porque el SSOT sellado
+    // sólo sella el suelo solista (350), el techo B2G y el split. Por tanto el
+    // número debe vivir AQUÍ una sola vez y en ningún otro sitio: eso es
+    // exactamente lo que vigila esta exención.
+    'src/lib/constants/pricing-catalog.ts',
+    'src/lib/mariachi/mariachi-formats.ts',
+    'src/lib/pricing/mariachi-packs.ts',
+    'src/config/stripe-products.ts',
 ]);
 
 /** Prefijos de ruta exentos (normalizados con `/`). */
@@ -322,40 +357,68 @@ function maskJsxText(code: string): string {
 }
 
 /**
- * Elimina TODOS los literales de string/template antes del escaneo.
+ * ENMASCARA literales de string SIEMPRE, SALVO cuando el string contiene un
+ * importe monetario (endurecimiento P0-5).
  *
- * MOTIVO (falso positivo real detectado en la primera pasada de P-01):
+ * MOTIVO HISTÓRICO (falso positivo real de la primera pasada de P-01):
  *   `className="text-[12px] p-12 grid-cols-12"` contiene `12`; una clase
- *   Tailwind NO es una promesa comercial. Bloquear estilos convertía la
- *   compuerta en ruido y impedía el cierre.
+ *   Tailwind NO es una promesa comercial. Enmascarar todo el string convertía
+ *   la compuerta en ruido.
  *
- * La doctrina sigue cubierta porque todo dinero se escribe como expresión
- * (`setCustomPrice(14250)`, `[350, 15000]`) o como texto de copy que se
- * construye por interpolación desde el SSOT (F-23). Un importe dentro de un
- * string literal de plantilla NO se puede auditar de forma fiable y su
- * reparación correcta es la interpolación, no la excepción.
+ * PROBLEMA QUE CIERRA EL ENDURECIMIENTO:
+ *   Enmascarar TODO el string también escondía el dinero:
+ *   `priceTag: 'Desde 600 €'` o `'0,50 €/km a partir del km 50'` pasaban la
+ *   compuerta con el importe escrito a mano. Eso es una promesa comercial
+ *   publicada, con o sin comillas (INV-10).
+ *
+ * REGLA ACTUAL:
+ *   1. Se conservan las COMILLAS y se eliminan los escapes. Conservar la
+ *      comilla es obligatorio: sin ella, un atributo JSX (`className="..."`)
+ *      se fusionaría con el `>` de la etiqueta y el enmascarado de texto JSX
+ *      dejaría de reconocer el cierre de tag (se tragaba medio fichero).
+ *   2. Si el cuerpo del string NO contiene `€` ni `euros`/`/km` ni ninguna
+ *      palabra monetaria (`desde`, `tarifa`, `precio`, `hotel`…), el contenido
+ *      se sustituye por espacios: es CSS, un id o una etiqueta.
+ *   3. Si el cuerpo SÍ parece dinero, el contenido se conserva y sus números
+ *      se juzgan con la misma regla de contexto que el código: la línea debe
+ *      hablar de dinero (`precio`, `tarifa`, `€`, `hotel`, `km`…).
+ *   4. Las rutas de importación, los `data-*`, los slugs, las clases Tailwind
+ *      (`className`, `text-[12px]`) y los atributos de control (screen-reader,
+ *      `aria-*`, `role`) quedan fuera porque no pasan el filtro del punto 2/3.
  */
+const MONEY_HINT_PATTERN =
+    /[€]|\beuros?\b|\beur\b|\bprecio|\btarifa|\bdesde\b|\bimporte|\bcoste|\bhotel|\bkm\b|\/km|\bdep[oó]sito|\bfianza/i;
+
 function maskStringLiterals(code: string): string {
     let result = '';
     let i = 0;
     let quote: string | null = null;
+    let buffer = '';
+
+    const flush = (): void => {
+        result += MONEY_HINT_PATTERN.test(buffer) ? buffer : ' '.repeat(buffer.length);
+        buffer = '';
+    };
 
     while (i < code.length) {
         const char = code[i];
 
         if (quote !== null) {
             if (char === '\\') {
-                result += '  ';
+                // Escape: se conserva el carácter escapado pero SIN la barra,
+                // para que `\u00b7` no genere tokens falsos ni rompa el string.
+                buffer += ' ';
                 i += 2;
                 continue;
             }
             if (char === quote) {
+                flush();
                 quote = null;
                 result += char;
                 i += 1;
                 continue;
             }
-            result += char === '\n' ? '\n' : ' ';
+            buffer += char === '\n' ? '\n' : char;
             i += 1;
             continue;
         }
@@ -370,6 +433,9 @@ function maskStringLiterals(code: string): string {
         result += char;
         i += 1;
     }
+
+    // String sin cerrar (fichero truncado): se descarta el resto.
+    flush();
 
     return result;
 }
@@ -417,18 +483,32 @@ function isMonetaryStrict(value: number): boolean {
 }
 
 /**
- * ¿Este número ambiguo es doctrina en esta línea concreta?
+ * ¿Este número es doctrina en esta línea concreta?
  *
  * Se evalúa sobre el CÓDIGO enmascarado (sin strings ni comentarios): si la
  * línea contiene un identificador del vocabulario monetario, el número deja de
  * ser cosmético y pasa a ser una promesa sin respaldo en el SSOT.
+ *
+ * `rawLine` es la línea ORIGINAL (con strings). Se usa para descartar los
+ * atributos de presentación (`className`, `aria-*`), que el enmascarado de JSX
+ * vacía antes de llegar aquí: sin ese dato no había forma de distinguir
+ * `active:scale-95` de un importe real.
  */
-function isDoctrinalInContext(maskedCode: string, index: number): boolean {
+function isDoctrinalInContext(maskedCode: string, index: number, rawLine: string): boolean {
     let start = index;
     while (start > 0 && maskedCode[start - 1] !== '\n') start -= 1;
     let end = index;
     while (end < maskedCode.length && maskedCode[end] !== '\n') end += 1;
     const lineText = maskedCode.slice(start, end);
+    const verdict = classifyLine(lineText, rawLine);
+    if (process.env.EAR_NM_DEBUG === '1') {
+        console.log(`[NM_DEBUG] idx=${index} verdict=${verdict} line=${JSON.stringify(lineText.trim().slice(0, 120))}`);
+    }
+    return verdict;
+}
+
+/** Baremo de contexto de una línea ya enmascarada. Extraído para poder trazarlo. */
+function classifyLine(lineText: string, rawLine: string): boolean {
     // Una unidad de tiempo (ms, setInterval, timeout, poll…) descarta el
     // candidato: `15000` milisegundos no es una promesa comercial.
     if (TIME_CONTEXT_PATTERN.test(lineText)) return false;
@@ -436,24 +516,43 @@ function isDoctrinalInContext(maskedCode: string, index: number): boolean {
     if (/\*\s*100\b/.test(lineText)) return false;
     // `/ 100` es conversión céntimos → euros (unidad, no importe).
     if (/\/\s*100\b/.test(lineText)) return false;
+    // `/ N` divisorio de una unidad: `${(available / item.totalStock) * 100}%`
+    // (barra de stock), progreso o media. Un cociente no es un importe.
+    if (/\/\s*[A-Za-z_$][\w.$]*/.test(lineText)) return false;
     // `100%` / `100 %` es una tasa de deducción, no el depósito.
     if (/\b100\s*%/.test(lineText)) return false;
     // Cotas de esquema Zod (`max(100)`) y etiquetas de porcentaje en copy.
     if (/\.(min|max)\(\s*\d+\s*\)/.test(lineText)) return false;
-    // Escala de Tailwind: `py-0.5`, `mt-0.5`, `gap-1.5`, `text-[12px]`, `p-12`.
-    // Una utilidad de espaciado no es un importe.
-    if (/\b(p|m|px|py|pt|pb|pl|pr|mx|my|mt|mb|ml|mr|gap|space-[xy]|inset|top|bottom|left|right|w|h|size|text|leading|tracking|rounded|border|ring|opacity|z|order|col|row)-(?:\[[\d.]+\w*\]|[\d.]+)\b/.test(lineText)) {
+    // ATRIBUTOS DE PRESENTACIÓN. Se leen de la línea ORIGINAL porque el
+    // enmascarado de JSX ya ha vaciado los strings:
+    //   · `className="…"` / `className={`…`}` → CSS (`active:scale-95`,
+    //     `text-[12px]`, `opacity-[0.5]`). Jamás un importe.
+    //   · `role="…"`, `aria-*="…"`, `data-*` → etiquetas de control.
+    //   · `screen-reader` / `sr-only` → accesibilidad, no pricing.
+    if (/\bclassName\s*=/.test(rawLine)) return false;
+    if (/\b(?:aria-[a-z]+|role|data-[a-z-]+|title|alt|placeholder|id|name)\s*=\s*["']/.test(rawLine)) return false;
+    // Escala de Tailwind suelta en la línea enmascarada: `py-0.5`, `p-12`.
+    if (/(?:^|[\s"`'{-])(p|m|px|py|pt|pb|pl|pr|mx|my|mt|mb|ml|mr|gap|space-[xy]|inset|top|bottom|left|right|w|h|size|text|leading|tracking|rounded|border|ring|opacity|z|order|col|row|grid-cols)-(?:\[[\d.]+\w*\]|[\d.]+)\b/.test(lineText)) {
         return false;
     }
-    // Multiplicador de unidad: `* 12` (meses/año), `12 * TARIFA…` (docenas),
-    // `1 * 100` (céntimos de euro). El número es una UNIDAD, no un importe.
-    if (/\*\s*\d+\s*[,;)]/.test(lineText) || /\d+\s*\*\s*[A-Z_]/.test(lineText)) return false;
+    // `sm:w-auto`, `active:scale-95`, `hover:bg-[…]`: variantes de utilidad.
+    if (/[\w-]+:(?:scale|translate-[xy]|w|h|p[xytrbl]?|m[xytrbl]?|gap|text|opacity)-[\d.]+/.test(lineText)) {
+        return false;
+    }
     // Enumeración de valores permitidos (`z.literal(50)`, `depositPct`):
     // cotas de un enum de esquema, no un precio.
     if (/\bz\.literal\(/.test(lineText)) return false;
     // Expresión regular de intención conversacional (`re: /\b(?:fianza|…)/`):
     // un patrón de lenguaje natural que cita importes, no un importe del motor.
     if (/re:\s*\//.test(lineText)) return false;
+    // Copy comercial interpolado o literal: `'0,50 €/km a partir del km 50'`,
+    // `priceTag: 'Desde 600 €'`. El símbolo de euro, la palabra `euros` o un
+    // `/km` declaran dinero sin ambigüedad (endurecimiento P0-5).
+    if (/[€]|\beuros?\b/.test(lineText)) return true;
+    if (/\/\s*km\b/.test(lineText)) return true;
+    // Multiplicador de unidad: `* 12` (meses/año), `12 * TARIFA…`,
+    // `1 * 100` (céntimos de euro). El número es una UNIDAD, no un importe.
+    if (/\*\s*\d+\s*[,;)]/.test(lineText) || /\d+\s*\*\s*[A-Z_]/.test(lineText)) return false;
     return MONEY_CONTEXT_PATTERN.test(lineText);
 }
 
@@ -486,16 +585,18 @@ for (const root of roots) {
         if (isExempt(relative)) continue;
         scannedFiles += 1;
         const source = readFileSync(absolute, 'utf8');
+        const sourceLines = source.split('\n');
         const code = maskJsxText(maskStringLiterals(stripComments(source)));
         for (const token of tokenizeNumbers(code)) {
             const strict = isForbidden(token.value);
             const ambiguous = !strict && isAmbiguous(token.value);
             if (!strict && !ambiguous) continue;
+            const line = lineOf(code, token.index);
+            const rawLine = sourceLines[line - 1] ?? '';
             // Filtro de contexto: un número sin semántica monetaria/técnica en su
             // línea (ms, %, `* 100`, clases CSS…) no es una promesa comercial.
             const monetaryAlways = strict && isMonetaryStrict(token.value);
-            if (!monetaryAlways && !isDoctrinalInContext(code, token.index)) continue;
-            const line = lineOf(code, token.index);
+            if (!monetaryAlways && !isDoctrinalInContext(code, token.index, rawLine)) continue;
             violations.push({
                 file: normalize(relative),
                 line,

@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import path from 'path';
 import fs from 'fs';
-import { HIGH_VALUE_VARIANTS, SEOVariant } from '@/lib/artists/matrix';
+import { HIGH_VALUE_VARIANTS, type ShowType } from '@/lib/artists/matrix';
 import {
   Sparkles,
   MapPin,
@@ -28,6 +28,7 @@ import ArtistPanel360 from '@/components/artists/ArtistPanel360';
 import { PRODUCTORA_EAR_E78903_PROFILE } from '@/data/artists/productora-ear-e78903-full';
 import { buildDynamicArtistSchema } from '@/lib/seo/schemaOrgGenerator';
 import { inferVerticalFromPathOrQuery } from '@/lib/taxonomy/universal-taxonomy-router';
+import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
 
 export const dynamic = 'force-dynamic';
 
@@ -444,11 +445,38 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
   const variant = HIGH_VALUE_VARIANTS.find(v => v.slug === slug);
 
   if (variant) {
-    const basePrice = variant.showType === 'solista' ? 350 : variant.showType === 'mariachi-6' ? 850 : variant.showType === 'show-caballo' ? 1200 : 2400;
+    /**
+     * ESCALERA DE FORMATOS DERIVADA DEL CATÁLOGO (P0-5 · INV-10).
+     *
+     * Antes: `solista ? 350 : mariachi-6 ? 850 : show-caballo ? 1200 : 2400`.
+     * Ese `1200` no existía en ningún catálogo y el `2400` duplicaba el octeto
+     * magistral: dos verdades paralelas sobre el mismo escaparate.
+     *
+     * Ahora cada `showType` apunta a la ficha REAL de `pricing-catalog.ts`
+     * (`PRICING_CATALOG`), que es la que cotizan el configurador y el JSON-LD.
+     * Si la ficha faltara, el importe es `null` y el copy dice «Cotización
+     * personalizada»: nunca se inventa una cifra (fail-closed).
+     */
+    const VARIANT_CATALOG_KEY: Readonly<Record<ShowType, string>> = Object.freeze({
+      solista: 'edwin-solista-350',
+      'mariachi-6': 'grupo-6-mariachi',
+      monumental: 'octeto-magistral',
+      'show-caballo': 'edwin-show-caballo',
+    });
+    const catalogEntry = PRICING_CATALOG[VARIANT_CATALOG_KEY[variant.showType]];
+    const catalogPrice: number | null =
+      catalogEntry && Number.isFinite(catalogEntry.basePrice) && catalogEntry.basePrice > 0
+        ? catalogEntry.basePrice
+        : null;
+    const variantPriceLabel =
+      catalogPrice === null ? 'Cotización personalizada' : `Desde ${catalogPrice} €`;
     const asin = resolveEntityAsin('artist', slug);
     const variantWaHref = buildClientWhatsAppHandoffUrl({
       phoneDigits: CENTRALITA.raw,
-      text: `Hola Productora EAR, deseo contratar ${variant.title} en ${variant.city}. Precio de referencia: desde ${basePrice}€.`,
+      text:
+        catalogPrice === null
+          ? `Hola Productora EAR, deseo consultar presupuesto para ${variant.title} en ${variant.city}.`
+          : `Hola Productora EAR, deseo contratar ${variant.title} en ${variant.city}. Precio de referencia: desde ${catalogPrice}€.`,
       asin,
     });
 
@@ -554,10 +582,12 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               <div className="p-8 rounded-3xl bg-gradient-to-b from-[#141418] to-[#09090d] border border-[#ecb613]/40 shadow-[0_0_50px_rgba(236,182,19,0.15)] space-y-6">
 
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">Tarifa Base Estimada</span>
+                  <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
+                    {catalogPrice === null ? 'Tarifa' : 'Tarifa Base Estimada'}
+                  </span>
                   <div className="p-4 bg-black/60 rounded-2xl border border-white/10 text-center">
-                    <span className="text-3xl sm:text-4xl font-black font-syne text-[#ecb613] tracking-tight">
-                      Desde {basePrice} €
+                    <span className={`font-black font-syne text-[#ecb613] tracking-tight ${catalogPrice === null ? 'text-base' : 'text-3xl sm:text-4xl'}`}>
+                      {variantPriceLabel}
                     </span>
                     <span className="text-[10px] text-zinc-500 block mt-1">IVA no incluido · Tarifa cerrada</span>
                   </div>
@@ -611,7 +641,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               artistId={slug}
               artistName={variant.title}
               artistProvince={variant.city}
-              basePrice={basePrice}
+              basePrice={catalogPrice ?? undefined}
               slug={slug}
             />
           </section>
@@ -698,9 +728,37 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
     const asin = resolveEntityAsin('artist', slug, typeof matched.asin === 'string' ? matched.asin : null);
     const province = matched.province || 'España';
     const description = matched.description || matched.description_full || 'Artista musical auditado con sonorización Bose F1 y garantía de actuación S-Class.';
-    const basePrice = matched.basePrice || 350;
-    const rating = matched.rating ? Number(matched.rating).toFixed(1) : '5.0';
-    const reviews = matched.reviews || 28;
+    /**
+     * PRECIO (INV-10 · P0-5): PROHIBIDO inventar el suelo solista.
+     *
+     * La ficha del Data Lake es un registro de terceros: si no trae `basePrice`
+     * verificado, el importe NO se rellena con `TARIFA_BASE_SOLISTA_EUR`. Ese
+     * `|| 350` publicaba la tarifa de Edwin Agudelo como si fuera el precio del
+     * artista encontrado, y el botón enviaba el importe por WhatsApp. Sin precio
+     * verificado el copy dice «Cotización personalizada» y el panel 360 no
+     * cotiza (fail-closed).
+     */
+    const dataLakePrice: number | null =
+      typeof matched.basePrice === 'number' && Number.isFinite(matched.basePrice) && matched.basePrice > 0
+        ? matched.basePrice
+        : typeof matched.basePrice === 'string' && Number.isFinite(Number(matched.basePrice)) && Number(matched.basePrice) > 0
+          ? Number(matched.basePrice)
+          : null;
+    const priceLabel = dataLakePrice === null ? 'Cotización personalizada' : `Desde ${dataLakePrice} €`;
+    /**
+     * VALORACIONES (INV-21 · JUR-4): PROHIBIDO fabricar reseñas.
+     *
+     * El antiguo `matched.rating || '5.0'` + `matched.reviews || 28` publicaba
+     * «★ 5.0/5.0 (28 opiniones)» para cualquier ficha sin valoraciones reales:
+     * reseña fabricada, prohibida por la doctrina. Ahora sólo se muestra si el
+     * registro trae AMBOS datos con valor positivo.
+     */
+    const rawRating = Number(matched.rating);
+    const rawReviews = Number(matched.reviews);
+    const hasVerifiedRating =
+      Number.isFinite(rawRating) && rawRating > 0 && Number.isFinite(rawReviews) && rawReviews > 0;
+    const rating = hasVerifiedRating ? rawRating.toFixed(1) : null;
+    const reviews = hasVerifiedRating ? rawReviews : 0;
     const photos: string[] = (matched.imageUrls && matched.imageUrls.length > 0)
       ? matched.imageUrls
       : (matched.gallery && matched.gallery.length > 0)
@@ -756,9 +814,11 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   <span className="px-2.5 py-0.5 rounded-full text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
                     Split 80/10/10
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-amber-400 bg-amber-500/10 border border-amber-500/20 uppercase flex items-center gap-1">
-                    <Star size={11} className="fill-amber-400" /> {rating}/5.0 ({reviews} opiniones)
-                  </span>
+                  {rating !== null && (
+                    <span className="px-2.5 py-0.5 rounded-full text-amber-400 bg-amber-500/10 border border-amber-500/20 uppercase flex items-center gap-1">
+                      <Star size={11} className="fill-amber-400" /> {rating}/5.0 ({reviews} opiniones)
+                    </span>
+                  )}
                 </div>
 
                 <h1 className="text-2xl sm:text-4xl font-black uppercase italic tracking-tight text-white font-syne leading-tight">
@@ -785,9 +845,11 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               {/* BLOQUE DE TARIFA Y CTAS DIRECTAS */}
               <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
                 <div>
-                  <span className="text-[9px] text-zinc-400 uppercase tracking-widest block">Tarifa Base Estimada</span>
-                  <span className="text-2xl sm:text-3xl font-black font-syne text-[#ecb613]">
-                    Desde {basePrice} €
+                  <span className="text-[9px] text-zinc-400 uppercase tracking-widest block">
+                    {dataLakePrice === null ? 'Tarifa' : 'Tarifa Base Estimada'}
+                  </span>
+                  <span className={`font-black font-syne text-[#ecb613] ${dataLakePrice === null ? 'text-base sm:text-lg' : 'text-2xl sm:text-3xl'}`}>
+                    {priceLabel}
                   </span>
                 </div>
 
@@ -818,7 +880,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               artistId={matched.id || slug}
               artistName={title}
               artistProvince={province}
-              basePrice={basePrice}
+              basePrice={dataLakePrice ?? undefined}
               slug={slug}
             />
           </div>
@@ -829,7 +891,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               artistId={matched.id || slug}
               artistName={title}
               artistProvince={province}
-              basePrice={basePrice}
+              basePrice={dataLakePrice ?? undefined}
               slug={slug}
             />
           </div>

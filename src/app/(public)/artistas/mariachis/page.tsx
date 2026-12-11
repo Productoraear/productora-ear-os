@@ -19,6 +19,8 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
@@ -290,7 +292,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
               Cobertura en Toda España
             </h2>
             <p className="text-xs text-slate-400 font-light">
-              Calculamos el kilometraje real desde el punto de partida hasta tu evento: 0,50 €/km a partir del km 50.
+              Calculamos el kilometraje real desde el punto de partida hasta tu evento: {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir del km {LOGISTICA_KM_EXENTOS}.
             </p>
           </div>
 

@@ -28,7 +28,6 @@ import {
   LOGISTICA_KM_HOTEL,
   SPLIT_SOBERANO,
   SUPLEMENTO_HOTEL_EUR,
-  TARIFA_BASE_SOLISTA_EUR,
   VAT_RATE,
 } from '@/lib/constants/ear-os-ssot';
 
@@ -36,7 +35,14 @@ interface ArtistBookingSpecSheetProps {
   artistId: string;
   artistName: string;
   artistProvince: string;
-  basePrice: number;
+  /**
+   * Precio base del artista.
+   *
+   * OPCIONAL y SIN valor por defecto monetario (P0-5 · INV-10): un componente
+   * de cobro no puede inventar la tarifa del solista. Si se omite, la ficha
+   * declara «Cotización personalizada» y no publica importe.
+   */
+  basePrice?: number;
   slug?: string;
   onClose?: () => void;
 }
@@ -80,10 +86,19 @@ export default function ArtistBookingSpecSheet({
   artistId,
   artistName,
   artistProvince,
-  basePrice = TARIFA_BASE_SOLISTA_EUR,
+  basePrice,
   slug,
   onClose
 }: ArtistBookingSpecSheetProps) {
+  /**
+   * Suelo de cálculo INTERNO (no publicado). Sin `basePrice` verificado, ninguna
+   * cifra se muestra al cliente: sólo se usa para que el motor no reciba `NaN`.
+   */
+  const quoteBasePrice = Number.isFinite(basePrice) && (basePrice as number) > 0
+    ? (basePrice as number)
+    : 0;
+  const hasVerifiedPrice = quoteBasePrice > 0;
+  const priceLabel = hasVerifiedPrice ? `Base homologada desde ${quoteBasePrice} €` : 'Cotización personalizada';
   // 1. Estados de contratación específicos
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedFormat, setSelectedFormat] = useState(SHOW_FORMATS[0].id);
@@ -107,7 +122,7 @@ export default function ArtistBookingSpecSheet({
   const paxObj = PAX_RANGES.find((p) => p.id === selectedPax) || PAX_RANGES[0];
 
   // Tarifa artística base ajustada por formato y pase
-  const tarifaArtistica = Math.round(basePrice * formatObj.multiplier) + timeSlotObj.supplement;
+  const tarifaArtistica = Math.round(quoteBasePrice * formatObj.multiplier) + timeSlotObj.supplement;
 
   // Logística S-Class: 100 km de cortesía (SSOT); 0,50 €/km adicional
   const kmFacturables = Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS);
@@ -225,7 +240,7 @@ export default function ArtistBookingSpecSheet({
             Contratar a <span className="text-[#ecb613]">{artistName}</span>
           </h3>
           <p className="text-xs text-slate-400 mt-1 font-mono">
-            {artistProvince} · Base homologada desde {basePrice} € · Split Soberano {splitLabel}
+            {artistProvince} · {priceLabel} · Split Soberano {splitLabel}
           </p>
         </div>
 
@@ -270,7 +285,7 @@ export default function ArtistBookingSpecSheet({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono">
           {SHOW_FORMATS.map((fmt) => {
             const isSelected = selectedFormat === fmt.id;
-            const cost = Math.round(basePrice * fmt.multiplier);
+            const cost = Math.round(quoteBasePrice * fmt.multiplier);
             return (
               <button
                 key={fmt.id}

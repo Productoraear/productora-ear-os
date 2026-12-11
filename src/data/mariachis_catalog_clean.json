@@ -13,8 +13,9 @@
       "ciudad-real",
       "todas"
     ],
-    "rating": "5.0",
-    "reviews": 64,
+    "rating": null,
+    "reviews": 0,
+    "ratingSource": "UNVERIFIED",
     "basePrice": 350,
     "priceTag": "Desde 350 €",
     "badge": "Artista Soberano",
@@ -30,7 +31,8 @@
     "customTariff": {
       "base60Min": 350,
       "extraHour": 180,
-      "kmRate": 1.50
+      "kmRate": 0.50,
+      "kmRateSource": "LOGISTICA_EUR_PER_KM"
     },
     "isAvailableForDispatch": true
   },
@@ -44,8 +46,9 @@
       "guadalajara",
       "segovia"
     ],
-    "rating": "4.9",
-    "reviews": 38,
+    "rating": null,
+    "reviews": 0,
+    "ratingSource": "UNVERIFIED",
     "basePrice": 290,
     "priceTag": "Desde 290 €",
     "badge": "Verificado EAR",
@@ -61,7 +64,8 @@
     "customTariff": {
       "base60Min": 290,
       "extraHour": 180,
-      "kmRate": 0.45
+      "kmRate": 0.50,
+      "kmRateSource": "LOGISTICA_EUR_PER_KM"
     },
     "isAvailableForDispatch": true
   },
@@ -75,8 +79,9 @@
       "avila",
       "cuenca"
     ],
-    "rating": "5.0",
-    "reviews": 52,
+    "rating": null,
+    "reviews": 0,
+    "ratingSource": "UNVERIFIED",
     "basePrice": 350,
     "priceTag": "Desde 350 €",
     "badge": "S-Class Gold",
@@ -92,7 +97,8 @@
     "customTariff": {
       "base60Min": 350,
       "extraHour": 180,
-      "kmRate": 0.45
+      "kmRate": 0.50,
+      "kmRateSource": "LOGISTICA_EUR_PER_KM"
     },
     "isAvailableForDispatch": true
   },
@@ -105,8 +111,9 @@
       "toledo",
       "ciudad-real"
     ],
-    "rating": "4.8",
-    "reviews": 24,
+    "rating": null,
+    "reviews": 0,
+    "ratingSource": "UNVERIFIED",
     "basePrice": 260,
     "priceTag": "Desde 260 €",
     "badge": "Directo Fincas",
@@ -122,7 +129,8 @@
     "customTariff": {
       "base60Min": 260,
       "extraHour": 180,
-      "kmRate": 0.45
+      "kmRate": 0.50,
+      "kmRateSource": "LOGISTICA_EUR_PER_KM"
     },
     "isAvailableForDispatch": true
   }

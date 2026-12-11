@@ -3,6 +3,8 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
 } from '../../../lib/constants/ear-os-ssot';
 
 const SITE_URL = 'https://www.productoraear.com';
@@ -202,7 +204,7 @@ export default function AlquilerPage() {
                 <span className="text-[#00e5ff]">▸</span> Rider acústico por contexto
               </li>
               <li className="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
-                <span className="text-[#00e5ff]">▸</span> Logística S-Class 0,50 €/km desde km 50
+                <span className="text-[#00e5ff]">▸</span> Logística S-Class {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}
               </li>
             </ul>
             <a

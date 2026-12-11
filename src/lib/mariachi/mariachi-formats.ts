@@ -12,7 +12,10 @@
  * configurador `/reservar/solista`.
  *
  * Regla inmutable: `solista` se deriva de la Tarifa Base Solista del SSOT y el
- * depósito de `DEPOSITO_STRIPE_EUR`. Prohibido duplicar esos valores.
+ * depósito de `DEPOSITO_STRIPE_EUR`. Prohibido duplicar esos valores. Los
+ * escalones de grupo (`cuarteto`, `gala`, `monumental`) se PROYECTAN desde
+ * `PRICING_CATALOG` (`pricing-catalog.ts`): una sola escalera comercial en todo
+ * el sistema (unificación P0-5).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -20,8 +23,27 @@ import {
   DEPOSITO_STRIPE_EUR,
   TARIFA_BASE_SOLISTA_EUR,
 } from '../constants/ear-os-ssot';
+import { PRICING_CATALOG } from '../constants/pricing-catalog';
 
 export type MariachiFormatId = 'solista' | 'cuarteto' | 'gala' | 'monumental';
+
+/**
+ * Escalón canónico del catálogo único (`pricing-catalog.ts`).
+ *
+ * Unificación P0-5: antes este módulo publicaba `490 / 900 / 1.300` mientras
+ * `pricing-catalog.ts` publicaba `600 / 750 / 900 / 1.300` para los mismos
+ * formatos. Dos escaleras para el mismo escaparate = dos precios para el mismo
+ * cliente. Ahora hay UNA sola fuente (`PRICING_CATALOG`) y `MARIACHI_FORMATS`
+ * es una PROYECCIÓN de ella. Si la ficha no existiera, se lanza en vez de
+ * servir un importe inventado (AF-5: nunca verde por defecto).
+ */
+function tierPrice(catalogKey: string): number {
+  const entry = PRICING_CATALOG[catalogKey];
+  if (!entry || !Number.isFinite(entry.basePrice) || entry.basePrice <= 0) {
+    throw new Error(`MARIACHI_FORMAT_TIER_MISSING: PRICING_CATALOG['${catalogKey}'] sin basePrice verificado.`);
+  }
+  return entry.basePrice;
+}
 
 export interface MariachiFormat {
   id: MariachiFormatId;
@@ -50,7 +72,9 @@ export const MARIACHI_FORMATS: readonly MariachiFormat[] = Object.freeze([
     id: 'cuarteto',
     name: 'Mariachi Imperial de Bilbao - Trío Banquete',
     members: 3,
-    basePrice: 490,
+    // `grupo-6-mariachi` = Cuarteto / Agrupación de Gala (600 €). El trío de la
+    // Centralita cotiza el escalón de entrada de grupo, no un precio propio.
+    basePrice: tierPrice('grupo-6-mariachi'),
     description:
       'Trío de Mariachi Imperial de Bilbao: trompeta solista, vihuela y guitarrón. Repertorio: El Rey, Si nos dejan, Volver Volver, Cielito Lindo.',
     recommendedFor: 'Cócteles de boda, banquetes y celebraciones (hasta 90 pax)',
@@ -61,7 +85,7 @@ export const MARIACHI_FORMATS: readonly MariachiFormat[] = Object.freeze([
     id: 'gala',
     name: 'Mariachi Imperial de Bilbao',
     members: 6,
-    basePrice: 900,
+    basePrice: tierPrice('grupo-9-mariachi-pro'),
     description:
       '2 trompetas, 2 violines, vihuela y guitarrón. Traje de charro de gala, show interactivo y dirección de Edwin Agudelo. Repertorio: El Rey, Si nos dejan, Volver Volver, Cielito Lindo, Gorbea, boleros y rancheras de sobremesa.',
     recommendedFor: 'Bodas en finca, banquetes y convenciones (hasta 200 pax)',
@@ -72,7 +96,7 @@ export const MARIACHI_FORMATS: readonly MariachiFormat[] = Object.freeze([
     id: 'monumental',
     name: 'Mariachi Monumental S-Class',
     members: 8,
-    basePrice: 1300,
+    basePrice: tierPrice('grupo-13-mariachi-premium'),
     description:
       'Agrupación sinfónica completa: 3 violines, 2 trompetas, vihuela, guitarrón y guitarra española. Acústica 12 W/pax.',
     recommendedFor: 'Fiestas patronales B2G, grandes auditorios y eventos VIP',
@@ -90,7 +114,7 @@ export const MARIACHI_FORMAT_BY_ID: Readonly<Record<MariachiFormatId, MariachiFo
     monumental: MARIACHI_FORMATS[3],
   });
 
-/** Escalones comerciales publicados (350 / 600 / 900 / 1.300 €). */
+/** Escalones comerciales publicados, derivados de `PRICING_CATALOG`. */
 export const MARIACHI_TIER_PRICES_EUR: readonly number[] = Object.freeze(
   MARIACHI_FORMATS.map((format) => format.basePrice),
 );

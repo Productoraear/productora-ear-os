@@ -174,7 +174,10 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
     // FORENSIC STRIPE REVENUE SEAL: Edwin Agudelo Pricing Engine
     if (artist.slug === "edwin-agudelo" || artistName.toLowerCase().includes("edwin agudelo")) {
       // Tarifa base y logística derivadas 1:1 del SSOT sellado (0,50 €/km).
-      // La franquicia (50 km) NO se fija aquí: la decide `resolveLogisticsOrigin`.
+      // La franquicia (LOGISTICA_KM_EXENTOS = 100 km) NO se fija aquí: la
+      // decide `resolveLogisticsOrigin`, que distingue Hub Méntrida de Red
+      // Nacional (0 km). Escribirla a mano era la vía por la que el copy de
+      // «km 50» se colaba en el motor de cobro.
       costPerKm = COSTE_KM;
       baseFee = basePriceForFormat(sovereignFormat);
     }
@@ -255,7 +258,7 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
     destination,
     baseFee,
     costPerKm, // SSOT: 0,50 €/km (nunca una tarifa duplicada)
-    franchiseKm, // Hub Méntrida: 50 km · Red Nacional: 0 km (sin herencia)
+    franchiseKm, // Hub Méntrida: LOGISTICA_KM_EXENTOS (100 km) · Red Nacional: 0 km (sin herencia)
     depositMode: "fixed",
     depositValue: DEPOSITO_STRIPE, // Price-Lock inmutable (100 €), deducible del total
     strictGeocoding: true, // Fail-closed: prohibido facturar sobre el fallback de Madrid
@@ -275,7 +278,7 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
   });
 
   // 6. FIRMADO CRIPTOGRÁFICO PRICE-LOCK SHA-256 (SSOT: verifyAndSignStripeSession)
-  //    La franquicia entra en la firma: Hub (50 km) y Red (0 km) no comparten hash.
+  //    La franquicia entra en la firma: Hub (100 km) y Red (0 km) no comparten hash.
   const sovereignInput: SovereignQuoteInput = {
     format: sovereignFormat,
     distanceKm: pricing.distanceKm,
@@ -306,7 +309,7 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
       artistId,
       ip,
     });
-    throw new Error("PRICE_LOCK_REJECTED: ENGINE_DIVERGENCE. La franquicia del motor geográfico y la del motor soberano no coinciden (Hub 50 km / Red 0 km).");
+    throw new Error("PRICE_LOCK_REJECTED: ENGINE_DIVERGENCE. La franquicia del motor geográfico y la del motor soberano no coinciden (Hub LOGISTICA_KM_EXENTOS / Red 0 km).");
   }
 
   const distanceDriftKm: number = Math.abs(pricing.distanceKm - sovereignQuote.logistics.distanceKm);

@@ -11,6 +11,8 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
@@ -293,7 +295,7 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
                 Panel 360° <span className="text-[#ecb613]">Edwin Agudelo</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 font-light">
-                Caché oficial multiformato, cálculo automático de desplazamiento (0,50 €/km desde km 50), reproductor multimedia de alta fidelidad, registro ISRC y Split Soberano 80/10/10 con fianza deducible.
+                Caché oficial multiformato, cálculo automático de desplazamiento ({LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}), reproductor multimedia de alta fidelidad, registro ISRC y Split Soberano 80/10/10 con fianza deducible.
               </p>
             </div>
 

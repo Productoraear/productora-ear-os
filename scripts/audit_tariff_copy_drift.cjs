@@ -87,6 +87,40 @@ const RATE_PATTERNS = [
 ];
 
 /**
+ * ════════════════════════════════════════════════════════════════════════════
+ * VIGILANCIA AMPLIADA (endurecimiento P0-6)
+ * ════════════════════════════════════════════════════════════════════════════
+ * La versión anterior sólo comparaba `X €/km`. Se le escapaban las tres
+ * promesas que más duelen al CEO si derivan:
+ *
+ *   1. FRANQUICIA (`LOGISTICA_KM_EXENTOS` = 100 km). El copy histórico decía
+ *      «km 50» / «primeros 50 km incluidos». Un cliente al que se le promete
+ *      franquicia de 50 km recibe una factura con 50 km de más: reclamación
+ *      directa (JUR-1) y pérdida de confianza en la Centralita.
+ *   2. SUPLEMENTO DE HOTEL (`SUPLEMENTO_HOTEL_EUR` = 80 €). El copy histórico
+ *      decía 120 €. Se promete 40 € más de lo que el SSOT cobra: o se regala
+ *      dinero o se rompe la promesa publicada (Ley 3/1991).
+ *   3. ESCALERA BASE (`TARIFA_BASE_SOLISTA_EUR` = 350 €). Los escalones del
+ *      catálogo viven en `pricing-catalog.ts`; aquí sólo se vigila que el
+ *      SUELO solista citado en copy no derive.
+ *
+ * Cada detector devuelve el valor NUMÉRICO declarado para poder compararlo con
+ * el SSOT, igual que hace `RATE_PATTERNS`. Sin red, sólo disco.
+ */
+const KM_FRANCHISE_PATTERNS = [
+    // «a partir del km 50», «desde el kilómetro 50», «superados los 100 km»
+    /(?:km\.?|kil[oó]metro[s]?)\s*(?:n[ºo]\s*)?(\d{1,4})(?!\s*\/)/gi,
+    // «primeros 50 km», «50 km exentos», «50 km incluidos», «franquicia de 50 km»
+    /(\d{1,4})\s*km\s*(?:exentos?|incluidos?|gratis|de\s+franquicia)/gi,
+    // «franquicia (50 km)», «franquicia de 50 km», «franquicia: 50 km»
+    /franquicia[^.\n\d]{0,15}(\d{1,4})\s*km/gi,
+];
+
+const HOTEL_PATTERN = /(\d{1,4}(?:[.,]\d{2})?)\s*€\s*(?:de\s+)?(?:hotel|hotelero|alojamiento|pernocta|dieta)|suplemento\s+(?:de\s+)?hotel[^.\n\d]{0,15}(\d{1,4}(?:[.,]\d{2})?)\s*€|hotel[^.\n\d]{0,20}(\d{1,4})\s*€/gi;
+
+const BASE_LADDER_PATTERN = /(\d{1,5})\s*€\s*(?:de\s+)?(?:base|tarifa\s+base)?[^.\n]{0,12}solista|solista[^.\n\d€]{0,15}(\d{1,5})\s*€|tarifa\s+base[^.\n\d]{0,15}(\d{1,5})\s*€/gi;
+
+/**
  * Lee la tarifa canónica del SSOT por parseo textual (sin transpilador).
  * @returns {number}
  */
@@ -95,6 +129,27 @@ function readCanonicalRate() {
     const match = source.match(/LOGISTICA_EUR_PER_KM\s*:\s*number\s*=\s*([0-9.]+)\s*;/);
     if (!match) {
         throw new Error('No se pudo leer LOGISTICA_EUR_PER_KM del SSOT.');
+    }
+    return Number(match[1]);
+}
+
+/**
+ * Lee CUALQUIER constante numérica exportada del SSOT sellado.
+ *
+ * Se parsea el texto y no se importa el módulo: este gate corre en `node` puro
+ * (`.cjs`), sin transpilador ni `tsx`, y la Zona Cero (`ear-os-ssot.ts`) es
+ * TypeScript. El valor se lee por nombre exacto y, si no aparece, el gate
+ * ABORTA en vez de asumir un número (AF-5: nunca verde por defecto).
+ *
+ * @param {string} name identificador exportado (`LOGISTICA_KM_EXENTOS`…)
+ * @returns {number}
+ */
+function readCanonicalNumber(name) {
+    const source = readFileSync(SSOT_PATH, 'utf8');
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = source.match(new RegExp(`export\\s+const\\s+${escaped}\\s*:\\s*number\\s*=\\s*([0-9.]+)\\s*;`));
+    if (!match) {
+        throw new Error(`No se pudo leer ${name} del SSOT (ear-os-ssot.ts).`);
     }
     return Number(match[1]);
 }
@@ -137,14 +192,14 @@ async function walk(dir, acc) {
 }
 
 /**
- * Escanea un archivo buscando menciones de tarifa por km.
+ * Escanea un archivo buscando menciones de tarifa/deriva de copy.
  *
  * `readFile` con `signal`: si el fichero no responde en `FILE_TIMEOUT_MS` la
  * promesa se aborta (`AbortError`) y el fichero se declara ilegible en
  * `unreadableFiles`. Nunca se asume «sin hallazgos» por no haber podido leer.
  *
  * @param {string} file
- * @returns {Promise<{ findings: { file: string, line: number, rate: number, text: string }[], unreadable: null | { file: string, reason: string } }>}
+ * @returns {Promise<{ findings: { file: string, line: number, kind: string, value: number, text: string }[], unreadable: null | { file: string, reason: string } }>}
  */
 async function scanFile(file) {
     const relFile = path.relative(projectRoot, file).replace(/\\/g, '/');
@@ -163,14 +218,14 @@ async function scanFile(file) {
     if (buf.length >= MAX_FILE_BYTES) {
         return { findings: [], unreadable: null };
     }
-    // Pre-filtro sin pérdida: todo patrón en RATE_PATTERNS exige '€' y 'km' en UTF-8.
-    if (!buf.includes(KM_BYTES) || !buf.includes(EURO_BYTES)) {
+    // Pre-filtro sin pérdida: los patrones de deriva exigen '€' o 'km' UTF-8.
+    if (!buf.includes(KM_BYTES) && !buf.includes(EURO_BYTES)) {
         return { findings: [], unreadable: null };
     }
 
     const content = buf.toString('utf8');
 
-    /** @type {{ file: string, line: number, rate: number, text: string }[]} */
+    /** @type {{ file: string, line: number, kind: string, value: number, text: string }[]} */
     const fileFindings = [];
     const lines = content.split(/\r?\n/);
 
@@ -183,9 +238,71 @@ async function scanFile(file) {
             fileFindings.push({
                 file: relFile,
                 line: index + 1,
+                kind: 'rate',
+                value: pattern.rate,
                 rate: pattern.rate,
                 text: line.trim().slice(0, 160),
             });
+        }
+
+        // ── P0-6 · FRANQUICIA declarada en copy ─────────────────────────────
+        // Sólo se juzga una línea que hable de logística o de franquicia: así
+        // `Velocidad media 75 km/h` o un `km 50` de una ruta no se confunden.
+        const logisticsLine = /log[ií]stica|desplazamiento|franquicia|km\s*(?:exentos?|incluidos?)|a\s+partir\s+del\s+km|primeros\s+\d+\s*km/i.test(line);
+        if (logisticsLine) {
+            for (const pattern of KM_FRANCHISE_PATTERNS) {
+                pattern.lastIndex = 0;
+                let match;
+                while ((match = pattern.exec(line)) !== null) {
+                    const raw = Number(match[1]);
+                    if (!Number.isFinite(raw)) continue;
+                    // 0 km de franquicia (Red Nacional) no es una promesa del Hub.
+                    if (raw <= 0) continue;
+                    fileFindings.push({
+                        file: relFile,
+                        line: index + 1,
+                        kind: 'franchise',
+                        value: raw,
+                        text: line.trim().slice(0, 160),
+                    });
+                }
+            }
+        }
+
+        // ── P0-6 · SUPLEMENTO DE HOTEL declarado en copy ─────────────────────
+        if (/hotel|alojamiento|pernocta|dieta/i.test(line)) {
+            HOTEL_PATTERN.lastIndex = 0;
+            let hotelMatch;
+            while ((hotelMatch = HOTEL_PATTERN.exec(line)) !== null) {
+                const rawText = hotelMatch[1] || hotelMatch[2] || hotelMatch[3];
+                const raw = Number(String(rawText).replace(',', '.'));
+                if (!Number.isFinite(raw) || raw <= 0) continue;
+                fileFindings.push({
+                    file: relFile,
+                    line: index + 1,
+                    kind: 'hotel',
+                    value: raw,
+                    text: line.trim().slice(0, 160),
+                });
+            }
+        }
+
+        // ── P0-6 · SUELO SOLISTA declarado en copy ──────────────────────────
+        if (/solista|tarifa\s+base/i.test(line)) {
+            BASE_LADDER_PATTERN.lastIndex = 0;
+            let ladderMatch;
+            while ((ladderMatch = BASE_LADDER_PATTERN.exec(line)) !== null) {
+                const rawText = ladderMatch[1] || ladderMatch[2] || ladderMatch[3];
+                const raw = Number(String(rawText).replace(',', '.'));
+                if (!Number.isFinite(raw) || raw <= 0) continue;
+                fileFindings.push({
+                    file: relFile,
+                    line: index + 1,
+                    kind: 'base',
+                    value: raw,
+                    text: line.trim().slice(0, 160),
+                });
+            }
         }
     }
     return { findings: fileFindings, unreadable: null };
@@ -193,6 +310,11 @@ async function scanFile(file) {
 
 async function main() {
     const canonicalRate = readCanonicalRate();
+    // Valores sellados que el copy debe respetar (P0-6).
+    const canonicalFranchiseKm = readCanonicalNumber('LOGISTICA_KM_EXENTOS');
+    const canonicalHotelEur = readCanonicalNumber('SUPLEMENTO_HOTEL_EUR');
+    const canonicalBaseEur = readCanonicalNumber('TARIFA_BASE_SOLISTA_EUR');
+    const canonicalHotelKm = readCanonicalNumber('LOGISTICA_KM_HOTEL');
 
     const [srcFiles, scriptsFiles] = await Promise.all([
         walk(path.join(projectRoot, 'src'), []),
@@ -259,12 +381,39 @@ async function main() {
     const filesScanned = files.length - unreadableFiles.length;
     const elapsedMs = Date.now() - startedAt;
 
-    const drift = findings.filter((finding) => finding.rate !== canonicalRate);
-    const aligned = findings.filter((finding) => finding.rate === canonicalRate);
+    const drift = findings.filter((finding) => finding.kind === 'rate' && finding.rate !== canonicalRate);
+    const aligned = findings.filter((finding) => finding.kind === 'rate' && finding.rate === canonicalRate);
     const driftByFile = new Map();
     for (const finding of drift) {
         driftByFile.set(finding.file, (driftByFile.get(finding.file) || 0) + 1);
     }
+
+    // ── P0-6 · Deriva por familia de promesa ────────────────────────────────
+    const franchiseFindings = findings.filter((finding) => finding.kind === 'franchise');
+    const hotelFindings = findings.filter((finding) => finding.kind === 'hotel');
+    const baseFindings = findings.filter((finding) => finding.kind === 'base');
+    // La franquicia declarada en copy sólo es correcta si es la del SSOT
+    // (100 km) o el umbral hotelero (200 km), que se cita en la misma frase.
+    const franchiseDrift = franchiseFindings.filter(
+        (finding) => finding.value !== canonicalFranchiseKm && finding.value !== canonicalHotelKm,
+    );
+    const hotelDrift = hotelFindings.filter((finding) => finding.value !== canonicalHotelEur);
+    const baseDrift = baseFindings.filter((finding) => finding.value !== canonicalBaseEur);
+
+    const groupByFile = (list) => {
+        const map = new Map();
+        for (const finding of list) map.set(finding.file, (map.get(finding.file) || 0) + 1);
+        return [...map.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 12)
+            .map(([file, count]) => ({ file, count }));
+    };
+    const valueHistogram = (list) => Object.fromEntries(
+        [...new Set(list.map((f) => f.value))]
+            .sort((a, b) => a - b)
+            .map((value) => [String(value), list.filter((f) => f.value === value).length]),
+    );
+    const samplesOf = (list) => list.slice(0, 10).map((f) => ({ file: f.file, line: f.line, value: f.value, text: f.text }));
 
     const canonicalLabel = canonicalRate.toFixed(2).replace('.', ',');
     const report = {
@@ -293,6 +442,31 @@ async function main() {
             .sort((a, b) => b[1] - a[1])
             .slice(0, 15)
             .map(([file, count]) => ({ file, count })),
+        canonicalFranchiseKm,
+        canonicalHotelEur,
+        canonicalBaseEur,
+        canonicalHotelThresholdKm: canonicalHotelKm,
+        franchise: {
+            mentions: franchiseFindings.length,
+            drifted: franchiseDrift.length,
+            values: valueHistogram(franchiseFindings),
+            topFiles: groupByFile(franchiseDrift),
+            samples: samplesOf(franchiseDrift),
+        },
+        hotel: {
+            mentions: hotelFindings.length,
+            drifted: hotelDrift.length,
+            values: valueHistogram(hotelFindings),
+            topFiles: groupByFile(hotelDrift),
+            samples: samplesOf(hotelDrift),
+        },
+        baseLadder: {
+            mentions: baseFindings.length,
+            drifted: baseDrift.length,
+            topFiles: groupByFile(baseDrift),
+            samples: samplesOf(baseDrift),
+        },
+        totalDrift: drift.length + franchiseDrift.length + hotelDrift.length + baseDrift.length,
     };
 
     if (asJson) {
@@ -300,14 +474,31 @@ async function main() {
     } else {
         console.log('── AUDITORÍA DE DERIVA TARIFARIA (copy vs SSOT) ──');
         console.log(`SSOT LOGISTICA_EUR_PER_KM = ${report.canonicalLabel}`);
+        console.log(`SSOT franquicia ${canonicalFranchiseKm} km · hotel ${canonicalHotelEur} € · suelo solista ${canonicalBaseEur} €`);
         console.log(`Ficheros: ${report.filesScanned}/${report.filesDiscovered} leídos · concurrencia ${report.concurrency} · ${report.elapsedMs} ms`);
-        console.log(`Menciones totales: ${report.mentionsTotal} · alineadas: ${report.mentionsAligned} · en deriva: ${report.mentionsDrifted}`);
+        console.log(`Menciones tarifa/km: ${report.mentionsTotal} · alineadas: ${report.mentionsAligned} · en deriva: ${report.mentionsDrifted}`);
+        console.log(`Menciones franquicia: ${report.franchise.mentions} · en deriva: ${report.franchise.drifted} · valores ${JSON.stringify(report.franchise.values)}`);
+        console.log(`Menciones hotel     : ${report.hotel.mentions} · en deriva: ${report.hotel.drifted} · valores ${JSON.stringify(report.hotel.values)}`);
+        console.log(`Menciones suelo base: ${report.baseLadder.mentions} · en deriva: ${report.baseLadder.drifted}`);
         console.log(`Archivos con deriva: ${report.filesWithDrift}`);
         console.log(`Deriva por tarifa: ${JSON.stringify(report.driftByRate)}`);
         if (report.topDriftFiles.length > 0) {
-            console.log('Top archivos en deriva:');
+            console.log('Top archivos en deriva (tarifa/km):');
             for (const entry of report.topDriftFiles) {
                 console.log(`  ${entry.count.toString().padStart(2, ' ')} × ${entry.file}`);
+            }
+        }
+        const families = [
+            ['FRANQUICIA KM', report.franchise],
+            ['SUPLEMENTO HOTEL', report.hotel],
+            ['SUELO SOLISTA', report.baseLadder],
+        ];
+        for (const [label, block] of families) {
+            if (block.drifted === 0) continue;
+            console.log(`Deriva ${label} (${block.drifted}):`);
+            for (const entry of block.topFiles) console.log(`  ${entry.count.toString().padStart(2, ' ')} × ${entry.file}`);
+            for (const sample of block.samples.slice(0, 4)) {
+                console.log(`      L${sample.line} [${sample.value}] ${sample.text.slice(0, 120)}`);
             }
         }
         if (report.unreadableFiles.length > 0) {
@@ -319,9 +510,9 @@ async function main() {
         if (report.budgetExhausted) {
             console.log(`PRESUPUESTO AGOTADO: el barrido paró a los ${report.scanBudgetMs} ms. Cifras PARCIALES.`);
         }
-        console.log(report.mentionsDrifted === 0
-            ? 'OK  Cero deriva: todo el copy coincide con la tarifa sellada.'
-            : 'AVISO  Deriva detectada: el copy comercial difiere de la tarifa sellada. Requiere sanción del CEO (SSOT o copy).');
+        console.log(report.totalDrift === 0
+            ? 'OK  Cero deriva: todo el copy coincide con las tarifas selladas.'
+            : 'AVISO  Deriva detectada: el copy comercial difiere de las tarifas selladas. Requiere sanción del CEO (SSOT o copy).');
     }
 
     // Evidencia append-only-friendly (EP-4): un bloque por ejecución, con el
@@ -348,7 +539,17 @@ async function main() {
             `filesWithDrift     : ${report.filesWithDrift}`,
             `driftByRate        : ${JSON.stringify(report.driftByRate)}`,
             ...report.topDriftFiles.map((entry) => `  ${entry.count} × ${entry.file}`),
-            `verdict            : ${report.mentionsDrifted === 0 ? 'SIN_DERIVA' : 'DERIVA_DETECTADA'}`,
+            `canonicalFranchise : ${canonicalFranchiseKm} km`,
+            `canonicalHotelEur  : ${canonicalHotelEur} €`,
+            `canonicalBaseEur   : ${canonicalBaseEur} €`,
+            `franchiseMentions  : ${report.franchise.mentions} (deriva ${report.franchise.drifted}) ${JSON.stringify(report.franchise.values)}`,
+            `hotelMentions      : ${report.hotel.mentions} (deriva ${report.hotel.drifted}) ${JSON.stringify(report.hotel.values)}`,
+            `baseMentions       : ${report.baseLadder.mentions} (deriva ${report.baseLadder.drifted})`,
+            ...report.franchise.topFiles.map((entry) => `  franquicia ${entry.count} × ${entry.file}`),
+            ...report.hotel.topFiles.map((entry) => `  hotel ${entry.count} × ${entry.file}`),
+            ...report.baseLadder.topFiles.map((entry) => `  suelo ${entry.count} × ${entry.file}`),
+            `totalDrift         : ${report.totalDrift}`,
+            `verdict            : ${report.totalDrift === 0 ? 'SIN_DERIVA' : 'DERIVA_DETECTADA'}`,
             '',
         ];
         await writeFile(EVIDENCE_FILE, lines.join('\n'), { encoding: 'utf8', flag: 'w' });
@@ -358,9 +559,10 @@ async function main() {
     }
 
     // En `--strict`, un fichero ilegible o un presupuesto agotado impiden firmar
-    // «cero deriva»: el veredicto sería incompleto (AF-5).
+    // «cero deriva»: el veredicto sería incompleto (AF-5). Desde P0-6 el gate
+    // también cuenta la deriva de franquicia, hotel y suelo solista.
     const incomplete = unreadableFiles.length > 0 || budgetExhausted;
-    process.exitCode = ((strict && report.mentionsDrifted > 0) || (strict && incomplete)) ? 1 : 0;
+    process.exitCode = ((strict && report.totalDrift > 0) || (strict && incomplete)) ? 1 : 0;
 }
 
 main().catch((err) => {

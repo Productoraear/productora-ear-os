@@ -7,7 +7,28 @@
  * SSOT sellado (`ear-os-ssot.ts`): ningún copy puede volver a duplicar tarifas.
  */
 
-import { LOGISTICA_EUR_PER_KM, LOGISTICA_KM_EXENTOS } from '@/lib/constants/ear-os-ssot';
+import {
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+
+/**
+ * Importe del producto HERO (solista premium) DERIVADO del SSOT sellado.
+ *
+ * Antes estaba escrito dos veces (`priceEur: 350.00`, `unitAmountCents: 35000`)
+ * y una tercera en el nombre comercial (`'… (350 €)'`) y una cuarta en el SKU.
+ * Cuatro copias del mismo número: si el CEO movía el suelo solista, Stripe
+ * seguía cobrando 350 € (INV-01 · INV-10 · P0-5).
+ */
+const SOLISTA_HERO_EUR = TARIFA_BASE_SOLISTA_EUR;
+const SOLISTA_HERO_CENTS = Math.round(TARIFA_BASE_SOLISTA_EUR * 100);
+/** Etiqueta canónica del importe en copy: `350` o `550,00`. */
+const SOLISTA_HERO_LABEL = Number.isInteger(SOLISTA_HERO_EUR)
+  ? String(SOLISTA_HERO_EUR)
+  : SOLISTA_HERO_EUR.toFixed(2).replace('.', ',');
+/** Etiqueta canónica del importe con dos decimales: `350.00` (SKU/Stripe). */
+const SOLISTA_HERO_LABEL_CENTS = SOLISTA_HERO_EUR.toFixed(2);
 
 export interface StripeProductDefinition {
   id: string;
@@ -29,14 +50,14 @@ export interface StripeProductDefinition {
 }
 
 export const STRIPE_MASTER_CATALOG: Record<string, StripeProductDefinition> = {
-  // 1. PRODUCTO HERO ESTRELLA: SOLISTA PREMIUM (350 €)
+  // 1. PRODUCTO HERO ESTRELLA: SOLISTA PREMIUM (importe derivado del SSOT)
   EDWIN_AGUDELO_SOLISTA_PREMIUM_HERO: {
     id: 'prod_edwin_agudelo_solista_premium_hero',
-    sku: 'EAR-HERO-SOLO-PREMIUM-350',
-    name: 'Edwin Agudelo · Solista Premium (350 €)',
+    sku: `EAR-HERO-SOLO-PREMIUM-${SOLISTA_HERO_LABEL_CENTS}`,
+    name: `Edwin Agudelo · Solista Premium (${SOLISTA_HERO_LABEL} €)`,
     category: 'REGALOS_Y_OCASIONES',
-    priceEur: 350.00,
-    unitAmountCents: 35000,
+    priceEur: SOLISTA_HERO_EUR,
+    unitAmountCents: SOLISTA_HERO_CENTS,
     billingType: 'SPLIT_SETTLEMENT',
     isHero: true,
     split: { providerPercent: 80, platformEarPercent: 10, affiliateVimumePercent: 10 },

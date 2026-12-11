@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AlertOctagon, ShieldCheck, Truck, Clock, Zap } from "lucide-react";
 import SosEquipmentRescueModal from "@/components/logistics/SosEquipmentRescueModal";
 import { RESCUE_FLEET } from "@/lib/logistics/rescueFleetEngine";
+import { LOGISTICA_KM_EXENTOS } from "@/lib/constants/ear-os-ssot";
 
 export default function SosRescuePage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -112,7 +113,7 @@ export default function SosRescuePage() {
               Coste soberano
             </h3>
             <p className="font-body text-sm text-white/50 leading-relaxed">
-              Logística desde Méntrida a partir del km 50 con tarifa por
+              Logística desde Méntrida a partir del km {LOGISTICA_KM_EXENTOS} con tarifa por
               vehículo y movilización base.
             </p>
           </div>

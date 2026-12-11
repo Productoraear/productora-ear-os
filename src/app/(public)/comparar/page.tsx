@@ -16,6 +16,10 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SUPLEMENTO_HOTEL_EUR,
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
@@ -26,6 +30,8 @@ export const metadata: Metadata = {
 
 const TARIFA_SOLISTA_FORMATTED = TARIFA_BASE_SOLISTA_EUR.toFixed(2).replace('.', ',');
 const DEPOSITO_FORMATTED = DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',');
+const KM_RATE_FORMATTED = LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',');
+const HOTEL_FORMATTED = SUPLEMENTO_HOTEL_EUR.toFixed(2).replace('.', ',');
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;
 
 const comparisonItems = [
@@ -45,7 +51,7 @@ const comparisonItems = [
     feature: 'Cálculo de Desplazamiento',
     traditional: 'Costes de transporte arbitrarios o inflados por provincia',
     earOs:
-      '0,50 €/km exactos desde Méntrida a partir del km 50 (+80 € hotel si fin >= 1:00 AM o > 200 km)',
+      `${KM_RATE_FORMATTED} €/km exactos desde Méntrida a partir del km ${LOGISTICA_KM_EXENTOS} (+${HOTEL_FORMATTED} € hotel si fin >= 1:00 AM o > ${LOGISTICA_KM_HOTEL} km)`,
     highlight: true,
   },
   {
