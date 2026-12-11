@@ -839,7 +839,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[10px] font-mono text-zinc-500 uppercase mr-1">Insertar bloque:</span>
               {[
-                { label: '+ Regla 350€ Solista', snippet: '\n- [REGLA SSOT]: Respetar suelo canónico de 350,00 € para Solista (Edwin Agudelo) + 1,50 €/km desde km 50.' },
+                { label: '+ Regla 350€ Solista', snippet: '\n- [REGLA SSOT]: Respetar suelo canónico de 350,00 € para Solista (Edwin Agudelo) + 0,50 €/km a partir del km 100.' },
                 { label: '+ Split 80/10/10 Céntimos', snippet: '\n- [REGLA SPLIT]: Calcular reparto 80% Artista / 10% EAR OS / 10% VIMUME en céntimos enteros (integer cents).' },
                 { label: '+ Acústica Ley 37/2003', snippet: '\n- [REGLA ACÚSTICA]: Garantizar < 75 dB SPL (salud pública) y 12 W/pax con limitador homologado.' },
                 { label: '+ Techo B2G 14.250€', snippet: '\n- [REGLA B2G]: Contrato menor Art. 118 LCSP con tope preventivo en 14.250,00 € y SROI 4.85x.' },

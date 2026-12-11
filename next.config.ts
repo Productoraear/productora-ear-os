@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
-// SSOT canónico de las 52 provincias (archivo autocontenido, sin dependencias).
-import { PROVINCIAS_52_GRAPH } from "./src/lib/constants/seo-data-hydrated";
+// SSOT canónico de las 52 provincias.
+// ────────────────────────────────────────────────────────────────────────────
+// RESTRICCIÓN MEDIDA 2026-12-11: la config se transpila a `next.config.compiled.js`
+// y se evalúa con `require` de Node. En ese contexto NO existen ni el alias `@/`
+// ni la resolución de extensiones implícitas, y `seo-data-hydrated.ts` importa
+// `@/lib/constants/ear-os-ssot`. Por eso la config NO importa el grafo a nivel
+// de módulo: sólo lo carga, ya con el alias resuelto, si alguna regla lo
+// necesita. El build abortaba con «Cannot find module './src/lib/constants/ear-os-ssot'».
+import { createRequire } from "node:module";
+import path from "node:path";
 
 /**
  * SSOT canónico del subdirectorio de artistas.
@@ -35,6 +43,58 @@ const ARTIST_OCCASIONS_SSOT = [
 ] as const;
 
 /**
+ * Carga el grafo de las 52 provincias resolviendo el alias `@/` a mano.
+ *
+ * Por qué: el transpilador de `next.config.ts` emite CommonJS que Node ejecuta
+ * sin el `paths` de `tsconfig.json`. `seo-data-hydrated.ts` importa
+ * `@/lib/constants/ear-os-ssot`, así que un `import` estático de este módulo en
+ * la config rompe el build («Cannot find module»). Aquí se intercepta
+ * `Module._resolveFilename` durante la carga y se reescribe el alias a la ruta
+ * física: el build vuelve a depender de UNA sola fuente de datos.
+ */
+function loadProvinciasGraph(): Record<string, unknown> {
+  const requireFromConfig = createRequire(import.meta.url);
+  const constantsDir = path.resolve(process.cwd(), "src", "lib", "constants");
+  const resolveOriginal = (
+    requireFromConfig("node:module") as {
+      _resolveFilename: (request: string, ...rest: unknown[]) => string;
+    }
+  )._resolveFilename;
+
+  const patched = (request: string, ...rest: unknown[]): string => {
+    if (request.startsWith("@/lib/constants/")) {
+      return path.join(constantsDir, `${request.slice("@/lib/constants/".length)}.ts`);
+    }
+    if (request.startsWith("@/")) {
+      return path.join(process.cwd(), "src", request.slice(2));
+    }
+    // El transpilador de la config YA reescribe `@/lib/constants/X` a la ruta
+    // relativa `./src/lib/constants/X` (sin extensión): se reintenta con `.ts`.
+    const relativeCandidate = path.resolve(process.cwd(), request);
+    if (relativeCandidate.startsWith(constantsDir) && !/\.(ts|tsx|js|mjs|cjs|json)$/.test(relativeCandidate)) {
+      return `${relativeCandidate}.ts`;
+    }
+    return resolveOriginal(request, ...rest);
+  };
+
+  const moduleWithResolver = requireFromConfig("node:module") as unknown as {
+    _resolveFilename: (request: string, ...rest: unknown[]) => string;
+  };
+  moduleWithResolver._resolveFilename = patched;
+  try {
+    const hydrated = requireFromConfig(
+      path.join(constantsDir, "seo-data-hydrated.ts"),
+    ) as { PROVINCIAS_52_GRAPH?: Record<string, unknown> };
+    if (hydrated.PROVINCIAS_52_GRAPH === undefined) {
+      throw new Error("PROVINCIAS_52_GRAPH no exportado por seo-data-hydrated.ts");
+    }
+    return hydrated.PROVINCIAS_52_GRAPH;
+  } finally {
+    moduleWithResolver._resolveFilename = resolveOriginal;
+  }
+}
+
+/**
  * 301 de CONTINUIDAD SEO · LISTADO PROVINCIAL DE FINCAS
  * ────────────────────────────────────────────────────────────────────────────
  * El listado provincial de fincas se movió de `/fincas/{provincia}` a
@@ -44,6 +104,7 @@ const ARTIST_OCCASIONS_SSOT = [
  * íntegra la autoridad SEO a la nueva jerarquía canónica.
  * Lista derivada del SSOT `PROVINCIAS_52_GRAPH` — cero duplicación de datos.
  */
+const PROVINCIAS_52_GRAPH = loadProvinciasGraph();
 const FINCAS_PROVINCIA_REDIRECTS = Object.keys(PROVINCIAS_52_GRAPH).map((provincia) => ({
   source: `/fincas/${provincia}`,
   destination: `/fincas/p/${provincia}`,

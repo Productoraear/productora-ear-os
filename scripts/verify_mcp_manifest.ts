@@ -47,6 +47,8 @@ import {
   verifyMcpManifest,
 } from '../src/lib/mcp/mcp-manifest';
 import { CEO_FORBIDDEN_TOOLS, CEO_TOOL_INPUT_SCHEMAS, CEO_TOOL_NAMES } from '../src/lib/mcp/ceo-query-tools';
+import { CONCIERGE_TOOL_NAMES } from '../src/lib/mcp/concierge-tools';
+import { MCP_CONCIERGE_TOOL_NAMES } from '../src/app/api/mcp/concierge/route';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JSON_ONLY = process.argv.includes('--json');
@@ -198,6 +200,58 @@ async function main(): Promise<void> {
     return typeof hash === 'string' && /^[0-9a-f]{64}$/.test(hash);
   });
   check(recomputedOk, 'P06-8', 'hashes de inputSchema recomputables desde el código vivo');
+
+  // ── T5 · COBERTURA TOTAL DE LA SUPERFICIE MCP (F-22) ──────────────────────
+  // P06-9 y P06-10 cierran el hueco declarado en T4: el manifiesto solo firmaba
+  // el servidor del CEO y las 13 herramientas del Maître y del cotizador MCP
+  // quedaban fuera de la criptografía. Ahora las tres superficies están selladas.
+  const surfaceCounts = {
+    ceo: CEO_TOOL_NAMES.length,
+    concierge: CONCIERGE_TOOL_NAMES.length,
+    budget: MCP_CONCIERGE_TOOL_NAMES.length,
+  } as const;
+  const totalExpected = surfaceCounts.ceo + surfaceCounts.concierge + surfaceCounts.budget;
+  const sanctionedBySurface = verification.sanctionedBySurface;
+
+  const perSurfaceOk =
+    sanctionedBySurface.ceo.length === surfaceCounts.ceo &&
+    sanctionedBySurface.concierge.length === surfaceCounts.concierge &&
+    sanctionedBySurface.budget.length === surfaceCounts.budget;
+  check(
+    perSurfaceOk,
+    'P06-9',
+    `cobertura por superficie · ceo=${sanctionedBySurface.ceo.length}/${surfaceCounts.ceo}` +
+      ` · concierge=${sanctionedBySurface.concierge.length}/${surfaceCounts.concierge}` +
+      ` · budget=${sanctionedBySurface.budget.length}/${surfaceCounts.budget}`,
+  );
+
+  const totalSanctioned =
+    sanctionedBySurface.ceo.length +
+    sanctionedBySurface.concierge.length +
+    sanctionedBySurface.budget.length;
+  check(
+    totalSanctioned === totalExpected,
+    'P06-10',
+    `superficie MCP TOTAL firmada: ${totalSanctioned}/${totalExpected} tools con hash cotejado`,
+  );
+
+  // P06-11 · El denominador no se puede maquillar: el manifiesto en disco declara
+  // exactamente las tools del código, ni una más ni una menos.
+  let declaredTotal = -1;
+  try {
+    const { readFileSync } = await import('node:fs');
+    const raw = JSON.parse(readFileSync(path.join(ROOT, MCP_MANIFEST_PATH), 'utf8')) as {
+      body: { tools: unknown[] };
+    };
+    declaredTotal = raw.body.tools.length;
+  } catch {
+    declaredTotal = -1;
+  }
+  check(
+    declaredTotal === totalExpected,
+    'P06-11',
+    `manifiesto declara ${declaredTotal} tools · código ${totalExpected}`,
+  );
 
   if (JSON_ONLY) {
     console.log(

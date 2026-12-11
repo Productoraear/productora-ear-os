@@ -2,11 +2,47 @@
   "body": {
     "version": 1,
     "alg": "Ed25519",
-    "issuedAt": "2026-12-11T09:34:51.734Z",
+    "issuedAt": "2026-12-11T10:17:19.038Z",
     "issuer": "EAR-OS-ARCHITECT",
     "serverName": "ear-os-ceo-mcp",
     "mutationsBlocked": 8,
     "tools": [
+      {
+        "name": "auditar_rider_acustico",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "98234e45d10ee90fcd5702543e675604f2cc3f1c66325969442e71b08e51442b",
+        "surface": "concierge"
+      },
+      {
+        "name": "calculate_quote",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "4c189d16d90913ea9023ac8c331aee4223dc0d817c5dc04ef2ed9d4ecd87c947",
+        "surface": "budget"
+      },
+      {
+        "name": "consultar_proveedor",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "4cec7bd73fa264748fc28baa8ed940cefe601ecff847f5c43512676b4a94f9d5",
+        "surface": "concierge"
+      },
+      {
+        "name": "expediente_b2g",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "6917d693ec4618f6fb7d68f94a545eccebedcb0613d83e5281661111cde5c6df",
+        "surface": "concierge"
+      },
+      {
+        "name": "get_stashed_demands",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "591a07c6a3a2bb944cb790829a4885156fa0ac226fe30e8da47fcf0af7e28235",
+        "surface": "concierge"
+      },
+      {
+        "name": "list_macro_partidas",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "71fc596a20f27da3dec80050e5d1f553eba34aea24c2853b853488a811e6b892",
+        "surface": "budget"
+      },
       {
         "name": "mcp_consultar_bloqueos_agenda",
         "sideEffects": "read-only",
@@ -21,6 +57,48 @@
         "name": "mcp_sonda_centralita",
         "sideEffects": "read-only",
         "inputSchemaSha256": "9fcbadbb9543ca8f39e176aa77f8f2ed3e82aef3122901bfef2d64fea01bff86"
+      },
+      {
+        "name": "preparar_price_lock",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "8ab512b0d8d79c7f943759d520a11319d8ea060c51aa0b7229682f0a6adadc15",
+        "surface": "concierge"
+      },
+      {
+        "name": "set_selected_services",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "e67df1f60d29610d64801e56f7a9c40044f71537d4e62749283a15d113b54f75",
+        "surface": "budget"
+      },
+      {
+        "name": "simular_presupuesto",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "5513f45630891328c0c83f44cdf7791613b99e665411e7827137037239e8e210",
+        "surface": "concierge"
+      },
+      {
+        "name": "split_soberano",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "33debc127581700819a362b6f1bfbdc8df78b0ed4f98d7f932035f923f3364ea",
+        "surface": "concierge"
+      },
+      {
+        "name": "stash_deferred_demand",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "2416b720d1ac99bdbf836a55eeee929c0a8651ceee74495b7bcf118f966077fa",
+        "surface": "concierge"
+      },
+      {
+        "name": "tarifa_logistica",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "53e5ac705f78ca57f4979bfcf81c91a9d851f44570aceaa443353bba0f0e69a0",
+        "surface": "concierge"
+      },
+      {
+        "name": "verificar_fecha",
+        "sideEffects": "read-only",
+        "inputSchemaSha256": "18fdf807cc548d296a41eb37e7be5ce858bb8671fcdc153a40cce7443c9ce269",
+        "surface": "concierge"
       }
     ]
   }

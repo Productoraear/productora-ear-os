@@ -969,14 +969,12 @@ export const JSON_RPC_ERRORS = Object.freeze({
 });
 
 /**
- * `tools/list`: descriptor + JSON Schema de entrada que el LLM debe respetar.
- * El esquema nace del MISMO Zod que valida en `tools/call`, de modo que lo que
- * se anuncia y lo que se exige no pueden divergir.
+ * Esquema de entrada por herramienta del Maître. Fuente ÚNICA compartida por
+ * `listTools()` y por el manifiesto firmado (`mcp-manifest.ts`): si diverge, el
+ * hash Ed25519 deja de cubrir la superficie y el arnés aborta.
  */
-export function listTools(): {
-  readonly tools: ReadonlyArray<ToolDescriptor & { readonly inputSchema: unknown }>;
-} {
-  const schemaOf: Readonly<Record<ConciergeToolName, z.ZodType>> = {
+export const CONCIERGE_TOOL_INPUT_SCHEMAS: Readonly<Record<ConciergeToolName, z.ZodType>> =
+  Object.freeze({
     tarifa_logistica: tarifaLogisticaInputSchema,
     split_soberano: splitSoberanoInputSchema,
     simular_presupuesto: simularPresupuestoInputSchema,
@@ -987,12 +985,20 @@ export function listTools(): {
     preparar_price_lock: prepararPriceLockInputSchema,
     stash_deferred_demand: stashDeferredDemandInputSchema,
     get_stashed_demands: getStashedDemandsInputSchema,
-  };
+  });
 
+/**
+ * `tools/list`: descriptor + JSON Schema de entrada que el LLM debe respetar.
+ * El esquema nace del MISMO Zod que valida en `tools/call`, de modo que lo que
+ * se anuncia y lo que se exige no pueden divergir.
+ */
+export function listTools(): {
+  readonly tools: ReadonlyArray<ToolDescriptor & { readonly inputSchema: unknown }>;
+} {
   return {
     tools: CONCIERGE_TOOL_MANIFEST.map((descriptor: ToolDescriptor) => ({
       ...descriptor,
-      inputSchema: z.toJSONSchema(schemaOf[descriptor.name]),
+      inputSchema: z.toJSONSchema(CONCIERGE_TOOL_INPUT_SCHEMAS[descriptor.name]),
     })),
   };
 }

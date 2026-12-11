@@ -440,17 +440,25 @@ export async function callConciergeTool(
 /* Transporte HTTP (JSON-RPC 2.0)                                              */
 /* ──────────────────────────────────────────────────────────────────────────── */
 
-/** `tools/list`: descriptor + JSON Schema generado del Zod que valida (MCP). */
-export function listConciergeTools(): { readonly tools: readonly unknown[] } {
-  const schemaOf: Readonly<Record<McpConciergeToolName, z.ZodType>> = {
+/**
+ * Esquema de entrada por herramienta del cotizador MCP. Fuente ÚNICA compartida
+ * por `listConciergeTools()` y por el manifiesto firmado (`mcp-manifest.ts`).
+ * `MCP_BUDGET_TOOL_SCHEMAS` es lo que el sello Ed25519 cubre: si una tool se
+ * añade o su Zod cambia, `npm run verify:mcp-manifest` falla con el hash real.
+ */
+export const MCP_BUDGET_TOOL_SCHEMAS: Readonly<Record<McpConciergeToolName, z.ZodType>> =
+  Object.freeze({
     calculate_quote: calculateArgsSchema,
     set_selected_services: setServicesArgsSchema,
     list_macro_partidas: z.object({}).strict(),
-  };
+  });
+
+/** `tools/list`: descriptor + JSON Schema generado del Zod que valida (MCP). */
+export function listConciergeTools(): { readonly tools: readonly unknown[] } {
   return {
     tools: MCP_CONCIERGE_TOOLS.map((tool) => ({
       ...tool,
-      inputSchema: z.toJSONSchema(schemaOf[tool.name]),
+      inputSchema: z.toJSONSchema(MCP_BUDGET_TOOL_SCHEMAS[tool.name]),
     })),
   };
 }

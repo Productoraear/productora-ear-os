@@ -19,6 +19,14 @@ import {
   type ArtistFormat,
   EDWIN_AGUDELO_PROFILE_360,
 } from '@/lib/artists/artist-360-contract';
+import { LOGISTICA_EUR_PER_KM } from '@/lib/constants/ear-os-ssot';
+
+/**
+ * INV-10 · La tarifa kilométrica del resumen económico se LEE del SSOT.
+ * Antes era el literal «x 1,50 €» mientras `calculateArtistQuote` ya facturaba
+ * 0,50 €/km: la interfaz prometía una tarifa y el motor aplicaba otra.
+ */
+const TARIFA_KM_LABEL = LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',');
 
 export default function Artist360ControlHub() {
   const [activeTab, setActiveTab] = useState<'CACHE' | 'ISRC' | 'SPLIT'>('CACHE');
@@ -193,7 +201,7 @@ export default function Artist360ControlHub() {
                   <span className="text-white font-bold">{quote.baseCacheEur.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between text-zinc-400">
-                  <span>Kilometraje facturable ({quote.chargeableKm} km x 1,50 €):</span>
+                  <span>Kilometraje facturable ({quote.chargeableKm} km x {TARIFA_KM_LABEL} €/km):</span>
                   <span className="text-white">{quote.logisticsTotalEur.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between text-zinc-400">

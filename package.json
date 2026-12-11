@@ -180,6 +180,8 @@
     "verify:mcp-manifest": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_mcp_manifest.ts",
     "seal:mcp-manifest": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_mcp_manifest.ts --seal",
     "verify:tracepropagation": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_trace_propagation.ts",
+    "pbt:invariants": "node ./node_modules/tsx/dist/cli.mjs scripts/run_pbt_invariants.ts",
+    "verify:rgpd-consent": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_rgpd_consent.ts",
     "verify:sentinel-coverage": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_sentinel_coverage.ts",
     "verify:no-weak-random": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_no_weak_random.ts",
     "verify:ceo-mcp": "node ./node_modules/tsx/dist/cli.mjs scripts/verify_ceo_mcp_console.ts",
@@ -293,7 +295,9 @@
     "puppeteer": "^25.10.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "react": "19.2.6",

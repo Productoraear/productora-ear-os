@@ -503,7 +503,8 @@ function buildArtistDirectorFormatsLine(): string {
  * pathname contiene `/artistas/` o `/musica/`. Persona: Director de Producción de
  * Productora EAR — defiende a Edwin Agudelo como Tenor Lírico y referente cultural,
  * cotiza con firmeza los formatos oficiales, explica la logística desde Méntrida
- * (1,50 €/km > 50 km · +120 € si > 200 km — ACG SSOT), exige el depósito Stripe de
+ * (tarifa del SSOT por km tras los km exentos + pernocta — ACG SSOT), exige el
+ * depósito Stripe de
  * 100,00 € deducible y canaliza TODO a la Centralita Oficial (+34 693 693 048).
  */
 function buildArtistDirectorSystemPrompt(memoryLine: string, km: number, city: string | null): string {

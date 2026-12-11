@@ -1,6 +1,14 @@
-import { LIMITE_SPL_DB, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
-import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
-import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
+import {
+  DEPOSITO_STRIPE_EUR,
+  HORA_FIN_HOTEL,
+  LIMITE_SPL_DB,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SUPLEMENTO_HOTEL_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+  WATTS_PER_PAX,
+} from '@/lib/constants/ear-os-ssot';
 /**
  * EAR OS — AUTONOMOUS COMMERCE GRID (ACG) · DECISION ENGINE
  * ==================================================================
@@ -9,8 +17,8 @@ import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
  *
  * REGLAS DE NEGOCIO INMUTABLES (SSOT S-CLASS — reflejadas, no duplicadas):
  * - Tarifa Base Solista (Edwin Agudelo): 350,00 €.
- * - Logística: 0,50 €/km desde Méntrida a partir del km 50.
- * - Suplemento hotelero: +120,00 € si hora de fin >= 01:00 AM o distancia > 200 km.
+ * - Logística: 0,50 €/km desde Méntrida a partir del km 100 (sanción CEO).
+ * - Suplemento hotelero: +80,00 € si hora de fin >= 01:00 AM o distancia > 200 km.
  * - Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME.
  * - Cierre: Depósito de 100,00 € en Stripe (Price-Lock SHA-256 válido 24h-72h).
  * - Rider Acústico: 12 W/pax (Bose F1 812 / S1 Pro, Shure Beta 87A).
@@ -23,15 +31,20 @@ import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 /* ------------------------------------------------------------------ */
 /* Constantes SSOT (espejo seguro de cliente)                          */
 /* ------------------------------------------------------------------ */
+// T5 · FASE 1: los cuatro parámetros logísticos se DERIVAN de la Zona Cero.
+// Antes eran literales (tarifa vieja por km · 50 km · 120 € · hora 3) que
+// sobrevivían a la sanción del CEO, dejando tres copias de la tarifa antigua en
+// el copy del concierge, del compilador híbrido y del cortafuegos
+// anti-alucinación (INV-10 + `npm run audit:tariff-copy`). Ahora hay una fuente.
 
 export const ACG_SSOT = {
   HUB_MENTRIDA: 'Méntrida, Toledo (Hub Central EAR)',
-  BASE_SOLISTA_EUR: 350,
-  LOGISTICA_EUR_KM: 1.5,
-  KM_EXENTO: 50,
-  SUPLEMENTO_HOTELERO_EUR: 120,
-  HOTEL_KM_UMBRAL: 200,
-  HORA_LIMITE_NOCTURNA: 3, // 01:00 AM
+  BASE_SOLISTA_EUR: TARIFA_BASE_SOLISTA_EUR,
+  LOGISTICA_EUR_KM: LOGISTICA_EUR_PER_KM,
+  KM_EXENTO: LOGISTICA_KM_EXENTOS,
+  SUPLEMENTO_HOTELERO_EUR: SUPLEMENTO_HOTEL_EUR,
+  HOTEL_KM_UMBRAL: LOGISTICA_KM_HOTEL,
+  HORA_LIMITE_NOCTURNA: HORA_FIN_HOTEL, // 01:00 AM (SSOT)
   DEPOSITO_STRIPE_EUR,
   SPLIT: { artista: 0.8, earOs: 0.1, vimume: 0.1 },
   WATTS_PER_PAX,
@@ -306,7 +319,7 @@ export function acgReducer(state: AcgState, action: AcgAction): AcgState {
 }
 
 /* ------------------------------------------------------------------ */
-/* Cálculo logístico SSOT (0,50 €/km desde km 50 + hotel 120 €)        */
+/* Cálculo logístico SSOT (tarifa SSOT por km tras los km exentos + pernocta)  */
 /* ------------------------------------------------------------------ */
 
 export interface LogisticsBreakdown {

@@ -242,12 +242,12 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
               <dd className="text-white">{logistics.billableKm} km</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-white/50">Coste km × {ACG_SSOT.LOGISTICA_EUR_KM} €</dt>
+              <dt className="text-white/50">Coste km × {ACG_SSOT.LOGISTICA_EUR_KM.toFixed(2).replace('.', ',')} €</dt>
               <dd className="text-white">{formatEur(logistics.kmCost)} €</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-white/50">Suplemento hotel</dt>
-              <dd className="text-white">{logistics.requiresAccommodation ? '+120,00 €' : '0,00 €'}</dd>
+              <dd className="text-white">{logistics.requiresAccommodation ? `+${ACG_SSOT.SUPLEMENTO_HOTELERO_EUR.toFixed(2).replace('.', ',')} €` : '0,00 €'}</dd>
             </div>
             <div className="border-t border-white/10 pt-2 flex justify-between text-sm">
               <dt className="text-white/60">Total logística</dt>

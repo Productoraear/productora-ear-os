@@ -90,7 +90,8 @@ const OTZARRETA_AUTHORIZED_AMOUNTS = new Set<number>([
 /**
  * Importes canónicos de la vertical artística (Directiva CEO §2) derivados de los
  * catálogos SSOT: escalera polimórfica de Edwin Agudelo, formatos mariachi y la
- * logística ACG (1,50 €/km · +120 € pernocta). Sin literales sueltos (INV-10).
+ * logística ACG (`ACG_SSOT.LOGISTICA_EUR_KM` €/km · `ACG_SSOT.SUPLEMENTO_HOTELERO_EUR` €
+ * de pernocta, ambos derivados de la Zona Cero). Sin literales sueltos (INV-10).
  */
 const ARTIST_CATALOG_AUTHORIZED_AMOUNTS: readonly number[] = Object.freeze([
   ...EDWIN_AGUDELO_POLYMORPHIC_FORMATS.flatMap((f) => [f.basePrice, f.priceRangeMaxEur ?? -1]).filter((p) => p >= 0),
@@ -110,8 +111,16 @@ const CANONICAL_AUTHORIZED_AMOUNTS = new Set<number>([
   TARIFA_ESTANDAR_SOLISTA_EUR, // 550
   DEPOSITO_STRIPE_EUR, // 100
   SUPLEMENTO_HOTEL_EUR, // 80
-  LOGISTICA_EUR_PER_KM, // 0.5
+  LOGISTICA_EUR_PER_KM, // 0.5 (sanción CEO)
   40,
+  // Los parámetros logísticos restantes entran por IDENTIDAD desde el SSOT
+  // (espejo `ACG_SSOT`): el cortafuegos no puede autorizar una cifra que la
+  // Zona Cero no publique. `logística > 200 km` y `fin >= 01:00` son cifras
+  // canónicas que el Motor de Dirección cita en el copy.
+  ACG_SSOT.LOGISTICA_EUR_KM,
+  ACG_SSOT.SUPLEMENTO_HOTELERO_EUR,
+  ACG_SSOT.HOTEL_KM_UMBRAL,
+  ACG_SSOT.KM_EXENTO,
   ...ARTIST_CATALOG_AUTHORIZED_AMOUNTS,
   ...OTZARRETA_AUTHORIZED_AMOUNTS,
 ]);

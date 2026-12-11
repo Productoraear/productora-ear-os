@@ -3,13 +3,23 @@
 // src/features/landing/components/MentridaFleetTracker.tsx
 //
 // WIDGET TÁCTICO DE TELEMETRÍA Y DISTANCIA
-// Detecta la provincia, muestra la distancia desde Méntrida, tarifa 0,50 €/km
-// (gratis los primeros 50 km) y la Garantía de Relevo Uber 0% cancelaciones.
+// Detecta la provincia y muestra la distancia desde Méntrida con la tarifa
+// kilométrica del SSOT (0,50 €/km tras los km exentos) y la Garantía de Relevo
+// Uber 0% cancelaciones.
+//
+// INV-10 · Cero precios hardcodeados: la tarifa y los km exentos se LEEN de la
+// Zona Cero. Antes este widget pintaba «× 1,50 €» y «primeros 50 km» mientras el
+// motor ya facturaba 0,50 €/km desde el km 100: el cliente veía un número y se
+// le cobraba otro (Ley 3/1991 · publicidad engañosa).
 
 import { useMemo } from 'react';
+import { LOGISTICA_EUR_PER_KM, LOGISTICA_KM_EXENTOS } from '@/lib/constants/ear-os-ssot';
 import type { MentridaLogistics } from '@/lib/seo/searchIntentEngine';
 
 const ACCENT = '#00E5FF';
+
+/** Formato español de la tarifa: 0.5 → «0,50». */
+const TARIFA_KM_LABEL = LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',');
 
 interface MentridaFleetTrackerProps {
   logistics: MentridaLogistics;
@@ -56,7 +66,9 @@ export default function MentridaFleetTracker({ logistics }: MentridaFleetTracker
       <div className="mt-3 rounded-xl bg-[#030305] border border-white/10 p-4 font-mono">
         <p className="text-[10px] uppercase tracking-wider text-white/40">Tarifa kilométrica transparente</p>
         <p className="text-lg text-white font-bold mt-1">
-          {logistics.billableKm > 0 ? `${logistics.billableKm} km × 1,50 €` : 'Gratis (primeros 50 km)'}
+          {logistics.billableKm > 0
+            ? `${logistics.billableKm} km × ${TARIFA_KM_LABEL} €/km`
+            : `Gratis (primeros ${LOGISTICA_KM_EXENTOS} km)`}
           <span className="text-white/40 text-sm"> = {logistics.kmFee.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</span>
         </p>
         {logistics.isHotelApplied && (

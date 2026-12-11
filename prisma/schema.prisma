@@ -2088,3 +2088,151 @@ model HomeAct {
   @@index([orderIndex], name: "idx_home_act_order")
   @@map("home_acts")
 }
+
+// ==========================================
+// 🛡️ T5 · AUDITORÍA APPEND-ONLY SIN PII (P-07 · F-22)
+// ==========================================
+// Problema que resuelve: `src/lib/observability/trace-context.ts` produce un
+// `AuditEvent` encadenado por SHA-256 (`previousHash` → `eventHash`) que hasta
+// T5 NO se persistía en ninguna parte. Un ledger de auditoría en memoria es un
+// adorno: se pierde en cada redeploy de Coolify y no sirve como prueba ante una
+// reclamación («pagué y no veo mi reserva») ni ante una inspección.
+//
+// Invariantes:
+//   · `payloadSha256` es la ÚNICA huella del payload (INV-14: cero PII).
+//   · `previousHash` + `eventHash` encadenan los eventos: la fila N-1 sella la
+//     fila N. Manipular una fila rompe la cadena (`verifyAuditChain()`).
+//   · `seq` único: ancla de idempotencia (N reintentos = 1 fila, INV-08).
+//   · `@@unique([traceId, spanId, action])`: no se duplica el MISMO paso de la
+//     MISMA traza cuando el header W3C se reenvía.
+//   · Sin `updatedAt`: un evento de auditoría no se edita. Solo se inserta.
+//   · Inmutabilidad en el MOTOR (aprobación CEO 2026-12-11): la migración crea
+//     `CREATE RULE … DO INSTEAD NOTHING` para UPDATE y DELETE.
+model AuditEvent {
+  id                  String   @id @default(cuid())
+  /// Secuencia monotónica del ledger. Clave de idempotencia.
+  seq                 Int      @unique
+  /// W3C trace-id (32 hex): correlaciona n8n ⇄ Stripe ⇄ MCP ⇄ interno.
+  traceId             String
+  /// Span-id (16 hex) que originó la decisión.
+  spanId              String
+  /// Destino: n8n | stripe | mcp | internal (vocabulario cerrado).
+  target              String
+  /// Acción auditada (`quote.lock`, `checkout.create`, `dsar.received`, ...).
+  action              String
+  /// Quién ejecutó: `system` | `ai:<agente>` | `user:<id opaco>` | `cron`. CERO PII.
+  actor               String   @default("system")
+  /// ALLOW | DENY | ESCALATE_HITL (vocabulario cerrado).
+  decision            String
+  /// Autonomía declarada del flujo (%). > 90 ⇒ ESCALATE_HITL (AGENTS §2).
+  autonomyPct         Int      @default(0)
+  /// NOT_REQUIRED | PENDING | APPROVED | REJECTED.
+  humanInTheLoopState String   @default("NOT_REQUIRED")
+  /// SHA-256 (64 hex) del payload canónico. El payload NO se guarda.
+  payloadSha256       String
+  /// Hash del evento anterior (64 hex). Semilla = 64 ceros (AUDIT_GENESIS_HASH).
+  previousHash        String
+  /// SHA-256 del propio evento (64 hex), calculado por `createAuditEvent()`.
+  eventHash           String
+  /// live | static — AF-1: un evento simulado no puede parecer medido.
+  source              String   @default("live")
+  decidedAt           DateTime @default(now())
+
+  @@unique([traceId, spanId, action], name: "uniq_auditevent_trace_step")
+  @@index([traceId], name: "idx_auditevent_trace")
+  @@index([decidedAt], name: "idx_auditevent_decided")
+  @@index([decision], name: "idx_auditevent_decision")
+  @@index([humanInTheLoopState], name: "idx_auditevent_hitl")
+  @@map("audit_events")
+}
+
+
+// ==========================================
+// ⚖️ T5 · RGPD — CONSENTIMIENTO PERSISTIDO CON VERSIÓN DE POLÍTICA
+// ==========================================
+// Problema que resuelve: el alta de afiliados
+// (`src/app/api/affiliates/register/route.ts`) escribe `User` en Prisma y el
+// resto en una bóveda JSON, SIN ningún registro de consentimiento. El RGPD
+// (art. 7) exige poder DEMOSTRAR que el interesado consintió, con la versión
+// exacta de la política vigente y el canal por el que lo hizo.
+//
+//   · Inmutable como prueba: `policyVersion` + `policySha256` sellan el texto
+//     exacto aceptado; si mañana cambia la política, el histórico sigue siendo
+//     válido y demostrable.
+//   · `@@unique([subjectRef, policyId, policyVersion])` ⇒ N clics de «acepto» =
+//     1 fila por versión (idempotencia).
+//   · CERO PII directa: `subjectRef` es la referencia opaca ya existente
+//     (`User.id` o `affiliateCode`). El email/teléfono vive en `User`.
+//   · `withdrawnAt` sin borrar la fila: la retirada es un HECHO que también hay
+//     que poder probar.
+model ConsentRecord {
+  id            String    @id @default(cuid())
+  /// Referencia opaca del interesado (`User.id` / `affiliateCode`). No es PII.
+  subjectRef    String
+  /// AFFILIATE | PROVIDER | CLIENT | LEAD | ARTIST.
+  subjectType   String
+  /// `privacy` | `marketing` | `cookies_analytics`.
+  policyId      String
+  /// Versión semántica del texto aceptado (ej. `2026-12-01`).
+  policyVersion String
+  /// SHA-256 del texto EXACTO mostrado al usuario. Prueba de qué aceptó.
+  policySha256  String
+  /// web_form | api | whatsapp | phone | paper.
+  channel       String
+  /// URL canónica donde se otorgó (trazabilidad comercial, AF-4).
+  sourceUrl     String?
+  /// live | static (AF-1): no se disfraza un consentimiento importado.
+  source        String    @default("live")
+  grantedAt     DateTime  @default(now())
+  /// Retirada: se marca, nunca se borra el hecho.
+  withdrawnAt   DateTime?
+  /// CONSENT | CONTRACT | LEGAL_OBLIGATION | LEGITIMATE_INTEREST.
+  lawfulBasis   String    @default("CONSENT")
+
+  @@unique([subjectRef, policyId, policyVersion], name: "uniq_consent_subject_policy")
+  @@index([subjectRef], name: "idx_consent_subject")
+  @@index([policyId, policyVersion], name: "idx_consent_policy")
+  @@index([grantedAt], name: "idx_consent_granted")
+  @@map("consent_records")
+}
+
+// ==========================================
+// ⚖️ T5 · RGPD — DSAR (DERECHOS DEL INTERESADO, ARTS. 15-22)
+// ==========================================
+// Problema que resuelve: no existe canal persistido para acceso, rectificación,
+// supresión, portabilidad u oposición. Sin plazo medido (`dueAt`) y sin estado
+// `RESOLVED`, el plazo legal de un mes (art. 12.3) es una promesa verbal.
+//
+//   · Plazo SIEMPRE calculado: `dueAt` es obligatorio. Un DSAR sin fecha límite
+//     es un DSAR perdido.
+//   · `requestType` cerrado por `DSAR_REQUEST_TYPES` (`consent.contract.ts`).
+//   · `subjectRef` opaco: el interesado se resuelve contra `User`, no se
+//     duplica aquí.
+//   · `evidenceSha256`: huella de lo entregado/ejecutado (prueba de respuesta).
+model DsarRequest {
+  id             String    @id @default(cuid())
+  /// Referencia opaca del interesado. CERO PII directa (INV-14).
+  subjectRef     String
+  /// ACCESS | RECTIFICATION | ERASURE | PORTABILITY | RESTRICTION | OBJECTION.
+  requestType    String
+  /// RECEIVED | IDENTITY_PENDING | IN_PROGRESS | RESOLVED | REJECTED.
+  status         String    @default("RECEIVED")
+  /// web_form | api | email | whatsapp | phone.
+  channel        String
+  /// Texto libre YA redactado de PII por `redactPii()` antes de escribir.
+  detailRedacted String?   @db.Text
+  receivedAt     DateTime  @default(now())
+  /// receivedAt + 1 mes (art. 12.3 RGPD). Obligatorio por diseño.
+  dueAt          DateTime
+  resolvedAt     DateTime?
+  /// SHA-256 del expediente de respuesta entregado.
+  evidenceSha256 String?
+  /// live | static (AF-1).
+  source         String    @default("live")
+
+  @@unique([subjectRef, requestType, receivedAt], name: "uniq_dsar_subject_type_time")
+  @@index([status, dueAt], name: "idx_dsar_status_due")
+  @@index([subjectRef], name: "idx_dsar_subject")
+  @@map("dsar_requests")
+}
+

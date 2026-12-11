@@ -300,7 +300,38 @@ for (const row of results) tally[row.status] += 1;
 
 const p0Fails = results.filter((row) => row.p0 && row.status !== 'VERIFICADO');
 const score = tally.VERIFICADO;
-const verdict = p0Fails.length === 0 && !(STRICT && tally.PARCIAL > 0) ? 'VERDE' : 'ROJO';
+
+/**
+ * VEREDICTO ESTRICTO (§13 · SIG-2 · AF-5):
+ *   · Cualquier ítem P0 que no esté VERIFICADO ⇒ ROJO (PARCIAL incluido: una
+ *     sonda que existe pero no mide no es una prueba, y `SIN_EVIDENCIA` es el
+ *     hueco desnudo).
+ *   · Con `--strict`, cualquier ítem (también P1) no VERIFICADO ⇒ ROJO.
+ * Antes el veredicto sólo miraba `!== 'VERIFICADO'` de los P0 sin nombrar el
+ * motivo: bajaba a ROJO, pero el acta no decía si faltaba el comando o la
+ * medición. Ahora se publica la causa exacta por ítem bloqueante.
+ */
+const anyP0NotVerified = p0Fails.length > 0;
+const strictBlocks = STRICT && tally.PARCIAL + tally.SIN_EVIDENCIA > 0;
+const verdict = anyP0NotVerified || strictBlocks ? 'ROJO' : 'VERDE';
+const blockingReasons = [
+  ...p0Fails.map((row) => ({
+    n: row.n,
+    status: row.status,
+    reason: row.status === 'SIN_EVIDENCIA' ? 'P0_SIN_EVIDENCIA' : 'P0_NO_VERIFICADO',
+    detail: row.detail,
+  })),
+  ...(STRICT
+    ? results
+        .filter((row) => !row.p0 && row.status !== 'VERIFICADO')
+        .map((row) => ({
+          n: row.n,
+          status: row.status,
+          reason: 'STRICT_NO_VERIFICADO',
+          detail: row.detail,
+        }))
+    : []),
+];
 
 const report = {
   schema: 'ear-os/omega-rojo-scorecard/1.0',
@@ -313,7 +344,8 @@ const report = {
     verificado: tally.VERIFICADO,
     parcial: tally.PARCIAL,
     sin_evidencia: tally.SIN_EVIDENCIA,
-    p0_bloqueantes: p0Fails.map((row) => row.n)
+    p0_bloqueantes: p0Fails.map((row) => row.n),
+    blocking_reasons: blockingReasons,
   },
   money_path: { audited: MONEY_PATH, missing: MONEY_PATH_MISSING },
   items: results
@@ -341,6 +373,14 @@ if (JSON_ONLY) {
   if (p0Fails.length) {
     console.log('P0 BLOQUEANTES: ' + p0Fails.map((row) => '#' + row.n).join(', ') +
       ' -> no se firma nucleo 8/8 (SIG-2).');
+    for (const blocking of blockingReasons.filter((entry) => entry.n <= 8 || entry.reason !== 'STRICT_NO_VERIFICADO')) {
+      console.log('  · [OMEGA-' + String(blocking.n).padStart(2, '0') + '] ' + blocking.reason + ' :: ' + blocking.detail);
+    }
+  } else if (verdict === 'ROJO') {
+    console.log('VEREDICTO ROJO por --strict: hay ítems P1 sin evidencia medida.');
+    for (const blocking of blockingReasons) {
+      console.log('  · [OMEGA-' + String(blocking.n).padStart(2, '0') + '] ' + blocking.reason + ' :: ' + blocking.detail);
+    }
   }
 }
 

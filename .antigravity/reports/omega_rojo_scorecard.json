@@ -1,6 +1,6 @@
 {
   "schema": "ear-os/omega-rojo-scorecard/1.0",
-  "generated_at": "2026-12-11T09:51:52.649Z",
+  "generated_at": "2026-12-11T11:49:54.306Z",
   "root": "D:\\EAR_OS_V2\\EAR_OS_V2",
   "score": "20/20",
   "verdict": "VERDE",
@@ -9,7 +9,8 @@
     "verificado": 20,
     "parcial": 0,
     "sin_evidencia": 0,
-    "p0_bloqueantes": []
+    "p0_bloqueantes": [],
+    "blocking_reasons": []
   },
   "money_path": {
     "audited": [
