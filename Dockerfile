@@ -57,7 +57,38 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 # puente Harvey -> EAR OS devuelve 503 'table does not exist' para siempre.
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules/prisma ./node_modules/prisma
-COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma ./node_modules/@prisma
+
+# Ω ÁRBOL DE DEPENDENCIAS DEL CLI DE PRISMA (cierre transitivo medido, no supuesto).
+# Copiar `node_modules/@prisma` a secas dejaba el runner con un CLI MUDO:
+#   node node_modules/prisma/build/index.js migrate deploy
+#   -> MODULE_NOT_FOUND .../node_modules/@prisma/config/dist/index.js:22981
+# La línea que revienta es `require("jiti")` dentro de
+# `loadConfigFromFile()` (@prisma/config 6.12.0), y `jiti` vive en el nivel
+# superior de node_modules, NO dentro de @prisma. El standalone de Next sólo
+# rastrea lo que importa el BUNDLE de la app, así que no lleva ni `prisma` ni
+# `jiti`: se copian explícitamente los 6 paquetes de @prisma y `jiti`.
+# Cierre verificado sobre package-lock.json (9 nodos, 0 huérfanos):
+#   prisma                    -> @prisma/config, @prisma/engines
+#   @prisma/config            -> jiti
+#   @prisma/engines           -> @prisma/debug, @prisma/engines-version,
+#                                @prisma/fetch-engine, @prisma/get-platform
+#   @prisma/fetch-engine      -> @prisma/debug, @prisma/engines-version, @prisma/get-platform
+#   @prisma/get-platform      -> @prisma/debug
+#   @prisma/debug, @prisma/engines-version, jiti -> sin dependencias
+# (`typescript` es peer OPCIONAL: el runner ya lo trae desde el standalone;
+#  sin `prisma.config.ts` en la imagen, jiti ni siquiera llega a compilar TS.)
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma/config ./node_modules/@prisma/config
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma/debug ./node_modules/@prisma/debug
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma/engines ./node_modules/@prisma/engines
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma/engines-version ./node_modules/@prisma/engines-version
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma/fetch-engine ./node_modules/@prisma/fetch-engine
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma/get-platform ./node_modules/@prisma/get-platform
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/jiti ./node_modules/jiti
+
+# `@prisma/client` lo aporta el standalone (lo importa la app en runtime), pero si
+# el tracer lo dejase fuera el healthcheck no podría leer las tablas. Se copia
+# desde el builder para que el runner nunca dependa de esa suposición.
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma/client ./node_modules/@prisma/client
 
 # Ω BÓVEDA B2G: /api/b2g/generate-offer lee placsp_harvested_tenders.json con `fs`
 # en tiempo de petición. `outputFileTracingExcludes` (next.config.ts) excluye

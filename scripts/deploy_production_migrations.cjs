@@ -32,8 +32,21 @@
  *   node scripts/deploy_production_migrations.cjs --url="postgresql://…" --require=LiveTelemetryPing
  *   node scripts/deploy_production_migrations.cjs --check-only   (sin aplicar)
  *
- * Variables de entorno aceptadas, en orden: POSTGRES_PRISMA_URL,
- * POSTGRES_URL_NON_POOLING, DATABASE_URL, EAR_VERIFY_DATABASE_URL.
+ * Variables de entorno aceptadas, en orden de prioridad para DDL:
+ *   1. POSTGRES_URL_NON_POOLING  (conexión DIRECTA, normalmente :5432)
+ *   2. DATABASE_URL
+ *   3. EAR_VERIFY_DATABASE_URL
+ *   4. POSTGRES_PRISMA_URL       (pooler pgbouncer, normalmente :6543)
+ * La conexión directa va PRIMERO a propósito: las migraciones de Prisma abren
+ * una transacción larga y toman un advisory lock; un pooler tipo pgbouncer en
+ * modo transaction (:6543) no garantiza sesión estable y devuelve errores
+ * intermitentes (`prepared statement already exists`, lock perdido a mitad del
+ * DDL). Si sólo existe la URL del pooler se usa igualmente, pero el script lo
+ * DECLARA en la salida (`DB_SOURCE_ROLE=pooled`) en vez de fingir que es directa.
+ * `prisma/schema.prisma` declara `url = env("POSTGRES_PRISMA_URL")` y
+ * `directUrl = env("POSTGRES_URL_NON_POOLING")`; este script inyecta ambas en el
+ * proceso hijo con el MISMO valor resuelto para que el CLI y el cliente lean la
+ * misma base (si sólo se inyecta una, Prisma cae en la otra y migra a ciegas).
  * Este script NUNCA imprime la contraseña de la URL (sólo host/puerto/base).
  * ════════════════════════════════════════════════════════════════════════════
  */
@@ -53,11 +66,33 @@ const MIGRATE_TIMEOUT_MS = 180_000;
 const CONNECT_TIMEOUT_MS = 8_000;
 
 const ENV_KEYS = [
-  'POSTGRES_PRISMA_URL',
+  // 1º CONEXIÓN DIRECTA: es la única topología que garantiza sesión estable,
+  // advisory lock y transacción larga para DDL. Coolify la publica en :5432.
   'POSTGRES_URL_NON_POOLING',
   'DATABASE_URL',
   'EAR_VERIFY_DATABASE_URL',
+  // ÚLTIMO RECURSO: pooler (pgbouncer transaction mode, :6543). Sirve para
+  // consultas, no para migrar con garantías.
+  'POSTGRES_PRISMA_URL',
 ];
+
+/**
+ * Puertos de pooler conocidos (Supabase/pgbouncer) y parámetros que delatan un
+ * pooler. Sólo se usa para ETIQUETAR la fuente en la salida: si es pooled, el
+ * operador debe saberlo antes de firmar un DDL.
+ */
+const POOLER_PORTS = new Set(['6543', '6432']);
+function isPooledUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (POOLER_PORTS.has(parsed.port)) return true;
+    const mode = parsed.searchParams.get('pgbouncer');
+    if (mode === 'true') return true;
+    return parsed.searchParams.has('connection_limit');
+  } catch {
+    return false;
+  }
+}
 
 const EXIT = Object.freeze({
   OK: 0,
@@ -98,15 +133,35 @@ function redact(rawUrl) {
 
 function resolveDatabaseUrl() {
   const explicit = arg('url', '');
-  if (explicit) return { url: explicit, source: '--url' };
+  if (explicit) return { url: explicit, source: '--url', role: isPooledUrl(explicit) ? 'pooled' : 'direct' };
 
   for (const key of ENV_KEYS) {
     const value = process.env[key];
     if (typeof value === 'string' && value.trim().length > 0) {
-      return { url: value.trim(), source: key };
+      const url = value.trim();
+      return { url, source: key, role: isPooledUrl(url) ? 'pooled' : 'direct' };
     }
   }
-  return { url: '', source: 'none' };
+  return { url: '', source: 'none', role: 'none' };
+}
+
+function printHelp() {
+  log('deploy_production_migrations.cjs — prisma migrate deploy fail-closed');
+  log('');
+  log('USO:');
+  log('  node scripts/deploy_production_migrations.cjs [opciones]');
+  log('');
+  log('OPCIONES:');
+  log('  --url=<postgresql://…>   fuerza la cadena de conexión (gana sobre el entorno)');
+  log('  --require=A,B            tablas que deben existir y ser legibles (def. LiveTelemetryPing)');
+  log('  --allow-baseline         marca como aplicadas las migraciones ya presentes (P3005)');
+  log('  --check-only             sólo healthcheck, no aplica DDL');
+  log('  --help                   esta ayuda');
+  log('');
+  log(`PRIORIDAD DE CONEXION PARA DDL: ${ENV_KEYS.join(' > ')}`);
+  log('  (la conexión DIRECTA va primero: el pooler pgbouncer :6543 no garantiza advisory lock)');
+  log('');
+  log('EXIT CODES: 0 OK · 2 SIN_EVIDENCIA · 3 CONEXION · 4 MIGRACION · 5 HEALTHCHECK');
 }
 
 function isPostgresUrl(rawUrl) {
@@ -371,12 +426,17 @@ async function healthcheckTables(tables, url) {
 async function main() {
   log('--- DEPLOY DE MIGRACIONES A PRODUCCION (fail-closed) ---');
 
-  const { url, source } = resolveDatabaseUrl();
+  if (hasFlag('help') || hasFlag('h')) {
+    printHelp();
+    return;
+  }
+
+  const { url, source, role } = resolveDatabaseUrl();
   if (!url) {
     fail(
       EXIT.SIN_EVIDENCIA,
       `No hay URL de base de datos (revisadas: ${ENV_KEYS.join(', ')}). No se firma un verde inventado.`,
-      'Exporta POSTGRES_PRISMA_URL (o pasa --url=…) con la cadena de PostgreSQL de Coolify.',
+      'Exporta POSTGRES_URL_NON_POOLING (conexión directa :5432) o pasa --url=… con la cadena de PostgreSQL de Coolify.',
     );
   }
 
@@ -390,7 +450,14 @@ async function main() {
 
   const target = parseTarget(url);
   log(`DB_SOURCE=${source}`);
+  log(`DB_SOURCE_ROLE=${role}`);
   log(`DB_TARGET=${redact(url)}`);
+  if (role === 'pooled') {
+    log(
+      'AVISO: la fuente resuelta es un POOLER (pgbouncer). El DDL puede fallar por advisory lock/sesión. ' +
+        'Exporta POSTGRES_URL_NON_POOLING (:5432 directa) para migrar con garantías.',
+    );
+  }
 
   // 1. Conexión real por TCP antes de invocar el CLI (8 s, Ley del AbortController).
   const tcp = await probeTcp(target.hostname, target.port);

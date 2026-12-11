@@ -129,6 +129,7 @@
     "verify:production-migrations": "node scripts/verify_production_migrations_deploy.cjs",
     "verify:firebase-pem": "node scripts/verify_firebase_pem_normalization.cjs",
     "verify:dockerignore": "node scripts/verify_dockerignore_packaging.cjs",
+    "verify:prisma-runner-tree": "node scripts/verify_prisma_cli_runner_tree.cjs",
     "verify:b2g-ceiling": "node --experimental-loader ./scripts/lib/ts-alias-loader.mjs scripts/verify_b2g_generate_offer_ceiling.mjs",
     "db:migrate:production": "node scripts/deploy_production_migrations.cjs",
     "verify:network": "npx tsx scripts/verify_mariachi_network_offer.ts",
