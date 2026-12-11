@@ -71,7 +71,7 @@ export const ARTIST_FORMATS: readonly SClassArtistFormat[] = Object.freeze([
     name: 'Mariachi Imperial de Bilbao - Dúo Serenata',
     role: '2 músicos · Voz y vihuela',
     category: 'mariachi',
-    baseRate: 350.0,
+    baseRate: MARIACHI_FORMAT_BY_ID.solista.basePrice,
     members: 2,
     rating: 4.9,
     reviews: 41,
@@ -83,12 +83,14 @@ export const ARTIST_FORMATS: readonly SClassArtistFormat[] = Object.freeze([
     rider: 'Equipamiento acústico portátil',
   },
   {
-    id: 'mariachi-trio-490',
+    id: 'mariachi-trio-ssot',
     ssotFormatId: 'cuarteto',
     name: 'Mariachi Imperial de Bilbao - Trío Banquete',
     role: '3 músicos · Trompeta, vihuela y guitarrón',
     category: 'mariachi',
-    baseRate: 490.0,
+    // Escalón de entrada de grupo del SSOT (`grupo-6-mariachi` = 600 €).
+    // Antes: 490 € literales, una tercera escalera que no existía en el SSOT.
+    baseRate: MARIACHI_FORMAT_BY_ID.cuarteto.basePrice,
     members: 3,
     rating: 4.9,
     reviews: 34,
@@ -212,7 +214,7 @@ export const ARTIST_FORMAT_BY_ID: Readonly<Record<string, SClassArtistFormat>> =
 export const ARTIST_FORMAT_BY_SSOT_ID: Readonly<Record<MariachiFormatId, SClassArtistFormat>> =
   Object.freeze({
     solista: ARTIST_FORMAT_BY_ID['edwin-solista'],
-    cuarteto: ARTIST_FORMAT_BY_ID['mariachi-trio-490'],
+    cuarteto: ARTIST_FORMAT_BY_ID['mariachi-trio-ssot'],
     gala: ARTIST_FORMAT_BY_ID['mariachi-imperial'],
     monumental: ARTIST_FORMAT_BY_ID['mariachi-gran-ensamble'],
   });

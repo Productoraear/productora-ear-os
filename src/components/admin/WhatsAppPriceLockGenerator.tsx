@@ -1,39 +1,38 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   MessageCircle,
   Copy,
   Check,
   ExternalLink,
   Lock,
-  Sparkles,
   Calendar,
   MapPin,
   User,
   Music,
   Send,
   ShieldCheck,
+  AlertTriangle,
 } from 'lucide-react';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { ARTIST_FORMATS } from '@/lib/reservar/solista-catalog';
 import {
-  TARIFA_BASE_SOLISTA_EUR,
-  DEPOSITO_STRIPE_EUR,
-  CENTRALITA_EAR_OS,
-} from '@/lib/constants/ear-os-ssot';
+  computeSolistaPresupuesto,
+  defaultSolistaFormat,
+  resolveSolistaFormat,
+} from '@/lib/reservar/solista-pricing';
+import { buildReservaSolistaLink } from '@/lib/reservar/solista-link';
+import {
+  buildLeadIntakeId,
+  buildLeadIntakePayload,
+  describeLeadIntakeResponse,
+  toOriginPathname,
+  type LeadIntakeOutcome,
+} from '@/lib/whatsapp/lead-intake-contract';
 
-interface FormatOption {
-  id: string;
-  name: string;
-  price: number;
-}
-
-const FORMAT_OPTIONS: FormatOption[] = [
-  { id: 'edwin-solista', name: 'Edwin Agudelo (Tenor Lírico)', price: TARIFA_BASE_SOLISTA_EUR },
-  { id: 'mariachi-trio', name: "Mariachi 'Gala de Oro' (Trío Clásico)", price: 550 },
-  { id: 'mariachi-quinteto', name: "Mariachi 'Imperial S-Class' (Quinteto)", price: 850 },
-  { id: 'mariachi-ensamble', name: 'Gran Ensamble Mariachi (9 Músicos)', price: 1300 },
-  { id: 'vimume-gala', name: 'VIMUME (Gala Senior & Terapia 40 Hz)', price: 450 },
-];
+/** Intención del lead tal como la espera el workflow n8n (slug minúsculas). */
+const LEAD_INTENT = 'whatsapp.price_lock_generator';
 
 export default function WhatsAppPriceLockGenerator() {
   const [clientName, setClientName] = useState('');
@@ -44,22 +43,36 @@ export default function WhatsAppPriceLockGenerator() {
     return d.toISOString().split('T')[0];
   });
   const [location, setLocation] = useState('Madrid / Toledo');
-  const [selectedFormatId, setSelectedFormatId] = useState('edwin-solista');
+  const [selectedFormatId, setSelectedFormatId] = useState(() => defaultSolistaFormat().id);
   const [copied, setCopied] = useState(false);
   const [sendingToN8n, setSendingToN8n] = useState(false);
-  const [n8nSent, setN8nSent] = useState(false);
+  const [n8nOutcome, setN8nOutcome] = useState<LeadIntakeOutcome | null>(null);
 
-  const selectedFormat = FORMAT_OPTIONS.find((f) => f.id === selectedFormatId) || FORMAT_OPTIONS[0];
+  // El formato SIEMPRE sale del catálogo canónico (MARIACHI_FORMATS vía
+  // solista-catalog): cero tabla de precios paralela en este componente.
+  const selectedFormat = resolveSolistaFormat(selectedFormatId) ?? defaultSolistaFormat();
 
-  // Generación de URL de Reserva Oficial
-  const generatedUrl = typeof window !== 'undefined'
-    ? `${window.location.origin}/reservar/solista?fecha=${eventDate}&formato=${encodeURIComponent(selectedFormat.name)}&ref=wa_ceo`
-    : `https://productoraear.com/reservar/solista?fecha=${eventDate}&formato=${encodeURIComponent(selectedFormat.name)}&ref=wa_ceo`;
+  // Presupuesto canónico: tarifa base del SSOT + logística del Hub Méntrida.
+  const presupuesto = useMemo(
+    () => computeSolistaPresupuesto({ formato: selectedFormat.id, distanciaKm: 0 }),
+    [selectedFormat.id],
+  );
+
+  const generatedUrl = useMemo(() => {
+    const origin =
+      typeof window !== 'undefined' ? window.location.origin : 'https://productoraear.com';
+    return buildReservaSolistaLink({
+      formato: selectedFormat.id,
+      fecha: eventDate,
+      origin,
+      ref: 'wa_ceo',
+    }).url;
+  }, [selectedFormat.id, eventDate]);
 
   // Mensaje Persuasivo de WhatsApp para Novias / Ayuntamientos
   const rawMessage = `Hola ${clientName.trim() || 'estimad@ cliente'}, te saluda Edwin Agudelo de Productora EAR.
 
-Para garantizar y bloquear de forma exclusiva tu fecha del *${eventDate}* en *${location}* para el formato *${selectedFormat.name}* (Presupuesto base: ${selectedFormat.price} €), puedes formalizar el bloqueo inmediato con el depósito oficial de *${DEPOSITO_STRIPE_EUR} €*.
+Para garantizar y bloquear de forma exclusiva tu fecha del *${eventDate}* en *${location}* para el formato *${selectedFormat.name}* (Presupuesto base: ${presupuesto.totalEur.toFixed(2)} €), puedes formalizar el bloqueo inmediato con el depósito oficial de *${DEPOSITO_STRIPE_EUR.toFixed(2)} €*.
 
 🔒 *Garantía S-Class:*
 • 100% deducible del importe total de tu evento.
@@ -82,36 +95,59 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
     } catch {
-      // Fallback
+      // Fallback: el botón de WhatsApp sigue entregando el mensaje completo.
     }
   };
 
   const handleDispatchN8n = async () => {
     setSendingToN8n(true);
+    setN8nOutcome(null);
     try {
-      await fetch('/api/webhooks/call-center-intake', {
+      // Payload alineado al Zod de `/api/webhooks/call-center-intake`.
+      // INV-14: no viaja el teléfono ni el nombre del cliente, sólo la línea
+      // pública de centralita y la ruta de origen sin query ni fragmento.
+      const originPath =
+        typeof window !== 'undefined'
+          ? toOriginPathname(window.location.pathname) ?? '/admin/whatsapp'
+          : '/admin/whatsapp';
+
+      const payload = buildLeadIntakePayload({
+        leadId: buildLeadIntakeId(`${eventDate}-${selectedFormat.id}-${Date.now()}`),
+        channel: 'whatsapp',
+        intent: LEAD_INTENT,
+        surface: 'inline',
+        origin: originPath,
+      });
+
+      const res = await fetch('/api/webhooks/call-center-intake', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          source: 'WHATSAPP_PRICE_LOCK_GENERATOR_ADMIN',
-          clientName: clientName || 'Lead VIP WhatsApp',
-          clientPhone: clientPhone || CENTRALITA_EAR_OS,
-          eventDate,
-          location,
-          format: selectedFormat.name,
-          baseRate: selectedFormat.price,
-          deposit: DEPOSITO_STRIPE_EUR,
-          generatedUrl,
-          dispatchedAt: new Date().toISOString(),
-        }),
+        body: JSON.stringify(payload),
       });
-      setN8nSent(true);
-      setTimeout(() => setN8nSent(false), 4000);
-    } catch {
-      // Degradación elegante
+
+      const body: unknown = await res.json().catch(() => null);
+      setN8nOutcome(describeLeadIntakeResponse(res.status, body));
+    } catch (error: unknown) {
+      // Cero `catch {}` mudo: si la red falla, el CEO lo ve y sabe qué hacer.
+      const detalle = error instanceof Error ? error.message : 'Error de red desconocido';
+      setN8nOutcome({
+        ok: false,
+        accepted: false,
+        delivered: null,
+        deduplicated: false,
+        message: `No se pudo contactar con n8n (${detalle}). Envía el enlace por WhatsApp y reintenta.`,
+      });
     } finally {
       setSendingToN8n(false);
     }
+  };
+
+  const dispatchLabel = (): string => {
+    if (sendingToN8n) return 'Sincronizando...';
+    if (n8nOutcome === null) return 'Registrar en n8n';
+    if (n8nOutcome.delivered === true) return 'Lead registrado en n8n';
+    if (n8nOutcome.delivered === null && n8nOutcome.accepted) return 'Entrega diferida';
+    return 'Reintentar registro';
   };
 
   return (
@@ -129,10 +165,10 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
             <span>Cierre Express WhatsApp · Stripe Price-Lock</span>
           </div>
           <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-            Generador de Enlaces de Reserva con Depósito de 100 €
+            Generador de Enlaces de Reserva con Depósito de {DEPOSITO_STRIPE_EUR.toFixed(2)} €
           </h2>
           <p className="text-sm text-zinc-300 mt-1">
-            Envía a una novia o concejal un enlace con fianza de 100 € deducible en 1 clic. El cliente paga en &lt; 1 min desde su móvil.
+            Envía a una novia o concejal un enlace con la fianza deducible en 1 clic. El cliente paga en &lt; 1 min desde su móvil.
           </p>
         </div>
 
@@ -143,9 +179,24 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
           className="flex items-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 px-3.5 py-2 text-xs font-mono font-semibold text-zinc-200 transition-all cursor-pointer"
         >
           <Send size={13} className={sendingToN8n ? 'animate-spin text-[#ecb613]' : 'text-[#ecb613]'} />
-          <span>{n8nSent ? 'Lead registrado en n8n ✓' : sendingToN8n ? 'Sincronizando...' : 'Registrar en n8n'}</span>
+          <span>{dispatchLabel()}</span>
         </button>
       </div>
+
+      {/* Resultado real del despacho a n8n (cero verde por defecto · AF-5) */}
+      {n8nOutcome !== null && (
+        <div
+          role="status"
+          className={`mb-5 flex items-start gap-2 rounded-2xl border px-3.5 py-2.5 text-xs font-mono ${
+            n8nOutcome.ok
+              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+              : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+          }`}
+        >
+          {n8nOutcome.ok ? <Check size={14} /> : <AlertTriangle size={14} />}
+          <span>{n8nOutcome.message}</span>
+        </div>
+      )}
 
       {/* Formulario de parámetros */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -205,28 +256,33 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
         </div>
       </div>
 
-      {/* Selector de formato artístico */}
+      {/* Selector de formato artístico · catálogo canónico (MARIACHI_FORMATS) */}
       <div className="mb-6">
         <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
           <Music size={13} className="text-[#ecb613]" />
           Selecciona el Formato Musical
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          {FORMAT_OPTIONS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setSelectedFormatId(f.id)}
-              className={`rounded-2xl border p-3 text-left transition-all cursor-pointer ${
-                selectedFormatId === f.id
-                  ? 'border-[#ecb613] bg-[#ecb613]/15 text-white shadow-[0_0_15px_rgba(236,182,19,0.2)]'
-                  : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-white'
-              }`}
-            >
-              <div className="text-xs font-bold font-sans line-clamp-1">{f.name}</div>
-              <div className="text-sm font-mono font-bold text-[#ecb613] mt-1">{f.price} €</div>
-            </button>
-          ))}
+          {ARTIST_FORMATS.map((f) => {
+            const total = computeSolistaPresupuesto({ formato: f.id, distanciaKm: 0 }).totalEur;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setSelectedFormatId(f.id)}
+                className={`rounded-2xl border p-3 text-left transition-all cursor-pointer ${
+                  selectedFormatId === f.id
+                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-white shadow-[0_0_15px_rgba(236,182,19,0.2)]'
+                    : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-white'
+                }`}
+              >
+                <div className="text-xs font-bold font-sans line-clamp-1">{f.name}</div>
+                <div className="text-sm font-mono font-bold text-[#ecb613] mt-1">
+                  {total.toFixed(2)} €
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 

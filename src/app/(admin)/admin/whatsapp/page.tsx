@@ -20,6 +20,7 @@ import {
   generateWhatsAppDispatchLink,
   CENTRAL_PHONE,
   DISPLAY_PHONE,
+  MARIACHI_DEFAULT_TOTAL_EUR,
   DispatchTemplateType
 } from '@/lib/whatsapp/whatsapp-dispatch';
 import { AJUSTE_PREVENTIVO_B2G_EUR, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
@@ -130,7 +131,7 @@ function WhatsAppDispatchContent(): ReactNode {
   const [clientName, setClientName] = useState<string>('');
   const [province, setProvince] = useState<string>('Madrid');
   const [eventDate, setEventDate] = useState<string>('');
-  const [customPrice, setCustomPrice] = useState<number>(350);
+  const [customPrice, setCustomPrice] = useState<number>(TARIFA_BASE_SOLISTA_EUR);
   const [copied, setCopied] = useState<boolean>(false);
 
   const dispatchData = generateWhatsAppDispatchLink({
@@ -162,7 +163,7 @@ function WhatsAppDispatchContent(): ReactNode {
             Despacho Central WhatsApp ({DISPLAY_PHONE})
           </h1>
           <p className="text-xs text-zinc-400 font-mono mt-1">
-            Plantillas contractuales deterministas para Solista (350 €), Mariachi, VIMUME y Licitaciones B2G.
+            Plantillas contractuales deterministas para Solista, Mariachi, VIMUME y Licitaciones B2G.
           </p>
         </div>
 
@@ -199,12 +200,12 @@ function WhatsAppDispatchContent(): ReactNode {
                   }`}
               >
                 <Music size={14} />
-                Solista 350 €
+                Solista {TARIFA_BASE_SOLISTA_EUR.toFixed(2)} €
               </button>
 
               <button
                 type="button"
-                onClick={() => { setTemplateType('mariachi'); setCustomPrice(450); }}
+                onClick={() => { setTemplateType('mariachi'); setCustomPrice(MARIACHI_DEFAULT_TOTAL_EUR); }}
                 className={`p-3 rounded-xl border text-left font-mono text-xs flex items-center gap-2 transition-all ${templateType === 'mariachi'
                   ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]'
                   : 'bg-white/5 border-white/5 text-zinc-400 hover:text-white'

@@ -3,10 +3,21 @@
  * Bloque B0.07 — Generación determinista de enlaces wa.me con plantillas contractuales SSOT.
  */
 
-import { SAFE_LCSP_CEILING_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+  SAFE_LCSP_CEILING_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+import { MARIACHI_FORMAT_BY_ID } from '@/lib/mariachi/mariachi-formats';
 
 export const CENTRAL_PHONE = '+34693693048';
 export const DISPLAY_PHONE = '+34 693 693 048';
+
+/**
+ * Importe por defecto de la plantilla «mariachi»: escalón de entrada del
+ * catálogo SSOT (`cuarteto` → `PRICING_CATALOG`). Antes era un literal de
+ * 450 € que no existía en ninguna escalera comercial (INV-10).
+ */
+export const MARIACHI_DEFAULT_TOTAL_EUR: number = MARIACHI_FORMAT_BY_ID.cuarteto.basePrice;
 
 export type DispatchTemplateType = 'solista' | 'mariachi' | 'vimume' | 'b2g' | 'custom';
 
@@ -34,7 +45,7 @@ export function generateWhatsAppDispatchLink(params: DispatchParams): {
 
   switch (params.type) {
     case 'solista': {
-      const price = params.totalEur || 350;
+      const price = params.totalEur || TARIFA_BASE_SOLISTA_EUR;
       text = `🏛️ *RESERVA OFICIAL SOLISTA PREMIUM — PRODUCTORA EAR*
 • *Artista:* Edwin Agudelo (Tenor Lírico)
 • *Cliente:* ${name}
@@ -49,7 +60,7 @@ Hola Edwin, solicito confirmación de disponibilidad para esta fecha.`;
 
     case 'mariachi': {
       const format = params.formatName || 'Trío Mariachi Gala';
-      const price = params.totalEur || 450;
+      const price = params.totalEur || MARIACHI_DEFAULT_TOTAL_EUR;
       text = `🎺 *RESERVA AGRUPACIÓN MARIACHI — PRODUCTORA EAR*
 • *Formato:* ${format}
 • *Cliente:* ${name}

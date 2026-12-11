@@ -451,10 +451,13 @@ export default function SolistaReservationPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fecha: selectedDate,
-          formato: selectedArtist.name,
+          // Contrato canónico: el endpoint resuelve el formato por id y recalcula
+          // el presupuesto con la MISMA aritmética (SSOT + logística). Enviar el
+          // nombre comercial hacía que el servidor no pudiera homologarlo.
+          formato: selectedArtist.id,
           distanciaKm: distance,
           horaFin: endTime,
-          totalEstimado: Number(totalCost.toFixed(2)),
+          totalEstimado: totalCost,
           artistProfileId: selectedArtist.id,
           idempotencyKey,
           // P1 ATRIBUCIÓN: viaja hasta Stripe (metadata) y n8n. Sin esto el

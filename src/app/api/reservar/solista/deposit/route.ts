@@ -7,6 +7,11 @@ import { DEPOSITO_STRIPE_EUR, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { LANDING_CLUSTERS, sanitizeLandingSlug } from '@/lib/reservar/landing-attribution';
 import {
+  SOLISTA_PRESUPUESTO_ERROR_CODE,
+  describePresupuestoMismatch,
+  verifySolistaPresupuesto,
+} from '@/lib/reservar/solista-pricing';
+import {
   IdempotencyLedger,
   InMemoryIdempotencyStore,
   deriveIdempotencyUuidV5,
@@ -117,6 +122,12 @@ function parseFiniteNumber(value: unknown): number | null {
 interface DepositRequestError {
   error: string;
   code?: string;
+  /** Motivo de máquina del rechazo (`TOTAL_ESTIMADO_NO_COINCIDE`…). */
+  reason?: string;
+  /** Presupuesto canónico recalculado (euros), si aplica. */
+  totalEstimadoCanonico?: number | null;
+  /** Presupuesto que declaró el cliente (euros), si aplica. */
+  totalEstimadoRecibido?: number | null;
 }
 
 /**
@@ -144,6 +155,7 @@ function parseDepositRequest(rawBody: unknown): SanitizedDepositRequest | Deposi
 
   const formatoSanitized = typeof body.formato === 'string' ? sanitizeText(body.formato, MAX_FORMATO_CHARS) : '';
   const totalEstimado = parseFiniteNumber(body.totalEstimado) ?? 0;
+  const horaFin = parseHoraFin(body.horaFin);
 
   // ── P0-2 · GUARD, NO CLAMP ──────────────────────────────────────────────────
   // Un importe negativo o por encima del techo SSOT no se «ajusta»: se rechaza
@@ -153,6 +165,40 @@ function parseDepositRequest(rawBody: unknown): SanitizedDepositRequest | Deposi
     return {
       error: `PRESUPUESTO_EXCEDE_MAXIMO_LEGAL: el importe debe estar entre 0,00 € y ${MAX_TOTAL_ESTIMADO_INPUT_EUR.toLocaleString('es-ES')},00 €.`,
       code: 'PRESUPUESTO_EXCEDE_MAXIMO_LEGAL',
+    };
+  }
+
+  // ── P0-4 · GUARD DE PRESUPUESTO CANÓNICO (HTTP 400 antes de tocar la BD) ──
+  // El cliente manda `formato` (perfil del configurador o id SSOT) y
+  // `totalEstimado`. Ambos se recompilan con la MISMA aritmética del front
+  // (`computeSolistaPresupuesto`: tarifa SSOT + `computeSovereignLogistics`).
+  // Un importe manipulado —350 € para un ensamble de 1.300 €— deja de llegar
+  // a `lockDateAtomically` y jamás se convierte en una reserva real.
+  const presupuesto = verifySolistaPresupuesto({
+    formato: formatoSanitized.length > 0 ? formatoSanitized : null,
+    distanciaKm,
+    horaFin,
+    totalEstimado: body.totalEstimado,
+  });
+
+  if (!presupuesto.ok) {
+    return {
+      error: describePresupuestoMismatch(presupuesto),
+      code: SOLISTA_PRESUPUESTO_ERROR_CODE,
+      reason: presupuesto.reason ?? 'TOTAL_ESTIMADO_NO_COINCIDE',
+      totalEstimadoCanonico:
+        presupuesto.canonicoCents === null ? null : presupuesto.canonicoCents / 100,
+      totalEstimadoRecibido:
+        presupuesto.declaradoCents === null ? null : presupuesto.declaradoCents / 100,
+    };
+  }
+
+  const canonico = presupuesto.presupuesto;
+  if (canonico === null) {
+    return {
+      error: describePresupuestoMismatch(presupuesto),
+      code: SOLISTA_PRESUPUESTO_ERROR_CODE,
+      reason: 'FORMATO_DESCONOCIDO',
     };
   }
 
@@ -171,11 +217,13 @@ function parseDepositRequest(rawBody: unknown): SanitizedDepositRequest | Deposi
 
   return {
     fecha,
-    formato: formatoSanitized.length > 0 ? formatoSanitized : 'solista',
+    formato: canonico.formato.name,
     distanciaKm,
-    horaFin: parseHoraFin(body.horaFin),
-    totalEstimado,
-    artistProfileId: sanitizeToken(body.artistProfileId, 1, 64),
+    horaFin,
+    // El importe que viaja a Stripe y a la BD es el CANÓNICO recalculado, no el
+    // que declaró el navegador (ambos ya coinciden al céntimo tras el guard).
+    totalEstimado: canonico.totalEur,
+    artistProfileId: sanitizeToken(body.artistProfileId, 1, 64) ?? canonico.formato.id,
     idempotencyKey: sanitizeToken(body.idempotencyKey, 8, 128),
     landingSlug,
     landingCluster,
@@ -263,14 +311,27 @@ export async function POST(req: NextRequest) {
     const parsed = parseDepositRequest(rawBody);
 
     if ('error' in parsed) {
-      // P0-2: el motivo viaja con código de máquina (`PRESUPUESTO_EXCEDE_MAXIMO_LEGAL`),
+      // P0-2 / P0-4: el motivo viaja con código de máquina accionable
+      // (`PRESUPUESTO_EXCEDE_MAXIMO_LEGAL`, `PRESUPUESTO_NO_COINCIDE_CON_CALCULO_CANONICO`),
       // no como prosa suelta imposible de auditar.
-      return NextResponse.json(
-        parsed.code === undefined
-          ? { ok: false, error: parsed.error }
-          : { ok: false, error: parsed.error, code: parsed.code },
-        { status: 400, headers: { 'Cache-Control': 'no-store' } }
-      );
+      const errorPayload: Record<string, unknown> = {
+        ok: false,
+        error: parsed.error,
+        errorCode: parsed.code ?? 'SOLICITUD_INVALIDA',
+      };
+      if (parsed.code !== undefined) errorPayload.code = parsed.code;
+      if (parsed.reason !== undefined) errorPayload.reason = parsed.reason;
+      if (parsed.totalEstimadoCanonico !== undefined) {
+        errorPayload.totalEstimadoCanonico = parsed.totalEstimadoCanonico;
+      }
+      if (parsed.totalEstimadoRecibido !== undefined) {
+        errorPayload.totalEstimadoRecibido = parsed.totalEstimadoRecibido;
+      }
+
+      return NextResponse.json(errorPayload, {
+        status: 400,
+        headers: { 'Cache-Control': 'no-store' },
+      });
     }
 
     const {
