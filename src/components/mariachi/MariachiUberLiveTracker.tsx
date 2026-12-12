@@ -100,7 +100,7 @@ export default function MariachiUberLiveTracker({
       clientAccessNotes:
         arrivalNotes.trim() ||
         'Coordinación de acceso sorpresa vía Centralita (+34 693 693 048).',
-      parkingInstructions: 'Zona de descarga próxima al recinto (confirmada tras Price-Lock).',
+      parkingInstructions: 'Zona de descarga próxima al recinto (confirmada tras Reserva Garantizada).',
       clientContactPerson: 'Titular de la Reserva',
       clientContactPhone: '+34 693 693 048',
       mariachiLeadName: 'Edwin Agudelo · Dirección Artística',
@@ -233,7 +233,7 @@ export default function MariachiUberLiveTracker({
           <div className="grid grid-cols-3 gap-2 pt-1 text-[10px] font-mono">
             <div className={`flex items-center gap-1.5 ${stageIndex >= 1 ? 'text-emerald-400' : 'text-zinc-500'}`}>
               <CheckCircle2 size={12} />
-              <span>1. Price-Lock 100 €</span>
+              <span>1. Reserva Garantizada 100 €</span>
             </div>
             <div className={`flex items-center justify-center gap-1.5 ${stageIndex >= 2 ? 'text-[#ecb613]' : 'text-zinc-500'}`}>
               <Car size={12} />

@@ -19,14 +19,14 @@ const VIMUME_PCT = Math.round(SPLIT_SOBERANO.vimume * 100);
 
 export const metadata: Metadata = {
   title: 'Área de Proveedor · Homologación Split 80/10/10 | EAR OS',
-  description: `Espacio privado para proveedores: reclama tu ficha con 2FA, obtén homologación acústica y cobra con liquidación transparente del Split Soberano ${ARTISTA_PCT}/${EAR_PCT}/${VIMUME_PCT}.`,
+  description: `Espacio privado para proveedores: reclama tu ficha con 2FA, obtén homologación acústica y cobra con liquidación transparente del pago directo transparente ${ARTISTA_PCT}/${EAR_PCT}/${VIMUME_PCT}.`,
   alternates: { canonical: 'https://productoraear.com/bodas/proveedor' },
 };
 
 const FEATURES = [
   { icon: BadgeCheck, title: 'Reclama tu Ficha (2FA)', text: 'Verifica la titularidad de tu negocio y desbloquea el contacto directo verificable.' },
-  { icon: ShieldCheck, title: 'Homologación S-Class', text: 'Auditoría acústica 12 W/pax, rider por contexto y seguro de RC 1M€.' },
-  { icon: Wallet, title: 'Panel de Reservas', text: `Cobra con depósito ${DEPOSITO_STRIPE_EUR}€ Price-Lock y comisiones liquidadas en 7 días.` },
+  { icon: ShieldCheck, title: 'Homologación S-Class', text: 'Auditoría acústica sonido profesional calibrado, rider por contexto y seguro de RC 1M€.' },
+  { icon: Wallet, title: 'Panel de Reservas', text: `Cobra con depósito ${DEPOSITO_STRIPE_EUR}€ reserva garantizada y comisiones liquidadas en 7 días.` },
   { icon: TrendingUp, title: `Split ${ARTISTA_PCT}/${EAR_PCT}/${VIMUME_PCT}`, text: 'Cero cuotas fijas. Cobras el 80% como artista ejecutor.' },
 ] as const;
 
@@ -44,7 +44,7 @@ export default function AreaProveedorPage() {
           </h1>
           <p className="text-sm sm:text-base text-white/60 font-light leading-relaxed max-w-xl">
             Reclama tu perfil verificado con teléfono real, obtén homologación S-Class y
-            liquida cada reserva con el Split Soberano {ARTISTA_PCT}/{EAR_PCT}/{VIMUME_PCT}. Cero fachadas.
+            liquida cada reserva con el pago directo transparente {ARTISTA_PCT}/{EAR_PCT}/{VIMUME_PCT}. Cero fachadas.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
             <Link

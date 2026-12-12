@@ -51,7 +51,7 @@ export const LUXURY_CATALOG: LuxuryItem[] = [
     reviewsCount: 52,
     affinity: '99% Afinidad',
     specs: {
-      acousticPower: '2000W RMS (12 W/pax)',
+      acousticPower: '2000W RMS (sonido profesional calibrado)',
       duration: '2 pases de 30 min',
       split: '80% Artista / 10% EAR / 10% VIMUME'
     },
@@ -66,7 +66,7 @@ export const LUXURY_CATALOG: LuxuryItem[] = [
     id: 'music-cuarteto-imperial',
     category: 'music',
     title: 'Cuarteto Imperial & Mariachi XXI',
-    subtitle: 'Ensamble de Conservatorio',
+    subtitle: 'Ensamble',
     tagline: '4 músicos solistas: 2 violines, vihuela, guitarrón y voces líricas.',
     badge: 'MÁXIMA DISTINCIÓN',
     basePrice: 950,
@@ -76,7 +76,7 @@ export const LUXURY_CATALOG: LuxuryItem[] = [
     reviewsCount: 38,
     affinity: '98% Afinidad',
     specs: {
-      acousticPower: '4000W RMS (12 W/pax)',
+      acousticPower: '4000W RMS (sonido profesional calibrado)',
       duration: '3 pases de 30 min',
       split: '80% Músicos / 10% EAR / 10% VIMUME'
     },

@@ -59,7 +59,7 @@ interface PackageMeta {
 const PACKAGE_META: Record<PackageKind, PackageMeta> = {
   fiestas: {
     label: 'Fiestas Patronales',
-    description: 'Escenarios móviles, orquestas de gala y sonorización calibrada a 12 W/pax.',
+    description: 'Escenarios móviles, orquestas de gala y sonorización calibrada a sonido profesional calibrado.',
   },
   alumbrado: {
     label: 'Alumbrado Navideño & Acto Institucional',
@@ -203,12 +203,12 @@ export default function TownhallInstitutionalFastTrack() {
       '',
       '4. GARANTÍAS Y SOLVENCIA TÉCNICA:',
       '   - Seguro de Responsabilidad Civil por importe de 1.000.000 €.',
-      '   - Sonorización certificada Ley 37/2003 (límite salud pública < 75 dB SPL, 12 W/pax).',
+      '   - Sonorización certificada Ley 37/2003 (límite salud pública < 75 dB SPL, sonido profesional calibrado).',
       '   - Facturación electrónica FacturaE (FACe) y código DIR3 vinculado.',
       '',
       '5. MÓDULO SOCIAL VIMUME (LEY 49/2002 DE MECENAZGO):',
       '   - Protocolo 40 Hz Gamma no invasivo para mayores en residencias municipales.',
-      `   - Destino social del ${vimumePct}% del Split Soberano 80/10/10.`,
+      `   - Destino social del ${vimumePct}% del pago directo transparente.`,
       '   - Emisión de certificado RSC/ESG y modelo 182 (deducción fiscal AEAT).',
       '',
       `6. CONTACTO: ${contactName.trim()} · ${contactEmail.trim()}`,

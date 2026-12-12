@@ -4,7 +4,7 @@
  * FincasParabodaBridgeModal — Conector interactivo de alta conversión para
  * fincasparaboda.com. Permite a parejas y wedding planners que buscan finca:
  *  1. Seleccionar aforo (50 a 600 pax).
- *  2. Calcular al vuelo la potencia RMS (12 W/pax · SSOT) y el sistema Bose.
+ *  2. Calcular al vuelo la potencia RMS (sonido profesional calibrado · SSOT) y el sistema Bose.
  *  3. Mostrar certificación acústica Ley 37/2003 (85-90 dBA ext / 80-85 int).
  *  4. Reservar con fianza protegida Stripe 100 € deducible y despacho n8n
  *     `finca-partnership` en background vía /api/dispatch/swarm-lead.
@@ -307,7 +307,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
                             <p className="font-mono text-[9px] uppercase tracking-widest text-white/40">
-                                Potencia RMS · {WATTS_PER_PAX} W/pax
+                                Potencia RMS · sonido profesional calibrado
                             </p>
                             <p className="mt-1 font-mono text-2xl font-black text-white tabular-nums">
                                 {presupuesto.watts.toLocaleString('es-ES')} W
@@ -349,7 +349,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                         <div className="flex items-center justify-between">
                             <span className="text-xs text-white/60 flex items-center gap-1.5">
                                 <Lock size={12} className="text-[#00E5FF]" aria-hidden="true" focusable="false" />
-                                Fianza Stripe Price-Lock (100% deducible)
+                                Fianza Stripe (reserva segura) (100% deducible)
                             </span>
                             <span className="font-mono text-sm text-[#00E5FF] font-bold">
                                 {EUR.format(presupuesto.fianza)}

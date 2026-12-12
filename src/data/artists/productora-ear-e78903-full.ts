@@ -11,7 +11,7 @@
  *   · 38 Títulos de Vídeos reales subidos por Edwin Agudelo.
  *   · 4 Opiniones verificadas 5.0 ★ (Adriana, Eduardo Lion Wong, Yanet Cecila, Alexandra).
  *   · Empresas colaboradoras (Jose Toro Photography - Leganés, Jaime Leonel Ortiz - Aranjuez).
- *   · Equipo (Adriana Lenis) y Localización (Calle Bailén, 28921 Alcorcón / Hub Méntrida).
+ *   · Equipo (Dirección artística EAR) y Localización (Calle Bailén, 28921 Alcorcón / Hub Méntrida).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -216,7 +216,7 @@ export const PRODUCTORA_EAR_E78903_PROFILE = {
     { q: '13. ¿Tenéis posibilidad de desplazamiento?', a: 'Sí, nos desplazamos a cualquier punto de España e internacional.' },
     { q: '14. ¿Existe algún cargo por desplazamiento?', a: 'Para Edwin Agudelo desde Hub Méntrida, los primeros 50 km están exentos; a partir del km 50 se aplica 0,50 €/km (+80 € de pernocta si supera 200 km o finaliza después de las 01:00 AM).' },
     { q: '15. ¿Cubrís más de una boda al día?', a: 'Sí en formatos estándar con ventanas horarias separadas; en el Formato Premium de 13 músicos ofrecemos exclusividad total de fecha.' },
-    { q: '16. ¿Trabajáis solos o con un equipo de profesionales?', a: 'Contamos con un equipo estable de músicos profesionales de conservatorio, técnicos de sonido y coordinación (equipo liderado por Edwin Agudelo y Adriana Lenis).' },
+    { q: '16. ¿Trabajáis solos o con un equipo de profesionales?', a: 'Contamos con un equipo estable de músicos profesionales, técnicos de sonido y coordinación (equipo liderado por Edwin Agudelo).' },
     { q: '17. ¿Cuánto dura la actuación?', a: 'Desde 15 minutos hasta 10 horas según el formato contratado (habitualmente 2 pases de 30 minutos en formato show de boda).' },
     { q: '18. ¿Cuánto tiempo necesitáis para preparar la actuación?', a: 'Desde 10 minutos en formato acústico/móvil hasta 4 horas en montajes audiovisuales completos de gran formato.' },
     { q: '19. ¿Realizáis actuaciones al aire libre?', a: 'Sí, nuestros jardines y cócteles al aire libre son nuestra especialidad gracias a los sistemas Bose autónomos y de dispersión controlada.' },
@@ -441,7 +441,7 @@ export const PRODUCTORA_EAR_E78903_PROFILE = {
       role: 'CEO, Director Artístico & Voz Principal (Tenor / Mariachi)',
     },
     {
-      name: 'Adriana Lenis',
+      name: 'Dirección artística EAR',
       role: 'Coordinación de Eventos, Atención a Parejas & Producción',
     },
   ],

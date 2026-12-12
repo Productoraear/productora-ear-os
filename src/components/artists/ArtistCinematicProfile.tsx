@@ -459,7 +459,7 @@ export default function ArtistCinematicProfile({
                   <div className="space-y-3">
                     <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF2B44] font-bold">Hito 2: Autoridad Técnica</span>
                     <p className="text-sm text-white leading-relaxed">
-                      Productor Audiovisual y "Paciente Cero" / Creador del ecosistema EAR OS. Garantiza la sonorización de alta gama con un despliegue acústico estricto de 12 W/pax.
+                      Productor Audiovisual y "Paciente Cero" / Creador del ecosistema EAR OS. Garantiza la sonorización de alta gama con un despliegue acústico estricto de sonido profesional calibrado.
                     </p>
                   </div>
                   <div className="space-y-3">
@@ -551,7 +551,7 @@ export default function ArtistCinematicProfile({
                   guarantee={{
                     badgeText: "GARANTÍA Y COMPROMISO DIRECTO",
                     title: "Garantía de Satisfacción por Escrito",
-                    description: "Nos aseguramos de cuidar cada detalle y filtrar cualquier contenido inadecuado para que toda la familia y amigos disfruten plenamente. Tu reserva de 100 € queda bloqueada con firma Price-Lock válida 72 horas."
+                    description: "Nos aseguramos de cuidar cada detalle y filtrar cualquier contenido inadecuado para que toda la familia y amigos disfruten plenamente. Tu reserva de 100 € queda bloqueada con firma Reserva Garantizada válida 72 horas."
                   }}
                   bonuses={[
                     {
@@ -860,7 +860,7 @@ export default function ArtistCinematicProfile({
                 Rider Técnico y Presión Acústica Innegociable
               </h2>
               <p className="text-white/60 text-base leading-relaxed">
-                Destruimos la incertidumbre del cliente con un despliegue técnico de grado concierto. No operamos con altavoces comerciales portátiles: garantizamos 12 W/pax mediante sistemas Bose F1 y microfonía de condensador Shure.
+                Destruimos la incertidumbre del cliente con un despliegue técnico de grado concierto. No operamos con altavoces comerciales portátiles: garantizamos sonido profesional calibrado mediante sistemas Bose F1 y microfonía de condensador Shure.
               </p>
             </div>
 

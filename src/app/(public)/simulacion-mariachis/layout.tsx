@@ -3,11 +3,11 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
     title: 'Simulación de Mariachis en Vivo | Productora EAR',
     description:
-        'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+        'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (reserva garantizada).',
     openGraph: {
         title: 'Simulación de Mariachis en Vivo | Productora EAR',
         description:
-            'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+            'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (reserva garantizada).',
         type: 'website',
         locale: 'es_ES',
         siteName: 'Productora EAR',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Simulación de Mariachis en Vivo | Productora EAR',
         description:
-            'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+            'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (reserva garantizada).',
         images: ['/images/brand/ear_logo_official_diamond.png'],
     },
 };

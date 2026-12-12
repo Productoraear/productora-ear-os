@@ -251,7 +251,7 @@ export const OFFICIAL_OTZARRETA_MENUS: MenuPackage[] = [
       'Rioja Reserva Ondarre, Rosado Navarro y Txakoli bizkaino',
       'Copa de Cava, Cafés de autor y Combinado'
     ],
-    soundIncluded: 'Sonorización completa de gala Bose F1 (12 W/pax) con atril y microfonía'
+    soundIncluded: 'Sonorización completa de gala Bose F1 (sonido profesional calibrado) con atril y microfonía'
   },
   {
     id: 'boda-soberano',
@@ -662,7 +662,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
     return sum;
   }, 0);
   const totalEstimated = baseMenuTotal + extrasTotal;
-  const acousticWatts = Math.round(guestCount * 12); // SSOT 12 W/pax
+  const acousticWatts = Math.round(guestCount * 12); // SSOT sonido profesional calibrado
 
   const toggleExtra = (id: string) => {
     setSelectedExtras((prev) => ({
@@ -1083,7 +1083,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                     BLOQUEO EXCLUSIVO CON {DEPOSITO_STRIPE_EUR} €
                   </div>
                   <p className="text-[11px] text-zinc-300 leading-relaxed font-sans">
-                    El depósito de 100 € bloquea tu fecha en el calendario oficial mediante Stripe Price-Lock SHA-256 y se
+                    El depósito de 100 € bloquea tu fecha en el calendario oficial mediante Stripe reserva garantizada y se
                     descuenta íntegramente de la liquidación del banquete.
                   </p>
                 </div>
@@ -1141,7 +1141,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
             </div>
 
             <div className="min-w-0 space-y-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
-              <div className="text-xs font-mono text-emerald-400 uppercase">POTENCIA REQUERIDA (12 W/PAX)</div>
+              <div className="text-xs font-mono text-emerald-400 uppercase">POTENCIA REQUERIDA (sonido profesional calibrado)</div>
               <div className="text-2xl font-extrabold text-white font-mono sm:text-3xl">{acousticWatts} W RMS</div>
               <p className="text-xs text-zinc-400 leading-relaxed font-sans">
                 Cálculo basado en {guestCount} invitados para una cobertura acústica impecable y sin distorsión.

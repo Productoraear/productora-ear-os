@@ -70,7 +70,7 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
     },
     {
       num: '03',
-      title: 'Fianza de 100 € Stripe Price-Lock (100% Canjeable)',
+      title: 'Fianza de 100 € Stripe (reserva segura) (100% Canjeable)',
       description: `Erradicamos las visitas perdidas y solicitudes vacías. Cada cliente formaliza un depósito fiduciario de 100 € retenido con firma SHA-256. Este importe es 100% deducible de la reserva final o canjeable in situ durante la visita para la prueba de menú, degustación o servicios extras del proveedor.`,
       badge: 'Fianza 100% Canjeable',
       highlight: '100% Deducible en reserva o canjeable en servicios extras'
@@ -78,7 +78,7 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
     {
       num: '04',
       title: 'Supervisión Técnica & Audiovisuales Opcionales S-Class',
-      description: `Si los novios o clientes requieren sonorización profesional, iluminación o artista de nuestro roster, Productora EAR aporta e instala el rider (Bose F1 / Shure 12 W/pax) y la Póliza de RC de 1.000.000 € al contratarlo como extra a través de la plataforma, liberando a la propiedad de cualquier complicación técnica.`,
+      description: `Si los novios o clientes requieren sonorización profesional, iluminación o artista de nuestro roster, Productora EAR aporta e instala el rider (Bose F1 / Shure sonido profesional calibrado) y la Póliza de RC de 1.000.000 € al contratarlo como extra a través de la plataforma, liberando a la propiedad de cualquier complicación técnica.`,
       badge: 'Audiovisuales & RC Opcionales',
       highlight: 'Producción técnica y seguro de RC contratables como extra'
     },

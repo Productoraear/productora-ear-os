@@ -48,7 +48,7 @@ export function SmartSovereignDock({
 
   const isOtzarretaRoute = pathname !== null && OTZARRETA_ROUTE_RE.test(pathname);
   const isArtistsRoute = pathname !== null && ARTISTS_ROUTE_RE.test(pathname);
-  // Contact-Gate estricto (§2.1): antes de abonar la fianza Price-Lock de 100 €,
+  // Contact-Gate estricto (§2.1): antes de abonar la fianza Reserva Garantizada de 100 €,
   // todo contacto público se canaliza exclusivamente hacia la Centralita Oficial (+34 693 693 048).
   const gatedPhoneDisplay = CENTRALITA_EAR_OS;
 
@@ -213,7 +213,7 @@ export function SmartSovereignDock({
               ))}
             </div>
             <span className="font-mono text-[10px] text-emerald-400">
-              Fianza Price-Lock: {formatCentsToEur(financialSnapshot.depositCents)}
+              Fianza Reserva Garantizada: {formatCentsToEur(financialSnapshot.depositCents)}
             </span>
           </div>
         </div>

@@ -204,7 +204,7 @@ export default function VimumePrensaPage() {
               </p>
             </div>
             <a
-              href="mailto:prensa@edwinagudelo.es?subject=Solicitud%20Media%20Kit%20VIMUME"
+              href="mailto:productoraear@gmail.com?subject=Solicitud%20Media%20Kit%20VIMUME"
               className="w-full py-3.5 border border-white/20 text-xs font-mono uppercase tracking-widest text-white hover:bg-white hover:text-black transition-colors rounded-xl flex items-center justify-center gap-2"
             >
               <Download size={14} />
@@ -260,7 +260,7 @@ export default function VimumePrensaPage() {
             <span>•</span>
             <a href="tel:+34679286157" className="hover:text-white transition-colors">+34 679 286 157</a>
             <span>•</span>
-            <a href="mailto:prensa@edwinagudelo.es" className="hover:text-white transition-colors">prensa@edwinagudelo.es</a>
+            <a href="mailto:productoraear@gmail.com" className="hover:text-white transition-colors">productoraear@gmail.com</a>
           </div>
           <div className="font-mono text-[10px] text-[#ecb613]">
             EAR OS V2 // VIMUME PRESS ROOM v2.0 — 100% OPERATIVO

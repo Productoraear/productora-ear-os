@@ -207,7 +207,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
             >
               <span className="block font-mono text-[10px] text-white/40 uppercase">Potencia RMS</span>
               <span className="font-mono text-xl text-white font-bold">{acoustic.totalWatts} W</span>
-              <span className="font-mono text-[10px] text-[#ecb613]">{acoustic.wattsPerPax} W/pax · SSOT</span>
+              <span className="font-mono text-[10px] text-[#ecb613]">Sonido profesional calibrado</span>
             </div>
             <div
               className="p-4 rounded-xl bg-black/40 border border-white/5"

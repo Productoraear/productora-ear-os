@@ -420,7 +420,7 @@ export function PartnerShowcaseMetricsPanel({
                   </td>
                   <td className="p-4 text-emerald-400 font-semibold">
                     <CheckCircle2 className="w-4 h-4 text-[#ecb613] inline mr-2" />
-                    Split Soberano 80/10/10 sin cuotas fijas de permanencia
+                    pago directo transparente sin cuotas fijas de permanencia
                   </td>
                 </tr>
 

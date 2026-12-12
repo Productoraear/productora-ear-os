@@ -142,19 +142,19 @@ export function SClassPricingTerminal() {
             <Sparkles size={14} className="animate-pulse" /> S-Class Neural Terminal 24/7
           </div>
           <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white flex items-center gap-3">
-            Centralita Soberana <span className="text-[#ecb613]">Edwin Agudelo</span>
+            Reserva Directa <span className="text-[#ecb613]">Edwin Agudelo</span>
           </h2>
           <p className="text-xs md:text-sm text-white/50">
-            Cotización oficial con Price-Lock SHA-256 y Split Social VIMUME certificado.
+            Presupuesto oficial cerrado con exclusividad de fecha garantizada.
           </p>
         </div>
 
         {/* Live Cryptographic Badge */}
         <div className="flex flex-col items-start md:items-end font-mono">
           <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1.5 rounded-xl">
-            <Lock size={12} /> PRICE-LOCK: {quote.priceLockHash.substring(0, 10)}...
+            <Lock size={12} /> Reserva Garantizada: {quote.priceLockHash.substring(0, 10)}...
           </div>
-          <span className="text-[10px] text-white/40 mt-1">Ref: {quote.orderId}</span>
+          <span className="text-[10px] text-white/40 mt-1">Ref: <span suppressHydrationWarning>{quote.orderId}</span></span>
         </div>
       </div>
 
@@ -172,8 +172,6 @@ export function SClassPricingTerminal() {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
               {[
                 { id: 'solista_edwin' as MariachiFormat, label: 'Solista Edwin', price: '350€', badge: 'SSOT Base' },
-                { id: 'duo_acustico' as MariachiFormat, label: 'Dúo Acústico', price: '480€' },
-                { id: 'trio_clasico' as MariachiFormat, label: 'Trío Clásico', price: '600€', badge: 'Top Bodas' },
                 { id: 'cuarteto_tradicional' as MariachiFormat, label: 'Cuarteto', price: '750€' },
                 { id: 'quinteto_gala' as MariachiFormat, label: 'Quinteto Gala', price: '900€' },
                 { id: 'mariachi_imperial' as MariachiFormat, label: 'Mariachi Imperial', price: '1.400€', badge: 'Gran Show' },
@@ -226,7 +224,7 @@ export function SClassPricingTerminal() {
               </div>
             </div>
 
-            {/* Selector de Fecha para Price-Lock Anti-Colisión */}
+            {/* Selector de Fecha para Reserva Garantizada Anti-Colisión */}
             <div className="pt-2 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <label className="text-xs font-mono font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
                 <Clock size={14} className="text-[#ecb613]" /> Fecha del Evento:
@@ -318,7 +316,7 @@ export function SClassPricingTerminal() {
               </div>
             </div>
 
-            {/* Split Soberano 80/10/10 */}
+            {/* pago directo transparente */}
             <div className="space-y-2 mb-6 border-t border-white/10 pt-4">
               <div className="flex justify-between text-[11px] font-mono text-white/60">
                 <span>🎙️ Honorarios Músicos (80%):</span>

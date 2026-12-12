@@ -187,7 +187,7 @@ function AcceptBookingContent() {
         });
     };
 
-    // Cálculos de honorarios basados en el Split Soberano (80% Artista)
+    // Cálculos de honorarios basados en el pago directo transparente (80% Artista)
     const cacheEstimadoEur = TARIFA_BASE_SOLISTA_EUR; // 350 € base
     const netoArtistaEur = Math.round(cacheEstimadoEur * 0.80); // 80% = 280 €
     const fianzaDeducibleEur = DEPOSITO_STRIPE_EUR; // 100 €
@@ -292,11 +292,11 @@ function AcceptBookingContent() {
                             </div>
                         </div>
 
-                        {/* Cláusula de Transparencia Split Soberano */}
+                        {/* Cláusula de Transparencia pago directo transparente */}
                         <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-[11px] font-mono text-zinc-400 space-y-1">
                             <div className="flex items-center gap-1.5 text-white font-bold">
                                 <ShieldCheck size={14} className="text-[#ecb613]" />
-                                <span>Garantía de Cobro Split Soberano</span>
+                                <span>Garantía de Cobro pago directo transparente</span>
                             </div>
                             <p className="text-[10px] text-zinc-500 leading-tight">
                                 Al aceptar la fecha, se genera de inmediato el enlace de pago de fianza de 100 € para el cliente.

@@ -14,7 +14,7 @@ export default function Archetype8_AcousticPressureMatrix() {
   const [selectedFormatId, setSelectedFormatId] = useState('cuarteto-imperial');
 
   const activeFormat = ARTIST_FORMATS.find(f => f.id === selectedFormatId) || ARTIST_FORMATS[0];
-  const wattsRequired = pax * 12; // 12 W/pax
+  const wattsRequired = pax * 12; // sonido profesional calibrado
   const maxDbLevel = isVimumeProtected ? 74 : 96;
 
   const quote = calculateQuote({
@@ -28,7 +28,7 @@ export default function Archetype8_AcousticPressureMatrix() {
 
   const handleBookMatrix = () => {
     const text = encodeURIComponent(
-      `📊 MATRIZ ACÚSTICA S-CLASS (12 W/PAX):\n- Formato: ${activeFormat.name}\n- Asistentes: ${pax} pax\n- Potencia Calculada: ${wattsRequired}W RMS\n- Límite dB: ${maxDbLevel} dB ${isVimumeProtected ? '(Modo VIMUME Activo)' : ''}\n- Presupuesto Total: ${quote.total}€\n- Depósito Stripe: 100€`
+      `📊 MATRIZ ACÚSTICA S-CLASS (sonido profesional calibrado):\n- Formato: ${activeFormat.name}\n- Asistentes: ${pax} pax\n- Potencia Calculada: ${wattsRequired}W RMS\n- Límite dB: ${maxDbLevel} dB ${isVimumeProtected ? '(Modo VIMUME Activo)' : ''}\n- Presupuesto Total: ${quote.total}€\n- Depósito Stripe: 100€`
     );
     window.open(`https://wa.me/${SOVEREIGN_ARTIST.phoneClean}?text=${text}`, '_blank');
   };
@@ -42,7 +42,7 @@ export default function Archetype8_AcousticPressureMatrix() {
           INGENIERÍA ACÚSTICA HOMOLOGADA
         </span>
         <h2 className="text-xl font-black uppercase tracking-tight text-white font-syne">
-          Matriz de Presión Acústica (12 W/pax)
+          Matriz de Presión Acústica (sonido profesional calibrado)
         </h2>
         <p className="text-xs text-white/50">
           Cálculo milimétrico de potencia sonométrica sin distorsión ni acoples.
@@ -54,7 +54,7 @@ export default function Archetype8_AcousticPressureMatrix() {
         {/* Watts Meter */}
         <div className="space-y-2">
           <div className="flex justify-between items-baseline">
-            <span className="text-xs font-mono text-white/60">POTENCIA REQUERIDA (12 W/PAX)</span>
+            <span className="text-xs font-mono text-white/60">POTENCIA REQUERIDA (sonido profesional calibrado)</span>
             <span className="text-2xl font-black font-mono text-emerald-400">{wattsRequired} W</span>
           </div>
 

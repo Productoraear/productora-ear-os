@@ -206,7 +206,7 @@ function DigitalPayButtonContent({ details, onCheckoutComplete }: DigitalPayButt
             <span className="text-white">{new Date(success.validThrough).toLocaleString("es-ES")}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-zinc-400">Depósito Price-Lock</span>
+            <span className="text-zinc-400">Depósito Reserva Garantizada</span>
             <span className="text-white">{success.depositPriceLockEur.toFixed(2)} €</span>
           </div>
         </div>

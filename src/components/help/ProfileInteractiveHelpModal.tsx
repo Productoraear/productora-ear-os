@@ -103,12 +103,12 @@ export function evaluateProfileCompleteness(
     },
     {
       key: "depositAcceptedEur",
-      label: "Depósito Price-Lock (100 €)",
+      label: "Depósito Reserva Garantizada (100 €)",
       validator: (v) => v === 100,
     },
     {
       key: "audioRider",
-      label: "Rider Acústico Certificado (12 W/pax, ≤ 75 dB)",
+      label: "Rider Acústico Certificado (sonido profesional calibrado, ≤ 75 dB)",
       validator: (v) =>
         typeof v === "object" &&
         v !== null &&
@@ -216,12 +216,12 @@ export function generateCertifiedSClassProfile(
       {
         question: "¿Cómo se formaliza el bloqueo de fecha?",
         answer:
-          "Mediante depósito de 100,00 € procesado con Stripe Price-Lock SHA-256, 100% deducible de la liquidación final del evento.",
+          "Mediante depósito de 100,00 € procesado con Stripe reserva garantizada, 100% deducible de la liquidación final del evento.",
       },
       {
         question: "¿Cumple el equipo con la normativa de ruido de fincas históricas?",
         answer:
-          "Sí, todo el equipamiento Bose opera calibrado por debajo de 75 dB SPL con 12 W/pax y limitador telemático homologado Cesva según Ley 37/2003.",
+          "Sí, todo el equipamiento Bose opera calibrado por debajo de 75 dB SPL con sonido profesional calibrado y limitador telemático homologado Cesva según Ley 37/2003.",
       },
       {
         question: "¿Cuál es el punto de partida para el cálculo de kilometraje?",
@@ -494,7 +494,7 @@ export function ProfileInteractiveHelpModal({
                       Sonometría Legal Ley 37/2003
                     </div>
                     <p className="text-zinc-400 text-[11px] leading-relaxed">
-                      Límite de salud pública &lt; 75 dB SPL con limitador telemático Cesva y 12 W/pax sin fatiga auditiva.
+                      Límite de salud pública &lt; 75 dB SPL con limitador telemático Cesva y sonido profesional calibrado sin fatiga auditiva.
                     </p>
                   </div>
 

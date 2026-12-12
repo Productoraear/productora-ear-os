@@ -349,7 +349,7 @@ export default function ArtistDashboardPage() {
                 Desbloquea la Categoría Pro S-Class (10 €/mes)
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                Elimina el Blur-Lock de tu perfil, recibe reservas directas con Split Soberano 80/10/10 y emite expedientes oficiales de reclamación ante SGAE.
+                Elimina el Blur-Lock de tu perfil, recibe reservas directas con pago directo transparente y emite expedientes oficiales de reclamación ante SGAE.
               </p>
             </div>
 
@@ -402,7 +402,7 @@ export default function ArtistDashboardPage() {
                     <BanknotesIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white font-syne">Split Soberano 80/10/10</h4>
+                    <h4 className="text-sm font-bold text-white font-syne">pago directo transparente</h4>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       80% directo a tu cuenta de Stripe Connect, 10% canon de servidores EAR OS y 10% Fondo Social VIMUME.
                     </p>

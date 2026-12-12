@@ -113,7 +113,7 @@ const weddingBlocks: WeddingBlock[] = [
     icon: <Disc className="w-6 h-6 text-[#ecb613]" />,
     ctaText: 'Configurar DJ & Sound Bose',
     ctaHref: '/proveedores?categoria=dj-sonido',
-    highlightTag: 'Presión 12 W/pax',
+    highlightTag: 'Presión sonido profesional calibrado',
     imageBg: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop'
   }
 ];

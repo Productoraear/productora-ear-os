@@ -213,7 +213,7 @@ export default function AlquilerAudiovisualesPage() {
                 </p>
                 <ul className="space-y-2 text-xs text-white/50">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-blue-400" /> Cobertura Homogénea 12 W/pax
+                    <CheckCircle2 size={14} className="text-blue-400" /> Cobertura Homogénea sonido profesional calibrado
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 size={14} className="text-blue-400" /> Microfonía Inalámbrica Shure/Neumann

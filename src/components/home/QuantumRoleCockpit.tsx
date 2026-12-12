@@ -75,7 +75,7 @@ const ROLES: readonly RoleSpec[] = Object.freeze([
     metrics: [
       { label: 'Solista Premium', value: `${TARIFA_BASE_SOLISTA_EUR} €` },
       { label: 'Fianza Stripe', value: `${DEPOSITO_STRIPE_EUR} € deducible` },
-      { label: 'Acústica', value: `${WATTS_PER_PAX} W/pax` },
+      { label: 'Acústica', value: `sonido profesional calibrado` },
     ],
     valueProposition:
       'Tenor Edwin Agudelo con sonido Bose F1 a medida de tu finca, con fianza 100% deducible y fecha bloqueada sin riesgo.',
@@ -111,7 +111,7 @@ const ROLES: readonly RoleSpec[] = Object.freeze([
     bgGlow: 'rgba(255,43,68,0.16)',
     freqHz: 639,
     metrics: [
-      { label: 'Split Soberano', value: `${artistPct}/${earPct}/${vimumePct}` },
+      { label: 'pago directo transparente', value: `${artistPct}/${earPct}/${vimumePct}` },
       { label: 'Contratos', value: 'SHA-256' },
       { label: 'Cuota Fija', value: '0 €' },
     ],

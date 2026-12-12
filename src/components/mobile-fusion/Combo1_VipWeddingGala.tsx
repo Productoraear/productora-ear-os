@@ -69,7 +69,7 @@ export default function Combo1_VipWeddingGala() {
       `Distancia: ${distanceKm} km desde Madrid\n\n` +
       `CRONOGRAMA NUPCIAL:\n${agendaSummary || `• Show Principal: ${currentFormat.name}`}\n\n` +
       `PRESUPUESTO TOTAL: ${quote.total} €\n` +
-      `DEPÓSITO STRIPE: 100 € (Price-Lock Atómico)\n` +
+      `DEPÓSITO STRIPE: 100 € (Reserva Garantizada)\n` +
       `Solicito confirmar disponibilidad en agenda oficial.`
     );
 
@@ -268,7 +268,7 @@ export default function Combo1_VipWeddingGala() {
           </div>
           <div className="text-right">
             <span className="text-[9px] font-mono text-[#ecb613] block">DEPÓSITO STRIPE</span>
-            <span className="text-sm font-black text-[#ecb613]">100 € (Price-Lock)</span>
+            <span className="text-sm font-black text-[#ecb613]">100 € (Reserva Garantizada)</span>
           </div>
         </div>
 

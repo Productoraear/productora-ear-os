@@ -14,7 +14,7 @@ const CANONICAL_URL = `${SITE_URL}${CANONICAL_PATH}`;
 const PAGE_TITLE =
   'Autonomous Commerce Grid · Reserva Directa en 60 segundos | EAR OS';
 const PAGE_DESCRIPTION =
-  'Cinta de Decisión S-Class: Ruta Uber desde Méntrida, Match Tinder con audio en caliente, Reserva Airbnb con Price-Lock 100 € y Plan Bodas.net con acústica legal. Split Soberano 80/10/10.';
+  'Cinta de Decisión S-Class: Ruta Uber desde Méntrida, Match Tinder con audio en caliente, Reserva Airbnb con reserva garantizada 100 € y Plan Bodas.net con acústica legal. pago directo transparente.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -60,15 +60,15 @@ interface DoctrineCard {
 const DOCTRINE_CARDS: readonly DoctrineCard[] = [
   {
     id: 'split-soberano',
-    label: 'Split Soberano',
+    label: 'pago directo transparente',
     accent: '#ecb613',
     metric: '80 / 10 / 10',
     detail:
       '80% Artista · 10% EAR OS · 10% VIMUME. Inmutable en cada liquidación firmada.',
   },
   {
-    id: 'price-lock',
-    label: 'Price-Lock',
+    id: 'reserva garantizada',
+    label: 'reserva garantizada',
     accent: '#00E5FF',
     metric: '100 € · SHA-256',
     detail:
@@ -78,7 +78,7 @@ const DOCTRINE_CARDS: readonly DoctrineCard[] = [
     id: 'acustica-legal',
     label: 'Acústica Legal',
     accent: '#10B981',
-    metric: '< 75 dB · 12 W/pax',
+    metric: '< 75 dB · sonido profesional calibrado',
     detail:
       'Rider Bose F1 812 / S1 Pro, Shure Beta 87A. Límite B2G Art. 118 LCSP.',
   },
@@ -104,8 +104,8 @@ const SMOKE_TEST_ROUTES: readonly SmokeTestRoute[] = [
   { method: 'GET', path: '/api/artists/offers', expected: [200], critical: true },
   { method: 'GET', path: '/api/bookings', expected: [200], critical: true },
   { method: 'POST', path: '/api/bookings', expected: [201, 400], critical: true },
-  { method: 'GET', path: '/api/bookings/price-lock', expected: [200], critical: true },
-  { method: 'POST', path: '/api/bookings/price-lock', expected: [201, 400], critical: true },
+  { method: 'GET', path: '/api/bookings/reserva garantizada', expected: [200], critical: true },
+  { method: 'POST', path: '/api/bookings/reserva garantizada', expected: [201, 400], critical: true },
   { method: 'GET', path: '/api/territories', expected: [200], critical: true },
   { method: 'GET', path: '/api/territories/toledo', expected: [200, 404], critical: true },
   { method: 'GET', path: '/api/territories/madrid', expected: [200, 404], critical: true },
@@ -126,7 +126,7 @@ const SMOKE_TEST_ROUTES: readonly SmokeTestRoute[] = [
   { method: 'GET', path: '/api/health/r2', expected: [200, 503], critical: true },
   { method: 'GET', path: '/api/health/doctrine', expected: [200], critical: true },
   { method: 'GET', path: '/api/health/split', expected: [200], critical: true },
-  { method: 'GET', path: '/api/health/price-lock', expected: [200], critical: true },
+  { method: 'GET', path: '/api/health/reserva garantizada', expected: [200], critical: true },
   { method: 'GET', path: '/api/health/acustica', expected: [200], critical: true },
   { method: 'GET', path: '/api/health/b2g', expected: [200], critical: true },
   { method: 'GET', path: '/api/health/lcsp', expected: [200], critical: true },

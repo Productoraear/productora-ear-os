@@ -301,7 +301,7 @@ export function FoundersParityCalculatorCard({
             {mode === 'PUENTE_SPLIT_CERO_CUOTA' && (
               <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] space-y-1 mt-2">
                 <div className="text-emerald-300 font-bold">
-                  Liquidación Split Soberano por reserva cerrada ({result.splitSimulationPerBooking.grossTicketEur.toLocaleString('es-ES')} €):
+                  Liquidación pago directo transparente por reserva cerrada ({result.splitSimulationPerBooking.grossTicketEur.toLocaleString('es-ES')} €):
                 </div>
                 <div className="flex justify-between text-zinc-200">
                   <span>80% Neto Proveedor:</span>

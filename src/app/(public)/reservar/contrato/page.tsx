@@ -39,7 +39,7 @@ const MAX_CONTRACT_AMOUNT_EUR = 100_000;
 export const metadata: Metadata = {
   title: 'Expediente contractual · Borrador operativo · EAR OS',
   description:
-    'Borrador operativo del expediente de reserva con depósito deducible, rider acústico y split soberano. Pendiente de revisión jurídica.',
+    'Borrador operativo del expediente de reserva con depósito deducible, rider acústico y pago directo transparente. Pendiente de revisión jurídica.',
   robots: { index: false, follow: false },
 };
 

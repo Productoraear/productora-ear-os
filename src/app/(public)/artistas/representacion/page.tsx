@@ -47,7 +47,7 @@ const jsonLd: JsonLdProduct = {
   '@type': 'Product',
   name: 'Representación Artística y Management — Tarifa Solista',
   description:
-    'Gestión integral de contratación directa de solistas y elencos musicales con rider técnico acústico homologado y liquidaciones automatizadas bajo el Split Soberano (80% Artista / 10% EAR OS / 10% VIMUME).',
+    'Gestión integral de contratación directa de solistas y elencos musicales con rider técnico acústico homologado y liquidaciones automatizadas bajo el pago directo transparente (80% Artista / 10% EAR OS / 10% VIMUME).',
   brand: {
     '@type': 'Brand',
     name: 'Productora EAR',
@@ -89,7 +89,7 @@ const FICHA_TECNICA: readonly FichaTecnicaItem[] = [
     id: 'rider',
     label: 'Rider y Presión Acústica',
     value:
-      '12 W/pax (Sistemas Bose F1 Model 812 / S1 Pro, Microfonía Shure Beta 87A).',
+      'sonido profesional calibrado (Sistemas Bose F1 Model 812 / S1 Pro, Microfonía Shure Beta 87A).',
   },
   {
     id: 'vimume',
@@ -99,7 +99,7 @@ const FICHA_TECNICA: readonly FichaTecnicaItem[] = [
   {
     id: 'deposito',
     label: 'Depósito Transaccional',
-    value: `${DEPOSITO_FORMATEADO} € mediante Stripe con firma Price-Lock SHA-256.`,
+    value: `${DEPOSITO_FORMATEADO} € mediante Stripe con firma reserva garantizada SHA-256.`,
   },
 ] as const;
 
@@ -118,7 +118,7 @@ export default function RepresentacionPage(): React.JSX.Element {
       <div className="space-y-6 text-zinc-300 text-lg leading-relaxed">
         <p>
           Contratación directa de solistas y elencos musicales con rider técnico acústico
-          homologado y liquidaciones automatizadas bajo el Split Soberano (80% Artista / 10% EAR OS
+          homologado y liquidaciones automatizadas bajo el pago directo transparente (80% Artista / 10% EAR OS
           / 10% VIMUME).
         </p>
 

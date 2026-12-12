@@ -87,8 +87,8 @@ export default function DominanciaPage() {
 • Total Oficial: ${simCalculations.total.toFixed(2)} €.
 
 🔒 GARANTÍA S-CLASS:
-1. Sin ruidos, pitidos ni fallos (12 W/pax homologado por contrato).
-2. Bloqueo atómico de fecha con fianza oficial de 100,00 € en Stripe (Price-Lock SHA-256).
+1. Sin ruidos, pitidos ni fallos (sonido profesional calibrado homologado por contrato).
+2. Bloqueo atómico de fecha con fianza oficial de 100,00 € en Stripe (reserva garantizada SHA-256).
 3. Resto de ${simCalculations.pendingOnSite.toFixed(2)} € se abona en el evento tras prueba de sonido exitosa.
 
 Puedes bloquear tu fecha ahora mismo aquí:
@@ -105,7 +105,7 @@ https://productoraear.com/checkout?amount=100`;
     {
       q: '¿Por qué contratar con EAR OS si Bodas.net tiene 60.000 proveedores?',
       pain: 'Bodas.net cobra 150-400 €/mes a cualquiera por anunciarse sin probar su equipo. El 98% de proveedores son perfiles estáticos sin verificación acústica.',
-      rebuttal: 'En Bodas.net de cada 4.300 impresiones solo 11 consiguen teléfono (0.25%). En EAR OS no cobramos cuotas a proveedores: solo admitimos equipos certificados a 12 W/pax (Bose/Shure). Tu evento está blindado matemáticamente y tu fianza de 100 € bloquea la fecha en tiempo real.'
+      rebuttal: 'En Bodas.net de cada 4.300 impresiones solo 11 consiguen teléfono (0.25%). En EAR OS no cobramos cuotas a proveedores: solo admitimos equipos certificados a sonido profesional calibrado (Bose/Shure). Tu evento está blindado matemáticamente y tu fianza de 100 € bloquea la fecha en tiempo real.'
     },
     {
       q: 'Un solista o DJ me cobra 150 € en otro portal, ¿por qué Edwin Agudelo cuesta 350 €?',
@@ -120,12 +120,12 @@ https://productoraear.com/checkout?amount=100`;
     {
       q: 'Proveedores: "¿Por qué un Split 80/10/10 en lugar de pagar una cuota mensual?"',
       pain: 'Bodas.net te cobra 3.000 € al año aunque no cierres ni una sola boda. Si dejas de pagar, hunden tu perfil un 98.5% como castigo algorítmico.',
-      rebuttal: 'Con el Split Soberano no arriesgas capital: 0 € cuota fija. Si hay bolo, el 80% íntegro es para ti (pago asegurado), el 10% financia la plataforma y el 10% apoya musicoterapia geriátrica (VIMUME). Solo ganas cuando tú ganas.'
+      rebuttal: 'Con el pago directo transparente no arriesgas capital: 0 € cuota fija. Si hay bolo, el 80% íntegro es para ti (pago asegurado), el 10% financia la plataforma y el 10% apoya musicoterapia geriátrica (VIMUME). Solo ganas cuando tú ganas.'
     },
     {
       q: '¿Por qué es obligatorio pagar una fianza de 100 € en Stripe para cerrar?',
       pain: 'Las solicitudes informales por WhatsApp o email se caen el 60% de las veces, dejando fechas bloqueadas en falso y provocando cancelaciones de última hora.',
-      rebuttal: 'La fianza de 100 € con Price-Lock SHA-256 sella el compromiso legal mutuo: la fecha queda matemáticamente bloqueada en nuestro motor transaccional y el artista no puede aceptar otra oferta. El cliente se asegura la fecha y el artista la actuación.'
+      rebuttal: 'La fianza de 100 € con reserva garantizada SHA-256 sella el compromiso legal mutuo: la fecha queda matemáticamente bloqueada en nuestro motor transaccional y el artista no puede aceptar otra oferta. El cliente se asegura la fecha y el artista la actuación.'
     }
   ];
 
@@ -314,12 +314,12 @@ https://productoraear.com/checkout?amount=100`;
                         <tr>
                           <td className="p-4 font-bold text-white">Filtro de Calidad Acústica</td>
                           <td className="p-4 text-zinc-400">Cero. Cualquiera con altavoz doméstico y tarjeta paga visibilidad.</td>
-                          <td className="p-4 text-[#00E5FF] font-bold">12 W/pax obligatorio. Bose F1 / Shure Beta 87A certificado.</td>
+                          <td className="p-4 text-[#00E5FF] font-bold">sonido profesional calibrado obligatorio. Bose F1 / Shure Beta 87A certificado.</td>
                         </tr>
                         <tr>
                           <td className="p-4 font-bold text-white">Cierre Transaccional</td>
                           <td className="p-4 text-zinc-400">"Pide presupuesto". Correos infinitos y llamadas tardías.</td>
-                          <td className="p-4 text-[#ecb613] font-bold">Depósito 100 € Stripe con Price-Lock SHA-256 en 3 clics.</td>
+                          <td className="p-4 text-[#ecb613] font-bold">Depósito 100 € Stripe con reserva garantizada SHA-256 en 3 clics.</td>
                         </tr>
                         <tr>
                           <td className="p-4 font-bold text-white">Propiedad del Lead</td>
@@ -394,7 +394,7 @@ https://productoraear.com/checkout?amount=100`;
                         </span>
                         <p className="text-zinc-400 text-[11px] leading-relaxed">
                           <strong className="text-red-400">Bodas.net:</strong> Los ahoga en 500 fichas estáticas sin tarifas claras, forzando formularios ciegos.<br />
-                          <strong className="text-emerald-400">EAR OS:</strong> Cotizador transparente instantáneo y filtro acústico 12 W/pax en 3 clics.
+                          <strong className="text-emerald-400">EAR OS:</strong> Cotizador transparente instantáneo y filtro acústico sonido profesional calibrado en 3 clics.
                         </p>
                       </div>
 
@@ -414,7 +414,7 @@ https://productoraear.com/checkout?amount=100`;
                         </span>
                         <p className="text-zinc-400 text-[11px] leading-relaxed">
                           <strong className="text-red-400">Bodas.net:</strong> Semanas de intercambio de emails sin pasarela de pago nativa.<br />
-                          <strong className="text-emerald-400">EAR OS:</strong> Cierre en 60 segundos con depósito de 100 € en Stripe (Price-Lock SHA-256).
+                          <strong className="text-emerald-400">EAR OS:</strong> Cierre en 60 segundos con depósito de 100 € en Stripe (reserva garantizada SHA-256).
                         </p>
                       </div>
 
@@ -443,7 +443,7 @@ https://productoraear.com/checkout?amount=100`;
                         { num: '02', title: 'Preselección', desc: 'Comparativa sin trampa: fincas homologadas vs tradicionales.' },
                         { num: '03', title: 'Cierre 100€', desc: 'Fianza Stripe atómica: fecha blindada legalmente en calendario.' },
                         { num: '04', title: 'Preparación', desc: 'Acuerdo de repertorio, timing de discursos y prueba acústica.' },
-                        { num: '05', title: 'Día D en Vivo', desc: '12 W/pax, Shure Beta 87A, 0 acoples y 0 cortes de luz.' },
+                        { num: '05', title: 'Día D en Vivo', desc: 'sonido profesional calibrado, Shure Beta 87A, 0 acoples y 0 cortes de luz.' },
                         { num: '06', title: 'Semana +1', desc: 'Mensaje de agradecimiento y validación de satisfacción.' },
                         { num: '07', title: 'Mes +1', desc: 'Captura de reseña 5.0 y recomendación a futuras parejas.' },
                       ].map((step, idx) => (
@@ -471,7 +471,7 @@ https://productoraear.com/checkout?amount=100`;
                       TARIFAS INMUTABLES & ARQUITECTURA DE REPARTO
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase mt-1">
-                      Split Soberano 80 / 10 / 10 & Catálogo Canónico
+                      pago directo transparente 80 / 10 / 10 & Catálogo Canónico
                     </h2>
                     <p className="text-xs text-zinc-400 mt-1 max-w-2xl font-light">
                       El reparto inmutable que garantiza la lealtad de los mejores artistas de España mientras financia 
@@ -540,7 +540,7 @@ https://productoraear.com/checkout?amount=100`;
                         <p className="text-zinc-500 text-[11px]">4 músicos (Violín, Trompeta, Guitarrón, Voz). Sonido de gala.</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
-                        <span className="text-[#00E5FF] font-bold block">Sonorización 150 pax (12 W/pax)</span>
+                        <span className="text-[#00E5FF] font-bold block">Sonorización 150 pax (sonido profesional calibrado)</span>
                         <span className="text-xl font-black text-white font-syne">450,00 €</span>
                         <p className="text-zinc-500 text-[11px]">Bose F1 812 + Subwoofer 1.000W + Iluminación LED ambiental.</p>
                       </div>
@@ -621,7 +621,7 @@ https://productoraear.com/checkout?amount=100`;
                       <ul className="space-y-2.5 text-xs text-zinc-300 font-light">
                         <li className="flex items-start gap-2">
                           <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
-                          <span><strong>Certificado de Potencia Homologada:</strong> Instalación de 12 W/pax con limitador &lt;85 dB garantizado por contrato.</span>
+                          <span><strong>Certificado de Potencia Homologada:</strong> Instalación de sonido profesional calibrado con limitador &lt;85 dB garantizado por contrato.</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />

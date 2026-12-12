@@ -1002,7 +1002,7 @@ export default function JardinesLaCartujaGrandSlam({
             </button>
             <div className="space-y-4 font-mono text-xs">
               <h3 className="font-syne font-bold text-lg text-white">Reserva Inmutable S-Class</h3>
-              <p className="text-[#ecb613]">Depósito de Bloqueo 100,00 € Stripe Price-Lock</p>
+              <p className="text-[#ecb613]">Depósito de Bloqueo 100,00 € Stripe (reserva segura)</p>
               <div className="bg-white/5 p-4 rounded-xl space-y-2 border border-white/10">
                 <div className="flex justify-between">
                   <span>Espacio:</span>

@@ -43,7 +43,7 @@ export const CART_DRAWER_ADDONS: readonly CartDrawerAddon[] = Object.freeze([
   {
     id: 'bose-f1',
     label: 'Sonorización Profesional Bose F1',
-    subtitle: 'Line Array calibrado 12 W/pax (< 75 dB SPL · Ley 37/2003)',
+    subtitle: 'Line Array calibrado sonido profesional calibrado (< 75 dB SPL · Ley 37/2003)',
     priceCents: Math.round(SUPLEMENTO_RIDER_ELITE * 100), // 150,00 € -> 15000 céntimos
   },
   {
@@ -228,7 +228,7 @@ export function CartDrawer({
     try {
       const chargeLabel = isEdwinAgudelo
         ? `Reserva 50% Edwin Agudelo (${formatCents(totals.chargeNowCents)})`
-        : `Fianza Price-Lock 72h (${formatCents(totals.chargeNowCents)})`;
+        : `Fianza Reserva Garantizada (${formatCents(totals.chargeNowCents)})`;
 
       const addonsList = selectedAddonObjects.map((a) => `${a.id}:${a.priceCents}`).join(',');
       const orderId = `ear_${sha256Token ? sha256Token.slice(0, 12) : Date.now().toString(36)}`;
@@ -283,7 +283,7 @@ export function CartDrawer({
       }
       if (res.ok && data.ok) {
         const sessionId = data.session?.id ? ` (${data.session.id})` : '';
-        setCheckoutFeedback(`Sesión Stripe creada${sessionId} · Price-Lock 72h activo.`);
+        setCheckoutFeedback(`Sesión Stripe creada${sessionId} · Reserva Garantizada activo.`);
         return;
       }
       setCheckoutFeedback(data.error || 'No se pudo iniciar Stripe Checkout. Usa el acceso directo a Centralita.');
@@ -315,7 +315,7 @@ export function CartDrawer({
         <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#ecb613]">
-              Cart-Drawer S-Class · Price-Lock 72h
+              Cart-Drawer S-Class · Reserva Garantizada
             </p>
             <h2 className="truncate text-base font-bold text-white">{serviceName}</h2>
             <p className="truncate font-mono text-[11px] text-zinc-400">
@@ -455,7 +455,7 @@ export function CartDrawer({
             <div className="space-y-1.5 rounded-xl border border-[#ecb613]/25 bg-[#ecb613]/[0.06] p-3 text-[11px]">
               <div className="flex items-center justify-between font-bold text-[#ecb613]">
                 <span>
-                  {isEdwinAgudelo ? 'Reserva 50% Edwin Agudelo (hoy)' : 'Fianza Price-Lock Terceros (hoy)'}
+                  {isEdwinAgudelo ? 'Reserva 50% Edwin Agudelo (hoy)' : 'Fianza Reserva Garantizada Terceros (hoy)'}
                 </span>
                 <span className="tabular-nums">{formatCents(totals.chargeNowCents)}</span>
               </div>
@@ -513,7 +513,7 @@ export function CartDrawer({
           <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-zinc-500">
             <span className="inline-flex items-center gap-1">
               <Lock size={11} className="text-[#ecb613]" aria-hidden="true" />
-              SHA-256 Price-Lock 72h
+              reserva garantizada
             </span>
             <span className="inline-flex items-center gap-1">
               <ShieldCheck size={11} className="text-emerald-400" aria-hidden="true" />

@@ -1,3 +1,5 @@
+import { EdwinSinglePageNivel5 } from '@/components/artists/EdwinSinglePageNivel5';
+import { FICHA_EDWIN_AGUDELO_JERARQUICA } from '@/lib/artists/jerarquia-artistas-schema';
 import React from 'react';
 import { Metadata } from 'next';
 import { SClassPricingTerminal } from '@/components/pricing/SClassPricingTerminal';
@@ -17,7 +19,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Edwin Agudelo · Cantante y Mariachi de Gala | EAR OS',
-  description: `Cantante y compositor arropado por la figura del mariachi. Disponibilidad mundial 24/7 con exclusividad absoluta en la fecha. Tarifa solista ${TARIFA_BASE_SOLISTA_EUR} €. Sonorización Bose F1 12 W/pax, Price-Lock SHA-256.`,
+  description: `Cantante y compositor arropado por la figura del mariachi. Disponibilidad mundial 24/7 con exclusividad absoluta en la fecha. Tarifa solista ${TARIFA_BASE_SOLISTA_EUR} €. Sonorización Bose F1 sonido profesional Bose F1.`,
 };
 
 const WHATSAPP_URL = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;
@@ -121,7 +123,7 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
         alternateName: 'Edwin Agudelo Tenor',
         jobTitle: 'Tenor Lírico, Compositor y Mariachi Solista',
         description:
-          'Tenor lírico de conservatorio con 25 años de trayectoria escénica. Especialista en serenatas de mariachi de gran gala, boleros, baladas y repertorio clásico para bodas y galas en España y Europa.',
+          'Tenor con 25 años de trayectoria escénica. Especialista en serenatas de mariachi de gran gala, boleros, baladas y repertorio clásico para bodas y galas en España y Europa.',
         url: ARTIST_CANONICAL_URL,
         telephone: CENTRALITA_EAR_OS,
         email: ARTIST_EMAIL,
@@ -169,7 +171,7 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
             name: '¿Cómo reservar la fecha con exclusividad 24/7?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `La reserva se formaliza con un depósito de ${DEPOSITO_STRIPE_EUR} € a través de la pasarela Stripe Price-Lock SHA-256 de Productora EAR, garantizando la exclusividad total de la fecha y el bloqueo inmutable de la tarifa por ${PRICE_LOCK_HORAS} horas.`,
+              text: `La reserva se formaliza con un depósito de ${DEPOSITO_STRIPE_EUR} € a través de la pasarela pasarela segura Stripe de Productora EAR, garantizando la exclusividad total de la fecha y el bloqueo inmutable de la tarifa por ${PRICE_LOCK_HORAS} horas.`,
             },
           },
         ],
@@ -213,13 +215,13 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
               <div>
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono tracking-widest uppercase mb-4 transition-all duration-500 ease-out hover:bg-[#ecb613]/15 hover:border-[#ecb613]/50 hover:shadow-[0_0_24px_-8px_rgba(236,182,19,0.5)] hover:-translate-y-0.5">
                   <Sparkles size={14} className="animate-pulse" />
-                  <span>TENOR LÍRICO · {TRAYECTORIA_ANIOS} AÑOS · {REPERTORIO_TEMAS}+ TEMAS</span>
+                  <span>PROVEEDORES → ARTISTAS → MÚSICA → MARIACHIS · ARTISTA FITUR</span>
                 </div>
                 <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tight text-white font-syne leading-[1.05]">
                   Edwin <span className="text-[#ecb613] italic">Agudelo</span>
                 </h1>
                 <p className="text-zinc-300 text-base md:text-lg leading-relaxed max-w-xl font-light mt-4">
-                  Tenor lírico de conservatorio con {TRAYECTORIA_ANIOS} años de trayectoria escénica y {REPERTORIO_TEMAS}+ temas en repertorio. Mariachi de gran gala, boleros, baladas y arias para bodas y galas en {CIUDADES_ES} ciudades de España y {PAISES_EU} países de Europa. Respuesta en menos de {HORAS_RESPUESTA} h.
+                  {FICHA_EDWIN_AGUDELO_JERARQUICA.titular}
                 </p>
               </div>
 
@@ -234,7 +236,7 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
                 <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 flex items-start gap-4 hover:border-[#ecb613]/50 hover:-translate-y-1 hover:shadow-[0_12px_40px_-16px_rgba(236,182,19,0.35)] transition-all duration-300 ease-out shadow-lg">
                   <Mic2 className="text-[#ecb613] shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" size={24} />
                   <div>
-                    <h4 className="font-bold text-sm text-white font-syne uppercase tracking-wider">{PRESION_SONORA_W_PAX} W/PAX · BOSE F1</h4>
+                    <h4 className="font-bold text-sm text-white font-syne uppercase tracking-wider">SONIDO PROPIO · BOSE F1</h4>
                     <p className="text-xs text-zinc-400 mt-0.5">Bose F1 Model 812 (1.000 W) + Shure Axient Digital inalámbrico.</p>
                   </div>
                 </div>
@@ -247,11 +249,11 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-lg border border-white/10 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-zinc-200 hover:bg-white/[0.07] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-12px_rgba(236,182,19,0.4)]">
                   <Music2 size={12} className="text-[#ecb613]" />
-                  Split artista {SPLIT_ARTISTA_PCT}%
+                  Garantía Emoción · 50 % si no cumplimos
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-lg border border-white/10 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-zinc-200 hover:bg-white/[0.07] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-12px_rgba(236,182,19,0.4)]">
                   <Clock size={12} className="text-[#ecb613]" />
-                  Price-Lock SHA-256 · {PRICE_LOCK_HORAS} h
+                  Exclusividad garantizada · {PRICE_LOCK_HORAS} h
                 </span>
               </div>
 
@@ -289,13 +291,13 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
           <section className="space-y-6 pt-8 border-t border-white/10">
             <div className="text-center space-y-2 max-w-2xl mx-auto">
               <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-[0.3em] font-bold">
-                PANEL SOBERANO 360° · CONTRATACIÓN Y AUDITORÍA
+                EXPERIENCIA Y REPERTORIO 360° · CONTRATACIÓN Y AUDITORÍA
               </span>
               <h2 className="text-3xl sm:text-4xl font-black uppercase text-white font-syne">
                 Panel 360° <span className="text-[#ecb613]">Edwin Agudelo</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 font-light">
-                Caché oficial multiformato, cálculo automático de desplazamiento ({LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}), reproductor multimedia de alta fidelidad, registro ISRC y Split Soberano 80/10/10 con fianza deducible.
+                Caché oficial multiformato, cálculo automático de desplazamiento ({LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}), reproductor multimedia de alta fidelidad, registro ISRC y Garantía Emoción · Trato directo con fianza deducible.
               </p>
             </div>
 
@@ -325,7 +327,10 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
             <EdwinLegacyPlayer />
           </section>
         </div>
-      </main>
+        <EdwinSinglePageNivel5 />
+    </main>
     </>
   );
 }
+
+

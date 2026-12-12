@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -190,7 +190,7 @@ export default function MariachisPage() {
 
             <div className="flex items-center gap-3 text-xs font-mono">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-                <CheckCircle2 size={13} /> Fianza 100 € Stripe Price-Lock
+                <CheckCircle2 size={13} /> Fianza 100 € Stripe (reserva segura)
               </span>
               <span className="text-white/40 font-mono hidden sm:inline">100% Deducible</span>
             </div>
@@ -405,7 +405,7 @@ export default function MariachisPage() {
             <span className="text-5xl font-black font-mono text-[#ecb613]">02</span>
             <h3 className="text-xl font-bold font-syne text-white">Bloquea con <strong className="text-[#ecb613]">{DEPOSITO_STRIPE_EUR} €</strong> en Stripe</h3>
             <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
-              El depósito de <strong className="text-white">{DEPOSITO_STRIPE_EUR} €</strong> Price-Lock bloquea de forma atómica la fecha y hora en el calendario de los músicos.
+              El depósito de <strong className="text-white">{DEPOSITO_STRIPE_EUR} €</strong> reserva garantizada bloquea de forma atómica la fecha y hora en el calendario de los músicos.
               <strong> 100% deducible</strong>: se descuenta íntegro de la liquidación final.
             </p>
           </div>
@@ -456,7 +456,7 @@ export default function MariachisPage() {
 
             <div className="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2">
               <Heart size={18} className="text-[#FF2B44]" />
-              <h4 className="font-bold text-white uppercase font-syne">Split Soberano 80/10/10</h4>
+              <h4 className="font-bold text-white uppercase font-syne">pago directo transparente</h4>
               <p className="text-white/50 font-sans leading-relaxed">
                 80% directo al artista ejecutor, 10% plataforma tecnológica y 10% financia sesiones de neuroacústica VIMUME en residencias de mayores.
               </p>

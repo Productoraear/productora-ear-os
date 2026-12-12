@@ -13,7 +13,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Música en Directo en Jardines La Cartuja Valencia | EAR OS',
-  description: `Coordinación musical, limitadores acústicos Ley 37/2003 y cotizador oficial para bodas en Jardines La Cartuja (El Puig, Valencia). Reserva de depósito de ${DEPOSITO_STRIPE_EUR} € Price-Lock.`,
+  description: `Coordinación musical, limitadores acústicos Ley 37/2003 y cotizador oficial para bodas en Jardines La Cartuja (El Puig, Valencia). Reserva de depósito de ${DEPOSITO_STRIPE_EUR} € reserva garantizada.`,
   alternates: {
     canonical: 'https://www.productoraear.com/fincas/jardines-la-cartuja',
   },
@@ -28,7 +28,7 @@ const jsonLd = {
   '@type': 'Product',
   name: 'Jardines La Cartuja · Experiencia S-Class EAR OS',
   description:
-    'Experiencia inmersiva y cotizador en tiempo real para Jardines La Cartuja (El Puig, Valencia). Reserva de depósito Price-Lock y garantía acústica S-Class.',
+    'Experiencia inmersiva y cotizador en tiempo real para Jardines La Cartuja (El Puig, Valencia). Reserva de depósito reserva garantizada y garantía acústica S-Class.',
   brand: {
     '@type': 'Brand',
     name: 'EAR OS',
@@ -91,7 +91,7 @@ export default function JardinesLaCartujaPage() {
 
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
             Experiencia inmersiva con cotizador en tiempo real y garantía acústica S-Class.
-            Reserva con depósito Price-Lock de {DEPOSITO_STRIPE_EUR} € y asegura tu fecha.
+            Reserva con depósito reserva garantizada de {DEPOSITO_STRIPE_EUR} € y asegura tu fecha.
           </p>
 
           <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -99,12 +99,12 @@ export default function JardinesLaCartujaPage() {
               <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/50">
                 Presión homologada
               </dt>
-              <dd className="mt-1 text-2xl font-black text-white">12 W/pax</dd>
+              <dd className="mt-1 text-2xl font-black text-white">sonido profesional calibrado</dd>
               <dd className="mt-1 text-xs text-white/50">Bose F1 · Shure Axient</dd>
             </div>
             <div className="rounded-2xl border border-[#ecb613]/25 bg-[#ecb613]/5 p-4">
               <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#ecb613]/80">
-                Depósito Price-Lock
+                Depósito reserva garantizada
               </dt>
               <dd className="mt-1 text-2xl font-black text-[#ecb613]">{DEPOSITO_STRIPE_EUR} €</dd>
               <dd className="mt-1 text-xs text-white/50">Deducible íntegro del presupuesto</dd>
@@ -156,7 +156,7 @@ export default function JardinesLaCartujaPage() {
             <BentoGrid className="md:!auto-rows-auto">
               <BentoGridItem
                 title="Ceremonia en Césped"
-                description="Acústica de 12 W/pax con sistema Bose F1 sin cables visibles. Sonido envolvente que respeta el protocolo Ley 37/2003."
+                description="Acústica de sonido profesional calibrado con sistema Bose F1 sin cables visibles. Sonido envolvente que respeta el protocolo Ley 37/2003."
                 icon={<Volume2 className="h-4 w-4" aria-hidden="true" />}
                 header={
                   <AudioReactiveVisualizer peakDba={82.4} theme="gold" className="mt-4" />

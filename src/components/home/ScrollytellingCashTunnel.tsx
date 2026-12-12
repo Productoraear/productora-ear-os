@@ -28,7 +28,7 @@ import {
  * ════════════════════════════════════════════════════════════════════════════
  * El 100% del scroll conduce a la pasarela. Cada acto tiene su BuyBox en el
  * dock inferior (`SovereignStickyCheckoutBar`), cuyo botón primario cambia de
- * destino según el acto activo: presupuesto de finca, price-lock del solista,
+ * destino según el acto activo: presupuesto de finca, Reserva Garantizada del solista,
  * planner + fianza o pliego B2G.
  *
  * RELOJ: `framer-motion` `useScroll({ target })` sobre un track de 400 dvh con
@@ -77,7 +77,7 @@ const ACTS: readonly CashTunnelAct[] = Object.freeze([
     eyebrow: 'Acto 01 · Restauración & Fincas Singulares',
     title: 'La mesa se cierra antes de la primera copa.',
     body: 'Salones acristalados, brasa de encina y menús de temporada 2026 en fincas homologadas (Ezkertza Berria). Bloquea el sábado con la fianza deducible.',
-    metricLabel: 'Depósito Price-Lock',
+    metricLabel: 'Depósito Reserva Garantizada',
     metricValue: `${eur(DEPOSITO_STRIPE_EUR)} deducibles`,
     image: '/images/cinematic/acto-01-sala.webp',
     alt: 'Comedor acristalado de gala nocturno con mesas montadas y copas de cristal',
@@ -87,7 +87,7 @@ const ACTS: readonly CashTunnelAct[] = Object.freeze([
     slug: 'musica-directo',
     eyebrow: 'Acto 02 · Música en Directo',
     title: 'Solista de gala con la fecha blindada.',
-    body: 'Edwin Agudelo, voz y guitarra en directo. La tarifa nace del SSOT y el price-lock deja la agenda cerrada en el instante en que se paga la fianza.',
+    body: 'Edwin Agudelo, voz y guitarra en directo. La tarifa nace del SSOT y el Reserva Garantizada deja la agenda cerrada en el instante en que se paga la fianza.',
     metricLabel: 'Tarifa solista',
     metricValue: `${eur(TARIFA_BASE_SOLISTA_EUR)} – ${eur(TARIFA_ESTANDAR_SOLISTA_EUR)}`,
     image: '/images/cinematic/acto-02-directo.webp',

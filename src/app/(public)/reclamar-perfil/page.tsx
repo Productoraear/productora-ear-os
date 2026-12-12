@@ -203,21 +203,21 @@ function ReclamarPerfilContent() {
                 <div className="flex items-start gap-2.5 bg-black/40 p-4 rounded-2xl border border-white/5">
                   <CheckCircle2 size={18} className="text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block font-mono">Split Soberano {SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}</strong>
+                    <strong className="text-white block font-mono">pago directo transparente {SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}</strong>
                     <span className="text-[11px] text-slate-400">{SPLIT_SOBERANO.artista * 100}% del caché íntegro para ti. {SPLIT_SOBERANO.earOs * 100}% gestión EAR, {SPLIT_SOBERANO.vimume * 100}% impacto social VIMUME.</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5 bg-black/40 p-4 rounded-2xl border border-white/5">
                   <CheckCircle2 size={18} className="text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block font-mono">Depósito {DEPOSITO_STRIPE_EUR.toFixed(2)} € Stripe Price-Lock</strong>
+                    <strong className="text-white block font-mono">Depósito {DEPOSITO_STRIPE_EUR.toFixed(2)} € Stripe (reserva segura)</strong>
                     <span className="text-[11px] text-slate-400">Cada fecha queda congelada con señal bancaria inmediata deducible. Cero regateos. Tarifa Solista {TARIFA_BASE_SOLISTA_EUR} €.</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5 bg-black/40 p-4 rounded-2xl border border-white/5">
                   <CheckCircle2 size={18} className="text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block font-mono">Rider Acústico S-Class (12 W/pax)</strong>
+                    <strong className="text-white block font-mono">Rider Acústico S-Class (sonido profesional calibrado)</strong>
                     <span className="text-[11px] text-slate-400">Sistemas Bose F1 812 / S1 Pro y microfonía Shure Beta 87A homologados.</span>
                   </div>
                 </div>

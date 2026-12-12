@@ -46,7 +46,7 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
     accentColor: '#ecb613'
   },
   B: {
-    badge: 'RESERVA BLINDADA · STRIPE PRICE-LOCK 100€',
+    badge: 'RESERVA BLINDADA · Stripe (reserva segura) 100€',
     headline: 'Cero regateos: contratos y fechas 100% blindadas',
     description: 'Cada cliente formaliza su fecha congelando un depósito de garantía inmutable de 100€ en Stripe. Tu perfil homologado en la red S-Class transmite prestigio y seriedad inmediata.',
     ctaText: 'Reclamar Ficha & Activar Garantía Stripe',

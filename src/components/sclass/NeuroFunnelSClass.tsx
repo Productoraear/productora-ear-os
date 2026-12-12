@@ -55,7 +55,7 @@ const CATEGORIES_DATA: Record<MacroCategory, {
         name: 'Boda de Lujo & Finca Exclusiva',
         monthlySearches: '18.400/mes',
         painPoint: 'El miedo a una pista vacía o micrófonos que acoplen durante los votos matrimoniales.',
-        technicalSolution: 'Protocolo de Presión Acústica 12 W/pax con microfonía digital Shure Axient (cero cortes RF) y ensamble en directo de Edwin Agudelo.',
+        technicalSolution: 'Protocolo de Presión Acústica sonido profesional calibrado con microfonía digital Shure Axient (cero cortes RF) y ensamble en directo de Edwin Agudelo.',
         acousticSpec: 'Bose F1 Model 812 + Behringer XR18 Digital Mixer',
         basePriceRange: '350 € (Solista) – 1.800 € (Gran Show)',
         badge: 'Top Conversión',
@@ -349,7 +349,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
             <div className="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 space-y-3">
               <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-bold uppercase">
                 <ShieldCheck size={16} />
-                <span>Solución Técnica Blindada (12 W/pax)</span>
+                <span>Solución Técnica Blindada (sonido profesional calibrado)</span>
               </div>
               <p className="text-sm text-zinc-300 font-light leading-relaxed">
                 {selectedSubEvent.technicalSolution}
@@ -364,7 +364,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
           {/* ⚡ Calibrador Interactivo de Parámetros */}
           <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4">
             <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-wider font-bold">
-              Personaliza tus Parámetros para el Price-Lock 72h
+              Personaliza tus Parámetros para el Reserva Garantizada
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -430,7 +430,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                     <span>Fase 3: Bloqueo de Disponibilidad & Blueprint Cifrado</span>
                   </div>
                   <h4 className="text-xl font-bold font-syne text-white">
-                    Recibe la Propuesta Técnica con Price-Lock 72h SHA-256
+                    Recibe la Propuesta Técnica con Reserva Garantizada SHA-256
                   </h4>
                   <p className="text-xs text-zinc-400 font-light">
                     Te enviaremos el dossier PDF detallado con desglose horario, rider y link de reserva con señal del 30% en Stripe.
@@ -466,13 +466,13 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
                   <CheckCircle2 size={24} />
                 </div>
-                <h4 className="text-lg font-bold font-syne text-white">¡Dossier Técnico & Price-Lock Generado!</h4>
+                <h4 className="text-lg font-bold font-syne text-white">¡Dossier Técnico & Reserva Garantizada Generado!</h4>
                 <p className="text-xs text-zinc-300 font-mono max-w-md mx-auto">
                   Hemos transmitido tus especificaciones a Centralita Técnica. Recibirás tu presupuesto oficial cifrado al número <strong>{contactPhone}</strong>.
                 </p>
                 <div className="pt-2">
                   <a
-                    href="https://wa.me/34693693048?text=Hola,%20he%20solicitado%20un%20Price-Lock%20para%20mi%20evento"
+                    href="https://wa.me/34693693048?text=Hola,%20he%20solicitado%20un%20Reserva Garantizada%20para%20mi%20evento"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-mono font-bold uppercase transition-all"

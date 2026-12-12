@@ -511,7 +511,7 @@ export default async function EduardoMartinezMasterPage({
               </p>
 
               <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                Su alianza con <strong>Edwin Agudelo</strong>, tenor solista de conservatorio y fundador de Productora EAR,
+                Su alianza con <strong>Edwin Agudelo</strong>, tenor solista y fundador de Productora EAR,
                 garantiza que cada banquete disfrute de un estándar impecable de sonorización conforme a la <strong>Ley 37/2003 de Ruido</strong>,
                 sin cortes intempestivos ni sanciones municipales.
               </p>
@@ -527,7 +527,7 @@ export default async function EduardoMartinezMasterPage({
 
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
                   <div className="text-xs font-mono text-[#ecb613] uppercase font-bold">La Acústica de Edwin</div>
-                  <div className="text-sm font-bold text-white">Hardware Bose S-Class (12 W/pax)</div>
+                  <div className="text-sm font-bold text-white">Hardware Bose S-Class (sonido profesional calibrado)</div>
                   <AudioReactiveVisualizer peakDba={85.0} theme="gold" className="mt-2" />
                 </div>
               </div>

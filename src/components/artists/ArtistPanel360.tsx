@@ -289,7 +289,7 @@ export default function ArtistPanel360({
   // Layer 4 Deposit CTA Handler
   const handleInitiateDeposit = async () => {
     setIsSubmittingDeposit(true);
-    // Deterministic client price-lock signature
+    // Deterministic client Reserva Garantizada signature
     const lockPayload = `${slug}|${selectedFormat}|${distanceKm}|${quote.totalEventEur}|100`;
     let simulatedHash = 'SHA256-Ω-';
     for (let i = 0; i < lockPayload.length; i++) {
@@ -342,7 +342,7 @@ export default function ArtistPanel360({
       `Presupuesto Total: ${quote.totalEventEur.toFixed(2)} €\n` +
       `Fianza deducible: ${formatEurCopy(DEPOSITO_STRIPE_EUR)}\n` +
       `Saldo pendiente tras fianza: ${quote.pendingFinalSettlementEur.toFixed(2)} €\n` +
-      `Firma Price-Lock: ${simulatedSha256Lock || 'SHA256-PRICELOCK-2026'}`
+      `Firma Reserva Garantizada: ${simulatedSha256Lock || 'SHA256-PRICELOCK-2026'}`
   )}`;
 
   return (
@@ -386,7 +386,7 @@ export default function ArtistPanel360({
             <span>·</span>
             <span>Tarifa base canónica: desde {basePrice.toFixed(2)} €</span>
             <span>·</span>
-            <span className="text-emerald-400 font-semibold">Stripe Price-Lock 100 € deducible</span>
+            <span className="text-emerald-400 font-semibold">Stripe (reserva segura) 100 € deducible</span>
           </p>
         </div>
 
@@ -570,7 +570,7 @@ export default function ArtistPanel360({
                 />
                 <div className="flex justify-between text-[11px] font-mono text-zinc-400">
                   <span className="text-cyan-400">
-                    Potencia: <strong>{quote.acousticRider.wattsTotal} W</strong> (12 W/pax)
+                    Potencia: <strong>{quote.acousticRider.wattsTotal} W</strong> (sonido profesional calibrado)
                   </span>
                   <span className="text-emerald-400">
                     Límite Salud Pública: <strong>&lt; 75 dB SPL</strong> (Ley 37/2003)
@@ -605,7 +605,7 @@ export default function ArtistPanel360({
                     <span className="text-white">{quote.hotelSupplementEur.toFixed(2)} €</span>
                   </div>
                   <div className="pt-2 border-t border-white/10 flex justify-between text-emerald-400 font-bold">
-                    <span>Depósito Stripe Price-Lock (Fianza):</span>
+                    <span>Depósito Stripe (reserva segura) (Fianza):</span>
                     <span>- {quote.depositDeductibleEur.toFixed(2)} €</span>
                   </div>
                 </div>
@@ -1050,11 +1050,11 @@ export default function ArtistPanel360({
       )}
 
       {/* ════════════════════════════════════════════════════════════════════════
-          LAYER 4: LIQUIDACIÓN SPLIT SOBERANO 80/10/10 & DEPÓSITO PRICE-LOCK
+          LAYER 4: LIQUIDACIÓN pago directo transparente & DEPÓSITO Reserva Garantizada
           ════════════════════════════════════════════════════════════════════════ */}
       {activeLayer === 'SPLIT_SETTLEMENT' && (
-        <section aria-label="Liquidación Split Soberano y Depósito" className="space-y-6">
-          {/* Tarjetas del Split Soberano 80/10/10 */}
+        <section aria-label="Liquidación pago directo transparente y Depósito" className="space-y-6">
+          {/* Tarjetas del pago directo transparente */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* 80% Artista Ejecutor */}
             <div className="p-6 rounded-3xl bg-[#09090d]/90 border border-emerald-500/30 shadow-xl flex flex-col justify-between space-y-4">
@@ -1089,7 +1089,7 @@ export default function ArtistPanel360({
                 </div>
                 <h4 className="text-xl font-bold font-syne text-white mt-2">EAR OS Infra</h4>
                 <p className="text-xs text-zinc-400 font-mono mt-1">
-                  Pasarela Stripe Price-Lock SHA-256, servidor bare-metal y telemetría de contratación en tiempo real.
+                  Pasarela Stripe reserva garantizada, servidor bare-metal y telemetría de contratación en tiempo real.
                 </p>
               </div>
 
@@ -1154,7 +1154,7 @@ export default function ArtistPanel360({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
-              {/* Botón CTA Primario: Stripe Price-Lock */}
+              {/* Botón CTA Primario: Stripe (reserva segura) */}
               <button
                 type="button"
                 disabled={isSubmittingDeposit}
@@ -1164,7 +1164,7 @@ export default function ArtistPanel360({
                 <ShieldCheck className="w-4 h-4 text-black group-hover:scale-110 transition-transform" />
                 <span>
                   {isSubmittingDeposit
-                    ? 'Generando Price-Lock SHA-256...'
+                    ? 'Generando reserva garantizada...'
                     : 'Bloquear Fecha con Depósito de 100,00 €'}
                 </span>
               </button>
@@ -1201,7 +1201,7 @@ export default function ArtistPanel360({
           <div className="w-full max-w-lg rounded-3xl bg-[#09090d] border border-[#ecb613]/40 p-6 sm:p-8 space-y-5 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2 text-[#ecb613] font-mono text-xs font-bold uppercase">
-                <ShieldCheck className="w-4 h-4" /> Depósito Price-Lock Confirmado
+                <ShieldCheck className="w-4 h-4" /> Depósito Reserva Garantizada Confirmado
               </div>
               <button
                 type="button"
@@ -1223,7 +1223,7 @@ export default function ArtistPanel360({
               </p>
 
               <div className="p-3 rounded-xl bg-black/70 border border-white/10 font-mono text-[11px] space-y-1">
-                <div className="text-zinc-500 uppercase">Firma SHA-256 Price-Lock:</div>
+                <div className="text-zinc-500 uppercase">Firma reserva garantizada:</div>
                 <div className="text-emerald-400 break-all font-bold">
                   {simulatedSha256Lock || 'SHA256-Ω-8F29A301DED142B'}
                 </div>

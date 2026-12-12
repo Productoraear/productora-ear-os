@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const quote = calculateDispatchQuote({ destination: levels.province });
   return {
     title: `${label} para ${OCCASION_PROFILES[occasion].label} en ${prov.name} · Desde ${quote.baseEur} € + Logística | Productora EAR`,
-    description: `${label} en ${prov.name} (${quote.distanceKm} km desde Hub Méntrida): cotización oficial ${quote.totalEur.toFixed(2).replace('.', ',')} €, fianza deducible de ${quote.depositEur} € y split soberano 80/10/10.`,
+    description: `${label} en ${prov.name} (${quote.distanceKm} km desde Hub Méntrida): cotización oficial ${quote.totalEur.toFixed(2).replace('.', ',')} €, fianza deducible de ${quote.depositEur} € y pago directo transparente.`,
   };
 }
 

@@ -72,7 +72,7 @@ const ACT_TERMINALS: readonly ActTerminal[] = Object.freeze([
     title: 'Música en Directo · Solista de Gala',
     kind: 'deposit',
     formato: 'solista',
-    label: `Price-Lock Solista (Fianza ${DEPOSITO_LABEL} Deducible)`,
+    label: `Reserva Garantizada Solista (Fianza ${DEPOSITO_LABEL} Deducible)`,
   },
   {
     code: '03',

@@ -9,7 +9,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS',
-  description: 'Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización 18W/pax y memorias ODS 2030.',
+  description: 'Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.',
   keywords: [
     'contrato menor ayuntamientos',
     'art 118 lcsp servicios',
@@ -62,7 +62,7 @@ const b2gSchema = {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Fiestas Patronales & Macroconciertos Line Array 18W/pax',
+              name: 'Fiestas Patronales & Macroconciertos Line Array sonido de gran formato calibrado',
               description: 'Sonorización, robótica de iluminación y boletín eléctrico temporal OCA.'
             },
             price: '6500.00',

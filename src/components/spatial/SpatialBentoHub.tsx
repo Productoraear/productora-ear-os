@@ -60,7 +60,7 @@ export default function SpatialBentoHub(): React.JSX.Element {
         <p className={`text-sm ${theme.muted}`}>Suelo promocional canónico {formatEur(TARIFA_BASE_SOLISTA_EUR)}.</p>
         <p className={`text-sm ${theme.muted}`}>Km extra: {formatEur(LOGISTICA_EUR_PER_KM)} por km.</p>
         <p className={`font-mono text-xs ${theme.accentText}`}>
-          Split Soberano: {artistaPct}% Artista · {earOsPct}% EAR OS · {vimumePct}% VIMUME
+          pago directo transparente: {artistaPct}% Artista · {earOsPct}% EAR OS · {vimumePct}% VIMUME
         </p>
       </section>
 

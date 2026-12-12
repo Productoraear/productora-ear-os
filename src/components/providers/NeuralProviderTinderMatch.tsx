@@ -176,7 +176,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             <span>Calibrador Neural de Proveedores B2B/B2G (200 Dimensiones)</span>
                         </h3>
                         <p className="text-xs text-zinc-400">
-                            Catering, Fotografía, Vídeo, Carpas y Sonido con Price-Lock 100 €, Split 80/10/10 y Garantía EAR OS.
+                            Catering, Fotografía, Vídeo, Carpas y Sonido con Reserva Garantizada 100 €, Split 80/10/10 y Garantía EAR OS.
                         </p>
                     </div>
 
@@ -273,7 +273,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                     </span>
                     <span className="text-emerald-400 flex items-center gap-1">
                         <ShieldCheck size={13} />
-                        Fianza 100 € Price-Lock Activa
+                        Fianza 100 € Reserva Garantizada Activa
                     </span>
                 </div>
             </div>
@@ -422,8 +422,8 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                 {/* Footer Transaccional */}
                                 <div className="p-5 pt-0 space-y-3">
                                     <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 pt-3 border-t border-white/5">
-                                        <span>Split Soberano 80/10/10</span>
-                                        <span className="text-[#ecb613]">Price-Lock 100 €</span>
+                                        <span>pago directo transparente</span>
+                                        <span className="text-[#ecb613]">Reserva Garantizada 100 €</span>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-2">

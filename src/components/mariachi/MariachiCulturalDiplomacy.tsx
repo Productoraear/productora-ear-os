@@ -79,11 +79,11 @@ const TIERS: AudienceTier[] = [
         icon: <Gift size={20} />,
         audience: 'Programa “Viaje Musical por la Memoria” (VIMUME)',
         title: 'Un Concierto Regalado a Nuestros Mayores',
-        text: 'La vivencia musical con repertorio biográfico emociona y activa la memoria de las personas mayores. Financiable con el 10% del Split Soberano y con deducción fiscal para la entidad que lo patrocina.',
+        text: 'La vivencia musical con repertorio biográfico emociona y activa la memoria de las personas mayores. Financiable con el 10% del pago directo transparente y con deducción fiscal para la entidad que lo patrocina.',
         bullets: [
             'Repertorio biográfico de la época dorada',
             'Protocolo acústico residencial (65-75 dBA)',
-            'Financiación social: 10% del Split Soberano 80/10/10',
+            'Financiación social: 10% del pago directo transparente',
             'Deducción fiscal Ley 49/2002 (hasta 80% IRPF)',
         ],
         cta: 'Patrocinar una sesión para mayores',

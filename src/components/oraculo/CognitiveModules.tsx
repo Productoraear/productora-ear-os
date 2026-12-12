@@ -33,7 +33,7 @@ export default function CognitiveModules() {
       id: 'retention',
       name: 'Analizador de Retención Auditiva',
       icon: <Headphones className="w-5 h-5 text-purple-400" />,
-      desc: 'Cerebro Artístico: Filtra frecuencias de rebote y evalúa acústica percibida (SPL 12 W/pax).',
+      desc: 'Cerebro Artístico: Filtra frecuencias de rebote y evalúa acústica percibida (SPL sonido profesional calibrado).',
       status: 'CALIBRADO',
     },
     {

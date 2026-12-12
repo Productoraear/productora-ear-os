@@ -222,7 +222,7 @@ export default function ArrocesSotaPage() {
     `📍 Ubicación: Aprox. ${distanceKm} km desde Cocina Central (Madrid / Zona Centro)\n` +
     `🧀 Extras: ${[addJamon ? 'Cortador Jamón' : null, addAllioliBar ? 'Barra All-i-Oli' : null, addWineBar ? 'Bodega D.O. Madrid' : null].filter(Boolean).join(', ') || 'Ninguno'}\n` +
     `💰 Presupuesto Estimado: ${grandTotal} € (${estimatedPricePerPax} €/pax)\n` +
-    `🔒 Deseo verificar disponibilidad de fecha con depósito de 100€ Price-Lock.`
+    `🔒 Deseo verificar disponibilidad de fecha con depósito de 100€ reserva garantizada.`
   );
 
   return (
@@ -317,7 +317,7 @@ export default function ArrocesSotaPage() {
           </div>
           <div className="p-3.5 rounded-2xl bg-[#09090d] border border-white/5 text-left">
             <div className="flex items-center gap-2 text-[#FF455B] text-xs font-mono font-bold mb-1">
-              <Lock size={14} /> PRICE-LOCK 72H
+              <Lock size={14} /> reserva garantizada
             </div>
             <div className="text-xl font-black text-white">100,00 € Stripe</div>
             <div className="text-[11px] text-zinc-500">Bloqueo estricto de fecha</div>

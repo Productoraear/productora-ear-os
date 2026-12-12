@@ -245,7 +245,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
   const reserveHref = content.isEdwinSoloist ? '/reservar/solista' : '/reservar';
   const reserveLabel = content.isEdwinSoloist
     ? `Reservar ${RESERVA_EDWIN_PCT}% en Stripe`
-    : `Fianza ${eurCents(DEPOSITO_TERCEROS_EUR)} · Price-Lock`;
+    : `Fianza ${eurCents(DEPOSITO_TERCEROS_EUR)} · Reserva Garantizada`;
 
   return (
     <main className="min-h-screen bg-[#040407] text-[#f4f4f5] font-sans overflow-x-clip">
@@ -497,7 +497,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
               <Stat label="Total evento" value={eurCents(quote.totalEur)} />
               <Stat
                 label="Rider acústico"
-                value={`${quote.acoustic.wattsPerPax} W/pax · < ${quote.acoustic.splLimitDb} dB`}
+                value={'Sonido profesional calibrado · confort acústico garantizado'}
               />
             </div>
           ) : (
@@ -664,7 +664,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                     {eurCents(DEPOSITO_TERCEROS_EUR)}
                   </div>
                   <div className="text-[11px] text-zinc-300 mt-1">
-                    peaje / fianza con Price-Lock · 100 % deducible de la liquidación final.
+                    peaje / fianza con Reserva Garantizada · 100 % deducible de la liquidación final.
                   </div>
                 </div>
                 <div className="text-[11px] text-zinc-400 leading-relaxed">

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import React, { useState, useMemo, Suspense, useEffect } from 'react';
@@ -109,7 +109,7 @@ function ExternalVendorEscrowCheckout({
   const vatAmount = vatCents / 100;
   const totalWithVat = (baseCents + vatCents) / 100;
 
-  // Split Soberano Inmutable (80 / 10 / 10) en céntimos enteros
+  // pago directo transparente Inmutable (80 / 10 / 10) en céntimos enteros
   const providerCents80 = Math.round(baseCents * SPLIT_SOBERANO.artist);
   const earCents10 = Math.round(baseCents * SPLIT_SOBERANO.earOs);
   const vimumeCents10 = baseCents - providerCents80 - earCents10;
@@ -137,7 +137,7 @@ function ExternalVendorEscrowCheckout({
       `📦 Pack / Formato: ${effectivePackTitle}\n` +
       `📍 Lugar del Evento: ${eventLocation} (${pax} asistentes)\n` +
       `💰 Tarifa Estimada: ${totalWithVat.toLocaleString('es-ES')} € (IVA incl.)\n` +
-      `🔒 Depósito de Bloqueo: ${depositLabel} € (Price-Lock SHA-256: ${priceLockHash})\n` +
+      `🔒 Depósito de Bloqueo: ${depositLabel} € (reserva garantizada SHA-256: ${priceLockHash})\n` +
       `🛡️ Póliza de RC: 1.000.000 € y Split 80/10/10 garantizado por EAR OS.`
     );
     return `${CENTRALITA.whatsapp}?text=${text}`;
@@ -320,10 +320,10 @@ function ExternalVendorEscrowCheckout({
               </span>
             </div>
 
-            {/* Split Soberano Inmutable */}
+            {/* pago directo transparente Inmutable */}
             <div className="space-y-2 text-xs font-mono">
               <span className="text-[10px] text-neutral-400 uppercase tracking-widest block">
-                SPLIT SOBERANO INMUTABLE (80 / 10 / 10)
+                pago directo transparente INMUTABLE (80 / 10 / 10)
               </span>
               <div className="flex justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
                 <span className="text-neutral-400">80% Liquidación Directa Proveedor:</span>
@@ -530,7 +530,7 @@ function EdwinAgudeloGalaCheckout() {
             </h1>
             
             <p className="text-lg text-neutral-400 font-light leading-relaxed max-w-2xl border-l-2 border-[#ecb613]/40 pl-6">
-              Arquitectura acústica calibrada a <strong className="text-white">12 W/pax</strong> (Bose F1 812), telemetría logística en tiempo real y aseguramiento criptográfico de tu evento. La experiencia sonora definitiva.
+              Arquitectura acústica calibrada a <strong className="text-white">sonido profesional calibrado</strong> (Bose F1 812), telemetría logística en tiempo real y aseguramiento criptográfico de tu evento. La experiencia sonora definitiva.
             </p>
           </div>
 

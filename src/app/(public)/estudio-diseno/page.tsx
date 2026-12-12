@@ -64,7 +64,7 @@ export default function EstudioDisenoPage() {
   const [builderEstetica, setBuilderEstetica] = useState<string>('Cinematic Monocromo S-Class (True Black #030305, refracción diamante Three.js)');
   const [builderReferencia, setBuilderReferencia] = useState<string>('Instrumentación analógica Bang & Olufsen con fluidez tipo Linear');
   const [builderIntencion, setBuilderIntencion] = useState<string>('Para ayuntamientos y particulares que buscan contratación con presupuesto cerrado');
-  const [builderSiempre, setBuilderSiempre] = useState<string>('Split 80/10/10, Rider 12 W/pax Bose, Price-Lock SHA-256, 100% responsive sin desbordamientos');
+  const [builderSiempre, setBuilderSiempre] = useState<string>('Split 80/10/10, Rider sonido profesional calibrado Bose, reserva garantizada SHA-256, 100% responsive sin desbordamientos');
   const [builderNunca, setBuilderNunca] = useState<string>('Degradados violetas de IA, ancho 100vw desbordante, fuentes genéricas por defecto, fotos de stock crudas');
 
   const selectedFamily = libraryData.design_families.find(f => f.id === selectedFamilyId) || libraryData.design_families[0];
@@ -493,13 +493,13 @@ NUNCA (FILTRO ANTI-SLOP):
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 text-[10px] font-mono text-[#00E5FF]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse" />
-                      <span>RIDER 12 W/PAX BOSE · PROTOCOLO ACTIVO</span>
+                      <span>RIDER sonido profesional calibrado BOSE · PROTOCOLO ACTIVO</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase text-white tracking-tight leading-tight">
                       PRODUCCIÓN ACÚSTICA SOBERANA
                     </h2>
                     <p className="text-xs font-mono text-zinc-300 leading-relaxed max-w-md">
-                      Split inmutable del 80% al artista. Auditoría de presión sonora &lt;75 dB SPL en residencias y Price-Lock criptográfico garantizado por 72 horas.
+                      Split inmutable del 80% al artista. Auditoría de presión sonora &lt;75 dB SPL en residencias y reserva garantizada criptográfico garantizado por 72 horas.
                     </p>
                     <div className="pt-2 flex items-center gap-3">
                       <button

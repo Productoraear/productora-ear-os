@@ -55,7 +55,7 @@ export function SovereignHomeClosingSection() {
                   Ruta Blindaje VIP
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                  Stripe Price-Lock
+                  Stripe (reserva segura)
                 </span>
               </div>
               <h3 className="text-[16px] font-bold text-white font-syne mb-1">
@@ -137,7 +137,7 @@ export function SovereignHomeClosingSection() {
             </div>
             <div className="flex items-center gap-1 text-amber-300">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Split Soberano 80/10/10</span>
+              <span>pago directo transparente</span>
             </div>
           </div>
         </div>

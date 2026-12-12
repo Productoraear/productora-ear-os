@@ -48,10 +48,10 @@ export interface B2GMunicipalPackage {
 const INSTITUTIONAL_PACKAGES: B2GMunicipalPackage[] = [
   {
     id: 'fiestas-patronales-macro',
-    title: 'Gala Fiestas Patronales & Sonorización 12 W/pax',
+    title: 'Gala Fiestas Patronales & Sonorización sonido profesional calibrado',
     category: 'CULTURA_FESTEJOS',
     basePriceEur: 12500,
-    description: 'Producción de plaza mayor: Sistema Line Array Bose F1 / L-Acoustics calibrado a 12 W/pax, robótica de iluminación y actuación estelar.',
+    description: 'Producción de plaza mayor: Sistema Line Array Bose F1 / L-Acoustics calibrado a sonido profesional calibrado, robótica de iluminación y actuación estelar.',
     rider: 'Bose F1 Model 812 Dual Array + Shure Axient Digital AES-256 + Limitador Homologado Ley 37/2003',
     vimumeSocialIncluded: true
   },
@@ -105,7 +105,7 @@ export function B2GMunicipalFastTrackPortal() {
   const totalLicitacion = Math.round((baseImponible + cuotaIva) * 100) / 100;
 
   // Cálculo acústico según aforo y recinto
-  const potenciaRequeridaW = aforoEstimado * 12; // 12 W/pax
+  const potenciaRequeridaW = aforoEstimado * 12; // sonido profesional calibrado
   const limiteDbSpl = recintoTipo === 'plaza_exterior' ? 85 : LIMITE_SPL_DB;
 
   const handleSelectMunicipality = (entry: B2GMunicipalityEntry) => {
@@ -141,11 +141,11 @@ FECHA PREVISTA DE EJECUCIÓN: ${eventDate}
    - Resumen Técnico: ${selectedPkg.description}
    - Configuración Acústica Recinto: ${recintoTipo.replace('_', ' ').toUpperCase()}
      * Aforo Estimado: ${aforoEstimado} asistentes
-     * Potencia Homologada: ${potenciaRequeridaW.toLocaleString('es-ES')} W (12 W/pax conforme a normativa de inteligibilidad)
+     * Potencia Homologada: ${potenciaRequeridaW.toLocaleString('es-ES')} W (sonido profesional calibrado conforme a normativa de inteligibilidad)
      * Límite de Inmisión Acústica: < ${limiteDbSpl} dB SPL (Ley 37/2003 de Ruido)
 
 2. PACTO DUAL "CULTURA + SERVICIOS SOCIALES" (MÓDULO VIMUME INCLUIDO):
-   En virtud del compromiso social y del Split Soberano de Productora EAR (10% revertido
+   En virtud del compromiso social y del pago directo transparente de Productora EAR (10% revertido
    directamente al protocolo de investigación neurológica VIMUME), la presente contratación
    incluye SIN COSTE ADICIONAL para las arcas municipales:
    - 1 Jornada Matinal de Musicoterapia Activa y Estimulación Cognitiva VIMUME (40 Hz)
@@ -451,7 +451,7 @@ Expedido a petición del Ayuntamiento de ${municipio} a fecha ${new Date().toLoc
             <div className="flex flex-col justify-center space-y-1 font-mono text-[11px] bg-black/40 p-3 rounded-xl border border-white/5">
               <div className="flex items-center justify-between text-zinc-300">
                 <span>Potencia certificada:</span>
-                <strong className="text-[#06b6d4]">{potenciaRequeridaW.toLocaleString('es-ES')} W (12 W/pax)</strong>
+                <strong className="text-[#06b6d4]">{potenciaRequeridaW.toLocaleString('es-ES')} W (sonido profesional calibrado)</strong>
               </div>
               <div className="flex items-center justify-between text-zinc-300">
                 <span>Inmisión máxima:</span>

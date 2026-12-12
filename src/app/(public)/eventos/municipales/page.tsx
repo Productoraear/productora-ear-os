@@ -79,7 +79,7 @@ export default function EventosMunicipalesPage() {
           </div>
           <h2 className="text-xl font-bold font-syne text-white uppercase tracking-tight">Rider Acústico y Confort Ciudadano</h2>
           <p className="text-sm text-zinc-400 leading-relaxed font-sans">
-            Calibración acústica de precisión a <span className="text-[#ecb613] font-mono font-bold">{WATTS_PER_PAX} W/pax</span> conforme a la Ley 37/2003 del Ruido. Sistemas Bose F1 Model 812 y S1 Pro con dispersión controlada para recintos feriales y plazas mayores, protegiendo el descanso vecinal.
+            Calibración acústica de precisión a <span className="text-[#ecb613] font-mono font-bold">sonido profesional calibrado</span> conforme a la Ley 37/2003 del Ruido. Sistemas Bose F1 Model 812 y S1 Pro con dispersión controlada para recintos feriales y plazas mayores, protegiendo el descanso vecinal.
           </p>
         </div>
       </div>

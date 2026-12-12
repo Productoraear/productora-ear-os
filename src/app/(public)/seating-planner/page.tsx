@@ -149,7 +149,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
             </p>
           </div>
           <div className="hallmark-card shadow-micro-border">
-            <p className="hallmark-label">Split soberano</p>
+            <p className="hallmark-label">pago directo transparente</p>
             <p className="hallmark-figure text-xl font-black">
               {Math.round(SPLIT_SOBERANO.artista * 100)} / {Math.round(SPLIT_SOBERANO.earOs * 100)} /{' '}
               {Math.round(SPLIT_SOBERANO.vimume * 100)}
@@ -159,7 +159,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
           <div className="hallmark-card shadow-micro-border">
             <p className="hallmark-label">Rider acústico</p>
             <p className="hallmark-figure text-xl font-black">
-              {WATTS_PER_PAX} W/pax, &lt; {LIMITE_SPL_DB} dB SPL
+              sonido profesional calibrado, &lt; {LIMITE_SPL_DB} dB SPL
             </p>
             <p className="text-xs leading-relaxed text-[#C9C4B8]">Ley 37/2003, limitador telemático</p>
           </div>

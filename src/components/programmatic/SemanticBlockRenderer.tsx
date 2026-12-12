@@ -49,7 +49,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
     hero: 'Música en Directo para Bodas en Madrid · Tarifas Oficiales 2026',
     sub: 'Tarifa solista con Edwin Agudelo desde 350€ (45-60 min). Dúos líricos, tríos y Gran Show Mariachi con sonido Bose F1 y microfonía Shure Axient. Desplazamiento incluido en Madrid.',
     gear: 'Line Array Bose F1 Model 812 + Shure Beta 87A + Behringer XR18',
-    gearDetail: 'Sonorización 12 W/pax calibrada in-situ para salones y fincas de Madrid sin silencios incómodos.',
+    gearDetail: 'Sonorización sonido profesional calibrado calibrada in-situ para salones y fincas de Madrid sin silencios incómodos.',
     priceBase: 350,
     priceMax: 1800,
     guaranteeBadge: 'Garantía 0 Fallos Madrid',
@@ -60,7 +60,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
     ],
     solutions: [
       'Microfonía digital Shure Axient con conmutación dinámica RF: cero cortes audibles.',
-      'Edwin Agudelo con repertorio a la carta (12-14 temas/hora) y presencia escénica de conservatorio.',
+      'Edwin Agudelo con repertorio a la carta (12-14 temas/hora) y presencia escénica.',
       'Tarifa transparente con desplazamiento bonificado en toda la Comunidad de Madrid.',
     ],
     faq: [
@@ -205,7 +205,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
     hero: 'Mariachi y Tenor para Bodas en Barcelona · Edwin Agudelo',
     sub: 'La elegancia y potencia vocal de Edwin Agudelo para ceremonias religiosas, civiles y cócteles en Barcelona, Sitges y toda Cataluña. Sonido Bose F1 y repertorio a la carta.',
     gear: 'Line Array Bose F1 Model 812 + Shure Axient Digital + XR18',
-    gearDetail: 'Sonorización 12 W/pax in-situ con microfonía inalámbrica para ceremonia, cóctel y banquete.',
+    gearDetail: 'Sonorización sonido profesional calibrado in-situ con microfonía inalámbrica para ceremonia, cóctel y banquete.',
     priceBase: 350,
     priceMax: 1800,
     guaranteeBadge: 'Garantía 0 Fallos Cataluña',
@@ -254,7 +254,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
 
   // ── 9. Fincas Toledo / Fincas Singulares ──
   'fincas-toledo-sonorizacion-gala': {
-    hero: 'Sonorización de Gala y Música en Fincas de Toledo · Cobertura 12 W/pax',
+    hero: 'Sonorización de Gala y Música en Fincas de Toledo · Cobertura sonido profesional calibrado',
     sub: 'Diseño acústico para espacios abiertos, salones rústicos de piedra y jardines en fincas de Toledo. Cero eco, cero distorsión y música en directo S-Class.',
     gear: 'Line Array Bose F1 Model 812 + Subwoofers F1 + Shure Axient Digital',
     gearDetail: 'Líneas de retardo acústico y estabilizadores de corriente para fincas con limitadores o acometidas monofásicas.',
@@ -305,7 +305,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
 
   // ── 11. Sonorización Galicia ──
   'equipos-de-sonido-para-eventos-galicia': {
-    hero: 'Equipos de Sonido para Eventos en Galicia · Protección Climática y 12 W/pax',
+    hero: 'Equipos de Sonido para Eventos en Galicia · Protección Climática y sonido profesional calibrado',
     sub: 'Sonorización profesional para pazos, bodas y eventos en Pontevedra, A Coruña, Ourense y Lugo. Resistencia a la humedad e inteligibilidad total.',
     gear: 'Sistemas PA con Protección IP + Shure Axient + Consola Digital',
     gearDetail: 'Conexionado estanco y carpas técnicas para control FOH en jardines de pazos gallegos.',
@@ -355,7 +355,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
     hero: 'Solista Premium S-Class para Cumpleaños y Fiestas Privadas · Edwin Agudelo',
     sub: 'Sorprende al homenajeado con la voz en directo de Edwin Agudelo. Entrada sorpresa, repertorio personalizado (Rancheras, Boleros, Pop Latino) y equipo de sonido Bose autónomo desde 350€.',
     gear: 'Columna HiFi Bose / dB Technologies + Microfonía Inalámbrica Shure Beta',
-    gearDetail: 'Sonorización calibrada a 12 W/pax sin cables molestos, ideal para salones privados, chalets, jardines y restaurantes.',
+    gearDetail: 'Sonorización calibrada a sonido profesional calibrado sin cables molestos, ideal para salones privados, chalets, jardines y restaurantes.',
     priceBase: 350,
     priceMax: 750,
     guaranteeBadge: 'Sorpresa Emocional 100%',
@@ -391,7 +391,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
     ],
     solutions: [
       'Una experiencia viva e irrepetible que queda grabada para siempre en la memoria de toda la familia.',
-      'Reserva anticipada garantizada con Price-Lock 72h y puntualidad milimétrica.',
+      'Reserva anticipada garantizada con Reserva Garantizada y puntualidad milimétrica.',
     ],
     faq: [
       { q: '¿Se puede realizar en el domicilio particular o en un restaurante?', a: 'Sí. Nos adaptamos perfectamente a salones de casa, portales, terrazas o restaurantes privados en Madrid y alrededores.' },
@@ -454,7 +454,7 @@ const SPECIFIC_INTENT_MAP: Record<string, SemanticBlockContent> = {
     ],
     solutions: [
       'Garantía contractual de 5 músicos profesionales en escenario (Voz + 2 Trompetas + Vihuela + Guitarrón).',
-      'Sonorización calibrada a 12 W/pax con sistema Line Array para una pegada acústica impecable.',
+      'Sonorización calibrada a sonido profesional calibrado con sistema Line Array para una pegada acústica impecable.',
     ],
     faq: [
       { q: '¿Por qué Productora EAR exige un mínimo de 5 músicos para grupos?', a: 'Porque la instrumentación completa del mariachi y la orquesta requiere la base armónica del guitarrón y la vihuela junto a dos trompetas afinadas para entregar el sonido potente y majestuoso que define un espectáculo de calidad S-Class.' },
@@ -491,7 +491,7 @@ function resolveSemanticContent(vertical: string, intent: string): SemanticBlock
   if (vertical === 'bodas') {
     return {
       hero: `Música en Directo y Sonorización S-Class · ${extractedCity}`,
-      sub: `Producción acústica milimétrica para bodas y celebraciones en ${extractedCity}. Protocolo 12 W/pax, artistas de conservatorio y garantía Cero Fallos desde 350€.`,
+      sub: `Producción acústica milimétrica para bodas y celebraciones en ${extractedCity}. Protocolo sonido profesional calibrado, artistas y garantía Cero Fallos desde 350€.`,
       gear: 'Line Array Bose F1 Model 812 + Microfonía Shure Axient',
       gearDetail: `Calibración SPL in-situ para espacios de ${extractedCity} con técnico FOH dedicado.`,
       priceBase: 350,
@@ -504,12 +504,12 @@ function resolveSemanticContent(vertical: string, intent: string): SemanticBlock
       ],
       solutions: [
         'Microfonía Shure con conmutación digital y protocolo de redundancia N+1.',
-        'Edwin Agudelo y ensambles de conservatorio con repertorio a la carta.',
+        'Edwin Agudelo y ensambles con repertorio a la carta.',
         `Tarifa cerrada y transparente con cálculo kilométrico auditado para ${extractedCity}.`,
       ],
       faq: [
         { q: `¿Cuánto cuesta contratar música en directo para bodas en ${extractedCity}?`, a: `La tarifa solista (Edwin Agudelo) es de 350€ para 45-60 min. El dúo/trío desde 550€ y el Gran Show mariachi completo (6-8 músicos) desde 1.800€.` },
-        { q: `¿Cómo funciona la sonorización en recintos de ${extractedCity}?`, a: `Desplegamos sistemas Line Array Bose F1 con presión de 12 W/pax, garantizando inteligibilidad vocal y cobertura uniforme sin ecos.` },
+        { q: `¿Cómo funciona la sonorización en recintos de ${extractedCity}?`, a: `Desplegamos sistemas Line Array Bose F1 con presión de sonido profesional calibrado, garantizando inteligibilidad vocal y cobertura uniforme sin ecos.` },
         { q: '¿Se puede personalizar el repertorio?', a: 'Sí. Diseñamos el setlist a medida con vuestras canciones imprescindibles para la entrada, votos, cóctel y banquete.' },
       ],
     };
@@ -546,7 +546,7 @@ function resolveSemanticContent(vertical: string, intent: string): SemanticBlock
   if (vertical === 'fincas') {
     return {
       hero: `Acústica y Música en Directo para Fincas en ${extractedCity}`,
-      sub: `Estudios de cobertura sonora 12 W/pax para espacios singulares, jardines y bodegas en ${extractedCity}. Solista desde 350€ con sistemas Bose F1.`,
+      sub: `Estudios de cobertura sonora sonido profesional calibrado para espacios singulares, jardines y bodegas en ${extractedCity}. Solista desde 350€ con sistemas Bose F1.`,
       gear: 'Line Array Bose F1 + Subwoofers + Shure Beta 87A',
       gearDetail: 'Control acústico direccional que anula el viento y evita sanciones por decibelios.',
       priceBase: 350,
@@ -561,7 +561,7 @@ function resolveSemanticContent(vertical: string, intent: string): SemanticBlock
         'Procesadores DSP calibrados in-situ para neutralizar resonancias de piedra o cristal.',
       ],
       faq: [
-        { q: `¿Cómo sonorizan fincas al aire libre en ${extractedCity}?`, a: 'Realizamos un estudio de cobertura y desplegamos matrices Bose F1 de dispersión controlada a 12 W/pax.' },
+        { q: `¿Cómo sonorizan fincas al aire libre en ${extractedCity}?`, a: 'Realizamos un estudio de cobertura y desplegamos matrices Bose F1 de dispersión controlada a sonido profesional calibrado.' },
         { q: '¿El montaje incluye equipo para ceremonia y banquete?', a: 'Sí. Diseñamos montajes multizona independientes para ceremonia, cóctel y banquete sin tiempos muertos de traslado.' },
       ],
     };
@@ -585,7 +585,7 @@ function resolveSemanticContent(vertical: string, intent: string): SemanticBlock
       'Artistas y técnicos con acreditación oficial y riders de primera línea.',
     ],
     faq: [
-      { q: `¿Cómo se formaliza la reserva para ${formattedIntent}?`, a: 'Puedes bloquear la fecha de inmediato con el Price-Lock de 10€ (72 horas) o realizar la reserva formal del 30% vía pasarela segura Stripe.' },
+      { q: `¿Cómo se formaliza la reserva para ${formattedIntent}?`, a: 'Puedes bloquear la fecha de inmediato con el Reserva Garantizada de 10€ (72 horas) o realizar la reserva formal del 30% vía pasarela segura Stripe.' },
       { q: '¿Qué garantías legales se incluyen?', a: 'Todo servicio cuenta con contrato mercantil, factura electrónica oficial, seguro RC de 600.000€ y soporte 24/7.' },
     ],
   };

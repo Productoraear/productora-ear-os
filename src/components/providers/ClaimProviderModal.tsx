@@ -172,7 +172,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
             </h2>
 
             <p className="text-xs text-zinc-400 font-light leading-relaxed">
-              Toma el control oficial de tu perfil en el ecosistema EAR OS. Recibe solicitudes directas de novios y empresas sin intermediarios, con split soberano del 80%.
+              Toma el control oficial de tu perfil en el ecosistema EAR OS. Recibe solicitudes directas de novios y empresas sin intermediarios, con pago directo transparente del 80%.
             </p>
           </div>
 

@@ -75,7 +75,7 @@ function BookingCalculatorContent({ initialFormatId = 'solista-edwin-agudelo' }:
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           amount: 100.00,
-          concept: `Depósito de Reserva (100 €) // Price-Lock 72h: ${priceDetails.formatName || 'Formato S-Class'} - ${evento}`,
+          concept: `Depósito de Reserva (100 €) // Reserva Garantizada: ${priceDetails.formatName || 'Formato S-Class'} - ${evento}`,
           provincia: provincia,
           evento: evento,
           artistId: 'edwin-agudelo',
@@ -177,8 +177,8 @@ function BookingCalculatorContent({ initialFormatId = 'solista-edwin-agudelo' }:
                 onChange={(e) => setTipoEspacio(e.target.value as 'Interior' | 'Exterior')}
                 className="w-full bg-black/40 border border-white/20 rounded-lg py-2 px-4 text-white focus:ring-2 focus:ring-green-500 outline-none"
               >
-                <option value="Interior">Interior (12W/pax)</option>
-                <option value="Exterior">Exterior (18W/pax)</option>
+                <option value="Interior">Interior (sonido profesional calibrado)</option>
+                <option value="Exterior">Exterior (sonido profesional calibrado)</option>
               </select>
             </div>
           </div>

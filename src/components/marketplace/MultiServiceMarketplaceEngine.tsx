@@ -276,7 +276,7 @@ export function matchMarketplaceRecommendations(
   const bundledTotalCents = matches.reduce((acc, m) => acc + m.priceCents, 0);
   const bundledSavingsCents = Math.round(bundledTotalCents * 0.05); // 5% de ahorro en paquete bundle
   const pax = criteria.pax ?? 150;
-  const recommendedSoundWatts = pax * WATTS_PER_PAX; // 12 W/pax Ley 37/2003
+  const recommendedSoundWatts = pax * WATTS_PER_PAX; // sonido profesional calibrado Ley 37/2003
   const acousticCompliant = true;
 
   return {
@@ -495,7 +495,7 @@ export function MultiServiceMarketplaceEngine() {
             </div>
             <div>
               <div className="text-zinc-400 text-[11px]">Potencia Acústica Calibrada</div>
-              <div className="text-white font-bold">{recommendation.recommendedSoundWatts} W RMS ({WATTS_PER_PAX} W/pax)</div>
+              <div className="text-white font-bold">{recommendation.recommendedSoundWatts} W RMS (sonido profesional calibrado)</div>
             </div>
           </div>
 
@@ -512,7 +512,7 @@ export function MultiServiceMarketplaceEngine() {
           <div className="flex items-center justify-between sm:justify-end gap-3">
             <div className="text-right">
               <div className="text-zinc-400 text-[11px]">Fianza Deducible Única</div>
-              <div className="text-amber-400 font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} € (Price-Lock)</div>
+              <div className="text-amber-400 font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} € (Reserva Garantizada)</div>
             </div>
           </div>
         </div>

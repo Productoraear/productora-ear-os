@@ -105,7 +105,7 @@ const FincaAcousticShieldCard: React.FC<FincaAcousticShieldCardProps> = ({
         >
           <div className="flex items-center gap-1.5 text-white/40 font-mono text-[9px] uppercase tracking-widest mb-1">
             <Volume2 size={12} strokeWidth={1.75} aria-hidden="true" focusable="false" />
-            <span>Rider 12 W/pax</span>
+            <span>Rider sonido profesional calibrado</span>
           </div>
           <p className="font-mono text-sm text-white font-bold">
             {wattsFormateados} W

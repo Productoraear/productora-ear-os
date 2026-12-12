@@ -139,7 +139,7 @@ export function ProviderDossierPrintable({
           {/* Cláusula Económica y Garantías */}
           <section className="space-y-2">
             <h2 className="text-base font-bold text-white print:text-black uppercase tracking-wide border-b border-zinc-800 print:border-zinc-300 pb-1">
-              3. Tarifario Oficial y Cláusula Price-Lock
+              3. Tarifario Oficial y Cláusula Reserva Garantizada
             </h2>
             <div className="flex justify-between items-center p-4 rounded-xl bg-zinc-900/40 print:bg-zinc-50 border border-zinc-800 print:border-zinc-300">
               <div>
@@ -150,7 +150,7 @@ export function ProviderDossierPrintable({
               </div>
               <div className="text-right text-xs text-zinc-400 print:text-zinc-600 max-w-xs space-y-1">
                 <div>• Depósito deducible al 100% de la liquidación.</div>
-                <div>• Liquidación protegida bajo Split Soberano garantizado.</div>
+                <div>• Liquidación protegida bajo pago directo transparente garantizado.</div>
               </div>
             </div>
           </section>

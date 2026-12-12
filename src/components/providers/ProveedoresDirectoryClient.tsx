@@ -999,7 +999,7 @@ export function ProveedoresDirectoryClient({
                 </h1>
                 <p className="text-[#717171] text-sm max-w-2xl mt-1">
                   El seguro de RC y el rider acústico se acreditan ficha a ficha. La reserva
-                  protegida de 100 € se formaliza en Stripe Price-Lock.
+                  protegida de 100 € se formaliza en Stripe (reserva segura).
                 </p>
               </div>
 
@@ -1109,7 +1109,7 @@ export function ProveedoresDirectoryClient({
                   ¿Gestiona una finca, cortijo o recinto para bodas?
                 </p>
                 <p className="text-xs text-neutral-400 font-light mt-0.5">
-                  Homologación técnica S-Class, auditoría acústica 12 W/pax y liquidación garantizada de comisiones (380 € - 570 €) en 7 días hábiles.
+                  Homologación técnica S-Class, auditoría acústica sonido profesional calibrado y liquidación garantizada de comisiones (380 € - 570 €) en 7 días hábiles.
                 </p>
               </div>
             </div>
@@ -1144,7 +1144,7 @@ export function ProveedoresDirectoryClient({
                 Espacios & Servicios Disponibles bajo Petición
               </h3>
               <p className="text-neutral-400 text-xs sm:text-sm max-w-xl mx-auto mt-3 font-light leading-relaxed">
-                Por riguroso protocolo de calidad S-Class, rider acústico garantizado (12 W/pax) y seguro de RC de 1.000.000 €, los proveedores externos permanecen bajo auditoría privada y no se exponen masivamente en abierto. Nuestro equipo de concierge gestiona la auditoría técnica, disponibilidad y reserva con bloqueo de fecha criptográfico SHA-256.
+                Por riguroso protocolo de calidad S-Class, rider acústico garantizado (sonido profesional calibrado) y seguro de RC de 1.000.000 €, los proveedores externos permanecen bajo auditoría privada y no se exponen masivamente en abierto. Nuestro equipo de concierge gestiona la auditoría técnica, disponibilidad y reserva con bloqueo de fecha criptográfico SHA-256.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 justify-center pt-2 font-mono">
@@ -1487,7 +1487,7 @@ export function ProveedoresDirectoryClient({
                             <li className="flex items-start gap-3">
                               <Zap className="text-[#ecb613] shrink-0 mt-0.5" size={18} />{' '}
                               <span>
-                                <strong>Split Soberano 80/10/10:</strong> Transparencia total en el flujo de capital. Sin cuotas de directorio.
+                                <strong>pago directo transparente:</strong> Transparencia total en el flujo de capital. Sin cuotas de directorio.
                               </span>
                             </li>
                             <li className="flex items-start gap-3">
@@ -1499,7 +1499,7 @@ export function ProveedoresDirectoryClient({
                             <li className="flex items-start gap-3">
                               <Lock className="text-[#ecb613] shrink-0 mt-0.5" size={18} />{' '}
                               <span>
-                                <strong>Price-Lock SHA-256:</strong> Depósito de 100€ intocable para blindar la fecha.
+                                <strong>reserva garantizada:</strong> Depósito de 100€ intocable para blindar la fecha.
                               </span>
                             </li>
                           </ul>
@@ -1618,7 +1618,7 @@ export function ProveedoresDirectoryClient({
             Productora EAR opera como directorio público profesional y plataforma de intermediación tecnológica al amparo del
             <strong> Art. 6.1.f del RGPD</strong> y el régimen de Safe Harbor del{' '}
             <strong>Art. 16 de la Ley 34/2002 (LSSI-CE)</strong>.
-            Los datos comerciales mostrados proceden de fuentes públicas profesionales y tienen como único fin la dinamización de eventos y la derivación de clientes bajo el protocolo soberano <strong>Split 80/10/10</strong> y depósito de 100 € en Stripe Price-Lock.
+            Los datos comerciales mostrados proceden de fuentes públicas profesionales y tienen como único fin la dinamización de eventos y la derivación de clientes bajo el protocolo soberano <strong>Split 80/10/10</strong> y depósito de 100 € en Stripe (reserva segura).
           </p>
           <div className="flex flex-wrap items-center gap-4 text-[10px] text-neutral-300 font-medium pt-2 border-t border-neutral-800">
             <span>¿Eres titular de una ficha?</span>

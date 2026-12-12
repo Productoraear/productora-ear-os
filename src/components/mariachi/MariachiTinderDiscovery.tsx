@@ -30,7 +30,7 @@ import { checkoutMariachiDeposit } from "@/app/actions/mariachiCheckoutActions";
  * y depósito nacen del SSOT (`mariachi-formats` → `ear-os-ssot`).
  *
  * El CTA no es decorativo: recalcula la cotización con el motor determinista y
- * dispara la Server Action `checkoutMariachiDeposit` (Stripe Price-Lock 100 €)
+ * dispara la Server Action `checkoutMariachiDeposit` (Stripe (reserva segura) 100 €)
  * con el mismo hash SHA-256 que valida el servidor; si no coincide, el servidor
  * rechaza la sesión. El precio no se puede manipular desde el cliente.
  *

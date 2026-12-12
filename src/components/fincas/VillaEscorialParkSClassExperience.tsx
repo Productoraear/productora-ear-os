@@ -302,7 +302,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               <span className="text-[10px] text-zinc-400 block">9 habitaciones (3 en suite)</span>
             </div>
             <div className="bg-black/50 backdrop-blur-md p-3 rounded-xl border border-white/5">
-              <span className="text-zinc-500 block text-[10px] uppercase">BLOQUEO PRICE-LOCK</span>
+              <span className="text-zinc-500 block text-[10px] uppercase">BLOQUEO Reserva Garantizada</span>
               <span className="text-xl sm:text-2xl font-bold text-emerald-400">500 €</span>
               <span className="text-[10px] text-zinc-400 block">Fianza / señal Stripe</span>
             </div>
@@ -452,7 +452,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   <span className="text-amber-400 font-bold">Domingo a las 14:00h</span>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[#ecb613] font-bold">Señal Price-Lock:</span>
+                  <span className="text-[#ecb613] font-bold">Señal Reserva Garantizada:</span>
                   <span className="text-white font-bold text-sm">500 €</span>
                 </div>
               </div>
@@ -941,7 +941,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                 <td className="p-4 sm:p-5 text-white font-semibold">Bloqueo de Calendario</td>
                 <td className="p-4 sm:p-5 text-zinc-400">Cobro íntegro adelantado (100%)</td>
                 <td className="p-4 sm:p-5 text-[#ecb613] font-bold bg-[#ecb613]/5 border-l border-r border-[#ecb613]/20">
-                  Señal de 500 € Price-Lock en Stripe
+                  Señal de 500 € Reserva Garantizada en Stripe
                 </td>
               </tr>
               <tr>
@@ -1004,8 +1004,8 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               a: 'La mansión cuenta con 9 dormitorios totalmente acondicionados (incluyendo 3 suites con baño privado) con capacidad homologada para alojar confortablemente a 30 huéspedes en 20.000 m² de finca privada.'
             },
             {
-              q: '¿Cómo funciona la señal de reserva Price-Lock de 500 €?',
-              a: 'Para bloquear tu fecha en el calendario oficial se realiza un depósito de 500 € a través de la pasarela segura Stripe Price-Lock. Esto garantiza la exclusividad total de la fecha sin riesgo de sobreventa ni modificaciones de precio.'
+              q: '¿Cómo funciona la señal de reserva Reserva Garantizada de 500 €?',
+              a: 'Para bloquear tu fecha en el calendario oficial se realiza un depósito de 500 € a través de la pasarela segura Stripe (reserva segura). Esto garantiza la exclusividad total de la fecha sin riesgo de sobreventa ni modificaciones de precio.'
             },
             {
               q: '¿Se pueden contratar servicios de música en directo, sonido y catering?',
@@ -1043,7 +1043,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
         </div>
       </section>
 
-      {/* 💳 MODAL DE RESERVA CON SEÑAL PRICE-LOCK DE 500 € */}
+      {/* 💳 MODAL DE RESERVA CON SEÑAL Reserva Garantizada DE 500 € */}
       {bookingModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-[#08080c] border border-[#ecb613]/50 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 relative shadow-2xl">

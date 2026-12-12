@@ -89,7 +89,7 @@ export default function CinematicParticleHero({
         </div>
 
         <p className={`mt-4 font-mono text-xs ${theme.muted}`}>
-          Deposito Price-Lock {DEPOSITO_STRIPE_EUR.toFixed(0)} EUR, 100% deducible del total.
+          Deposito Reserva Garantizada {DEPOSITO_STRIPE_EUR.toFixed(0)} EUR, 100% deducible del total.
         </p>
       </div>
     </section>

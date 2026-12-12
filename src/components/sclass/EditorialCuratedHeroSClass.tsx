@@ -31,7 +31,7 @@ const PROFILE_CATEGORIES = [
     icon: Heart,
     color: '#ecb613',
     coverTitle: 'CURATED WEDDING LUXURY',
-    coverSubtitle: 'Música en vivo de conservatorio y sonido de alta fidelidad para ceremonias y cócteles inolvidables con Price-Lock 72h.',
+    coverSubtitle: 'Música en vivo y sonido de alta fidelidad para ceremonias y cócteles inolvidables con Reserva Garantizada.',
     items: [
       {
         id: 'solista-piano',
@@ -49,7 +49,7 @@ const PROFILE_CATEGORIES = [
         price: '950 €',
         tag: 'MÁS POPULAR',
         image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600&auto=format&fit=crop',
-        specs: ['4 Músicos de Conservatorio', 'Trajes de Gran Gala']
+        specs: ['4 Músicos', 'Trajes de Gran Gala']
       },
       {
         id: 'gran-gala-mariachi',
@@ -58,7 +58,7 @@ const PROFILE_CATEGORIES = [
         price: '1.450 €',
         tag: 'ALTA DISTINCIÓN',
         image: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=600&auto=format&fit=crop',
-        specs: ['6 a 16 Músicos en Escena', 'Sonorización 12 W/pax']
+        specs: ['6 a 16 Músicos en Escena', 'Sonorización sonido profesional calibrado']
       }
     ]
   },
@@ -83,7 +83,7 @@ const PROFILE_CATEGORIES = [
       {
         id: 'line-array-db',
         title: 'Rider Acústico Bose / dB',
-        subtitle: 'Presión Sonora 12 W/pax',
+        subtitle: 'Presión Sonora sonido profesional calibrado',
         price: 'Desde 850 €',
         tag: 'CALIBRACIÓN PRO',
         image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=600&auto=format&fit=crop',
@@ -98,7 +98,7 @@ const PROFILE_CATEGORIES = [
     icon: Music,
     color: '#ec4899',
     coverTitle: 'SOVEREIGN ARTIST ECOSYSTEM',
-    coverSubtitle: 'Contratación artística directa con Split Soberano inmutable (80% Artista / 10% EAR OS / 10% Fondo Social VIMUME).',
+    coverSubtitle: 'Contratación artística directa con pago directo transparente inmutable (80% Artista / 10% EAR OS / 10% Fondo Social VIMUME).',
     items: [
       {
         id: 'edwin-soberano',
@@ -256,7 +256,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
               </button>
 
               <div className="flex items-center justify-between text-[9px] font-mono text-white/40 pt-1">
-                <span>● 12 W/pax Homologados</span>
+                <span>● sonido profesional calibrado Homologados</span>
                 <span>Split 80/10/10</span>
               </div>
             </div>
@@ -497,12 +497,12 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
                 className="py-3 px-5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all"
               >
                 <ShieldCheck size={14} className="text-[#ecb613]" />
-                <span>Price-Lock 72h</span>
+                <span>Reserva Garantizada</span>
               </Link>
             </div>
 
             <div className="flex items-center justify-between text-[10px] font-mono text-white/40 pt-2 border-t border-white/10">
-              <span>● 12 W/pax Homologados</span>
+              <span>● sonido profesional calibrado Homologados</span>
               <span>Split 80/10/10</span>
             </div>
           </div>

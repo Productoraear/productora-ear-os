@@ -280,7 +280,7 @@ function ArtistaPanel(): React.JSX.Element {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div>
-        <h3 className="font-semibold text-xl text-white">Calculador de Split Soberano</h3>
+        <h3 className="font-semibold text-xl text-white">Calculador de pago directo transparente</h3>
         <label htmlFor="hub-gross" className="mt-4 block text-sm text-white/70">
           Caché del show (€)
         </label>

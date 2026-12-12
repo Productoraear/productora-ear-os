@@ -18,7 +18,7 @@ interface Props {
 
 /**
  * Bloque interactivo de reserva del perfil polimórfico multi-ocasión de artista:
- * selector de repertorio (35 temas canónicos), fianza Stripe Price-Lock y
+ * selector de repertorio (35 temas canónicos), fianza Stripe (reserva segura) y
  * canalización Contact-Gate a la Centralita Oficial (+34 693 693 048).
  *
  * Sutura §3 (Directiva CEO): al pulsar «Bloquear Fecha (100 €)» se envían las
@@ -146,7 +146,7 @@ export default function RepertoireBookingClient({
       <p className="text-[11px] text-white/40 font-light leading-relaxed">
         Contact-Gate activo: toda coordinación y bloqueo de fecha se canaliza por la Centralita
         Oficial ({centralita}, 24/7). No se exponen teléfonos privados. La fianza de {depositEur} €
-        se abona en Stripe Price-Lock con sellado criptográfico SHA-256 y es 100 % deducible de la
+        se abona en Stripe (reserva segura) con sellado criptográfico SHA-256 y es 100 % deducible de la
         liquidación final. Las canciones seleccionadas ({selectedSongTitles.length}) quedan selladas
         en el comprobante de pago (metadata.selectedSongs).
       </p>

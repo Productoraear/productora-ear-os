@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -26,7 +26,7 @@ import {
  * - Cesta editable con control de cantidad (+ / -).
  * - Eliminación de artículos con notificación y función Deshacer (Undo).
  * - Barra de seguimiento de logística gratuita (< LOGISTICA_KM_EXENTOS km Hub Méntrida).
- * - Total desglosado con Fianza Deducible Stripe de 100,00 € (Price-Lock SHA-256).
+ * - Total desglosado con Fianza Deducible Stripe de 100,00 € (reserva garantizada).
  * - Navegación accesible por teclado y pantalla completa.
  */
 export function SovereignCartDrawer() {
@@ -217,7 +217,7 @@ export function SovereignCartDrawer() {
 
             <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-400 text-center">
               <ShieldCheck className="w-3 h-3 text-emerald-400" />
-              <span>Garantía Price-Lock SHA-256 · Calendario Inmutable</span>
+              <span>Garantía reserva garantizada · Calendario Inmutable</span>
             </div>
           </div>
         </div>

@@ -150,7 +150,7 @@ export function CorporateAgreementBookingCockpit() {
     }
   };
 
-  // Despacho del Acuerdo y Redirección a Stripe Price-Lock
+  // Despacho del Acuerdo y Redirección a Stripe (reserva segura)
   const handleApproveAgreement = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -194,7 +194,7 @@ export function CorporateAgreementBookingCockpit() {
         }),
       }).catch(() => null);
 
-      // 2. Invocar creación de sesión Stripe Price-Lock
+      // 2. Invocar creación de sesión Stripe (reserva segura)
       const depositRes = await fetch('/api/reservar/solista/deposit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -559,7 +559,7 @@ export function CorporateAgreementBookingCockpit() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-zinc-400">Potencia de Sonorización:</span>
-                <span className="font-mono text-cyan-300">{queryWatts} W RMS ({WATTS_PER_PAX} W/pax)</span>
+                <span className="font-mono text-cyan-300">{queryWatts} W RMS (sonido profesional calibrado)</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-zinc-400">Presión Sonora Legal:</span>

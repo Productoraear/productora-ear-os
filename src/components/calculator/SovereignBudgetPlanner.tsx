@@ -135,7 +135,7 @@ export const OFFICIAL_EAR_PACKS: OfficialPack[] = [
     price: 850.00,
     badge: 'Top Selección',
     description: 'Quinteto estelar: tenor solista, guitarrón, vihuela, violín y trompeta solista. Sonorización Bose F1 Model 812 incluida.',
-    features: ['5 Músicos de primer nivel', 'Sonido Bose F1 (12 W/pax)', 'Gran impacto visual', 'Sonoridad sin acoples'],
+    features: ['5 Músicos de primer nivel', 'Sonido Bose F1 (sonido profesional calibrado)', 'Gran impacto visual', 'Sonoridad sin acoples'],
     icon: Music,
     highlight: true
   },
@@ -146,7 +146,7 @@ export const OFFICIAL_EAR_PACKS: OfficialPack[] = [
     price: 650.00,
     badge: 'Ceremonias de Gala',
     description: 'Elegancia clásica para ceremonias religiosas y civiles. Piezas sacras, bandas sonoras y adaptaciones pop selectas.',
-    features: ['4 Músicos de conservatorio', 'Microfonía DPA 4099', 'Repertorio clásico & bandas sonoras', 'Pureza acústica'],
+    features: ['4 Músicos', 'Microfonía DPA 4099', 'Repertorio clásico & bandas sonoras', 'Pureza acústica'],
     icon: Heart
   },
   {
@@ -453,7 +453,7 @@ export default function SovereignBudgetPlanner() {
   const [radarLoading, setRadarLoading] = useState(false);
   const [radarTotal, setRadarTotal] = useState<number>(0);
 
-  // 💳 Estado de Checkout Stripe Price-Lock (100 €)
+  // 💳 Estado de Checkout Stripe (reserva segura) (100 €)
   const [depositLoading, setDepositLoading] = useState(false);
   const [depositError, setDepositError] = useState<string | null>(null);
 
@@ -610,7 +610,7 @@ export default function SovereignBudgetPlanner() {
 
 
 
-  // Split Soberano 80/10/10 Canónico
+  // pago directo transparente Canónico
   const artistSplit = useMemo(() => totalAllocated * 0.80, [totalAllocated]);
   const infraSplit = useMemo(() => totalAllocated * 0.10, [totalAllocated]);
   const vimumeSplit = useMemo(() => totalAllocated * 0.10, [totalAllocated]);
@@ -828,7 +828,7 @@ export default function SovereignBudgetPlanner() {
     setTimeout(() => setCopiedLink(false), 3000);
   }, [totalBudget, paxCount, province, categories]);
 
-  // ── P0-4 · SELLO SHA-256 DEL PRESUPUESTO (Price-Lock verificable) ──────────
+  // ── P0-4 · SELLO SHA-256 DEL PRESUPUESTO (Reserva Garantizada verificable) ──────────
   // El mensaje de WhatsApp sólo vale como prueba si lleva HUELLA. Se firma el
   // mismo contenido que viaja al cliente (split en céntimos enteros, partidas y
   // parámetros del evento) mediante Web Crypto (SHA-256, 64 hex).
@@ -865,7 +865,7 @@ export default function SovereignBudgetPlanner() {
 
   // Mensaje WhatsApp Concierge
   const whatsappBudgetShare = useMemo(() => {
-    // Enlace de checkout del depósito Price-Lock (100,00 €), sin truncar.
+    // Enlace de checkout del depósito Reserva Garantizada (100,00 €), sin truncar.
     const stripeCheckoutUrl: string =
       process.env.NEXT_PUBLIC_STRIPE_SOLISTA_LINK?.trim() ||
       'https://buy.stripe.com/5kQ5kF2Ryh03fCT3Et4Vy0f';
@@ -882,18 +882,18 @@ export default function SovereignBudgetPlanner() {
         .filter((c) => c.allocated > 0)
         .map((c) => `• ${c.name}: ${c.allocated.toLocaleString()} €`)
         .join('\n') +
-      `\n\n*Split Soberano Ético 80/10/10:*\n` +
+      `\n\n*pago directo transparente Ético 80/10/10:*\n` +
       `• Proveedores (80%): ${artistSplit.toLocaleString()} €\n` +
       `• EAR OS (10%): ${infraSplit.toLocaleString()} €\n` +
       `• VIMUME Retorno Social (10%): ${vimumeSplit.toLocaleString()} € (Deducción fiscal IRPF/Soc. hasta ${fiscalDeductionMax.toFixed(0)} €)\n\n` +
       `*Sello inmutable del presupuesto (SHA-256):*\n${sealLine}\n` +
-      `*Depósito Price-Lock 100 € (100% deducible):*\n${stripeCheckoutUrl}\n\n` +
-      `Quiero verificar disponibilidad con este presupuesto cerrado y coordinar los 100 € de Price-Lock.`
+      `*Depósito Reserva Garantizada 100 € (100% deducible):*\n${stripeCheckoutUrl}\n\n` +
+      `Quiero verificar disponibilidad con este presupuesto cerrado y coordinar los 100 € de Reserva Garantizada.`
     );
     return `https://wa.me/34693693048?text=${text}`;
   }, [province, paxCount, totalBudget, totalAllocated, categories, artistSplit, infraSplit, vimumeSplit, fiscalDeductionMax, priceLockHash]);
 
-  // Stripe Price-Lock Checkout (100 €)
+  // Stripe (reserva segura) Checkout (100 €)
   const handleStripeDepositCheckout = async () => {
     setDepositError(null);
     setDepositLoading(true);
@@ -1755,7 +1755,7 @@ export default function SovereignBudgetPlanner() {
         </div>
       </div>
 
-      {/* ── TERMINAL DE CIERRE SOBERANO & STRIPE PRICE-LOCK (100 €) ── */}
+      {/* ── TERMINAL DE CIERRE SOBERANO & Stripe (reserva segura) (100 €) ── */}
       <div className="rounded-[2.5rem] bg-gradient-to-r from-[#0d0d18] via-[#090910] to-[#0d0d18] border-2 border-[#ecb613]/70 p-8 sm:p-12 shadow-[0_20px_70px_rgba(236,182,19,0.25)] space-y-8">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-6 border-b border-white/10">
           <div className="space-y-2">
@@ -1767,7 +1767,7 @@ export default function SovereignBudgetPlanner() {
               Formaliza tu Reserva con Fianza Protegida
             </h3>
             <p className="text-xs sm:text-sm text-zinc-300 font-normal max-w-xl leading-relaxed">
-              Los 100,00 € no son un pago: se descuentan íntegros del importe final y bloquean la fecha en calendario con recibo verificable (Stripe Price-Lock). El resto se liquida el día del evento con cada proveedor.
+              Los 100,00 € no son un pago: se descuentan íntegros del importe final y bloquean la fecha en calendario con recibo verificable (Stripe (reserva segura)). El resto se liquida el día del evento con cada proveedor.
             </p>
             <p className="text-[11px] font-mono text-zinc-400 leading-relaxed">
               Sin coste previo: el presupuesto viaja con garantía verificable de estas cifras, y la consulta por WhatsApp no se cobra.
@@ -1781,7 +1781,7 @@ export default function SovereignBudgetPlanner() {
           </div>
         </div>
 
-        {/* Desglose Split Soberano 80/10/10 */}
+        {/* Desglose pago directo transparente */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
             <span className="text-zinc-400">80% Proveedores & Artistas</span>

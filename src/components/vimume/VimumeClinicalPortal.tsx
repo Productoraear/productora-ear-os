@@ -280,7 +280,7 @@ export function VimumeClinicalPortal() {
                 isVimumeMode={true}
               />
 
-              {/* 🏛️ ARQUITECTURA DE ENTREGA FÍSICA BOSE (12 W/PAX) */}
+              {/* 🏛️ ARQUITECTURA DE ENTREGA FÍSICA BOSE (sonido profesional calibrado) */}
               <div className="rounded-[2.5rem] bg-gradient-to-b from-[#090910] to-black border border-white/10 p-6 sm:p-10 space-y-8">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
                   <div className="space-y-1">
@@ -289,7 +289,7 @@ export function VimumeClinicalPortal() {
                       <span>RIDER ACÚSTICO INSTITUCIONAL // HARDWARE Y CALIBRACIÓN IN SITU</span>
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
-                      Entrega Física de la Presión Sonora: <span className="text-[#ecb613]">Sistemas Bose (12 W/pax)</span>
+                      Entrega Física de la Presión Sonora: <span className="text-[#ecb613]">Sistemas Bose (sonido profesional calibrado)</span>
                     </h3>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
@@ -304,7 +304,7 @@ export function VimumeClinicalPortal() {
                     </div>
                     <h4 className="text-sm font-bold text-white font-syne">1. Dispersión Espacial Flexible</h4>
                     <p className="text-xs text-zinc-300 font-light leading-relaxed">
-                      Uso de columnas <strong>Bose F1 Model 812</strong> en configuración curvilínea ("J-Shape") orientada al plano auditivo sentado de los residentes, complementado por satélites <strong>Bose S1 Pro</strong> a 12 W/pax. Evita el gradiente frontal violento (&gt;80 dB delante y &lt;60 dB detrás).
+                      Uso de columnas <strong>Bose F1 Model 812</strong> en configuración curvilínea ("J-Shape") orientada al plano auditivo sentado de los residentes, complementado por satélites <strong>Bose S1 Pro</strong> a sonido profesional calibrado. Evita el gradiente frontal violento (&gt;80 dB delante y &lt;60 dB detrás).
                     </p>
                   </div>
 

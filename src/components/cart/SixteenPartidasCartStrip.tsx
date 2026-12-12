@@ -93,7 +93,7 @@ export function SixteenPartidasCartStrip({ measuredWidthPx = 375 }: SixteenParti
           </dd>
         </div>
         <div>
-          <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E8A80]">Fianza Price-Lock</dt>
+          <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E8A80]">Fianza Reserva Garantizada</dt>
           <dd data-testid="cart-deposit-cents" className="font-syne text-lg font-black tabular-nums text-[#57d99a]">
             {EUR.format(depositCents / 100)} €
           </dd>

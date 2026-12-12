@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import { createSecureMariachiBooking } from "@/app/actions/mariachiLeadActions";
@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function CotizadorMariachiUber({ userSession }: Props) {
-  const [format, setFormat] = useState("Trío Clásico (3 Músicos)");
+  const [format, setFormat] = useState("Mariachi Gran Gala (5 Músicos)");
   const [eventDate, setEventDate] = useState("");
   const [startTime, setStartTime] = useState("20:00");
   const [durationHours, setDurationHours] = useState(1);
@@ -26,9 +26,9 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
 
   // Tarifas canónicas base
   const formatPrices: Record<string, number> = {
-    "Solista Edwin Agudelo": 550,
+    "Solista Edwin Agudelo": 750,
     "Dúo Romancero": 450,
-    "Trío Clásico (3 Músicos)": 550,
+    "Mariachi Gran Gala (5 Músicos)": 750,
     "Cuarteto Imperial (4 Músicos)": 690,
     "Quinteto Monumental (5 Músicos)": 850,
   };

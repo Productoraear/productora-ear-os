@@ -30,7 +30,7 @@ export const ARCHETYPES = [
   { id: 5, name: "The Cyber-Luxe Glass Dock", tag: "iOS 18+", desc: "Segmented dock flotante y Dynamic Island" },
   { id: 6, name: "Fast-Match & 1-Tap Dispatch", tag: "Tinder+Uber", desc: "Speed matching y slider de confirmación de rider" },
   { id: 7, name: "Wedding Moodboard Concierge", tag: "Bodas+Airbnb", desc: "Filtro por estética visual y acústica emparejada" },
-  { id: 8, name: "Acoustic Pressure Matrix", tag: "Uber Engineering", desc: "Slider de pax, 12 W/pax y limitador <75 dB VIMUME" },
+  { id: 8, name: "Acoustic Pressure Matrix", tag: "Uber Engineering", desc: "Slider de pax, sonido profesional calibrado y limitador <75 dB VIMUME" },
   { id: 9, name: "Storyselling Reel Stream", tag: "Social Reel", desc: "Historias audiovisuales inmersivas y drawer de cotización" },
   { id: 10, name: "EAR OS Master Sovereign Fusion", tag: "All-in-One", desc: "Síntesis total 360° de las 4 plataformas de élite" },
 ];

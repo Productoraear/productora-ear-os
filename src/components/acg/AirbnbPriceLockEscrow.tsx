@@ -68,7 +68,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
 
       if (!lockRes.ok || !priceLockHash) {
         const reason = lockData?.error ?? 'SIGNING_KEY_MISSING';
-        setLockError(`No se emitió firma Price-Lock (${reason}). Abortando reserva.`);
+        setLockError(`No se emitió firma Reserva Garantizada (${reason}). Abortando reserva.`);
         return;
       }
 
@@ -80,7 +80,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           amount: ACG_SSOT.DEPOSITO_STRIPE_EUR,
-          concept: `Depósito Price-Lock ACG: ${selectedArtist.name} (${selectedArtist.formatLabel})`,
+          concept: `Depósito Reserva Garantizada ACG: ${selectedArtist.name} (${selectedArtist.formatLabel})`,
           clientName: state.space.clientName || 'Cliente ACG',
           clientPhone: state.space.clientPhone.trim() || undefined,
           metadata: {
@@ -113,7 +113,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
 
   return (
     <section
-      aria-label="Reserva Price-Lock con custodia fiduciaria ACG"
+      aria-label="Reserva Reserva Garantizada con custodia fiduciaria ACG"
       className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6"
     >
       {/* Columna fecha + galería */}
@@ -168,7 +168,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
         >
           <div className="flex items-center gap-2">
             <Lock size={15} className="text-[#00E5FF]" aria-hidden="true" />
-            <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Custodia fiduciaria · Split Soberano</span>
+            <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Custodia fiduciaria · pago directo transparente</span>
           </div>
 
           <div className="border-b border-white/10 pb-4">
@@ -182,10 +182,10 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
               </span>
             </div>
             <div className="mt-1 flex justify-between items-baseline">
-              <span className="font-mono text-xs text-white/50">Depósito Price-Lock</span>
+              <span className="font-mono text-xs text-white/50">Depósito Reserva Garantizada</span>
               <span
                 className="font-mono text-lg text-[#00E5FF] font-black"
-                aria-label={`Depósito Price-Lock: ${formatEur(quote.deposit)} euros`}
+                aria-label={`Depósito Reserva Garantizada: ${formatEur(quote.deposit)} euros`}
               >
                 {formatEur(quote.deposit)} €
               </span>
@@ -194,7 +194,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
 
           <div
             role="list"
-            aria-label="Desglose del split soberano"
+            aria-label="Desglose del pago directo transparente"
             className="space-y-2 font-mono text-xs"
           >
             <div
@@ -271,10 +271,10 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
             <div
               role="status"
               aria-live="polite"
-              aria-label="Firma Price-Lock emitida"
+              aria-label="Firma Reserva Garantizada emitida"
               className="p-3 rounded-xl bg-black/50 border border-[#00E5FF]/30 break-all"
             >
-              <span className="block font-mono text-[9px] text-white/40 uppercase tracking-widest mb-1">Firma Price-Lock emitida</span>
+              <span className="block font-mono text-[9px] text-white/40 uppercase tracking-widest mb-1">Firma Reserva Garantizada emitida</span>
               <span className="font-mono text-[10px] text-[#00E5FF]">{state.space.priceLockHash}</span>
             </div>
           )}
@@ -312,7 +312,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
 
           <div className="flex items-center justify-center gap-2 pt-1">
             <ShieldCheck size={14} className="text-emerald-400" aria-hidden="true" />
-            <span className="font-mono text-[10px] text-white/50 uppercase tracking-widest">Depósito reembolsable · Price-Lock SHA-256 24-72h</span>
+            <span className="font-mono text-[10px] text-white/50 uppercase tracking-widest">Depósito reembolsable · reserva garantizada 24-72h</span>
           </div>
         </div>
       </div>

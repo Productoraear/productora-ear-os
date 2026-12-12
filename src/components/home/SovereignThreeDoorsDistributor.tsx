@@ -64,7 +64,7 @@ const DOORS_CONFIG: readonly DoorItem[] = Object.freeze([
     atmosphere:
       'Tenores que erizan la piel en la ceremonia, mariachis de gala que rompen el cóctel y orquestas que llenan la pista sin música enlatada.',
     highlights: [
-      `Solistas de conservatorio desde ${TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos)`,
+      `Solistas desde ${TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos)`,
       'Mariachis de gala, cuartetos de cuerda, pop y DJs residentes',
       'Rider sonoro Shure Axient & Bose directo sin intermediarios',
     ],
@@ -80,7 +80,7 @@ const DOORS_CONFIG: readonly DoorItem[] = Object.freeze([
     atmosphere:
       'Iluminación arquitectónica que viste de gala la noche y acústica profesional calibrada para bailar sin cortes ni multas.',
     highlights: [
-      'Presión sonora cálida 12 W/pax calibrada por espacio',
+      'Presión sonora cálida sonido profesional calibrado calibrada por espacio',
       'Iluminación arquitectónica y acometida 32A/63A garantizada',
       `Licitaciones y eventos B2G Art. 118 (< ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €)`,
     ],
@@ -109,7 +109,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
       {/* ── HERO EMOCIONAL DE ALTO IMPACTO (HUMANO Y CÁLIDO) ──────────────── */}
       <header className="text-center space-y-6 max-w-4xl mx-auto">
         <div className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#ecb613]/10 border border-amber-500/20 text-[#ecb613] text-xs font-inter font-semibold tracking-[0.14em] uppercase">
-          <span>✨ ALTA PRODUCCIÓN · GASTRONOMÍA DE CASERÍO · ARTISTAS DE CONSERVATORIO</span>
+          <span>✨ ALTA PRODUCCIÓN · GASTRONOMÍA DE CASERÍO · ARTISTAS</span>
         </div>
 
         <h1 className="font-syne font-extrabold tracking-tight text-[#f4f4f5] text-4xl !text-[clamp(2rem,4.5vw,3.75rem)] sm:!text-[clamp(2.5rem,4.5vw,3.75rem)] lg:!text-[clamp(3rem,4.5vw,3.75rem)] !leading-[1.08] sm:!leading-[1.08] lg:!leading-[1.08]">
@@ -279,7 +279,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
             <h4 className="font-syne font-bold text-[#f4f4f5]">Reserva Blindada</h4>
             <ul className="space-y-1.5 font-montserrat text-xs text-zinc-300">
               <li>• Calendario atómico con bloqueo en 1 clic</li>
-              <li>• Fianza deducible de {DEPOSITO_STRIPE_EUR} € (Price-Lock)</li>
+              <li>• Fianza deducible de {DEPOSITO_STRIPE_EUR} € (Reserva Garantizada)</li>
               <li>• Contrato eIDAS firmado con SHA-256</li>
               <li>• Menús auditados con celíacos a 0 €</li>
             </ul>
@@ -299,7 +299,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
               <li>• 100 km incluidos desde Méntrida</li>
               <li>• Montaje técnico y pruebas 2 horas antes</li>
               <li>• Acometida trifásica 32A/63A verificada</li>
-              <li>• Split Soberano {artistPct}/{earOsPct}/{vimumePct} transparente</li>
+              <li>• pago directo transparente {artistPct}/{earOsPct}/{vimumePct} transparente</li>
             </ul>
           </div>
 

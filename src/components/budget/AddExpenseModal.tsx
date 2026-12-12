@@ -258,7 +258,7 @@ export default function AddExpenseModal({
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               rows={2}
               className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] text-white text-xs font-sans placeholder:text-white/20"
-              placeholder="Detalles sobre depósito Hold 100 €, acústica 12 W/pax o fechas..."
+              placeholder="Detalles sobre depósito Hold 100 €, acústica sonido profesional calibrado o fechas..."
             />
           </div>
 

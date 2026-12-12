@@ -97,7 +97,7 @@ export function HanakuraZenWeddingLogin() {
                   onChange={(e) => setIsTermsAccepted(e.target.checked)}
                   className="rounded border-zinc-700 bg-zinc-900 accent-amber-400"
                 />
-                <span>Acepto la garantía Price-Lock SHA-256 y fianza 100% deducible</span>
+                <span>Acepto la garantía reserva garantizada y fianza 100% deducible</span>
               </label>
             </div>
           </div>

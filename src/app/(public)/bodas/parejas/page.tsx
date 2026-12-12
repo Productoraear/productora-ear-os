@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 
 const FEATURES = [
   { icon: Bookmark, title: 'Favoritos & Listas', text: 'Guarda proveedores homologados y compara presupuestos en un único panel.' },
-  { icon: CalendarCheck, title: 'Bloqueo de Fecha', text: `Depósito ${DEPOSITO_STRIPE_EUR}€ Price-Lock SHA-256, 100% deducible del total del show.` },
+  { icon: CalendarCheck, title: 'Bloqueo de Fecha', text: `Depósito ${DEPOSITO_STRIPE_EUR}€ reserva garantizada SHA-256, 100% deducible del total del show.` },
   { icon: MessageCircle, title: 'Asesoría Rápida', text: `WhatsApp directo ${CENTRALITA.display} para resolver dudas sin coste.` },
-  { icon: ShieldCheck, title: 'Garantía Plan B', text: 'Relevo garantizado en menos de 2 horas y rider acústico 12 W/pax.' },
+  { icon: ShieldCheck, title: 'Garantía Plan B', text: 'Relevo garantizado en menos de 2 horas y rider acústico sonido profesional calibrado.' },
 ] as const;
 
 const STEPS = [
@@ -99,7 +99,7 @@ export default function AreaParejasPage() {
 
         <section className="mt-20 rounded-3xl bg-gradient-to-br from-[#12120f] to-[#0a0a0d] border border-[#ecb613]/30 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl text-center md:text-left">
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block font-black">Price-Lock SHA-256</span>
+            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block font-black">reserva garantizada SHA-256</span>
             <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">Bloquea tu fecha hoy</h2>
             <p className="text-xs sm:text-sm text-white/60 font-light">
               Depósito {DEPOSITO_STRIPE_EUR}€ 100% deducible. Si cambias de idea, reembolso automático en 24h.

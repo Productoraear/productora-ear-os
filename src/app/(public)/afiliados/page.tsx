@@ -18,7 +18,7 @@ const PAGE_PATH = '/afiliados';
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const PAGE_TITLE = 'Programa de Prescriptores y Afiliados S-Class | EAR OS';
 const PAGE_DESCRIPTION =
-  'Comisiones del 10% directas para wedding planners, fincas y prescriptores de eventos. Liquidación en 24h bajo el Split Soberano 80/10/10.';
+  'Comisiones del 10% directas para wedding planners, fincas y prescriptores de eventos. Liquidación en 24h bajo el pago directo transparente.';
 
 const COMISION_PRESCRIPTOR_PCT = 0.1;
 const LIQUIDACION_HORAS = 24;
@@ -149,7 +149,7 @@ export default function AfiliadosPage() {
               02 · Blindaje VIP
             </div>
             <h3 className="text-xl font-bold text-white mb-2">
-              Depósito {DEPOSITO_STRIPE_EUR.toFixed(0)} € Price-Lock
+              Depósito {DEPOSITO_STRIPE_EUR.toFixed(0)} € reserva garantizada
             </h3>
             <p className="text-sm text-neutral-400 leading-relaxed mb-4">
               Tu cliente reserva con un depósito inmutable de{' '}
@@ -167,7 +167,7 @@ export default function AfiliadosPage() {
               03 · Impacto &amp; Split
             </div>
             <h3 className="text-xl font-bold text-white mb-2">
-              Split Soberano {splitArtistaPct}/{splitEarOsPct}/{splitVimumePct}
+              pago directo transparente {splitArtistaPct}/{splitEarOsPct}/{splitVimumePct}
             </h3>
             <p className="text-sm text-neutral-400 leading-relaxed mb-4">
               {splitArtistaPct}% Artista ejecutor, {splitEarOsPct}% Infraestructura tecnológica EAR OS y{' '}

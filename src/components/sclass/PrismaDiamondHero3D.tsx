@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -12,7 +12,7 @@ interface PrismaDiamondHero3DProps {
 
 const AXIS_NODES = [
   { id: 'artistas', label: 'Artistas', color: '#FF2B44', angle: 0, tag: 'Split 80%', href: '/artistas' },
-  { id: 'eventos', label: 'Eventos', color: '#F59E0B', angle: (2 * Math.PI) / 5, tag: '12 W/pax', href: '/eventos' },
+  { id: 'eventos', label: 'Eventos', color: '#F59E0B', angle: (2 * Math.PI) / 5, tag: 'sonido profesional calibrado', href: '/eventos' },
   { id: 'empresas', label: 'Empresas', color: '#10B981', angle: (4 * Math.PI) / 5, tag: 'B2B 2FA', href: '/proveedores' },
   { id: 'instituciones', label: 'Instituciones', color: '#00E5FF', angle: (6 * Math.PI) / 5, tag: 'Art. 118 LCSP', href: '/ayuntamientos' },
   { id: 'vimume', label: 'VIMUME', color: '#8B5CF6', angle: (8 * Math.PI) / 5, tag: '40 Hz Gamma', href: '/vimume' },
@@ -301,12 +301,12 @@ export default React.memo(function PrismaDiamondHero3D({ onSelectRole }: PrismaD
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-[10px] font-mono text-zinc-500">
           <span className="flex items-center gap-1.5">
             <ShieldCheck size={12} className="text-emerald-400" />
-            Split Soberano 80/10/10
+            pago directo transparente
           </span>
           <span>•</span>
           <span className="flex items-center gap-1.5">
             <Activity size={12} className="text-[#00E5FF]" />
-            Rider 12 W/pax Bose
+            Rider sonido profesional calibrado Bose
           </span>
           <span>•</span>
           <span className="flex items-center gap-1.5">

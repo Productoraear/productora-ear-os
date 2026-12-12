@@ -4,7 +4,7 @@ import { SovereignFullCheckoutExperience } from '@/components/checkout/Sovereign
 
 export const metadata: Metadata = {
   title: 'Pasarela de Pago Segura · Productora EAR OS',
-  description: 'Proceso de contratación y pago editable con garantía Price-Lock SHA-256 e idempotencia 1:1.',
+  description: 'Proceso de contratación y pago editable con garantía reserva garantizada SHA-256 e idempotencia 1:1.',
 };
 
 export default function CheckoutPage() {

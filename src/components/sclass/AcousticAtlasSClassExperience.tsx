@@ -50,7 +50,7 @@ const TOUR_JOURNEYS: TourMilestone[] = [
     title: 'Gira Nacional Cuarteto Imperial & Festivales',
     type: 'ALTA DISTINCIÓN',
     tag: 'COMPLETADA',
-    watts: '12 W/pax Homologado'
+    watts: 'sonido profesional calibrado Homologado'
   },
   {
     year: '2024',
@@ -67,7 +67,7 @@ const CURATED_VERTICALS = [
     id: 'unio',
     name: 'UNIO Nupcial',
     badge: 'B2C VIP',
-    subtitle: 'Música de Conservatorio & Sonido Hi-Fi',
+    subtitle: 'Música & Sonido Hi-Fi',
     image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop',
     price: 'Desde 350 €',
     affinity: '99% Match',
@@ -87,7 +87,7 @@ const CURATED_VERTICALS = [
     id: 'signal',
     name: 'The Signal',
     badge: 'ARTISTAS SOBERANOS',
-    subtitle: 'Split Soberano Inmutable 80/10/10',
+    subtitle: 'pago directo transparente Inmutable 80/10/10',
     image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop',
     price: 'Tarifa Directa',
     affinity: '80% Artista',
@@ -236,7 +236,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
               </div>
               <div className="bg-white/5 p-2.5 rounded-xl border border-white/5 text-center">
                 <span className="text-[8px] font-mono text-white/40 block uppercase">Potencia</span>
-                <span className="text-sm font-black text-white">12 W/pax</span>
+                <span className="text-sm font-black text-white">sonido profesional calibrado</span>
               </div>
               <div className="bg-white/5 p-2.5 rounded-xl border border-white/5 text-center">
                 <span className="text-[8px] font-mono text-white/40 block uppercase">Split Artista</span>
@@ -430,7 +430,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           <div className="space-y-2 bg-[#0c0c14] p-4 rounded-3xl border border-white/10">
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <span className="text-xs font-mono text-white/70">Presión Acústica Homologada</span>
-              <span className="text-xs font-black text-[#ecb613] font-mono">12 W/pax</span>
+              <span className="text-xs font-black text-[#ecb613] font-mono">sonido profesional calibrado</span>
             </div>
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <span className="text-xs font-mono text-white/70">Seguro de Responsabilidad Civil</span>
@@ -441,7 +441,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
               <span className="text-xs font-black text-blue-400 font-mono">eIDAS SHA-256</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-white/70">Split Soberano</span>
+              <span className="text-xs font-mono text-white/70">pago directo transparente</span>
               <span className="text-xs font-black text-white font-mono">80% / 10% / 10%</span>
             </div>
           </div>

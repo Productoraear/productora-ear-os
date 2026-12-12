@@ -200,7 +200,7 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
     : `/checkout/presupuesto?format=Solista&base=350&venue=${encodeURIComponent(safeName)}`;
 
   /**
-   * ANTI-BYPASS CONTACT-GATE: en tarjetas de catálogo previas a fianza Price-Lock,
+   * ANTI-BYPASS CONTACT-GATE: en tarjetas de catálogo previas a fianza Reserva Garantizada,
    * el contacto se canaliza exclusivamente hacia la Centralita EAR OS (+34 693 693 048).
    */
   const contactAccess = resolveContactAccess({ tier: contactTier, paidUnlock });
@@ -300,7 +300,7 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
           <div>
             <span className="text-neutral-500 uppercase block text-[9px]">Garantía EAR</span>
             <span className="font-bold text-[#AAD6CD] truncate block">
-              {provider.sla || 'RC 1M€ • 12W/pax'}
+              {provider.sla || 'RC 1M€ • sonido profesional calibrado'}
             </span>
           </div>
         </div>
@@ -353,7 +353,7 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
           title={
             contactAccess.canRevealWhatsapp
               ? 'Coordinar consulta vía Centralita EAR OS'
-              : 'Contacto protegido · Centralita EAR OS (el número directo se libera tras la fianza Price-Lock)'
+              : 'Contacto protegido · Centralita EAR OS (el número directo se libera tras la fianza Reserva Garantizada)'
           }
           aria-label="Abrir WhatsApp de la Centralita EAR OS"
         >

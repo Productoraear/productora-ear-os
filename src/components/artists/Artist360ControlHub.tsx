@@ -192,7 +192,7 @@ export default function Artist360ControlHub() {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300 font-mono flex items-center justify-between pb-3 border-b border-white/10">
                 <span>Resumen Económico</span>
-                <span className="text-[10px] text-[#ecb613] font-bold">LEY 37/2003 · 12W/PAX</span>
+                <span className="text-[10px] text-[#ecb613] font-bold">LEY 37/2003 · sonido profesional calibrado</span>
               </h3>
 
               <div className="space-y-2.5 mt-4 text-xs font-mono">
@@ -283,7 +283,7 @@ export default function Artist360ControlHub() {
         </div>
       )}
 
-      {/* PESTAÑA 3: LIQUIDACIÓN SPLIT SOBERANO 80/10/10 */}
+      {/* PESTAÑA 3: LIQUIDACIÓN pago directo transparente */}
       {activeTab === 'SPLIT' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 animate-fadeIn">
           {/* 80% Artista */}
@@ -315,7 +315,7 @@ export default function Artist360ControlHub() {
               </div>
               <h4 className="text-lg font-bold font-syne text-white mt-1">EAR OS Infra</h4>
               <p className="text-[11px] text-zinc-400 font-mono mt-1">
-                Stripe Price-Lock, servidor bare-metal y telemetría en tiempo real.
+                Stripe (reserva segura), servidor bare-metal y telemetría en tiempo real.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10">

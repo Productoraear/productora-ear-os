@@ -79,7 +79,7 @@ const ROLE_CARDS: RoleCardMeta[] = [
     icon: CalendarCheck2,
     headline: 'Producción & Acústica Telemática',
     detail: 'Equipos homologados con limitador telemático para fiestas sin cortes a las 2:00 AM.',
-    metric: `< ${LIMITE_SPL_DB} dB SPL · 12 W/pax`,
+    metric: `< ${LIMITE_SPL_DB} dB SPL · sonido profesional calibrado`,
     route: '/eventos',
     actionText: 'Presupuestar',
   },

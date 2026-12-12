@@ -48,7 +48,7 @@ export default function LeadTemperatureRouter({
       label: 'Caliente (Cierre & Bloqueo Atómico)',
       shortLabel: '🔥 Lead Caliente',
       desc: 'Tengo fecha confirmada y quiero bloquear la exclusividad con 100€ de depósito',
-      badge: 'PRICE-LOCK STRIPE 100€',
+      badge: 'Reserva Garantizada STRIPE 100€',
       targetModule: 'instant-lock',
       color: '#f43f5e'
     }

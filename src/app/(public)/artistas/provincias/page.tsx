@@ -9,7 +9,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Artistas y Mariachis por Provincias | Productora EAR',
-  description: `Cobertura nacional de Edwin Agudelo y formatos S-Class (Solista ${TARIFA_BASE_SOLISTA_EUR} €, Dúo 480 €, Quinteto 750 €) en todas las provincias. Reserva directa en 60 segundos con Price-Lock ${DEPOSITO_STRIPE_EUR} €.`,
+  description: `Cobertura nacional de Edwin Agudelo y formatos S-Class (Solista ${TARIFA_BASE_SOLISTA_EUR} €, Dúo 480 €, Quinteto 750 €) en todas las provincias. Reserva directa en 60 segundos con reserva garantizada ${DEPOSITO_STRIPE_EUR} €.`,
   alternates: {
     canonical: 'https://productoraear.com/artistas/provincias',
   },
@@ -45,7 +45,7 @@ const jsonLd: JsonLdProduct = {
   '@type': 'Product',
   name: 'Artistas y Mariachis por Provincias — Productora EAR',
   description:
-    'Cobertura nacional de artistas S-Class por provincias. Tarifa Solista con Price-Lock y reserva directa.',
+    'Cobertura nacional de artistas S-Class por provincias. Tarifa Solista con reserva garantizada y reserva directa.',
   brand: {
     '@type': 'Brand',
     name: 'Productora EAR',

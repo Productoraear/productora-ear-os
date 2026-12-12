@@ -1042,10 +1042,10 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
         {/* CHIPS DE ACCIÓN RÁPIDA (ASISTENCIA CORPORATIVA S-CLASS) */}
         <div className="flex flex-wrap gap-2 border-t border-white/10 bg-[#09090d] px-6 py-2.5">
           <button
-            onClick={() => sendMessage(`¿Cómo funciona el depósito de ${DEPOSITO_STRIPE_EUR} € de Stripe Price-Lock y por qué es 100% deducible?`)}
+            onClick={() => sendMessage(`¿Cómo funciona el depósito de ${DEPOSITO_STRIPE_EUR} € de Stripe (reserva segura) y por qué es 100% deducible?`)}
             className="rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors"
           >
-            🔒 Garantía Price-Lock {DEPOSITO_STRIPE_EUR} € Deducible
+            🔒 Garantía Reserva Garantizada {DEPOSITO_STRIPE_EUR} € Deducible
           </button>
           <button
             onClick={() => sendMessage('Presupuesto y disponibilidad para evento corporativo de gala con sonorización y música en vivo')}

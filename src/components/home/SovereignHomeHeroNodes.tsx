@@ -175,7 +175,7 @@ const SOVEREIGN_NODES: SovereignNode[] = [
       },
       {
         id: 'artistas-split-card',
-        title: 'Split Soberano 80/10/10',
+        title: 'pago directo transparente',
         desc: 'Tarjeta metálica oscura con desglose exacto de importes en céntimos enteros.',
         tag: 'Transparencia',
         route: '/artistas',
@@ -197,7 +197,7 @@ const SOVEREIGN_NODES: SovereignNode[] = [
     description: 'Producción integral de eventos corporativos, team building, galas privadas, ferias, montajes de stands y experiencias olfativas.',
     metrics: [
       { label: 'Límite Acústico', value: `< ${LIMITE_SPL_DB} dB SPL` },
-      { label: 'Potencia', value: '12 W/pax' },
+      { label: 'Potencia', value: 'sonido profesional calibrado' },
       { label: 'B2G LCSP', value: `< ${SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €` },
     ],
     subnodes: [
@@ -439,7 +439,7 @@ export function SovereignHomeHeroNodes() {
                   />
                   <div className="flex justify-between text-[10px] text-zinc-500 font-mono mt-1">
                     <span>20 pax (Íntimo)</span>
-                    <span>12 W/pax telemétrico</span>
+                    <span>sonido profesional calibrado telemétrico</span>
                     <span>500 pax (Macro)</span>
                   </div>
                 </div>
@@ -483,7 +483,7 @@ export function SovereignHomeHeroNodes() {
                   <span className="text-zinc-200">{TARIFA_BASE_SOLISTA_EUR.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between text-emerald-400 pt-2 border-t border-white/5 font-bold">
-                  <span>Fianza Deducible Stripe (Price-Lock)</span>
+                  <span>Fianza Deducible Stripe (Reserva Garantizada)</span>
                   <span>-{fianzaDeducible.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between text-white text-base pt-2 border-t border-white/10 font-bold">
@@ -599,7 +599,7 @@ export function SovereignHomeHeroNodes() {
                     Tarjeta Metal Soberana · Split Inmutable
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-zinc-500">SHA-256 Price-Lock</span>
+                <span className="text-[10px] font-mono text-zinc-500">reserva garantizada</span>
               </div>
 
               <div className="grid grid-cols-3 gap-3 text-center">
@@ -762,7 +762,7 @@ export function SovereignHomeHeroNodes() {
             </span>
             <span className="hidden md:inline text-zinc-600">·</span>
             <span className="hidden md:inline text-amber-400 font-bold">
-              Fianza Deducible: {DEPOSITO_STRIPE_EUR.toFixed(2)} € (Price-Lock SHA-256)
+              Fianza Deducible: {DEPOSITO_STRIPE_EUR.toFixed(2)} € (reserva garantizada)
             </span>
           </div>
 

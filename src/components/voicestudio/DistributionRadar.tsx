@@ -220,7 +220,7 @@ function DistributionRadarContent() {
 
             <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0D0D15] p-4">
               <div>
-                <p className="text-[10px] font-mono text-zinc-500">Split Soberano</p>
+                <p className="text-[10px] font-mono text-zinc-500">pago directo transparente</p>
                 <p className="text-xs font-mono text-white mt-1">
                   {manifest.splitSovereign.artista}% Artista · {manifest.splitSovereign.earOs}% EAR OS · {manifest.splitSovereign.vimume}% VIMUME
                 </p>

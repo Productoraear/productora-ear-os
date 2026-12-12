@@ -35,7 +35,7 @@ const CASE_STUDIES: CaseStudy[] = [
     subtitle: 'Castillo & Finca de Gala (Toledo)',
     category: 'Tenor Lírico Solista',
     pax: '220 Invitados',
-    soundRider: 'Bose F1 812 · 12 W/pax (<75 dB SPL)',
+    soundRider: 'Bose F1 812 · sonido profesional calibrado (<75 dB SPL)',
     img: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop',
     quote: 'La entrada nupcial con el Ave María de Schubert a capella emocionó a todos los asistentes. Acústica impecable.'
   },
@@ -209,14 +209,14 @@ export default function AuraCinematicPortfolio() {
           </h1>
 
           <p className="text-slate-300 text-base sm:text-xl font-light leading-relaxed max-w-2xl mx-auto">
-            Tenor Lírico y Maestro del Canto de Gala. Sonorización Bose F1 homologada a 12 W/pax, exclusividad mundial 24/7 y bloqueo de fecha inmutable en 1 clic.
+            Tenor Lírico y Maestro del Canto de Gala. Sonorización Bose F1 homologada a sonido profesional calibrado, exclusividad mundial 24/7 y bloqueo de fecha inmutable en 1 clic.
           </p>
 
           {/* FÍSICA GRAVITACIONAL DE TOKENS (MATTER-LIKE CHIPS) */}
           <div className="flex flex-wrap justify-center gap-2.5 pt-2 text-xs font-mono">
             {[
               { label: '350,00 € Tarifa Base', icon: Award },
-              { label: 'Bose F1 812 · 12 W/pax', icon: Music },
+              { label: 'Bose F1 812 · sonido profesional calibrado', icon: Music },
               { label: '100 € Depósito Stripe SHA-256', icon: Lock },
               { label: 'Sede Central Méntrida (km 0)', icon: MapPin },
               { label: 'Split 80/10/10 Soberano', icon: ShieldCheck },
@@ -266,7 +266,7 @@ export default function AuraCinematicPortfolio() {
             { num: '9.559', label: 'Fincas en Red Nacional', desc: 'Auditadas y homologadas' },
             { num: '128+', label: 'Galas y Bodas de Élite', desc: 'Cero cancelaciones' },
             { num: '5.0 ★', label: 'Calificación Impecable', desc: '100% testimonios reales' },
-            { num: '100 €', label: 'Price-Lock SHA-256', desc: 'Depósito inmutable Stripe' }
+            { num: '100 €', label: 'reserva garantizada', desc: 'Depósito inmutable Stripe' }
           ].map((stat, i) => (
             <div key={i} className="text-center p-3 border-r last:border-none border-white/5">
               <span className="block text-3xl sm:text-4xl font-black text-white font-mono tracking-tight text-glow">

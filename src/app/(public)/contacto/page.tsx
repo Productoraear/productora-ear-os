@@ -142,7 +142,7 @@ export default function ContactoPage() {
           <div className="flex items-center gap-4 text-[12px] font-mono text-zinc-400">
             <div className="inline-flex items-center gap-1.5 text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
-              <span>Garantía Price-Lock SHA-256</span>
+              <span>Garantía reserva garantizada SHA-256</span>
             </div>
             <div className="hidden sm:inline-flex items-center gap-1.5 text-amber-300">
               <Lock className="w-3.5 h-3.5" />
@@ -410,7 +410,7 @@ export default function ContactoPage() {
                   Escáner de Viabilidad & Presupuesto
                 </h3>
                 <p className="text-[12px] text-zinc-400 font-montserrat mb-3 leading-relaxed">
-                  Calcula al instante la acústica reglamentaria (Ley 37/2003), potencia W/pax y kilometraje exacto para tu evento.
+                  Calcula al instante la acústica reglamentaria (Ley 37/2003), potencia sonido calibrado y kilometraje exacto para tu evento.
                 </p>
                 <Link
                   href="/escaner-gratis"

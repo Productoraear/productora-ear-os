@@ -344,7 +344,7 @@ export default React.memo(function SClassCrystalHero() {
         </div>
 
         {/* ========================================================================= */}
-        {/* 4. CONVERSION DOCK (1-CLIC PRICE-LOCK & SOPORTE 24/7)                     */}
+        {/* 4. CONVERSION DOCK (1-CLIC Reserva Garantizada & SOPORTE 24/7)                     */}
         {/* ========================================================================= */}
         <div className="p-6 rounded-3xl crystal-glass-fx-gold flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left">

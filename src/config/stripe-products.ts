@@ -85,7 +85,7 @@ export const STRIPE_MASTER_CATALOG: Record<string, StripeProductDefinition> = {
     unitAmountCents: 75000,
     billingType: 'SPLIT_SETTLEMENT',
     split: { providerPercent: 80, platformEarPercent: 10, affiliateVimumePercent: 10 },
-    description: 'Formato mínimo oficial de Mariachi y Música en Directo S-Class: 5 Músicos de Conservatorio en escenario (Edwin Agudelo Voz Principal + 2 Trompetas + Vihuela + Guitarrón) con trajes charros de gran gala mexicana, microfonía multicanal Shure Axient y seguro de Responsabilidad Civil de 300.000 €.',
+    description: 'Formato mínimo oficial de Mariachi y Música en Directo S-Class: 5 Músicos en escenario (Edwin Agudelo Voz Principal + 2 Trompetas + Vihuela + Guitarrón) con trajes charros de gran gala mexicana, microfonía multicanal Shure Axient y seguro de Responsabilidad Civil de 300.000 €.',
     targetLandings: [
       '/artistas/edwin-agudelo',
       '/bodas/madrid/musica-en-directo',

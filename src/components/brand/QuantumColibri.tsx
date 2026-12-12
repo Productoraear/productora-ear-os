@@ -57,7 +57,7 @@ export default function QuantumColibri({
                 <span className="text-emerald-400 font-bold">&lt; 35 ms</span>
               </div>
               <div className="p-2 rounded-xl bg-white/5 border border-white/5">
-                <span className="text-white/40 block">PRICE-LOCK</span>
+                <span className="text-white/40 block">Reserva Garantizada</span>
                 <span className="text-[#ecb613] font-bold">SHA-256</span>
               </div>
             </div>

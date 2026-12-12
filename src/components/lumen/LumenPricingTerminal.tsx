@@ -73,7 +73,7 @@ export function LumenPricingTerminal() {
           </a>
         </div>
 
-        {/* Tier 2: VIP Price-Lock (Stripe Sovereign) */}
+        {/* Tier 2: VIP Reserva Garantizada (Stripe Sovereign) */}
         <div className="relative rounded-3xl border border-amber-500/40 bg-zinc-950/90 backdrop-blur-2xl p-8 flex flex-col justify-between shadow-[0_0_40px_rgba(236,182,19,0.15)] ring-1 ring-amber-500/30">
           <div className="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-[10px] font-mono uppercase tracking-wider shadow-md">
             Recomendado · Blindaje Total
@@ -85,7 +85,7 @@ export function LumenPricingTerminal() {
                 <Sparkles className="w-3.5 h-3.5" /> Bloqueo VIP Inmutable
               </span>
               <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                Price-Lock SHA-256
+                reserva garantizada
               </span>
             </div>
             <h3 className="text-2xl font-bold text-white mb-2">Reserva de Fecha & Contrato</h3>
@@ -108,7 +108,7 @@ export function LumenPricingTerminal() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <span>Price-Lock SHA-256 garantizado</span>
+                <span>reserva garantizada garantizado</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-amber-400 flex-shrink-0" />

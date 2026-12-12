@@ -85,7 +85,7 @@ export default function VimumeFamiliaPage() {
       `Período de Oro: ${calculateReminiscenceYears()}\n\n` +
       `CANCIONES ANCLA:\n` +
       songs.map((s, i) => `${i + 1}. ${s.title} - ${s.artist} ${s.memoryNote ? `(${s.memoryNote})` : ''}`).join('\n') +
-      `\n\nGenerado en: https://www.edwinagudelo.es/vimume/familia`;
+      `\n\nGenerado en: https://www.productoraear.com/vimume/familia`;
     
     navigator.clipboard.writeText(summary);
     setHasCopied(true);

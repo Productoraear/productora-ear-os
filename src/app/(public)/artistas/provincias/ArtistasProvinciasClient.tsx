@@ -221,7 +221,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
           <p className="text-white/40 text-lg max-w-2xl italic font-body leading-relaxed">
             {TOTAL_PROVINCIAS} provincias operativas · {TOTAL_OFERTAS} formatos
             entre {PRECIO_MINIMO} € y {PRECIO_MAXIMO} € · logística desde Méntrida
-            a {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km (km {LOGISTICA_KM_EXENTOS} exento) · Split 80/10/10 · Price-Lock 100 € en
+            a {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km (km {LOGISTICA_KM_EXENTOS} exento) · Split 80/10/10 · reserva garantizada 100 € en
             Stripe.
           </p>
         </div>
@@ -330,7 +330,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
           </div>
           <div className="rounded-2xl bg-[#050507] border border-white/10 p-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613] flex items-center gap-1.5">
-              <CheckCircle2 size={12} /> Split Soberano
+              <CheckCircle2 size={12} /> pago directo transparente
             </p>
             <p className="font-body text-sm text-white/60 mt-2 leading-relaxed">
               80% Artista / 10% EAR OS / 10% VIMUME con retorno SROI 4.85× (Ley
@@ -339,7 +339,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
           </div>
           <div className="rounded-2xl bg-[#050507] border border-white/10 p-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613] flex items-center gap-1.5">
-              <ShieldCheck size={12} /> Price-Lock 100 €
+              <ShieldCheck size={12} /> reserva garantizada 100 €
             </p>
             <p className="font-body text-sm text-white/60 mt-2 leading-relaxed">
               Firma SHA-256 emitida en servidor. Depósito reembolsable 24-72h en

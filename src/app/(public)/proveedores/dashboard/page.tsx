@@ -20,7 +20,7 @@ export default function ProveedorDashboardPage() {
       fecha: "2026-11-28",
       hora: "17:00",
       duracion: "1 hora",
-      netIncome: 440, // 80% del Split Soberano
+      netIncome: 440, // 80% del pago directo transparente
       status: "CONFIRMADO_PAGADO",
       arrivalNotes: "Sorpresa total. Entrar con 'Las Mañanitas' sonando.",
     },
@@ -90,7 +90,7 @@ export default function ProveedorDashboardPage() {
               <span className="text-xs text-zinc-400 font-mono">WhatsApp: {providerPhone}</span>
             </div>
             <h1 className="text-2xl font-black mt-2">Centro de Mando del Artista</h1>
-            <p className="text-xs text-zinc-400">Panel de actuaciones oficiales y liquidación de fianza (Split Soberano 80/10/10)</p>
+            <p className="text-xs text-zinc-400">Panel de actuaciones oficiales y liquidación de fianza (pago directo transparente)</p>
           </div>
           <div className="flex items-center gap-3">
             <a

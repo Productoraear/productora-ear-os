@@ -13,8 +13,8 @@
  *     hora de fin (hotel a partir de 01:00 AM o > 200 km) y comisión afiliado (10%-15%).
  *  3. Matriz interactiva de los 16 extras y complementos de temporada 2026.
  *  4. Cálculo determinista en céntimos enteros con `calculateFincaEventPricing`.
- *  5. Desglose en vivo de Split Soberano 80/10/10, Rider acústico Ley 37/2003
- *     (< 75 dB SPL, 12 W/pax) y fianza deducible de 100,00 € Stripe Price-Lock.
+ *  5. Desglose en vivo de pago directo transparente, Rider acústico Ley 37/2003
+ *     (< 75 dB SPL, sonido profesional calibrado) y fianza deducible de 100,00 € Stripe (reserva segura).
  *  6. Encargo transaccional en 1-clic despachado al Server Action
  *     `dispatchFincaLogisticsOrderAction` vía `useTransition` con feedback n8n.
  *  7. Estética OLED pura (#030305, #050507, oro #ecb613, layout soberano sin overflow).
@@ -788,10 +788,10 @@ export default function FincaMenuSimulator2026({
               </p>
             </div>
 
-            {/* SPLIT SOBERANO 80/10/10 (DETERMINISTA HARE-NIEMEYER) */}
+            {/* pago directo transparente (DETERMINISTA HARE-NIEMEYER) */}
             <div className="rounded-2xl border border-white/5 bg-black/40 p-4 space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between text-white/60">
-                <span className="uppercase text-[10px] tracking-wider text-white/40">Split Soberano 80/10/10:</span>
+                <span className="uppercase text-[10px] tracking-wider text-white/40">pago directo transparente:</span>
                 <span className="text-[10px] text-[#ecb613]">Sin Comisiones Ocultas</span>
               </div>
 
@@ -835,7 +835,7 @@ export default function FincaMenuSimulator2026({
                 </span>
               </div>
               <div className="text-[11px] text-white/50">
-                Potencia requerida: <strong className="text-white">{pricingResult?.acousticRider.recommendedWatts} W RMS</strong> (12 W/pax).
+                Potencia requerida: <strong className="text-white">{pricingResult?.acousticRider.recommendedWatts} W RMS</strong> (sonido profesional calibrado).
               </div>
               <div className="text-[10px] text-white/40 truncate">
                 Sistema: {pricingResult?.acousticRider.systemRecommended}

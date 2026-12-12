@@ -84,7 +84,7 @@ export default function SplitJustificationModal({
                       Gobernanza · Ley 49/2002 · Modelo 182 AEAT
                     </p>
                     <h3 id="split-justification-title" className="text-xl font-black font-syne tracking-tight">
-                      Justificación del Split Soberano 80/10/10
+                      Justificación del pago directo transparente
                     </h3>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export default function SplitJustificationModal({
                     <strong className="text-white">{eur(report.comparativa.artistaNetManager)}</strong>
                   </div>
                   <div className="text-xs font-mono">
-                    <span className="block text-zinc-500">Artista (Split Soberano)</span>
+                    <span className="block text-zinc-500">Artista (pago directo transparente)</span>
                     <strong className="text-[#ecb613]">{eur(report.comparativa.artistaNetSovereign)}</strong>
                   </div>
                 </div>

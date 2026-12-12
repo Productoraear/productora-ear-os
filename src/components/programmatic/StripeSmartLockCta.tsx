@@ -35,7 +35,7 @@ type FunnelState =
   | 'ERROR';
 
 /**
- * 🔐 StripeSmartLockCta S-Class — Micro-Compromiso de 10 € con Price-Lock 72h
+ * 🔐 StripeSmartLockCta S-Class — Micro-Compromiso de 10 € con Reserva Garantizada
  *
  * Flujo:
  * 1. Contenido técnico y precios están detrás del blur.
@@ -129,7 +129,7 @@ function StripeSmartLockCta({
         <h4 className="text-lg font-bold font-syne text-white">
           {state === 'URGENCY_BYPASSED'
             ? '🔥 Modo Urgencia — Acceso Inmediato Concedido'
-            : '🔓 Dossier Desbloqueado — Price-Lock 72h Activo'}
+            : '🔓 Dossier Desbloqueado — Reserva Garantizada Activo'}
         </h4>
         <p className="text-xs text-zinc-400 font-mono">
           {state === 'URGENCY_BYPASSED'
@@ -169,7 +169,7 @@ function StripeSmartLockCta({
               </div>
               <div>
                 <span className="text-[10px] font-mono text-[#AAD6CD] font-bold uppercase tracking-widest block mb-1">
-                  Price-Lock SHA-256 & Dossier Técnico Cifrado
+                  reserva garantizada & Dossier Técnico Cifrado
                 </span>
                 <h3 className="text-2xl font-black font-syne text-white">
                   Desbloquea el Rider Completo y Precios Exactos
@@ -192,7 +192,7 @@ function StripeSmartLockCta({
 
               <div className="flex items-center gap-4 text-[10px] font-mono text-zinc-400 justify-center">
                 <span className="flex items-center gap-1"><ShieldCheck size={12} className="text-[#AAD6CD]" /> 100% reembolsable</span>
-                <span className="flex items-center gap-1"><Clock size={12} className="text-[#258DCD]" /> Price-Lock 72h</span>
+                <span className="flex items-center gap-1"><Clock size={12} className="text-[#258DCD]" /> Reserva Garantizada</span>
                 <span className="flex items-center gap-1"><Wallet size={12} className="text-[#AAD6CD]" /> Convertible a Wallet</span>
               </div>
             </div>

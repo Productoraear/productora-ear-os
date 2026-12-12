@@ -103,33 +103,33 @@ function buildOccasionHeroCopy(
   switch (occasion) {
     case 'ayuntamientos':
       return `Concierto institucional desde ${quote.origin.name} (${quote.distanceKm} km) bajo expediente de Contrato Menor Art. 118 LCSP (< ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €), ` +
-        `facturación electrónica FACe / DIR3 y memoria acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003), ` +
+        `facturación electrónica FACe / DIR3 y memoria acústica calibrada a sonido profesional calibrado (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003), ` +
         `con bloqueo de fecha mediante fianza deducible de ${quote.depositEur} €.`;
     case 'residencias-vimume':
       return `Programa de estimulación cognitiva neuroacústica a 40 Hz (VIMUME) para residencias y centros de mayores en ${provinceName}, ` +
         `desde ${quote.origin.name} (${quote.distanceKm} km), con repertorio canónico de 35 temas, ` +
-        `acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL) y fianza deducible de ${quote.depositEur} €. ` +
+        `acústica calibrada a sonido profesional calibrado (&lt; ${LIMITE_SPL_DB} dB SPL) y fianza deducible de ${quote.depositEur} €. ` +
         `VIMUME es un programa de bienestar y estimulación, no un tratamiento médico.`;
     case 'aniversarios':
       return `Serenata de aniversario y homenaje en ${provinceName} con despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), ` +
-        `repertorio canónico de 35 temas, dedicatoria personalizada en vivo, acústica a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
+        `repertorio canónico de 35 temas, dedicatoria personalizada en vivo, acústica a sonido profesional calibrado (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
         `y bloqueo de fecha con fianza deducible de ${quote.depositEur} €.`;
     case 'cumpleanos':
       return `Celebración privada de cumpleaños en ${provinceName} con despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), ` +
-        `repertorio canónico de 35 temas, photocall temático, acústica a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
+        `repertorio canónico de 35 temas, photocall temático, acústica a sonido profesional calibrado (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
         `y bloqueo de fecha con fianza deducible de ${quote.depositEur} €.`;
     case 'corporativo':
       return `Impacto escénico para eventos corporativos en ${provinceName} con despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), ` +
-        `repertorio canónico de 35 temas, acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
+        `repertorio canónico de 35 temas, acústica calibrada a sonido profesional calibrado (&lt; ${LIMITE_SPL_DB} dB SPL) ` +
         `y bloqueo de fecha con fianza deducible de ${quote.depositEur} €.`;
     case 'fiestas-patronales':
       return `Festejo popular bajo expediente de Contrato Menor Art. 118 LCSP (< ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €) en ${provinceName}, ` +
         `con despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), facturación electrónica FACe / DIR3, ` +
-        `memoria acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003) y bloqueo de fecha ` +
+        `memoria acústica calibrada a sonido profesional calibrado (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003) y bloqueo de fecha ` +
         `con fianza deducible de ${quote.depositEur} €.`;
     default:
       return `despacho geodésico desde ${quote.origin.name} (${quote.distanceKm} km), repertorio canónico de 35 temas, ` +
-        `acústica calibrada a ${WATTS_PER_PAX} W/pax (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003) y ` +
+        `acústica calibrada a sonido profesional calibrado (&lt; ${LIMITE_SPL_DB} dB SPL, Ley 37/2003) y ` +
         `bloqueo de fecha con fianza deducible de ${quote.depositEur} €.`;
   }
 }
@@ -166,7 +166,7 @@ function buildOccasionMetaDescription(
     default:
       return `${artistName} (Paciente Cero e78903) para bodas en ${provinceName}: ${quote.distanceKm} km desde ${DISPATCH_ORIGIN.name} ` +
         `(${quote.logisticsEur.toFixed(2).replace('.', ',')} € logística + ${quote.hotelEur.toFixed(2).replace('.', ',')} € hotel si aplica), repertorio de 35 temas, ` +
-        `fianza deducible de ${quote.depositEur} € y split soberano ${Math.round(SPLIT_SOBERANO.artista * 100)}/${Math.round(SPLIT_SOBERANO.earOs * 100)}/${Math.round(SPLIT_SOBERANO.vimume * 100)}.`;
+        `fianza deducible de ${quote.depositEur} € y pago directo transparente ${Math.round(SPLIT_SOBERANO.artista * 100)}/${Math.round(SPLIT_SOBERANO.earOs * 100)}/${Math.round(SPLIT_SOBERANO.vimume * 100)}.`;
   }
 }
 
@@ -316,12 +316,12 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
               <span className="text-2xl font-black font-syne text-white">{quote.distanceKm} km</span>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-4">
-              <span className="text-xs font-mono text-zinc-500 uppercase block">Split Soberano</span>
+              <span className="text-xs font-mono text-zinc-500 uppercase block">pago directo transparente</span>
               <span className="text-2xl font-black font-syne text-emerald-400">80 / 10 / 10</span>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-4">
               <span className="text-xs font-mono text-zinc-500 uppercase block">Acústica</span>
-              <span className="text-2xl font-black font-syne text-white">{WATTS_PER_PAX} W/pax</span>
+              <span className="text-2xl font-black font-syne text-white">sonido profesional calibrado</span>
             </div>
           </div>
         </header>
@@ -410,7 +410,7 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
             ))}
           </div>
           <p className="text-[11px] text-white/40 font-light">
-            Precios canónicos del SSOT (sin IVA). Fianza Stripe Price-Lock de {quote.depositEur} € 100 % deducible y split soberano
+            Precios canónicos del SSOT (sin IVA). Fianza Stripe (reserva segura) de {quote.depositEur} € 100 % deducible y pago directo transparente
             {Math.round(SPLIT_SOBERANO.artista * 100)}/{Math.round(SPLIT_SOBERANO.earOs * 100)}/{Math.round(SPLIT_SOBERANO.vimume * 100)} en toda contratación.
           </p>
         </section>

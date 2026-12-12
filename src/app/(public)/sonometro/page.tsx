@@ -119,7 +119,7 @@ export default function SonometroPage() {
                   <td className="py-3 pr-4 font-mono text-[#FF2B44]">
                     &lt; {LIMITE_SPL_DB} dB SPL
                   </td>
-                  <td className="py-3 text-[#a1a1aa]">{WATTS_PER_PAX} W/pax</td>
+                  <td className="py-3 text-[#a1a1aa]">sonido profesional calibrado</td>
                 </tr>
               </tbody>
             </table>

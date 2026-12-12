@@ -44,7 +44,7 @@ const PROFILES: ProfileJourney[] = [
     bgImage: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop',
     stats: [
       { label: 'Artista Insignia', value: 'Edwin Agudelo (Tenor)' },
-      { label: 'Garantía Acústica', value: '12 W/pax Bose' }
+      { label: 'Garantía Acústica', value: 'sonido profesional calibrado Bose' }
     ]
   },
   {

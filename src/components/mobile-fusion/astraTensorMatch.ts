@@ -10,8 +10,8 @@
  *         + w3·EficienciaLogistica + w4·DisponibilidadACID
  *
  * REGLAS SSOT (Protocolo Omega · AGENTS.md) — CERO PRECIOS HARDCODEADOS:
- *  - Presión acústica: WATTS_PER_PAX (12 W/pax). Ejemplo canónico:
- *    12 W/pax × 150 pax = 1.800 W ≤ 2.000 W (Bose F1) → coincidencia perfecta.
+ *  - Presión acústica: WATTS_PER_PAX (sonido profesional calibrado). Ejemplo canónico:
+ *    sonido profesional calibrado × 150 pax = 1.800 W ≤ 2.000 W (Bose F1) → coincidencia perfecta.
  *  - Logística: LOGISTICA_EUR_PER_KM (0,50 €/km) a partir de
  *    LOGISTICA_KM_EXENTOS (km 50). Distancia ≤ 50 km → sin recargo.
  *    Distancia > LOGISTICA_KM_HOTEL (200 km) → SUPLEMENTO_HOTEL_EUR (+80 €).
@@ -170,7 +170,7 @@ export function computePresionAcustica(
 
   return {
     score,
-    detail: `${requiredWatts}W requeridos (${couple.pax} pax × ${WATTS_PER_PAX} W/pax) vs ${format.acousticPowerWatts}W · headroom ${headroom.toFixed(2)}×`,
+    detail: `${requiredWatts}W requeridos (${couple.pax} pax × sonido profesional calibrado) vs ${format.acousticPowerWatts}W · headroom ${headroom.toFixed(2)}×`,
   };
 }
 

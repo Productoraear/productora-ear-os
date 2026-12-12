@@ -182,7 +182,7 @@ export default function MariachiDispatchConsole() {
           orderId,
           amount: quote.depositRequired,
           currency: 'EUR',
-          concept: `Price-Lock Mariachi EAR OS — ${quote.format.name} (${quote.destinationName})`,
+          concept: `Reserva Garantizada Mariachi EAR OS — ${quote.format.name} (${quote.destinationName})`,
           metadata: {
             type: 'RESERVA_MARIACHI',
             formatId: quote.format.id,
@@ -256,7 +256,7 @@ export default function MariachiDispatchConsole() {
             <p className="text-xs text-white/50">Todos los formatos incluyen fianza inmutable de 100 €</p>
           </div>
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 px-3 py-1 rounded-full border border-[#ecb613]/20">
-            Split Soberano 80% al Músico
+            pago directo transparente 80% al Músico
           </span>
         </div>
 
@@ -548,7 +548,7 @@ export default function MariachiDispatchConsole() {
           </div>
         </div>
 
-        {/* TICKET DE COTIZACIÓN Y PRICE-LOCK */}
+        {/* TICKET DE COTIZACIÓN Y Reserva Garantizada */}
         <div className="lg:col-span-5 rounded-[2rem] border border-[#ecb613]/30 bg-[#030305] p-6 md:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -613,7 +613,7 @@ export default function MariachiDispatchConsole() {
               </div>
               <div className="text-[11px] text-emerald-400 font-mono pt-1 flex items-center gap-1.5">
                 <CheckCircle2 size={12} />
-                Fianza para Price-Lock: <strong>100,00 €</strong> (Resto a liquidar el día del evento)
+                Fianza para Reserva Garantizada: <strong>100,00 €</strong> (Resto a liquidar el día del evento)
               </div>
             </div>
 

@@ -285,7 +285,7 @@ export function SovereignFullCheckoutExperience() {
                 </h3>
                 <p className="text-xs text-zinc-400 mb-6 font-sans">
                   Pagas únicamente la reserva del {Math.round(RESERVA_BLOQUEO_PCT * 100)} % (
-                  {fianzaStripeLabel} €) para fijar el Price-Lock. El importe es el{' '}
+                  {fianzaStripeLabel} €) para fijar el Reserva Garantizada. El importe es el{' '}
                   {Math.round(RESERVA_BLOQUEO_PCT * 100)} % exacto de tu presupuesto y es 100 % deducible.
                 </p>
 

@@ -17,13 +17,13 @@ const AUDIOVISUAL_FAQS: FaqItem[] = [
   },
   {
     question: "¿Qué diferencia existe entre alquilar o comprar un equipo de sonido profesional?",
-    answer: "Alquilar un equipo de sonido profesional (como Bose F1 o L-Acoustics K2) garantiza calibración acústica precisa por ingenieros de sonido (12 W/pax), microfonía de grado emisión Shure Axient Digital libre de interferencias, póliza de responsabilidad civil de 1.000.000 € y soporte técnico 24/7 sin costes de mantenimiento ni depreciación de activos.",
+    answer: "Alquilar un equipo de sonido profesional (como Bose F1 o L-Acoustics K2) garantiza calibración acústica precisa por ingenieros de sonido (sonido profesional calibrado), microfonía de grado emisión Shure Axient Digital libre de interferencias, póliza de responsabilidad civil de 1.000.000 € y soporte técnico 24/7 sin costes de mantenimiento ni depreciación de activos.",
     badge: "Alquiler vs Compra"
   },
   {
     question: "¿Qué potencia de sonido se necesita para sonorizar una boda o convención corporativa?",
     answer: "Nuestra norma técnica S-Class establece un estándar de 12 W RMS por comensal en recintos cerrados y hasta 20 W RMS por persona en exteriores. Para una boda o convención de 100 a 150 asistentes, se instala una potencia calibrada de 1.800 W a 3.000 W RMS con respuesta plana en frecuencia y limitador de presión acústica homologado.",
-    badge: "Potencia 12 W/pax"
+    badge: "Potencia sonido profesional calibrado"
   },
   {
     question: "¿Incluye el alquiler de audiovisuales iluminación robótica DMX y microfonía inalámbrica?",

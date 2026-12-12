@@ -727,7 +727,7 @@ export function UberFleetVisualizer({
                   <strong className="text-white">{selectedBooking.pax} personas</strong>
                 </div>
                 <div>
-                  <span className="text-zinc-500 block uppercase">Potencia 12W/Pax:</span>
+                  <span className="text-zinc-500 block uppercase">Potencia sonido profesional calibrado:</span>
                   <strong className="text-emerald-400">{selectedBooking.acousticWatts} W RMS</strong>
                 </div>
                 <div>

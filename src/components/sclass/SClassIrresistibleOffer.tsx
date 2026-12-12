@@ -351,7 +351,7 @@ export default React.memo(function SClassIrresistibleOffer({
             )}
           </div>
           <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">
-            Firma Criptográfica SHA-256 Price-Lock Activa durante 72 Horas
+            Firma Criptográfica reserva garantizada Activa durante 72 Horas
           </p>
         </div>
 

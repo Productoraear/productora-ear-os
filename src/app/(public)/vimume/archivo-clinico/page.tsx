@@ -35,7 +35,7 @@ export default function ArchivoClinicoPage() {
             </li>
             <li className="flex items-center gap-2">
               <span className="text-cyan-400 font-mono font-bold">•</span>
-              <span><strong>Split Soberano:</strong> 80% Artista / 10% EAR OS / 10% Fondo Clínico VIMUME.</span>
+              <span><strong>pago directo transparente:</strong> 80% Artista / 10% EAR OS / 10% Fondo Clínico VIMUME.</span>
             </li>
           </ul>
         </section>

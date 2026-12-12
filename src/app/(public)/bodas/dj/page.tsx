@@ -21,8 +21,8 @@ import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 export const revalidate = 900; // 15 min ISR
 
 export const metadata: Metadata = {
-  title: 'DJ para Bodas · Depósito 100€ Price-Lock Directo | EAR OS',
-  description: 'Los mejores DJs para bodas en España con cabina Pioneer, sonido Bose calibrado a {WATTS_PER_PAX} W/pax, iluminación robótica y garantía 0% cancelaciones. Congela tu fecha con 100 € en Stripe (Split Soberano 80/10/10). Contacto directo: +34 693 693 048.',
+  title: 'DJ para Bodas · Depósito 100€ reserva garantizada Directo | EAR OS',
+  description: 'Los mejores DJs para bodas en España con cabina Pioneer, sonido Bose calibrado a sonido profesional calibrado, iluminación robótica y garantía 0% cancelaciones. Congela tu fecha con 100 € en Stripe (pago directo transparente). Contacto directo: +34 693 693 048.',
   keywords: [
     'dj para bodas',
     'dj bodas espana',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'DJ para Bodas ® | Pista Llena Garantizada y Sonido de Festival | Productora EAR',
-    description: 'Cabina Pioneer, sonido Bose 12 W/pax, microfonía Shure y repertorio a la carta. Reserva con depósito protegido de 100 €.',
+    description: 'Cabina Pioneer, sonido Bose sonido profesional calibrado, microfonía Shure y repertorio a la carta. Reserva con depósito protegido de 100 €.',
     url: 'https://productoraear.com/bodas/dj',
     siteName: 'Productora EAR',
     images: [
@@ -84,7 +84,7 @@ export default async function DjParaBodasMasterPage() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Servicio de DJ Profesional para Bodas',
-    description: 'Contratación de DJs profesionales para bodas con cabina Pioneer, sonorización 12 W/pax y depósito de 100 €.',
+    description: 'Contratación de DJs profesionales para bodas con cabina Pioneer, sonorización sonido profesional calibrado y depósito de 100 €.',
     url: 'https://productoraear.com/bodas/dj',
     telephone: '+34 693 693 048',
     email: 'productoraear@gmail.com',
@@ -145,7 +145,7 @@ export default async function DjParaBodasMasterPage() {
               GARANTÍA 0% CANCELACIONES (RELEVO UBER)
             </span>
             <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-black/60 backdrop-blur-md text-white border border-white/20">
-              DEPÓSITO 100 € PRICE-LOCK
+              DEPÓSITO 100 € reserva garantizada
             </span>
           </div>
 
@@ -199,7 +199,7 @@ export default async function DjParaBodasMasterPage() {
             <div className="bg-black/50 p-3 rounded-xl border border-white/5">
               <span className="text-zinc-500 block text-[10px] uppercase">SEÑAL BLINDADA</span>
               <span className="text-xl sm:text-2xl font-bold text-emerald-400">100 €</span>
-              <span className="text-[10px] text-zinc-400 block">Stripe Price-Lock 72h</span>
+              <span className="text-[10px] text-zinc-400 block">Stripe (reserva segura)</span>
             </div>
             <div className="bg-black/50 p-3 rounded-xl border border-white/5">
               <span className="text-zinc-500 block text-[10px] uppercase">POTENCIA ACÚSTICA</span>
@@ -250,7 +250,7 @@ export default async function DjParaBodasMasterPage() {
               ¿Y si el sonido atrona o salta el limitador de la finca?
             </h3>
             <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-              Calibramos a <strong className="text-white">12 W/pax con sistemas Bose</strong>. El sonido tiene pegada cristalina en la zona de baile pero permite conversar cómodamente en las mesas, cumpliendo rigurosamente los decibelios de la normativa municipal.
+              Calibramos a <strong className="text-white">sonido profesional calibrado con sistemas Bose</strong>. El sonido tiene pegada cristalina en la zona de baile pero permite conversar cómodamente en las mesas, cumpliendo rigurosamente los decibelios de la normativa municipal.
             </p>
             <div className="pt-2 text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5" /> Cero multas ni cortes de luz
@@ -294,7 +294,7 @@ export default async function DjParaBodasMasterPage() {
             {[
               { label: 'DJ Especialista en Bodas (4h completas de barra libre con mezclas en directo)', value: 850 },
               { label: 'Cabina de DJ Profesional Pioneer Nexus / Denon Prime con mesa de mezclas', value: 450 },
-              { label: 'Sonorización Bose F1 / ShowMatch 12 W/pax (Sonido envolvente sin fatiga auditiva)', value: 600 },
+              { label: 'Sonorización Bose F1 / ShowMatch sonido profesional calibrado (Sonido envolvente sin fatiga auditiva)', value: 600 },
               { label: 'Puente de Iluminación Robótica LED DMX & Focos Par para ambientación de pista', value: 400 },
               { label: 'Pareja de Micrófonos Shure Beta 58 Inalámbricos para discursos y momentos clave', value: 200 },
               { label: 'Póliza de Responsabilidad Civil de 1.000.000 € y calibración de limitador acústico', value: 200 },
@@ -462,7 +462,7 @@ export default async function DjParaBodasMasterPage() {
           <div className="p-5 rounded-2xl bg-[#08080c] border border-white/10 space-y-2">
             <h3 className="font-bold text-white text-sm">¿Cómo funciona la señal de 100 € en Stripe?</h3>
             <p className="text-zinc-400 font-sans leading-relaxed">
-              El depósito de 100 € bloquea la fecha en exclusiva mediante el protocolo Price-Lock SHA-256. El resto del importe se liquida con el DJ según las condiciones del contrato.
+              El depósito de 100 € bloquea la fecha en exclusiva mediante el protocolo reserva garantizada SHA-256. El resto del importe se liquida con el DJ según las condiciones del contrato.
             </p>
           </div>
 

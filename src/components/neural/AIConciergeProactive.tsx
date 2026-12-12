@@ -148,7 +148,7 @@ export const AIConciergeProactive: React.FC<AIConciergeProactiveProps> = ({ onSe
                   triggerSource: 'viewport',
                   tag: 'AUDIOLOGÍA GERIÁTRICA',
                   headline: 'Protección Anti-Reclutamiento Coclear',
-                  content: 'Los oídos ancianos sufren ante picos >78 dB. Nuestro sistema Bose a 12 W/pax garantiza sonido nítido sin distorsión.',
+                  content: 'Los oídos ancianos sufren ante picos >78 dB. Nuestro sistema Bose a sonido profesional calibrado garantiza sonido nítido sin distorsión.',
                   ctaText: 'Inspeccionar Sonómetro',
                   ctaAction: () => {
                     if (onSelectTab) onSelectTab('sonometria');

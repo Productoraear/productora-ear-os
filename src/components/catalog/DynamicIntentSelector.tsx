@@ -32,7 +32,7 @@ export const CANONICAL_INTENTS: readonly IntentDefinition[] = Object.freeze([
     name: "Boda de Gala",
     verticals: ["all", "artistas", "fincas"],
     badge: "Solista 350 € • Bose F1",
-    description: "Ceremonia, cóctel y banquete con solista y rider acústico 12 W/pax.",
+    description: "Ceremonia, cóctel y banquete con solista y rider acústico sonido profesional calibrado.",
     icon: Heart,
   },
   {

@@ -95,7 +95,7 @@ export function LumenBentoGrid() {
               &lt; {LIMITE_SPL_DB} dB SPL
             </div>
             <div className="text-xs text-zinc-400 font-mono mt-1">
-              {WATTS_PER_PAX} W/pax telemétrico
+              sonido profesional calibrado telemétrico
             </div>
             <p className="text-xs text-zinc-400 mt-2 font-sans">
               Control sonométrico legal para evitar sanciones municipales y garantizar gala sin fatiga auditiva.
@@ -110,7 +110,7 @@ export function LumenBentoGrid() {
           </div>
         </div>
 
-        {/* Card 3: Atomic Calendar Price-Lock */}
+        {/* Card 3: Atomic Calendar Reserva Garantizada */}
         <div className="relative group overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/70 p-6 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] flex flex-col justify-between">
           <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none group-hover:bg-emerald-500/20 transition-all duration-500" />
           

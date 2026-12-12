@@ -15,7 +15,7 @@ export interface DopamineToastProps {
 export const DopamineToast: React.FC<DopamineToastProps> = React.memo(({
   isVisible,
   title = '¡RESERVA Y DEPOSIT BLINDAJE CONFIRMADO!',
-  message = 'Fianza Price-Lock de 100 € registrada en Stripe (SHA-256).',
+  message = 'Fianza Reserva Garantizada de 100 € registrada en Stripe (SHA-256).',
   amountEur = 100,
   onClose
 }) => {

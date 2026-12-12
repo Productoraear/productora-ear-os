@@ -10,7 +10,7 @@
  *  - Selector dinámico de opcionales con recálculo determinista en céntimos enteros.
  *  - Modal "¿Tienes Dudas?" con alerta en tiempo real a Telegram de Edwin.
  *  - Galería de notas de campo y fotografías adjuntas del espacio.
- *  - Desglose financiero con Split Soberano 80/10/10 y Retorno Social VIMUME.
+ *  - Desglose financiero con pago directo transparente y Retorno Social VIMUME.
  *  - Lienzo de firma digital manuscrita y pasarela de depósito Stripe 100 €.
  */
 
@@ -367,7 +367,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
             Garantía Acústica S-Class & Operador Técnico Certificado
           </div>
           <p className="mt-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
-            Equipamiento acústico homologado: microfonía inalámbrica blindada Shure Beta 87A para oficiante y novios, columnas de alta fidelidad Bose F1 Model 812 ajustadas a 12 W/pax y técnico residente durante toda la celebración.
+            Equipamiento acústico homologado: microfonía inalámbrica blindada Shure Beta 87A para oficiante y novios, columnas de alta fidelidad Bose F1 Model 812 ajustadas a sonido profesional calibrado y técnico residente durante toda la celebración.
           </p>
         </section>
 
@@ -627,14 +627,14 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
           })}
         </div>
 
-        {/* Desglose total y Split Soberano 80/10/10 */}
+        {/* Desglose total y pago directo transparente */}
         <section data-seccion="total" className="mt-12 rounded-2xl border border-[#ecb613]/30 bg-[#08080d] p-6 sm:p-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            {/* Split Soberano 80/10/10 Badge */}
+            {/* pago directo transparente Badge */}
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ecb613] font-bold">
                 <HeartHandshake className="w-4 h-4 text-emerald-400" />
-                Split Soberano 80/10/10 & Retorno Social VIMUME
+                pago directo transparente & Retorno Social VIMUME
               </div>
               <p className="text-xs text-neutral-300 leading-relaxed">
                 El <strong>80%</strong> de tu presupuesto retribuye directamente a los músicos y técnicos ejecutores en digna retribución sin comisiones abusivas. El <strong>10%</strong> financia sesiones de neuro-musicoterapia VIMUME (Ley 49/2002 con deducción de hasta el 80% y SROI 4.85x) y el <strong>10%</strong> cubre la pasarela técnica y soporte EAR OS.
@@ -676,7 +676,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                 Formalización y Bloqueo de Fecha
               </h3>
               <p className="mt-1 text-xs text-neutral-400 max-w-lg">
-                Bloquea el rider técnico y los artistas para el <strong>{propuesta.cliente.fechaEvento}</strong> en <strong>{propuesta.cliente.fincaOEspacio}</strong> formalizando la fianza de 100 € en Stripe bajo Price-Lock SHA-256.
+                Bloquea el rider técnico y los artistas para el <strong>{propuesta.cliente.fechaEvento}</strong> en <strong>{propuesta.cliente.fincaOEspacio}</strong> formalizando la fianza de 100 € en Stripe bajo reserva garantizada.
               </p>
             </div>
 

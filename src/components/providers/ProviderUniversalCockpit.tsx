@@ -13,7 +13,7 @@
  *      Martínez (Salón Derio 200 pax / Finca Completa Derio 350 pax).
  *   4. Matriz de Capacidades de Plataforma bajo Default-Deny (Google Business,
  *      Bodas.net, Instagram, WhatsApp, Webhooks).
- *   5. Agenda Soberana, feed iCal bidireccional y depósito Price-Lock (100 €).
+ *   5. Agenda Soberana, feed iCal bidireccional y depósito Reserva Garantizada (100 €).
  *   6. Política de Automatización y Handoff Humano HITL (5% a 90%).
  *   7. Doctrina de Contact-Gate y CTA a Centralita (+34 693 693 048).
  *
@@ -249,7 +249,7 @@ const PROVIDER_CAPABILITIES: readonly PlatformCapabilityItem[] = Object.freeze([
     actions: ['disparar_presupuesto', 'notificar_deposito', 'sincronizar_ical'],
     fallbackPath: null,
     reason:
-      'Endpoints seguros con firma HMAC SHA-256 para eventos de reserva, depósitos Price-Lock y entrega multimedia.',
+      'Endpoints seguros con firma HMAC SHA-256 para eventos de reserva, depósitos Reserva Garantizada y entrega multimedia.',
   },
 ]);
 
@@ -653,7 +653,7 @@ export function ProviderUniversalCockpit({
       repertorioEquipamiento: [
         `${fieldSet.length} campos taxonómicos verificados`,
         'Agenda iCal RFC 5545 anti-overbooking',
-        `Depósito Price-Lock ${DEPOSITO_STRIPE_EUR.toFixed(2)} €`,
+        `Depósito Reserva Garantizada ${DEPOSITO_STRIPE_EUR.toFixed(2)} €`,
         'Canal oficial Centralita EAR OS',
       ],
       contactoTelefono: CENTRALITA_EAR_OS,
@@ -1183,7 +1183,7 @@ export function ProviderUniversalCockpit({
             />
             <div className="flex justify-between text-[10px] font-mono text-zinc-500">
               <span>5% · HITL Total (Litigios, B2G &gt;5k€)</span>
-              <span>25% · Depósitos Stripe Price-Lock</span>
+              <span>25% · Depósitos Stripe (reserva segura)</span>
               <span>60% · Cotizaciones Express</span>
               <span>90% · FAQ & Disponibilidad</span>
             </div>
@@ -1317,7 +1317,7 @@ export function ProviderUniversalCockpit({
                   Cobro del 100% garantizado antes de iniciar el servicio. Sin comisiones abusivas en planes Pro/Fundadores (neto íntegro para el titular).
                 </p>
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs font-mono">
-                  <span className="text-zinc-500">Depósito Price-Lock:</span>
+                  <span className="text-zinc-500">Depósito Reserva Garantizada:</span>
                   <span className="text-[#ecb613] font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} €</span>
                 </div>
               </div>
@@ -1660,21 +1660,21 @@ export function ProviderUniversalCockpit({
                 </p>
               </div>
 
-              {/* Depósito Price-Lock y Split Soberano */}
+              {/* Depósito Reserva Garantizada y pago directo transparente */}
               <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-[#57d99a]/10 border border-[#57d99a]/30 text-[#57d99a]">
                     <DollarSign size={18} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-white font-syne uppercase">Price-Lock & Liquidación</h3>
+                    <h3 className="text-base font-bold text-white font-syne uppercase">Reserva Garantizada & Liquidación</h3>
                     <p className="text-xs text-zinc-400">Gobernanza Financiera SSOT</p>
                   </div>
                 </div>
 
                 <div className="space-y-3 pt-2 text-xs font-mono">
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/5">
-                    <span className="text-zinc-400">Fianza Price-Lock Estándar:</span>
+                    <span className="text-zinc-400">Fianza Reserva Garantizada Estándar:</span>
                     <span className="text-[#ecb613] font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} €</span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/5">
@@ -1706,7 +1706,7 @@ export function ProviderUniversalCockpit({
                 </div>
                 <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-1">
                   <span className="text-xs font-mono font-bold text-amber-400">25% (Revisión)</span>
-                  <p className="text-[11px] text-zinc-400">Fianza Stripe Price-Lock y logística &gt; 300 km.</p>
+                  <p className="text-[11px] text-zinc-400">Fianza Stripe (reserva segura) y logística &gt; 300 km.</p>
                 </div>
                 <div className="p-3 rounded-xl border border-blue-500/30 bg-blue-500/5 space-y-1">
                   <span className="text-xs font-mono font-bold text-blue-400">60% (Semi-Autónomo)</span>

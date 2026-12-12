@@ -175,12 +175,12 @@ export const ECOSYSTEM_ITEMS = [
     reviews: 52,
     image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80',
     description: 'Voz lírica de gran gala, traje charro con botonadura de plata y sonido Hi-Fi Bose F1 homologado.',
-    specs: ['Presión 12 W/pax', 'Seguro RC 1.000.000 €', 'Garantía Cero Fallos']
+    specs: ['Presión sonido profesional calibrado', 'Seguro RC 1.000.000 €', 'Garantía Cero Fallos']
   },
   {
     id: 'music-cuarteto',
     category: 'music',
-    title: 'Cuarteto Imperial de Conservatorio',
+    title: 'Cuarteto Imperial',
     subtitle: '4 Solistas: Voces, Violines y Guitarrón',
     price: 950,
     unit: 'Actuación Completa',
@@ -539,7 +539,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
                   className="w-full accent-[#ecb613] h-2 bg-[#1a1a24] rounded-lg cursor-pointer border border-white/10"
                 />
                 <span className="text-[10px] font-mono text-zinc-400 block">
-                  Potencia Acústica Calibrada: {acousticWatts}W RMS (12 W/pax)
+                  Potencia Acústica Calibrada: {acousticWatts}W RMS (sonido profesional calibrado)
                 </span>
               </div>
             )}
@@ -577,7 +577,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
               <span className="text-xl font-black text-white font-mono">{totalQuote - 100} €</span>
             </div>
             <div>
-              <span className="text-[9px] font-mono text-zinc-400 uppercase block">Price-Lock SHA-256</span>
+              <span className="text-[9px] font-mono text-zinc-400 uppercase block">reserva garantizada</span>
               <span className="text-xs font-bold text-blue-400 font-mono">Bloqueo 72h</span>
             </div>
           </div>

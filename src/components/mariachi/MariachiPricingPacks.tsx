@@ -52,7 +52,7 @@ const PACK_FEATURES: Record<MariachiFormatId, string[]> = {
     'Show interactivo de entrada sorpresa y vals ranchero',
   ],
   monumental: [
-    '8 músicos virtuosos de conservatorio',
+    '8 músicos profesionales de gran gala',
     '3 violines, 2 trompetas, vihuela, guitarrón y guitarra',
     'Sonorización perimetral Bose F1 / L-Acoustics',
     'Facturable a ayuntamientos como contrato menor (FACe)',
@@ -100,7 +100,7 @@ export default function MariachiPricingPacks() {
           orderId,
           amount: quote.depositRequired,
           currency: 'EUR',
-          concept: `Price-Lock Pack ${pack.name} — EAR OS`,
+          concept: `Reserva Garantizada Pack ${pack.name} — EAR OS`,
           metadata: {
             type: 'RESERVA_MARIACHI_PACK',
             formatId: pack.id,

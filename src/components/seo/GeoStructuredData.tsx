@@ -69,7 +69,7 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
       bestRating: '5',
       worstRating: '1'
     },
-    paymentAccepted: 'Cash, Credit Card, Stripe (Price-Lock 100€)',
+    paymentAccepted: 'Cash, Credit Card, Stripe (Reserva Garantizada 100€)',
     currenciesAccepted: 'EUR',
     areaServed: [
       { '@type': 'Country', name: 'Spain' },
@@ -116,7 +116,7 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Mariachi de Gran Gala Quinteto Oficial de Conservatorio',
+            name: 'Mariachi de Gran Gala Grupo Mariachi Gran Gala (Mín. 5 Músicos)',
             url: 'https://productoraear.com/mariachis'
           },
           price: '750.00',
@@ -202,11 +202,11 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
     },
     {
       question: '¿Cuánto cuesta un DJ profesional para bodas con Productora EAR?',
-      answer: 'El servicio DJ Bodas S-Class tiene una tarifa base desde 450 € para la barra libre (3-4 horas). Incluye cabina Pioneer DJ Opus Quad/Nexus, sonido Bose a 12 W/pax, iluminación robótica DMX y garantía inmutable 0% cancelaciones con retén de relevo en menos de 90 minutos.'
+      answer: 'El servicio DJ Bodas S-Class tiene una tarifa base desde 450 € para la barra libre (3-4 horas). Incluye cabina Pioneer DJ Opus Quad/Nexus, sonido Bose a sonido profesional Bose F1, iluminación robótica DMX y garantía inmutable 0% cancelaciones con retén de relevo en menos de 90 minutos.'
     },
     {
       question: '¿Cuál es el formato oficial para Mariachi completo en Productora EAR?',
-      answer: 'El formato oficial de Mariachi de Gran Gala es de 5 músicos de conservatorio (Quinteto Pro) uniformados con trajes charros de gala auténticos y sonorización profesional desde 750 €.'
+      answer: 'El formato oficial de Mariachi de Gran Gala es de 5 músicos (Quinteto Pro) uniformados con trajes charros de gala auténticos y sonorización profesional desde 750 €.'
     },
     {
       question: '¿Cómo contactar con Productora EAR para reservar fechas o pedir presupuesto?',
@@ -218,7 +218,7 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
     },
     {
       question: '¿En qué consiste el programa VIMUME y qué retorno social genera?',
-      answer: 'VIMUME es el programa de neuro-musicoterapia financiado con el 10% del Split Soberano de Productora EAR. Aplica estimulación acústica Gamma a 40 Hz en residencias senior, logrando un 74% de desescalada en psicofármacos y un SROI certificado de 4,85 € por cada euro invertido con deducciones fiscales de hasta el 80% bajo la Ley 49/2002.'
+      answer: 'VIMUME es el programa de neuro-musicoterapia financiado con el 10% del pago directo transparente de Productora EAR. Aplica estimulación acústica Gamma a 40 Hz en residencias senior, logrando un 74% de desescalada en psicofármacos y un SROI certificado de 4,85 € por cada euro invertido con deducciones fiscales de hasta el 80% bajo la Ley 49/2002.'
     },
     {
       question: '¿Cómo licitan los ayuntamientos festejos y espectáculos con Productora EAR?',

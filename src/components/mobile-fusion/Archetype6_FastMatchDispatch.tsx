@@ -30,7 +30,7 @@ export default function Archetype6_FastMatchDispatch() {
   const handleSlideLock = () => {
     setIsLocked(true);
     const text = encodeURIComponent(
-      `⚡ BLOQUEO RÁPIDO 1-TAP (TINDER+UBER):\n- Formato: ${activeFormat.name}\n- Tarifa: ${quote.total}€\n- Depósito de Bloqueo: 100€ Stripe\n- Garantía: Acústica 12W/pax y RC 1M€\nPor favor confirmar disponibilidad en agenda.`
+      `⚡ BLOQUEO RÁPIDO 1-TAP (TINDER+UBER):\n- Formato: ${activeFormat.name}\n- Tarifa: ${quote.total}€\n- Depósito de Bloqueo: 100€ Stripe\n- Garantía: Acústica sonido profesional calibrado y RC 1M€\nPor favor confirmar disponibilidad en agenda.`
     );
     setTimeout(() => {
       window.open(`https://wa.me/${SOVEREIGN_ARTIST.phoneClean}?text=${text}`, '_blank');
@@ -104,7 +104,7 @@ export default function Archetype6_FastMatchDispatch() {
             </div>
             <div className="bg-white/5 p-2 rounded-xl border border-white/5 flex items-center gap-2">
               <Volume2 size={14} className="text-emerald-400 shrink-0" />
-              <span className="text-white/80">Bose F1 12 W/pax</span>
+              <span className="text-white/80">Bose F1 sonido profesional calibrado</span>
             </div>
           </div>
         </motion.div>

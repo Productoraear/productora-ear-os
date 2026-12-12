@@ -47,7 +47,7 @@ export function LumenAtmosphericHero() {
 
       {/* 4. Dual Sovereign CTA Matrix (Entrance 450ms delay) */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md sm:max-w-none animate-fade-in [animation-delay:450ms]">
-        {/* VIP Lock Path (Stripe Price-Lock) */}
+        {/* VIP Lock Path (Stripe (reserva segura)) */}
         <Link
           href="/booking?tier=vip"
           className="group relative inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-sm tracking-wide transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] active:scale-[0.98]"
@@ -73,10 +73,10 @@ export function LumenAtmosphericHero() {
       <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-500 font-mono animate-fade-in [animation-delay:600ms]">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-amber-500/70" />
-          <span>Price-Lock SHA-256 Garantizado</span>
+          <span>reserva garantizada Garantizado</span>
         </div>
         <span className="hidden sm:inline text-zinc-700">·</span>
-        <div>Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME</div>
+        <div>pago directo transparente: 80% Artista / 10% EAR OS / 10% VIMUME</div>
         <span className="hidden sm:inline text-zinc-700">·</span>
         <div>Sello SROI 4.85x B2G</div>
       </div>

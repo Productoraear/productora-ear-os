@@ -77,8 +77,8 @@ const PAX_RANGES = [
 ];
 
 const ACOUSTIC_RIDERS = [
-  { id: 'interior', label: 'Interior / Salón Acústico', dba: '80 - 85 dBA', rider: 'Bose F1 Model 812 (12 W/pax)' },
-  { id: 'exterior', label: 'Exterior / Finca Jardines', dba: '85 - 90 dBA', rider: 'Bose F1 Dual + Subs (18 W/pax)' },
+  { id: 'interior', label: 'Interior / Salón Acústico', dba: '80 - 85 dBA', rider: 'Bose F1 Model 812 (sonido profesional calibrado)' },
+  { id: 'exterior', label: 'Exterior / Finca Jardines', dba: '85 - 90 dBA', rider: 'Bose F1 Dual + Subs (sonido profesional calibrado)' },
   { id: 'plaza', label: 'Plaza Pública / Escenario Abierto', dba: '90 - 102 dBA', rider: 'Sistema Line Array + Limitador Telemático' }
 ];
 
@@ -135,7 +135,7 @@ export default function ArtistBookingSpecSheet({
   const iva = totalNeto * VAT_RATE;
   const totalPresupuesto = totalNeto + iva;
 
-  // Split Soberano 80/10/10
+  // pago directo transparente
   const splitArtista = tarifaArtistica * SPLIT_SOBERANO.artista;
   const splitEarOs = tarifaArtistica * SPLIT_SOBERANO.earOs;
   const splitVimume = tarifaArtistica * SPLIT_SOBERANO.vimume;
@@ -201,8 +201,8 @@ export default function ArtistBookingSpecSheet({
       temaPersonalizado ? `🎵 *Tema Especial Solicitado:* ${temaPersonalizado}` : null,
       ``,
       `💶 *Presupuesto Estimado:* ${totalPresupuesto.toFixed(2)} € (IVA incl.)`,
-      `🔒 *Bloqueo de Tramo:* ${depositoFormattedEs} € en Stripe (Price-Lock SHA-256)`,
-      `🤝 *Split Soberano Aplicado:* ${splitArtistaPct}% Artista / ${splitEarOsPct}% EAR OS / ${splitVimumePct}% VIMUME`,
+      `🔒 *Bloqueo de Tramo:* ${depositoFormattedEs} € en Stripe (reserva garantizada)`,
+      `🤝 *pago directo transparente Aplicado:* ${splitArtistaPct}% Artista / ${splitEarOsPct}% EAR OS / ${splitVimumePct}% VIMUME`,
       ``,
       `Por favor confirmadme disponibilidad final para formalizar el cierre.`
     ].filter(Boolean);
@@ -240,7 +240,7 @@ export default function ArtistBookingSpecSheet({
             Contratar a <span className="text-[#ecb613]">{artistName}</span>
           </h3>
           <p className="text-xs text-slate-400 mt-1 font-mono">
-            {artistProvince} · {priceLabel} · Split Soberano {splitLabel}
+            {artistProvince} · {priceLabel} · pago directo transparente {splitLabel}
           </p>
         </div>
 
@@ -473,13 +473,13 @@ export default function ArtistBookingSpecSheet({
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          SECCIÓN 5: DESGLOSE ECONÓMICO TRANSPARENTE & SPLIT SOBERANO 80/10/10
+          SECCIÓN 5: DESGLOSE ECONÓMICO TRANSPARENTE & pago directo transparente
          ═══════════════════════════════════════════════════════════════════ */}
       <div className="p-5 rounded-2xl bg-black/60 border border-[#ecb613]/40 space-y-3 font-mono text-xs">
         <div className="flex justify-between items-center border-b border-white/10 pb-2">
           <span className="font-bold text-white uppercase flex items-center gap-1.5">
             <DollarSign className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
-            <span>Desglose Económico Transparente (Split Soberano {splitLabel})</span>
+            <span>Desglose Económico Transparente (pago directo transparente {splitLabel})</span>
           </span>
           <span className="text-[#ecb613] font-bold text-sm">
             Total Estimado: {totalPresupuesto.toFixed(2)} €

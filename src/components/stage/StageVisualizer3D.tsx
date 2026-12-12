@@ -107,7 +107,7 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
           </span>
           <span className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-purple-950/80 text-purple-300 border border-purple-500/40">
             <Radio className="w-3 h-3 inline mr-1" />
-            {totalWatts} W ({12} W/pax)
+            {totalWatts} W (sonido calibrado)
           </span>
         </div>
       </div>

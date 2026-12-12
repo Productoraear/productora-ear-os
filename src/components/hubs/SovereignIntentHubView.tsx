@@ -536,7 +536,7 @@ export function SovereignIntentHubView({
                   </div>
                 </div>
 
-                {/* Split Soberano 80/10/10 */}
+                {/* pago directo transparente */}
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 text-xs font-mono">
                   <div className="text-white/60 uppercase tracking-wider">Reparto Transparente 80 / 10 / 10</div>
                   <div className="flex justify-between text-white">
@@ -657,7 +657,7 @@ export function SovereignIntentHubView({
               <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
                 <div className="text-[#ecb613] font-bold">BODAS & FINCAS</div>
                 <div className="text-2xl font-bold text-white">80 – 90 dBA</div>
-                <p className="text-white/60 font-sans">Dimensionamiento previo de 12 W/pax adaptado a las condiciones acústicas declaradas por cada espacio.</p>
+                <p className="text-white/60 font-sans">Dimensionamiento previo de sonido profesional calibrado adaptado a las condiciones acústicas declaradas por cada espacio.</p>
               </div>
               <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
                 <div className="text-[#ecb613] font-bold">RESIDENCIAS VIMUME 40 HZ</div>

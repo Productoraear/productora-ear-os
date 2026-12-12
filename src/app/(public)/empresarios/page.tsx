@@ -30,7 +30,7 @@ export default function EmpresariosPage() {
       subtitle: 'Canto & Guitarra Acústica de Gala',
       price: `${TARIFA_BASE_SOLISTA_EUR}€ + IVA`,
       desc: 'Acústica de gala, microfonía Shure Beta 87A y sonido Bose F1 homologado.',
-      includes: [`Depósito ${DEPOSITO_STRIPE_EUR}€ Stripe Price-Lock`, `Split Soberano ${SPLIT_SOBERANO.artista * 100}/${SPLIT_SOBERANO.earOs * 100}/${SPLIT_SOBERANO.vimume * 100}`, 'Póliza RC y facturación formal']
+      includes: [`Depósito ${DEPOSITO_STRIPE_EUR}€ Stripe (reserva segura)`, `pago directo transparente ${SPLIT_SOBERANO.artista * 100}/${SPLIT_SOBERANO.earOs * 100}/${SPLIT_SOBERANO.vimume * 100}`, 'Póliza RC y facturación formal']
     },
     {
       id: 'gala-corporativa',

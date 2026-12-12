@@ -262,7 +262,7 @@ export function ContractSigningClient({
                                 <span className="text-gray-400">Rider Acústico Calibrado:</span>
                                 <span className="text-emerald-400 font-mono flex items-center gap-1">
                                     <Volume2 className="w-3.5 h-3.5" />
-                                    12 W/pax · &lt;75 dB SPL
+                                    sonido profesional calibrado · &lt;75 dB SPL
                                 </span>
                             </div>
                         </div>
@@ -305,7 +305,7 @@ export function ContractSigningClient({
                     <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-[11px] text-gray-400 space-y-1">
                         <div className="text-white font-medium flex items-center gap-1.5">
                             <Shield className="w-3.5 h-3.5 text-[#ecb613]" />
-                            Split Soberano Aplicado (80/10/10):
+                            pago directo transparente Aplicado (80/10/10):
                         </div>
                         <p>
                             • {artistSplit.toFixed(2)} € (80%) retribución directa e inmediata para el artista ejecutante.
@@ -360,7 +360,7 @@ export function ContractSigningClient({
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <h2 className="text-xs font-semibold text-[#ecb613] uppercase tracking-wider flex items-center gap-2">
                                 <Lock className="w-4 h-4" />
-                                Depósito Vinculante Price-Lock ({depositDeducted.toFixed(2)} €)
+                                Depósito Vinculante reserva garantizada ({depositDeducted.toFixed(2)} €)
                             </h2>
                             <span className="text-[11px] font-mono text-gray-400">
                                 Fecha: {eventDate}

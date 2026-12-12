@@ -230,8 +230,7 @@ export default function ArtistasCinematicPage(): React.JSX.Element {
             Roster Oficial ArtistasEuropa.com
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-white/60">
-            Artistas Diamante Rojo con muestra de audio en 1-clic, Split Soberano
-            80/10/10 y contratación directa con fianza deducible de{" "}
+            Artistas Diamante Rojo con muestra de audio en 1-clic, pago directo transparente y contratación directa con fianza deducible de{" "}
             {DEPOSITO_STRIPE_EUR} € (100% descontable del total).
           </p>
         </div>

@@ -41,7 +41,7 @@ const OFFER_SCHEMA = {
     name: 'Pacto de los 100 Fundadores · Red Homologada de Fincas EAR OS',
     description:
         'Escaparate B2B exclusivo para propietarios de fincas y bodas de alta fidelidad acústica en España. ' +
-        `Price-Match de cuota vitalicia, 0% fuga publicitaria, menú simulator 2026 y depósito Price-Lock de ${DEPOSITO_STRIPE_EUR} €.`,
+        `Price-Match de cuota vitalicia, 0% fuga publicitaria, menú simulator 2026 y depósito reserva garantizada de ${DEPOSITO_STRIPE_EUR} €.`,
     offers: {
         '@type': 'Offer',
         price: DEPOSITO_STRIPE_EUR.toFixed(2),

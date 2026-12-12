@@ -26,7 +26,7 @@ export default function Archetype10_SovereignFusionMaster() {
 
   const handleMasterCheckout = () => {
     const text = encodeURIComponent(
-      `👑 EAR OS SOVEREIGN MASTER FUSION (ALL-IN-ONE):\n- Artista: ${SOVEREIGN_ARTIST.name} (${SOVEREIGN_ARTIST.badge})\n- Formato: ${selectedFormat.name} (${selectedFormat.basePrice}€)\n- Invitados: ${pax} pax (${pax * 12}W Bose F1)\n- Distancia: ${distanceKm} km\n- Total Evento: ${quote.total}€\n- Depósito Price-Lock Stripe: 100€\nSolicito bloqueo oficial de fecha en agenda.`
+      `👑 EAR OS SOVEREIGN MASTER FUSION (ALL-IN-ONE):\n- Artista: ${SOVEREIGN_ARTIST.name} (${SOVEREIGN_ARTIST.badge})\n- Formato: ${selectedFormat.name} (${selectedFormat.basePrice}€)\n- Invitados: ${pax} pax (${pax * 12}W Bose F1)\n- Distancia: ${distanceKm} km\n- Total Evento: ${quote.total}€\n- Depósito Reserva Garantizada Stripe: 100€\nSolicito bloqueo oficial de fecha en agenda.`
     );
     window.open(`https://wa.me/${SOVEREIGN_ARTIST.phoneClean}?text=${text}`, '_blank');
   };
@@ -151,7 +151,7 @@ export default function Archetype10_SovereignFusionMaster() {
                   <span className="text-emerald-400 font-bold">{Math.round(20 + distanceKm * 0.7)} min</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-white/50">Presión Acústica (12W/pax)</span>
+                  <span className="text-white/50">Presión Acústica (sonido profesional calibrado)</span>
                   <span className="text-white font-bold">{pax * 12} W Bose F1</span>
                 </div>
               </div>

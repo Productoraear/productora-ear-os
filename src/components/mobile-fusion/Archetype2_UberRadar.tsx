@@ -300,7 +300,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
 
           <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/10 text-[9px] font-mono text-right z-10">
             <span className="text-white/40 block">POTENCIA</span>
-            <span className="font-black text-emerald-400">{wattsNeeded}W @ 12W/pax</span>
+            <span className="font-black text-emerald-400">{wattsNeeded}W @ sonido profesional calibrado</span>
           </div>
 
           <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-[#ecb613]/40 text-[9px] font-mono text-right z-10">
@@ -410,7 +410,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
             <Volume2 size={16} className="text-[#ecb613]" />
             <div>
               <span className="font-bold text-white block text-[11px]">Sonorización Bose F1 Incluida</span>
-              <span className="text-[9px] text-white/50 font-mono">12 W/pax Homologados con Técnico in situ</span>
+              <span className="text-[9px] text-white/50 font-mono">sonido profesional calibrado Homologados con Técnico in situ</span>
             </div>
           </div>
           <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[9px] font-mono font-bold">
@@ -456,7 +456,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
         </div>
 
         <p className="text-[9px] text-center text-white/40 font-mono">
-          Bloqueo de agenda en tiempo real vía WhatsApp y Stripe Price-Lock.
+          Bloqueo de agenda en tiempo real vía WhatsApp y Stripe (reserva segura).
         </p>
       </div>
 

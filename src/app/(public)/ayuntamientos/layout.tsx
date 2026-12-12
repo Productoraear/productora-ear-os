@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
     title: 'Contratación de Fiestas Patronales para Ayuntamientos (Art. 118 LCSP) | Productora EAR',
     description:
-        'Pliegos técnicos homologados, presupuesto menor preventivo < 14.250 € (Art. 118 LCSP), sonorización calibrada 12 W/pax, RC de 1.000.000 € y facturación electrónica FacturaE (DIR3) para ayuntamientos, diputaciones y fundaciones.',
+        'Pliegos técnicos homologados, presupuesto menor preventivo < 14.250 € (Art. 118 LCSP), sonorización calibrada sonido profesional calibrado, RC de 1.000.000 € y facturación electrónica FacturaE (DIR3) para ayuntamientos, diputaciones y fundaciones.',
     keywords: [
         'contratación menor ayuntamientos',
         'fiestas patronales Art. 118 LCSP',

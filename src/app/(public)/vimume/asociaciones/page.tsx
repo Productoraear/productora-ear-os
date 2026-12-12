@@ -25,7 +25,7 @@ export default function VimumeAsociacionesPage() {
   const [cargoRepresentante, setCargoRepresentante] = useState<string>('Presidente/a');
   const [convenioDownloaded, setConvenioDownloaded] = useState<boolean>(false);
 
-  // Cálculo dinámico de fondo Split Soberano disponible
+  // Cálculo dinámico de fondo pago directo transparente disponible
   const fondoDisponible = useMemo(() => {
     // Estimación basada en volumen de eventos comerciales asignados al fondo del 10%
     const baseFund = 4800;
@@ -46,7 +46,7 @@ export default function VimumeAsociacionesPage() {
   const handleSendRequest = (e: React.FormEvent) => {
     e.preventDefault();
     setRequestSent(true);
-    const msg = `Hola Productora EAR / VIMUME, represento a la AFA/Entidad: "${afaName || 'Asociación'}" en ${selectedProvincia}. Solicitamos un Taller Apadrinado (${interventionType}) para ${userCount} usuarios con cobertura del Fondo Split Soberano. Contacto: ${afaContact}.`;
+    const msg = `Hola Productora EAR / VIMUME, represento a la AFA/Entidad: "${afaName || 'Asociación'}" en ${selectedProvincia}. Solicitamos un Taller Apadrinado (${interventionType}) para ${userCount} usuarios con cobertura del Fondo pago directo transparente. Contacto: ${afaContact}.`;
     window.open(`${CENTRALITA.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
@@ -64,7 +64,7 @@ D. Edwin Agudelo, en representación de PRODUCTORA EAR OS V2 y FUNDACIÓN VIMUME
 EXPONEN:
 I. Que la entidad solicitante trabaja en la atención y cuidado de personas con deterioro cognitivo, Alzheimer y demencias.
 II. Que VIMUME desarrolla intervenciones neuroacústicas no farmacológicas homologadas con estimulación Gamma 40Hz y Mapeo de la Banda Sonora Vital™ (<75 dB).
-III. Que dichas intervenciones son sufragadas íntegramente mediante el Fondo del Split Soberano (10% de la facturación comercial de Productora EAR) y mecenazgo privado.
+III. Que dichas intervenciones son sufragadas íntegramente mediante el Fondo del pago directo transparente (10% de la facturación comercial de Productora EAR) y mecenazgo privado.
 
 ACUERDAN:
 PRIMERO. Ejecución de talleres de reminiscencia musical y estimulación cognitiva para los usuarios de la entidad.
@@ -119,7 +119,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-white font-syne">Solicitante de Talleres Apadrinados</h2>
-                  <p className="text-white/50 text-xs">Gestión en tiempo real con cargo al Fondo Split Soberano</p>
+                  <p className="text-white/50 text-xs">Gestión en tiempo real con cargo al Fondo pago directo transparente</p>
                 </div>
               </div>
               <span className="px-3 py-1 bg-green-500/20 text-green-400 border border-green-500/30 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold">

@@ -263,7 +263,7 @@ export default function FincaExecutiveCockpitPage() {
             Proyección basada en {SCLASS_12_FINCAS_HOMOLOGADAS.length} fincas
             homologadas, 28 bodas anuales por espacio y tarifa base del solista
             de {TARIFA_BASE_SOLISTA_EUR} € con logística a {LOGISTICA_EUR_PER_KM.toFixed(2)} €/km a partir del km
-            {LOGISTICA_KM_EXENTOS}. Split Soberano {SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}.
+            {LOGISTICA_KM_EXENTOS}. pago directo transparente {SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}.
           </p>
         </div>
       </section>

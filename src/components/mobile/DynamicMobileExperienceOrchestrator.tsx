@@ -47,7 +47,7 @@ export function DynamicMobileExperienceOrchestrator() {
       {/* Concierge IA Territorial — responde al evento `open-ai-concierge` del HUD */}
       <AIConciergeDock />
 
-      {/* Navegación móvil + Oráculo Astra Copilot (roles, acústica 12 W/pax, IA y retención) */}
+      {/* Navegación móvil + Oráculo Astra Copilot (roles, acústica sonido profesional calibrado, IA y retención) */}
       <SovereignMobileHUD />
 
       {/* Refuerzo WhatsApp en estrategia clásica (solo desktop: en móvil el dock

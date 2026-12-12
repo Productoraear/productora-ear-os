@@ -175,7 +175,7 @@ export default function Archetype5_CyberGlassDock() {
               {/* Rider specs */}
               <div className="p-3 bg-white/5 rounded-2xl border border-white/10 space-y-1.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-white/50 font-mono">Potencia homol. (12W/pax)</span>
+                  <span className="text-white/50 font-mono">Potencia homol. (sonido profesional calibrado)</span>
                   <span className="font-mono font-bold text-emerald-400">{pax * 12} Watts</span>
                 </div>
                 <div className="flex justify-between">

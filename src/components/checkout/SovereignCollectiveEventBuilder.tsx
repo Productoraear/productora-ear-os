@@ -121,7 +121,7 @@ const DEFAULT_COLLECTIVE_SERVICES: EventServicePill[] = [
     category: 'sonido_audiovisual',
     title: 'Arsenal Técnico · Sonorización Bose F1',
     providerName: 'EAR Audiovisual Hub',
-    description: 'Hardware line array 12 W/pax, microfonía Shure inalámbrica y limitador telemático Ley 37/2003.',
+    description: 'Hardware line array sonido profesional calibrado, microfonía Shure inalámbrica y limitador telemático Ley 37/2003.',
     icon: Speaker,
     priceEur: ARSENAL_SONIDO_EUR,
     horquilla: '350 € - 750 €',

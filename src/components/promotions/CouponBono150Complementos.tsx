@@ -92,7 +92,7 @@ export const CouponBono150Complementos: React.FC<CouponProps> = React.memo(({
             </div>
             <div>
               <h4 className="text-xs font-black text-white uppercase">Sonido HiFi Bose</h4>
-              <p className="text-[10px] text-white/50">Calibración 12 W/pax incluida</p>
+              <p className="text-[10px] text-white/50">Calibración sonido profesional calibrado incluida</p>
             </div>
           </div>
         </div>

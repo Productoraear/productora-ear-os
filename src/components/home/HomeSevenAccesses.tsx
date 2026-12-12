@@ -83,7 +83,7 @@ const HOME_ACCESSES: readonly HomeAccess[] = Object.freeze([
     id: 'musica',
     position: 1,
     kicker: 'Música & Espectáculos',
-    description: `Voz lírica de gala y agrupaciones de conservatorio. Tarifa base solista ${eur(
+    description: `Voz lírica de gala y agrupaciones. Tarifa base solista ${eur(
       TARIFA_BASE_SOLISTA_EUR,
     )}, agenda blindada y repertorio acordado de antemano.`,
     icon: Music,
@@ -109,7 +109,7 @@ const HOME_ACCESSES: readonly HomeAccess[] = Object.freeze([
     id: 'sonido',
     position: 4,
     kicker: 'Ingeniería Acústica & Luz',
-    description: `Rider acústico de ${WATTS_PER_PAX} W/pax bajo ${LIMITE_SPL_DB} dB SPL (Ley 37/2003), line array autónomo e iluminación escénica.`,
+    description: `Rider acústico de sonido profesional calibrado bajo ${LIMITE_SPL_DB} dB SPL (Ley 37/2003), line array autónomo e iluminación escénica.`,
     icon: Sliders,
   },
   {

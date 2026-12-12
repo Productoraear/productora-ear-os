@@ -110,13 +110,13 @@ export function OraculoPublicDrawer() {
     if (isMalicious) {
       botResponse = '🛡️ [GUARDRAIL EAR OS]: Esta consulta contiene instrucciones protegidas por la gobernanza de propiedad intelectual y SSOT de Productora EAR. Para cotizaciones formales y dossiers técnicos, utiliza nuestro Configurador S-Class o contacta con la Dirección Artística.';
     } else if (/tarifa|precio|costo|solista|cuanto cuesta/i.test(query)) {
-      botResponse = '👑 La Tarifa Base Solista de Edwin Agudelo es de 350,00 € (con pistas de alta fidelidad y microfonía Shure Beta 87A). El Split Soberano es 80% Artista / 10% Infraestructura EAR / 10% Fondo VIMUME. Los desplazamientos desde Méntrida se tarifican a 0,50 €/km a partir del km 50.';
+      botResponse = '👑 La Tarifa Base Solista de Edwin Agudelo es de 350,00 € (con pistas de alta fidelidad y microfonía Shure Beta 87A). El pago directo transparente es 80% Artista / 10% Infraestructura EAR / 10% Fondo VIMUME. Los desplazamientos desde Méntrida se tarifican a 0,50 €/km a partir del km 50.';
     } else if (/potencia|sonido|altavoz|bose|w\/pax|decibelios/i.test(query)) {
-      botResponse = '🔊 Todos los eventos cuentan con una cobertura homologada de 12 W/pax mediante sistemas Bose F1 Model 812 o Bose S1 Pro. En residencias de mayores y centros de día, el protocolo VIMUME acota estrictamente la presión sonora a < 75 dB SPL.';
+      botResponse = '🔊 Todos los eventos cuentan con una cobertura homologada de sonido profesional calibrado mediante sistemas Bose F1 Model 812 o Bose S1 Pro. En residencias de mayores y centros de día, el protocolo VIMUME acota estrictamente la presión sonora a < 75 dB SPL.';
     } else if (/vimume|alzheimer|residencia|terapia|40hz/i.test(query)) {
       botResponse = '🧠 VIMUME es nuestro ecosistema de musicoterapia geriátrica basada en neurociencia (modulación 40Hz, escalas MMSE/GDS y SROI 4.85x). Los contratos menores para ayuntamientos y residencias se ajustan al Art. 118 LCSP (< 15.000 €).';
     } else if (/deposito|depósito|reserva|stripe|pagar|bloquear/i.test(query)) {
-      botResponse = '🔒 La fecha se bloquea con un Depósito Transaccional de 100,00 € mediante Stripe, con firma criptográfica Price-Lock SHA-256 (validez 24h-72h). El depósito es 100% reembolsable hasta 15 días antes.';
+      botResponse = '🔒 La fecha se bloquea con un Depósito Transaccional de 100,00 € mediante Stripe, con firma criptográfica reserva garantizada (validez 24h-72h). El depósito es 100% reembolsable hasta 15 días antes.';
     } else {
       botResponse = `Gracias por tu consulta. Edwin Agudelo ofrece formatos desde Solista (350 €) hasta Gran Ensamble Imperial (1.400 €). Puedes calcular tu presupuesto exacto en tiempo real en nuestro cotizador o pulsar el botón de WhatsApp para hablar directamente (+34 693 693 048).`;
     }

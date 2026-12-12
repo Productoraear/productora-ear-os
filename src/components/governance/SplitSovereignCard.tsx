@@ -32,7 +32,7 @@ export default function SplitSovereignCard({
       amount: baseFee * SOVEREIGN_SPLIT_RATIOS.earOs,
       icon: Cpu,
       accent: '#ecb613',
-      desc: 'Pasarela Stripe Price-Lock, telemetría y soporte.',
+      desc: 'Pasarela Stripe (reserva segura), telemetría y soporte.',
     },
     {
       label: 'VIMUME · Impacto Social',

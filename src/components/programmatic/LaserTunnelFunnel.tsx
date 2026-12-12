@@ -55,7 +55,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
             'Chófer uniformado con protocolo de apertura',
             'Agua mineral, toallitas y Wi-Fi 5G',
             'Margen de espera de 20 minutos incluido',
-            'Garantía Price-Lock 72 horas'
+            'Garantía Reserva Garantizada'
           ]
         },
         {
@@ -108,7 +108,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
             'Tótem de diseño vertical ultraplano 4K',
             'Reproductor multimedia USB/HDMI integrado',
             'Transporte y montaje en Madrid incluido',
-            'Garantía Price-Lock 72 horas'
+            'Garantía Reserva Garantizada'
           ]
         },
         {
@@ -160,7 +160,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
             'Guirnaldas y cortinas de micro-LED IP67',
             'Montaje profesional con cuadros estancos',
             'Bajo consumo energético A++',
-            'Garantía Price-Lock 72 horas'
+            'Garantía Reserva Garantizada'
           ]
         },
         {
@@ -260,11 +260,11 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
           deposit30: 105,
           features: [
             'Edwin Agudelo Solista (Voz Principal y Guitarra de Gala)',
-            'Sonorización Bose S1 Pro / dB Technologies (12 W/pax)',
+            'Sonorización Bose S1 Pro / dB Technologies (sonido profesional calibrado)',
             'Repertorio personalizado: Serenatas, Boleros, Rancheras y Pop Latino',
             'Dedicatoria emotiva especial (Día Madre/Padre, Cumpleaños, San Valentín)',
             'Microfonía inalámbrica Shure Beta 87A',
-            'Garantía Price-Lock 72h y 0 Fallos'
+            'Garantía Reserva Garantizada y 0 Fallos'
           ]
         },
         {
@@ -277,7 +277,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
           deposit10: 10,
           deposit30: 225,
           features: [
-            'Ensamble Oficial de 5 Músicos de Conservatorio',
+            'Ensamble Oficial de 5 Músicos',
             'Edwin Agudelo (Voz) + 2 Trompetas + Vihuela + Guitarrón',
             'Trajes Charros de Gran Gala Mexicana / Esmoquin Formal',
             'Sonorización multicanal Bose F1 Model 812 con técnico de audio',
@@ -331,7 +331,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
           deposit10: 10,
           deposit30: Math.round((basePrice || 500) * 1.8 * 0.3),
           features: [
-            'PA Line Array calibrada con presión 12 W/pax',
+            'PA Line Array calibrada con presión sonido profesional calibrado',
             'Pantalla LED P2.9 de alta definición',
             'Línea de retardo acústico y conmutación backup <50ms',
             'SLA de Cero Silencios y Póliza Oficial de Origen'
@@ -414,7 +414,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
           body: JSON.stringify({
             amount: mode === 'LOCK_10EUR' ? 10 : activePack.deposit30,
             concept: mode === 'LOCK_10EUR' 
-              ? `Price-Lock 72h · ${activePack.name} (${intentSlug.replace(/-/g, ' ')})` 
+              ? `Reserva Garantizada · ${activePack.name} (${intentSlug.replace(/-/g, ' ')})` 
               : `Depósito Fianza (30%) · ${activePack.name} (${intentSlug.replace(/-/g, ' ')})`,
             metadata: {
               type: 'LASER_TUNNEL_CHECKOUT',
@@ -576,12 +576,12 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
             {activePack.name} · {city} {eventDate && `(${eventDate})`}
           </h4>
           <p className="text-xs text-neutral-400 mt-1">
-            Total Servicio: <strong className="text-white">{activePack.price} €</strong> · Fianza 30%: <strong className="text-[#ecb613]">{activePack.deposit30} €</strong> · Price-Lock: <strong className="text-[#ecb613]">10 €</strong>
+            Total Servicio: <strong className="text-white">{activePack.price} €</strong> · Fianza 30%: <strong className="text-[#ecb613]">{activePack.deposit30} €</strong> · Reserva Garantizada: <strong className="text-[#ecb613]">10 €</strong>
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
-          {/* Botón 1: 10 € Price-Lock 72h */}
+          {/* Botón 1: 10 € Reserva Garantizada */}
           <button
             disabled={isPending}
             onClick={() => handleCheckout('LOCK_10EUR')}
@@ -606,7 +606,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
       {/* Trust guarantees bar */}
       <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-[11px] text-neutral-400 font-mono relative z-10">
         <span className="flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" /> Fianza Protegida Stripe Price-Lock
+          <ShieldCheck className="w-4 h-4 text-emerald-400" /> Fianza Protegida Stripe (reserva segura)
         </span>
         <span className="flex items-center gap-1.5">
           <Award className="w-4 h-4 text-[#ecb613]" /> Garantía Mercantil NIF: B87910311

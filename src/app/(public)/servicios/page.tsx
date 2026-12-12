@@ -168,11 +168,11 @@ function UnifiedMatchmakerContent() {
                 DISEÑO DE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#ffd700] to-[#fff5c0]">ATMÓSFERA & INGENIERÍA</span>
               </h1>
               <p className="text-sm md:text-base text-white/60 max-w-2xl mt-2">
-                Simulador de Presión Sonora, Balance Acústico y Contratación Directa sin intermediarios con Price-Lock 72h garantizado.
+                Simulador de Presión Sonora, Balance Acústico y Contratación Directa sin intermediarios con reserva garantizada garantizado.
               </p>
             </div>
 
-            {/* BOTÓN PRICE-LOCK */}
+            {/* BOTÓN reserva garantizada */}
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -185,7 +185,7 @@ function UnifiedMatchmakerContent() {
               {priceLockActive ? <Lock size={16} className="text-emerald-400" /> : <Unlock size={16} />}
               <div className="text-left">
                 <div className="text-[10px] tracking-wider uppercase opacity-75">Garantía Soberana</div>
-                <div>{priceLockActive ? 'SHA-256 Price-Lock Activo' : 'Activar Bloqueo 72h'}</div>
+                <div>{priceLockActive ? 'reserva garantizada Activo' : 'Activar Bloqueo 72h'}</div>
               </div>
             </motion.button>
           </div>

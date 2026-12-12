@@ -1030,7 +1030,7 @@ export default function VimumePortalPage() {
                         </dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt className="text-zinc-400">Potencia (W/pax → total)</dt>
+                        <dt className="text-zinc-400">Potencia (sonido calibrado → total)</dt>
                         <dd className="text-white font-mono">
                           {certificate.acoustic.wattsPorPax} → {certificate.acoustic.potenciaRequeridaW} W
                         </dd>

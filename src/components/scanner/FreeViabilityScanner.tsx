@@ -128,7 +128,7 @@ export function FreeViabilityScanner() {
     return cost;
   }, [provinceConfig]);
 
-  // Cálculo de Potencia Acústica (12 W/pax reglamentario)
+  // Cálculo de Potencia Acústica (sonido profesional calibrado reglamentario)
   const totalWatts = useMemo(() => {
     return aforo * WATTS_PER_PAX;
   }, [aforo]);
@@ -296,7 +296,7 @@ export function FreeViabilityScanner() {
                 {eventConfig.splLimitDba}
               </div>
               <div className="text-[11px] text-zinc-400 font-montserrat">
-                Refuerzo acústico calibrado: <strong>{totalWatts} W RMS</strong> ({WATTS_PER_PAX} W/pax telemétrico)
+                Refuerzo acústico calibrado: <strong>{totalWatts} W RMS</strong> (sonido profesional calibrado telemétrico)
               </div>
             </div>
 
@@ -326,7 +326,7 @@ export function FreeViabilityScanner() {
             <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] font-montserrat text-amber-200 flex items-start gap-2">
               <Lock className="w-3.5 h-3.5 text-amber-400 mt-0.5 shrink-0" />
               <span>
-                Fianza oficial deducible de <strong>{DEPOSITO_STRIPE_EUR} €</strong> vía Stripe Price-Lock (100% reintegrable si no se formaliza).
+                Fianza oficial deducible de <strong>{DEPOSITO_STRIPE_EUR} €</strong> vía Stripe (reserva segura) (100% reintegrable si no se formaliza).
               </span>
             </div>
           </div>

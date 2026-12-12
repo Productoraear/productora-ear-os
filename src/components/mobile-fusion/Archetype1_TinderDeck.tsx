@@ -401,7 +401,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
 
               <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-white/50 font-mono">Depósito Price-Lock SHA-256</span>
+                  <span className="text-white/50 font-mono">Depósito reserva garantizada</span>
                   <span className="font-bold text-[#ecb613]">100 €</span>
                 </div>
                 <div className="flex justify-between text-xs">

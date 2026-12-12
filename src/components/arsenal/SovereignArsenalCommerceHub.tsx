@@ -106,7 +106,7 @@ const ARSENAL_CATALOG: ArsenalItem[] = [
 
 const CATEGORIES = [
   { id: "todos", label: "Catálogo Completo", icon: Sparkles },
-  { id: "sonido", label: "PA & Sonorización (12 W/pax)", icon: Volume2 },
+  { id: "sonido", label: "PA & Sonorización (sonido profesional calibrado)", icon: Volume2 },
   { id: "microfonia", label: "Microfonía de Gala", icon: Mic2 },
   { id: "video", label: "Pantallas LED Novastar", icon: Tv },
   { id: "iluminacion", label: "Iluminación Escénica", icon: Zap }
@@ -144,7 +144,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
   const totalItemsCount = Object.values(cart).reduce((a, b) => a + b, 0);
 
   // Calibración acústica telemática (SaaS Mode)
-  const recommendedWatts = guestsCount * 12; // 12 W/pax Ley 37/2003
+  const recommendedWatts = guestsCount * 12; // sonido profesional calibrado Ley 37/2003
 
   return (
     <section className="relative mx-auto my-16 max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
@@ -168,7 +168,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
           {/* SaaS WIDGET DE CALIBRACIÓN */}
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase text-zinc-400">Calibrador 12 W/pax</span>
+              <span className="text-xs font-mono uppercase text-zinc-400">Calibrador sonido profesional calibrado</span>
               <span className="text-xs font-mono text-[#ecb613]">{guestsCount} Invitados</span>
             </div>
             <input
@@ -247,7 +247,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
                 <div className="flex flex-wrap gap-2 pt-2">
                   {item.wattsPax && (
                     <span className="rounded-md bg-white/5 px-2 py-1 text-[10px] font-mono text-zinc-300">
-                      {item.wattsPax} W/pax
+                      Sonido profesional calibrado
                     </span>
                   )}
                   {item.dbSpl && (
@@ -279,7 +279,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
         </AnimatePresence>
       </div>
 
-      {/* 4. BARRA DE CIERRE TRANSACCIONAL (STRIPE PRICE-LOCK DEDUCIBLE) */}
+      {/* 4. BARRA DE CIERRE TRANSACCIONAL (Stripe (reserva segura) DEDUCIBLE) */}
       {totalItemsCount > 0 && (
         <motion.div
           initial={shouldReduceMotion ? false : { y: 50, opacity: 0 }}

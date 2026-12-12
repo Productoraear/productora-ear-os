@@ -76,7 +76,7 @@ export default function StyleguidePage() {
         </h1>
 
         <p className="text-zinc-400 font-light text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Las mayores casas de lujo no compiten por saturación, sino por serenidad. En EAR OS, cada píxel respira con la regla 60-30-10 y la tipografía de conservatorio Francia & Montserrat.
+          Las mayores casas de lujo no compiten por saturación, sino por serenidad. En EAR OS, cada píxel respira con la regla 60-30-10 y la tipografía clásica Francia & Montserrat.
         </p>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-5">
@@ -163,7 +163,7 @@ export default function StyleguidePage() {
             <div className="space-y-2">
               <h3 className="text-lg font-francia font-bold uppercase text-[#ecb613]">Puntos Focales</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
-                Reservado con sobriedad para el Price-Lock SHA-256, el split 80/10/10 y las llamadas a la acción maestras.
+                Reservado con sobriedad para el reserva garantizada SHA-256, el split 80/10/10 y las llamadas a la acción maestras.
               </p>
             </div>
           </div>
@@ -254,9 +254,9 @@ export default function StyleguidePage() {
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/[0.06]">
             <div className="flex items-center gap-6 text-xs text-zinc-400 font-light">
-              <span>Split Soberano: <strong className="text-white font-medium">80/10/10</strong></span>
+              <span>pago directo transparente: <strong className="text-white font-medium">80/10/10</strong></span>
               <span>•</span>
-              <span>Presión Acústica: <strong className="text-white font-medium">12 W/pax</strong></span>
+              <span>Presión Acústica: <strong className="text-white font-medium">sonido profesional calibrado</strong></span>
               <span>•</span>
               <span>Garantía: <strong className="text-[#ecb613] font-medium">0 Fallos</strong></span>
             </div>

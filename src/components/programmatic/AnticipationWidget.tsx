@@ -152,8 +152,8 @@ export default function AnticipationWidget({ vertical, intent = '' }: Anticipati
     // 13. Bodas Default
     return {
       icon: <Volume2 className="w-5 h-5 text-amber-400" />,
-      label: 'Cobertura Acústica 12 W/pax',
-      text: '¿Dudando sobre la potencia necesaria? Nuestro line array Bose F1 812 cubre acústicamente hasta 300 invitados sin distorsión vocal. Garantía 12 W/pax.',
+      label: 'Cobertura Acústica sonido profesional calibrado',
+      text: '¿Dudando sobre la potencia necesaria? Nuestro line array Bose F1 812 cubre acústicamente hasta 300 invitados sin distorsión vocal. Garantía sonido profesional calibrado.',
     };
   };
 

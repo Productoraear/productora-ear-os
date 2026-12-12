@@ -42,10 +42,10 @@ const TACTICAL_PLAYBOOKS: TacticalPlaybook[] = [
     checklist: [
       "Gancho visual en los primeros 3 segundos (romper el patrón de scroll).",
       "Nombrar el dolor exacto ('¿Te frustra que el presupuesto suba un 35% a mitad de boda?').",
-      "Presentar el Linchpin único (Sonorización Bose F1 + 12 W/pax).",
+      "Presentar el Linchpin único (Sonorización Bose F1 + sonido profesional calibrado).",
       "Llamada a la acción con escasez genuina: 'Solo 52 fechas anuales aseguradas'."
     ],
-    actionPayload: "Estructura de Campaña Ads: Gancho 0-3s -> Dolor -> Linchpin 12W/pax -> Escasez 52 fechas."
+    actionPayload: "Estructura de Campaña Ads: Gancho 0-3s -> Dolor -> Linchpin sonido profesional calibrado -> Escasez 52 fechas."
   },
   {
     routePattern: /\/(admin\/artistas|artistas|the-signal|academia)/,
@@ -54,7 +54,7 @@ const TACTICAL_PLAYBOOKS: TacticalPlaybook[] = [
     title: "Playbook: Onboarding y Blindaje de Carrera de Artistas",
     checklist: [
       "Evaluar la 'Señal' vs 'Ruido': Auditar repertorio, afinación y vestuario de gala.",
-      "Implantar el Split Soberano 80/10/10 en servidor antes de la primera actuación.",
+      "Implantar el pago directo transparente en servidor antes de la primera actuación.",
       "Garantizar Rider Técnico mínimo: Microfonía Shure Axient / Beta 87A y seguro RC de 1M€.",
       "Descarga del Workbook Táctico y plan de monetización patrimonial."
     ],
@@ -80,11 +80,11 @@ const TACTICAL_PLAYBOOKS: TacticalPlaybook[] = [
     title: "Playbook: Desarme de Objeciones y Cierre Bespoke",
     checklist: [
       "Anticipar sobrecostes de la competencia: blindar precio final por contrato mercantil.",
-      "Prescribir 12 W/pax de presión acústica para no ensordecer mayores ni vaciar la pista.",
+      "Prescribir sonido profesional calibrado de presión acústica para no ensordecer mayores ni vaciar la pista.",
       "Desplegar Protocolo Plan B con redundancia técnica y generador auxiliar in situ.",
-      "Bloqueo de slot con Price-Lock 72h garantizado con depósito inicial de 10 €."
+      "Bloqueo de slot con Reserva Garantizada garantizado con depósito inicial de 10 €."
     ],
-    actionPayload: "Estrategia de Cierre Nupcial: Presupuesto Cerrado + 12W/pax + Plan B Redundante + Price-Lock 72h."
+    actionPayload: "Estrategia de Cierre Nupcial: Presupuesto Cerrado + sonido profesional calibrado + Plan B Redundante + Reserva Garantizada."
   },
   {
     routePattern: /\/(empresarios|corporativo)/,
@@ -136,11 +136,11 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
       if (q.includes('ads') || q.includes('facebook') || q.includes('youtube')) {
         setCustomAnswer("📌 [Dani Aragón]: 'El secreto de los anuncios musicales no es mostrar tu canción, sino mostrar la emoción de quien la escucha. Usa ganchos en los primeros 3 segundos y retén a la audiencia con micro-historias antes de pedir el clic'.");
       } else if (q.includes('boda') || q.includes('precio') || q.includes('catering')) {
-        setCustomAnswer("📌 [Bóveda RAG Nupcial]: 'El 68% de las parejas en fincas sufre por cortes eléctricos o volumen estridente. El estándar EAR OS prescribe 12 W/pax con matrices Bose F1 y doble microfonía Shure Axient con seguro de 1M€'.");
+        setCustomAnswer("📌 [Bóveda RAG Nupcial]: 'El 68% de las parejas en fincas sufre por cortes eléctricos o volumen estridente. El estándar EAR OS prescribe sonido profesional calibrado con matrices Bose F1 y doble microfonía Shure Axient con seguro de 1M€'.");
       } else if (q.includes('ayuntamiento') || q.includes('b2g') || q.includes('licitacion')) {
         setCustomAnswer("📌 [Protocolo VIMUME B2G]: 'Bajo el Art. 118 LCSP (<15.000 €), el concejal puede adjudicar directamente la actividad sin concurso si se acredita el carácter científico de estimulación Gamma 40Hz (MIT) e impacto social'.");
       } else {
-        setCustomAnswer("📌 [Bóveda Cognitiva 8.420 Nodos]: 'Para este objetivo, aplica la estructura de Despegue: 1) Definir el Linchpin único, 2) Eliminar la fricción de contratación, 3) Aplicar el Price-Lock 72h con garantía por contrato'.");
+        setCustomAnswer("📌 [Bóveda Cognitiva 8.420 Nodos]: 'Para este objetivo, aplica la estructura de Despegue: 1) Definir el Linchpin único, 2) Eliminar la fricción de contratación, 3) Aplicar el Reserva Garantizada con garantía por contrato'.");
       }
       setSearching(false);
     }, 500);

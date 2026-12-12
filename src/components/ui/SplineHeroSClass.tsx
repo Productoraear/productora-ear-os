@@ -61,7 +61,7 @@ const SplineHeroFallback: React.FC = () => (
 export function SplineHeroSClass({
   title = "Arsenal Audiovisual",
   subtitle = "3D & Hardware de Élite",
-  description = "Pantallas LED P2.9 Novastar HDR de alto brillo, procesado 4K, sonido Line Array d&b / Bose F1 a 12 W/pax y microfonía inalámbrica Shure Axient con técnico in situ.",
+  description = "Pantallas LED P2.9 Novastar HDR de alto brillo, procesado 4K, sonido Line Array d&b / Bose F1 a sonido profesional calibrado y microfonía inalámbrica Shure Axient con técnico in situ.",
   primaryCtaText = "Calcular Presupuesto",
   primaryCtaLink = "/cotizador",
   secondaryCtaText = "Consultar por WhatsApp",
@@ -100,7 +100,7 @@ export function SplineHeroSClass({
                 <div className="grid grid-cols-2 gap-4 pt-2 border-t border-white/10 max-w-md">
                   <div>
                     <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 block">Presión Acústica</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-white">12 W/pax Homologado</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-white">sonido profesional calibrado Homologado</span>
                   </div>
                   <div>
                     <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 block">Resolución Visual</span>
@@ -174,7 +174,7 @@ export function SplineHeroSClass({
 
                     <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500 pt-1">
                       <span>20 Hz</span>
-                      <span className="text-zinc-400">12 W/pax Homologado</span>
+                      <span className="text-zinc-400">sonido profesional calibrado Homologado</span>
                       <span>20 kHz</span>
                     </div>
                   </div>

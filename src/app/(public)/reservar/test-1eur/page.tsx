@@ -331,7 +331,7 @@ function Test1EurContent() {
 
             <div className="flex justify-between items-center py-2 border-b border-white/5">
               <span className="text-white/50 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#ecb613]" /> Split Soberano:
+                <ShieldCheck className="w-4 h-4 text-[#ecb613]" /> pago directo transparente:
               </span>
               <span className="text-white/80">80% Artista / 10% EAR / 10% VIMUME</span>
             </div>

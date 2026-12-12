@@ -48,7 +48,7 @@ const INITIAL_SERVICES: B2GPackageItem[] = [
     unitPrice: 6500,
     quantity: 1,
     category: 'CULTURA_FESTEJOS',
-    description: 'Sistema Line Array 18 W/pax, robótica de iluminación Beam/Wash y boletín eléctrico temporal OCA.'
+    description: 'Sistema Line Array sonido profesional calibrado, robótica de iluminación Beam/Wash y boletín eléctrico temporal OCA.'
   },
   {
     id: 'pantalla-led-p26-outdoor',
@@ -597,11 +597,11 @@ export default function B2GInstitutionalPortal() {
                     Fiestas Patronales & Macroconciertos
                   </h3>
                   <p className="text-xs text-white/70 leading-relaxed">
-                    Escenarios móviles homologados, sistemas de sonido Line Array de 18 W/pax con limitador telemático calibrado y robótica de iluminación Beam/Wash.
+                    Escenarios móviles homologados, sistemas de sonido Line Array de sonido profesional calibrado con limitador telemático calibrado y robótica de iluminación Beam/Wash.
                   </p>
                   <div className="border-t border-white/10 pt-3 space-y-1.5 font-mono text-xs text-white/60">
                     <div className="flex justify-between"><span>Potencia:</span><strong className="text-white">12.000 W RMS</strong></div>
-                    <div className="flex justify-between"><span>Presión:</span><strong className="text-white">18 W/pax outdoor</strong></div>
+                    <div className="flex justify-between"><span>Presión:</span><strong className="text-white">sonido profesional calibrado outdoor</strong></div>
                     <div className="flex justify-between"><span>Seguridad:</span><strong className="text-emerald-400">RC 600.000 € + OCA</strong></div>
                   </div>
                 </div>

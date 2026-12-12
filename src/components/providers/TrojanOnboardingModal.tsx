@@ -282,7 +282,7 @@ export function TrojanOnboardingModal({
                     <br />
                     • Logística adicional: <strong className="text-emerald-200">{LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km</strong> (&gt;{LOGISTICA_KM_EXENTOS} km) | Hotel: <strong className="text-emerald-200">{SUPLEMENTO_HOTEL_EUR.toFixed(2).replace('.', ',')} €</strong> (&ge; 01:00 AM o &gt;{LOGISTICA_KM_HOTEL} km)
                     <br />
-                    • Depósito Price-Lock: <strong className="text-emerald-200">{DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €</strong> deducible (100% liquidación directa)
+                    • Depósito Reserva Garantizada: <strong className="text-emerald-200">{DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €</strong> deducible (100% liquidación directa)
                     <br />
                     • Régimen: Socio Fundador VIP (100% neto del caché, 0% comisión)
                   </div>
@@ -477,7 +477,7 @@ export function TrojanOnboardingModal({
                   <span className="text-xs font-mono uppercase font-bold text-[#00E5FF]">Modalidad Abierta</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white">0 € Cuota</span>
                 </div>
-                <h4 className="text-base font-bold text-white mb-2">Split Soberano 80/10/10</h4>
+                <h4 className="text-base font-bold text-white mb-2">pago directo transparente</h4>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   80% neto directo para ti en cada contratación, 10% para la plataforma EAR OS y 10% destinado al retorno social VIMUME (desgravable).
                 </p>

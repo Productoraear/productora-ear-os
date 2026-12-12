@@ -110,7 +110,7 @@ export const INVESTOR_SCENARIOS: readonly InvestorSimulationScenario[] = Object.
     id: 'A',
     name: 'Escenario A: Boda Completa S-Class',
     tagline: 'Finca + Tenor Edwin Agudelo + Sonido Bose F1 + Catering Gourmet',
-    description: 'Demostración de contratación colectiva multi-proveedor con liquidación automática y depósito Price-Lock.',
+    description: 'Demostración de contratación colectiva multi-proveedor con liquidación automática y depósito Reserva Garantizada.',
     expectedTotalEur: 5890.0,
     expectedDepositEur: DEPOSITO_STRIPE_EUR,
     items: [
@@ -432,7 +432,7 @@ export function InvestorShowcaseSimulator() {
             Simulador de Liquidación y Dispersión SEPA Instantánea
           </h3>
           <p className="text-xs text-zinc-400 font-sans mt-1 max-w-2xl">
-            Simula en tiempo real el cobro de la fianza Stripe Price-Lock (100 €), el disparo del webhook seguro,
+            Simula en tiempo real el cobro de la fianza Stripe (reserva segura) (100 €), el disparo del webhook seguro,
             el reparto exacto Split 80/10/10 en céntimos enteros y la dispersión bancaria inmediata a 3 cuentas virtuales.
           </p>
         </div>
@@ -544,7 +544,7 @@ export function InvestorShowcaseSimulator() {
               <div className="text-lg font-bold text-emerald-400 mt-1">
                 -{(simulationResult.depositCents / 100).toFixed(2)} €
               </div>
-              <div className="text-[10px] text-zinc-500 mt-0.5">Price-Lock Bloqueado</div>
+              <div className="text-[10px] text-zinc-500 mt-0.5">Reserva Garantizada Bloqueado</div>
             </div>
 
             <div className="p-4 rounded-xl bg-zinc-950 border border-white/10">
@@ -569,7 +569,7 @@ export function InvestorShowcaseSimulator() {
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
                 <Building2 className="w-4 h-4" />
-                <span>Dispersión Bancaria SEPA Instantánea (Split Soberano 80 / 10 / 10)</span>
+                <span>Dispersión Bancaria SEPA Instantánea (pago directo transparente 80 / 10 / 10)</span>
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -614,7 +614,7 @@ export function InvestorShowcaseSimulator() {
               <div className="flex items-center justify-between text-zinc-400">
                 <span className="flex items-center gap-1.5 text-amber-400 font-bold">
                   <Lock className="w-3.5 h-3.5" />
-                  <span>Sello Criptográfico SHA-256 (Price-Lock)</span>
+                  <span>Sello Criptográfico SHA-256 (Reserva Garantizada)</span>
                 </span>
                 <button
                   type="button"

@@ -154,7 +154,7 @@ export default function SequentialFunnelSClass({
   const basePrice = computeBasePrice(state);
 
   // Cotización 100% SSOT (logística 0,50 €/km desde km 50, hotel +80 € >200 km,
-  // depósito 100 €, split 80/10/10, 12 W/pax). Cero precios hardcodeados.
+  // depósito 100 €, split 80/10/10, sonido profesional calibrado). Cero precios hardcodeados.
   const quote = calculateQuote({
     basePrice,
     extraMusicians: 0,

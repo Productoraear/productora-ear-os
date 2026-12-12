@@ -155,7 +155,7 @@ export function VimumeBovedaEvidencia() {
               SEGURIDAD AUDIOLÓGICA GERIÁTRICA
             </span>
             <h3 className="text-2xl font-black text-white font-syne uppercase">
-              Rider Bose (12 W/pax) & Límite &lt; 75 dB SPL
+              Rider Bose (sonido profesional calibrado) & Límite &lt; 75 dB SPL
             </h3>
             <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed">
               La presbiacusia reduce el rango dinámico auditivo: un nivel superior a 78 dB causa dolor y confusión sensorial inmediata en pacientes con audífonos. VIMUME opera con columnas Bose S1 Pro / F1 812 en dispersión ultra-amplia, limitación por hardware DSP Behringer XR18 y sonometría continua.

@@ -617,7 +617,7 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                           Bloquear fecha · depósito 100 €
                         </span>
                         <span className="truncate font-mono text-[10px] text-white/45">
-                          100% deducible · Price-Lock SHA-256
+                          100% deducible · reserva garantizada
                         </span>
                       </span>
                     </Link>

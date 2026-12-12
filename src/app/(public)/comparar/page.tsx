@@ -25,7 +25,7 @@ import {
 export const metadata: Metadata = {
   title: 'Matriz Comparativa vs Portales Tradicionales | EAR OS',
   description:
-    'Transparencia absoluta: Compara el Split 80/10/10, garantía acústica 12 W/pax y Price-Lock 100€ de Productora EAR frente a las comisiones ocultas de portales tradicionales.',
+    'Transparencia absoluta: Compara el Split 80/10/10, garantía acústica sonido profesional calibrado y reserva garantizada 100€ de Productora EAR frente a las comisiones ocultas de portales tradicionales.',
 };
 
 const TARIFA_SOLISTA_FORMATTED = TARIFA_BASE_SOLISTA_EUR.toFixed(2).replace('.', ',');
@@ -38,7 +38,7 @@ const comparisonItems = [
   {
     feature: 'Estructura de Comisión & Split',
     traditional: '20% - 30% comisión oculta al cliente y al artista',
-    earOs: 'Split Soberano 80% Artista / 10% EAR OS / 10% VIMUME',
+    earOs: 'pago directo transparente 80% Artista / 10% EAR OS / 10% VIMUME',
     highlight: true,
   },
   {
@@ -57,13 +57,13 @@ const comparisonItems = [
   {
     feature: 'Calibración & Rider Acústico',
     traditional: 'Hardware no especificado, altavoces genéricos sin SPL medido',
-    earOs: 'Garantía Acústica 12 W/pax (Bose F1 812 / S1 Pro, Shure Beta 87A)',
+    earOs: 'Garantía Acústica sonido profesional calibrado (Bose F1 812 / S1 Pro, Shure Beta 87A)',
     highlight: false,
   },
   {
     feature: 'Reserva & Exclusividad de Fecha',
     traditional: 'Pagos del 50% por adelantado sin garantía de devolución',
-    earOs: `Depósito de ${DEPOSITO_FORMATTED} € en Stripe (SHA-256 Price-Lock 72h)`,
+    earOs: `Depósito de ${DEPOSITO_FORMATTED} € en Stripe (reserva garantizada)`,
     highlight: true,
   },
   {
@@ -79,7 +79,7 @@ const jsonLd = {
   '@type': 'Product',
   name: 'Tarifa Base Solista Edwin Agudelo — Productora EAR',
   description:
-    'Servicio profesional de DJ y producción de evento con garantía acústica 12 W/pax, Split Soberano 80/10/10 y Price-Lock SHA-256.',
+    'Servicio profesional de DJ y producción de evento con garantía acústica sonido profesional calibrado, pago directo transparente y reserva garantizada SHA-256.',
   brand: {
     '@type': 'Brand',
     name: 'Productora EAR',

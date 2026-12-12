@@ -7,7 +7,7 @@
  * Tarjeta cinemática OLED para Artistas Diamante Rojo. Expone:
  *   1. Badge visible "Roster Oficial ArtistasEuropa.com // Océano Azul".
  *   2. Reproductor de muestra de audio en 1-clic (HTML5 Audio + onda sonora).
- *   3. Split Soberano explícito: 80% Artista / 10% EAR OS / 10% VIMUME.
+ *   3. pago directo transparente explícito: 80% Artista / 10% EAR OS / 10% VIMUME.
  *   4. CTAs de contratación directa: despacho swarm lead (role SOVEREIGN_ARTIST)
  *      vía `/api/dispatch/swarm-lead` + enlace WhatsApp con fianza deducible.
  * Cero `any` implícito. Todo precio/split nace del SSOT @/lib/constants/ear-os-ssot.
@@ -86,14 +86,14 @@ function buildWhatsAppLeadUrl(artist: SovereignArtistItem): string {
     `🎤 Formato: Diamante Rojo · Océano Azul\n` +
     `💶 Tarifa base: ${artist.basePrice} €\n` +
     `🔒 Fianza congelada: ${DEPOSITO_STRIPE_EUR} € (100% deducible del total)\n` +
-    `🤝 Split Soberano: ${SPLIT_ARTISTA_PCT}% Artista / ${SPLIT_EAROS_PCT}% EAR OS / ${SPLIT_VIMUME_PCT}% VIMUME\n\n` +
+    `🤝 pago directo transparente: ${SPLIT_ARTISTA_PCT}% Artista / ${SPLIT_EAROS_PCT}% EAR OS / ${SPLIT_VIMUME_PCT}% VIMUME\n\n` +
     `Fecha del evento y localidad por confirmar. ¡Gracias!`;
   return `${CENTRALITA.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 /**
  * Tarjeta cinemática OLED para un Artista Diamante Rojo del Roster Oficial
- * ArtistasEuropa.com. Añade muestra de audio 1-clic, desglose Split Soberano
+ * ArtistasEuropa.com. Añade muestra de audio 1-clic, desglose pago directo transparente
  * y doble CTA de contratación (Swarm Lead + WhatsApp).
  */
 export default function SovereignArtistCard({
@@ -387,16 +387,16 @@ export default function SovereignArtistCard({
               </div>
             </div>
             <p className="mt-2 text-[11px] text-white/50">
-              100% deducible del total del show · Stripe Price-Lock SHA-256.
+              100% deducible del total del show · Stripe reserva garantizada.
             </p>
           </div>
 
-          {/* Split Soberano 80/10/10 */}
+          {/* pago directo transparente */}
           <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
             <div className="mb-2 flex items-center gap-2">
               <Award size={14} className="text-amber-300" aria-hidden="true" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-white/70">
-                Split Soberano
+                pago directo transparente
               </span>
             </div>
             <div

@@ -126,7 +126,7 @@ export default function SoberaniaTecnicaPage() {
                 </p>
                 <p className="text-sm text-white/50 font-medium flex items-center gap-2">
                   <CheckCircle className="text-[#ecb613]" size={16} />
-                  Rider acústico 70–80 dBA · Split Soberano 80/10/10.
+                  Rider acústico 70–80 dBA · pago directo transparente.
                 </p>
                 <p className="text-sm text-white/50 font-medium flex items-center gap-2">
                   <CheckCircle className="text-[#ecb613]" size={16} />

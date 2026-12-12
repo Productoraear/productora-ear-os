@@ -535,7 +535,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   </div>
                   <div className="p-4 bg-black/40 rounded-2xl border border-white/5 space-y-1">
                     <span className="text-[10px] font-mono text-zinc-500 uppercase block">Sonido & Presión</span>
-                    <span className="text-sm font-bold text-[#ecb613]">12 W/pax · Bose F1 / L-Acoustics</span>
+                    <span className="text-sm font-bold text-[#ecb613]">12 sonido calibrado · Bose F1 / L-Acoustics</span>
                   </div>
                   <div className="p-4 bg-black/40 rounded-2xl border border-white/5 space-y-1">
                     <span className="text-[10px] font-mono text-zinc-500 uppercase block">Seguro de Actuación</span>
@@ -614,7 +614,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                 <div className="space-y-2 border-t border-white/10 pt-4 text-[11px] text-zinc-400">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-                    <span>Factura oficial con NIF y Split Soberano</span>
+                    <span>Factura oficial con NIF y pago directo transparente</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Star size={14} className="text-amber-400 shrink-0" />
@@ -834,7 +834,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               <div className="grid grid-cols-2 gap-2 font-mono text-[11px] pt-2 border-t border-white/10">
                 <div className="p-2.5 bg-black/50 rounded-xl border border-white/5">
                   <span className="text-[9px] text-zinc-500 uppercase block">Sonorización</span>
-                  <span className="font-bold text-[#ecb613]">12 W/pax · Bose F1 / S1 Pro</span>
+                  <span className="font-bold text-[#ecb613]">12 sonido calibrado · Bose F1 / S1 Pro</span>
                 </div>
                 <div className="p-2.5 bg-black/50 rounded-xl border border-white/5">
                   <span className="text-[9px] text-zinc-500 uppercase block">Microfonía</span>

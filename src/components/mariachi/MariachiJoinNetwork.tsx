@@ -60,7 +60,7 @@ const COMPARISON_ROWS: readonly {
   {
     label: 'Cierre de la fecha',
     traditional: 'Formulario y espera. Nadie bloquea el calendario.',
-    sovereign: `Depósito de ${DEPOSITO_STRIPE_EUR} € Price-Lock y bloqueo atómico de fecha.`,
+    sovereign: `Depósito de ${DEPOSITO_STRIPE_EUR} € Reserva Garantizada y bloqueo atómico de fecha.`,
     critical: true,
   },
   {
@@ -113,7 +113,7 @@ const FLOW_STEPS: readonly {
   },
   {
     title: '2 · Deposita 100 €',
-    text: 'Stripe Price-Lock con hash SHA-256. El importe es 100 % deducible del total del evento.',
+    text: 'Stripe (reserva segura) con hash SHA-256. El importe es 100 % deducible del total del evento.',
     icon: 'lock',
   },
   {
@@ -123,7 +123,7 @@ const FLOW_STEPS: readonly {
   },
   {
     title: '4 · Cobras tu 80 %',
-    text: 'Liquidación del Split Soberano sobre base imponible. El 10 % restante sostiene infraestructura y obra social.',
+    text: 'Liquidación del pago directo transparente sobre base imponible. El 10 % restante sostiene infraestructura y obra social.',
     icon: 'wallet',
   },
 ]);
@@ -310,7 +310,7 @@ export default function MariachiJoinNetwork({
         </p>
       </section>
 
-      {/* 3. ECONOMÍA REAL: TARIFAS SSOT Y SPLIT SOBERANO */}
+      {/* 3. ECONOMÍA REAL: TARIFAS SSOT Y pago directo transparente */}
       <section id="economia" className="space-y-6 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
@@ -358,7 +358,7 @@ export default function MariachiJoinNetwork({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="flex items-center gap-2 font-syne text-lg font-bold uppercase text-white">
               <Zap size={16} className="text-[#ecb613]" />
-              Split Soberano 80 / 10 / 10
+              pago directo transparente 80 / 10 / 10
             </h3>
             <span className="text-[10px] font-mono uppercase tracking-wider text-white/40">
               Sobre base imponible (pre-IVA)

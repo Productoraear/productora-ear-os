@@ -45,7 +45,7 @@ export const SOVEREIGN_ARTIST = {
   avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80",
   phone: "+34 693 693 048",
   phoneClean: "34693693048",
-  guaranteeText: "Garantía '0 Fallos' Acústica homologada a 12 W/pax y Seguro RC 1M€.",
+  guaranteeText: "Garantía '0 Fallos' Acústica homologada a sonido profesional calibrado y Seguro RC 1M€.",
   split: {
     artistPercent: 80,
     earOsPercent: 10,
@@ -178,7 +178,7 @@ export const MOODBOARD_AESTHETICS = [
     badge: "LUXURY & MINIMAL",
     image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop&q=80",
     color: "#ecb613",
-    acousticTarget: "Presión Acústica Cristalina 12 W/pax",
+    acousticTarget: "Presión Acústica Cristalina sonido profesional calibrado",
     recommendedFormat: "cuarteto-imperial",
     quoteBonus: 0
   },
@@ -223,9 +223,9 @@ export const MOODBOARD_AESTHETICS = [
  *    LOGISTICA_KM_EXENTOS (km 50, Hub Méntrida).
  *  - Suplemento hotelero: SUPLEMENTO_HOTEL_EUR (+80 €) si distancia
  *    > LOGISTICA_KM_HOTEL (200 km).
- *  - Depósito Price-Lock: DEPOSITO_STRIPE_EUR (100 €), 100% deducible.
- *  - Split Soberano: SPLIT_SOBERANO (80% Artista / 10% EAR OS / 10% VIMUME).
- *  - Presión acústica: WATTS_PER_PAX (12 W/pax).
+ *  - Depósito Reserva Garantizada: DEPOSITO_STRIPE_EUR (100 €), 100% deducible.
+ *  - pago directo transparente: SPLIT_SOBERANO (80% Artista / 10% EAR OS / 10% VIMUME).
+ *  - Presión acústica: WATTS_PER_PAX (sonido profesional calibrado).
  * ═══════════════════════════════════════════════════════════════════════
  * El contrato de firma se mantiene intacto para los 11 call sites actuales:
  *   { basePrice, extraMusicians, distanceKm, pax, hasBoseSound, hasPhotocall }
@@ -258,7 +258,7 @@ export function calculateQuote(params: {
   const restAtEvent = total - deposit;
   const requiredWatts = params.pax * WATTS_PER_PAX;
 
-  // Split Soberano inmutable 80/10/10 (nunca redondeado a ojo).
+  // pago directo transparente inmutable 80/10/10 (nunca redondeado a ojo).
   const splitArtist = Math.round(total * SPLIT_SOBERANO.artista);
   const splitEar = Math.round(total * SPLIT_SOBERANO.earOs);
   const splitVimume = total - splitArtist - splitEar;

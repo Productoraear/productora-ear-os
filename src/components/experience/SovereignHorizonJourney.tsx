@@ -63,7 +63,7 @@ const STATIONS: Station[] = [
       'Garantía contractual de cero publicidad de fincas rivales dentro de tu ficha. Menú simulator 2026 y liquidación SEPA de comisiones en ≤ 7 días.',
     specs: [
       { label: 'Comisión Afiliado', value: '10% - 15%' },
-      { label: 'Depósito Price-Lock', value: `${DEPOSITO_STRIPE_EUR},00 € Deducible` },
+      { label: 'Depósito Reserva Garantizada', value: `${DEPOSITO_STRIPE_EUR},00 € Deducible` },
       { label: 'Fuga Publicitaria', value: '0% Contractual' },
       { label: 'Portes Logísticos', value: '0,50 €/km (>50 km Hub)' },
     ],
@@ -80,12 +80,12 @@ const STATIONS: Station[] = [
     kpi: `${TARIFA_BASE_SOLISTA_EUR},00 €`,
     subKpi: 'Suelo Canónico Solista · Gala VIP',
     description:
-      'Espectáculo solista en vivo para cóctel y banquete. Split Soberano 80/10/10 inmutable y rider acústico certificado bajo la Ley 37/2003.',
+      'Espectáculo solista en vivo para cóctel y banquete. pago directo transparente inmutable y rider acústico certificado bajo la Ley 37/2003.',
     specs: [
       { label: 'Tarifa Base', value: `${TARIFA_BASE_SOLISTA_EUR},00 €` },
       { label: 'Rango Acústico', value: '70 - 80 dBA Gala' },
-      { label: 'Rider Técnico', value: `${WATTS_PER_PAX} W/pax RMS` },
-      { label: 'Split Soberano', value: '80% Artista / 10% EAR / 10% VIMUME' },
+      { label: 'Rider Técnico', value: `sonido profesional calibrado RMS` },
+      { label: 'pago directo transparente', value: '80% Artista / 10% EAR / 10% VIMUME' },
     ],
     ctaText: 'Simular Presupuesto en Vivo',
     ctaHref: '#simulador-2026',
@@ -473,7 +473,7 @@ export default function SovereignHorizonJourney() {
             {/* Invariantes Activos del Ecosistema */}
             <div className="space-y-2.5 pt-2 border-t border-white/10">
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-zinc-400">Split Soberano:</span>
+                <span className="text-zinc-400">pago directo transparente:</span>
                 <span className="text-white font-bold">80% Artista / 10% EAR / 10% VIMUME</span>
               </div>
               <div className="flex items-center justify-between text-xs font-mono">
@@ -482,7 +482,7 @@ export default function SovereignHorizonJourney() {
               </div>
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-zinc-400">Límite Acústico:</span>
-                <span className="text-white font-bold">&lt; 75 dB SPL · 12 W/pax</span>
+                <span className="text-white font-bold">&lt; 75 dB SPL · sonido profesional calibrado</span>
               </div>
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-zinc-400">Base Logística:</span>

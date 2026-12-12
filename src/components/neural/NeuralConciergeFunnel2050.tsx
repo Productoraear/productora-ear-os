@@ -346,7 +346,7 @@ export default function NeuralConciergeFunnel2050() {
                   ))}
                 </div>
 
-                {/* Sello de Garantía y Split Soberano */}
+                {/* Sello de Garantía y pago directo transparente */}
                 <div className="flex items-center gap-4 text-xs font-mono opacity-80 pt-2 border-t border-inherit">
                   <span className="flex items-center gap-1">
                     <ShieldCheck size={14} className="text-emerald-500" />
@@ -355,7 +355,7 @@ export default function NeuralConciergeFunnel2050() {
                   <span>·</span>
                   <span className="flex items-center gap-1">
                     <Lock size={12} className="text-amber-500" />
-                    <span>Price-Lock SHA-256</span>
+                    <span>reserva garantizada</span>
                   </span>
                   <span>·</span>
                   <span>&lt; {LIMITE_SPL_DB} dB Homologado</span>

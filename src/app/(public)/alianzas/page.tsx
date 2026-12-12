@@ -15,7 +15,7 @@ const CANONICAL_URL = `${SITE_URL}${CANONICAL_PATH}`;
 
 const PAGE_TITLE = 'Red de Alianzas Estratégicas S-Class | Productora EAR';
 const PAGE_DESCRIPTION =
-  'Red de colaboradores, fincas monumentales, wedding planners y empresas de catering de alta fidelidad homologadas en EAR OS. Split soberano 80/10/10 sin intermediarios.';
+  'Red de colaboradores, fincas monumentales, wedding planners y empresas de catering de alta fidelidad homologadas en EAR OS. pago directo transparente sin intermediarios.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -142,7 +142,7 @@ export default function AlianzasPage() {
                 size={14}
                 className="transition-transform duration-300 ease-out group-hover/section:rotate-12 group-hover/section:scale-110"
               />{' '}
-              Split Soberano 80/10/10 &bull; Sin Intermediarios
+              pago directo transparente &bull; Sin Intermediarios
             </div>
             <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase tracking-tight text-white transition-colors duration-500 ease-out group-hover/section:text-[#00E5FF]/95">
               Prescribe con Garantía Técnica &amp; Comisión Inmutable
@@ -151,7 +151,7 @@ export default function AlianzasPage() {
               Cada prescripción queda blindada con contrato inteligente y depósito de retención (
               {DEPOSITO_STRIPE_EUR} € deducible). Tarifa Solista Premium oficial desde{' '}
               <span className="text-white font-bold">{TARIFA_BASE_SOLISTA_EUR} €</span> y sonorización
-              calibrada a {WATTS_PER_PAX} W/pax.
+              calibrada a sonido profesional calibrado.
             </p>
           </div>
 

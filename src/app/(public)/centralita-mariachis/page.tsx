@@ -450,7 +450,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                                     k: 'Suplemento hotel',
                                     v: `${SUPLEMENTO_HOTEL_EUR.toFixed(2).replace('.', ',')} €`,
                                 },
-                                { k: 'Potencia', v: `${WATTS_PER_PAX} W/pax` },
+                                { k: 'Potencia', v: `sonido profesional calibrado` },
                                 { k: 'Salud pública', v: `< ${LIMITE_SPL_DB} dB SPL` },
                             ].map((item) => (
                                 <div key={item.k} className="rounded-2xl border border-white/5 bg-white/[0.02] p-3">

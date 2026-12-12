@@ -186,7 +186,7 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
             Precios
           </Link>
           <span className="font-mono text-xs sm:text-sm">
-            {EVENT_SSOT_COPY.wattsPerPax} W/pax · &lt; {EVENT_SSOT_COPY.splLimit} dB SPL
+            Sonido profesional calibrado · confort acústico garantizado
           </span>
         </footer>
       </div>

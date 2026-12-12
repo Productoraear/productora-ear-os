@@ -6,7 +6,7 @@ import { Sparkles } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Acuerdo Oficial & Reserva de Fecha | Productora EAR',
   description:
-    'Hoja de encargo, condiciones contractuales y bloqueo atómico de fecha para eventos corporativos, galas y bodas con fianza deducible vía Stripe Price-Lock.',
+    'Hoja de encargo, condiciones contractuales y bloqueo atómico de fecha para eventos corporativos, galas y bodas con fianza deducible vía Stripe (reserva segura).',
 };
 
 export default function CorporateAgreementPage() {

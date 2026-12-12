@@ -76,7 +76,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
               S-CLASS MINIMAL
             </span>
             <span className="text-[9px] font-mono text-[#ecb613]">
-              ● Price-Lock Activo
+              ● Reserva Garantizada Activo
             </span>
           </div>
         )}
@@ -131,7 +131,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
           </p>
 
           <div className="flex items-center justify-between text-[8px] font-mono text-white/40 pt-1.5 border-t border-white/10">
-            <span>● 12 W/pax Homologados</span>
+            <span>● sonido profesional calibrado Homologados</span>
             <span>Split 80/10/10</span>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
 
           <div>
             <div className="flex justify-between text-[9px] font-mono text-white/70 mb-0.5">
-              <span>Aforo Invitados (12 W/pax)</span>
+              <span>Aforo Invitados (sonido profesional calibrado)</span>
               <span className="text-[#ecb613] font-bold">{pax} PAX ({quote.requiredWatts}W)</span>
             </div>
             <input

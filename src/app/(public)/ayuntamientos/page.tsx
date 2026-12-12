@@ -193,7 +193,7 @@ export default function AyuntamientosB2GPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-zinc-300">
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/5 space-y-2">
                   <div className="font-bold text-white uppercase font-mono text-[#06b6d4]">Fiestas Patronales</div>
-                  <p>Escenarios móviles, orquestas de gala y Mariachi imperial con sonorización Bose F1 12 W/pax.</p>
+                  <p>Escenarios móviles, orquestas de gala y Mariachi imperial con sonorización Bose F1 sonido profesional calibrado.</p>
                 </div>
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/5 space-y-2">
                   <div className="font-bold text-white uppercase font-mono text-[#06b6d4]">FacturaE y Código DIR3</div>

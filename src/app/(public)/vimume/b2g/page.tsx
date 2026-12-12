@@ -139,7 +139,7 @@ export default function VimumeB2GPage() {
               </div>
               <h3 className="text-xl font-bold text-white font-syne">Rider Homologado &lt;75 dB</h3>
               <p className="text-white/60 text-xs leading-relaxed">
-                Equipos Line Array calibrados a 12 W/pax con limitador electroacústico de presión sonora estricta (&lt;75 dB SPL), evitando crisis de estrés o hiperacusia en usuarios de residencias con deterioro cognitivo o Alzheimer.
+                Equipos Line Array calibrados a sonido profesional calibrado con limitador electroacústico de presión sonora estricta (&lt;75 dB SPL), evitando crisis de estrés o hiperacusia en usuarios de residencias con deterioro cognitivo o Alzheimer.
               </p>
             </div>
           </div>

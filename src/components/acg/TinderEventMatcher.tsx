@@ -237,7 +237,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
           </div>
           <p className="font-body text-sm text-white/60 leading-relaxed mb-4">
             Selecciona el formato que mejor sintonice con tu finca y aforo. Al darle
-            <span className="text-[#FF2B44] font-bold"> like</span> se activa el Split Soberano y las fechas recomendadas.
+            <span className="text-[#FF2B44] font-bold"> like</span> se activa el pago directo transparente y las fechas recomendadas.
           </p>
           <div
             className="space-y-2"

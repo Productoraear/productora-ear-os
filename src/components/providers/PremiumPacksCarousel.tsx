@@ -48,8 +48,8 @@ export const PremiumPacksCarousel: React.FC<PremiumPacksCarouselProps> = React.m
       features: [
         ...premiumFeatures,
         '🛡️ Seguro RC 1.000.000 € Incluido',
-        '⚡ Rider S-Class (12 W/pax)',
-        '🔒 Bloqueo de Fecha (Price-Lock 72h)',
+        '⚡ Rider S-Class (sonido profesional calibrado)',
+        '🔒 Bloqueo de Fecha (Reserva Garantizada)',
         '🤝 Gestión Concierge Productora EAR'
       ],
       isPremium: true,

@@ -101,7 +101,7 @@ export interface CartContextType {
   totalProvidersCount: number;
   hasCategory: (category: EventServiceCategory) => boolean;
 
-  // Milestone 3: Aritmética de Céntimos Enteros y Split Soberano
+  // Milestone 3: Aritmética de Céntimos Enteros y pago directo transparente
   subtotalCents: number;
   totalCents: number;
   depositCents: number;
@@ -226,11 +226,11 @@ export function computeCryptographicSha256(payload: string): string {
 }
 
 /* ========================================================================== */
-/* ORÁCULO MATEMÁTICO: SPLIT SOBERANO 80/10/10 (HARE-NIEMEYER INTEGER CENTS)  */
+/* ORÁCULO MATEMÁTICO: pago directo transparente (HARE-NIEMEYER INTEGER CENTS)  */
 /* ========================================================================== */
 
 /**
- * Calcula la liquidación canónica del Split Soberano:
+ * Calcula la liquidación canónica del pago directo transparente:
  * - 80% Artistas / Proveedores
  * - 10% EAR OS Infraestructura
  * - 10% VIMUME Impacto Social
@@ -309,7 +309,7 @@ export function calculateHareNiemeyerSplit(
 
   const pendingFinalSettlementCents = Math.max(0, safeTotalCents - safeDepositCents);
 
-  // Sello criptográfico SHA-256 Price-Lock
+  // Sello criptográfico reserva garantizada
   const hashPayload = `${safeTotalCents}:${intProviders}:${intEarOs}:${intVimume}:${safeDepositCents}`;
   const priceLockSha256 = computeCryptographicSha256(hashPayload);
 
@@ -498,7 +498,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const pendingBalanceCents = Math.max(0, subtotalCents - depositCents);
   const liquidacionEventoEur = pendingBalanceCents / 100;
 
-  // Split Soberano reactivo
+  // pago directo transparente reactivo
   const splitBreakdown = useMemo(() => {
     const providerBreakdownInput = items.map((i) => ({
       id: i.providerId ?? i.id,

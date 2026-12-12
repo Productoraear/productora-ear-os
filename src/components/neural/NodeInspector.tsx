@@ -148,7 +148,7 @@ export default function NodeInspector({
           {selectedRole === 'artistas' && (
             <>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex flex-col">
-                <span className="text-[9px] font-mono text-zinc-500 uppercase">Split Soberano</span>
+                <span className="text-[9px] font-mono text-zinc-500 uppercase">pago directo transparente</span>
                 <span className="text-sm font-bold text-white">80% / 10% / 10%</span>
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex flex-col">
@@ -182,7 +182,7 @@ export default function NodeInspector({
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex flex-col">
                 <span className="text-[9px] font-mono text-zinc-500 uppercase">Presión Acústica</span>
-                <span className="text-sm font-bold text-white">12 W/pax Bose F1</span>
+                <span className="text-sm font-bold text-white">sonido profesional calibrado Bose F1</span>
               </div>
             </>
           )}

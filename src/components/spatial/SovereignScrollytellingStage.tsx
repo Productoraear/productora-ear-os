@@ -88,7 +88,7 @@ const SCRUBBER_ACTS: readonly ScrubberAct[] = [
   { id: '01', label: 'Origen', target: 0.0, minPct: 0, maxPct: 24 },
   { id: '02', label: 'Arquitectura', target: 0.36, minPct: 24, maxPct: 52 },
   { id: '03', label: 'Gala 52P', target: 0.62, minPct: 52, maxPct: 76 },
-  { id: '04', label: 'Price-Lock', target: 0.88, minPct: 76, maxPct: 101 },
+  { id: '04', label: 'Reserva Garantizada', target: 0.88, minPct: 76, maxPct: 101 },
 ];
 
 const INTENTION_TO_DOMAIN: Record<PurchaseIntention, SpatialDomain> = {
@@ -165,7 +165,7 @@ const INTENTION_CONFIGS: Record<PurchaseIntention, IntentionTabConfig> = {
       'Tarifa oficial transparente de 550,00 € con suelo promocional desde 350,00 €',
       'Sonorización profesional propia de alta fidelidad: cero acoples ni distorsión',
       'Split 80/10/10: 80% directo al artista para garantizar máxima entrega y puntualidad',
-      'Depósito Price-Lock 100% deducible de la liquidación final',
+      'Depósito Reserva Garantizada 100% deducible de la liquidación final',
     ],
     primaryCta: {
       label: `Reservar Actuación VIP (${DEPOSITO_STRIPE_EUR}€ Fianza Deducible)`,
@@ -874,7 +874,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
         </motion.div>
 
         {/* ════════════════════════════════════════════════════════════════════════ */}
-        {/* ACTO 3 (0.76 - 1.00): TESTIMONIOS 3D (TILT) & TERMINAL STRIPE PRICE-LOCK */}
+        {/* ACTO 3 (0.76 - 1.00): TESTIMONIOS 3D (TILT) & TERMINAL Stripe (reserva segura) */}
         {/* ════════════════════════════════════════════════════════════════════════ */}
         <motion.div
           style={{
@@ -895,7 +895,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                 Contratación Directa en 1 Clic con Fianza Deducible de {DEPOSITO_STRIPE_EUR} €
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 font-sans mt-1">
-                Stripe Price-Lock 100% deducible de la liquidación final y Seating Planner de cortesía (190 € de regalo).
+                Stripe (reserva segura) 100% deducible de la liquidación final y Seating Planner de cortesía (190 € de regalo).
               </p>
             </div>
 
