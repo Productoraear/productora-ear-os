@@ -223,7 +223,7 @@ export const PRODUCTORA_EAR_E78903_PROFILE = {
     { q: '20. ¿Cobráis por horas o por evento?', a: 'Ofrecemos flexibilidad total: tanto packs cerrados por evento como contratación por horas o pases.' },
     { q: '21. Si fuese necesario, ¿podríais trabajar horas extra?', a: 'Sí, siempre que los novios deseen prolongar la fiesta en el mismo evento.' },
     { q: '22. ¿Cómo cobráis las horas extra?', a: 'Entre 150 € y 1.500 € según el número de músicos en escena y el equipamiento técnico desplegado.' },
-    { q: '23. ¿Cómo se efectúa el pago y la reserva?', a: 'Reserva de fecha mediante depósito de 100,00 € (100% deducible del total) vía Stripe Price-Lock, transferencia bancaria, Bizum o efectivo con factura oficial.' },
+    { q: '23. ¿Cómo se efectúa el pago y la reserva?', a: 'Reserva de fecha mediante depósito de 100,00 € (100% deducible del total) vía Stripe Reserva garantizada, transferencia bancaria, Bizum o efectivo con factura oficial.' },
   ],
   promotions12: [
     {
@@ -312,11 +312,11 @@ export const PRODUCTORA_EAR_E78903_PROFILE = {
       type: 'REGALO',
       valueLabel: 'Informe Técnico para tu Finca',
       validFor: 'Fincas con restricción de ruido',
-      description: 'Entregamos a la dirección de tu finca el rider técnico Bose con cálculo de 12 W/pax para evitar cortes en la fiesta.',
+      description: 'Entregamos a la dirección de tu finca el rider técnico Bose con cálculo de sonido profesional calibrado para evitar cortes en la fiesta.',
     },
     {
       id: 'promo-12',
-      title: 'Congelación de Tarifa 2026/2027 (Price-Lock SHA-256)',
+      title: 'Congelación de Tarifa 2026/2027 (precio cerrado garantizado)',
       type: 'OFERTA',
       valueLabel: 'Depósito 100 € Deducibles',
       validFor: 'Agenda 2025 · 2026 · 2027',

@@ -256,7 +256,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
             </span>
           </div>
           <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-            Split 80/10/10
+            Contratación directa transparente
           </span>
         </div>
 

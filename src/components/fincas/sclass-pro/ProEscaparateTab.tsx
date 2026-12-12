@@ -63,14 +63,14 @@ export function ProEscaparateTab() {
     depositPrice: DEPOSITO_STRIPE_EUR,
     kmRate: 1.5,
     hotelSurcharge: 120.0,
-    acousticPower: 12, // W/pax
+    acousticPower: 12, // sonido profesional calibrado
     dbLimit: 75,
     soundSystem: "Bose F1 Model 812 (1000W) + Bose S1 Pro (Batería autónoma inalámbrica)",
     microphones: "Shure Beta 87A vocal condenser cápsula supercardioide",
     powerRequired: "Toma Schuko estándar 230V 16A o Cetac 32A trifásica protegida",
     coverageRadius: "Madrid capital, Toledo, Segovia, Ávila, Guadalajara, Ciudad Real (< 250 km)",
     bio: "Más de 15 años musicalizando enlaces irrepetibles en las fincas más prestigiosas de Madrid y Toledo. Interpretación vocal en directo con repertorio selecto que abarca desde la canción de autor lírica y boleros atemporales hasta pop internacional acústico y jazz lounge. Cero pistas pregrabadas vacías, cero reggaeton estruendoso. Sonido calibrado milimétricamente por debajo de 75 dB SPL para respetar el entorno natural y cumplir la normativa acústica más exigente.",
-    splitExplanation: "Modelo ético de Split 80/10/10: 80% Retribución directa del artista sin intermediarios parásitos; 10% Infraestructura tecnológica EAR OS y pasarela segura Stripe Price-Lock; 10% Fondo VIMUME con certificación de impacto social y deducción fiscal del 80% en IRPF / 50% IS (Ley 49/2002 Modelo 182 AEAT).",
+    splitExplanation: "Modelo ético de Contratación directa transparente: 80% Retribución directa del artista sin intermediarios parásitos; 10% Infraestructura tecnológica EAR OS y pasarela segura Stripe Reserva garantizada; 10% Fondo VIMUME con certificación de impacto social y deducción fiscal del 80% en IRPF / 50% IS (Ley 49/2002 Modelo 182 AEAT).",
     rcInsurance: "Póliza de Responsabilidad Civil Profesional Mapfre 300.000 € en vigor.",
     gallery4k: [
       "https://productoraear.com/media/edwin-agudelo-villa-escorial-4k.webp",
@@ -80,11 +80,11 @@ export function ProEscaparateTab() {
     faqs: [
       {
         q: "¿Cómo se formaliza el bloqueo de fecha?",
-        a: "Mediante depósito de 100,00 € procesado con Stripe Price-Lock SHA-256, 100% deducible de la liquidación final del evento.",
+        a: "Mediante depósito de 100,00 € procesado con Stripe precio cerrado garantizado, 100% deducible de la liquidación final del evento.",
       },
       {
         q: "¿Cumple el equipo con la normativa de ruido de fincas históricas?",
-        a: "Todo el equipamiento Bose opera calibrado por debajo de 75 dB SPL con 12 W/pax y limitador telemático Cesva según Ley 37/2003.",
+        a: "Todo el equipamiento Bose opera calibrado por debajo de 75 dB SPL con sonido profesional calibrado y limitador telemático Cesva según Ley 37/2003.",
       },
       {
         q: "¿Cuál es el punto de partida para el kilometraje?",
@@ -512,7 +512,7 @@ export function ProEscaparateTab() {
                     {formData.depositPrice.toFixed(2)} €
                   </div>
                   <div className="text-[11px] text-zinc-400">
-                    Pasarela Stripe con Price-Lock SHA-256 e invoice instantáneo.
+                    Pasarela Stripe con precio cerrado garantizado e invoice instantáneo.
                   </div>
                 </div>
 
@@ -692,7 +692,7 @@ export function ProEscaparateTab() {
             </div>
           )}
 
-          {/* Section: Split 80/10/10, 5 Formatos, 12 Promociones, 38 Vídeos, Colaboradores & Equipo */}
+          {/* Section: Contratación directa transparente, 5 Formatos, 12 Promociones, 38 Vídeos, Colaboradores & Equipo */}
           {(activeSection === "split" ||
             activeSection === "insurance" ||
             activeSection === "power" ||

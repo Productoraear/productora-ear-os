@@ -257,7 +257,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
 
               <div className="flex items-center justify-between text-[9px] font-mono text-white/40 pt-1">
                 <span>● sonido profesional calibrado Homologados</span>
-                <span>Split 80/10/10</span>
+                <span>Contratación directa transparente</span>
               </div>
             </div>
           </motion.div>
@@ -503,7 +503,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
 
             <div className="flex items-center justify-between text-[10px] font-mono text-white/40 pt-2 border-t border-white/10">
               <span>● sonido profesional calibrado Homologados</span>
-              <span>Split 80/10/10</span>
+              <span>Contratación directa transparente</span>
             </div>
           </div>
         </motion.div>

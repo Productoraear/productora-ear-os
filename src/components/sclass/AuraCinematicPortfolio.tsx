@@ -219,7 +219,7 @@ export default function AuraCinematicPortfolio() {
               { label: 'Bose F1 812 · sonido profesional calibrado', icon: Music },
               { label: '100 € Depósito Stripe SHA-256', icon: Lock },
               { label: 'Sede Central Méntrida (km 0)', icon: MapPin },
-              { label: 'Split 80/10/10 Soberano', icon: ShieldCheck },
+              { label: 'Contratación directa transparente Soberano', icon: ShieldCheck },
               { label: 'B2G Art. 118 LCSP (<14.250€)', icon: CheckCircle2 }
             ].map((token, idx) => {
               const Icon = token.icon;

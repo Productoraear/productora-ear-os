@@ -38,7 +38,7 @@ const initialInvoices: InvoiceRecord[] = [
   {
     id: "inv-001",
     invoiceNumber: "FRA-2026-0042",
-    concept: "Depósito Price-Lock SHA-256 • Bloqueo de Fecha Boda",
+    concept: "Depósito precio cerrado garantizado • Bloqueo de Fecha Boda",
     client: "Isabel & Pareja (17/06/2026 • Madrid)",
     date: "14/09/2026",
     amount: 100.00,
@@ -117,10 +117,10 @@ export function ProBillingTab() {
               Facturación Soberana • 0 € Cuotas Fijas Parásitas
             </div>
             <h2 className="text-2xl lg:text-3xl font-bold font-['Syne'] text-white">
-              Centro de Facturación, Liquidaciones & Stripe Price-Lock
+              Centro de Facturación, Liquidaciones & Stripe Reserva garantizada
             </h2>
             <p className="text-sm text-zinc-400 max-w-3xl leading-relaxed">
-              A diferencia de las suscripciones mensuales tradicionales que cobran cientos de euros al mes sin garantizar bodas, en EAR OS <strong className="text-white">solo facturas cuando cobras</strong>. Split 80/10/10 transparente y certificado de desgravación fiscal Ley 49/2002.
+              A diferencia de las suscripciones mensuales tradicionales que cobran cientos de euros al mes sin garantizar bodas, en EAR OS <strong className="text-white">solo facturas cuando cobras</strong>. Contratación directa transparente transparente y certificado de desgravación fiscal Ley 49/2002.
             </p>
           </div>
 
@@ -158,7 +158,7 @@ export function ProBillingTab() {
       {/* Grid: Left Stripe Generator / Right Invoices List */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        {/* Left Form: Stripe Price-Lock 100€ Link Generator */}
+        {/* Left Form: Stripe Reserva garantizada 100€ Link Generator */}
         <div className="lg:col-span-5 p-6 rounded-2xl border border-[#ecb613]/25 bg-[#08080c] space-y-5">
           <div className="flex items-center gap-2 text-white font-bold text-sm font-['Syne']">
             <CreditCard className="w-4 h-4 text-[#ecb613]" />

@@ -496,7 +496,7 @@ export default function SequentialFunnelSClass({
                   <span>{isLocking ? 'Creando sesión Stripe...' : `Bloquear Fecha · ${quote.deposit}€ Depósito`}</span>
                 </button>
                 <p className="text-[9px] text-white/40 font-mono text-center pb-4">
-                  Depósito 100% deducible · Lock atómico SHA-256 · Split 80/10/10
+                  Depósito 100% deducible · Lock atómico SHA-256 · Contratación directa transparente
                 </p>
               </div>
             )}

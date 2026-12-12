@@ -95,7 +95,7 @@ const modules: PlaybookModule[] = [
   },
   {
     id: "mod-03",
-    title: "El Filtro del Depósito de 100,00 € Stripe Price-Lock",
+    title: "El Filtro del Depósito de 100,00 € Stripe Reserva garantizada",
     duration: "5 min lectura",
     category: "Ventas",
     summary:
@@ -115,7 +115,7 @@ const modules: PlaybookModule[] = [
     summary:
       "Los directores de fincas temen a los músicos ruidosos que provocan quejas de vecinos o multas municipales. Presentarte como un músico calibrado acústicamente te convierte en su proveedor recomendado.",
     keyTakeaway:
-      "Entrega a la finca la ficha técnica Bose con el cálculo de 12 W/pax y limitador < 75 dB antes de que lo pidan.",
+      "Entrega a la finca la ficha técnica Bose con el cálculo de sonido profesional calibrado y limitador < 75 dB antes de que lo pidan.",
     scriptSnippet:
       "«Estimada dirección de [Finca], adjunto el Rider Acústico de Edwin Agudelo para el enlace del [Fecha]. Nuestro equipamiento Bose opera con limitación estricta por debajo de 75 dB SPL y conexión Cetac protegida, garantizando cero molestias.»",
     actionItem:
@@ -123,7 +123,7 @@ const modules: PlaybookModule[] = [
   },
   {
     id: "mod-05",
-    title: "El Argumentario del Split 80/10/10 y la Deducción Fiscal Ley 49/2002",
+    title: "El Argumentario del Contratación directa transparente y la Deducción Fiscal Ley 49/2002",
     duration: "5 min lectura",
     category: "Legal",
     summary:

@@ -197,11 +197,11 @@ export const ProSolicitudesTab: React.FC = () => {
     setTimeout(() => {
       let reply = '';
       if (aiTone === 'concierge') {
-        reply = `Hola ${item.novios}, un placer saludarte. Soy Edwin Agudelo de Productora EAR. Para tu fecha del ${item.fechaEvento}${item.comensales ? ` (${item.comensales})` : ''}, tenemos disponibilidad y nuestro rider acústico Bose F1 812 (< 75 dB SPL) está homologado para garantizar cero problemas de ruido. La tarifa de solista de gala es de 350,00 € con Split 80/10/10. ¿Te viene bien una breve llamada de 5 minutos hoy a las 18:00 para resolver dudas?`;
+        reply = `Hola ${item.novios}, un placer saludarte. Soy Edwin Agudelo de Productora EAR. Para tu fecha del ${item.fechaEvento}${item.comensales ? ` (${item.comensales})` : ''}, tenemos disponibilidad y nuestro rider acústico Bose F1 812 (< 75 dB SPL) está homologado para garantizar cero problemas de ruido. La tarifa de solista de gala es de 350,00 € con Contratación directa transparente. ¿Te viene bien una breve llamada de 5 minutos hoy a las 18:00 para resolver dudas?`;
       } else if (aiTone === 'urgencia') {
-        reply = `Hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaEvento} es de altísima demanda y solo mantenemos un evento por jornada para asegurar excelencia acústica S-Class. Para congelar la tarifa oficial de 350,00 € y bloquear la fecha, operamos con un depósito protegido de 100,00 € en Stripe (Price-Lock). ¿Cuándo podemos hablar 5 minutos?`;
+        reply = `Hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaEvento} es de altísima demanda y solo mantenemos un evento por jornada para asegurar excelencia acústica S-Class. Para congelar la tarifa oficial de 350,00 € y bloquear la fecha, operamos con un depósito protegido de 100,00 € en Stripe (Reserva garantizada). ¿Cuándo podemos hablar 5 minutos?`;
       } else {
-        reply = `Hola ${item.novios}, gracias por tu contacto. Nuestra propuesta para el ${item.fechaEvento} incluye show de 1 hora en directo (2 pases de 30 min), microfonía Shure Beta 87A y sonorización Bose F1 812 (12 W/pax). Además, el 10% del importe se destina a sesiones terapéuticas VIMUME con certificado oficial deducible hasta el 80% en IRPF (Ley 49/2002). Puedes contactarme directo al ${CENTRALITA.display}.`;
+        reply = `Hola ${item.novios}, gracias por tu contacto. Nuestra propuesta para el ${item.fechaEvento} incluye show de 1 hora en directo (2 pases de 30 min), microfonía Shure Beta 87A y sonorización Bose F1 812 (sonido profesional calibrado). Además, el 10% del importe se destina a sesiones terapéuticas VIMUME con certificado oficial deducible hasta el 80% en IRPF (Ley 49/2002). Puedes contactarme directo al ${CENTRALITA.display}.`;
       }
       setGeneratedReply(reply);
       setIsGeneratingAi(false);

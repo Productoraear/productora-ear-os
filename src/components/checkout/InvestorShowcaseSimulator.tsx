@@ -433,7 +433,7 @@ export function InvestorShowcaseSimulator() {
           </h3>
           <p className="text-xs text-zinc-400 font-sans mt-1 max-w-2xl">
             Simula en tiempo real el cobro de la fianza Stripe (reserva segura) (100 €), el disparo del webhook seguro,
-            el reparto exacto Split 80/10/10 en céntimos enteros y la dispersión bancaria inmediata a 3 cuentas virtuales.
+            el reparto exacto Contratación directa transparente en céntimos enteros y la dispersión bancaria inmediata a 3 cuentas virtuales.
           </p>
         </div>
 

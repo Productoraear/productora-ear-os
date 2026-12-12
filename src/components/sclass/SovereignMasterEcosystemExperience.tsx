@@ -189,7 +189,7 @@ export const ECOSYSTEM_ITEMS = [
     reviews: 38,
     image: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=800&auto=format&fit=crop&q=80',
     description: 'Ensamble de cámara y mariachi refinado con arreglos sinfónicos exclusivos para ceremonias y cócteles.',
-    specs: ['Microfonía Shure Beta', '4000W RMS Bose', 'Split 80/10/10']
+    specs: ['Microfonía Shure Beta', '4000W RMS Bose', 'Contratación directa transparente']
   },
   {
     id: 'music-gala-monumental',
@@ -518,7 +518,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
 
             <div className="text-right">
               <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/30 font-bold">
-                Split 80/10/10 Soberano
+                Contratación directa transparente Soberano
               </span>
             </div>
           </div>

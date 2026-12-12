@@ -65,7 +65,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
             PRODUCTORA EAR &bull; EDWIN AGUDELO
           </h2>
           <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">
-            Música en directo, solista acústico de gala, microfonía Shure Beta 87A y sonorización Bose F1 812 (&lt; 75 dB SPL). Operando con Split Soberano 80/10/10 y depósito inmutable de 100 &euro;.
+            Música en directo, solista acústico de gala, microfonía Shure Beta 87A y sonorización Bose F1 812 (&lt; 75 dB SPL). Operando con Contratación directa transparente y depósito inmutable de 100 &euro;.
           </p>
         </div>
 
@@ -261,11 +261,11 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                <span><strong>Split Soberano 80/10/10:</strong> 80% artista, 10% EAR OS, 10% VIMUME deducible (Ley 49/2002).</span>
+                <span><strong>Contratación directa transparente:</strong> 80% artista, 10% EAR OS, 10% VIMUME deducible (Ley 49/2002).</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                <span><strong>Depósito Inmutable 100 &euro; Stripe:</strong> Price-Lock SHA-256 para congelar la fecha.</span>
+                <span><strong>Depósito Inmutable 100 &euro; Stripe:</strong> precio cerrado garantizado para congelar la fecha.</span>
               </li>
             </ul>
           </div>

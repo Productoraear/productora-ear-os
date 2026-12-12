@@ -58,7 +58,7 @@ const TACTICAL_PLAYBOOKS: TacticalPlaybook[] = [
       "Garantizar Rider Técnico mínimo: Microfonía Shure Axient / Beta 87A y seguro RC de 1M€.",
       "Descarga del Workbook Táctico y plan de monetización patrimonial."
     ],
-    actionPayload: "Protocolo The Signal: Split 80/10/10 + Shure Axient + Póliza RC 1M€ + Workbook Táctico."
+    actionPayload: "Protocolo The Signal: Contratación directa transparente + Shure Axient + Póliza RC 1M€ + Workbook Táctico."
   },
   {
     routePattern: /\/(admin\/vimume|vimume|ayuntamientos|b2g)/,

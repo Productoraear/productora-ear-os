@@ -232,7 +232,7 @@ export default function Combo1_VipWeddingGala() {
             onClick={() => setShowSplitDrawer(!showSplitDrawer)}
             className="min-h-[48px] min-w-[48px] touch-manipulation text-[10px] font-mono text-[#ecb613] hover:underline flex items-center justify-center gap-1"
           >
-            <span>Split 80/10/10</span>
+            <span>Contratación directa transparente</span>
             {showSplitDrawer ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
           </button>
         </div>
