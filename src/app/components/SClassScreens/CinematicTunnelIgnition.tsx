@@ -44,7 +44,7 @@ const PROFILE_CONFIG: Record<ProfileContext, {
 }> = {
   ARTIST: {
     title: 'Túnel de Curaduría & Escenario',
-    subtitle: 'The Signal: Evaluación de Diamantes Rojos con split soberano 80/10/10',
+    subtitle: 'The Signal: Evaluación de Diamantes Rojos con contratación directa',
     glowFrom: 'rgba(168, 85, 247, 0.08)',
     glowVia: 'rgba(168, 85, 247, 0.25)',
     glowTo: 'rgba(168, 85, 247, 0.45)',
@@ -95,7 +95,7 @@ const PROFILE_CONFIG: Record<ProfileContext, {
   },
   CLIENT: {
     title: 'Arquitectura de Experiencia Bespoke',
-    subtitle: 'Cálculo acústico 12 W/pax · Haversine KM · Price-Lock SHA-256 (72h)',
+    subtitle: 'Cálculo acústico sonido calibrado · Haversine KM · reserva garantizada (72h)',
     glowFrom: 'rgba(236, 182, 19, 0.08)',
     glowVia: 'rgba(236, 182, 19, 0.25)',
     glowTo: 'rgba(236, 182, 19, 0.45)',
@@ -104,8 +104,8 @@ const PROFILE_CONFIG: Record<ProfileContext, {
     icon: Heart,
     phases: [
       { id: 'intention', label: '01. Intención', desc: 'Captura de mapa de calor emocional: atmosferas de gala, fiesta rompedora o íntimo acústico.' },
-      { id: 'engineering', label: '02. Ingeniería', desc: 'Cálculo de potencia acústica (12 W/pax), radio de cobertura Haversine y rider técnico automático.' },
-      { id: 'sovereignty', label: '03. Soberanía', desc: 'Price-Lock 72h SHA-256 con depósito de 10 € en Stripe. Presupuesto inmutable y trazable.' },
+      { id: 'engineering', label: '02. Ingeniería', desc: 'Cálculo de potencia acústica (sonido calibrado), radio de cobertura Haversine y rider técnico automático.' },
+      { id: 'sovereignty', label: '03. Soberanía', desc: 'reserva garantizada 72h SHA-256 con depósito de 10 € en Stripe. Presupuesto inmutable y trazable.' },
     ],
     optionA: { label: 'Cotización Bespoke', desc: 'Diseña tu experiencia de gala con presupuesto exacto.', href: '/cotizador?mode=bespoke&role=cliente' },
     optionB: { label: 'Producción B2B / Técnica', desc: 'Line Array, ArtNet DMX y rider profesional completo.', href: '/cotizador' },
@@ -295,11 +295,11 @@ export const CinematicTunnelIgnition: React.FC<CinematicTunnelIgnitionProps> = (
           >
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-white/50">
               <ShieldCheck size={12} style={{ color: config.accentColor }} />
-              <span>SHA-256 Price-Lock</span>
+              <span>SHA-256 reserva garantizada</span>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-white/50">
               <Zap size={12} style={{ color: config.accentColor }} />
-              <span>12 W/pax Acústico</span>
+              <span>sonido calibrado Acústico</span>
             </div>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-white/50">
               <Users size={12} style={{ color: config.accentColor }} />

@@ -206,7 +206,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
                   {item.soundLimitDb ? `< ${item.soundLimitDb} dB SPL` : '< 75 dB SPL'}
                 </div>
                 <div className="text-[11px] text-zinc-500 font-sans mt-0.5">
-                  Rider Bose 12 W/pax con limitador certificado
+                  Rider Bose sonido calibrado con limitador certificado
                 </div>
               </div>
 
@@ -238,11 +238,11 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
             </div>
           </div>
 
-          {/* Split Soberano 80/10/10 Legal Shield */}
+          {/* contratación directa Legal Shield */}
           <div className="p-4 rounded-2xl bg-gradient-to-r from-zinc-900 to-zinc-900/80 border border-zinc-800 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613] uppercase tracking-wider">
               <Lock className="w-4 h-4" />
-              Justificación Canónica Split Soberano 80/10/10
+              Justificación Canónica contratación directa
             </div>
             <p className="text-xs text-zinc-300 leading-relaxed">
               Modelo ético protegido: <strong className="text-white">80%</strong> para el artista o ejecutor directo, <strong className="text-white">10%</strong> para infraestructura y telemetría EAR OS, y <strong className="text-white">10%</strong> destinado a sesiones de neuro-musicoterapia en residencias de mayores vía <strong className="text-white">VIMUME</strong> con deducción fiscal de hasta el <strong className="text-emerald-400">80% en IRPF</strong> (Modelo 182 AEAT, Ley 49/2002).

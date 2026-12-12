@@ -19,7 +19,7 @@ interface SchemaProps {
 export const LocalBusinessSchema: React.FC<SchemaProps> = ({
   city = "Madrid",
   serviceName = "Producción de Eventos & Mariachis de Gala",
-  serviceDesc = "Agencia de producción técnica, sonido homologado (12 W/pax) y management exclusivo de Edwin Agudelo. Innovación social VIMUME.",
+  serviceDesc = "Agencia de producción técnica, sonido homologado (sonido calibrado) y management exclusivo de Edwin Agudelo. Innovación social VIMUME.",
   priceRange = "0.50€ - 3.500€",
   canonicalPath = "servicios/mariachis/madrid",
   faqs = []
@@ -154,7 +154,7 @@ export const LocalBusinessSchema: React.FC<SchemaProps> = ({
           "@type": "Organization",
           "name": "Productora EAR"
         },
-        "description": "Tarifa base oficial solista 350 € con fianza de bloqueo de 100 € deducible vía Stripe Price-Lock."
+        "description": "Tarifa base oficial solista 350 € con fianza de bloqueo de 100 € deducible vía Stripe reserva garantizada."
       }
     }
   ];

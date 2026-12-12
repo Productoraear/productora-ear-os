@@ -54,7 +54,7 @@ const ARSENAL_HARDWARE_ITEMS = [
   {
     id: 'bose-f1-line-array',
     name: 'Line Array Bose F1 Model 812 + Subwoofer 118SA',
-    badge: 'Presión Acústica 12W/pax',
+    badge: 'Presión Acústica sonido calibrado',
     rating: '4.9',
     reviews: 58,
     priceTag: 'Desde 490 €',
@@ -98,7 +98,7 @@ const SERVICES_SCLASS_ITEMS = [
     features: [
       'Repertorio Lírico, Boleros de Gala, Rancheras y Pop Lírico',
       'Equipo técnico autónomo Bose S1 Pro / F1 incluido sin coste extra',
-      'Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME',
+      'contratación directa: 80% Artista / 10% EAR OS / 10% VIMUME',
       'Bloqueo inmutable de fecha con Depósito Stripe 100,00 €'
     ]
   },
@@ -274,8 +274,8 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
         `• Invitados: ${selectedPax} pax (Potencia: ${requiredWatts} W RMS)\n` +
         `• Tarifa Base: ${basePrice} €\n` +
         `• Logística desde Méntrida (${distanceKm} km): +${totalLogistics} €\n` +
-        `• Depósito de Bloqueo Inmediato: 100,00 € (Price-Lock SHA-256)\n` +
-        `• Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME\n\n` +
+        `• Depósito de Bloqueo Inmediato: 100,00 € (reserva garantizada)\n` +
+        `• contratación directa: 80% Artista / 10% EAR OS / 10% VIMUME\n\n` +
         `Por favor confírmame disponibilidad para formalizar el enlace de pago.`
       );
       window.open(`https://wa.me/34693693048?text=${text}`, '_blank');
@@ -285,7 +285,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
   // Hormozi $100M Grand Slam Value Stack
   const valueStackItems = [
     { label: `${editableTitle || initialTitle || safeCategory} — Ejecución Artística / Técnica Homologada`, value: basePriceCandidate },
-    { label: 'Rider Acústico 12 W/pax Bose F1 / Shure Beta 87A (Sin alquiler externo)', value: 490 },
+    { label: 'Rider Acústico sonido calibrado Bose F1 / Shure Beta 87A (Sin alquiler externo)', value: 490 },
     { label: 'Certificado de Calibración Acústica < 75 dB SPL (Anti-Sanciones Fincas)', value: 180 },
     { label: 'Póliza de Responsabilidad Civil de 1.000.000 € (Cobertura Directa)', value: 150 },
     { label: 'Gestión Logística Integral desde Hub Méntrida (Puntualidad 100% Cero Fallo)', value: 120 },
@@ -296,12 +296,12 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
   // Preguntas Frecuentes Reales (FAQ Schema)
   const faqs = [
     {
-      q: `¿Cómo funciona la reserva con el Depósito de 100 € (Price-Lock)?`,
-      a: `El depósito de 100,00 € mediante Stripe congela la fecha y la tarifa acordada de forma inmutable durante 72 horas mediante firma digital. El resto del importe se liquida según el contrato y se distribuye con el Split Soberano (80% Artista / 10% EAR OS / 10% VIMUME).`
+      q: `¿Cómo funciona la reserva con el Depósito de 100 € (reserva garantizada)?`,
+      a: `El depósito de 100,00 € mediante Stripe congela la fecha y la tarifa acordada de forma inmutable durante 72 horas mediante firma digital. El resto del importe se liquida según el contrato y se distribuye con el contratación directa (80% Artista / 10% EAR OS / 10% VIMUME).`
     },
     {
       q: `¿Qué ocurre si la finca tiene limitaciones de sonido o vecinos cercanos?`,
-      a: `Cumplimos estrictamente la normativa municipal y el estándar < 75 dB SPL. Nuestro sistema acústico Bose F1 / S1 Pro entrega 12 W/pax con direccionamiento ultra-preciso en sala, garantizando máxima inteligibilidad y emoción sin superar los límites legales.`
+      a: `Cumplimos estrictamente la normativa municipal y el estándar < 75 dB SPL. Nuestro sistema acústico Bose F1 / S1 Pro entrega sonido calibrado con direccionamiento ultra-preciso en sala, garantizando máxima inteligibilidad y emoción sin superar los límites legales.`
     },
     {
       q: `¿Cómo se calcula la logística desde el Hub Central en Méntrida (Toledo)?`,
@@ -318,7 +318,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
     '@context': 'https://schema.org',
     '@type': 'Service',
     'name': editableTitle || initialTitle || `${safeCategory} en ${capitalizedLocation}`,
-    'description': editableDesc || initialDescription || `Servicios de ${safeCategory} en ${capitalizedLocation} con infraestructura técnica directa, sonido Bose 12W/pax y póliza de 1M€.`,
+    'description': editableDesc || initialDescription || `Servicios de ${safeCategory} en ${capitalizedLocation} con infraestructura técnica directa, sonido Bose sonido calibrado y póliza de 1M€.`,
     'provider': {
       '@type': 'LocalBusiness',
       'name': 'Productora EAR',
@@ -460,7 +460,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
           ) : (
             <p className="text-neutral-300 mt-5 text-base md:text-xl max-w-3xl leading-relaxed font-light">
               {editableDesc || initialDescription || (
-                `Infraestructura técnica directa, artistas de conservatorio y ejecución logística homologada en ${capitalizedLocation}. Presupuestos cerrados sin sobrecostes ocultos con Split Soberano 80/10/10 y reserva blindada de 100 €.`
+                `Infraestructura técnica directa, artistas de formación superior y ejecución logística homologada en ${capitalizedLocation}. Presupuestos cerrados sin sobrecostes ocultos con contratación directa y reserva blindada de 100 €.`
               )}
             </p>
           )}
@@ -568,7 +568,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                     onClick={() => handleCotizarExpress(item.name, item.basePrice)}
                     className="w-full py-3 bg-neutral-800 hover:bg-[#ecb613] text-white hover:text-black font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-300 active:scale-95 shadow-md flex items-center justify-center gap-2"
                   >
-                    <span>Reservar con Price-Lock</span>
+                    <span>Reservar con reserva garantizada</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -623,7 +623,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
           </div>
         </section>
 
-        {/* ⚖️ EL ESCUDO DE VALOR: SPLIT SOBERANO 80/10/10 */}
+        {/* ⚖️ EL ESCUDO DE VALOR: contratación directa */}
         <section className="border border-neutral-800 bg-neutral-950/60 rounded-3xl p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-2">
             <div className="text-2xl font-black text-[#ecb613] font-mono">80%</div>

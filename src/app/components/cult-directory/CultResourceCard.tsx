@@ -172,7 +172,7 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
         <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-zinc-400">
           <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1">
             <Volume2 className="w-3 h-3 text-[#ecb613]" />
-            {item.soundLimitDb ? `< ${item.soundLimitDb} dB` : '12 W/pax'}
+            {item.soundLimitDb ? `< ${item.soundLimitDb} dB` : 'sonido calibrado'}
           </span>
           <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1">
             <Zap className="w-3 h-3 text-emerald-400" />

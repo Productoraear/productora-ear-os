@@ -115,7 +115,7 @@ export const CultSubmitListingModal: React.FC<CultSubmitListingModalProps> = ({
                 Proponer Nodo • Alta en Directorio S-Class
               </h2>
               <p className="text-xs font-mono text-zinc-400">
-                Auditoría acústica 12 W/pax, homologación técnica y adhesión al Split Soberano 80/10/10
+                Auditoría acústica sonido calibrado, homologación técnica y adhesión al contratación directa
               </p>
             </div>
           </div>
@@ -275,7 +275,7 @@ export const CultSubmitListingModal: React.FC<CultSubmitListingModalProps> = ({
                   className="mt-0.5 rounded accent-[#ecb613]"
                 />
                 <span className="text-zinc-300">
-                  Acepto el <strong>Split Soberano 80/10/10</strong> (80% ejecutor / 10% EAR OS / 10% VIMUME con deducción fiscal AEAT).
+                  Acepto el <strong>contratación directa</strong> (80% ejecutor / 10% EAR OS / 10% VIMUME con deducción fiscal AEAT).
                 </span>
               </label>
 
@@ -288,7 +288,7 @@ export const CultSubmitListingModal: React.FC<CultSubmitListingModalProps> = ({
                   className="mt-0.5 rounded accent-[#ecb613]"
                 />
                 <span className="text-zinc-300">
-                  Certifico rider acústico <strong>Bose 12 W/pax</strong> y límite de emisión <strong>&lt; 75 dB SPL</strong>.
+                  Certifico rider acústico <strong>Bose sonido calibrado</strong> y límite de emisión <strong>&lt; 75 dB SPL</strong>.
                 </span>
               </label>
 
@@ -301,7 +301,7 @@ export const CultSubmitListingModal: React.FC<CultSubmitListingModalProps> = ({
                   className="mt-0.5 rounded accent-[#ecb613]"
                 />
                 <span className="text-zinc-300">
-                  Acepto bloqueo de fecha mediante depósito inmutable de <strong>100,00 € en Stripe (Price-Lock SHA-256)</strong>.
+                  Acepto bloqueo de fecha mediante depósito inmutable de <strong>100,00 € en Stripe (reserva garantizada)</strong>.
                 </span>
               </label>
             </div>

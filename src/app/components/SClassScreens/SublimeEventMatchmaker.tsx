@@ -381,7 +381,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
               </div>
             </div>
             <div className="text-center text-xs font-mono text-slate-400">
-              ⚡ Presión sonora mínima calculada: <strong>{calculatedWatts} W RMS</strong> (conforme a 12 W/pax).
+              ⚡ Presión sonora mínima calculada: <strong>{calculatedWatts} W RMS</strong> (conforme a sonido calibrado).
             </div>
           </motion.div>
         )}

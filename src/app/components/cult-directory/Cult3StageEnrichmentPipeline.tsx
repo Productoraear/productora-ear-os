@@ -56,7 +56,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
     await new Promise((r) => setTimeout(r, 800));
     addLog(2, `Análisis acústico: Verificando límite de decibelios (< 75 dB SPL) y acometida CETAC 32A`, 'telemetry');
     await new Promise((r) => setTimeout(r, 700));
-    addLog(2, `Split Soberano 80/10/10 verificado: Deducción fiscal 80% IRPF asignada a VIMUME (Ley 49/2002)`, 'telemetry');
+    addLog(2, `contratación directa verificado: Deducción fiscal 80% IRPF asignada a VIMUME (Ley 49/2002)`, 'telemetry');
     await new Promise((r) => setTimeout(r, 600));
     addLog(2, `Etapa 2 Completada: Perfil enriquecido con parámetros S-Class auditados`, 'success');
 
@@ -64,7 +64,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
     setCurrentStage(3);
     addLog(3, `Generando JSON-LD Schema canónico (EventVenue / LocalBusiness)...`, 'info');
     await new Promise((r) => setTimeout(r, 600));
-    addLog(3, `Cálculo de Price-Lock Stripe (100,00 €) con firma criptográfica SHA-256`, 'telemetry');
+    addLog(3, `Cálculo de reserva garantizada Stripe (100,00 €) con firma criptográfica SHA-256`, 'telemetry');
     await new Promise((r) => setTimeout(r, 600));
     addLog(3, `Etapa 3 Completada: Nodo indexado con microdatos SEO y slug homologado`, 'success');
 
@@ -77,7 +77,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
       sourceUrl: targetUrl,
       acoustics: {
         maxDecibels: 74.8,
-        riderCompliance: 'Bose F1 812 / 12W/pax APROBADO',
+        riderCompliance: 'Bose F1 812 / sonido calibrado APROBADO',
         electrical: 'CETAC 32A Trifásica 400V',
       },
       economics: {

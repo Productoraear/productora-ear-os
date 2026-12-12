@@ -135,7 +135,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
             Match Acústico <span className="text-[#ecb613] italic">Por Espacio</span>
           </h2>
           <p className="text-slate-400 text-xs md:text-sm max-w-xl">
-            Ajusta los metros cuadrados de tu salón o finca. El algoritmo calcula la presión sonora requerida (12 W/pax) y te asigna el equipamiento exacto disponible en inventario.
+            Ajusta los metros cuadrados de tu salón o finca. El algoritmo calcula la presión sonora requerida (sonido calibrado) y te asigna el equipamiento exacto disponible en inventario.
           </p>
         </div>
 

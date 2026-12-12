@@ -33,7 +33,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
   // Estado para el Laboratorio de Perfil
   const [artistType, setArtistType] = useState<string>('MARIACHI_GALA');
   const [hasHomologatedRider, setHasHomologatedRider] = useState<boolean>(true);
-  const [formationLevel, setFormationLevel] = useState<string>('CONSERVATORIO');
+  const [formationLevel, setFormationLevel] = useState<string>('formación superior');
 
   const calculateSplit = (total: number) => {
     const artistAmount = total * 0.80;
@@ -129,7 +129,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
                 <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block">Nivel 1 • Gala Institucional</span>
                 <h3 className="text-xl font-black uppercase text-white">Gran Concierto & Mariachi Sinfónico</h3>
                 <p className="text-xs text-slate-400 leading-relaxed font-light">
-                  Formación de 6 a 8 maestros de conservatorio, trajes charros de alta gala bordados a mano, sonorización Bose F1 y microfonía inalámbrica Shure Axient.
+                  Formación de 6 a 8 maestros de formación superior, trajes charros de alta gala bordados a mano, sonorización Bose F1 y microfonía inalámbrica Shure Axient.
                 </p>
                 <div className="pt-2 space-y-1 text-[11px] font-mono text-slate-300">
                   <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Cumplimiento Art. 118 LCSP</div>
@@ -192,7 +192,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
           </motion.div>
         )}
 
-        {/* MÓDULO 2: SIMULADOR DE SPLIT SOBERANO 80/10/10 */}
+        {/* MÓDULO 2: SIMULADOR DE contratación directa */}
         {activeTab === 'SPLIT_CALC' && (
           <motion.div
             key="SPLIT_CALC"

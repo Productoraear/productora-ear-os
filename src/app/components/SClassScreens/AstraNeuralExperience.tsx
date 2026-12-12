@@ -86,7 +86,7 @@ const DANI_ARAGON_MASTERCLASSES = [
     duration: '34 min',
     type: 'LEGAL & GOBERNANZA',
     mentor: 'Dani Aragón & EAR Legal',
-    summary: 'Estructuración de contratos con retención de fecha, póliza de 1M€ y liquidación transparente bajo el Split Soberano 80/10/10.',
+    summary: 'Estructuración de contratos con retención de fecha, póliza de 1M€ y liquidación transparente bajo el contratación directa.',
     audioFile: 'ART_AUDIOS_DE_DANI_ARAGON_FORMACION_PARA_MANAGERS_Y_AR_1.ogg'
   },
   {

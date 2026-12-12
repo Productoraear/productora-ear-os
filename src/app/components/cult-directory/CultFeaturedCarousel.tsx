@@ -36,7 +36,7 @@ export const CultFeaturedCarousel: React.FC<CultFeaturedCarouselProps> = ({
           </span>
         </div>
         <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
-          Pase el cursor para pausar • Auditoría Acústica 12 W/pax
+          Pase el cursor para pausar • Auditoría Acústica sonido calibrado
         </span>
       </div>
 
