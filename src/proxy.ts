@@ -250,7 +250,7 @@ function hasValidAdminSession(request: NextRequest): boolean {
 
   const token = request.cookies.get(EAR_ADMIN_TOKEN_COOKIE)?.value;
   const role = request.cookies.get(EAR_ROLE_COOKIE)?.value;
-  return Boolean(token) && (role === 'admin' || role === 'editor' || role === 'artist' || role === 'provider');
+  return Boolean(token) && (role === 'admin' || role === 'editor' || role === 'artist' || role === 'provider' || role === 'artist' || role === 'provider');
 }
 
 /** Página de geo-restricción (CO) — endurecida y sin dependencias externas. */
