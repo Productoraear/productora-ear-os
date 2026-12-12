@@ -39,7 +39,26 @@ import { resolveLegacyRouteAlias } from '@/lib/routing/legacy-route-aliases';
  *   verificando la session cookie (Firebase __session o ear_admin_token + ear_role).
  * - Atribución de afiliados (Split 80/10/10): /f/[code] y ?ref=[code].
  */
-const ADMIN_PATHS: readonly string[] = ['/admin', '/command-center'];
+/**
+ * Roles con acceso al shell privado (back-office y portales de artista).
+ * Lista cerrada y sin duplicados: `hasValidAdminSession` exige token Y uno de
+ * estos roles. Un rol desconocido (= cookie manipulada) no abre nada.
+ */
+const ADMIN_ROLES: readonly string[] = ['admin', 'editor', 'artist', 'provider'];
+
+const ADMIN_PATHS: readonly string[] = [
+  '/admin',
+  '/command-center',
+  // — Portales privados con sesión obligatoria (P0 2026-12-12) —
+  //   Estaban en `ROUTE_GATING_BYPASS_PREFIXES` + `CERTIFIED_PRODUCTION_ROUTES`
+  //   pero NO en `ADMIN_PATHS`: un visitante anónimo los veía abiertos (SIN
+  //   sesión) hasta que la página resolvía por su cuenta. Aquí el proxy los
+  //   replega a `/login?from=…` ANTES de renderizar (SEC-1: default-deny).
+  '/portal/artista',
+  '/artist',
+  '/dashboard/paciente-cero',
+  '/studio/artist',
+];
 const FIREBASE_SESSION_COOKIE = '__session';
 const EAR_ADMIN_TOKEN_COOKIE = 'ear_admin_token';
 const EAR_ROLE_COOKIE = 'ear_role';
@@ -250,7 +269,7 @@ function hasValidAdminSession(request: NextRequest): boolean {
 
   const token = request.cookies.get(EAR_ADMIN_TOKEN_COOKIE)?.value;
   const role = request.cookies.get(EAR_ROLE_COOKIE)?.value;
-  return Boolean(token) && (role === 'admin' || role === 'editor' || role === 'artist' || role === 'provider' || role === 'artist' || role === 'provider');
+  return Boolean(token) && ADMIN_ROLES.some((allowed) => role === allowed);
 }
 
 /** Página de geo-restricción (CO) — endurecida y sin dependencias externas. */

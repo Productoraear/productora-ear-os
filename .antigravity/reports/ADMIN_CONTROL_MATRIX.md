@@ -25,6 +25,7 @@
 | Ruta | Verbos | Guard | Zod | Escribe |
 | --- | --- | --- | --- | --- |
 | affiliates/route.ts | GET+PATCH+POST+DELETE | requireAdmin | sí | sí |
+| agents/capability-override/route.ts | GET+POST | requireAdmin | sí | no |
 | artists/route.ts | GET | requireAdmin | sí | no |
 | automation-config/route.ts | GET+PATCH | requireAdmin | no | no |
 | cockpit/route.ts | GET | requireAdmin | no | no |
@@ -35,6 +36,7 @@
 | demand-map/route.ts | GET | requireAdmin | sí | no |
 | dispatch/lock/route.ts | POST+DELETE | requireAdmin | no | no |
 | dispatch/route.ts | GET | requireAdmin | no | no |
+| edwin-galeria/route.ts | GET+POST | requireAdmin | sí | no |
 | fleet/route.ts | GET+PATCH+POST | requireAdmin | sí | sí |
 | gpu-status/route.ts | GET+POST | requireAdmin | sí | no |
 | home-acts/route.ts | GET+PATCH | requireAdmin | sí | no |
@@ -84,4 +86,4 @@
 | stripeConnectActions.ts | SIN GUARD | sí |
 | vendorAuthActions.ts | SIN GUARD | sí |
 
-**RESUMEN**: 13 enlaces UI→API en /admin/control · 0 fachadas/401 · 42 endpoints mapeados.
+**RESUMEN**: 13 enlaces UI→API en /admin/control · 0 fachadas/401 · 44 endpoints mapeados.
