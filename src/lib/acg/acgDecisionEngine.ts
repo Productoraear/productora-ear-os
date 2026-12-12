@@ -97,7 +97,7 @@ export const DECISION_STEPS: readonly DecisionStep[] = [
     label: 'Espacio',
     nickname: 'Airbnb',
     accent: ACG_ACCENT.cyan,
-    hint: 'Reserva inmutable con Price-Lock',
+    hint: 'Reserva inmutable con Reserva garantizada',
   },
   {
     id: 'plan',
