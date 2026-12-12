@@ -23,7 +23,7 @@ En el actual México, el proceso de conformación de las diversas manifestacione
     title: 'Festival Internacional de Guadalajara',
     tagline: 'El Encuentro Internacional del Mariachi y la Charrería en Jalisco',
     content: `
-Guadalajara (Jalisco, México) celebra anualmente el más grande y simbólico festival en honor al género del mariachi. Es el epicentro donde se congregan las mejores agrupaciones del mundo (Mariachi Vargas de Tecalitlán, Mariachi Nuevo Tecalitlán) junto a orquestas filarmónicas. Edwin Agudelo traslada este rigor de conservatorio y pureza estilística a cada escenario y evento en España y Europa.
+Guadalajara (Jalisco, México) celebra anualmente el más grande y simbólico festival en honor al género del mariachi. Es el epicentro donde se congregan las mejores agrupaciones del mundo (Mariachi Vargas de Tecalitlán, Mariachi Nuevo Tecalitlán) junto a orquestas filarmónicas. Edwin Agudelo traslada este rigor de formación superior y pureza estilística a cada escenario y evento en España y Europa.
     `.trim()
   },
   {
@@ -41,7 +41,7 @@ Los músicos del mariachi adoptaron el traje de charro como máxima seña de ide
     title: 'Guía para Contratar un Mariachi de Élite',
     tagline: 'Formaciones de 5 a 13 Músicos · Precios Claros Sin Sorpresas',
     content: `
-¿Cuántas personas conforman un mariachi profesional? En nuestro caso llevamos como base la figura del mariachi moderno: desde solista y cuarteto hasta formaciones completas de 5 a 13 maestros de conservatorio (2-4 violines, 2 trompetas, vihuela, guitarrón y voz tenor). El precio es transparente y cerrado, garantizando puntualidad milimétrica, trajes impecables y sonido de alta fidelidad 12 W/pax sin distorsión.
+¿Cuántas personas conforman un mariachi profesional? En nuestro caso llevamos como base la figura del mariachi moderno: desde solista y cuarteto hasta formaciones completas de 5 a 13 maestros de formación superior (2-4 violines, 2 trompetas, vihuela, guitarrón y voz tenor). El precio es transparente y cerrado, garantizando puntualidad milimétrica, trajes impecables y sonido de alta fidelidad sonido calibrado sin distorsión.
     `.trim()
   },
   {
@@ -62,7 +62,7 @@ const FAQS_MARIACHI = [
   },
   {
     q: '¿Cómo garantizáis que el volumen no resulte excesivo en espacios cerrados o restaurantes?',
-    a: 'Gracias a nuestra ingeniería acústica EAR a 12 W/pax y el uso de microfonía inalámbrica con control digital de sala, ecualizamos el directo para que la voz del tenor y los instrumentos suenen cristalinos y envolventes sin saturar la conversación de los invitados.'
+    a: 'Gracias a nuestra ingeniería acústica EAR a sonido calibrado y el uso de microfonía inalámbrica con control digital de sala, ecualizamos el directo para que la voz del tenor y los instrumentos suenen cristalinos y envolventes sin saturar la conversación de los invitados.'
   },
   {
     q: '¿Qué indumentaria visten los integrantes de la agrupación?',
@@ -121,7 +121,7 @@ export const EdwinMariachiCulture: React.FC = () => {
               </div>
 
               <div className="pt-4 border-t border-white/5 text-[9px] font-mono text-white/30 uppercase">
-                Productora EAR • Conservatorio Tradicional
+                Productora EAR • Formación Superior Tradicional
               </div>
             </div>
           ))}

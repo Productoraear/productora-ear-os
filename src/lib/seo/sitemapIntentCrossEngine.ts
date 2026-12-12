@@ -40,7 +40,7 @@ export const OMNI_INTENT_DICTIONARY: Record<string, {
     provider: 'Edwin Agudelo',
     price: '350 €',
     url: '/artistas/edwin-agudelo',
-    highlight: 'Tenor lírico de conservatorio con equipo Bose F1 incluido. Repertorio de mariachi, boleros y lírica.'
+    highlight: 'Tenor lírico de formación superior con equipo Bose F1 incluido. Repertorio de mariachi, boleros y lírica.'
   },
   villa_escorial: {
     keywords: ['villa escorial', 'escorial park', 'finca escorial', 'finca madrid', 'finca bodas', 'finca 30 personas', 'finca con alojamiento', 'finca piscina'],
@@ -56,7 +56,7 @@ export const OMNI_INTENT_DICTIONARY: Record<string, {
     provider: 'Productora EAR DJ',
     price: '450 €',
     url: '/bodas/dj',
-    highlight: 'Cabina Pioneer DJ, sonido Bose a 12 W/pax, iluminación DMX y garantía 0% cancelaciones con retén de relevo en <90 min.'
+    highlight: 'Cabina Pioneer DJ, sonido Bose a sonido calibrado, iluminación DMX y garantía 0% cancelaciones con retén de relevo en <90 min.'
   },
   mariachis_gala: {
     keywords: ['mariachi', 'mariachis', 'serenata', 'rancheras', 'charro', 'mañanitas'],
@@ -64,7 +64,7 @@ export const OMNI_INTENT_DICTIONARY: Record<string, {
     provider: 'Productora EAR Mariachis',
     price: '750 €',
     url: '/mariachis',
-    highlight: '5 maestros de conservatorio uniformados de gala charra con trompetas, violines, vihuela y guitarrón.'
+    highlight: '5 maestros de formación superior uniformados de gala charra con trompetas, violines, vihuela y guitarrón.'
   },
   sonido_audiovisuales: {
     keywords: ['sonido', 'altavoces', 'pantalla led', 'pantallas', 'iluminacion', 'microfono', 'bose', 'alquiler sonido'],
@@ -72,7 +72,7 @@ export const OMNI_INTENT_DICTIONARY: Record<string, {
     provider: 'Productora EAR Técnica',
     price: 'Desde 250 €',
     url: '/alquiler-equipos-sonido-audiovisuales',
-    highlight: 'Sistemas Bose F1, microfonía Shure Axient Digital y Pantallas LED Novastar P2.9 4K (12 W/pax Ley 37/2003).'
+    highlight: 'Sistemas Bose F1, microfonía Shure Axient Digital y Pantallas LED Novastar P2.9 4K (sonido calibrado Ley 37/2003).'
   },
   catering_brasas: {
     keywords: ['catering', 'brasas', 'parrillada', 'fuego', 'chuletón', 'sarmiento', 'asado'],
@@ -102,7 +102,7 @@ export const OMNI_INTENT_DICTIONARY: Record<string, {
     keywords: ['vimume', 'residencia', 'ancianos', 'alzheimer', 'musicoterapia', 'demencia', 'tercera edad', '40 hz'],
     service: 'Neuro-Musicoterapia VIMUME (Protocolo Gamma 40 Hz)',
     provider: 'VIMUME by Productora EAR',
-    price: '10% Split Soberano',
+    price: '10% contratación directa',
     url: '/vimume',
     highlight: 'Desescalada del 74% en psicofármacos en mayores, 80% deducción fiscal (Ley 49/2002) y SROI certificado 4.85x.'
   }
@@ -188,7 +188,7 @@ export function matchSitemapIntent(query: string, userProvincia?: string): Inten
     canonicalPhone: '+34 693 693 048',
     canonicalEmail: 'productoraear@gmail.com',
     confidence: 0.5,
-    highlightText: 'Infraestructura técnica para bodas y galas con depósito protegido de 100 € en Stripe y Split 80/10/10.',
+    highlightText: 'Infraestructura técnica para bodas y galas con depósito protegido de 100 € en Stripe y contratación directa transparente.',
     provincia: matchedProv,
     provinciaName: matchedProvName
   };

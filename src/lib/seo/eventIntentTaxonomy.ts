@@ -227,7 +227,7 @@ export const ACOUSTIC_PROFILES: Readonly<Record<AcousticContext, AcousticProfile
     minDb: 90,
     maxDb: 102,
     control: 'Line array con limitador y técnico FOH dedicado',
-    note: 'Más de 1.000 asistentes: 12 W/pax como base de cálculo del sistema.',
+    note: 'Más de 1.000 asistentes: sonido calibrado como base de cálculo del sistema.',
   },
 };
 

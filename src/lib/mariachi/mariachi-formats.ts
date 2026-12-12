@@ -98,8 +98,8 @@ export const MARIACHI_FORMATS: readonly MariachiFormat[] = Object.freeze([
     members: 8,
     basePrice: tierPrice('grupo-13-mariachi-premium'),
     description:
-      'Agrupación sinfónica completa: 3 violines, 2 trompetas, vihuela, guitarrón y guitarra española. Acústica 12 W/pax.',
-    recommendedFor: 'Fiestas patronales B2G, grandes auditorios y eventos VIP',
+      'Agrupación sinfónica completa: 3 violines, 2 trompetas, vihuela, guitarrón y guitarra española. Acústica profesional calibrada.',
+    recommendedFor: 'Fiestas patronales e institucionales, grandes auditorios y eventos VIP',
     depositAmount: DEPOSITO_STRIPE_EUR,
     repertoireCount: 35,
   },

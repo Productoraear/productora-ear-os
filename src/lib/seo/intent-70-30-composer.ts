@@ -181,14 +181,14 @@ export function composeIntentLanding(input: ComposeLandingInput): ComposedIntent
   // BLOQUE 2 (TRANSACCIONAL): Formatos y Price-Lock
   // ──────────────────────────────────────────────────────────────────────────
   const t2H_A = ['Modalidades de Contratación', 'Formatos Disponibles', 'Escalabilidad de Elenco', 'Configuraciones de Servicio'];
-  const t2H_B = [`y Bloqueo con Depósito de ${depositEur} € en ${t}`, `y Garantía Price-Lock (${depositEur} €) para ${s}`, `con Señal Deducible de ${depositEur} € en ${c}`];
+  const t2H_B = [`y Bloqueo con Depósito de ${depositEur} € en ${t}`, `y Garantía precio garantizado (${depositEur} €) para ${s}`, `con Señal Deducible de ${depositEur} € en ${c}`];
   const t2Heading = `${subPick(t2H_A, key, 't2h_a')} ${subPick(t2H_B, key, 't2h_b')}`;
 
   const t2S1_A = [`En ${t} adaptamos ${s} según la envergadura del festejo:`, `Para celebraciones en recintos de ${c} puede optar entre`, `Las alternativas para ${t} permiten contratar ${s}`, `Disponemos de formatos flexibles para su enlace en ${p}:`];
   const t2S1_B = [`desde pase solista a ${BASE_SOLISTA} € hasta quinteto ampliado (+${SUPLEMENTO_QUINTETO} € en ${c}). `, `el formato individual de referencia (${BASE_SOLISTA} € en ${t}) o la agrupación de gala (+${SUPLEMENTO_QUINTETO} €). `, `en modalidad solista desde ${BASE_SOLISTA} € o reforzar con quinteto completo (+${SUPLEMENTO_QUINTETO} € en ${p}). `, `pase unipersonal a ${BASE_SOLISTA} € para cóctel íntimo o despliegue en quinteto (+${SUPLEMENTO_QUINTETO} € en ${t}). `];
   const t2S1 = `${subPick(t2S1_A, key, 't2s1_a')} ${subPick(t2S1_B, key, 't2s1_b')}`;
 
-  const t2S2_A = [`El bloqueo de fecha se consolida mediante Stripe Price-Lock`, `Con un anticipo vinculante de ${depositEur} € en pasarela cifrada SHA-256,`, `Abonando ${depositEur} € de fianza técnica por servidor seguro,`, `La entrega de ${depositEur} € vía pasarela bancaria oficial`];
+  const t2S2_A = [`El bloqueo de fecha se consolida mediante Stripe precio garantizado`, `Con un anticipo vinculante de ${depositEur} € en pasarela cifrada SHA-256,`, `Abonando ${depositEur} € de fianza técnica por servidor seguro,`, `La entrega de ${depositEur} € vía pasarela bancaria oficial`];
   const t2S2_B = [`con señal de ${depositEur} €, congelando el precio y asignando la cuadrilla en ${t}. `, `su cita de ${s} queda reservada en exclusiva en el calendario de ${c}. `, `la plataforma retiene la fecha en ${p} e impide contrataciones concurrentes en ${t}. `, `emite la credencial de reserva con tarifa inamovible para su evento en ${t}. `];
   const t2S2 = `${subPick(t2S2_A, key, 't2s2_a')} ${subPick(t2S2_B, key, 't2s2_b')}`;
 
@@ -201,11 +201,11 @@ export function composeIntentLanding(input: ComposeLandingInput): ComposedIntent
   // ──────────────────────────────────────────────────────────────────────────
   // BLOQUE 3 (TRANSACCIONAL): Split Soberano 80/10/10
   // ──────────────────────────────────────────────────────────────────────────
-  const t3H_A = ['Blindaje Jurídico y Split Soberano 80/10/10', 'Transparencia Retributiva y Facturación Ética', 'Estructura Financiera S-Class y Responsabilidad Social'];
+  const t3H_A = ['Blindaje Jurídico y Contratación directa transparente', 'Transparencia Retributiva y Facturación Ética', 'Estructura Financiera S-Class y Responsabilidad Social'];
   const t3H_B = [`en ${p}`, `para ${s} en ${t}`, `en la Comarca de ${c}`];
   const t3Heading = `${subPick(t3H_A, key, 't3h_a')} ${subPick(t3H_B, key, 't3h_b')}`;
 
-  const t3S1_A = [`La prestación de ${s} en ${t}`, `Aplicamos el Split Soberano en ${p}:`, `Garantizamos equidad salarial en ${c}:`, `El marco ético de contratación en ${p}`];
+  const t3S1_A = [`La prestación de ${s} en ${t}`, `Aplicamos el contratación directa en ${p}:`, `Garantizamos equidad salarial en ${c}:`, `El marco ético de contratación en ${p}`];
   const t3S1_B = [`retribuye con el 80% íntegro a los profesionales ejecutores asignados a ${c}. `, `el 80% va directo a los técnicos y artistas destinados a su festejo en ${t}. `, `un 80% de los fondos remunera sin intermediación al personal que actúa en ${t}. `, `reserva el 80% del importe para quienes operan el servicio directamente en ${t}. `];
   const t3S1 = `${subPick(t3S1_A, key, 't3s1_a')} ${subPick(t3S1_B, key, 't3s1_b')}`;
 
@@ -255,7 +255,7 @@ export function composeIntentLanding(input: ComposeLandingInput): ComposedIntent
   const t5S2_B = [`la orden nominal de ${s} con bloqueo oficial de agenda y recibo para ${t}.`, `la plaza de ${s} con asignación expresa de profesionales para ${t}.`, `la póliza de cobertura de relevo y el contrato blindado de ${s} en ${c}.`, `el bloqueo exclusivo en el calendario de ${p} y remite las credenciales para ${t}.`];
   const t5S2 = `${subPick(t5S2_A, key, 't5s2_a')} ${subPick(t5S2_B, key, 't5s2_b')}`;
 
-  const t5S3_A = [`Toda transacción cuenta con registro SHA-256`, `El comprobante de Stripe Price-Lock asegura`, `La pasarela bancaria expide recibo con validez jurídica`, `Se establece un marco contractual directo y transparente`];
+  const t5S3_A = [`Toda transacción cuenta con registro SHA-256`, `El comprobante de Stripe precio garantizado asegura`, `La pasarela bancaria expide recibo con validez jurídica`, `Se establece un marco contractual directo y transparente`];
   const t5S3_B = [`e idempotencia mercantil, garantizando reembolso si la fecha estuviera ocupada en ${t}.`, `las condiciones pactadas contra incrementos de temporada alta en ${c}.`, `acreditando el pago seguro y la exclusividad del servicio en ${p} para ${t}.`, `erradicando comisiones ocultas y sobrecostes imprevistos en ${t}.`];
   const t5S3 = `${subPick(t5S3_A, key, 't5s3_a')} ${subPick(t5S3_B, key, 't5s3_b')}`;
 
@@ -320,7 +320,7 @@ export function composeIntentLanding(input: ComposeLandingInput): ComposedIntent
       wordCount: countWords(t1Body),
     },
     {
-      id: 'formatos-price-lock',
+      id: 'formatos-precio garantizado',
       kind: 'transactional',
       heading: t2Heading,
       body: t2Body,

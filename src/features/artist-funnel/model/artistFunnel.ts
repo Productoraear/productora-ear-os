@@ -86,11 +86,11 @@ export const ARTIST_FUNNEL_TIPS: readonly FunnelTip[] = [
     {
         step: 4,
         title: 'Rider acústico por contexto (Ley 37/2003 del Ruido)',
-        body: 'Bodas y fincas 85-90 dBA exterior / 80-85 dBA interior. Solista 70-80 dBA. Límite de salud pública < 75 dB SPL y 12 W/pax. El cumplimiento técnico vende confianza.',
+        body: 'Bodas y fincas 85-90 dBA exterior / 80-85 dBA interior. Solista 70-80 dBA. Límite de salud pública < 75 dB SPL y sonido calibrado. El cumplimiento técnico vende confianza.',
     },
     {
         step: 5,
-        title: 'Split Soberano 80/10/10 sin cuotas fijas',
+        title: 'Contratación directa transparente sin cuotas fijas',
         body: `${Math.round(SPLIT_SOBERANO.artista * 100)}% Artista ejecutor · ${Math.round(SPLIT_SOBERANO.earOs * 100)}% Infraestructura EAR OS · ${Math.round(SPLIT_SOBERANO.vimume * 100)}% VIMUME (impacto social deducible). Retribución directa, sin intermediarios.`,
     },
 ];

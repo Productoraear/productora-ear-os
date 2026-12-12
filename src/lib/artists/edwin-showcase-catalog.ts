@@ -379,7 +379,7 @@ export const EDWIN_SHOWCASE_PACKS: readonly EdwinShowcasePack[] = Object.freeze(
       'Sonido profesional',
       'Show de una hora',
       'Fotos con el grupo y el artista',
-      'Músicos de conservatorio con traje de gala',
+      'Músicos de formación superior con traje de gala',
       'Exclusividad en la fecha',
     ],
     priceLabel: `Desde ${formatEur(MARIACHI_FORMATS[1].basePrice)}`,

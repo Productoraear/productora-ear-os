@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'catering homologado',
     'wedding planners espana',
     'prescriptores b2b eventos',
-    'split 80/10/10',
+    'contratación directa transparente',
   ],
   alternates: {
     canonical: CANONICAL_URL,
@@ -62,7 +62,7 @@ const ALIANZAS_JSON_LD = {
   '@type': 'Service',
   name: 'Programa de Alianzas Estratégicas & Prescriptores B2B EAR OS',
   description:
-    'Alianzas comerciales para fincas, wedding planners y prescriptores con liquidación de comisiones Split 80/10/10 y reserva protegida.',
+    'Alianzas comerciales para fincas, wedding planners y prescriptores con liquidación de comisiones contratación directa transparente y reserva protegida.',
   serviceType: 'Alianzas estratégicas B2B para eventos',
   areaServed: {
     '@type': 'Country',

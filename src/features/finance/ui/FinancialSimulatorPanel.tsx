@@ -133,11 +133,11 @@ export function FinancialSimulatorPanel() {
           </div>
         </div>
 
-        {/* Resumen y Split Soberano */}
+        {/* Resumen y contratación directa */}
         <div className="lg:col-span-5 space-y-4">
           <div className="p-6 rounded-2xl bg-black/80 border border-[#ecb613]/30 space-y-4 shadow-xl">
             <h4 className="text-xs font-mono uppercase tracking-widest text-[#ecb613] flex items-center gap-2">
-              <ShieldCheck size={14} /> Split Soberano 80/10/10 en Talento
+              <ShieldCheck size={14} /> Contratación directa transparente en Talento
             </h4>
 
             <div className="space-y-2 text-xs font-mono pt-2 border-t border-white/10">

@@ -133,7 +133,7 @@ export const ArsenalPoblacionLanding: React.FC<ArsenalPoblacionLandingProps> = (
               <Volume2 size={13} /> Calibración Acústica Territorial • {profile.poblacionName}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-white uppercase font-syne tracking-tight">
-              Ingeniería Acústica 12 W/pax y Preservación de Recinto
+              Ingeniería Acústica profesional calibrada y Preservación de Recinto
             </h2>
             <p className="text-neutral-300 text-xs sm:text-sm font-light leading-relaxed">
               En {profile.poblacionName} calculamos matemáticamente la potencia necesaria según el aforo y la arquitectura del recinto. Aplicamos limitadores de corte suave para respetar el límite de {profile.maxDbLimit} dB SPL, garantizando que el discurso, la música en vivo y el baile suenen con nitidez cristalina y pegada sin riesgo de sanciones municipales.
@@ -363,7 +363,7 @@ export const ArsenalPoblacionLanding: React.FC<ArsenalPoblacionLandingProps> = (
             <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
               <Lock size={20} />
             </div>
-            <h3 className="text-sm font-bold text-white font-syne">Price-Lock SHA-256</h3>
+            <h3 className="text-sm font-bold text-white font-syne">precio garantizado</h3>
             <p className="text-neutral-400 text-[11px] font-sans font-light">
               Fianza de 100,00 € con bloqueo de tarifa y stock nominal durante 72 horas para tu fecha.
             </p>

@@ -449,14 +449,14 @@ const MUSIC: readonly string[] = Object.freeze([
 /** Banco técnico-acústico (10 variantes, Ley 37/2003 y 12 W/pax). */
 const TECH: readonly string[] = Object.freeze([
     'En sonido, la referencia legal es la Ley 37/2003 del Ruido: {noise}, con medición previa en el montaje.',
-    'El rider deja el límite en {noise}; el límite de salud pública general es {spl} dB SPL y {watts} W/pax.',
+    'El rider deja el límite en {noise}; el límite de salud pública general es {spl} dB SPL y {watts} calibrado.',
     'La normativa acústica marca {noise}; el refuerzo sonoro se ajusta a esa cifra y se mide con sonómetro.',
     'Para el equipo de música, el techo se pacta por escrito: {noise}, con la Ley 37/2003 como marco.',
-    'La producción trabaja a {noise} y con {watts} W/pax; si el espacio exige menos, se baja sin discutir.',
+    'La producción trabaja a {noise} y con {watts} calibrado; si el espacio exige menos, se baja sin discutir.',
     'Sobre ruido no hay improvisación: {noise} y comprobación con sonómetro antes de abrir puertas.',
     'El montaje se calibra a {noise}, con la Ley 37/2003 del Ruido como referencia obligada.',
     'Si hay vecinos o horario de cierre, el límite baja: {noise} es techo, no objetivo.',
-    'La potencia se dimensiona a {watts} W/pax y el nivel se mantiene por debajo de {spl} dB SPL.',
+    'La potencia se dimensiona a {watts} calibrado y el nivel se mantiene por debajo de {spl} dB SPL.',
     'Todo montaje pasa por sonómetro y por el límite de {noise}; el técnico firma la medición si el espacio lo pide.',
 ]);
 
@@ -524,11 +524,11 @@ const INTENT_ANGLES: readonly string[] = Object.freeze([
 
 /** Rider acústico exclusivo de intención (6 variantes). */
 const INTENT_TECH: readonly string[] = Object.freeze([
-    'El rider se entrega con el presupuesto: techo de {noise}, {watts} W/pax y límite de salud pública por debajo de {spl} dB SPL.',
+    'El rider se entrega con el presupuesto: techo de {noise}, {watts} calibrado y límite de salud pública por debajo de {spl} dB SPL.',
     'Si el espacio pide menos volumen del pactado, la producción baja el nivel sin romper el evento.',
     'La medición se hace antes del evento con sonómetro y se anota en el parte de montaje.',
     'La normativa aplicable es la Ley 37/2003 del Ruido; el techo para este formato es {noise}.',
-    'El equipo se dimensiona a {watts} W/pax para no tapar voces ni forzar el sistema.',
+    'El equipo se dimensiona a {watts} calibrado para no tapar voces ni forzar el sistema.',
     'En interiores con vecinos, el límite se rebaja al que fije el espacio, siempre por debajo de {spl} dB SPL.',
 ]);
 
@@ -827,7 +827,7 @@ function buildFaqs(context: CopyContext): readonly EventFaq[] {
                       '¿Cómo se documenta el pago?',
                       '¿Qué incluye el precio final?',
                   ]),
-                  answer: `El servicio se documenta con presupuesto desglosado y factura. El depósito de ${depositLabel} se descuenta íntegro del total y la liquidación aplica el split soberano 80/10/10 del SSOT de EAR OS.`,
+                  answer: `El servicio se documenta con presupuesto desglosado y factura. El depósito de ${depositLabel} se descuenta íntegro del total y la liquidación aplica el Contratación directa transparente del SSOT de EAR OS.`,
               };
 
     return [
@@ -869,7 +869,7 @@ function buildFaqs(context: CopyContext): readonly EventFaq[] {
                 '¿Cumple la normativa de ruido?',
                 '¿Se mide el volumen en el evento?',
             ]),
-            answer: `La Ley 37/2003 del Ruido fija el marco. En este formato el techo es ${context.vertical.noiseRange}, con ${WATTS_PER_PAX} W/pax y un límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. Si el espacio exige menos, se baja antes de empezar.`,
+            answer: `La Ley 37/2003 del Ruido fija el marco. En este formato el techo es ${context.vertical.noiseRange}, con ${WATTS_PER_PAX} calibrado y un límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. Si el espacio exige menos, se baja antes de empezar.`,
         },
         {
             question: ask('q-deposit', [
@@ -902,7 +902,7 @@ function buildSections(
         },
         {
             heading: 'Acústica, kilómetros y verificación',
-            body: `En acústica se aplica la Ley 37/2003 del Ruido con un techo de ${context.vertical.noiseRange}, ${WATTS_PER_PAX} W/pax y límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. En desplazamientos, el cómputo parte de la dirección fiscal del proveedor: ${LOGISTICA_KM_EXENTOS} km exentos y ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir de ahí, medidos por GPS.`,
+            body: `En acústica se aplica la Ley 37/2003 del Ruido con un techo de ${context.vertical.noiseRange}, ${WATTS_PER_PAX} calibrado y límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. En desplazamientos, el cómputo parte de la dirección fiscal del proveedor: ${LOGISTICA_KM_EXENTOS} km exentos y ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir de ahí, medidos por GPS.`,
         },
     ];
 }
@@ -1150,13 +1150,13 @@ function buildLanding(seed: LandingSeed): EventLanding {
     });
 
     const stripeSessionId = earEventosSha256(
-        `ear-os:productora-ear:${seed.slug}:price-lock:deposit:${DEPOSITO_STRIPE_EUR.toFixed(2)}`,
+        `ear-os:productora-ear:${seed.slug}:precio garantizado:deposit:${DEPOSITO_STRIPE_EUR.toFixed(2)}`,
     );
     const priceLockSha256 = earEventosSha256(
         stableStringify({
             amountEur: DEPOSITO_STRIPE_EUR,
             currency: 'EUR',
-            mode: 'price-lock-sha256',
+            mode: 'precio garantizado-sha256',
             split: SPLIT_SOBERANO,
         }),
     );

@@ -433,10 +433,10 @@ export function analyzeNeuralIntent(rawQuery: string): NeuralIntentResult {
       category: 'SOUND_HARDWARE',
       badge: 'STOCK EN TIEMPO REAL · INFRAESTRUCTURA S-CLASS',
       headline: `DISPONIBILIDAD CONFIRMADA: ${detectedUnits} ALTAVOCES EN ${loc.toUpperCase()}`,
-      responseHtml: `Stock verificado para despliegue en **${loc}**. Para un aforo previsto de **${detectedPax} personas**, la norma técnica requiere **${calculatedWatts} W RMS** (12 W/pax). **Sistemas en inventario:** Bose F1 Model 812, Bose S1 Pro y columnas JBL PRX ONE. **Incluye:** Soportes telescópicos reforzados, cableado balanceado XLR de 10m, mesa de sonido con receptor Bluetooth para reproducir desde móvil y micrófono inalámbrico Shure. Tarifa oficial desde 180 € con montaje y soporte técnico in situ.`,
+      responseHtml: `Stock verificado para despliegue en **${loc}**. Para un aforo previsto de **${detectedPax} personas**, la norma técnica requiere **${calculatedWatts} W RMS** (sonido calibrado). **Sistemas en inventario:** Bose F1 Model 812, Bose S1 Pro y columnas JBL PRX ONE. **Incluye:** Soportes telescópicos reforzados, cableado balanceado XLR de 10m, mesa de sonido con receptor Bluetooth para reproducir desde móvil y micrófono inalámbrico Shure. Tarifa oficial desde 180 € con montaje y soporte técnico in situ.`,
       primaryActionLabel: 'VER ARSENAL TÉCNICO & DISPONIBILIDAD IN SITU →',
       primaryActionUrl: `/arsenal?cat=sonido&q=altavoces&provincia=${locSlug}`,
-      secondaryActionLabel: 'RESERVAR CON PRICE-LOCK 100 €',
+      secondaryActionLabel: 'RESERVAR CON precio garantizado 100 €',
       secondaryActionUrl: `/alquiler?cat=altavoces&provincia=${locSlug}&pax=${detectedPax}&m2=${Math.max(Math.round(detectedPax * 1.5), 40)}`,
       isCustomRedirect: true
     };
@@ -494,8 +494,8 @@ export function analyzeNeuralIntent(rawQuery: string): NeuralIntentResult {
       category: 'MARIACHI_ARTIST',
       badge: 'CONTRATACIÓN DIRECTA S-CLASS · REPERTORIO DE AUTOR',
       headline: `EDWIN AGUDELO & SHOW DE MARIACHI DE GALA EN ${loc.toUpperCase()}`,
-      responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Imperial de Gala desde **750 €**. Incluye sonorización profesional Bose F1, microfonía Shure Axient, repertorio adaptado y cierre seguro con Price-Lock de 100 € en Stripe bajo Split Soberano 80/10/10.`,
-      primaryActionLabel: 'RESERVAR ARTISTA CON PRICE-LOCK →',
+      responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Imperial de Gala desde **750 €**. Incluye sonorización profesional Bose F1, microfonía Shure Axient, repertorio adaptado y cierre seguro con precio garantizado de 100 € en Stripe bajo Contratación directa transparente.`,
+      primaryActionLabel: 'RESERVAR ARTISTA CON precio garantizado →',
       primaryActionUrl: `/artistas/edwin-agudelo`,
       secondaryActionLabel: 'COTIZADOR CON LOGÍSTICA',
       secondaryActionUrl: `/calculadora?formato=solista-edwin-agudelo&provincia=${locSlug}`,
@@ -509,7 +509,7 @@ export function analyzeNeuralIntent(rawQuery: string): NeuralIntentResult {
   if (q.includes('dj') || q.includes('discoteca') || q.includes('discomovil') || q.includes('pinchar') || q.includes('baile')) {
     return {
       category: 'DJ_MUSIC',
-      badge: 'CABINA DJ PROFESIONAL · RIDER 12 W/PAX HOMOLOGADO',
+      badge: 'CABINA DJ PROFESIONAL · RIDER sonido calibrado HOMOLOGADO',
       headline: `DJ PROFESIONAL & SONORIZACIÓN DE FIESTA EN ${loc.toUpperCase()}`,
       responseHtml: `Servicio de DJ con cabina Pioneer DDJ/XDJ, iluminación robótica DMX, efectos de humo y sonido calibrado de alta definición para **${loc}**. Cobertura sin límite de estilos y cumplimiento de limitación acústica.`,
       primaryActionLabel: `VER DJS DISPONIBLES EN ${loc.toUpperCase()} →`,
@@ -528,7 +528,7 @@ export function analyzeNeuralIntent(rawQuery: string): NeuralIntentResult {
       category: 'VENUE_FINCA',
       badge: 'FINCAS HOMOLOGADAS S-CLASS · SIN INTERMEDIARIOS',
       headline: `FINCAS Y ESPACIOS SELECCIONADOS EN ${loc.toUpperCase()}`,
-      responseHtml: `Catálogo de fincas verificadas con certificación acústica de 12 W/pax, licencias municipales al día y sin carrusel de competidores ni sobrecostes ocultos en **${loc}**.`,
+      responseHtml: `Catálogo de fincas verificadas con certificación acústica de sonido calibrado, licencias municipales al día y sin carrusel de competidores ni sobrecostes ocultos en **${loc}**.`,
       primaryActionLabel: `EXPLORAR FINCAS EN ${loc.toUpperCase()} →`,
       primaryActionUrl: `/fincas/p/${locSlug}`,
       secondaryActionLabel: 'VER DIRECTORIO COMPLETO',
@@ -579,10 +579,10 @@ export function analyzeNeuralIntent(rawQuery: string): NeuralIntentResult {
       category: 'CUARTETO_CUERDAS',
       badge: 'MÚSICA CLÁSICA & CUARTETO DE CUERDAS S-CLASS',
       headline: `CUARTETO DE CUERDAS PARA CEREMONIAS EN ${loc.toUpperCase()}`,
-      responseHtml: `Músicos profesionales de conservatorio para ceremonia civil o religiosa y cóctel en **${loc}**. Repertorio que combina obras clásicas con adaptaciones de bandas sonoras y pop moderno.`,
+      responseHtml: `Músicos profesionales de formación superior para ceremonia civil o religiosa y cóctel en **${loc}**. Repertorio que combina obras clásicas con adaptaciones de bandas sonoras y pop moderno.`,
       primaryActionLabel: `VER CUARTETOS EN ${loc.toUpperCase()} →`,
       primaryActionUrl: `/bodas/${locSlug}/cuarteto-cuerdas`,
-      secondaryActionLabel: 'RESERVAR CON PRICE-LOCK',
+      secondaryActionLabel: 'RESERVAR CON precio garantizado',
       secondaryActionUrl: `/calculadora?formato=cuarteto-cuerdas&provincia=${locSlug}`,
       isCustomRedirect: true
     };
@@ -595,7 +595,7 @@ export function analyzeNeuralIntent(rawQuery: string): NeuralIntentResult {
     category: 'WEDDING_GENERAL',
     badge: 'DISEÑO DE CELEBRACIÓN S-CLASS · COBERTURA INTEGRAL',
     headline: `PRODUCCIÓN INTEGRAL DE CELEBRACIONES EN ${loc.toUpperCase()}`,
-    responseHtml: `Propuesta integral para vuestro evento en **${loc}** con rider acústico calibrado a 12 W/pax, coordinación in situ, protocolo de contingencia N+1 y reserva con depósito blindado de 100 € en Stripe.`,
+    responseHtml: `Propuesta integral para vuestro evento en **${loc}** con rider acústico calibrado a sonido calibrado, coordinación in situ, protocolo de contingencia N+1 y reserva con depósito blindado de 100 € en Stripe.`,
     primaryActionLabel: 'CONTINUAR A ELEGIR ATMÓSFERA',
     primaryActionUrl: `/bodas/${locSlug}/eventos`,
     isCustomRedirect: false

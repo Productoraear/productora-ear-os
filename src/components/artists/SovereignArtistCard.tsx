@@ -164,7 +164,7 @@ export default function SovereignArtistCard({
           budgetEur: artist.basePrice,
           technicalNotes:
             `Diamante Rojo / Océano Azul · ${artist.signature} · ` +
-            `Split 80/10/10 · Fianza ${DEPOSITO_STRIPE_EUR} € deducible.`,
+            `contratación directa transparente · Fianza ${DEPOSITO_STRIPE_EUR} € deducible.`,
         }),
       });
 

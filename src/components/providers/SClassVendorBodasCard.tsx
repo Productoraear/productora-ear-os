@@ -127,7 +127,7 @@ export default function SClassVendorBodasCard({
           {safeDescription}
         </p>
 
-        {/* Precio SSOT + Split 80/10/10 */}
+        {/* Precio SSOT + contratación directa transparente */}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-300 font-semibold">
@@ -138,7 +138,7 @@ export default function SClassVendorBodasCard({
             </p>
           </div>
           <span className="shrink-0 rounded-full border border-[#ecb613]/20 bg-[#ecb613]/5 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613]">
-            Split 80/10/10
+            contratación directa transparente
           </span>
         </div>
 

@@ -366,7 +366,7 @@ export function UniversalProviderSimulatorCard({
               <span className="flex items-center gap-1">
                 <Volume2 className="w-3 h-3 text-[#ecb613]" /> {simulation.acousticLogistics.wattsRequired} W · máx {simulation.acousticLogistics.maxSplDb} dB SPL
               </span>
-              <span>Split 80/10/10: {simulation.split.provider80Eur.toLocaleString('es-ES')} € proveedor</span>
+              <span>contratación directa transparente: {simulation.split.provider80Eur.toLocaleString('es-ES')} € proveedor</span>
             </div>
           </div>
 

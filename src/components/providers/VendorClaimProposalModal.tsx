@@ -208,7 +208,7 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
 
           {/* Footer Legal */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 pt-4 border-t border-white/5 mt-4 relative z-10">
-            <span>Garantía de Soberanía Empresarial Productora EAR · Split 80/10/10 Inmutable</span>
+            <span>Garantía de Soberanía Empresarial Productora EAR · contratación directa transparente Inmutable</span>
             <span>LSSI Art. 16 · RGPD Art. 6.1.f</span>
           </div>
         </motion.div>

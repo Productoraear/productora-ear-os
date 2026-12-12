@@ -366,7 +366,7 @@ export default function ArtistPanel360({
               Panel 360° S-Class · Artista Certificado
             </span>
             <span className="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold">
-              Split 80/10/10 Inmutable
+              contratación directa transparente Inmutable
             </span>
             {isOfflineSimulated && (
               <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-mono">
@@ -444,7 +444,7 @@ export default function ArtistPanel360({
             }`}
           >
             <DollarSign className="w-3.5 h-3.5" />
-            <span>4. Split 80/10/10</span>
+            <span>4. contratación directa transparente</span>
           </button>
         </nav>
       </header>
@@ -646,7 +646,7 @@ export default function ArtistPanel360({
                   onClick={() => setActiveLayer('SPLIT_SETTLEMENT')}
                   className="w-full py-3 rounded-2xl bg-[#ecb613] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2"
                 >
-                  <span>Ver Liquidación Split 80/10/10</span>
+                  <span>Ver Liquidación contratación directa transparente</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </button>
               </div>

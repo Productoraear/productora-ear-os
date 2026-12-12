@@ -1095,7 +1095,7 @@ function buildFaqs(context: CopyContext): readonly OtzarretaFaq[] {
                 '¿Qué depósito hay que dejar para reservar?',
                 '¿El depósito se recupera?',
             ]),
-            answer: `Con ${depositLabel} mediante Stripe Price-Lock SHA-256: bloqueo atómico de fecha y hora, 100% deducible del importe final del banquete. Los reintentos de pago con la misma sesión no duplican la reserva (idempotencia ACID).`,
+            answer: `Con ${depositLabel} mediante Stripe precio garantizado: bloqueo atómico de fecha y hora, 100% deducible del importe final del banquete. Los reintentos de pago con la misma sesión no duplican la reserva (idempotencia ACID).`,
         },
         {
             question: ask('q-diet', [
@@ -1338,13 +1338,13 @@ function buildLanding(seed: LandingSeed): OtzarretaLanding {
     const schemaOrg = buildJsonLd({ path, title, h1: seed.h1, context, faqs });
 
     const stripeSessionId = otzarretaSha256(
-        `ear-os:otzarreta:${seed.slug}:price-lock:deposit:${DEPOSITO_STRIPE_EUR.toFixed(2)}`,
+        `ear-os:otzarreta:${seed.slug}:precio garantizado:deposit:${DEPOSITO_STRIPE_EUR.toFixed(2)}`,
     );
     const priceLockSha256 = otzarretaSha256(
         stableStringify({
             amountEur: DEPOSITO_STRIPE_EUR,
             currency: 'EUR',
-            mode: 'price-lock-sha256',
+            mode: 'precio garantizado-sha256',
             split: SPLIT_SOBERANO,
         }),
     );

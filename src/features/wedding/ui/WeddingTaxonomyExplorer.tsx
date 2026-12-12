@@ -127,8 +127,8 @@ export function WeddingTaxonomyExplorer() {
       {/* Nota de trazabilidad SSOT */}
       <p className="text-[10px] font-mono text-white/30 leading-relaxed pt-2">
         Cifras derivadas del manifest público del Data Lake (SSOT). Contadores por gremio trazables,
-        cero cifras inventadas. Depósito Price-Lock 100 € y Split 80/10/10 gobernados por
-        ear-os-ssot.ts (Zona Cero).
+        cero cifras inventadas. Reserva garantizada de 100 € y contratación directa transparente gobernados por
+        tarifas oficiales.ts (Zona Cero).
       </p>
     </div>
   );

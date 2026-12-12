@@ -590,7 +590,7 @@ export function SovereignHomeHeroNodes() {
               ))}
             </div>
 
-            {/* Tarjeta de Metal Oscuro con Holograma de Split 80/10/10 (Preguntas 36 & 46) */}
+            {/* Tarjeta de Metal Oscuro con Holograma de contratación directa transparente (Preguntas 36 & 46) */}
             <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-5 relative overflow-hidden shadow-2xl">
               <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
                 <div className="flex items-center gap-2">

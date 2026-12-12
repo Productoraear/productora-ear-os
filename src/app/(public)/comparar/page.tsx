@@ -25,7 +25,7 @@ import {
 export const metadata: Metadata = {
   title: 'Matriz Comparativa vs Portales Tradicionales | EAR OS',
   description:
-    'Transparencia absoluta: Compara el Split 80/10/10, garantía acústica sonido profesional calibrado y reserva garantizada 100€ de Productora EAR frente a las comisiones ocultas de portales tradicionales.',
+    'Transparencia absoluta: Compara el contratación directa transparente, garantía acústica sonido profesional calibrado y reserva garantizada 100€ de Productora EAR frente a las comisiones ocultas de portales tradicionales.',
 };
 
 const TARIFA_SOLISTA_FORMATTED = TARIFA_BASE_SOLISTA_EUR.toFixed(2).replace('.', ',');

@@ -140,7 +140,7 @@ export function WeddingProviderGrid({
         <Sparkles size={32} className="mx-auto text-[#ecb613]" />
         <h3 className="text-lg font-bold font-syne uppercase">Cobertura Oficial Activa en {provinceName}</h3>
         <p className="text-zinc-400 text-xs sm:text-sm max-w-md mx-auto">
-          Despachamos unidades móviles y agrupaciones artísticas directas desde nuestro Hub Central con el SLA de 12 W/pax y Price-Lock 100€.
+          Despachamos unidades móviles y agrupaciones artísticas directas desde nuestro Hub Central con el SLA de sonido calibrado y precio garantizado 100€.
         </p>
         <Link
           href={cotizadorHref}
@@ -225,7 +225,7 @@ export function WeddingProviderGrid({
         {facet.fecha && (
           <p className="text-[11px] font-mono text-white/40 leading-relaxed">
             📅 Fecha objetivo registrada. La disponibilidad real se verifica bajo demanda con
-            bloqueo atómico Price-Lock 100 € — no simulamos calendarios de proveedores.
+            bloqueo atómico precio garantizado 100 € — no simulamos calendarios de proveedores.
           </p>
         )}
         {facet.radioKm !== DEFAULT_RADIO_KM && (

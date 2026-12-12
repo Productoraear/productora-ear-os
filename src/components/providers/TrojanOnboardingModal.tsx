@@ -455,7 +455,7 @@ export function TrojanOnboardingModal({
           </div>
         )}
 
-        {/* PASO 3: MODELO COMERCIAL (SPLIT 80/10/10 vs 100% NETO SOCIO) */}
+        {/* PASO 3: MODELO COMERCIAL (contratación directa transparente vs 100% NETO SOCIO) */}
         {step === 3 && (
           <div className="space-y-6">
             <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400">

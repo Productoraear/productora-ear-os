@@ -163,7 +163,7 @@ export default function StyleguidePage() {
             <div className="space-y-2">
               <h3 className="text-lg font-francia font-bold uppercase text-[#ecb613]">Puntos Focales</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
-                Reservado con sobriedad para el reserva garantizada SHA-256, el split 80/10/10 y las llamadas a la acción maestras.
+                Reservado con sobriedad para el reserva garantizada SHA-256, el contratación directa transparente y las llamadas a la acción maestras.
               </p>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function StyleguidePage() {
           </blockquote>
 
           <p className={`text-base sm:text-lg text-zinc-300 font-light ${justifiedText ? 'text-story-justified' : 'text-left leading-relaxed'}`}>
-            Bajo el liderazgo artístico de <strong className="text-white font-medium whitespace-nowrap">Edwin Agudelo</strong>, la plataforma consolida una trayectoria internacional de más de <span className="whitespace-nowrap text-white">37 conciertos solemnes</span>, galas presidenciales y bodas de alta nobleza en España. Cada cotización generada sella un compromiso inamovible con <strong className="text-[#ecb613] font-medium whitespace-nowrap">Price&#8209;Lock SHA&#8209;256</strong> durante <span className="whitespace-nowrap">72 horas</span> y un modelo de liquidación transparente <strong className="text-white font-medium whitespace-nowrap">split 80/10/10</strong>.
+            Bajo el liderazgo artístico de <strong className="text-white font-medium whitespace-nowrap">Edwin Agudelo</strong>, la plataforma consolida una trayectoria internacional de más de <span className="whitespace-nowrap text-white">37 conciertos solemnes</span>, galas presidenciales y bodas de alta nobleza en España. Cada cotización generada sella un compromiso inamovible con <strong className="text-[#ecb613] font-medium whitespace-nowrap">Price&#8209;Lock SHA&#8209;256</strong> durante <span className="whitespace-nowrap">72 horas</span> y un modelo de liquidación transparente <strong className="text-white font-medium whitespace-nowrap">contratación directa transparente</strong>.
           </p>
 
         </div>

@@ -66,7 +66,7 @@ const HIERARCHICAL_NAV: NavCategory[] = [
     categoryName: '2. Ecosistema & Proveedores',
     icon: Users,
     items: [
-      { name: 'Artistas & Solistas', path: '/admin/crm', badge: 'Split 80/10/10', icon: Music },
+      { name: 'Artistas & Solistas', path: '/admin/crm', badge: 'contratación directa transparente', icon: Music },
       { name: '11.690 Fincas (Hunter)', path: '/admin/hunter', badge: 'Scraping', icon: Target },
       { name: 'Campus LMS Artistas', path: '/admin/academia', badge: 'Riders', icon: GraduationCap },
     ]

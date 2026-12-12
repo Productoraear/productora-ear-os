@@ -151,7 +151,7 @@ export const VERTICAL_PORTALS: Record<HomeActVertical, VerticalPortalContent> = 
       'Restaurante Otzarreta, bodegas y fincas homologadas con menús de temporada 2026. Bloquea el sábado con la fianza 100 % deducible de la liquidación final.',
     heroImage: '/images/cinematic/acto-01-sala.webp',
     features: [
-      `Depósito Price-Lock de ${DEPOSITO_STRIPE_EUR.toFixed(0)},00 € · 100 % deducible`,
+      `Depósito precio garantizado de ${DEPOSITO_STRIPE_EUR.toFixed(0)},00 € · 100 % deducible`,
       'Menús de temporada 2026 blindados por ficha (Otzarreta · Ezkertza Berria)',
       'Red Soberana de 52 provincias con teléfono verificable',
       'Cerradura de agenda en el instante en que se paga la fianza',
@@ -183,10 +183,10 @@ export const VERTICAL_PORTALS: Record<HomeActVertical, VerticalPortalContent> = 
       'Parrilla ancestral, cortadores de jamón y show-cooking a pie de evento. La gastronomía se convierte en espectáculo con trazabilidad de menú y alérgenos.',
     heroImage: '/images/banana/catering_minimal.jpg',
     features: [
-      `Peaje de reserva Price-Lock ${DEPOSITO_STRIPE_EUR.toFixed(0)},00 € deducible`,
+      `Peaje de reserva precio garantizado ${DEPOSITO_STRIPE_EUR.toFixed(0)},00 € deducible`,
       'Cortadores de jamón y parrilla en vivo (show-cooking)',
       'Protocolo de alérgenos y aforos con el Seating Planner',
-      'Split Soberano 80/10/10 en cada liquidación',
+      'Contratación directa transparente en cada liquidación',
     ],
     occasions: [
       { id: 'boda', label: 'Boda' },
@@ -209,10 +209,10 @@ export const VERTICAL_PORTALS: Record<HomeActVertical, VerticalPortalContent> = 
     actNumber: 'ACTO IV',
     name: HOME_ACT_VERTICAL_LABELS.sonido,
     heroTitle: 'Ingeniería Acústica & Iluminación',
-    heroCopy: `Rider acústico de ${WATTS_PER_PAX} W/pax bajo el límite legal de ${LIMITE_SPL_DB} dB SPL (Ley 37/2003), line array autónomo y microfonía de gala con 45 minutos de margen de montaje.`,
+    heroCopy: `Rider acústico de ${WATTS_PER_PAX} calibrado bajo el límite legal de ${LIMITE_SPL_DB} dB SPL (Ley 37/2003), line array autónomo y microfonía de gala con 45 minutos de margen de montaje.`,
     heroImage: '/images/banana/bose_sound_gala.jpg',
     features: [
-      `${WATTS_PER_PAX} W/pax · límite < ${LIMITE_SPL_DB} dB SPL homologado (Ley 37/2003)`,
+      `${WATTS_PER_PAX} calibrado · límite < ${LIMITE_SPL_DB} dB SPL homologado (Ley 37/2003)`,
       'Equipo autónomo de alta gama (sin marcas de terceros en copy público, JUR-4)',
       '45 min de margen de montaje garantizado',
       'Cobertura de truss y microfonía para gala y plaza pública',
@@ -274,7 +274,7 @@ export const VERTICAL_PORTALS: Record<HomeActVertical, VerticalPortalContent> = 
     features: [
       'Doma clásica y cante a caballo en directo',
       'Número exclusivo para recepciones de gala',
-      `Peaje de reserva Price-Lock ${DEPOSITO_STRIPE_EUR.toFixed(0)},00 € deducible`,
+      `Peaje de reserva precio garantizado ${DEPOSITO_STRIPE_EUR.toFixed(0)},00 € deducible`,
       'Coordinación de accesos y seguridad del recinto',
     ],
     occasions: [

@@ -426,7 +426,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
                         ) : (
                           <div className="text-right">
                             <span className="text-[9px] uppercase text-slate-400 block">SLA Acústico</span>
-                            <strong className="text-emerald-400 font-bold">12 W/pax Homologado</strong>
+                            <strong className="text-emerald-400 font-bold">sonido calibrado Homologado</strong>
                           </div>
                         )}
                       </div>

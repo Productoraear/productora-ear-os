@@ -64,7 +64,7 @@ export default function EstudioDisenoPage() {
   const [builderEstetica, setBuilderEstetica] = useState<string>('Cinematic Monocromo S-Class (True Black #030305, refracción diamante Three.js)');
   const [builderReferencia, setBuilderReferencia] = useState<string>('Instrumentación analógica Bang & Olufsen con fluidez tipo Linear');
   const [builderIntencion, setBuilderIntencion] = useState<string>('Para ayuntamientos y particulares que buscan contratación con presupuesto cerrado');
-  const [builderSiempre, setBuilderSiempre] = useState<string>('Split 80/10/10, Rider sonido profesional calibrado Bose, reserva garantizada SHA-256, 100% responsive sin desbordamientos');
+  const [builderSiempre, setBuilderSiempre] = useState<string>('contratación directa transparente, Rider sonido profesional calibrado Bose, reserva garantizada SHA-256, 100% responsive sin desbordamientos');
   const [builderNunca, setBuilderNunca] = useState<string>('Degradados violetas de IA, ancho 100vw desbordante, fuentes genéricas por defecto, fotos de stock crudas');
 
   const selectedFamily = libraryData.design_families.find(f => f.id === selectedFamilyId) || libraryData.design_families[0];

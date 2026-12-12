@@ -75,7 +75,7 @@ export function buildServiceSchema(profile: SearchIntentProfile): Record<string,
       '@type': 'Offer',
       priceCurrency: 'EUR',
       price: String(profile.basePrice),
-      description: `Desde ${profile.basePrice} € con depósito de ${profile.deposit} € (Price-Lock SHA-256).`,
+      description: `Desde ${profile.basePrice} € con depósito de ${profile.deposit} € (precio garantizado).`,
       availability: 'https://schema.org/InStock',
     },
     url: `${BASE_URL}/servicios/${profile.gremio}/${profile.provincia}`,
@@ -199,7 +199,7 @@ export function buildDynamicArtistSchema(
   const storefrontUrl = `${origin}${node.level5ArtistStorefront.storefrontPath}`;
   const quintetoPrice = PRICING_CATALOG['quinteto-750-mariachi']?.basePrice ?? 750;
   const solistaPrice = isEdwin ? TARIFA_BASE_SOLISTA_EUR : resolved.basePrice;
-  const splitPolicy = `Split Soberano ${Math.round(SPLIT_SOBERANO.artista * 100)}/${Math.round(SPLIT_SOBERANO.earOs * 100)}/${Math.round(SPLIT_SOBERANO.vimume * 100)} (Artista / EAR OS / VIMUME)`;
+  const splitPolicy = `contratación directa ${Math.round(SPLIT_SOBERANO.artista * 100)}/${Math.round(SPLIT_SOBERANO.earOs * 100)}/${Math.round(SPLIT_SOBERANO.vimume * 100)} (Artista / EAR OS / VIMUME)`;
 
   const providerOrg = {
     '@type': 'Organization',
@@ -233,7 +233,7 @@ export function buildDynamicArtistSchema(
       telephone: CENTRALITA_EAR_OS,
       provider: providerOrg,
       areaServed,
-      description: `Show de gala para ceremonia, cóctel y banquete nupcial en ${node.level4Territory.name}, calibrado a ${WATTS_PER_PAX} W/pax con repertorio romántico y bloqueo de fecha mediante fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
+      description: `Show de gala para ceremonia, cóctel y banquete nupcial en ${node.level4Territory.name}, calibrado a ${WATTS_PER_PAX} calibrado con repertorio romántico y bloqueo de fecha mediante fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
       offers: isEdwin
         ? [
           {
@@ -241,7 +241,7 @@ export function buildDynamicArtistSchema(
             name: 'Show Solista de Gala Nupcial',
             priceCurrency: 'EUR',
             price: String(solistaPrice),
-            description: `Base canónica solista ${solistaPrice} € (${WATTS_PER_PAX} W/pax, repertorio romántico) con fianza Stripe Price-Lock de ${DEPOSITO_STRIPE_EUR} € (${splitPolicy}).`,
+            description: `Base canónica solista ${solistaPrice} € (${WATTS_PER_PAX} calibrado, repertorio romántico) con fianza Stripe precio garantizado de ${DEPOSITO_STRIPE_EUR} € (${splitPolicy}).`,
             availability: 'https://schema.org/InStock',
             url: storefrontUrl,
           },
@@ -259,7 +259,7 @@ export function buildDynamicArtistSchema(
           '@type': 'Offer',
           priceCurrency: 'EUR',
           price: String(solistaPrice),
-          description: `Show de gala para cóctel y banquete (${WATTS_PER_PAX} W/pax) con fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
+          description: `Show de gala para cóctel y banquete (${WATTS_PER_PAX} calibrado) con fianza deducible de ${DEPOSITO_STRIPE_EUR} €.`,
           availability: 'https://schema.org/InStock',
           url: storefrontUrl,
         },
@@ -365,7 +365,7 @@ export function buildDynamicArtistSchema(
       image: resolved.image,
       provider: providerOrg,
       areaServed,
-      description: `Despliegue electroacústico Bose F1 Model 812, microfonía Shure Axient Digital y consola XR18 en ${node.level4Territory.name} (${WATTS_PER_PAX} W/pax, cumplimiento Ley 37/2003 < ${LIMITE_SPL_DB} dB SPL, ${arsenalFormats} configuraciones activas).`,
+      description: `Despliegue electroacústico Bose F1 Model 812, microfonía Shure Axient Digital y consola XR18 en ${node.level4Territory.name} (${WATTS_PER_PAX} calibrado, cumplimiento Ley 37/2003 < ${LIMITE_SPL_DB} dB SPL, ${arsenalFormats} configuraciones activas).`,
       offers: {
         '@type': 'Offer',
         name: 'Sonorización Directo + Rider Técnico Homologado',

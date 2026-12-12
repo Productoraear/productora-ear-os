@@ -953,7 +953,7 @@ export default function SolistaReservationPage() {
                     onChange={(e) => setGuestCount(Number(e.target.value))}
                     className="w-full accent-[#258DCD]"
                   />
-                  <p className="text-[11px] text-zinc-500 font-mono">Potencia calculada a 12 W/pax (SSOT).</p>
+                  <p className="text-[11px] text-zinc-500 font-mono">Potencia calculada a sonido calibrado (SSOT).</p>
                 </div>
 
                 <div className="space-y-3">
@@ -1046,7 +1046,7 @@ export default function SolistaReservationPage() {
                   <div className="w-1.5 h-1.5 rounded-full bg-[#258DCD] mt-2 shrink-0" />
                   <div>
                     <strong className="block text-sm text-white">Sistemas Bose F1 / S1 Pro</strong>
-                    <span className="text-xs text-zinc-500">Presión acústica limpia de 12 W/pax. Cobertura uniforme sin distorsión armónica.</span>
+                    <span className="text-xs text-zinc-500">Presión acústica limpia de sonido calibrado. Cobertura uniforme sin distorsión armónica.</span>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -1125,7 +1125,7 @@ export default function SolistaReservationPage() {
               {/* DEPOSIT CARD */}
               <div className="mb-8 rounded-xl border border-[#258DCD]/20 bg-[#050505] p-4 sm:p-5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <span className="min-w-0 text-sm font-bold text-white">Depósito Vinculante de Reserva (Price-Lock)</span>
+                  <span className="min-w-0 text-sm font-bold text-white">Depósito Vinculante de Reserva (precio garantizado)</span>
                   <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[#258DCD]">{DEPOSIT.toFixed(2)} €</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-zinc-400">
@@ -1170,7 +1170,7 @@ export default function SolistaReservationPage() {
                   disabled={depositLoading}
                   className="mb-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B76B8] px-4 py-4 text-center text-xs font-bold leading-tight tracking-wide text-white shadow-[0_0_20px_rgba(37,141,205,0.3)] transition-all hover:scale-[1.02] hover:bg-[#155E90] active:scale-[0.98] disabled:bg-[#155E90] disabled:opacity-100 disabled:cursor-not-allowed sm:text-sm"
                 >
-                  {depositLoading ? 'Asegurando bloqueo inmutable…' : 'RESERVAR FECHA CON PRICE-LOCK (100 € DEDUCIBLES)'} <ArrowRight size={18} className="shrink-0" />
+                  {depositLoading ? 'Asegurando bloqueo inmutable…' : 'RESERVAR FECHA CON precio garantizado (100 € DEDUCIBLES)'} <ArrowRight size={18} className="shrink-0" />
                 </button>
               </div>
 

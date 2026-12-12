@@ -221,7 +221,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
           <p className="text-white/40 text-lg max-w-2xl italic font-body leading-relaxed">
             {TOTAL_PROVINCIAS} provincias operativas · {TOTAL_OFERTAS} formatos
             entre {PRECIO_MINIMO} € y {PRECIO_MAXIMO} € · logística desde Méntrida
-            a {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km (km {LOGISTICA_KM_EXENTOS} exento) · Split 80/10/10 · reserva garantizada 100 € en
+            a {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km (km {LOGISTICA_KM_EXENTOS} exento) · contratación directa transparente · reserva garantizada 100 € en
             Stripe.
           </p>
         </div>

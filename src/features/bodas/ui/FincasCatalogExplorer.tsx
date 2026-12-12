@@ -303,7 +303,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
             )}
 
             {/* ════════════════════════════════════════════════════════════════════════════ */}
-            {/* MODAL TRANSACCIONAL: BLOQUEO DE VISITA TÉCNICA (100 € STRIPE PRICE-LOCK)    */}
+            {/* MODAL TRANSACCIONAL: BLOQUEO DE VISITA TÉCNICA (100 € STRIPE precio garantizado)    */}
             {/* ════════════════════════════════════════════════════════════════════════════ */}
             {activeFincaForVisit && (
                 <TechnicalVisitLockModal
@@ -447,7 +447,7 @@ function FincaCard({
 
                 {/* ACCIONES TRANSACCIONALES */}
                 <div className="pt-2 flex flex-col gap-2">
-                    {/* BOTÓN OBLIGATORIO: BLOQUEO DE VISITA TÉCNICA CON PRICE-LOCK */}
+                    {/* BOTÓN OBLIGATORIO: BLOQUEO DE VISITA TÉCNICA CON precio garantizado */}
                     <button
                         type="button"
                         onClick={onOpenVisitLock}
@@ -580,7 +580,7 @@ function TechnicalVisitLockModal({
                 <div className="space-y-1">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[11px] uppercase tracking-wider">
                         <CreditCard size={12} />
-                        <span>Depósito Stripe Price-Lock 100,00 € (100% Deducible)</span>
+                        <span>Depósito Stripe precio garantizado 100,00 € (100% Deducible)</span>
                     </div>
                     <h3 className="text-2xl font-black font-syne text-white tracking-tight mt-2">
                         Bloquear Visita Técnica
@@ -613,7 +613,7 @@ function TechnicalVisitLockModal({
 
                         {(apiResponse.priceLockSeal || apiResponse.priceLockSha256) && (
                             <div className="p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs space-y-1">
-                                <span className="text-[10px] uppercase text-zinc-500 block">Sello HMAC SHA-256 Price-Lock:</span>
+                                <span className="text-[10px] uppercase text-zinc-500 block">Sello HMAC SHA-256 precio garantizado:</span>
                                 <span className="text-[#ecb613] font-bold break-all">
                                     {apiResponse.priceLockSeal || apiResponse.priceLockSha256}
                                 </span>
@@ -737,7 +737,7 @@ function TechnicalVisitLockModal({
                         {/* Desglose de Fianza y Blindaje */}
                         <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-2 text-xs font-mono">
                             <div className="flex justify-between items-center">
-                                <span className="text-zinc-400">Depósito Price-Lock:</span>
+                                <span className="text-zinc-400">Depósito precio garantizado:</span>
                                 <span className="text-white font-bold">{DEPOSITO_STRIPE_EUR},00 €</span>
                             </div>
                             <div className="flex justify-between items-center text-emerald-400">

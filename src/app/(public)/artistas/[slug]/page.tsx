@@ -812,7 +812,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                     {province}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
-                    Split 80/10/10
+                    contratación directa transparente
                   </span>
                   {rating !== null && (
                     <span className="px-2.5 py-0.5 rounded-full text-amber-400 bg-amber-500/10 border border-amber-500/20 uppercase flex items-center gap-1">

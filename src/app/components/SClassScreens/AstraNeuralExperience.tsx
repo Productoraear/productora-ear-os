@@ -52,7 +52,7 @@ export type UserRole =
 
 const ROLES: { id: UserRole; label: string; desc: string; badge: string; color: string }[] = [
   { id: 'ARTISTA_VISIONARIO', label: 'Artista Visionario', desc: 'Atleta cultural enfocado en arte, excelencia y caché de 7 cifras (Paciente Cero).', badge: 'Atleta Cultural', color: 'from-[#ecb613] to-amber-500' },
-  { id: 'EMANAGER_ESTRATEGICO', label: 'Emanager Estratégico', desc: 'Gobernanza de Dani Aragón, contratos B2B, negociación y split 80/10/10.', badge: 'Dani Aragón Suite', color: 'from-emerald-600 to-teal-600' },
+  { id: 'EMANAGER_ESTRATEGICO', label: 'Emanager Estratégico', desc: 'Gobernanza de Dani Aragón, contratos B2B, negociación y contratación directa transparente.', badge: 'Dani Aragón Suite', color: 'from-emerald-600 to-teal-600' },
   { id: 'DIRECTOR_PROYECTOS', label: 'Director de Proyectos', desc: 'SLA operativo 99.9%, montaje militar T-120min y riders Bose/Shure.', badge: 'SLA 99.9%', color: 'from-blue-600 to-cyan-600' },
   { id: 'EMPRENDEDOR_IMPACTO', label: 'Emprendedor de Impacto', desc: 'Economía plateada, estimulación Gamma 40Hz e impacto social VIMUME.', badge: 'VIMUME Social', color: 'from-pink-600 to-rose-600' },
   { id: 'ARQUITECTO_NARRATIVA', label: 'Arquitecto de Narrativa', desc: 'Neurobranding, psicología de sala y autoridad de marca.', badge: 'Neurobranding', color: 'from-fuchsia-600 to-purple-600' },
@@ -175,15 +175,15 @@ export const AstraNeuralExperience: React.FC = () => {
       
       if (selectedRole === 'EMANAGER_ESTRATEGICO') {
         setSynthesisResult(
-          `[DICTAMEN E-MANAGER DANI ARAGÓN]:\nComo Manager Estratégico, tu objetivo es proteger el caché del Paciente Cero (${emanagerBaseCache}€) y erradicar la fuga de comisiones.\n\n🎯 REGLAS DE GOBERNANZA DANI ARAGÓN:\n1. Cláusula de Exclusividad Territorial: No admitir bolos por debajo de 1.250€ en temporada alta.\n2. Aplicar el Split 80/10/10: 80% (${(emanagerBaseCache * 0.8).toFixed(0)}€) para el artista, 10% para soporte/rider Bose y 10% para el fondo social VIMUME.\n3. Protocolo de Anticipo: 50% al bloquear fecha en Stripe y 50% 48h antes del montaje T-120min.`
+          `[DICTAMEN E-MANAGER DANI ARAGÓN]:\nComo Manager Estratégico, tu objetivo es proteger el caché del Paciente Cero (${emanagerBaseCache}€) y erradicar la fuga de comisiones.\n\n🎯 REGLAS DE GOBERNANZA DANI ARAGÓN:\n1. Cláusula de Exclusividad Territorial: No admitir bolos por debajo de 1.250€ en temporada alta.\n2. Aplicar el contratación directa transparente: 80% (${(emanagerBaseCache * 0.8).toFixed(0)}€) para el artista, 10% para soporte/rider Bose y 10% para el fondo social VIMUME.\n3. Protocolo de Anticipo: 50% al bloquear fecha en Stripe y 50% 48h antes del montaje T-120min.`
         );
       } else if (isDevilsAdvocateActive) {
         setSynthesisResult(
-          `[ORÁCULO ASTRA // ABOGADO DEL DIABLO]:\nTu promedio actual es ${avg.toFixed(1)}/10. Tu talón de Aquiles está en la asimetría entre tu Arte (${wheelScores['Arte y Creatividad']}/10) y tus Finanzas (${wheelScores['Finanzas']}/10).\n\n⚠️ PUNTOS CIEGOS CRÍTICOS:\n1. Estás vendiendo actuaciones sueltas en lugar de empaquetar una Experiencia Inmersiva S-Class.\n2. Sin un Rider Bose F1 / Shure Axient homologado, los promotores te regatean la tarifa.\n3. Tu margen real se diluye si no exiges el Split 80/10/10 con anticipo protegido.\n\n🎯 ACCIÓN INMEDIATA:\nCambia al rol "Emanager Estratégico" para activar las 56 masterclasses de Dani Aragón y blindar tu caché.`
+          `[ORÁCULO ASTRA // ABOGADO DEL DIABLO]:\nTu promedio actual es ${avg.toFixed(1)}/10. Tu talón de Aquiles está en la asimetría entre tu Arte (${wheelScores['Arte y Creatividad']}/10) y tus Finanzas (${wheelScores['Finanzas']}/10).\n\n⚠️ PUNTOS CIEGOS CRÍTICOS:\n1. Estás vendiendo actuaciones sueltas en lugar de empaquetar una Experiencia Inmersiva S-Class.\n2. Sin un Rider Bose F1 / Shure Axient homologado, los promotores te regatean la tarifa.\n3. Tu margen real se diluye si no exiges el contratación directa transparente con anticipo protegido.\n\n🎯 ACCIÓN INMEDIATA:\nCambia al rol "Emanager Estratégico" para activar las 56 masterclasses de Dani Aragón y blindar tu caché.`
         );
       } else {
         setSynthesisResult(
-          `[SÍNTESIS ESTRATÉGICA S-CLASS]:\nNivel de equilibrio: ${avg.toFixed(1)}/10. Tu potencial de escalabilidad en EAR OS es del 95%. Se recomienda activar el Split 80/10/10 y homologar el Rider Bose F1.`
+          `[SÍNTESIS ESTRATÉGICA S-CLASS]:\nNivel de equilibrio: ${avg.toFixed(1)}/10. Tu potencial de escalabilidad en EAR OS es del 95%. Se recomienda activar el contratación directa transparente y homologar el Rider Bose F1.`
         );
       }
     }, 1000);
@@ -629,7 +629,7 @@ export const AstraNeuralExperience: React.FC = () => {
                         Suite E-Manager // Dani Aragón
                       </h4>
                       <p className="text-xs text-slate-400 font-light">
-                        Gobernanza contractual, negociación de caché y split 80/10/10.
+                        Gobernanza contractual, negociación de caché y contratación directa transparente.
                       </p>
                     </div>
                     <span className="text-xs font-mono text-emerald-400 flex items-center gap-1 font-bold pt-2">
@@ -882,7 +882,7 @@ export const AstraNeuralExperience: React.FC = () => {
                 >
                   <Briefcase className="w-6 h-6 text-emerald-400" />
                   <h3 className="text-lg font-bold text-white font-syne">Suite E-Manager</h3>
-                  <p className="text-xs text-slate-400 font-light">Gobernanza contractual y split 80/10/10.</p>
+                  <p className="text-xs text-slate-400 font-light">Gobernanza contractual y contratación directa transparente.</p>
                 </div>
 
                 <div 

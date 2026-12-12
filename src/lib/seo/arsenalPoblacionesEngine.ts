@@ -262,7 +262,7 @@ export function buildUniqueNarratives(
   const h2Subtitle = pick(slug, 202, h2Pool);
 
   const heroBadgePool = [
-    `STOCK TÉCNICO EN ${town.toUpperCase()} • 12 W/PAX`,
+    `STOCK TÉCNICO EN ${town.toUpperCase()} • sonido calibrado`,
     `LOGÍSTICA OFICIAL • ${km} KM A ${town.toUpperCase()} POR ${highway.toUpperCase()}`,
     `ARSENAL HOMOLOGADO EN ${town.toUpperCase()} (${prov.toUpperCase()})`,
     `POTENCIA ACÚSTICA CALIBRADA • MÁX ${db} DB EN ${town.toUpperCase()}`,
@@ -474,7 +474,7 @@ export function buildUniqueNarratives(
     `El abono de 100 € de reserva en Stripe para ${town} activa en ${town} la preparación técnica de material en ${prov}.`,
     `Formalizamos la contratación en ${town} deduciendo en ${town} el depósito de 100 euros de la liquidación final en ${prov}.`,
     `Asegurar material audiovisual en ${town} es rápido en ${town}: abonas 100 euros de fianza y recibes el comprobante en ${prov}.`,
-    `Sellamos tarifas para ${town} mediante sistema Price-Lock en ${town} tras abonar fianza de 100 euros en Stripe en ${prov}.`,
+    `Sellamos tarifas para ${town} mediante sistema precio garantizado en ${town} tras abonar fianza de 100 euros en Stripe en ${prov}.`,
     `El compromiso contractual en ${town} queda blindado en ${town} con un depósito de 100 euros garantizando equipos en ${prov}.`,
     `Congelamos el presupuesto en ${town} durante el proceso formalizando en ${town} 100 € de señal en Stripe en ${prov}.`,
     `Tu evento en ${town} queda registrado en ${town} con una fianza de 100 euros que garantiza el despacho técnico en ${prov}.`,
@@ -1572,7 +1572,7 @@ export function buildLocalizedFaqs(
     `¿Cuál es el procedimiento de fianza y bloqueo en calendario para ${town}?`,
     `¿Qué garantías contractuales aporta el depósito de 100 euros en ${town}?`,
     `¿Cómo se formaliza la contratación del Arsenal Audiovisual en ${town}?`,
-    `¿Qué protección Price-Lock congela las tarifas pactadas para ${town}?`,
+    `¿Qué protección precio garantizado congela las tarifas pactadas para ${town}?`,
     `¿Cómo se deduce la señal de 100 € del presupuesto total de ${town}?`,
     `¿Qué comprobante criptográfico SHA-256 se genera al reservar en ${town}?`,
     `¿Cómo se asegura que no doblen la fecha de tu evento en ${town}?`,
@@ -1599,7 +1599,7 @@ export function buildLocalizedFaqs(
   const faqLockPool = [
     `Reserva y fianza para ${town}: Abonando 100 euros en Stripe se bloquea la fecha con precio cerrado y SHA-256 en ${town}.`,
     `Procedimiento de contratación en ${town}: El depósito de 100 euros congela el inventario en ${town} y se descuenta del total.`,
-    `Garantía de fecha en ${town}: Formalizas la reserva oficial con 100 € de señal en pasarela segura con Price-Lock en ${town}.`,
+    `Garantía de fecha en ${town}: Formalizas la reserva oficial con 100 € de señal en pasarela segura con precio garantizado en ${town}.`,
     `Bloqueo de presupuesto para ${town}: El pago de 100 euros de fianza garantiza en ${town} que no existan sobrecostes imprevistos.`,
     `Compromiso de servicio en ${town}: El abono de 100 € en Stripe activa reserva de equipos en ${town} y asigna técnico de cabina.`,
     `Confirmación inmediata en ${town}: Recibes tu contrato oficial con identificador único tras abonar 100 euros de fianza para ${town}.`,
@@ -1613,7 +1613,7 @@ export function buildLocalizedFaqs(
     `Bloqueo de calendario en ${town}: Tus fechas quedan blindadas en ${town} mediante 100 € de señal que generan justificante oficial.`,
     `Liquidación transparente para ${town}: Los 100 euros de depósito se restan del importe facturado con 21% de IVA en ${town}.`,
     `Reserva con tarjeta en ${town}: Abonando 100 euros en nuestra web proteges el día de tu evento en ${town} con certificado oficial.`,
-    `Garantía Price-Lock en ${town}: Respaldamos tu presupuesto en ${town} con señal de 100 € que impide revisiones de precio por fecha.`,
+    `Garantía precio garantizado en ${town}: Respaldamos tu presupuesto en ${town} con señal de 100 € que impide revisiones de precio por fecha.`,
     `Disponibilidad técnica para ${town}: La fianza de 100 euros vincula el equipo técnico y pantallas asignadas a tu evento en ${town}.`,
     `Seguridad para tu boda en ${town}: El abono de 100 € en Stripe formaliza la reserva en ${town} con confirmación inmediata por correo.`,
     `Compromiso sin sorpresas en ${town}: Sellamos el acuerdo técnico en ${town} tras recibir 100 euros de señal con condiciones claras.`,
@@ -1693,7 +1693,7 @@ export function resolveArsenalPoblacion(rawSlug: string): ArsenalPoblacionProfil
 
   // Métricas dinámicas por municipio (Diferenciadas por seed)
   const pax = 110 + (seed % 14) * 20; // 110 a 370 personas
-  const watts = pax * 12; // 12 W/pax riguroso
+  const watts = pax * 12; // sonido calibrado riguroso
 
   // 5. Narrativas y copys únicos (>90% diferenciación)
   const narratives = buildUniqueNarratives(
@@ -1737,7 +1737,7 @@ export function resolveArsenalPoblacion(rawSlug: string): ArsenalPoblacionProfil
 
   // 7. Metadatos SEO limpios
   const metaTitle = `${narratives.h1} | Productora EAR`;
-  const metaDescription = `${narratives.leadParagraph.slice(0, 150)}... Alquiler directo en ${municipality.name} con reserva garantizada de 100 €, rider 12 W/pax y asistencia técnica in situ.`;
+  const metaDescription = `${narratives.leadParagraph.slice(0, 150)}... Alquiler directo en ${municipality.name} con reserva garantizada de 100 €, rider sonido calibrado y asistencia técnica in situ.`;
   const canonicalUrl = `https://productoraear.com/alquiler/${municipality.slug}`;
 
   return {

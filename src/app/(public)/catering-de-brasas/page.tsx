@@ -6,7 +6,7 @@ import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-s
 export const metadata: Metadata = {
     title: 'Catering de Brasas · Ritual Ibérico en Vivo | EAR OS',
     description:
-        'Showcooking de brasas en vivo para bodas y fincas de gala en Madrid y Toledo. Carnes maduradas, carbón de encina y fianza protegida con Split 80/10/10.',
+        'Showcooking de brasas en vivo para bodas y fincas de gala en Madrid y Toledo. Carnes maduradas, carbón de encina y fianza protegida con contratación directa transparente.',
     alternates: {
         canonical: 'https://productoraear.com/catering-de-brasas',
     },

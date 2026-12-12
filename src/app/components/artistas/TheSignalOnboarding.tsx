@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -60,7 +60,7 @@ export const TheSignalOnboarding: React.FC<TheSignalOnboardingProps> = ({ onQual
           De Músico de Garaje a <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-[#ecb613] to-white">Atleta Cultural</span>
         </h2>
         <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed">
-          Postula a la red soberana de EAR OS. Evaluamos tu propuesta escénica, eliminamos intermediarios y te garantizamos acceso al Split Soberano 80/10/10 y a la Suite E-Manager de Dani Aragón.
+          Postula a la red soberana de EAR OS. Evaluamos tu propuesta escénica, eliminamos intermediarios y te garantizamos acceso al Contratación directa transparente y a la Suite E-Manager de Dani Aragón.
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export const TheSignalOnboarding: React.FC<TheSignalOnboardingProps> = ({ onQual
           </div>
 
           <div className="bg-gradient-to-br from-purple-950/40 via-[#0e0e14] to-black border border-purple-500/40 p-6 rounded-3xl space-y-4 shadow-xl">
-            <span className="text-[10px] font-mono uppercase text-[#ecb613] font-bold block">Tu Rendimiento Bajo Split 80/10/10</span>
+            <span className="text-[10px] font-mono uppercase text-[#ecb613] font-bold block">Tu Rendimiento Bajo contratación directa transparente</span>
             <div className="text-3xl font-black font-mono text-white">1.250 € <span className="text-xs text-zinc-400 font-light font-sans">(Tarifa Gala Base)</span></div>
             
             <div className="space-y-2 text-xs font-mono pt-2 border-t border-white/5">

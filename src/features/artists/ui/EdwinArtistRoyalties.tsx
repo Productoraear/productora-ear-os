@@ -162,13 +162,13 @@ export const EdwinArtistRoyalties: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase mb-3">
               <ShieldCheckIcon className="w-4 h-4" />
-              Split Soberano 80/10/10 & Proof of Play SHA-256
+              Contratación directa transparente & Proof of Play SHA-256
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-syne">
               Portal Financiero & <span className="text-[#ecb613]">Royalties de Autor</span>
             </h1>
             <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl leading-relaxed">
-              Liquidación soberana de directos, derechos conexos y streaming para <span className="text-zinc-200 font-semibold">Edwin Agudelo</span>. Facturación blindada con SHA-256 Price-Lock.
+              Liquidación soberana de directos, derechos conexos y streaming para <span className="text-zinc-200 font-semibold">Edwin Agudelo</span>. Facturación blindada con SHA-256 precio garantizado.
             </p>
           </div>
 

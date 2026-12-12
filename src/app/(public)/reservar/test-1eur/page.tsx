@@ -506,7 +506,7 @@ function Test1EurContent() {
               </span>
               <span>·</span>
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#ecb613]" /> Split 80/10/10
+                <Sparkles className="w-3 h-3 text-[#ecb613]" /> contratación directa transparente
               </span>
             </div>
           </div>

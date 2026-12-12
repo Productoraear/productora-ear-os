@@ -224,7 +224,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             )}
           </div>
           <p className="text-xs text-zinc-400 font-sans mt-2 leading-relaxed">
-            Auditoría acústica &lt; 75 dB SPL, potencia CETAC y cálculo Split 80/10/10.
+            Auditoría acústica &lt; 75 dB SPL, potencia CETAC y cálculo contratación directa transparente.
           </p>
         </div>
 
@@ -318,7 +318,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
               </span>
             </div>
             <div className="p-3 rounded-xl bg-black border border-zinc-800">
-              <span className="text-zinc-500 block">Split 80/10/10</span>
+              <span className="text-zinc-500 block">contratación directa transparente</span>
               <span className="text-cyan-400 font-bold mt-1 block">
                 Deducción 80% IRPF AEAT
               </span>

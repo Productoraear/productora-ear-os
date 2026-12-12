@@ -48,7 +48,7 @@ const INSTITUTIONAL_OPTIONS = [
   {
     id: 'AUDITORIA_RECINTO',
     title: 'Auditoría Acústica y de Aforo de Recinto Municipal',
-    desc: 'Inspección técnica previa de teatros, plazas o recintos feriales con cálculo de 12 W/pax y limitadores.',
+    desc: 'Inspección técnica previa de teatros, plazas o recintos feriales con cálculo de sonido calibrado y limitadores.',
     icon: MapPin,
     tag: 'Ingeniería',
     color: 'border-emerald-400 text-emerald-400'

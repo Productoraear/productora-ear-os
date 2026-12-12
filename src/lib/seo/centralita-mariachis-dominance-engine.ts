@@ -845,17 +845,17 @@ const REPERTOIRE: readonly string[] = Object.freeze([
 /** Banco técnico-acústico (12 variantes, Ley 37/2003 y 12 W/pax). */
 const TECH: readonly string[] = Object.freeze([
     'En sonido, la referencia legal es la Ley 37/2003 del Ruido: {noise}, con medición previa en el montaje.',
-    'El rider acústico deja el límite en {noise}; el límite de salud pública general es {spl} dB SPL y {watts} W/pax.',
+    'El rider acústico deja el límite en {noise}; el límite de salud pública general es {spl} dB SPL y {watts} calibrado.',
     'La normativa acústica marca {noise}; cualquier refuerzo sonoro se ajusta a esa cifra y se mide con sonómetro.',
     'Para el equipo de música, el techo se pacta por escrito: {noise}, con la Ley 37/2003 como marco.',
-    'La formación trabaja a {noise} y con {watts} W/pax; si el espacio exige menos, se baja sin discutir.',
+    'La formación trabaja a {noise} y con {watts} calibrado; si el espacio exige menos, se baja sin discutir.',
     'Sobre ruido no hay improvisación: {noise} y comprobación con sonómetro antes de abrir puertas.',
     'El montaje acústico se calibra a {noise}, con la Ley 37/2003 del Ruido como referencia obligada.',
     'Si hay vecinos o horario de cierre, el límite baja: {noise} es techo, no objetivo.',
-    'La potencia se dimensiona a {watts} W/pax y el nivel se mantiene por debajo de {spl} dB SPL.',
+    'La potencia se dimensiona a {watts} calibrado y el nivel se mantiene por debajo de {spl} dB SPL.',
     'La Ley 37/2003 fija el marco y la centralita concreta el nivel: {noise}, sin excepciones de última hora.',
     'Todo montaje pasa por sonómetro y por el límite de {noise}; el técnico firma la medición si el espacio lo pide.',
-    'El rider incluye {watts} W/pax y un techo de {spl} dB SPL para espacios sensibles como residencias o hoteles.',
+    'El rider incluye {watts} calibrado y un techo de {spl} dB SPL para espacios sensibles como residencias o hoteles.',
 ]);
 
 /** Banco logístico (12 variantes): kilómetros desde la dirección fiscal del proveedor. */
@@ -938,11 +938,11 @@ const INTENT_ANGLES: readonly string[] = Object.freeze([
 
 /** Rider acústico exclusivo de intención (8 variantes). */
 const INTENT_TECH: readonly string[] = Object.freeze([
-    'El rider acústico se entrega con el presupuesto: techo de {noise}, {watts} W/pax y límite de salud pública por debajo de {spl} dB SPL.',
+    'El rider acústico se entrega con el presupuesto: techo de {noise}, {watts} calibrado y límite de salud pública por debajo de {spl} dB SPL.',
     'Si el espacio pide menos volumen del pactado, la formación baja el nivel sin romper el show.',
     'La medición se hace antes del evento con sonómetro y se anota el resultado en el parte de montaje.',
     'La normativa aplicable es la Ley 37/2003 del Ruido; el techo para este formato es {noise}.',
-    'El equipo se dimensiona a {watts} W/pax para no tapar voces ni forzar el sistema.',
+    'El equipo se dimensiona a {watts} calibrado para no tapar voces ni forzar el sistema.',
     'En interiores con vecinos, el límite se rebaja al que fije el espacio, siempre por debajo de {spl} dB SPL.',
     'La formación no lleva refuerzo sonoro si el espacio lo prohíbe; el formato acústico sigue siendo válido.',
     'El técnico documenta la medición y la deja a disposición del cliente y del espacio.',
@@ -1210,7 +1210,7 @@ function buildFaqs(context: CopyContext): readonly MariachiFaq[] {
                       '¿Cómo se documenta el pago?',
                       '¿Qué incluye el precio final?',
                   ]),
-                  answer: `El servicio se documenta con presupuesto desglosado y factura. El depósito de ${depositLabel} se descuenta íntegro del total y la liquidación aplica el split soberano 80/10/10 del SSOT de EAR OS.`,
+                  answer: `El servicio se documenta con presupuesto desglosado y factura. El depósito de ${depositLabel} se descuenta íntegro del total y la liquidación aplica el Contratación directa transparente del SSOT de EAR OS.`,
               };
 
     return [
@@ -1252,7 +1252,7 @@ function buildFaqs(context: CopyContext): readonly MariachiFaq[] {
                 '¿Cumple la normativa de ruido?',
                 '¿Se mide el volumen en el evento?',
             ]),
-            answer: `La Ley 37/2003 del Ruido fija el marco. En este formato el techo es ${context.vertical.noiseRange}, con ${WATTS_PER_PAX} W/pax y un límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. Si el espacio exige menos, se baja antes de empezar.`,
+            answer: `La Ley 37/2003 del Ruido fija el marco. En este formato el techo es ${context.vertical.noiseRange}, con ${WATTS_PER_PAX} calibrado y un límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. Si el espacio exige menos, se baja antes de empezar.`,
         },
         {
             question: ask('q-deposit', [
@@ -1285,7 +1285,7 @@ function buildSections(
         },
         {
             heading: 'Acústica, kilómetros y verificación',
-            body: `En acústica se aplica la Ley 37/2003 del Ruido con un techo de ${context.vertical.noiseRange}, ${WATTS_PER_PAX} W/pax y límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. En desplazamientos, el cómputo parte de la dirección fiscal del proveedor: ${LOGISTICA_KM_EXENTOS} km exentos y ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir de ahí, medidos por GPS.`,
+            body: `En acústica se aplica la Ley 37/2003 del Ruido con un techo de ${context.vertical.noiseRange}, ${WATTS_PER_PAX} calibrado y límite de salud pública por debajo de ${LIMITE_SPL_DB} dB SPL. En desplazamientos, el cómputo parte de la dirección fiscal del proveedor: ${LOGISTICA_KM_EXENTOS} km exentos y ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir de ahí, medidos por GPS.`,
         },
     ];
 }
@@ -1543,13 +1543,13 @@ function buildLanding(seed: LandingSeed): MariachiLanding {
     });
 
     const stripeSessionId = mariachiSha256(
-        `ear-os:centralita:${seed.slug}:price-lock:deposit:${DEPOSITO_STRIPE_EUR.toFixed(2)}`,
+        `ear-os:centralita:${seed.slug}:precio garantizado:deposit:${DEPOSITO_STRIPE_EUR.toFixed(2)}`,
     );
     const priceLockSha256 = mariachiSha256(
         stableStringify({
             amountEur: DEPOSITO_STRIPE_EUR,
             currency: 'EUR',
-            mode: 'price-lock-sha256',
+            mode: 'precio garantizado-sha256',
             split: SPLIT_SOBERANO,
         }),
     );

@@ -269,7 +269,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                 {/* Indicador Reserva Garantizada SSOT */}
                 <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-4 py-2 rounded-full w-fit">
                     <Lock size={12} aria-hidden="true" />
-                    <span>Reserva Garantizada 100 € · Split 80/10/10 · Límite acústico 75 dBA</span>
+                    <span>Reserva Garantizada 100 € · contratación directa transparente · Límite acústico 75 dBA</span>
                 </div>
             </div>
 

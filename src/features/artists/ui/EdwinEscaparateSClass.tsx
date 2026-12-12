@@ -244,7 +244,7 @@ function EscaparateEscalones(): React.JSX.Element {
           Del solista al <span className="text-[#ecb613]">Mariachi Monumental</span>
         </h3>
         <p className="text-xs font-light leading-relaxed text-zinc-400">
-          Tarifas certificadas en el configurador con Price-Lock SHA-256. La base solista sellada
+          Tarifas certificadas en el configurador con precio cerrado garantizado. La base solista sellada
           es de {formatEur(EDWIN_SHOWCASE_TERMS.tarifaBaseEur)} y la logística se calcula por GPS
           desde el hub, nunca después.
         </p>
@@ -281,7 +281,7 @@ function EscaparateEscalones(): React.JSX.Element {
 /* 6 · Condiciones canónicas del motor (todo desde el SSOT sellado) */
 function EscaparateCondiciones(): React.JSX.Element {
   const conditions: readonly { readonly label: string; readonly value: string }[] = [
-    { label: 'Depósito Price-Lock', value: `${formatEur(EDWIN_SHOWCASE_TERMS.depositoEur)} deducible` },
+    { label: 'Depósito precio garantizado', value: `${formatEur(EDWIN_SHOWCASE_TERMS.depositoEur)} deducible` },
     {
       label: 'Logística',
       value: `${EDWIN_SHOWCASE_TERMS.precioKm}/km desde el km ${EDWIN_SHOWCASE_TERMS.kmExentos}`,
@@ -290,10 +290,10 @@ function EscaparateCondiciones(): React.JSX.Element {
       label: `Hotel +${formatEur(EDWIN_SHOWCASE_TERMS.hotelEur)}`,
       value: `Fin ≥ 03:00 o más de ${EDWIN_SHOWCASE_TERMS.kmHotel} km`,
     },
-    { label: 'Presión sonora', value: `${EDWIN_SHOWCASE_TERMS.wattsPerPax} W/pax` },
+    { label: 'Presión sonora', value: `${EDWIN_SHOWCASE_TERMS.wattsPerPax} calibrado` },
     { label: 'Póliza RC', value: formatEur(EDWIN_SHOWCASE_TERMS.seguroRcEur) },
     {
-      label: 'Split soberano',
+      label: 'contratación directa',
       value: `${EDWIN_SHOWCASE_TERMS.splitArtistaPct}/${EDWIN_SHOWCASE_TERMS.splitEarOsPct}/${EDWIN_SHOWCASE_TERMS.splitVimumePct}`,
     },
   ];

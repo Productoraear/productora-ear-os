@@ -180,7 +180,7 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
           </span>
           <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1">
             <Lock className="w-3 h-3 text-cyan-400" />
-            Split 80/10/10
+            contratación directa transparente
           </span>
         </div>
 

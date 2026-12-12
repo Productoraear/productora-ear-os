@@ -29,7 +29,7 @@ const FEATURES = [
 const STEPS = [
   { n: '01', title: 'Explora por gremio', text: 'Navega la taxonomía canónica desde /bodas con filtros de precio, fecha, radio y momento.' },
   { n: '02', title: 'Bloquea la fecha', text: 'Cierra disponibilidad con depósito 100€ deducible y bloqueo atómico de fecha/hora.' },
-  { n: '03', title: 'Confirma', text: 'Liquidación transparente con Split 80/10/10 y contrato digital sin intermediarios abusivos.' },
+  { n: '03', title: 'Confirma', text: 'Liquidación transparente con contratación directa transparente y contrato digital sin intermediarios abusivos.' },
 ] as const;
 
 export default function AreaParejasPage() {

@@ -1618,7 +1618,7 @@ export function ProveedoresDirectoryClient({
             Productora EAR opera como directorio público profesional y plataforma de intermediación tecnológica al amparo del
             <strong> Art. 6.1.f del RGPD</strong> y el régimen de Safe Harbor del{' '}
             <strong>Art. 16 de la Ley 34/2002 (LSSI-CE)</strong>.
-            Los datos comerciales mostrados proceden de fuentes públicas profesionales y tienen como único fin la dinamización de eventos y la derivación de clientes bajo el protocolo soberano <strong>Split 80/10/10</strong> y depósito de 100 € en Stripe (reserva segura).
+            Los datos comerciales mostrados proceden de fuentes públicas profesionales y tienen como único fin la dinamización de eventos y la derivación de clientes bajo el protocolo soberano <strong>contratación directa transparente</strong> y depósito de 100 € en Stripe (reserva segura).
           </p>
           <div className="flex flex-wrap items-center gap-4 text-[10px] text-neutral-300 font-medium pt-2 border-t border-neutral-800">
             <span>¿Eres titular de una ficha?</span>

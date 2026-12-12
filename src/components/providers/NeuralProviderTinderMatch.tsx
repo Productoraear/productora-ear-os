@@ -176,7 +176,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             <span>Calibrador Neural de Proveedores B2B/B2G (200 Dimensiones)</span>
                         </h3>
                         <p className="text-xs text-zinc-400">
-                            Catering, Fotografía, Vídeo, Carpas y Sonido con Reserva Garantizada 100 €, Split 80/10/10 y Garantía EAR OS.
+                            Catering, Fotografía, Vídeo, Carpas y Sonido con Reserva Garantizada 100 €, contratación directa transparente y Garantía EAR OS.
                         </p>
                     </div>
 

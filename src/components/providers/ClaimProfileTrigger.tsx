@@ -41,7 +41,7 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
     badge: 'AHORRO FINANCIERO · 0€ CUOTAS FIJAS',
     headline: '¿Por qué pagar 150€/mes a portales intermediarios?',
     description: 'En EAR OS te ahorras más de 1.800€ al año. Recibe el 80% neto de tu caché sin cuotas fijas, con pasarela blindada y deducción fiscal VIMUME del 80% (Ley 49/2002) para tus parejas.',
-    ctaText: 'Reclamar Ficha & Activar Split 80/10/10',
+    ctaText: 'Reclamar Ficha & Activar contratación directa transparente',
     icon: DollarSign,
     accentColor: '#ecb613'
   },
@@ -106,7 +106,7 @@ export const ClaimProfileTrigger: React.FC<ClaimProfileTriggerProps> = ({ provid
   const cleanProviderName = sanitizeCommercialIdentity(provider.name);
 
   const whatsappDirectUrl = toCentralitaWaHref(
-    `Hola, soy el titular de ${cleanProviderName} (${provider.province || 'España'}). He visto mi ficha pública en EAR OS y quiero reclamar mi perfil oficial con el Split 80/10/10 [Ref: VAR-${variant}].`,
+    `Hola, soy el titular de ${cleanProviderName} (${provider.province || 'España'}). He visto mi ficha pública en EAR OS y quiero reclamar mi perfil oficial con el contratación directa transparente [Ref: VAR-${variant}].`,
   );
 
   return (

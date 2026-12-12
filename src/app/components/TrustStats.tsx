@@ -32,7 +32,7 @@ export function TrustStats() {
 
           <div className="p-6 bg-zinc-900/50 hover:bg-zinc-900/80 rounded-3xl border border-white/5 hover:border-emerald-500/30 transition-all space-y-2 text-left">
             <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block font-bold">Física Acústica</span>
-            <p className="text-3xl sm:text-4xl font-mono font-black text-emerald-400">12 W/pax</p>
+            <p className="text-3xl sm:text-4xl font-mono font-black text-emerald-400">sonido calibrado</p>
             <p className="text-xs text-zinc-400 font-light">Presión Acústica Homologada</p>
           </div>
 

@@ -287,7 +287,7 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
           {/* 🏛️ ESCAPARATE S-CLASS · 9 verticales absorbidas del legado, precios SSOT */}
           <EdwinEscaparateSClass />
 
-          {/* 🎛️ PANEL 360 S-CLASS: CONFIGURADOR DE FORMATO, AUDIO HI-FI, REGISTRO ISRC Y SPLIT 80/10/10 */}
+          {/* 🎛️ PANEL 360 S-CLASS: CONFIGURADOR DE FORMATO, AUDIO HI-FI, REGISTRO ISRC Y contratación directa transparente */}
           <section className="space-y-6 pt-8 border-t border-white/10">
             <div className="text-center space-y-2 max-w-2xl mx-auto">
               <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-[0.3em] font-bold">

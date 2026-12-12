@@ -96,7 +96,7 @@ const ARTISTIC_FAMILIES = [
     shortLabel: 'Todos',
     icon: Music,
     badge: '6.710',
-    desc: 'Directorio nacional completo homologado con split 80/10/10 y sonido Bose F1.',
+    desc: 'Directorio nacional completo homologado con contratación directa transparente y sonido Bose F1.',
     genres: ['Solistas', 'Mariachis', 'DJs', 'Bandas', 'Cuerdas', 'Flamenco', 'Jazz', 'Magia', 'Circo']
   },
   {
@@ -432,7 +432,7 @@ export default function ArtistasNationalCatalogClient() {
               <ThemeToggle />
               <span className="text-slate-400">52 Provs</span>
               <span className="text-slate-600">·</span>
-              <span className="text-emerald-400 font-bold">Split 80/10/10</span>
+              <span className="text-emerald-400 font-bold">contratación directa transparente</span>
               <span className="text-slate-600">·</span>
               <button
                 onClick={() => setIsSwipeMode(!isSwipeMode)}
@@ -1024,7 +1024,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
       {/* CUERPO DE LA TARJETA */}
       <div className="p-4 sm:p-5 flex flex-col flex-grow">
         <span className="text-[10px] font-mono text-[#ecb613] block mb-1 uppercase tracking-widest">
-          {artist.municipality || artist.province} · Split 80/10/10
+          {artist.municipality || artist.province} · contratación directa transparente
         </span>
 
         <h3

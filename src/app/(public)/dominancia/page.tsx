@@ -118,7 +118,7 @@ https://productoraear.com/checkout?amount=100`;
       rebuttal: 'No pedimos exclusividad: ofrecemos una auditoría acústica preventiva GRATUITA. Si homologan su espacio como Finca S-Class, limitamos la presión a <85 dB para evitar multas, certificamos la potencia eléctrica y los novios reservan directamente sin que la finca gaste un solo euro.'
     },
     {
-      q: 'Proveedores: "¿Por qué un Split 80/10/10 en lugar de pagar una cuota mensual?"',
+      q: 'Proveedores: "¿Por qué un contratación directa transparente en lugar de pagar una cuota mensual?"',
       pain: 'Bodas.net te cobra 3.000 € al año aunque no cierres ni una sola boda. Si dejas de pagar, hunden tu perfil un 98.5% como castigo algorítmico.',
       rebuttal: 'Con el pago directo transparente no arriesgas capital: 0 € cuota fija. Si hay bolo, el 80% íntegro es para ti (pago asegurado), el 10% financia la plataforma y el 10% apoya musicoterapia geriátrica (VIMUME). Solo ganas cuando tú ganas.'
     },
@@ -304,7 +304,7 @@ https://productoraear.com/checkout?amount=100`;
                         <tr>
                           <td className="p-4 font-bold text-white">Modelo de Cobro a Proveedores</td>
                           <td className="p-4 text-zinc-400">Cuota mensual fija (150 € a 500 €/mes) haya o no bodas.</td>
-                          <td className="p-4 text-emerald-400 font-bold">0 € cuota fija. Split 80/10/10 solo sobre contratos cobrados.</td>
+                          <td className="p-4 text-emerald-400 font-bold">0 € cuota fija. contratación directa transparente solo sobre contratos cobrados.</td>
                         </tr>
                         <tr>
                           <td className="p-4 font-bold text-white">Acceso al Teléfono / Contacto</td>
@@ -968,9 +968,9 @@ https://productoraear.com/checkout?amount=100`;
                           <span>{simCalculations.total.toFixed(2)} €</span>
                         </div>
 
-                        {/* Split 80/10/10 */}
+                        {/* contratación directa transparente */}
                         <div className="p-3 bg-black/40 rounded-xl border border-zinc-800/80 mt-3 space-y-1 text-[11px]">
-                          <div className="text-zinc-500 font-bold uppercase text-[9px]">Reparto Split 80/10/10:</div>
+                          <div className="text-zinc-500 font-bold uppercase text-[9px]">Reparto contratación directa transparente:</div>
                           <div className="flex justify-between text-emerald-400">
                             <span>80% Artista / Proveedor:</span>
                             <span>{simCalculations.artistCut.toFixed(2)} €</span>

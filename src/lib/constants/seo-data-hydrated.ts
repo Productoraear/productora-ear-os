@@ -40,7 +40,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 410,
     topIntents: ['bodas almeria', 'mariachi para bodas almeria', 'alquiler sonido almeria', 'fiestas patronales almeria'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Almería',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Almería',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Almería',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Almería',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Almería'
@@ -58,7 +58,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 680,
     topIntents: ['bodas cadiz', 'mariachi para bodas cadiz', 'alquiler sonido cadiz', 'fiestas patronales cadiz'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Cádiz',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Cádiz',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Cádiz',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cádiz',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cádiz'
@@ -76,7 +76,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 540,
     topIntents: ['bodas cordoba', 'mariachi para bodas cordoba', 'alquiler sonido cordoba', 'fiestas patronales cordoba'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Córdoba',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Córdoba',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Córdoba',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Córdoba',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Córdoba'
@@ -94,7 +94,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 620,
     topIntents: ['bodas granada', 'mariachi para bodas granada', 'alquiler sonido granada', 'fiestas patronales granada'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Granada',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Granada',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Granada',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Granada',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Granada'
@@ -112,7 +112,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 390,
     topIntents: ['bodas huelva', 'mariachi para bodas huelva', 'alquiler sonido huelva', 'fiestas patronales huelva'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Huelva',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Huelva',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Huelva',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Huelva',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Huelva'
@@ -130,7 +130,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 370,
     topIntents: ['bodas jaen', 'mariachi para bodas jaen', 'alquiler sonido jaen', 'fiestas patronales jaen'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Jaén',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Jaén',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Jaén',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Jaén',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Jaén'
@@ -148,7 +148,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 980,
     topIntents: ['bodas malaga', 'mariachi para bodas malaga', 'alquiler sonido malaga', 'fiestas patronales malaga'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Málaga',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Málaga',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Málaga',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Málaga',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Málaga'
@@ -166,7 +166,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 920,
     topIntents: ['bodas sevilla', 'mariachi para bodas sevilla', 'alquiler sonido sevilla', 'fiestas patronales sevilla'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Sevilla',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Sevilla',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Sevilla',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Sevilla',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Sevilla'
@@ -184,7 +184,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 310,
     topIntents: ['bodas huesca', 'mariachi para bodas huesca', 'alquiler sonido huesca', 'fiestas patronales huesca'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Huesca',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Huesca',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Huesca',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Huesca',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Huesca'
@@ -202,7 +202,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 220,
     topIntents: ['bodas teruel', 'mariachi para bodas teruel', 'alquiler sonido teruel', 'fiestas patronales teruel'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Teruel',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Teruel',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Teruel',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Teruel',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Teruel'
@@ -220,7 +220,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 520,
     topIntents: ['bodas zaragoza', 'mariachi para bodas zaragoza', 'alquiler sonido zaragoza', 'fiestas patronales zaragoza'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Zaragoza',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Zaragoza',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Zaragoza',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Zaragoza',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Zaragoza'
@@ -238,7 +238,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 590,
     topIntents: ['bodas asturias', 'mariachi para bodas asturias', 'alquiler sonido asturias', 'fiestas patronales asturias'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Asturias',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Asturias',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Asturias',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Asturias',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Asturias'
@@ -256,7 +256,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 780,
     topIntents: ['bodas baleares', 'mariachi para bodas baleares', 'alquiler sonido baleares', 'fiestas patronales baleares'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Islas Baleares',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Islas Baleares',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Islas Baleares',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Islas Baleares',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Islas Baleares'
@@ -274,7 +274,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 510,
     topIntents: ['bodas las-palmas', 'mariachi para bodas las-palmas', 'alquiler sonido las-palmas', 'fiestas patronales las-palmas'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Las Palmas',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Las Palmas',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Las Palmas',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Las Palmas',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Las Palmas'
@@ -292,7 +292,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 490,
     topIntents: ['bodas santa-cruz-de-tenerife', 'mariachi para bodas santa-cruz-de-tenerife', 'alquiler sonido santa-cruz-de-tenerife', 'fiestas patronales santa-cruz-de-tenerife'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Santa Cruz de Tenerife',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Santa Cruz de Tenerife',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Santa Cruz de Tenerife',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Santa Cruz de Tenerife',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Santa Cruz de Tenerife'
@@ -310,7 +310,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 440,
     topIntents: ['bodas cantabria', 'mariachi para bodas cantabria', 'alquiler sonido cantabria', 'fiestas patronales cantabria'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Cantabria',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Cantabria',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Cantabria',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cantabria',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cantabria'
@@ -328,7 +328,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 340,
     topIntents: ['bodas avila', 'mariachi para bodas avila', 'alquiler sonido avila', 'fiestas patronales avila'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Ávila',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Ávila',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Ávila',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ávila',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ávila'
@@ -346,7 +346,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 380,
     topIntents: ['bodas burgos', 'mariachi para bodas burgos', 'alquiler sonido burgos', 'fiestas patronales burgos'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Burgos',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Burgos',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Burgos',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Burgos',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Burgos'
@@ -364,7 +364,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 420,
     topIntents: ['bodas leon', 'mariachi para bodas leon', 'alquiler sonido leon', 'fiestas patronales leon'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en León',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en León',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en León',
       brasas: 'Catering de brasas y showcooking a fuego vivo en León',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de León'
@@ -382,7 +382,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 260,
     topIntents: ['bodas palencia', 'mariachi para bodas palencia', 'alquiler sonido palencia', 'fiestas patronales palencia'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Palencia',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Palencia',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Palencia',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Palencia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Palencia'
@@ -400,7 +400,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 450,
     topIntents: ['bodas salamanca', 'mariachi para bodas salamanca', 'alquiler sonido salamanca', 'fiestas patronales salamanca'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Salamanca',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Salamanca',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Salamanca',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Salamanca',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Salamanca'
@@ -418,7 +418,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 460,
     topIntents: ['bodas segovia', 'mariachi para bodas segovia', 'alquiler sonido segovia', 'fiestas patronales segovia'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Segovia',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Segovia',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Segovia',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Segovia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Segovia'
@@ -436,7 +436,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 210,
     topIntents: ['bodas soria', 'mariachi para bodas soria', 'alquiler sonido soria', 'fiestas patronales soria'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Soria',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Soria',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Soria',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Soria',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Soria'
@@ -454,7 +454,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 530,
     topIntents: ['bodas valladolid', 'mariachi para bodas valladolid', 'alquiler sonido valladolid', 'fiestas patronales valladolid'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Valladolid',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Valladolid',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Valladolid',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Valladolid',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Valladolid'
@@ -472,7 +472,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 270,
     topIntents: ['bodas zamora', 'mariachi para bodas zamora', 'alquiler sonido zamora', 'fiestas patronales zamora'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Zamora',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Zamora',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Zamora',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Zamora',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Zamora'
@@ -490,7 +490,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 350,
     topIntents: ['bodas albacete', 'mariachi para bodas albacete', 'alquiler sonido albacete', 'fiestas patronales albacete'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Albacete',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Albacete',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Albacete',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Albacete',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Albacete'
@@ -508,7 +508,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 380,
     topIntents: ['bodas ciudad-real', 'mariachi para bodas ciudad-real', 'alquiler sonido ciudad-real', 'fiestas patronales ciudad-real'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Ciudad Real',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Ciudad Real',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Ciudad Real',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ciudad Real',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ciudad Real'
@@ -526,7 +526,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 290,
     topIntents: ['bodas cuenca', 'mariachi para bodas cuenca', 'alquiler sonido cuenca', 'fiestas patronales cuenca'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Cuenca',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Cuenca',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Cuenca',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cuenca',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cuenca'
@@ -544,7 +544,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 330,
     topIntents: ['bodas guadalajara', 'mariachi para bodas guadalajara', 'alquiler sonido guadalajara', 'fiestas patronales guadalajara'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Guadalajara',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Guadalajara',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Guadalajara',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Guadalajara',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Guadalajara'
@@ -562,7 +562,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 680,
     topIntents: ['bodas toledo', 'mariachi para bodas toledo', 'alquiler sonido toledo', 'fiestas patronales toledo'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Toledo',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Toledo',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Toledo',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Toledo',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Toledo'
@@ -580,7 +580,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 1150,
     topIntents: ['bodas barcelona', 'mariachi para bodas barcelona', 'alquiler sonido barcelona', 'fiestas patronales barcelona'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Barcelona',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Barcelona',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Barcelona',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Barcelona',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Barcelona'
@@ -598,7 +598,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 580,
     topIntents: ['bodas girona', 'mariachi para bodas girona', 'alquiler sonido girona', 'fiestas patronales girona'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Girona',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Girona',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Girona',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Girona',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Girona'
@@ -616,7 +616,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 340,
     topIntents: ['bodas lleida', 'mariachi para bodas lleida', 'alquiler sonido lleida', 'fiestas patronales lleida'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Lleida',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Lleida',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Lleida',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Lleida',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Lleida'
@@ -634,7 +634,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 490,
     topIntents: ['bodas tarragona', 'mariachi para bodas tarragona', 'alquiler sonido tarragona', 'fiestas patronales tarragona'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Tarragona',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Tarragona',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Tarragona',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Tarragona',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Tarragona'
@@ -652,7 +652,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 790,
     topIntents: ['bodas alicante', 'mariachi para bodas alicante', 'alquiler sonido alicante', 'fiestas patronales alicante'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Alicante',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Alicante',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Alicante',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Alicante',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Alicante'
@@ -670,7 +670,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 360,
     topIntents: ['bodas castellon', 'mariachi para bodas castellon', 'alquiler sonido castellon', 'fiestas patronales castellon'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Castellón',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Castellón',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Castellón',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Castellón',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Castellón'
@@ -688,7 +688,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 890,
     topIntents: ['bodas valencia', 'mariachi para bodas valencia', 'alquiler sonido valencia', 'fiestas patronales valencia'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Valencia',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Valencia',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Valencia',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Valencia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Valencia'
@@ -706,7 +706,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 380,
     topIntents: ['bodas badajoz', 'mariachi para bodas badajoz', 'alquiler sonido badajoz', 'fiestas patronales badajoz'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Badajoz',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Badajoz',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Badajoz',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Badajoz',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Badajoz'
@@ -724,7 +724,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 390,
     topIntents: ['bodas caceres', 'mariachi para bodas caceres', 'alquiler sonido caceres', 'fiestas patronales caceres'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Cáceres',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Cáceres',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Cáceres',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Cáceres',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Cáceres'
@@ -742,7 +742,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 610,
     topIntents: ['bodas a-coruna', 'mariachi para bodas a-coruna', 'alquiler sonido a-coruna', 'fiestas patronales a-coruna'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en A Coruña',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en A Coruña',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en A Coruña',
       brasas: 'Catering de brasas y showcooking a fuego vivo en A Coruña',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de A Coruña'
@@ -760,7 +760,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 320,
     topIntents: ['bodas lugo', 'mariachi para bodas lugo', 'alquiler sonido lugo', 'fiestas patronales lugo'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Lugo',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Lugo',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Lugo',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Lugo',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Lugo'
@@ -778,7 +778,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 290,
     topIntents: ['bodas ourense', 'mariachi para bodas ourense', 'alquiler sonido ourense', 'fiestas patronales ourense'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Ourense',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Ourense',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Ourense',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ourense',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ourense'
@@ -796,7 +796,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 580,
     topIntents: ['bodas pontevedra', 'mariachi para bodas pontevedra', 'alquiler sonido pontevedra', 'fiestas patronales pontevedra'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Pontevedra',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Pontevedra',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Pontevedra',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Pontevedra',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Pontevedra'
@@ -814,7 +814,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 1420,
     topIntents: ['bodas madrid', 'mariachi para bodas madrid', 'alquiler sonido madrid', 'fiestas patronales madrid'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Madrid',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Madrid',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Madrid',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Madrid',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Madrid'
@@ -832,7 +832,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 560,
     topIntents: ['bodas murcia', 'mariachi para bodas murcia', 'alquiler sonido murcia', 'fiestas patronales murcia'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Murcia',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Murcia',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Murcia',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Murcia',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Murcia'
@@ -850,7 +850,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 390,
     topIntents: ['bodas navarra', 'mariachi para bodas navarra', 'alquiler sonido navarra', 'fiestas patronales navarra'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Navarra',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Navarra',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Navarra',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Navarra',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Navarra'
@@ -868,7 +868,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 310,
     topIntents: ['bodas alava', 'mariachi para bodas alava', 'alquiler sonido alava', 'fiestas patronales alava'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Álava',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Álava',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Álava',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Álava',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Álava'
@@ -886,7 +886,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 470,
     topIntents: ['bodas guipuzcoa', 'mariachi para bodas guipuzcoa', 'alquiler sonido guipuzcoa', 'fiestas patronales guipuzcoa'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Guipúzcoa',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Guipúzcoa',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Guipúzcoa',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Guipúzcoa',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Guipúzcoa'
@@ -904,7 +904,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 590,
     topIntents: ['bodas vizcaya', 'mariachi para bodas vizcaya', 'alquiler sonido vizcaya', 'fiestas patronales vizcaya'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Vizcaya',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Vizcaya',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Vizcaya',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Vizcaya',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Vizcaya'
@@ -922,7 +922,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 310,
     topIntents: ['bodas la-rioja', 'mariachi para bodas la-rioja', 'alquiler sonido la-rioja', 'fiestas patronales la-rioja'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en La Rioja',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en La Rioja',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en La Rioja',
       brasas: 'Catering de brasas y showcooking a fuego vivo en La Rioja',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de La Rioja'
@@ -940,7 +940,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 110,
     topIntents: ['bodas ceuta', 'mariachi para bodas ceuta', 'alquiler sonido ceuta', 'fiestas patronales ceuta'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Ceuta',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Ceuta',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Ceuta',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Ceuta',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Ceuta'
@@ -958,7 +958,7 @@ export const PROVINCIAS_52_GRAPH: Record<string, GeoProvinceEntity> = {
     featuredVenuesCount: 105,
     topIntents: ['bodas melilla', 'mariachi para bodas melilla', 'alquiler sonido melilla', 'fiestas patronales melilla'],
     localKeywords: {
-      mariachi: 'Mariachi de gala y repertorio de conservatorio para bodas en Melilla',
+      mariachi: 'Mariachi de gala y repertorio de formación superior para bodas en Melilla',
       sonido: 'Sonorización Bose F1 Model 812 y microfonía Shure para fincas y salones en Melilla',
       brasas: 'Catering de brasas y showcooking a fuego vivo en Melilla',
       ayuntamientos: 'Contratación artística institucional Art. 118 LCSP para municipios de Melilla'

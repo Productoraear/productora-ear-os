@@ -84,7 +84,7 @@ export default async function OccasionMusicaNivel4IndexPage({ params }: Props) {
           <p className="text-zinc-400 font-light">
             {quote.distanceKm} km desde Hub Méntrida · cotización desde {quote.totalEur.toFixed(2).replace('.', ',')} €
             (base {quote.baseEur} € + logística {quote.logisticsEur.toFixed(2).replace('.', ',')} €) ·
-            fianza {quote.depositEur} € · split 80/10/10.
+            fianza {quote.depositEur} € · contratación directa transparente.
           </p>
         </header>
 

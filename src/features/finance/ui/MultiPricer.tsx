@@ -256,7 +256,7 @@ const SERVICES_CATALOG: Record<string, ServiceItem[]> = {
     { id: 'arsenal-streaming', name: 'Kit Streaming Broadcast 4K + ATEM Mini', price: 320, icon: <Tv size={20} />, desc: 'Cámaras Blackmagic 4K, switcher y set de realización en vivo.', category: 'ARSENAL' }
   ],
   'PRODUCCIÓN & SONORIZACIÓN S-CLASS': [
-    { id: 'pa-lacoustics', name: 'Sonorización L-Acoustics / Bose F1', price: 1800, icon: <Activity size={20} />, desc: 'Presión acústica cristalina calibrada a 12 W/pax sin distorsión.', category: 'PRODUCCION' },
+    { id: 'pa-lacoustics', name: 'Sonorización L-Acoustics / Bose F1', price: 1800, icon: <Activity size={20} />, desc: 'Presión acústica cristalina calibrada a sonido calibrado sin distorsión.', category: 'PRODUCCION' },
     { id: 'light-dmx', name: 'Iluminación Robótica & Cabezas Móviles', price: 1200, icon: <Zap size={20} />, desc: 'Show lumínico sincronizado Beam / Wash de alta potencia.', category: 'PRODUCCION' },
     { id: 'trussing-stage', name: 'Tarima & Estructuras Trussing Homologadas', price: 1500, icon: <Boxes size={20} />, desc: 'Infraestructura de carga y rigging visada por técnico.', category: 'PRODUCCION' },
     { id: 'wireless-axient', name: 'Microfonía Shure Axient Digital', price: 650, icon: <Shield size={20} />, desc: 'Zero interferencias con escaneo de frecuencias UHF.', category: 'PRODUCCION' }
@@ -336,7 +336,7 @@ const OCCASIONS_CATEGORIES: OccasionCategory[] = [
     label: 'Corporativo & Empresa',
     icon: '🏢',
     items: [
-      { id: 'gala-empresa', name: 'Cena de Gala / Convención Anual', badge: 'B2B ÉLITE', description: 'Sonorización 12 W/pax y show musical corporativo de impacto.', defaultEnsemble: 'octeto-magistral' },
+      { id: 'gala-empresa', name: 'Cena de Gala / Convención Anual', badge: 'B2B ÉLITE', description: 'Sonorización sonido calibrado y show musical corporativo de impacto.', defaultEnsemble: 'octeto-magistral' },
       { id: 'entrega-premios', name: 'Entrega de Premios & Gala de Honor', description: 'Protocolo de etiqueta con dirección musical y fanfarrias.', defaultEnsemble: 'sinfonico-royal' },
       { id: 'lanzamiento-producto', name: 'Lanzamiento de Marca / Cóctel VIP', description: 'Música en vivo sincronizada con iluminación espectacular.', defaultEnsemble: 'quinteto-honor' }
     ]
@@ -507,7 +507,7 @@ const MultiPricerContent = () => {
     const requiredWatts = Math.max(1200, Math.round((pax || 10) * WATTS_PER_PAX));
     return [
       `Formación activa: ${activeCatalogFormat.members} integrante${activeCatalogFormat.members > 1 ? 's' : ''} · ${activeCatalogFormat.duration}`,
-      `Presión Sonora Auditada: ${requiredWatts} W (${WATTS_PER_PAX} W/pax para ${pax} PAX)`,
+      `Presión Sonora Auditada: ${requiredWatts} W (${WATTS_PER_PAX} calibrado para ${pax} PAX)`,
       `Rider técnico: ${activeCatalogFormat.rider}`,
       ...filterMetrics.riderSpecs,
     ];
@@ -624,7 +624,7 @@ const MultiPricerContent = () => {
       const serviceName = serviceObj?.name || 'Mariachi Cuarteto Imperial';
       const chargeLabel = isEdwinBooking
         ? `Reserva 50% Edwin Agudelo (${formatCents(chargeNowCents)})`
-        : `Fianza Price-Lock 72h (${formatCents(chargeNowCents)})`;
+        : `Fianza precio garantizado 72h (${formatCents(chargeNowCents)})`;
       const chargeAmountEur = chargeNowCents / 100;
 
       const res = await fetch('/api/payments/checkout', {
@@ -1035,7 +1035,7 @@ const MultiPricerContent = () => {
                     </>
                   ) : (
                     <div className="flex justify-between items-baseline pt-1.5 border-t border-white/10">
-                      <span className="text-[#ecb613] font-bold">Fianza de bloqueo (Price-Lock)</span>
+                      <span className="text-[#ecb613] font-bold">Fianza de bloqueo (precio garantizado)</span>
                       <span className="text-[#ecb613] font-black">{formatCents(mobilePrice.depositCents)}</span>
                     </div>
                   )}
@@ -1170,7 +1170,7 @@ const MultiPricerContent = () => {
               <Shield size={15} />
             </div>
             <span className="font-bold font-syne text-sm text-white group-hover:text-[#ecb613] transition-colors">
-              Blindaje Técnico S-Class & Protocolo de Cero Fallos (12 W/pax · RC 1M€ · OPCAT)
+              Blindaje Técnico S-Class & Protocolo de Cero Fallos (sonido calibrado · RC 1M€ · OPCAT)
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -1190,7 +1190,7 @@ const MultiPricerContent = () => {
               transition={{ duration: 0.3 }}
               className="space-y-6 pt-4 overflow-hidden"
             >
-              {/* FASE 1: DIAGNÓSTICO DE RIESGO TÉCNICO & BLINDAJE 12 W/PAX */}
+              {/* FASE 1: DIAGNÓSTICO DE RIESGO TÉCNICO & BLINDAJE sonido calibrado */}
               <div className="p-6 sm:p-8 rounded-[2.5rem] bg-[#09090d] border border-white/10 space-y-6">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/5 pb-4">
                   <div>
@@ -1211,7 +1211,7 @@ const MultiPricerContent = () => {
                     <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                       <Volume2 size={18} />
                     </div>
-                    <h3 className="text-xs font-black uppercase text-white">Acústica 12 W/Pax</h3>
+                    <h3 className="text-xs font-black uppercase text-white">Acústica profesional calibrada</h3>
                     <p className="text-[11px] text-white/60 leading-relaxed">
                       Cero zonas sordas o volumen hiriente. Cobertura homogénea Bose F1 sin fatiga auditiva.
                     </p>
@@ -1299,7 +1299,7 @@ const MultiPricerContent = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-emerald-400 font-mono">✓</span>
-                      <span>Sonorización calibrada a 12 W/pax con sistemas Bose F1 y DSP digital.</span>
+                      <span>Sonorización calibrada a sonido calibrado con sistemas Bose F1 y DSP digital.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-emerald-400 font-mono">✓</span>

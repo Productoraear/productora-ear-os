@@ -154,7 +154,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     priceTag: `Desde ${formatEur(EDWIN_CANCION_PERSONALIZADA_BASE_EUR)} · Grabación en estudio`,
     icon: <Heart className="text-[#ecb613]" size={28} />,
     subtitle: 'Composición musical exclusiva con los nombres y anécdotas de tu historia',
-    description: 'Un regalo diferente y exclusivo que llega directo al corazón. Edwin Agudelo escribe e interpreta una canción única basada en vuestra historia de amor, gratitud o superación, grabada profesionalmente con arreglos de conservatorio.',
+    description: 'Un regalo diferente y exclusivo que llega directo al corazón. Edwin Agudelo escribe e interpreta una canción única basada en vuestra historia de amor, gratitud o superación, grabada profesionalmente con arreglos de formación superior.',
     highlights: [
       'Entrevista previa para capturar anécdotas, nombres y fechas clave',
       'Composición y producción en estudio con masterización profesional',
@@ -180,14 +180,14 @@ const VALUE_PROPOSITIONS = [
   {
     icon: <ShieldCheck size={20} className="text-[#ecb613]" />,
     title: 'Garantía 0 Fallos & Trajes de Gala',
-    desc: 'Botonaduras de plata auténticas, músicos de conservatorio y sonido profesional 12 W/pax con Price-Lock SHA-256.'
+    desc: 'Botonaduras de plata auténticas, músicos de formación superior y sonido profesional sonido calibrado con precio garantizado.'
   }
 ];
 
 const COMPETITOR_COMPARISON = [
   {
     feature: 'Formato Mínimo Mariachi Completo',
-    edwin: `${MARIACHI_FORMATS[2].members} músicos de conservatorio garantizados (${formatEur(MARIACHI_FORMATS[2].basePrice)})`,
+    edwin: `${MARIACHI_FORMATS[2].members} músicos de formación superior garantizados (${formatEur(MARIACHI_FORMATS[2].basePrice)})`,
     others: 'Envían 2 o 3 aficionados sin trompeta'
   },
   {
@@ -202,7 +202,7 @@ const COMPETITOR_COMPARISON = [
   },
   {
     feature: 'Sonorización Profesional',
-    edwin: 'Bose HiFi / Line Array 12 W/pax + Micros Shure',
+    edwin: 'Bose HiFi / Line Array sonido calibrado + Micros Shure',
     others: 'Altavoces portátiles a batería con distorsión'
   },
   {

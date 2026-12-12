@@ -208,7 +208,7 @@ export default function SmartMarketplaceNav() {
             Encuentra Servicios Homologados y Producción de Gala
           </h2>
           <p className="text-sm sm:text-base text-zinc-300 font-normal font-montserrat max-w-2xl mx-auto">
-            Fincas, catering de alta escuela, artistas de conservatorio y equipamiento acústico con garantía de ejecución.
+            Fincas, catering de alta escuela, artistas de formación superior y equipamiento acústico con garantía de ejecución.
           </p>
         </div>
 

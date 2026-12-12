@@ -69,7 +69,7 @@ export default function Artist360ControlHub() {
             {EDWIN_AGUDELO_PROFILE_360.artistName} // Hub de Control
           </h2>
           <p className="text-xs text-zinc-400 font-mono mt-1">
-            Sede: {EDWIN_AGUDELO_PROFILE_360.fiscalCity} ({EDWIN_AGUDELO_PROFILE_360.fiscalProvince}) · 0% Fuga a Intermediarios · Split 80/10/10 Inmutable
+            Sede: {EDWIN_AGUDELO_PROFILE_360.fiscalCity} ({EDWIN_AGUDELO_PROFILE_360.fiscalProvince}) · 0% Fuga a Intermediarios · contratación directa transparente Inmutable
           </p>
         </div>
 

@@ -17,7 +17,7 @@ export default function ReservarHubPage() {
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>PORTAL CANÓNICO DE RESERVAS · SPLIT SOBERANO 80/10/10</span>
+            <span>PORTAL CANÓNICO DE RESERVAS · Contratación directa transparente</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black font-syne uppercase tracking-tight">
             Reserva Oficial de <span className="text-[#ecb613]">Artistas & Shows</span>
@@ -55,7 +55,7 @@ export default function ReservarHubPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#ecb613]" />
-                  <span>Depósito de 100 € Stripe Price-Lock</span>
+                  <span>Depósito de 100 € Stripe precio garantizado</span>
                 </li>
               </ul>
             </div>
@@ -96,7 +96,7 @@ export default function ReservarHubPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Star className="w-4 h-4 text-emerald-400" />
-                  <span>Split Soberano 80/10/10 para todo el catálogo</span>
+                  <span>Contratación directa transparente para todo el catálogo</span>
                 </li>
               </ul>
             </div>

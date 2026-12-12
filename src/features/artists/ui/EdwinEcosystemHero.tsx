@@ -456,7 +456,7 @@ export const EdwinEcosystemHero: React.FC = () => {
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">
                 <h4 className="text-base font-black text-[#ecb613] uppercase">Pilar 1: Presión Acústica Rigurosa</h4>
                 <p className="text-xs text-white/60 leading-relaxed">
-                  Cálculo de 12 W/pax con matrices de audio Bose F1 y L-Acoustics para garantizar inteligibilidad perfecta en cualquier recinto.
+                  Cálculo de sonido calibrado con matrices de audio Bose F1 y L-Acoustics para garantizar inteligibilidad perfecta en cualquier recinto.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">

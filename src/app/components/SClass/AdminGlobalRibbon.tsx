@@ -42,7 +42,7 @@ const PILLAR_TABS: PillarTab[] = [
     name: 'Ecosistema & Proveedores',
     mainPath: '/admin/crm',
     icon: Users,
-    badge: 'Split 80/10/10',
+    badge: 'contratación directa transparente',
     subRoutes: [
       { name: 'Roster Artistas', path: '/admin/crm' },
       { name: '11.690 Fincas', path: '/admin/hunter' },

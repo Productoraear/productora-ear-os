@@ -74,7 +74,7 @@ export const EdwinDossierHero: React.FC = () => {
                   {isPlayingAudio ? '▶ Reproduciendo Muestra Acústica Hi-Fi' : 'Muestra de Voz en Vivo (Tenor Lírico)'}
                 </span>
                 <span className="text-xs text-white font-mono truncate block">
-                  Repertorio Gala: "Granada" & "El Rey" (Calibración Bose 12 W/pax)
+                  Repertorio Gala: "Granada" & "El Rey" (Calibración Bose sonido calibrado)
                 </span>
               </div>
             </div>

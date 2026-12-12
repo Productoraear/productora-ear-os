@@ -138,7 +138,7 @@ function ExternalVendorEscrowCheckout({
       `📍 Lugar del Evento: ${eventLocation} (${pax} asistentes)\n` +
       `💰 Tarifa Estimada: ${totalWithVat.toLocaleString('es-ES')} € (IVA incl.)\n` +
       `🔒 Depósito de Bloqueo: ${depositLabel} € (reserva garantizada SHA-256: ${priceLockHash})\n` +
-      `🛡️ Póliza de RC: 1.000.000 € y Split 80/10/10 garantizado por EAR OS.`
+      `🛡️ Póliza de RC: 1.000.000 € y contratación directa transparente garantizado por EAR OS.`
     );
     return `${CENTRALITA.whatsapp}?text=${text}`;
   }, [cleanVenueName, eventDate, effectivePackTitle, eventLocation, pax, totalWithVat, priceLockHash, depositAmountEur, requestIdParam]);

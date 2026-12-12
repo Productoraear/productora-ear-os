@@ -46,7 +46,7 @@ export const TheEarSignal: React.FC = () => {
     linchpin: '',
     whyIncomparable: '',
     // Fase 3: Rider & Acústica
-    acousticPressureWatts: '12 W/pax (Bose F1 / L-Acoustics)',
+    acousticPressureWatts: 'sonido calibrado (Bose F1 / L-Acoustics)',
     monitoringSystem: 'In-Ear Stereo / Shure PSM',
     // Fase 4: Solvencia Escénica
     showDurationMinutes: '90 minutos continuo',
@@ -121,7 +121,7 @@ export const TheEarSignal: React.FC = () => {
         </h1>
         
         <p className="text-white/70 text-sm md:text-base max-w-3xl mx-auto font-light leading-relaxed">
-          Somete tu propuesta al Test de 10 Fases Meritorias de EAR OS. Si superas la auditoría, accedes directamente al Split Soberano 80/10/10.
+          Somete tu propuesta al Test de 10 Fases Meritorias de EAR OS. Si superas la auditoría, accedes directamente al Contratación directa transparente.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl mx-auto pt-6 text-left">
@@ -301,11 +301,11 @@ export const TheEarSignal: React.FC = () => {
               </div>
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="block text-[10px] font-black text-white/40 uppercase tracking-[0.3em] ml-2">Presión Sonora Estándar (12 W/pax)</label>
+                  <label className="block text-[10px] font-black text-white/40 uppercase tracking-[0.3em] ml-2">Presión Sonora Estándar (sonido calibrado)</label>
                   <select name="acousticPressureWatts" value={formData.acousticPressureWatts} onChange={handleInputChange} className="w-full bg-black/60 border border-white/10 p-5 text-white rounded-2xl focus:border-[#ecb613] outline-none text-sm">
-                    <option value="12 W/pax (Bose F1 / L-Acoustics)">12 W/pax (Bose F1 / L-Acoustics) — Recomendado</option>
-                    <option value="8 W/pax (Sonido Acústico Íntimo)">8 W/pax (Sonido Acústico Íntimo)</option>
-                    <option value="15 W/pax (Gran Formato Exterior)">15 W/pax (Gran Formato Exterior)</option>
+                    <option value="sonido calibrado (Bose F1 / L-Acoustics)">sonido calibrado (Bose F1 / L-Acoustics) — Recomendado</option>
+                    <option value="8 calibrado (Sonido Acústico Íntimo)">8 calibrado (Sonido Acústico Íntimo)</option>
+                    <option value="15 calibrado (Gran Formato Exterior)">15 calibrado (Gran Formato Exterior)</option>
                   </select>
                 </div>
                 <div className="space-y-2">

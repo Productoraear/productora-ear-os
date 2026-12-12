@@ -123,7 +123,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                       { id: 'jardin-finca', name: 'Jardín / Finca Abierta', desc: 'Acústica libre sin rebotes molestos.' },
                       { id: 'salon-carpa', name: 'Salón Cerrado / Carpa Nupcial', desc: 'Tratamiento de ecos y reflexiones.' },
                       { id: 'teatro-auditorio', name: 'Teatro / Auditorio Municipal', desc: 'Optimizado para concha acústica.' },
-                      { id: 'plaza-exterior', name: 'Plaza Pública / Escenario Exterior (+150€)', desc: 'Refuerzo de graves 12 W/pax de alta dispersión.' },
+                      { id: 'plaza-exterior', name: 'Plaza Pública / Escenario Exterior (+150€)', desc: 'Refuerzo de graves sonido calibrado de alta dispersión.' },
                       { id: 'piso-chalet', name: 'Piso / Chalet Privado', desc: 'Calibración a bajo volumen sin vibraciones.' }
                     ].map(opt => (
                       <div

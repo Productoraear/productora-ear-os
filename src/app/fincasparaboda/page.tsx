@@ -188,7 +188,7 @@ export default function FincasParaBodaPortal() {
               </span>
               <span className="text-zinc-500 hidden md:inline">•</span>
               <span className="text-amber-300 flex items-center gap-1">
-                <Lock size={11} /> Price-Lock 100€ SHA-256
+                <Lock size={11} /> precio garantizado 100€ SHA-256
               </span>
               <span className="text-zinc-500 hidden sm:inline">•</span>
               <a href={CENTRALITA.tel} className="hover:text-white flex items-center gap-1 text-zinc-300">
@@ -333,7 +333,7 @@ export default function FincasParaBodaPortal() {
           </h1>
 
           <p className="text-zinc-300 text-sm sm:text-lg max-w-3xl mx-auto font-light leading-relaxed">
-            Explora cortijos, palacios, dehesas y masías en toda España. Contacto <strong>100% directo con el dueño</strong>, sin pagar el 15%-30% de agencias tradicionales y con auditoría acústica garantizada (12 W/pax).
+            Explora cortijos, palacios, dehesas y masías en toda España. Contacto <strong>100% directo con el dueño</strong>, sin pagar el 15%-30% de agencias tradicionales y con auditoría acústica garantizada (sonido calibrado).
           </p>
 
           {/* 🔍 GRAN BUSCADOR BODAS.NET STYLE */}
@@ -467,7 +467,7 @@ export default function FincasParaBodaPortal() {
               <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[#ecb613]">
                 <Lock size={18} />
               </div>
-              <h3 className="text-base font-bold text-white font-syne">Price-Lock Inmutable 100€</h3>
+              <h3 className="text-base font-bold text-white font-syne">precio garantizado Inmutable 100€</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
                 Bloquea tu fecha con depósito de 100 € en Stripe SHA-256. La finca se compromete por contrato a <strong>congelar el precio</strong> sin subidas en temporada alta.
               </p>
@@ -478,7 +478,7 @@ export default function FincasParaBodaPortal() {
               <div className="w-10 h-10 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
                 <Volume2 size={18} />
               </div>
-              <h3 className="text-base font-bold text-white font-syne">Blindaje Acústico 12 W/pax</h3>
+              <h3 className="text-base font-bold text-white font-syne">Blindaje Acústico sonido calibrado</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
                 Cero cortes de luz y cero multas a las 2:00 AM. Fincas auditadas con sonómetro y acometida CETAC apta para fiesta y directos sin apagones.
               </p>
@@ -764,7 +764,7 @@ export default function FincasParaBodaPortal() {
                 Presupuesto Oficial: {activeFincaContact.name}
               </h3>
               <p className="text-xs text-zinc-400">
-                Tu solicitud será despachada al gestor de la finca y al Concierge de Productora EAR para asegurar el Price-Lock 100€.
+                Tu solicitud será despachada al gestor de la finca y al Concierge de Productora EAR para asegurar el precio garantizado 100€.
               </p>
             </div>
 
@@ -898,12 +898,12 @@ export default function FincasParaBodaPortal() {
           <span>fincasparaboda.com // Productora EAR</span>
         </div>
         <p className="font-mono text-[11px] max-w-xl mx-auto">
-          El portal nupcial de espacios singulares con tecnología soberana. 0% comisiones parásitas de intermediación, reserva con Price-Lock 100 € y rider acústico garantizado (12 W/pax).
+          El portal nupcial de espacios singulares con tecnología soberana. 0% comisiones parásitas de intermediación, reserva con precio garantizado 100 € y rider acústico garantizado (sonido calibrado).
         </p>
         <div className="flex flex-wrap justify-center items-center gap-4 text-xs font-mono text-zinc-400 pt-2">
           <span>Centralita 24/7: {CENTRALITA.display}</span>
           <span>•</span>
-          <span>Stripe Price-Lock: 100,00 €</span>
+          <span>Stripe precio garantizado: 100,00 €</span>
           <span>•</span>
           <span>Méntrida Hub Logístico</span>
         </div>

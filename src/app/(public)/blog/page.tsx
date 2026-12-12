@@ -20,7 +20,7 @@ const ESSAYS = [
     youtubeId: 'XobDmIel3EI',
     tag: 'VISIÓN & PROPÓSITO',
     title: 'Por qué la música debe dignificar al artista y emocionar de verdad',
-    excerpt: 'Una reflexión profunda de Edwin Agudelo sobre el valor del arte vivo frente a la intermediación salvaje. El origen del Split 80/10/10 y la soberanía del creador.',
+    excerpt: 'Una reflexión profunda de Edwin Agudelo sobre el valor del arte vivo frente a la intermediación salvaje. El origen del contratación directa transparente y la soberanía del creador.',
     readTime: '4 min de lectura · Vídeo de reflexión'
   },
   {

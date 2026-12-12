@@ -28,7 +28,7 @@ export function CouplesInteractiveFunnelSection() {
           </h2>
           <p className="text-xs text-white/60 font-light max-w-xl">
             Prueba la experiencia de selección S-Class: haz Swipe para encontrar la sonoridad perfecta o recorre el
-            embudo secuencial completo (Tinder + Airbnb + Bodas + Uber + Price-Lock).
+            embudo secuencial completo (Tinder + Airbnb + Bodas + Uber + precio garantizado).
           </p>
         </div>
 

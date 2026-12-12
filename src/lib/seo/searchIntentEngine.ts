@@ -166,7 +166,7 @@ const GREMIO_INTENT_MAP: Record<GremioId, GremioIntentSeed> = {
       'Temor a superar los límites de decibelios y que la policía pare el evento.',
       'Equipos de baja calidad que distorsionan en plena actuación.'
     ],
-    dreamOutcome: 'Sonorización Bose F1 812 calibrada a 12 W/pax y luces LED sincronizadas, dentro del límite municipal de 75 dB.'
+    dreamOutcome: 'Sonorización Bose F1 812 calibrada a sonido calibrado y luces LED sincronizadas, dentro del límite municipal de 75 dB.'
   },
   fincas: {
     label: 'Fincas para Bodas',
@@ -193,7 +193,7 @@ const GREMIO_INTENT_MAP: Record<GremioId, GremioIntentSeed> = {
       'Ausencia de microfonía profesional que ensucia la voz.',
       'Miedo a un presupuesto cerrado que se modifica en el último momento.'
     ],
-    dreamOutcome: 'Solista de conservatorio (Edwin Agudelo, 350€) con microfonía Shure y precio congelado por Price-Lock SHA-256.'
+    dreamOutcome: 'Solista de formación superior (Edwin Agudelo, 350€) con microfonía Shure y precio congelado por precio garantizado.'
   },
   'cuarteto-cuerdas': {
     label: 'Cuarteto de Cuerdas',
@@ -202,7 +202,7 @@ const GREMIO_INTENT_MAP: Record<GremioId, GremioIntentSeed> = {
       'Instrumentos amplificados sin calibración para exteriores.',
       'Coordinación pobre con el cóctel y el protocolo de boda.'
     ],
-    dreamOutcome: 'Cuarteto de cuerdas con repertorio de conservatorio y sonorización de exteriores calibrada.'
+    dreamOutcome: 'Cuarteto de cuerdas con repertorio de formación superior y sonorización de exteriores calibrada.'
   },
   'catering-brasas': {
     label: 'Catering de Brasas',
