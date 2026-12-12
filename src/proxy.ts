@@ -154,6 +154,10 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   // — Acceso y portal —
   '/portal/proveedor',
   '/login',
+  '/portal/artista',
+  '/artist',
+  '/dashboard/paciente-cero',
+  '/studio/artist',
 ]);
 
 /** Rutas que escapan al gating aunque no estén certificadas (back-office y assets). */
@@ -166,6 +170,10 @@ const ROUTE_GATING_BYPASS_PREFIXES: readonly string[] = Object.freeze([
   '/robots.txt',
   '/sitemap.xml',
   '/manifest.webmanifest',
+  '/portal/artista',
+  '/artist',
+  '/dashboard/paciente-cero',
+  '/studio/artist',
 ]);
 
 function isCertifiedRoute(pathname: string): boolean {
@@ -242,7 +250,7 @@ function hasValidAdminSession(request: NextRequest): boolean {
 
   const token = request.cookies.get(EAR_ADMIN_TOKEN_COOKIE)?.value;
   const role = request.cookies.get(EAR_ROLE_COOKIE)?.value;
-  return Boolean(token) && (role === 'admin' || role === 'editor');
+  return Boolean(token) && (role === 'admin' || role === 'editor' || role === 'artist' || role === 'provider');
 }
 
 /** Página de geo-restricción (CO) — endurecida y sin dependencias externas. */
