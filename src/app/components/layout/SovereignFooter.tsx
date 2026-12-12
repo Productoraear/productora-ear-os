@@ -92,7 +92,7 @@ function SovereignFooterContent() {
             </p>
 
             <p className="text-zinc-300 text-sm leading-relaxed">
-              Infraestructura invisible de los eventos más memorables. Diseño, producción técnica, rider acústico de 12 W/pax y contratación artística soberana con split 80/10/10.
+              Infraestructura invisible de los eventos más memorables. Diseño, producción técnica, sonido profesional calibrado y contratación artística directa y transparente.
             </p>
 
             {/* REDES OPERATIVAS SOBERANAS */}
@@ -165,7 +165,7 @@ function SovereignFooterContent() {
               </li>
               <li>
                 <Link href="/eventos" className="min-h-[44px] min-w-[44px] hover:text-white transition-colors flex items-center justify-between group py-1.5">
-                  <span>Eventos & Bodas (12 W/pax)</span>
+                  <span>Eventos & Bodas</span>
                   <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity text-[#f59e0b] shrink-0" />
                 </Link>
               </li>
@@ -219,22 +219,22 @@ function SovereignFooterContent() {
             >
               <span className="flex items-center gap-2">
                 <Lock size={13} />
-                <span>COTIZADOR CON PRICE-LOCK</span>
+                <span>COTIZADOR CON RESERVA GARANTIZADA</span>
               </span>
               <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </Link>
 
             <div className="space-y-2 text-xs font-mono text-zinc-200 pt-1">
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-                <span className="text-white font-bold block">Split Soberano</span>
+                <span className="text-white font-bold block">contratación directa</span>
                 <p className="text-xs text-zinc-300 leading-relaxed">80% Artista / 10% EAR OS / 10% VIMUME en cada actuación.</p>
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-                <span className="text-white font-bold block">Presión 12 W/pax</span>
+                <span className="text-white font-bold block">Sonido profesional calibrado</span>
                 <p className="text-xs text-zinc-300 leading-relaxed">Bose F1 Model 812 & Shure Beta 87A homologados.</p>
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-                <span className="text-white font-bold block">Stripe Price-Lock</span>
+                <span className="text-white font-bold block">Stripe reserva garantizada</span>
                 <p className="text-xs text-zinc-300 leading-relaxed">Depósito de 100,00 € con firma SHA-256 válida 72h.</p>
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
