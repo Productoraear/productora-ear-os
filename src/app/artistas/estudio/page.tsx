@@ -44,7 +44,7 @@ export default function ArtistStudioPage() {
           </h1>
           <p className="text-zinc-400 max-w-2xl mt-4 leading-relaxed">
             Gestiona tu catálogo soberano, sube tus stems y masters en WAV/FLAC/MP3, y produce
-            con el DAW Suno-Killer bajo el Split Soberano 80/10/10.
+            con el DAW Suno-Killer bajo el contratación directa.
           </p>
         </section>
 

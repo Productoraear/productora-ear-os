@@ -409,7 +409,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                 <ShieldCheck className="w-3.5 h-3.5" /> Póliza RC 1.000.000 €
               </span>
               <span className="flex items-center gap-1 text-amber-400 bg-amber-950/40 border border-amber-800/40 px-2.5 py-1 rounded-md">
-                <Volume2 className="w-3.5 h-3.5" /> 12 W/pax Bose F1
+                <Volume2 className="w-3.5 h-3.5" /> sonido calibrado Bose F1
               </span>
             </div>
           </div>

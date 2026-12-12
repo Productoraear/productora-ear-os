@@ -268,7 +268,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
           <div className="text-left lg:text-right bg-black/50 p-4 rounded-2xl border border-white/5">
             <span className="text-[10px] text-slate-500 font-mono uppercase block">Presupuesto Sugerido Pack</span>
             <span className="text-3xl font-display font-black text-[#ecb613]">{recommendation.estimatedBasePrice} €</span>
-            <span className="text-[9px] text-emerald-400 block font-mono font-bold">Depósito Price-Lock: 100,00 € (SHA-256)</span>
+            <span className="text-[9px] text-emerald-400 block font-mono font-bold">Depósito reserva garantizada: 100,00 € (SHA-256)</span>
           </div>
         </div>
 

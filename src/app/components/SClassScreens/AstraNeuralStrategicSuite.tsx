@@ -84,7 +84,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
                 : 'bg-white/5 text-slate-300 hover:bg-white/10'
             }`}
           >
-            <DollarSign className="w-4 h-4" /> Split Soberano 80/10/10
+            <DollarSign className="w-4 h-4" /> contratación directa
           </button>
 
           <button
@@ -303,7 +303,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
                   onChange={(e) => setFormationLevel(e.target.value)}
                   className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 rounded-2xl text-xs font-mono focus:outline-none focus:border-[#ecb613]"
                 >
-                  <option value="CONSERVATORIO" className="bg-black">Músicos de Conservatorio Superior</option>
+                  <option value="formación superior" className="bg-black">Músicos de formación superior Superior</option>
                   <option value="PRO_EXPERIENCE" className="bg-black">+10 Años de Trayectoria Demostrable</option>
                   <option value="THE_SIGNAL" className="bg-black">Certificado Academia EAR / The Signal</option>
                 </select>

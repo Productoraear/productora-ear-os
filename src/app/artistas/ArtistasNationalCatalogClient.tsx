@@ -651,7 +651,7 @@ export default function ArtistasNationalCatalogClient() {
             <div className="lg:col-span-8 space-y-4">
               <div>
                 <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block mb-0.5">
-                  Solista de Referencia Nacional · Split Soberano 80/10/10
+                  Solista de Referencia Nacional · contratación directa
                 </span>
                 <h2 className="text-xl sm:text-3xl font-black text-white font-syne uppercase tracking-tight">
                   Edwin Agudelo · <span className="text-[#ecb613]">Voz Lírica, Tradición y Emoción Pura</span>
