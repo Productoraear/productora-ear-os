@@ -1,97 +1,73 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-type CheckoutItem = {
-  id: string;
-  quantity: number;
-  price: number;
-};
+const CheckoutItemSchema = z.object({
+  id: z.string().trim().min(1, 'id de item obligatorio.').max(120),
+  quantity: z.number().int().positive('quantity debe ser entero > 0.').max(1000),
+  price: z.number().finite().nonnegative('price debe ser >= 0.'),
+});
 
-type CheckoutPayload = {
-  email: string;
-  items: CheckoutItem[];
-};
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
-
-function isCheckoutItem(value: unknown): value is CheckoutItem {
-  if (!isRecord(value)) {
-    return false;
-  }
-
-  const { id, quantity, price } = value;
-
-  return (
-    typeof id === 'string' &&
-    id.trim().length > 0 &&
-    typeof quantity === 'number' &&
-    Number.isInteger(quantity) &&
-    quantity > 0 &&
-    typeof price === 'number' &&
-    Number.isFinite(price) &&
-    price >= 0
-  );
-}
-
-function isCheckoutPayload(value: unknown): value is CheckoutPayload {
-  if (!isRecord(value)) {
-    return false;
-  }
-
-  const { email, items } = value;
-
-  return (
-    typeof email === 'string' &&
-    email.trim().length > 0 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) &&
-    Array.isArray(items) &&
-    items.length > 0 &&
-    items.every(isCheckoutItem)
-  );
-}
+const CheckoutPayloadSchema = z.object({
+  email: z.string().trim().email('Email inválido.').max(160),
+  items: z.array(CheckoutItemSchema).min(1, 'items no puede estar vacío.').max(200),
+});
 
 export async function POST(request: Request) {
-  let payload: unknown;
+  let rawPayload: unknown;
 
   try {
-    payload = await request.json();
+    rawPayload = await request.json();
   } catch {
     return NextResponse.json(
-      {
-        ok: false,
-        error: 'JSON inválido',
-      },
-      { status: 400 }
+      { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'JSON inválido.' },
+      { status: 400 },
     );
   }
 
-  if (!isCheckoutPayload(payload)) {
+  const parsed = CheckoutPayloadSchema.safeParse(rawPayload);
+  if (!parsed.success) {
     return NextResponse.json(
       {
         ok: false,
-        error: 'Payload de checkout inválido',
+        errorCode: 'INVALID_PAYLOAD',
+        error: 'Payload de checkout inválido.',
+        details: parsed.error.flatten().fieldErrors,
       },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
-  const total = payload.items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
+  const payload = parsed.data;
+  const totalCents = payload.items.reduce(
+    (sum, item) => sum + Math.round(item.price * 100) * item.quantity,
+    0,
   );
+  const total = totalCents / 100;
+
+  if (total > MAX_TOTAL_ESTIMADO_EUR) {
+    return NextResponse.json(
+      {
+        ok: false,
+        errorCode: 'OUT_OF_BOUNDS_QUOTE',
+        error: `El importe total supera el máximo operativo (${MAX_TOTAL_ESTIMADO_EUR} €).`,
+      },
+      { status: 400 },
+    );
+  }
 
   return NextResponse.json(
     {
       ok: true,
       orderId: `EAR-${Date.now()}`,
-      email: payload.email.trim(),
+      email: payload.email,
       total,
+      totalCents,
       items: payload.items,
     },
-    { status: 201 }
+    { status: 201 },
   );
 }

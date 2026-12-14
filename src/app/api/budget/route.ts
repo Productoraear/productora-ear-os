@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
+import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
+
+const BudgetUpdateSchema = z.object({
+  budgetId: z.string().trim().min(1, 'budgetId obligatorio.').max(120),
+  totalBudget: z.coerce.number().finite().nonnegative('totalBudget debe ser >= 0.'),
+});
 
 export async function GET() {
   try {
@@ -65,32 +72,68 @@ export async function GET() {
     }
 
     return NextResponse.json(budget);
-  } catch (error) {
-    console.error('Error fetching budget:', error);
-    return NextResponse.json({ error: 'Error al obtener presupuesto' }, { status: 500 });
+  } catch (error: unknown) {
+    console.error('Error fetching budget:', error instanceof Error ? error.message : 'UNKNOWN');
+    return NextResponse.json(
+      { ok: false, errorCode: 'BUDGET_FETCH_INTERNAL_ERROR', error: 'Error al obtener presupuesto.' },
+      { status: 500 },
+    );
   }
 }
 
 export async function PUT(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { budgetId, totalBudget } = body;
+    const rawBody: unknown = await request.json().catch(() => null);
+    const parsed = BudgetUpdateSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Datos de presupuesto inválidos.',
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
+
+    const { budgetId, totalBudget } = parsed.data;
+    if (totalBudget > MAX_TOTAL_ESTIMADO_EUR) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'OUT_OF_BOUNDS_QUOTE',
+          error: `El importe supera el máximo operativo (${MAX_TOTAL_ESTIMADO_EUR} €).`,
+        },
+        { status: 400 },
+      );
+    }
 
     const budget = await prisma.budget.update({
       where: { id: budgetId },
-      data: { totalBudget: Number(totalBudget) },
+      data: { totalBudget },
       include: {
         categories: {
-          include: { expenses: true }
+          include: { expenses: true },
         },
         expenses: true,
-        payments: true
+        payments: true,
       },
     });
 
     return NextResponse.json(budget);
-  } catch (error) {
-    console.error('Error updating budget:', error);
-    return NextResponse.json({ error: 'Error al actualizar presupuesto' }, { status: 500 });
+  } catch (error: unknown) {
+    const prismaErr = error as { code?: string } | null;
+    if (prismaErr?.code === 'P2025') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'BUDGET_NOT_FOUND', error: 'Presupuesto no encontrado.' },
+        { status: 404 },
+      );
+    }
+    console.error('Error updating budget:', error instanceof Error ? error.message : 'UNKNOWN');
+    return NextResponse.json(
+      { ok: false, errorCode: 'BUDGET_UPDATE_INTERNAL_ERROR', error: 'Error al actualizar presupuesto.' },
+      { status: 500 },
+    );
   }
 }

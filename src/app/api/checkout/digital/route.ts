@@ -1,12 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import crypto from 'crypto';
-import { OccasionCategory, MusicalGenre, EmotionalTone } from '@/lib/types/digital-products';
+import { z } from 'zod';
+import { OccasionCategory, MusicalGenre } from '@/lib/types/digital-products';
+import { stripe } from '@/lib/payments';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-import { stripe } from '@/lib/payments';
+const DigitalCheckoutSchema = z.object({
+  ocasion: z.string().trim().max(80).optional().default('cumpleanos'),
+  genero: z.string().trim().max(80).optional().default('bolero'),
+  tono: z.string().trim().max(80).optional().default('emotivo'),
+  protagonista: z.string().trim().min(1, 'El protagonista es obligatorio.').max(160),
+  quienRegala: z.string().trim().max(160).optional().default('Anónimo'),
+  detalles: z.string().trim().min(1, 'Los detalles son obligatorios.').max(2000),
+  videoUpsell: z.boolean().optional().default(false),
+  expressUpsell: z.boolean().optional().default(false),
+  karaokeUpsell: z.boolean().optional().default(false),
+});
 
 const OCCASION_NAMES: Record<OccasionCategory, string> = {
   cumpleanos: 'Cumpleaños Especial',
@@ -33,22 +45,30 @@ const GENRE_NAMES: Record<MusicalGenre, string> = {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const rawBody: unknown = await req.json().catch(() => null);
+    const parsed = DigitalCheckoutSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Faltan datos requeridos o son inválidos.',
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
+
     const {
       ocasion,
       genero,
       tono,
       protagonista,
       quienRegala,
-      detalles,
       videoUpsell,
       expressUpsell,
-      karaokeUpsell
-    } = body;
-
-    if (!protagonista || !detalles) {
-      return NextResponse.json({ error: 'Faltan datos requeridos' }, { status: 400 });
-    }
+      karaokeUpsell,
+    } = parsed.data;
 
     const basePrice = 4900;
     const videoPrice = videoUpsell ? 4900 : 0;
@@ -135,11 +155,21 @@ export async function POST(req: NextRequest) {
         tono,
         priceLockHash
       }
-    });
+    }, { idempotencyKey: priceLockHash });
 
-    return NextResponse.json({ url: session.url });
-  } catch (error: any) {
-    console.error('[STRIPE DIGITAL ERROR]', error);
-    return NextResponse.json({ error: error.message || 'Error en pasarela de checkout' }, { status: 500 });
+    return NextResponse.json({ ok: true, url: session.url });
+  } catch (error: unknown) {
+    const stripeErr = error as { type?: string } | null;
+    if (stripeErr?.type === 'StripeInvalidRequestError') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'STRIPE_INVALID_REQUEST', error: 'Parámetros rechazados por Stripe.' },
+        { status: 400 },
+      );
+    }
+    console.error('[STRIPE DIGITAL ERROR]', error instanceof Error ? error.message : 'UNKNOWN');
+    return NextResponse.json(
+      { ok: false, errorCode: 'STRIPE_DIGITAL_CHECKOUT_ERROR', error: 'Error en pasarela de checkout.' },
+      { status: 500 },
+    );
   }
 }

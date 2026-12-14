@@ -1,51 +1,113 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
+import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
+const BudgetExpenseSchema = z.object({
+  budgetId: z.string().trim().min(1, 'budgetId obligatorio.').max(120),
+  categoryId: z.string().trim().min(1, 'categoryId obligatorio.').max(120),
+  description: z.string().trim().min(1, 'description obligatoria.').max(240),
+  amount: z.coerce.number().finite().positive('El importe debe ser positivo.'),
+  date: z.string().trim().min(1, 'date obligatorio.').max(64),
+  vendorId: z.string().trim().max(120).nullable().optional(),
+  notes: z.string().max(1000).nullable().optional(),
+});
+
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { budgetId, categoryId, description, amount, date, vendorId, notes } = body;
+    const rawBody: unknown = await request.json().catch(() => null);
+    const parsed = BudgetExpenseSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Datos de gasto inválidos.',
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
 
-    const parsedAmount = Number(amount);
+    const { budgetId, categoryId, description, amount: parsedAmount, date, vendorId, notes } =
+      parsed.data;
 
-    const expense = await prisma.expense.create({
-      data: {
-        budgetId,
-        categoryId,
-        description,
-        amount: parsedAmount,
-        date: new Date(date),
-        vendorId: vendorId || null,
-        notes: notes || null,
-      },
-      include: {
-        category: true,
-      },
-    });
+    if (parsedAmount > MAX_TOTAL_ESTIMADO_EUR) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'OUT_OF_BOUNDS_QUOTE',
+          error: `El importe supera el máximo operativo (${MAX_TOTAL_ESTIMADO_EUR} €).`,
+        },
+        { status: 400 },
+      );
+    }
 
-    await prisma.budgetCategory.update({
-      where: { id: categoryId },
-      data: {
-        finalCost: { increment: parsedAmount },
-      },
-    });
+    const parsedDate = new Date(date);
+    if (Number.isNaN(parsedDate.getTime())) {
+      return NextResponse.json(
+        { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'Fecha inválida.' },
+        { status: 400 },
+      );
+    }
 
-    await prisma.budget.update({
-      where: { id: budgetId },
-      data: {
-        finalCost: { increment: parsedAmount },
-      },
+    const expense = await prisma.$transaction(async (tx) => {
+      const created = await tx.expense.create({
+        data: {
+          budgetId,
+          categoryId,
+          description,
+          amount: parsedAmount,
+          date: parsedDate,
+          vendorId: vendorId ?? null,
+          notes: notes ?? null,
+        },
+        include: {
+          category: true,
+        },
+      });
+
+      await tx.budgetCategory.update({
+        where: { id: categoryId },
+        data: {
+          finalCost: { increment: parsedAmount },
+        },
+      });
+
+      await tx.budget.update({
+        where: { id: budgetId },
+        data: {
+          finalCost: { increment: parsedAmount },
+        },
+      });
+
+      return created;
     });
 
     revalidatePath('/budget');
     return NextResponse.json(expense, { status: 201 });
-  } catch (error) {
-    console.error('Error creating expense:', error);
-    return NextResponse.json({ error: 'Error al crear gasto' }, { status: 500 });
+  } catch (error: unknown) {
+    const prismaErr = error as { code?: string } | null;
+    if (prismaErr?.code === 'P2002') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'EXPENSE_CONFLICT', error: 'Gasto duplicado.' },
+        { status: 409 },
+      );
+    }
+    if (prismaErr?.code === 'P2025') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'BUDGET_NOT_FOUND', error: 'Presupuesto o categoría no encontrada.' },
+        { status: 404 },
+      );
+    }
+    console.error('Error creating expense:', error instanceof Error ? error.message : 'UNKNOWN');
+    return NextResponse.json(
+      { ok: false, errorCode: 'BUDGET_EXPENSE_INTERNAL_ERROR', error: 'Error al crear gasto.' },
+      { status: 500 },
+    );
   }
 }
-
