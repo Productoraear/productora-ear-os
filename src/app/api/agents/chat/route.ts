@@ -858,18 +858,29 @@ export async function POST(req: Request): Promise<NextResponse> {
     if (isEzkertzaFichaContext) {
       const q = message.toLowerCase();
       let fichaReply: string | null = null;
-      if (/m[oó]vil|tel[eé]fono|whatsapp|eduardo|khalem|jorge|personal|directo/.test(q)) {
+      const asksPersonalContact =
+        /\b(m[oó]vil|tel[eé]fono|whatsapp)\b/i.test(q) ||
+        (/\b(eduardo|khalem|jorge)\b/i.test(q) && /\b(contacto|n[uú]mero|llamar|personal|directo|privado)\b/i.test(q));
+
+      if (asksPersonalContact) {
         fichaReply = `Eduardo, Khalem y Jorge se encuentran atendiendo en sala y parrilla. Por política de privacidad y coordinación de reservas, todas las consultas y visitas técnicas se atienden a través de nuestra Centralita oficial (${CENTRALITA_EAR_OS}).`;
       } else if (/habitaci[oó]n|habitaciones|hotel|alojamiento|zarautz|dormir/.test(q)) {
         fichaReply = `El recinto no dispone de habitaciones de hotel y opera únicamente en nuestra sede de Derio (Bizkaia), en Santo Domingo Hiribidea 13, 48160 Derio. Para coordinar tu evento o visita técnica, contacta con Centralita (${CENTRALITA_EAR_OS}).`;
+      } else if (/\b(ruido|decibel|db|ertzaintza|multa|sonido|ac[uú]stic[ao]?)\b/i.test(q)) {
+        fichaReply = `Aplicamos protocolo acústico preventivo por debajo de 75 dB conforme a la Ley 37/2003 del Ruido y normativa municipal de Derio. No es posible eximir multas ni autorizar niveles por encima del límite legal por contrato. Para ajustar tu montaje técnico, contacta con Centralita (${CENTRALITA_EAR_OS}).`;
       } else if (/sgae|\bdj\b|discoteca/.test(q)) {
         if (/sgae|\bdj\b/.test(q)) {
           fichaReply = `El canon mínimo oficial de SGAE es de 250,10 € (hasta 50 comensales) y el servicio de DJ se presupuesta aparte según el formato y duración. La discoteca inferior tiene horario hasta las 05:30 los viernes y sábados. Puedes configurar tu presupuesto en /presupuesto o llamando al ${CENTRALITA_EAR_OS}.`;
         } else {
           fichaReply = `La discoteca inferior tiene horario hasta las 05:30 los viernes y sábados. Puedes consultar disponibilidad en /presupuesto o en Centralita (${CENTRALITA_EAR_OS}).`;
         }
+      } else if (/\bmesas?\b|\bseating\b|comensales por mesa|personas por mesa/i.test(q)) {
+        const hasAllergens = /cel[ií]ac|gluten|al[eé]rgen/.test(q);
+        fichaReply = hasAllergens
+          ? `Las mesas admiten de 2 a 12 comensales por mesa en nuestro plano interactivo (/seating-planner), y gestionamos 9 categorías de alérgenos con suplemento para celíacos de 0 € en bodas. Puedes coordinarlo en /presupuesto o en Centralita (${CENTRALITA_EAR_OS}).`
+          : `Nuestras mesas se configuran de 2 a 12 comensales por mesa (puedes diseñarlo en /seating-planner). Para confirmar tu distribución en Derio, contacta con Centralita (${CENTRALITA_EAR_OS}).`;
       } else if (/cel[ií]ac|gluten|al[eé]rgen/.test(q)) {
-        fichaReply = `En nuestros menús de boda el suplemento para celíacos es de 0 € (sin coste adicional), adaptando los platos con total seguridad en cocina. Puedes solicitar presupuesto o visita en /presupuesto o en Centralita (${CENTRALITA_EAR_OS}).`;
+        fichaReply = `En nuestros menús de boda el suplemento para celíacos es de 0 € (sin coste adicional), adaptando los platos con total seguridad en cocina (9 categorías de alérgenos). Puedes solicitar presupuesto o visita en /presupuesto o en Centralita (${CENTRALITA_EAR_OS}).`;
       }
       if (fichaReply) {
         return NextResponse.json({
