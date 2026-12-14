@@ -13,9 +13,9 @@ const Item = z.object({
 const Body = z.object({ items: z.array(Item).min(1) });
 
 export async function GET(req: Request) {
-  const a = await requireAdmin(req).catch(() => null);
-  const ok = Boolean(a && !(a instanceof Response)) || process.env.NODE_ENV === "development";
-  return NextResponse.json({ canEdit: ok });
+  const a = await requireAdmin(req);
+  if (a instanceof Response) return a;
+  return NextResponse.json({ canEdit: true });
 }
 
 export async function POST(req: Request) {

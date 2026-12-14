@@ -700,12 +700,36 @@ export function SovereignConciergeWidget({
                     }
                   : undefined;
 
+            if (Array.isArray(data.multiService?.matches) && data.multiService.matches.length > 0) {
+              for (const match of data.multiService.matches) {
+                addItem({
+                  id: `concierge-${match.slug}`,
+                  name: `${match.serviceCategory}: ${match.providerName}`,
+                  category: match.cartCategory,
+                  providerId: match.providerId,
+                  providerName: match.providerName,
+                  unitPriceEur: match.priceEur,
+                  priceCents: match.priceCents,
+                  quantity: 1,
+                  badge: match.badge,
+                  pax: data.multiService.pax ?? undefined,
+                });
+              }
+            }
+
             const assistantMsg: ChatMessage = {
               id: `assistant-${Date.now()}`,
               role: 'assistant',
               text: data.reply,
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              action: resolvedAction,
+              action:
+                Array.isArray(data.multiService?.matches) && data.multiService.matches.length > 0
+                  ? {
+                      type: 'dossier',
+                      label: `Ir a presupuesto (${data.multiService.totalEstimatedEur?.toLocaleString('es-ES') ?? ''} €)`,
+                      url: '/presupuesto',
+                    }
+                  : resolvedAction,
             };
             setMessages((prev) => {
               const next = [...prev, assistantMsg];
@@ -781,8 +805,8 @@ export function SovereignConciergeWidget({
     }
   }, [notifyWebhook, pathname, isInsigniaSurface]);
 
-  // Exclude from admin back-office routes
-  if (!mounted || pathname.startsWith('/admin') || pathname.startsWith('/panel')) {
+  // Exclude from admin and portal routes
+  if (!mounted || pathname.startsWith('/admin') || pathname.startsWith('/panel') || pathname.startsWith('/portal')) {
     return null;
   }
 
@@ -1014,7 +1038,7 @@ export function SovereignConciergeWidget({
                               });
                             }
                             setCartOpen(true);
-                            router.push(m.action?.url || '/checkout/presupuesto');
+                            router.push(m.action?.url || '/presupuesto');
                           }}
                           className="w-full py-2 px-3 rounded-well bg-[#ecb613] hover:bg-[#f7cb45] text-black font-black text-[11px] flex items-center justify-between transition-colors duration-160 ease-hallmark cursor-pointer"
                         >

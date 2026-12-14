@@ -14,7 +14,10 @@ export function EdwinSinglePageNivel5() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    fetch("/api/admin/edwin-galeria").then((r) => r.json()).then((d) => setCanEdit(Boolean(d?.canEdit))).catch(() => {});
+    fetch("/api/admin/edwin-galeria", { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : { canEdit: false }))
+      .then((d) => setCanEdit(Boolean(d?.canEdit)))
+      .catch(() => {});
   }, []);
 
   const visibles = edit ? items : items.filter((i) => !i.hidden);

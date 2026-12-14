@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import {
+  isBudgetOutOfBounds,
+  runMultiServiceConciergeMatch,
+} from '@/lib/concierge/multi-service-matcher';
 import { createOmegaFleet } from '@/lib/agents/omegaFleet';
 import type { AgentId, TraceEntry } from '@/lib/agents/agentBus';
 import { isKillSwitchActive } from '@/lib/agents/killSwitch';
@@ -782,8 +787,41 @@ export async function POST(req: Request): Promise<NextResponse> {
       }, { status: 503 });
     }
 
-    const rawBody: unknown = await req.json();
-    const body: ChatRequestBody = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as ChatRequestBody;
+    let rawBody: unknown;
+    try {
+      rawBody = await req.json();
+    } catch {
+      return NextResponse.json(
+        { ok: false, errorCode: 'INVALID_CONCIERGE_REQUEST', error: 'JSON inválido.' },
+        { status: 400 },
+      );
+    }
+
+    const ChatPostSchema = z.object({
+      message: z.string().trim().min(1, 'El mensaje no puede estar vacío.').max(2000),
+      sessionId: z.string().max(128).optional(),
+      pathname: z.string().max(500).optional(),
+      origin: z.string().max(500).optional(),
+      agent: z.string().max(64).optional(),
+      providerSlug: z.string().max(160).optional(),
+      activeEntity: z.unknown().optional(),
+      history: z.array(z.unknown()).optional(),
+      membershipTier: z.string().optional(),
+    }).passthrough();
+
+    const parsedBody = ChatPostSchema.safeParse(rawBody);
+    if (!parsedBody.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_CONCIERGE_REQUEST',
+          error: parsedBody.error.issues[0]?.message ?? 'Petición inválida.',
+        },
+        { status: 400 },
+      );
+    }
+
+    const body: ChatRequestBody = parsedBody.data as ChatRequestBody;
     const { agent, activeEntity } = body;
     const pathname: string | undefined =
       typeof body.pathname === 'string' && body.pathname.trim().length > 0
@@ -795,9 +833,35 @@ export async function POST(req: Request): Promise<NextResponse> {
     // Validación y saneado de la entrada (dato no confiable).
     const inputCheck = sanitizeUserInput(body.message);
     if (!inputCheck.ok) {
-      return NextResponse.json({ error: inputCheck.reason }, { status: 400 });
+      return NextResponse.json(
+        { ok: false, errorCode: 'INVALID_CONCIERGE_REQUEST', error: inputCheck.reason },
+        { status: 400 },
+      );
     }
     const message: string = inputCheck.text;
+
+    if (isBudgetOutOfBounds(message)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'OUT_OF_BOUNDS_QUOTE',
+          error: 'El importe indicado supera el límite operativo máximo de 1.000.000,00 €.',
+        },
+        { status: 400 },
+      );
+    }
+
+    const multiService = runMultiServiceConciergeMatch(message);
+    if (multiService.isMultiServiceQuery) {
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        reply: multiService.humanReply,
+        multiService,
+        agentUsed: 'concierge-multi-service',
+        traces: [],
+      });
+    }
 
     // 🧭 CONTEXTO DE PÁGINA (server-side, sin fetch): resuelve la entidad que el
     // cliente está viendo (ficha de recinto, artista o terminal de reserva) para

@@ -10,151 +10,6 @@
   },
   "items": [
     {
-      "slug": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_entrada-de-novios-al-banquete-super-original--v1917",
-      "name": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_entrada-de-novios-al-banquete-super-original--v1917",
-      "category": "catering",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 45000,
-      "maxCents": 45000,
-      "unit": "PAX",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Descárgate la app Organiza tu boda donde y cuando quieras",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "143625d8c4e727949c70f73d0588c8eae22571c0a92289d07cb07c746379debe"
-    },
-    {
-      "slug": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_entrada-de-novios-al-banquete-super-original--v1917 (1)",
-      "name": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_entrada-de-novios-al-banquete-super-original--v1917 (1)",
-      "category": "catering",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 45000,
-      "maxCents": 45000,
-      "unit": "PAX",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Descárgate la app Organiza tu boda donde y cuando quieras",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "edd2f11b7a9c19018494acb11da43d967ea57fc9eb31d701f16210d4cf28c822"
-    },
-    {
-      "slug": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_entrada-de-novios-al-banquete-super-original--v1917 (1)_1",
-      "name": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_entrada-de-novios-al-banquete-super-original--v1917 (1)_1",
-      "category": "catering",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 45000,
-      "maxCents": 45000,
-      "unit": "PAX",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Descárgate la app Organiza tu boda donde y cuando quieras",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "1c9c40fb982f64c7de55a2da0346b9269d01c50a85d9145bb594beb8fd35a5f5"
-    },
-    {
-      "slug": "100-canciones-de-boda-la-m-sica-recomendada-por-bodas-net",
-      "name": "100 canciones de boda: la música recomendada por",
-      "category": "catering",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 8500,
-      "maxCents": 8500,
-      "unit": "PAX",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "¡Fuera dudas! Canciones de boda para cada momento del gran día: ceremonia, entrada al banquete, fiesta...",
-      "hasVerifiedPhone": false,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "420aea844ba3c9d524cef888613efc2f8e911b8d9b0293fbe62cbf6fb320aff0"
-    },
-    {
-      "slug": "100-canciones-de-boda-la-m-sica-recomendada-por-ear-os-sovereign-network",
-      "name": "100 canciones de boda: la música recomendada por EAR OS Sovereign Network",
-      "category": "catering",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 8500,
-      "maxCents": 8500,
-      "unit": "PAX",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "¡Fuera dudas! Canciones de boda para cada momento del gran día: ceremonia, entrada al banquete, fiesta...",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "4e51c7419d1a363c3c0c0a8e168437b0c7182cd7e94b61504b0da23ac0f84b4f"
-    },
-    {
       "slug": "42-street-restaurante-95849",
       "name": "42 Street Restaurante",
       "category": "catering",
@@ -182,64 +37,6 @@
         "senal_pct": null
       },
       "provenanceSha256": "9c3dd2990caa85b06f763353e58d3d20967997e30230420dfe87dc12588f3e51"
-    },
-    {
-      "slug": "55-planes-para-hacer-en-pareja",
-      "name": "55 planes para hacer en pareja",
-      "category": "catering",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 8500,
-      "maxCents": 8500,
-      "unit": "PAX",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Cocinar juntos, iros de viaje, leer el mismo libro, sorprenderos con un regalo, dedicaros una canción... ¡Los mejores planes para hacer en pareja!",
-      "hasVerifiedPhone": false,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "5aa8098efac272e4abbd148d55bfc954083d7db36be8c647e89e4051adf08167"
-    },
-    {
-      "slug": "55-planes-para-hacer-en-pareja-al-menos-una-vez-en-la-vida",
-      "name": "55 planes para hacer en pareja... ¡al menos UNA vez en la vida!",
-      "category": "catering",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 8500,
-      "maxCents": 8500,
-      "unit": "PAX",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Cocinar juntos, iros de viaje, leer el mismo libro, sorprenderos con un regalo, dedicaros una canción... ¡Los mejores planes para hacer en pareja!",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "41a5a1a4dad8ce19645d1d48f95ba5016d74e42a0f96bcd38deb760c1c070608"
     },
     {
       "slug": "a-feira-orixe",
@@ -34736,93 +34533,6 @@
       "provenanceSha256": "37eeb96db7898031677bed21b30a5c226a3a1c0e92a3d2f847b2d5159749cb36"
     },
     {
-      "slug": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_como-atraer-el-mejor-talento-a-tu-empresa-de-bodas--c8146",
-      "name": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_como-atraer-el-mejor-talento-a-tu-empresa-de-bodas--c8146",
-      "category": "finca",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 120000,
-      "maxCents": 120000,
-      "unit": "EVENTO",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Espacio y proveedor de alta gama certificado por Productora EAR para bodas y eventos en España.",
-      "hasVerifiedPhone": false,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "add48dcfbb6a3407575ef319a83c470d91fedc47f9d7892a6a63f92ad129d96f"
-    },
-    {
-      "slug": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_como-atraer-el-mejor-talento-a-tu-empresa-de-bodas--c8146_1",
-      "name": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_como-atraer-el-mejor-talento-a-tu-empresa-de-bodas--c8146_1",
-      "category": "finca",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 120000,
-      "maxCents": 120000,
-      "unit": "EVENTO",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Espacio y proveedor de alta gama certificado por Productora EAR para bodas y eventos en España.",
-      "hasVerifiedPhone": false,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "13216599d2eed0e62b396e6798674218a50c511b6c031986d79e16f75b817bdc"
-    },
-    {
-      "slug": "10-mi-voz-01-caos-original-textos-proyectos-y-c-digo-archivo-base-de-datos-fusionado-bodasl",
-      "name": "10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Proyectos_y_Código_archivo base de datos fusionado bodasl",
-      "category": "finca",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 120000,
-      "maxCents": 120000,
-      "unit": "EVENTO",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "Espacio y proveedor de alta gama certificado por Productora EAR para bodas y eventos en España.",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "449005aaff2ffb1ec3056e5d7438db11cced60a4d2773b03154b1a0cf0ab4757"
-    },
-    {
       "slug": "3-de-descuento-para-novios-de-bodas-net",
       "name": "3% de descuento para novios de",
       "category": "finca",
@@ -34908,35 +34618,6 @@
         "senal_pct": null
       },
       "provenanceSha256": "afb28daab5feabd7ea137218ff016cf1095e7144f1eeb4cc53b3f156ff5d5416"
-    },
-    {
-      "slug": "6-lugares-originales-y-con-encanto-para-bodas-en-sevilla-descubrid-estos-espacios-singulares",
-      "name": "6 lugares originales y con encanto para bodas en Sevilla: descubrid estos espacios singulares",
-      "category": "finca",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 120000,
-      "maxCents": 120000,
-      "unit": "EVENTO",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "6 lugares top para celebrar vuestra boda en Sevilla. ¿Con cuál os quedáis?",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "72492dfff270f9d2b5f3de465635de03ed9eb290182613f6c1fa149611ab494e"
     },
     {
       "slug": "a-xunqueira",
@@ -175646,35 +175327,6 @@
       "provenanceSha256": "c34be76c58230442afec4414aafa69eb94fd6a6f63e546b34bc24d922fa92d2e"
     },
     {
-      "slug": "13-detalles-muy-top-para-sorprender-a-vuestros-invitados",
-      "name": "13 detalles muy top para sorprender a vuestros invitados",
-      "category": "musica",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 65000,
-      "maxCents": 65000,
-      "unit": "EVENTO",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "13 ideas que os interesan si queréis saber qué hacer en una boda para sorprender a los invitados: magia, espectáculo musical en directo...",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "18ae13d30046b4e3c657c9e4f66ea9d04da9c8259d3b52c68cacf115b60b910a"
-    },
-    {
       "slug": "5-de-descuento-para-novios-de-bodas-net-de-grupo-isi",
       "name": "5% de descuento para novios de de Grupo Isi",
       "category": "musica",
@@ -175702,35 +175354,6 @@
         "senal_pct": null
       },
       "provenanceSha256": "01cc168b2178438d4028d1bc45b5385ffa059ee972f061f935bdade1b28a8635"
-    },
-    {
-      "slug": "50-canciones-para-la-salida-de-los-novios-de-la-ceremonia",
-      "name": "50 canciones para la salida de los novios de la ceremonia",
-      "category": "musica",
-      "province": "Madrid",
-      "city": "Madrid",
-      "minCents": 65000,
-      "maxCents": 65000,
-      "unit": "EVENTO",
-      "ivaIncluded": null,
-      "evidenceYearVerified": false,
-      "evidenceDate": null,
-      "sourceType": "ENRICHED_NIGHT",
-      "sourceUrl": null,
-      "evidenceSnippet": "50 canciones para la salida de los novios de la ceremonia civil y religiosa. ¡La mejor banda sonora para un momento irrepetible!",
-      "hasVerifiedPhone": true,
-      "coordinates": {
-        "lat": null,
-        "lng": null
-      },
-      "attributes": {
-        "que_incluye": [],
-        "que_no_incluye": [],
-        "aforo_publico": null,
-        "hora_extra_cents": null,
-        "senal_pct": null
-      },
-      "provenanceSha256": "a7b56cdcb4470d7a4e47d9dde0bfde81d4b3bf42844528210995bb68f33b612f"
     },
     {
       "slug": "aa-gallery-shop",
@@ -196301,5 +195924,6 @@
       },
       "provenanceSha256": "e5b64a5c38a698088e917d7b7c74339946412a30c50cf185b757409907bf78de"
     }
-  ]
+  ],
+  "totalRecords": 6739
 }
