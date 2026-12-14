@@ -835,6 +835,24 @@ export function SovereignConciergeWidget({
                 <h3 className="text-sm font-semibold leading-tight text-[#F4F1EA]">{routeContext.title}</h3>
                 <p className="text-xs leading-tight text-[#8E8A80]">{routeContext.badge}</p>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const resetMsg: ChatMessage = {
+                    id: `greeting-${Date.now()}`,
+                    role: 'assistant',
+                    text: routeContext.greeting,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                  };
+                  setMessages([resetMsg]);
+                  messagesRef.current = [resetMsg];
+                  setInputQuery('');
+                }}
+                className="ml-auto mr-2 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-[#F4F1EA]/80 hover:border-[#ecb613]/40 hover:text-[#ecb613] transition-colors"
+                title="Iniciar nueva consulta"
+              >
+                Nueva consulta
+              </button>
             </div>
 
             <div className="flex items-center gap-1">

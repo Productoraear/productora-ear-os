@@ -1580,7 +1580,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     if (!aiReply && geminiKey && geminiKey.length > 10 && geminiBudgetMs >= GEMINI_MIN_BUDGET_MS) {
       try {
         const genAI = new GoogleGenerativeAI(geminiKey);
-        const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
+        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
 
         // Gemini usa roles 'user' | 'model': el system prompt viaja como primer turno
         // y el historial real del hilo se reconstruye para no perder el contexto.

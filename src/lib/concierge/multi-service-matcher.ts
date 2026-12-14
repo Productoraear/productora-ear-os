@@ -263,7 +263,7 @@ export function runMultiServiceConciergeMatch(message: string): MultiServiceConc
       ? candidates.filter((r) => normalizeStr(r.province ?? '').includes(normProv) || normalizeStr(r.municipality ?? '').includes(normProv))
       : candidates;
 
-    const pool = provMatches.length > 0 ? provMatches : candidates;
+    const pool = normProv ? provMatches : candidates;
     pool.sort((a, b) => {
       const va = a.hasVerifiedPhone ? 1 : 0;
       const vb = b.hasVerifiedPhone ? 1 : 0;
