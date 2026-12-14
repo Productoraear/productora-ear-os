@@ -1,5 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import curatedRatesJson from '@/data/curated_marketplace_rates.json';
 import {
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
@@ -119,20 +118,22 @@ let cachedRates: CuratedRateRecord[] | null = null;
 function loadCuratedRates(): CuratedRateRecord[] {
   if (cachedRates) return cachedRates;
   try {
-    const filePath = path.join(process.cwd(), 'src', 'data', 'curated_marketplace_rates.json');
-    if (!fs.existsSync(filePath)) return [];
-    const raw = fs.readFileSync(filePath, 'utf8');
-    const parsed = JSON.parse(raw) as unknown;
-    if (Array.isArray(parsed)) {
+    const parsed: unknown = curatedRatesJson;
+    if (Array.isArray(parsed) && parsed.length > 0) {
       cachedRates = parsed as CuratedRateRecord[];
       return cachedRates;
     }
     if (parsed && typeof parsed === 'object' && 'items' in parsed && Array.isArray((parsed as { items: unknown }).items)) {
-      cachedRates = (parsed as { items: CuratedRateRecord[] }).items;
-      return cachedRates;
+      const items = (parsed as { items: CuratedRateRecord[] }).items;
+      if (items.length > 0) {
+        cachedRates = items;
+        return cachedRates;
+      }
     }
+    console.error('[CATALOG_LOAD_FAILED] curated_marketplace_rates.json vacío o con formato inesperado');
     return [];
-  } catch {
+  } catch (err) {
+    console.error('[CATALOG_LOAD_FAILED] Error leyendo curated_marketplace_rates.json', err);
     return [];
   }
 }
