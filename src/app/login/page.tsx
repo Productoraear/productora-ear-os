@@ -205,16 +205,18 @@ function LoginCard(): ReactElement {
             className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 font-inter text-xs text-zinc-300 transition-all duration-300 ease-out hover:border-[#00E5FF]/40 hover:bg-[#00E5FF]/10 hover:text-white"
           >
             <KeyRound className="h-4 w-4 text-[#00E5FF]" />
-            Acceso de emergencia (PIN · 2FA · Respaldo)
+            Acceso de emergencia (contraseña · 2FA · recuperación)
           </Link>
 
-          <a
-            href="/api/auth/sovereign-bypass?pass=Ear2024Ear*"
-            className="flex items-center justify-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 font-inter text-xs text-amber-300 transition-all duration-300 ease-out hover:border-[#ecb613] hover:bg-[#ecb613]/20 hover:text-white"
-          >
-            <Sparkles className="h-4 w-4 text-[#ecb613]" />
-            ⚡ Desbloquear Centro de Mando (Bypass CEO)
-          </a>
+          <div className="flex items-center justify-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 font-inter text-xs leading-relaxed text-amber-300">
+            <Sparkles className="h-4 w-4 shrink-0 text-[#ecb613]" />
+            <span>
+              El desbloqueo por enlace fue retirado del portal público: emite cookies de
+              administrador sin verificar la firma. Pasarela correcta en{' '}
+              <code className="font-mono text-[10px] text-amber-200">/api/admin/session</code> o por
+              la Centralita.
+            </span>
+          </div>
 
           <p className="pt-2 flex items-start gap-2 font-mono text-[10px] leading-relaxed text-zinc-500">
             <Lock className="mt-0.5 h-3 w-3 shrink-0 text-zinc-600" />

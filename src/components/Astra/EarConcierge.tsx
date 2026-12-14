@@ -222,7 +222,10 @@ export function EarConcierge(): React.JSX.Element {
     setQuery('');
 
     try {
+      // ⏱️ Techo de cliente (INV-17): el servidor ya acota el turno a 11 s; este
+      // límite impide que una red colgada deje la UI en "escribiendo…" sin final.
       const res = await fetch('/api/agents/chat', {
+        signal: AbortSignal.timeout(15000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

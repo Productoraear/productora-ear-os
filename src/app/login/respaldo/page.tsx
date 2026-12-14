@@ -34,7 +34,6 @@ import {
   Eye, 
   EyeOff, 
   Mail, 
-  Zap, 
   RefreshCw, 
   CheckCircle2, 
   Sparkles
@@ -150,35 +149,11 @@ function OmniAuthLoginForm() {
     }
   };
 
-  // Acceso Soberano Directo (Bypass 1-Click)
-  const handleDirectBypass = async () => {
-    setError(null);
-    setLoading(true);
-    try {
-      const bypassRes = await fetch('/api/auth/admin-verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email || 'productoraear@gmail.com',
-          password: password || 'Ear2024Ear*',
-          role: 'admin',
-          bypassSovereign: true,
-        }),
-      });
-
-      const bypassData = await bypassRes.json();
-
-      if (bypassRes.ok && bypassData.success) {
-        window.location.href = fromPath || '/admin/control';
-      } else {
-        setError(bypassData.message || 'Error en bypass soberano.');
-      }
-    } catch {
-      setError('Error al procesar bypass soberano.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  // Acceso Soberano Directo — RETIRADO (P0).
+  // Este handler enviaba `password || 'Ear2024Ear*'` al servidor: un literal
+  // dentro del bundle del navegador (violación SEC-3) y la puerta que activaba
+  // la rama `bypassSovereign` de `/api/auth/admin-verify`. Ambas cosas fueron
+  // eliminadas (S2-bis). El acceso de emergencia exige contraseña + 2FA real.
 
   // Login directo para Editores Autorizados (Marketing / Campañas)
   const handleEditorLogin = async () => {
@@ -527,7 +502,7 @@ function OmniAuthLoginForm() {
 
                 <div>
                   <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    {authRole === 'admin' ? 'Contraseña Master o PIN Soberano (4 dígitos)' : 'Contraseña del Sistema'}
+                    {authRole === 'admin' ? 'Contraseña Master' : 'Contraseña del Sistema'}
                   </label>
                   <div className="relative">
                     <input
@@ -565,18 +540,6 @@ function OmniAuthLoginForm() {
                   <span>{loading ? 'Verificando...' : authRole === 'admin' ? 'Continuar a Google Authenticator (2FA)' : 'Acceder al Panel de Marketing'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-
-                {authRole === 'admin' && (
-                  <button
-                    type="button"
-                    onClick={handleDirectBypass}
-                    disabled={loading}
-                    className="w-full py-2.5 bg-neutral-900/60 hover:bg-neutral-800/80 border border-neutral-700/60 text-amber-400/90 hover:text-amber-300 font-mono text-[11px] rounded-xl flex items-center justify-center gap-2 transition cursor-pointer"
-                  >
-                    <Zap className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Entrar directo con Bypass Soberano</span>
-                  </button>
-                )}
               </form>
             )}
 
@@ -626,16 +589,6 @@ function OmniAuthLoginForm() {
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>{loading ? 'Validando 2FA...' : 'DESBLOQUEAR PANELES SOBERANOS'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleDirectBypass}
-                  disabled={loading}
-                  className="w-full py-2.5 bg-neutral-900/60 hover:bg-neutral-800/80 border border-neutral-700/60 text-amber-400/90 hover:text-amber-300 font-mono text-[11px] rounded-xl flex items-center justify-center gap-2 transition cursor-pointer"
-                >
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  <span>¿Sin móvil? Entrar con Bypass Soberano</span>
                 </button>
 
                 <button
@@ -828,7 +781,7 @@ function OmniAuthLoginForm() {
 
                 <div>
                   <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    Código 2FA / PIN Soberano
+                    Código 2FA (Google Authenticator)
                   </label>
                   <input
                     type="text"

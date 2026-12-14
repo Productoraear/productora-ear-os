@@ -23,7 +23,12 @@
  * ---------------------------------------------------------------------------
  */
 
-import { searchWebDeepSeek, fetchWebDeepSeek, isDeepSeekToolsConfigured } from '@/lib/compiler/deepseek-inference';
+import {
+  DEFAULT_FETCH_TIMEOUT_MS,
+  searchWebDeepSeek,
+  fetchWebDeepSeek,
+  isDeepSeekToolsConfigured,
+} from '@/lib/compiler/deepseek-inference';
 import type { DeepSeekSearchResult } from '@/lib/compiler/deepseek-inference';
 import { SlidingWindowRateLimiter } from '@/lib/agents/chatGuard';
 import { KNOWN_FINCAS } from '@/lib/agents/geo';
@@ -288,6 +293,12 @@ export interface WebGroundingRequest {
   readonly need: GroundingNeed;
   /** Enriquecer con Fetch el primer resultado (aforos de recintos externos). */
   readonly enrichWithFetch?: boolean;
+  /**
+   * Epoch ms del techo del turno (INV-17). El grounding es el eslabón más
+   * especulativo de la cadena: si no cabe dentro del margen, se omite en vez de
+   * retrasar la respuesta del cliente.
+   */
+  readonly deadlineAt?: number;
 }
 
 /**
@@ -320,10 +331,17 @@ export async function groundWithWebSearch(request: WebGroundingRequest): Promise
 
   if (!searchBudget.allow(`web:${need.kind}`)) return empty('budget_exhausted');
 
+  // Margen real del turno: el grounding no puede comerse la reserva de síntesis.
+  const searchTimeoutMs: number =
+    typeof request.deadlineAt === 'number'
+      ? Math.max(0, Math.min(GROUNDING_SEARCH_TIMEOUT_MS, request.deadlineAt - Date.now()))
+      : GROUNDING_SEARCH_TIMEOUT_MS;
+  if (searchTimeoutMs <= 0) return empty('deadline_exhausted');
+
   const search = await searchWebDeepSeek(need.query, {
     count: 5,
     needContent: false,
-    timeoutMs: GROUNDING_SEARCH_TIMEOUT_MS,
+    timeoutMs: searchTimeoutMs,
   });
 
   if (!search.available) return empty(search.reason ?? 'no_content');
@@ -338,8 +356,14 @@ export async function groundWithWebSearch(request: WebGroundingRequest): Promise
     const candidate: DeepSeekSearchResult | undefined = search.results.find((item: DeepSeekSearchResult) =>
       isPublicHttpUrl(item.url),
     );
-    if (candidate) {
-      const page = await fetchWebDeepSeek(candidate.url);
+    const fetchTimeoutMs: number =
+      typeof request.deadlineAt === 'number'
+        ? Math.max(0, Math.min(DEFAULT_FETCH_TIMEOUT_MS, request.deadlineAt - Date.now()))
+        : DEFAULT_FETCH_TIMEOUT_MS;
+    // El Fetch es un SEGUNDO viaje de red: sin este tope podía añadir sus 12 s
+    // por defecto después de agotar el presupuesto del Search (S3).
+    if (candidate && fetchTimeoutMs > 0) {
+      const page = await fetchWebDeepSeek(candidate.url, fetchTimeoutMs);
       if (page.available) fetched = { url: candidate.url, title: page.title, content: page.content };
     }
   }

@@ -12,6 +12,17 @@ import {
 
 const FALLBACK_STATE_PATH = path.join(process.cwd(), '.antigravity', 'automation_config_state.json');
 
+/** Tope de diseño de la lectura desde PostgreSQL (INV-17). */
+const DB_READ_TIMEOUT_MS = 1500;
+
+/** Catálogo con el estado vivo de cada automatización. */
+function buildCatalog(config: AutomationGlobalConfig): AutomationTaskItem[] {
+  return CANONICAL_AUTOMATIONS.map(task => ({
+    ...task,
+    enabled: config.tasks[task.id] !== undefined ? config.tasks[task.id] : task.enabled
+  }));
+}
+
 export function readLocalFallbackConfig(): AutomationGlobalConfig {
   try {
     if (fs.existsSync(FALLBACK_STATE_PATH)) {
@@ -44,17 +55,34 @@ export function writeLocalFallbackConfig(config: AutomationGlobalConfig): void {
   }
 }
 
-export async function getConsolidatedAutomationConfig(): Promise<{
+export async function getConsolidatedAutomationConfig(options: {
+  /**
+   * Epoch ms del techo del turno (INV-17). La lectura desde PostgreSQL es
+   * decorativa —hay estado local durable— así que no puede consumir 1,5 s de un
+   * turno que ya gastó su presupuesto en los LLM. Sin margen, se usa el local.
+   */
+  readonly deadlineAt?: number;
+} = {}): Promise<{
   config: AutomationGlobalConfig;
   catalog: AutomationTaskItem[];
 }> {
   const activeConfig = readLocalFallbackConfig();
 
+  // Margen real para la consulta: nunca más de los 1,5 s de diseño.
+  const dbTimeoutMs: number =
+    typeof options.deadlineAt === 'number'
+      ? Math.max(0, Math.min(DB_READ_TIMEOUT_MS, options.deadlineAt - Date.now()))
+      : DB_READ_TIMEOUT_MS;
+
+  if (dbTimeoutMs === 0) {
+    return { config: activeConfig, catalog: buildCatalog(activeConfig) };
+  }
+
   try {
     // Attempt to load from PostgreSQL via Prisma if connection is alive
     const records = await Promise.race([
       prisma.systemAutomationConfig.findMany(),
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('DB_TIMEOUT')), 1500))
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('DB_TIMEOUT')), dbTimeoutMs))
     ]);
 
     if (records && records.length > 0) {
@@ -80,10 +108,7 @@ export async function getConsolidatedAutomationConfig(): Promise<{
   }
 
   // Build catalog with live enabled state
-  const catalog = CANONICAL_AUTOMATIONS.map(task => ({
-    ...task,
-    enabled: activeConfig.tasks[task.id] !== undefined ? activeConfig.tasks[task.id] : task.enabled
-  }));
+  const catalog: AutomationTaskItem[] = buildCatalog(activeConfig);
 
   return { config: activeConfig, catalog };
 }

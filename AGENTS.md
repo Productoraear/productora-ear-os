@@ -85,7 +85,7 @@ Organización interconectada vía `AgentBus` con cero huérfanos (`omegaFleet.ts
 ## 5. Compuertas Obligatorias de Cierre (Gate Barricade)
 Todo ciclo de trabajo debe certificar `Exit Code 0` en:
 1. `node ./node_modules/typescript/bin/tsc --noEmit` (Tipado estricto, 0 `any` en money-path).
-2. `npm run audit:ssot` (Integridad de Zona Cero, hash `716493d4...` intacto).
+2. `npm run audit:ssot` (Integridad de Zona Cero: hash calculado == `KNOWN_GOOD_SSOT_HASH` de `src/lib/security/ssotIntegrityGuard.ts`, hoy `cce29f65...` · el `716493d4...` de versiones anteriores está caducado).
 3. `node scripts/verify_commercial_deposit_suture.cjs` (Sutura 50% vs 100 € en céntimos).
 4. `npm run verify:ceo-mcp` (Servidor MCP y guardas de n8n).
 5. `npm run probe:n8n-hmac` (Contrato HMAC en local/producción).

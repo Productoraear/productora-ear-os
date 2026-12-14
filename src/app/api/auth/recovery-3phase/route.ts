@@ -63,13 +63,16 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const body = await request.json().catch(() => ({}));
     const { action, email, otpCode, password, code2fa, phase2Token } = body;
 
-    const envAdminPassword = cleanEnv(process.env.EAR_ADMIN_PASSWORD, "Ear2024Ear*");
-    const envEditorPassword = cleanEnv(process.env.EAR_EDITOR_PASSWORD, "Ear2024Ear*");
-    const sovereignMasterPassword = cleanEnv(process.env.EAR_SOVEREIGN_MASTER_PASSWORD, "Ear2024Ear*");
-    const totpSecret = cleanEnv(process.env.EAR_ADMIN_2FA_SECRET, "2KU4A3LO2XUM7ZJZCU6U5PLCO55WXXKG");
-    const jwtSecret = cleanEnv(process.env.NEXTAUTH_SECRET, "ear_os_sclass_jwt_secret_sovereign_production_key_32");
+    // ⚠️ Fail-closed (P0): ningún secreto tiene valor por defecto. Un literal en el
+    // repositorio es un backdoor público; un TOTP seed fijo es un 2FA público.
+    const envAdminPassword = cleanEnv(process.env.EAR_ADMIN_PASSWORD, "");
+    const envEditorPassword = cleanEnv(process.env.EAR_EDITOR_PASSWORD, "");
+    const sovereignMasterPassword = cleanEnv(process.env.EAR_SOVEREIGN_MASTER_PASSWORD, "");
+    const totpSecret = cleanEnv(process.env.EAR_ADMIN_2FA_SECRET, "");
+    const jwtSecret = cleanEnv(process.env.NEXTAUTH_SECRET, "");
     const resendKey = cleanEnv(process.env.RESEND_API_KEY, "");
-    const masterPin = cleanEnv(process.env.EAR_MASTER_PIN, "1012");
+    // El PIN maestro vive SÓLO en entorno: sin `EAR_MASTER_PIN` no existe este factor.
+    const masterPin = cleanEnv(process.env.EAR_MASTER_PIN, "");
 
     if (!envAdminPassword || !envEditorPassword || !sovereignMasterPassword || !totpSecret || !jwtSecret) {
       return NextResponse.json(
@@ -211,13 +214,13 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         );
       }
 
-      // Validar Contraseña del Sistema (Master, Admin, Editor o PIN Maestro)
+      // Validar Contraseña del Sistema (Master, Admin, Editor o PIN Maestro).
+      // P0 — Los literales `Ear2024Ear*` / `Ear2024Ear**` fueron eliminados: eran
+      // una contraseña pública (repositorio + bundle) para TODO rol autorizado.
       const inputPass = (password || '').trim().replace(/^["']|["']$/g, '');
       const isPassValid =
         inputPass === sovereignMasterPassword ||
         inputPass === envAdminPassword ||
-        inputPass === 'Ear2024Ear*' ||
-        inputPass === 'Ear2024Ear**' ||
         (masterPin.length >= 4 && safeEqual(inputPass, masterPin)) ||
         (storedRole === 'editor' && inputPass === envEditorPassword);
 
@@ -277,13 +280,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       // posibles con el algoritmo legible en el repositorio ⇒ bypass del
       // segundo factor. Aquí sólo valen secretos reales.
 
-      // 1. Google Authenticator TOTP de 6 cifras (dirección), PIN Maestro o OTP firmado de Fase 1
+      // 1. Segundo factor REAL (rol de dirección): SOLO TOTP derivado de
+      //    `EAR_ADMIN_2FA_SECRET`. Un OTP de Fase 1 NO vale aquí: viaja por el
+      //    mismo canal que la contraseña de Fase 2 y nace en esta misma sesión,
+      //    así que su posesión no demuestra un dispositivo distinto (lo exige
+      //    `scripts/verify_auth_hardening.ts` caso 6). El PIN maestro tampoco:
+      //    no es un canal criptográfico independiente.
       if (!is2faValid && storedRole !== 'editor') {
         if (input2fa.length === 6 && verifyGoogleAuthenticator(input2fa, totpSecret)) {
-          is2faValid = true;
-        } else if (masterPin.length >= 4 && safeEqual(input2fa, masterPin)) {
-          is2faValid = true;
-        } else if (verifyEditorChallengeCode(request, storedEmail, storedRole, input2fa, jwtSecret)) {
           is2faValid = true;
         }
       }

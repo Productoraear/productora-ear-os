@@ -29,6 +29,15 @@ export interface DeepSeekChatRequest {
     maxTokens?: number;
     json?: boolean;
     signal?: AbortSignal;
+    /**
+     * Epoch ms del techo global del turno (INV-17 / §5 S3).
+     * El timeout efectivo es `min(timeoutMs, deadlineAt - ahora)`: un eslabón
+     * encadenado nunca puede consumir más presupuesto del que le queda al turno.
+     * Si ya no queda margen, devuelve `available:false` sin abrir la conexión.
+     */
+    deadlineAt?: number;
+    /** Tope duro propio de esta llamada (por defecto 8 s). */
+    timeoutMs?: number;
 }
 
 export interface DeepSeekChatResult {
@@ -93,8 +102,26 @@ export async function runDeepSeekChat(req: DeepSeekChatRequest): Promise<DeepSee
     }
 
     const startedAt = Date.now();
+
+    // Presupuesto efectivo = min(tope propio, margen restante del turno).
+    // Sin margen no se abre la conexión: la cadena degrada en vez de colgarse.
+    const declaredBudget: number = req.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+    const remainingBudget: number =
+        typeof req.deadlineAt === 'number' ? req.deadlineAt - startedAt : declaredBudget;
+    const effectiveTimeoutMs: number = Math.max(0, Math.min(declaredBudget, remainingBudget));
+
+    if (effectiveTimeoutMs <= 0) {
+        return {
+            available: false,
+            content: '',
+            model: 'deepseek-deadline',
+            latencyMs: 0,
+            finishReason: 'deadline_exhausted'
+        };
+    }
+
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+    const timeout = setTimeout(() => controller.abort(), effectiveTimeoutMs);
     const abortHandler = (): void => controller.abort();
     req.signal?.addEventListener('abort', abortHandler, { once: true });
 
@@ -190,7 +217,7 @@ export async function runDeepSeekChat(req: DeepSeekChatRequest): Promise<DeepSee
 
 const DEEPSEEK_TOOLS_BASE = 'https://api.deepseek.com/v1/tools';
 const DEFAULT_SEARCH_TIMEOUT_MS = 6000;
-const DEFAULT_FETCH_TIMEOUT_MS = 12000;
+export const DEFAULT_FETCH_TIMEOUT_MS = 12000;
 const MAX_SEARCH_QUERY_CHARS = 128;
 const MAX_FETCH_URL_CHARS = 8192;
 const MAX_FETCH_CONTENT_CHARS = 6000;

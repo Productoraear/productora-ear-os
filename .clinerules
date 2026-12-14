@@ -238,3 +238,18 @@ CONST-5. Fusible `acoustic_violation` (> 75 dB SPL) y `payment_gateway_down` (`s
 # ════════════════════════════════════════════════════════════════════════════════
 
 > **CONSTITUCION SUPREMA TIER-1:** Ver `docs/CONSTITUCION_SUPREMA_TIER1.md` (inmutable). Zona Cero: `src/lib/constants/ear-os-ssot.ts` validada via `npm run audit:ssot`. Stack exclusivo: `npm` (prohibido `npx`/`pnpm`/`yarn`).
+
+# HIGIENE DE TOKENS Y PERIMETRO CERRADO (API CLOUD SIN GPU LOCAL)
+
+## 1. Perimetro Estricto por Tarea
+- **1 objetivo por sesion:** Prohibido encadenar varias tareas en un mismo hilo. Si se abre un frente nuevo, exigir Nueva Tarea (+).
+- **Maximo 3 archivos por intervencion:** Trabaja unicamente sobre las rutas indicadas en el prompt o localizadas previamente por script.
+
+## 2. Prohibiciones de Consumo (Zero-Token Offloading)
+- **NEVER** uses ead_file ni list_files para explorar carpetas completas, leer archivos .md de documentacion o inspeccionar ficheros de mas de 500 KB.
+- **ALWAYS** delega busquedas masivas (git grep / g), reemplazos en lote, ejecucion de compuertas (	ypecheck, udit:*) y comandos git add/commit/push a un unico script de PowerShell.
+- **NEVER** reescribas archivos grandes completos (ej. oute.ts) con regex destructivos; usa ediciones dirigidas y verifica tamano no nulo antes de validar.
+
+## 3. Cierre Limpio sin Bucles
+- Si una compuerta falla 2 veces seguidas por la misma causa, detente y reporta el error exacto en lugar de reintentar a ciegas.
+- Prohibido activar Subagents, Parallel Tool Calling o Double-Check Completion mientras se opere contra API de pago.

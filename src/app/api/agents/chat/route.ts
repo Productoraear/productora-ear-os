@@ -72,6 +72,7 @@ import {
 } from '@/lib/constants/otzarreta-entity';
 import {
   getEntityCalendar,
+  normalizeExternalIcalUrl,
   syncExternalIcalToEntity,
 } from '@/lib/calendar/entity-calendar-store';
 import {
@@ -113,7 +114,27 @@ interface ChatRequestBody {
   providerSlug?: string;
 }
 
-type ChatReplySource = 'deepseek' | 'gemini' | 'deterministic_fallback';
+type ChatReplySource = 'deepseek' | 'deepseek_planner' | 'gemini' | 'deterministic_fallback';
+
+/**
+ * Presupuesto de latencia del turno (INV-17, medido). Reloj de pared del turno
+ * completo: 10 s → margen útil 9,5 s para los eslabones de red.
+ * Reparto: planificador 2,5 s · grounding el margen restante · síntesis 5,5 s
+ * (tope propio por proveedor) · Gemini SÓLO lo que quede (suelo 1,2 s) · lectura
+ * de configuración sin margen. Antes: planner 8 s + iCal 6 s + búsqueda 4,5 s +
+ * síntesis 8 s + Gemini ≈8 s, secuenciales y sin techo ⇒ 28-38 s en producción.
+ */
+const CHAT_TURN_BUDGET_MS = 10_000;
+/** Tope del planificador de herramientas: si tarda más, se omite (fail-open). */
+const TOOL_PLANNER_BUDGET_MS = 2_500;
+/** Presupuesto de red de la síntesis principal (DeepSeek). */
+const SYNTHESIS_BUDGET_MS = 5_500;
+/**
+ * Suelo para intentar Gemini cuando DeepSeek ya consumió su parte. Si el margen
+ * restante baja de este valor no se abre la conexión: pagar 5,5 s de espera para
+ * un turno que va a responder igual por plantilla es peor que responder ya.
+ */
+const GEMINI_MIN_BUDGET_MS = 1_200;
 
 interface ImpossibleCalendarDate {
   readonly day: number;
@@ -703,6 +724,32 @@ function buildVenueFallbackReply(params: {
 
 const bus = createOmegaFleet();
 
+/**
+ * Extrae la respuesta conversacional que el planificador puede haber redactado
+ * (`{"answer" | "reply" | "respuesta": "..."}`) cuando no propone herramientas.
+ * Contrato del planificador: JSON con `tool_calls` O con la respuesta redactada.
+ * Devuelve '' si no hay texto recuperable (el turno sigue su curso normal).
+ */
+function readPlannerAnswer(raw: string): string {
+  if (typeof raw !== 'string' || raw.trim().length === 0) return '';
+  const candidate: string = raw.includes('```') ? raw.replace(/```(?:json)?/gi, ' ').trim() : raw.trim();
+  const start: number = candidate.indexOf('{');
+  const end: number = candidate.lastIndexOf('}');
+  if (start === -1 || end <= start) return '';
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(candidate.slice(start, end + 1)) as unknown;
+  } catch {
+    return '';
+  }
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return '';
+
+  const record = parsed as Record<string, unknown>;
+  const text: unknown = record.answer ?? record.reply ?? record.respuesta;
+  return typeof text === 'string' ? text.trim() : '';
+}
+
 /** Rate limiter en memoria por IP para el canal de atención al cliente. */
 const chatRateLimiter = new SlidingWindowRateLimiter(20, 60_000);
 
@@ -716,6 +763,15 @@ const chatRateLimiter = new SlidingWindowRateLimiter(20, 60_000);
  * ----------------------------------------------------------------------------
  */
 export async function POST(req: Request): Promise<NextResponse> {
+  // ⏱️ TECHO GLOBAL DEL TURNO (INV-17 · S3) ─────────────────────────────────
+  // La cadena era secuencial y sin techo: planner LLM (8 s) + iCal externo (6 s)
+  // + grounding Search (4,5 s) + síntesis LLM (8 s) + Gemini de repuesto (≈8 s)
+  // ⇒ 28–38 s. Medido en producción. Aquí cada eslabón recibe SÓLO el margen
+  // que le queda al turno (`deadlineAt`) y la síntesis se reserva lo suyo, de
+  // modo que la respuesta sale por el mejor camino disponible dentro del tope.
+  const startedAt: number = Date.now();
+  const turnDeadlineAt: number = startedAt + CHAT_TURN_BUDGET_MS;
+
   try {
     if (isKillSwitchActive()) {
       return NextResponse.json({
@@ -935,12 +991,24 @@ export async function POST(req: Request): Promise<NextResponse> {
       // sincroniza iCal externo (fail-open + TTL) y comprueba la agenda real.
       // Solo en modo operativo: sin plan de pago no se toca la agenda en vivo.
       if (explicitDate !== null && capability.canCrossCheckLiveCalendar) {
-        try {
-          await syncExternalIcalToEntity('finca', 'restaurante-ezkertza-berria', {
-            displayName: 'Restaurante Ezkertza Berria',
-          });
-        } catch {
-          // Fail-open: un fallo de red del feed externo nunca bloquea la consulta.
+        // Un feed externo SÓLO se sincroniza si la ficha declara un iCal público
+        // (https). Si no lo declara, el viaje de red anterior era tiempo muerto:
+        // `syncExternalIcalToEntity` sale por su caché y NUNCA fija
+        // `cached.syncedAt`, así que los 6 s de timeout se pagaban en CADA turno
+        // con fecha (S3). La agenda soberana local se consulta igualmente abajo.
+        const storedCalendar = await getEntityCalendar(
+          'finca',
+          'restaurante-ezkertza-berria',
+          'Restaurante Ezkertza Berria',
+        );
+        if (normalizeExternalIcalUrl(storedCalendar.externalIcalUrl) !== null) {
+          try {
+            await syncExternalIcalToEntity('finca', 'restaurante-ezkertza-berria', {
+              displayName: 'Restaurante Ezkertza Berria',
+            });
+          } catch {
+            // Fail-open: un fallo de red del feed externo nunca bloquea la consulta.
+          }
         }
 
         const calendarRecord = await getEntityCalendar(
@@ -1019,6 +1087,10 @@ export async function POST(req: Request): Promise<NextResponse> {
     // etapa no aporta nada y el turno sigue su curso determinista de siempre.
     let toolExecution: ToolExecution | null = null;
     let plannedTools: readonly string[] = [];
+    // Segundo camino de síntesis: el planificador ya redactó una respuesta con el
+    // MISMO mensaje y contexto de página. Si la síntesis principal no llega dentro
+    // del techo, se reutiliza en vez de encadenar otro LLM (o caer a plantilla).
+    let plannerAnswer: string = '';
     if (isDeepSeekConfigured()) {
       try {
         const plannerRes = await runDeepSeekChat({
@@ -1026,12 +1098,18 @@ export async function POST(req: Request): Promise<NextResponse> {
           prompt: buildPlannerPrompt(message, buildPageContextBlock(pageContext)),
           temperature: 0,
           json: true,
+          // Budgeted: planner acotado y sin poder comerse la reserva de síntesis.
+          timeoutMs: TOOL_PLANNER_BUDGET_MS,
+          deadlineAt: turnDeadlineAt - SYNTHESIS_BUDGET_MS,
         });
         if (plannerRes.available) {
           const plan = parseToolPlan(plannerRes.content);
           if (plan.length > 0) {
             toolExecution = await executeToolPlan(plan);
             plannedTools = plan.map((call) => call.name);
+          } else {
+            const answer: string = readPlannerAnswer(plannerRes.content);
+            if (answer.length > 0) plannerAnswer = answer;
           }
         }
       } catch (toolErr: unknown) {
@@ -1350,7 +1428,10 @@ export async function POST(req: Request): Promise<NextResponse> {
     });
     const grounding = groundingNeed === null
       ? null
-      : await groundWithWebSearch({ need: groundingNeed });
+      : await groundWithWebSearch({
+          need: groundingNeed,
+          deadlineAt: turnDeadlineAt - SYNTHESIS_BUDGET_MS,
+        });
 
     const multiVaultRagBlock: string =
       pageContext.kind === 'venue' || (typeof pathname === 'string' && pathname.includes('ezkertza'))
@@ -1399,6 +1480,10 @@ export async function POST(req: Request): Promise<NextResponse> {
           prompt: untrustedMessage,
           history,
           temperature: 0.3,
+          // Budgeted: la síntesis recibe el margen que queda del turno, con
+          // SYNTHESIS_BUDGET_MS como tope propio.
+          timeoutMs: SYNTHESIS_BUDGET_MS,
+          deadlineAt: turnDeadlineAt,
         });
         if (dsRes.available && dsRes.content.trim()) {
           aiReply = dsRes.content.trim();
@@ -1414,8 +1499,21 @@ export async function POST(req: Request): Promise<NextResponse> {
       providerFailures.push('deepseek_unconfigured');
     }
 
-    // Nivel 2: Google Gemini Flash si DeepSeek no responde o no tiene clave
-    if (!aiReply && geminiKey && geminiKey.length > 10) {
+    // Nivel 1-bis: respuesta ya redactada por el planificador de herramientas.
+    // Es un texto del MISMO proveedor y el MISMO turno (mensaje + contexto de
+    // página), así que se reutiliza antes de gastar otra conexión en Gemini.
+    if (!aiReply && plannerAnswer.length > 0) {
+      aiReply = plannerAnswer;
+      replySource = 'deepseek_planner';
+    }
+
+    // Nivel 2: Google Gemini Flash si DeepSeek no responde o no tiene clave.
+    // El SDK acepta `timeout` en `sendMessage` (aborta la petición de verdad, no
+    // sólo la promesa), así que el techo se aplica con su propio reloj. Ese
+    // margen es el que QUEDA del turno, nunca otro presupuesto completo: con
+    // ambos proveedores colgados, dos topes encadenados desbordaban el techo (S3).
+    const geminiBudgetMs: number = Math.max(0, turnDeadlineAt - Date.now());
+    if (!aiReply && geminiKey && geminiKey.length > 10 && geminiBudgetMs >= GEMINI_MIN_BUDGET_MS) {
       try {
         const genAI = new GoogleGenerativeAI(geminiKey);
         const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
@@ -1434,7 +1532,9 @@ export async function POST(req: Request): Promise<NextResponse> {
         }
 
         const chat = model.startChat({ history: geminiHistory });
-        const result = await chat.sendMessage(untrustedMessage);
+        const result = await chat.sendMessage(untrustedMessage, {
+          timeout: geminiBudgetMs,
+        });
         const geminiText = result.response.text().trim();
         if (geminiText.length > 0) {
           aiReply = geminiText;
@@ -1447,7 +1547,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         console.warn('⚠️ [OMNI_CHAT_GEMINI_FALLBACK]:', geminiErr);
       }
     } else if (!aiReply) {
-      providerFailures.push('gemini_unconfigured');
+      providerFailures.push(geminiBudgetMs <= 0 ? 'gemini_deadline' : 'gemini_unconfigured');
     }
 
     // 10. Fallback Determinista S-Class Multidominio (Limpio y sin loro)
@@ -1581,7 +1681,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const replyText: string = `${safeReply}${infoHandoffBlock}`;
 
     // Escalado humano fail-closed conectado al deslizador 5%-90% + registro n8n.
-    const { config: automationCfg } = await getConsolidatedAutomationConfig();
+    const { config: automationCfg } = await getConsolidatedAutomationConfig({ deadlineAt: turnDeadlineAt });
     const amountInPlay: number | null =
       toolExecution?.anyFailure === true
         ? null
@@ -1730,6 +1830,15 @@ export async function POST(req: Request): Promise<NextResponse> {
 
       // ☎️ Veredicto de escalado humano (fail-closed).
       handoff,
+      // ⏱️ Presupuesto observado: permite auditar la latencia real del turno
+      // (S3) sin depender de instrumentación externa.
+      latencyBudget: {
+        source: replySource,
+        providerFailures,
+        elapsedMs: Date.now() - startedAt,
+        ceilingMs: CHAT_TURN_BUDGET_MS,
+        deadlineExceeded: Date.now() - startedAt > CHAT_TURN_BUDGET_MS,
+      },
     });
 
   } catch (error: unknown) {

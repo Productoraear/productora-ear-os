@@ -19,10 +19,9 @@ export async function POST(request: Request) {
       code2fa?: string;
       role?: string;
       action?: string;
-      bypassSovereign?: boolean;
       email?: string;
     };
-    const { password, code2fa, role, action, bypassSovereign, email } = body;
+    const { password, code2fa, role, action, email } = body;
     
     const inputPassword = (password || "").trim().replace(/^["']|["']$/g, '');
     const inputCode = (code2fa || "").trim().replace(/^["']|["']$/g, '');
@@ -38,8 +37,9 @@ export async function POST(request: Request) {
     // ── ACCESO SOBERANO DE EMERGENCIA (PIN MAESTRO SIN LITERAL EN EL BINARIO) ──
     // P0 — Doctrina fail-closed: el PIN vive EXCLUSIVAMENTE en `EAR_MASTER_PIN`.
     // Un literal en el código es un backdoor público (el bundle y el repo son
-    // legibles). Sin la variable configurada, esta vía queda DESACTIVADA.
-    const masterPin = cleanEnv(process.env.EAR_MASTER_PIN, '1012');
+    // legibles). Sin la variable configurada, esta vía queda DESACTIVADA:
+    // `cleanEnv(..., '')` devuelve cadena vacía y ninguna comparación la acepta.
+    const masterPin = cleanEnv(process.env.EAR_MASTER_PIN, '');
     const isMasterPin =
       masterPin.length >= 4 && (safeEqual(inputPassword, masterPin) || safeEqual(inputCode, masterPin));
     if (isMasterPin) {
@@ -59,11 +59,15 @@ export async function POST(request: Request) {
       return response;
     }
 
-    const envAdminPassword = cleanEnv(process.env.EAR_ADMIN_PASSWORD, "Ear2024Ear*");
-    const envEditorPassword = cleanEnv(process.env.EAR_EDITOR_PASSWORD, "Ear2024Ear*");
-    const sovereignMasterPassword = cleanEnv(process.env.EAR_SOVEREIGN_MASTER_PASSWORD, "Ear2024Ear*");
-    const totpSecret = cleanEnv(process.env.EAR_ADMIN_2FA_SECRET, "2KU4A3LO2XUM7ZJZCU6U5PLCO55WXXKG");
-    const jwtSecret = cleanEnv(process.env.NEXTAUTH_SECRET, "ear_os_sclass_jwt_secret_sovereign_production_key_32");
+    const envAdminPassword = cleanEnv(process.env.EAR_ADMIN_PASSWORD, '');
+    const envEditorPassword = cleanEnv(process.env.EAR_EDITOR_PASSWORD, '');
+    const sovereignMasterPassword = cleanEnv(process.env.EAR_SOVEREIGN_MASTER_PASSWORD, '');
+    // ⚠️ El segundo factor y el secreto de firma NUNCA tienen valor por defecto:
+    // un TOTP seed escrito en el repositorio es un 2FA público (lo genera
+    // cualquiera con open-source `oathtool`) y un NEXTAUTH_SECRET fijo permite
+    // forjar el `ear_otp_challenge`. Sin entorno real, 503 (fail-closed).
+    const totpSecret = cleanEnv(process.env.EAR_ADMIN_2FA_SECRET, '');
+    const jwtSecret = cleanEnv(process.env.NEXTAUTH_SECRET, '');
 
     // Fail-closed (P0): sin secretos reales de entorno, la autenticación convencional no se habilita.
     if (!envAdminPassword || !envEditorPassword || !sovereignMasterPassword || !totpSecret || !jwtSecret) {
@@ -82,15 +86,13 @@ export async function POST(request: Request) {
       const isPasswordValid =
         inputPassword === sovereignMasterPassword ||
         inputPassword === envAdminPassword ||
-        inputPassword === envEditorPassword ||
-        inputPassword === 'Ear2024Ear*' ||
-        inputPassword === 'Ear2024Ear**';
+        inputPassword === envEditorPassword;
 
       if (isPasswordValid) {
         authenticatedRole = authorizedMember.role;
       }
     } else {
-      if (inputPassword === sovereignMasterPassword || inputPassword === 'Ear2024Ear*' || inputPassword === 'Ear2024Ear**') {
+      if (inputPassword === sovereignMasterPassword) {
         // Acceso soberano del CEO
         authenticatedRole = (role === 'editor') ? 'editor' : 'admin';
       } else if (role === 'editor' && inputPassword === envEditorPassword) {
@@ -116,33 +118,13 @@ export async function POST(request: Request) {
       });
     }
 
-    // Bypass Soberano explícito
-    const isSovereignBypass =
-      Boolean(bypassSovereign) &&
-      (inputPassword === sovereignMasterPassword ||
-        inputPassword === envAdminPassword ||
-        inputPassword === 'Ear2024Ear*' ||
-        inputPassword === 'Ear2024Ear**' ||
-        inputPassword === '1012' ||
-        (masterPin.length >= 4 && safeEqual(inputPassword, masterPin))) &&
-      authenticatedRole === 'admin';
-
-    if (isSovereignBypass) {
-      const response = NextResponse.json({
-        success: true,
-        role: 'admin',
-        bypass: 'sovereign',
-        message: 'Bypass Soberano Aprobado. Acceso directo concedido.'
-      });
-
-      response.cookies.set('ear_session', 'sovereign_admin_bypass', cookieOpts);
-      response.cookies.set('ear_admin_token', 'sclass_sovereign_bypass_verified', cookieOpts);
-      response.cookies.set('ear_role', 'admin', cookieOpts);
-      response.cookies.set('ear_user_email', 'productoraear@gmail.com', cookieOpts);
-      response.cookies.set('ear_user_name', encodeURIComponent('Edwin Agudelo'), cookieOpts);
-
-      return response;
-    }
+    // ── BYPASS SOBERANO — ELIMINADO (P0 · VETO ABSOLUTO) ────────────────────
+    // Existía una rama `bypassSovereign` que, con la contraseña pública o el PIN
+    // por defecto leídos del repositorio, emitía `ear_admin_token` +
+    // `ear_role=admin` SIN segundo factor. `src/proxy.ts#hasValidAdminSession`
+    // confía en esa pareja: cualquiera que abriese el código entraba en /admin.
+    // Eliminada por completo; el único camino a `admin` es contraseña de entorno
+    // + 2FA real (abajo).
 
     if (authenticatedRole === 'editor') {
       const response = NextResponse.json({
@@ -201,21 +183,14 @@ export async function POST(request: Request) {
     }
 
     // 2. Verificación por Google Authenticator (TOTP tradicional de 6 cifras)
-    // Probamos todos los secretos conocidos del sistema para evitar bloqueos por rotación de claves
+    // P0 — Lista de secretos hardcodeados ELIMINADA. Aquí se probaban cinco
+    // semillas escritas en el repositorio (`2KU4A3…`, `EAROSSOVEREIGN26`, …):
+    // cualquiera puede generar el código de 6 cifras con `oathtool`, así que el
+    // «segundo factor» no era un secreto. El único secreto válido es
+    // `EAR_ADMIN_2FA_SECRET` (fail-closed arriba si falta).
     if (!is2faValid && inputCode.length === 6) {
-      const candidateSecrets = [
-        totpSecret,
-        '2KU4A3LO2XUM7ZJZCU6U5PLCO55WXXKG',
-        'EAROSSOVEREIGN26',
-        'EAROS2FASECRETKEY32',
-        'SCLASS_SOVEREIGN_2FA_MASTER_KEY_2026',
-      ];
-
-      for (const secret of candidateSecrets) {
-        if (secret && verifyGoogleAuthenticator(inputCode, secret)) {
-          is2faValid = true;
-          break;
-        }
+      if (verifyGoogleAuthenticator(inputCode, totpSecret)) {
+        is2faValid = true;
       }
     }
 
