@@ -851,8 +851,14 @@ export async function POST(req: Request): Promise<NextResponse> {
       );
     }
 
-    const multiService = runMultiServiceConciergeMatch(message);
-    if (multiService.isMultiServiceQuery) {
+    const isEzkertzaFichaContext =
+      Boolean(pathname && /ezkertza-berria|otzarreta/i.test(pathname)) ||
+      Boolean(body.providerSlug && /ezkertza-berria|otzarreta/i.test(body.providerSlug));
+
+    const multiService = isEzkertzaFichaContext
+      ? null
+      : runMultiServiceConciergeMatch(message);
+    if (multiService?.isMultiServiceQuery) {
       return NextResponse.json({
         success: true,
         ok: true,
