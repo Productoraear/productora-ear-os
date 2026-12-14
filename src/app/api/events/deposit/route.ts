@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'node:crypto';
+import { z } from 'zod';
 
 import { EVENT_DEPOSIT_UNIT_CENTS } from '@/lib/events/event-cart-engine';
 import { buildEntityIcalHref, buildEntityCalendarHref } from '@/lib/calendar/entity-calendar-engine';
@@ -139,15 +140,36 @@ interface DepositBody {
  *   · `stripe`: crea una sesión de Checkout real de 1,00 € por proveedor.
  *     El bloqueo definitivo se confirma al recibir el pago (webhook).
  */
+const DepositBodySchema = z.object({
+  mode: z.enum(['simulate', 'stripe']).optional(),
+  eventDate: z.string().trim().min(10).max(32),
+  timeSlot: z.string().trim().max(16).optional(),
+  clientEmail: z.string().trim().max(160).optional(),
+  idempotencyKey: z.string().trim().max(120).optional(),
+  items: z.array(z.unknown()).min(1, 'El carrito no puede estar vacío.').max(MAX_ITEMS),
+});
+
 export async function POST(req: NextRequest) {
   try {
-    const rawBody: unknown = await req.json().catch(() => ({}));
-    const body = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as DepositBody;
+    const rawBody: unknown = await req.json().catch(() => null);
+    const parsedBody = DepositBodySchema.safeParse(rawBody);
+    if (!parsedBody.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Datos de depósito inválidos.',
+          details: parsedBody.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
+    const body = parsedBody.data as DepositBody;
 
     const eventDate = parseIsoDate(body.eventDate);
     if (!eventDate) {
       return NextResponse.json(
-        { ok: false, error: 'Fecha del evento inválida (YYYY-MM-DD).' },
+        { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'Fecha del evento inválida (YYYY-MM-DD).' },
         { status: 400 },
       );
     }
@@ -156,7 +178,7 @@ export async function POST(req: NextRequest) {
     const items = normalizeItems(body.items);
     if (items.length === 0) {
       return NextResponse.json(
-        { ok: false, error: 'El carrito no contiene proveedores válidos.' },
+        { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'El carrito no contiene proveedores válidos.' },
         { status: 400 },
       );
     }
@@ -167,6 +189,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           ok: false,
+          errorCode: 'STRIPE_NOT_CONFIGURED',
           error:
             'Stripe no configurado en el servidor: usa mode="simulate" o configura STRIPE_SECRET_KEY.',
         },
@@ -319,9 +342,16 @@ export async function POST(req: NextRequest) {
       { status: failed === 0 ? 201 : 207, headers: { 'Cache-Control': 'no-store' } },
     );
   } catch (error: unknown) {
-    console.error('[EVENT_DEPOSIT_ERROR]', error);
+    const errObj = error as { code?: string } | null;
+    if (errObj?.code === 'P2002') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'RESERVATION_CONFLICT', error: 'Conflicto de reserva duplicada.' },
+        { status: 409 },
+      );
+    }
+    console.error('[EVENT_DEPOSIT_ERROR]', error instanceof Error ? error.message : 'UNKNOWN');
     return NextResponse.json(
-      { ok: false, error: 'Error interno procesando la garantía de reserva.' },
+      { ok: false, errorCode: 'EVENT_DEPOSIT_INTERNAL_ERROR', error: 'Error interno procesando la garantía de reserva.' },
       { status: 500 },
     );
   }

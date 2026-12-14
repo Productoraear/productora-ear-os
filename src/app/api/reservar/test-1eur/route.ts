@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { z } from 'zod';
 import { stripe } from '@/lib/payments';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import { CENTRALITA } from '@/lib/phone-constants';
@@ -10,17 +11,45 @@ export const dynamic = 'force-dynamic';
 /** Importe de PRUEBA de pasarela (1,00 €): NO es el depósito canónico. */
 const TEST_DEPOSIT_CENTS = 1 * 100;
 
+const Test1EurSchema = z.object({
+  clientPhone: z.string().trim().max(40).optional(),
+  clientName: z.string().trim().max(160).optional(),
+  eventDate: z.string().trim().max(32).optional(),
+  signature: z.string().max(500).optional(),
+  email: z.string().trim().email().optional().or(z.literal('')),
+});
+
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json().catch(() => ({}));
+    const rawBody: unknown = await req.json().catch(() => null);
+    if (rawBody !== null && typeof rawBody !== 'object') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'El cuerpo debe ser un objeto JSON válido.' },
+        { status: 400 },
+      );
+    }
+    const parsed = Test1EurSchema.safeParse(rawBody ?? {});
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Datos inválidos para la prueba de pasarela.',
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
+
+    const body = parsed.data;
     const clientPhone =
-      typeof body.clientPhone === 'string' && body.clientPhone.trim().length > 0
-        ? body.clientPhone.trim()
+      body.clientPhone && body.clientPhone.length > 0
+        ? body.clientPhone
         : CENTRALITA.phone;
-    const clientName = String(body.clientName || 'Cliente VIP').trim();
-    const eventDate = String(body.eventDate || '2026-10-31').trim();
+    const clientName = body.clientName && body.clientName.length > 0 ? body.clientName : 'Cliente VIP';
+    const eventDate = body.eventDate && body.eventDate.length > 0 ? body.eventDate : '2026-10-31';
     const format = 'Edwin Agudelo (Solista Premium con pistas de estudio)';
-    const clientSignatureData = typeof body.signature === 'string' ? body.signature.slice(0, 500) : 'BIOMETRIC_PRE_VERIFIED';
+    const clientSignatureData = body.signature ?? 'BIOMETRIC_PRE_VERIFIED';
 
     const orderId = `EAR-VIP-1EUR-${Date.now()}`;
     const secretSeed = process.env.STRIPE_SECRET_KEY || 'ear_os_price_lock_seed';
@@ -39,7 +68,7 @@ export async function POST(req: NextRequest) {
       mode: 'payment',
       success_url: `${baseUrl}/reservar/test-1eur?status=success&orderId=${orderId}&hash=${contractSha256.slice(0, 16)}`,
       cancel_url: `${baseUrl}/reservar/test-1eur?status=cancelled&orderId=${orderId}`,
-      customer_email: body.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) ? body.email : undefined,
+      customer_email: body.email && body.email.length > 0 ? body.email : undefined,
       line_items: [
         {
           price_data: {
@@ -65,7 +94,7 @@ export async function POST(req: NextRequest) {
         depositAmountEur: '1.00',
         split: '80_ARTIST_10_INFRA_10_VIMUME',
       },
-    });
+    }, { idempotencyKey: contractSha256 });
 
     // Despacho no bloqueante al clúster n8n
     fireAndForgetN8n('stripe-price-lock', {
@@ -88,8 +117,17 @@ export async function POST(req: NextRequest) {
       checkoutUrl: session.url,
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Error creando sesión de test 1€';
-    console.error('[API TEST 1EUR ERROR]', message);
-    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+    const stripeErr = err as { type?: string } | null;
+    if (stripeErr?.type === 'StripeInvalidRequestError') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'STRIPE_INVALID_REQUEST', error: 'Parámetros rechazados por Stripe.' },
+        { status: 400 },
+      );
+    }
+    console.error('[API TEST 1EUR ERROR]', err instanceof Error ? err.message : 'UNKNOWN');
+    return NextResponse.json(
+      { ok: false, errorCode: 'TEST_1EUR_SESSION_FAILED', error: 'Error creando sesión de prueba.' },
+      { status: 500 },
+    );
   }
 }

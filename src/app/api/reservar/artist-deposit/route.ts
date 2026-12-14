@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { z } from 'zod';
+import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 import { checkDateAvailability } from '@/lib/availability/atomicDateLockEngine';
 import {
   computeArtistDepositSettlement,
@@ -25,32 +27,71 @@ import { stripe } from '@/lib/payments';
  * ════════════════════════════════════════════════════════════════════════════
  */
 
+const ArtistDepositSchema = z.object({
+  artistId: z.string().max(160).optional(),
+  artistName: z.string().trim().min(1, 'El nombre del artista es obligatorio.').max(160),
+  fecha: z.string().trim().max(32).optional(),
+  horaTramo: z.string().trim().max(32).optional(),
+  formato: z.string().trim().max(120).optional(),
+  distanciaKm: z.coerce.number().min(0).max(5000).optional().default(0),
+  municipio: z.string().max(120).optional().default(''),
+  totalEstimado: z.coerce.number().finite().nonnegative().optional(),
+  suplementoKmEur: z.coerce.number().finite().nonnegative().optional(),
+  suplementoHotelEur: z.coerce.number().finite().nonnegative().optional().default(0),
+  tarifaBaseEur: z.coerce.number().finite().nonnegative().optional(),
+  selectedSongs: z.union([z.array(z.string()), z.string()]).optional(),
+  clientName: z.string().max(160).optional(),
+  clientPhone: z.string().max(40).optional(),
+  occasionSlug: z.string().max(120).optional(),
+  occasion: z.string().max(120).optional(),
+});
+
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const rawBody: unknown = await req.json().catch(() => null);
+    const parsed = ArtistDepositSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Datos de reserva incompletos o inválidos.',
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
+
     const {
       artistId,
       artistName,
       fecha,
       horaTramo,
       formato,
-      distanciaKm = 0,
-      municipio = '',
+      distanciaKm,
+      municipio,
       totalEstimado,
       suplementoKmEur,
-      suplementoHotelEur = 0,
+      suplementoHotelEur,
       tarifaBaseEur,
       selectedSongs,
       clientName,
       clientPhone,
       occasionSlug,
-      occasion
-    } = body;
+      occasion,
+    } = parsed.data;
 
-    if (!artistName) {
+    const checkedAmounts = [totalEstimado, tarifaBaseEur, suplementoKmEur, suplementoHotelEur].filter(
+      (v): v is number => typeof v === 'number',
+    );
+    if (checkedAmounts.some((v) => v > MAX_TOTAL_ESTIMADO_EUR)) {
       return NextResponse.json(
-        { error: 'Datos de reserva incompletos (artista requerido)' },
-        { status: 400 }
+        {
+          ok: false,
+          errorCode: 'OUT_OF_BOUNDS_QUOTE',
+          error: `El importe supera el máximo operativo permitido (${MAX_TOTAL_ESTIMADO_EUR} €).`,
+        },
+        { status: 400 },
       );
     }
 
@@ -154,9 +195,10 @@ export async function POST(req: NextRequest) {
         distanciaKm: String(distanciaKm),
         totalEstimado: String(settlement.totalPresupuestoCents / 100),
       },
-    });
+    }, { idempotencyKey: priceLockHash });
 
     return NextResponse.json({
+      ok: true,
       url: session.url,
       orderId,
       priceLockHash,
@@ -165,11 +207,24 @@ export async function POST(req: NextRequest) {
       invoiceSeries: settlement.invoiceSeries,
       orderStatus: settlement.orderStatus,
     });
-  } catch (error: any) {
-    console.error('[ARTIST DEPOSIT ERROR]', error);
+  } catch (error: unknown) {
+    const stripeErr = error as { type?: string; code?: string } | null;
+    if (stripeErr?.type === 'StripeInvalidRequestError') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'STRIPE_INVALID_REQUEST', error: 'Parámetros rechazados por la pasarela de pago.' },
+        { status: 400 },
+      );
+    }
+    if (stripeErr?.code === 'P2002') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'RESERVATION_CONFLICT', error: 'Ya existe una reserva activa para ese tramo.' },
+        { status: 409 },
+      );
+    }
+    console.error('[ARTIST DEPOSIT ERROR]', error instanceof Error ? error.message : 'UNKNOWN');
     return NextResponse.json(
-      { error: error.message || 'Error al iniciar el depósito de reserva de artista' },
-      { status: 500 }
+      { ok: false, errorCode: 'ARTIST_DEPOSIT_INTERNAL_ERROR', error: 'Error al iniciar el depósito de reserva de artista.' },
+      { status: 500 },
     );
   }
 }
