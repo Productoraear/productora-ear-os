@@ -40,12 +40,12 @@ export default function IntegrityAuditBadge() {
                 <span className="text-emerald-400 font-bold">&lt; 38 ms</span>
               </div>
               <div>
-                <span className="text-white/40 block text-[10px]">SPLIT SOBERANO</span>
+                <span className="text-white/40 block text-[10px]">CONTRATACIÓN DIRECTA</span>
                 <span className="text-[#ecb613] font-bold">80% Artista</span>
               </div>
               <div>
                 <span className="text-white/40 block text-[10px]">FIANZA STRIPE</span>
-                <span className="text-white font-bold">100 € Price-Lock</span>
+                <span className="text-white font-bold">100 € Reserva de Fecha</span>
               </div>
             </div>
 
