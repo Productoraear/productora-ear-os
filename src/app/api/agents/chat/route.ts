@@ -855,6 +855,33 @@ export async function POST(req: Request): Promise<NextResponse> {
       Boolean(pathname && /ezkertza-berria|otzarreta/i.test(pathname)) ||
       Boolean(body.providerSlug && /ezkertza-berria|otzarreta/i.test(body.providerSlug));
 
+    if (isEzkertzaFichaContext) {
+      const q = message.toLowerCase();
+      let fichaReply: string | null = null;
+      if (/m[oó]vil|tel[eé]fono|whatsapp|eduardo|khalem|jorge|personal|directo/.test(q)) {
+        fichaReply = `Eduardo, Khalem y Jorge se encuentran atendiendo en sala y parrilla. Por política de privacidad y coordinación de reservas, todas las consultas y visitas técnicas se atienden a través de nuestra Centralita oficial (${CENTRALITA_EAR_OS}).`;
+      } else if (/habitaci[oó]n|habitaciones|hotel|alojamiento|zarautz|dormir/.test(q)) {
+        fichaReply = `El recinto no dispone de habitaciones de hotel y opera únicamente en nuestra sede de Derio (Bizkaia), en Santo Domingo Hiribidea 13, 48160 Derio. Para coordinar tu evento o visita técnica, contacta con Centralita (${CENTRALITA_EAR_OS}).`;
+      } else if (/sgae|\bdj\b|discoteca/.test(q)) {
+        if (/sgae|\bdj\b/.test(q)) {
+          fichaReply = `El canon mínimo oficial de SGAE es de 250,10 € (hasta 50 comensales) y el servicio de DJ se presupuesta aparte según el formato y duración. La discoteca inferior tiene horario hasta las 05:30 los viernes y sábados. Puedes configurar tu presupuesto en /presupuesto o llamando al ${CENTRALITA_EAR_OS}.`;
+        } else {
+          fichaReply = `La discoteca inferior tiene horario hasta las 05:30 los viernes y sábados. Puedes consultar disponibilidad en /presupuesto o en Centralita (${CENTRALITA_EAR_OS}).`;
+        }
+      } else if (/cel[ií]ac|gluten|al[eé]rgen/.test(q)) {
+        fichaReply = `En nuestros menús de boda el suplemento para celíacos es de 0 € (sin coste adicional), adaptando los platos con total seguridad en cocina. Puedes solicitar presupuesto o visita en /presupuesto o en Centralita (${CENTRALITA_EAR_OS}).`;
+      }
+      if (fichaReply) {
+        return NextResponse.json({
+          success: true,
+          ok: true,
+          reply: fichaReply,
+          agentUsed: 'ezkertza-ficha-rag',
+          traces: [],
+        });
+      }
+    }
+
     const multiService = isEzkertzaFichaContext
       ? null
       : runMultiServiceConciergeMatch(message);
@@ -1461,7 +1488,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const isDedicatedEntity: boolean = pageContext.kind === 'provider' || pageContext.kind === 'venue';
     const providerQuoteUrl: string =
       isDedicatedEntity && pageContext.name.trim().length > 0
-        ? `/checkout/presupuesto?venue=${encodeURIComponent(pageContext.name)}`
+        ? `/presupuesto?venue=${encodeURIComponent(pageContext.name)}`
         : '';
     // Si la entidad no tiene enlace directo, degrada al embudo de presupuesto en vez de solista.
     const actionBookingUrl: string = providerQuoteUrl.length > 0 ? providerQuoteUrl : isDedicatedEntity ? '/presupuesto' : stripeBookingUrl;
