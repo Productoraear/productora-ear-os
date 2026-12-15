@@ -702,6 +702,16 @@ export function ProveedoresDirectoryClient({
         if (selectedProvince && selectedProvince !== 'ALL') {
           filtered = filtered.filter((p) => isProvinceMatch(selectedProvince, p.province || ''));
         }
+        const urlMaxBudget =
+          typeof window !== 'undefined'
+            ? Number(new URLSearchParams(window.location.search).get('presupuestoMax') || '0')
+            : 0;
+        if (Number.isFinite(urlMaxBudget) && urlMaxBudget > 0) {
+          filtered = filtered.filter((p) => {
+            const rawPrice = typeof p.price === 'number' ? p.price : Number(String(p.price || '').replace(/[^\d.]/g, ''));
+            return !Number.isFinite(rawPrice) || rawPrice <= 0 || rawPrice <= urlMaxBudget;
+          });
+        }
         if (searchQuery && searchQuery.trim()) {
           const qLow = searchQuery.toLowerCase().trim();
           filtered = filtered.filter(

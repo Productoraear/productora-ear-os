@@ -163,7 +163,20 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
   const artistParam = firstValue(params.artista) ?? undefined;
   const providerParam = firstValue(params.proveedor) ?? undefined;
   const provinceParam = firstValue(params.provincia) ?? 'Madrid';
-  const rawRole = firstValue(params.rol);
+  const dateParam = firstValue(params.fecha) ?? '2027-06-19';
+  const paxParamRaw = Number(firstValue(params.pax));
+  const initialPax =
+    Number.isFinite(paxParamRaw) && paxParamRaw > 0
+      ? Math.round(paxParamRaw)
+      : seatingPax > 0
+      ? seatingPax
+      : 100;
+  const budgetParamRaw = Number(firstValue(params.presupuesto));
+  const initialBudgetEur =
+    Number.isFinite(budgetParamRaw) && budgetParamRaw >= 350
+      ? budgetParamRaw
+      : initialBaseEur;
+  const rawRole = firstValue(params.rol) ?? firstValue(params.vertical);
   const initialRole: DynamicRoleContext =
     rawRole === 'b2g' ||
     rawRole === 'empresa' ||
@@ -221,6 +234,9 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
         <DynamicRoleBreakdownPanel
           initialRole={initialRole}
           initialProvince={provinceParam}
+          initialDate={dateParam}
+          initialPax={initialPax}
+          initialBudgetEur={initialBudgetEur}
           initialArtistSlug={artistParam}
           initialProviderSlug={providerParam}
         />
