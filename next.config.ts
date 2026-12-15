@@ -294,6 +294,8 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(self), microphone=(self), geolocation=()",
           },
+          { key: "X-DNS-Prefetch-Control", value: "off" },
+          { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
           // ── AISLAMIENTO DE CONTEXTO (SEC-1 · defensa en profundidad) ──────
           // `same-origin-allow-popups` y NO `same-origin`: Firebase Auth entra
           // por `signInWithPopup` (Google/Apple/Facebook en

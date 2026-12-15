@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 const AstraPaymentIntentSchema = z.object({
-  concept: z.string().trim().max(120).optional(),
+  concept: z.string().trim().min(1, 'concept obligatorio.').max(120),
   amount: z.coerce.number().finite().positive().optional(),
   idempotencyKey: z.string().trim().min(4).max(120).optional(),
 });

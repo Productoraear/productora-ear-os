@@ -13,8 +13,8 @@ const TEST_DEPOSIT_CENTS = 1 * 100;
 
 const Test1EurSchema = z.object({
   clientPhone: z.string().trim().max(40).optional(),
-  clientName: z.string().trim().max(160).optional(),
-  eventDate: z.string().trim().max(32).optional(),
+  clientName: z.string().trim().min(1, 'clientName obligatorio.').max(160),
+  eventDate: z.string().trim().min(1, 'eventDate obligatorio.').max(32),
   signature: z.string().max(500).optional(),
   email: z.string().trim().email().optional().or(z.literal('')),
 });
@@ -22,19 +22,13 @@ const Test1EurSchema = z.object({
 export async function POST(req: NextRequest) {
   try {
     const rawBody: unknown = await req.json().catch(() => null);
-    if (rawBody !== null && typeof rawBody !== 'object') {
-      return NextResponse.json(
-        { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'El cuerpo debe ser un objeto JSON válido.' },
-        { status: 400 },
-      );
-    }
-    const parsed = Test1EurSchema.safeParse(rawBody ?? {});
+    const parsed = Test1EurSchema.safeParse(rawBody);
     if (!parsed.success) {
       return NextResponse.json(
         {
           ok: false,
           errorCode: 'INVALID_PAYLOAD',
-          error: 'Datos inválidos para la prueba de pasarela.',
+          error: 'Datos inválidos para la prueba de pasarela (clientName y eventDate obligatorios).',
           details: parsed.error.flatten().fieldErrors,
         },
         { status: 400 },
@@ -46,8 +40,8 @@ export async function POST(req: NextRequest) {
       body.clientPhone && body.clientPhone.length > 0
         ? body.clientPhone
         : CENTRALITA.phone;
-    const clientName = body.clientName && body.clientName.length > 0 ? body.clientName : 'Cliente VIP';
-    const eventDate = body.eventDate && body.eventDate.length > 0 ? body.eventDate : '2026-10-31';
+    const clientName = body.clientName;
+    const eventDate = body.eventDate;
     const format = 'Edwin Agudelo (Solista Premium con pistas de estudio)';
     const clientSignatureData = body.signature ?? 'BIOMETRIC_PRE_VERIFIED';
 
