@@ -34,7 +34,7 @@ const SovereignNavbar = () => {
   // Zonas privadas: el SovereignMobileHUD no se monta ahí, así que la hamburguesa
   // no puede quedar como clic muerto (Doctrina de Fricción Cero).
   const isPrivateZone = Boolean(
-    pathname?.startsWith('/admin') || pathname?.startsWith('/panel')
+    pathname?.startsWith('/admin') || pathname?.startsWith('/panel') || pathname?.startsWith('/portal')
   );
 
   const navY = useTransform(scrollY, [0, 300], [0, -5]);
@@ -81,6 +81,7 @@ const SovereignNavbar = () => {
     pathname === '/' ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/panel') ||
+    pathname.startsWith('/portal') ||
     pathname === '/pro' ||
     pathname.startsWith('/pro/') ||
     pathname.startsWith('/emp-menu') ||
@@ -187,6 +188,9 @@ const SovereignNavbar = () => {
                     isOpen && "bg-white/10 text-white"
                   )}
                 >
+                  <span className="text-[#ecb613]/80 font-mono text-[10px]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <span className="whitespace-nowrap">{folder.shortLabel}</span>
                   <ChevronDown size={13} className={cn("transition-transform duration-200 text-white/50", isOpen && "rotate-180 text-[#FF2B44]")} />
                 </Link>

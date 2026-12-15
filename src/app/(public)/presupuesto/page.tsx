@@ -167,6 +167,19 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
   return (
     <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-32 pb-24 px-4 md:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
+        <header className="border-b border-white/10 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+              01 · Configurador de Evento
+            </p>
+            <h1 className="mt-1 font-serif text-3xl sm:text-5xl text-[#FFFBF2]">
+              Presupuesto <span className="italic text-[#FFEEC8]">transparente</span>
+            </h1>
+          </div>
+          <p className="max-w-md text-xs sm:text-sm text-[#BDBAB3]">
+            Desglose claro por partidas antes de reservar. Sin costes ocultos; bloqueo de fecha protegido 72h.
+          </p>
+        </header>
         
 
         {/* 00b · Concierge Caja Negra (5 pasos -> 380 campos, Blur-Lock) */}

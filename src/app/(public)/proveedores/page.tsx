@@ -78,6 +78,21 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
           }),
         }}
       />
+      <section className="mx-auto max-w-7xl px-4 pt-28 pb-4 sm:px-8">
+        <div className="border-b border-white/10 pb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+              Catálogo Verificado · 52 Provincias
+            </p>
+            <h1 className="mt-1 font-serif text-3xl sm:text-4xl text-[#FFFBF2]">
+              Fincas, artistas y <span className="italic text-[#FFEEC8]">proveedores</span>
+            </h1>
+          </div>
+          <p className="font-mono text-[11px] text-[#BDBAB3]">
+            Centralita directa para consultas sin depósito: +34 693 693 048
+          </p>
+        </div>
+      </section>
       <ProveedoresDirectoryClient
         initialCategory={initialCategory}
         initialSubcategory={initialSubcategory}

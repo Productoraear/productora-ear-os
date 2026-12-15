@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import HomeVerticalsCinematic from '@/components/home/HomeVerticalsCinematic';
+import { VarenoFeaturedShowcase } from '@/components/home/VarenoFeaturedShowcase';
 import SovereignScrollytellingStage from '@/components/spatial/SovereignScrollytellingStage';
 import { GpuParallaxLayer, SovereignTabularCounter } from '@/components/ui/SovereignMotionPrimitives';
 import { MapPin, ShieldCheck, Music, Truck } from 'lucide-react';
@@ -61,6 +62,7 @@ export default async function Home(): Promise<React.JSX.Element> {
 
   return (
     <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#030305] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
+      <VarenoFeaturedShowcase />
       <HomeVerticalsCinematic acts={acts} mode={snapshot.mode} />
       <section
         aria-label="Indicadores operativos"
