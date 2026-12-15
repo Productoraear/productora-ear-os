@@ -150,7 +150,7 @@ function StripeCheckoutForm({ onSuccess }: StripeCheckoutFormProps): React.JSX.E
     <form
       onSubmit={handleSubmit}
       className="p-4 bg-black/50 rounded-lg border border-[#258DCD]/30 mt-4"
-      aria-label="Formulario de reserva y bloqueo de fecha S-Class"
+      aria-label="Formulario de reserva y bloqueo de fecha"
       role="form"
       noValidate
     >
@@ -181,12 +181,12 @@ function StripeCheckoutForm({ onSuccess }: StripeCheckoutFormProps): React.JSX.E
       <button
         type="submit"
         disabled={isProcessing || !stripe || !elements}
-        aria-label={isProcessing ? 'Procesando pago de reserva' : 'Confirmar reserva S-Class por 100 euros'}
+        aria-label={isProcessing ? 'Procesando pago de reserva' : 'Confirmar reserva por 100 euros'}
         aria-busy={isProcessing}
         aria-disabled={isProcessing || !stripe || !elements}
         className="w-full bg-[#258DCD] text-white py-3 rounded-md font-bold uppercase tracking-widest text-xs hover:bg-[#258DCD]/80 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AAD6CD] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
       >
-        {isProcessing ? 'Procesando...' : 'Confirmar Reserva S-Class'}
+        {isProcessing ? 'Procesando...' : 'Confirmar Reserva'}
       </button>
     </form>
   );
@@ -496,7 +496,7 @@ export function EarConcierge(): React.JSX.Element {
                   {turn.role === 'assistant' && (
                     <span className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ecb613]">
                       <Bot className="w-3 h-3" aria-hidden="true" />
-                      {aiModelUsed?.toUpperCase() || 'CONCIERGE S-CLASS'}
+                      {aiModelUsed?.toUpperCase() || 'CONCIERGE EAR'}
                     </span>
                   )}
                   {turn.content}
@@ -584,7 +584,7 @@ export function EarConcierge(): React.JSX.Element {
               >
                 <span className="flex items-center gap-2 text-[#ecb613] font-mono text-xs">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Consultar a DeepSeek S-Class: &ldquo;{query}&rdquo;</span>
+                  <span>Consultar al Asistente: &ldquo;{query}&rdquo;</span>
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />
               </Command.Item>
@@ -592,16 +592,16 @@ export function EarConcierge(): React.JSX.Element {
                 onSelect={() => setQuery('reservar fecha')}
                 className="px-4 py-3 cursor-pointer text-white hover:bg-[#258DCD]/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AAD6CD]"
                 role="option"
-                aria-label="Inyectar bloqueo de fecha S-Class por 100 euros"
+                aria-label="Solicitar bloqueo de fecha por 100 euros"
               >
-                Inyectar Bloqueo de Fecha S-Class ({DEPOSITO_STRIPE_EUR} €)
+                Bloquear Fecha ({DEPOSITO_STRIPE_EUR} €)
               </Command.Item>
               <Command.Item
                 className="px-4 py-3 cursor-pointer text-white hover:bg-[#258DCD]/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AAD6CD]"
                 role="option"
-                aria-label="Auditar acústica de sala según rider S-Class"
+                aria-label="Auditar acústica de sala según equipamiento"
               >
-                Auditar acústica de sala <span className="opacity-50" aria-hidden="true">(Rider S-Class)</span>
+                Auditar acústica de sala <span className="opacity-50" aria-hidden="true">(Sonido Profesional)</span>
               </Command.Item>
             </Command.Group>
           )}

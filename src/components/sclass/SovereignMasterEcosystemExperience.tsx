@@ -167,7 +167,7 @@ export const ECOSYSTEM_ITEMS = [
     id: 'music-solista',
     category: 'music',
     title: 'Solista Imperial & Tenor Lírico',
-    subtitle: 'Edwin Agudelo · Paciente Cero S-Class',
+    subtitle: 'Edwin Agudelo · Artista Principal',
     price: 350,
     unit: 'Actuación Completa',
     badge: 'PACIENTE CERO',
@@ -212,7 +212,7 @@ export const ECOSYSTEM_ITEMS = [
     subtitle: 'Módulos de Alto Brillo para Interior / Exterior',
     price: 1200,
     unit: 'Montaje 3x2m con Técnico',
-    badge: 'HARDWARE S-CLASS',
+    badge: 'EQUIPAMIENTO OFICIAL',
     rating: 4.97,
     reviews: 35,
     image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&auto=format&fit=crop&q=80',
@@ -259,7 +259,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
         <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0d0d12]/90 border border-[#ecb613]/30 shadow-[0_0_35px_rgba(236,182,19,0.15)] backdrop-blur-xl mb-6">
           <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-pulse shadow-[0_0_10px_#ecb613]" />
           <span className="text-[10px] font-mono font-bold tracking-[0.3em] uppercase text-zinc-200">
-            PRODUCTORA EAR // ECOSISTEMA S-CLASS 360°
+            PRODUCTORA EAR // ECOSISTEMA 360°
           </span>
         </div>
 
@@ -277,7 +277,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
             className="px-9 py-4 bg-gradient-to-r from-[#ecb613] to-[#d4a00e] text-black font-mono font-bold text-xs uppercase tracking-widest rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_40px_rgba(236,182,19,0.35)] flex items-center gap-2.5 border border-amber-300/40 cursor-pointer"
           >
             <Zap size={16} className="fill-black" />
-            <span>{isOpen ? 'Túnel Neural Desplegado' : 'Desplegar Túnel Neural S-Class'}</span>
+            <span>{isOpen ? 'Configurador Desplegado' : 'Abrir Configurador de Evento'}</span>
           </button>
         </div>
 

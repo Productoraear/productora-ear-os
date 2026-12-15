@@ -1210,7 +1210,7 @@ function buildFaqs(context: CopyContext): readonly MariachiFaq[] {
                       '¿Cómo se documenta el pago?',
                       '¿Qué incluye el precio final?',
                   ]),
-                  answer: `El servicio se documenta con presupuesto desglosado y factura. El depósito de ${depositLabel} se descuenta íntegro del total y la liquidación aplica el Contratación directa transparente del SSOT de EAR OS.`,
+                  answer: `El servicio se documenta con presupuesto desglosado y factura. El depósito de ${depositLabel} se descuenta íntegro del total con contratación directa y transparente de Productora EAR.`,
               };
 
     return [
