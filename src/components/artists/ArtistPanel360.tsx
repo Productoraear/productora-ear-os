@@ -461,7 +461,7 @@ export default function ArtistPanel360({
                 <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-200 font-mono flex items-center gap-2">
                   <Mic className="w-4 h-4 text-[#ecb613]" /> Formato Escénico & Caché Suelo
                 </h3>
-                <span className="text-[10px] font-mono text-zinc-500">SSOT V2</span>
+                <span className="text-[10px] font-mono text-zinc-500">Tarifa Oficial</span>
               </div>
 
               {/* Selector de formatos con active glow */}
@@ -1184,7 +1184,7 @@ export default function ArtistPanel360({
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] font-mono text-zinc-400">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                Firma Criptográfica SHA-256 anti-manipulación de tarifas
+                Tarifa Oficial garantizada y protegida
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />

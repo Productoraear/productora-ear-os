@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
+import crypto from 'crypto';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/security/adminGuard';
+import { ArtistShowcaseConfigSchema } from '@/lib/schemas/artist-showcase-config';
 import fs from 'fs';
 import path from 'path';
 
@@ -160,8 +163,101 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   } catch (error) {
     console.error('[artists/route] GET error fatal:', error);
     return jsonResponse(
-      { ok: false, error: 'Error al procesar la solicitud de artistas' },
+      { ok: false, errorCode: 'ARTISTS_LIST_ERROR', error: 'Error al procesar la solicitud de artistas' },
       { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(req: NextRequest): Promise<NextResponse> {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
+
+  const traceId = crypto.randomUUID();
+
+  let rawBody: unknown;
+  try {
+    rawBody = await req.json();
+  } catch {
+    return jsonResponse(
+      { ok: false, errorCode: 'INVALID_JSON', error: 'Cuerpo JSON inválido', traceId },
+      { status: 400 }
+    );
+  }
+
+  const parsed = ArtistShowcaseConfigSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return jsonResponse(
+      {
+        ok: false,
+        errorCode: 'INVALID_SHOWCASE_CONFIG',
+        issues: parsed.error.issues,
+        traceId,
+      },
+      { status: 400 }
+    );
+  }
+
+  const config = parsed.data;
+  const serialized = JSON.stringify({
+    showcaseConfig: config,
+    updatedAt: new Date().toISOString(),
+    traceId,
+  });
+
+  try {
+    const existing = await prisma.artistProfile.findUnique({
+      where: { slug: config.slug },
+      select: { id: true },
+    });
+
+    if (!existing) {
+      return jsonResponse(
+        {
+          ok: false,
+          errorCode: 'ARTIST_NOT_FOUND',
+          error: 'No existe un perfil de artista con ese slug en base de datos',
+          traceId,
+        },
+        { status: 404 }
+      );
+    }
+
+    await prisma.artistProfile.update({
+      where: { id: existing.id },
+      data: {
+        careerProfile: {
+          upsert: {
+            create: {
+              careerNotes: serialized,
+            },
+            update: {
+              careerNotes: serialized,
+            },
+          },
+        },
+      },
+    });
+
+    revalidatePath(`/artistas/${config.slug}`);
+    console.info(`[artists/route] PATCH showcase publicado · slug=${config.slug} · traceId=${traceId}`);
+
+    return jsonResponse({
+      ok: true,
+      slug: config.slug,
+      traceId,
+      data: config,
+    });
+  } catch (err) {
+    console.error(`[artists/route] PATCH error · traceId=${traceId}`, err);
+    return jsonResponse(
+      {
+        ok: false,
+        errorCode: 'ARTIST_SHOWCASE_PERSIST_ERROR',
+        error: 'No se pudo persistir la configuración multimedia en base de datos',
+        traceId,
+      },
+      { status: 503 }
     );
   }
 }

@@ -24,7 +24,7 @@ export default function SovereignFooter() {
   const isHomePage = pathname === '/' || pathname === '' || pathname === '/home';
   const isCleanFunnel = isHomePage ||
     pathname?.startsWith('/admin') ||
-    pathname?.startsWith('/panel') ||
+    pathname?.startsWith('/panel') || pathname?.startsWith('/portal') ||
     pathname?.startsWith('/reservar') ||
     pathname?.startsWith('/calculadora') ||
     pathname?.startsWith('/cotizador') ||
@@ -34,7 +34,7 @@ export default function SovereignFooter() {
 
   // En la Home y páginas comerciales/institucionales no pintamos el bloque pesado
   if (isCleanFunnel) {
-    if (isHomePage) return null;
+    if (isHomePage || pathname?.startsWith('/portal')) return null;
     return (
       <footer className="w-full max-w-full overflow-x-hidden bg-[#030305] border-t border-white/5 pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-8 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm leading-relaxed text-zinc-400 font-sans">
@@ -235,7 +235,7 @@ function SovereignFooterContent() {
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
                 <span className="text-white font-bold block">Stripe reserva garantizada</span>
-                <p className="text-xs text-zinc-300 leading-relaxed">Depósito de 100,00 € con firma SHA-256 válida 72h.</p>
+                <p className="text-xs text-zinc-300 leading-relaxed">Depósito de 100,00 € con reserva protegida 72h.</p>
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
                 <span className="text-white font-bold block">Art. 118 LCSP B2G</span>
