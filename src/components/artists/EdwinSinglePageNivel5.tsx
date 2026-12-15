@@ -2,6 +2,11 @@
 import { useEffect, useState } from "react";
 import { EdwinCurvedGallery } from "@/components/artists/EdwinCurvedGallery";
 import { EdwinShowcaseStage } from "@/components/artists/EdwinShowcaseStage";
+import {
+  FocusPullFrame,
+  ScrollTelemetryRuler,
+  ViewfinderCursor,
+} from "@/components/ui/ViewfinderPrimitives";
 import { FICHA_EDWIN_AGUDELO_JERARQUICA as E } from "@/lib/artists/jerarquia-artistas-schema";
 import { EDWIN_GALERIA_SEO, type GaleriaFotoSeo } from "@/lib/artists/edwin-galeria";
 
@@ -56,11 +61,21 @@ export function EdwinSinglePageNivel5() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 text-white space-y-10">
-      <div className="grid md:grid-cols-2 gap-8 items-center">
-        {hero && <img src={hero.src} alt={hero.alt} title={hero.title} className={`w-full rounded-2xl border border-[#ecb613]/40 object-cover aspect-[3/2] ${focalCls(hero.focal)}`} />}
+      <ViewfinderCursor />
+      <ScrollTelemetryRuler />
+      <div id="interprete" className="grid md:grid-cols-2 gap-8 items-center">
+        {hero && (
+          <FocusPullFrame className="rounded-2xl border border-[#ecb613]/40 aspect-[3/2]" label="AF Lock · 01">
+            <img src={hero.src} alt={hero.alt} title={hero.title} className={`w-full h-full object-cover ${focalCls(hero.focal)}`} />
+          </FocusPullFrame>
+        )}
         <div className="space-y-4">
-          <p className="text-xs uppercase tracking-widest text-[#ecb613]">Proveedores → Artistas → Música → Mariachis</p>
-          <h2 className="text-3xl font-bold">{E.nombre} · {E.rol}</h2>
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <span>01 · El Intérprete</span>
+            <span className="text-white/40">[STORY]</span>
+            <span className="text-white/40">[CRAFTING]</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#F4F1EA]">{E.nombre} · {E.rol}</h2>
           <p className="text-zinc-300">{E.titular}</p>
           <div className="rounded-xl bg-white/5 p-4 border border-white/10 space-y-2 text-sm text-zinc-200">
             {E.formulaTrabajo.map((t, i) => <p key={i}>{t}</p>)}

@@ -127,8 +127,8 @@ export function EdwinShowcaseStage({
       >
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
-              Directos &amp; Videoclips
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+              02 · Escenario en Directo
             </p>
             <h2 className="mt-1 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
               Escenario en vivo
@@ -176,23 +176,23 @@ export function EdwinShowcaseStage({
         </div>
       </section>
 
-      {/* BLOQUE 3: REPERTORIO EN 3 FORMATOS */}
+      {/* BLOQUE 3: FORMATOS Y TARIFAS */}
       <section
-        id="repertorio"
-        aria-label="Repertorio y formatos de Edwin Agudelo"
+        id="formatos"
+        aria-label="Formatos y tarifas de Edwin Agudelo"
         className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
       >
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
-              Repertorio Oficial
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+              03 · Formatos y Tarifas
             </p>
             <h2 className="mt-1 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
               Tres formatos a medida
             </h2>
           </div>
           <p className="text-sm text-[#F4F1EA]/65">
-            Desde ceremonia íntima hasta gran formato con banda completa.
+            Desde 350 € (cupón &lt;100 km) · 550 € tarifa estándar solista.
           </p>
         </div>
 
@@ -260,8 +260,8 @@ export function EdwinShowcaseStage({
         <div className="rounded-3xl border border-[#ecb613]/30 bg-gradient-to-br from-[#0D0D14] via-[#07070B] to-[#030305] p-8 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
-                Booking &amp; Prensa
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+                05 · Contratación &amp; Kit de Prensa
               </p>
               <h2 className="mt-2 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
                 Lleva a Edwin Agudelo a tu escenario

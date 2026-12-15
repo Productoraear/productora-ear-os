@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronUp, ChevronDown, Pause, Play } from 'lucide-react';
+import { FocusPullFrame } from '@/components/ui/ViewfinderPrimitives';
 import type { GaleriaFotoSeo } from '@/lib/artists/edwin-galeria';
 
 interface EdwinCurvedGalleryProps {
@@ -143,13 +144,15 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
       className="relative overflow-hidden rounded-3xl border border-[#ecb613]/25 bg-[#030305]"
     >
       <div className="relative h-[520px] sm:h-[600px] w-full overflow-hidden">
-        <img
-          key={activeItem.src}
-          src={activeItem.src}
-          alt={activeItem.alt}
-          title={activeItem.title}
-          className={`h-full w-full object-cover transition-opacity duration-500 ${focalClass(activeItem.focal)}`}
-        />
+        <FocusPullFrame className="h-full w-full" label="AF Lock · Archivo">
+          <img
+            key={activeItem.src}
+            src={activeItem.src}
+            alt={activeItem.alt}
+            title={activeItem.title}
+            className={`h-full w-full object-cover transition-opacity duration-500 ${focalClass(activeItem.focal)}`}
+          />
+        </FocusPullFrame>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#030305]/90 via-[#030305]/45 to-[#030305]/20"
