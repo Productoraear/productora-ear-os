@@ -9,8 +9,18 @@ import {
 } from "@/components/ui/ViewfinderPrimitives";
 import { FICHA_EDWIN_AGUDELO_JERARQUICA as E } from "@/lib/artists/jerarquia-artistas-schema";
 import { EDWIN_GALERIA_SEO, type GaleriaFotoSeo } from "@/lib/artists/edwin-galeria";
+import {
+  DEFAULT_EDWIN_SHOWCASE_CONFIG,
+  type ArtistShowcaseConfig,
+} from "@/lib/schemas/artist-showcase-config";
 
-export function EdwinSinglePageNivel5() {
+interface EdwinSinglePageNivel5Props {
+  initialConfig?: ArtistShowcaseConfig;
+}
+
+export function EdwinSinglePageNivel5({
+  initialConfig = DEFAULT_EDWIN_SHOWCASE_CONFIG,
+}: EdwinSinglePageNivel5Props) {
   const [items, setItems] = useState<GaleriaFotoSeo[]>([...EDWIN_GALERIA_SEO]);
   const [canEdit, setCanEdit] = useState(false);
   const [edit, setEdit] = useState(false);
@@ -26,7 +36,19 @@ export function EdwinSinglePageNivel5() {
   }, []);
 
   const visibles = edit ? items : items.filter((i) => !i.hidden);
-  const hero = visibles[0];
+  const heroSlot = initialConfig.slots.hero_cover;
+  const hero = heroSlot?.visible
+    ? {
+        src: heroSlot.url,
+        alt: heroSlot.alt,
+        title: heroSlot.alt,
+        focal: heroSlot.focalPoint,
+        afLabel: heroSlot.afLockLabel,
+      }
+    : visibles[0]
+    ? { ...visibles[0], afLabel: "AF Lock · 01" }
+    : null;
+  const chapter01 = initialConfig.chapters[0];
   const mover = (from: number, to: number) => {
     if (to < 0 || to >= items.length || from === to) return;
     const n = [...items];
@@ -60,29 +82,30 @@ export function EdwinSinglePageNivel5() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 text-white space-y-10">
+    <div className="mx-auto max-w-6xl px-4 py-12 text-white space-y-10">
       <ViewfinderCursor />
       <ScrollTelemetryRuler />
-      <div id="interprete" className="grid md:grid-cols-2 gap-8 items-center">
+      <section id="interprete" aria-label="El Intérprete" className="grid md:grid-cols-2 gap-8 items-center">
         {hero && (
-          <FocusPullFrame className="rounded-2xl border border-[#ecb613]/40 aspect-[3/2]" label="AF Lock · 01">
+          <FocusPullFrame className="rounded-2xl border border-[#ecb613]/40 aspect-[3/2]" label={hero.afLabel}>
             <img src={hero.src} alt={hero.alt} title={hero.title} className={`w-full h-full object-cover ${focalCls(hero.focal)}`} />
           </FocusPullFrame>
         )}
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
-            <span>01 · El Intérprete</span>
+            <span>01 · {chapter01?.title ?? "El Intérprete"}</span>
             <span className="text-white/40">[STORY]</span>
             <span className="text-white/40">[CRAFTING]</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#F4F1EA]">{E.nombre} · {E.rol}</h2>
-          <p className="text-zinc-300">{E.titular}</p>
+          <p className="text-zinc-300">{chapter01?.subtitle || E.titular}</p>
           <div className="rounded-xl bg-white/5 p-4 border border-white/10 space-y-2 text-sm text-zinc-200">
-            {E.formulaTrabajo.map((t, i) => <p key={i}>{t}</p>)}
+            {chapter01?.storyText ? <p>{chapter01.storyText}</p> : null}
+            {chapter01?.craftingText ? <p>{chapter01.craftingText}</p> : null}
           </div>
           <p className="text-sm font-semibold text-emerald-400">{E.garantia}</p>
         </div>
-      </div>
+      </section>
 
       {canEdit && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 p-3 text-sm">
@@ -130,6 +153,6 @@ export function EdwinSinglePageNivel5() {
         </div>
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-    </section>
+    </div>
   );
 }

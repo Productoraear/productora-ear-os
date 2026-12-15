@@ -1,6 +1,12 @@
 import { EdwinSinglePageNivel5 } from '@/components/artists/EdwinSinglePageNivel5';
 import React from 'react';
 import { Metadata } from 'next';
+import { prisma } from '@/lib/prisma';
+import {
+  ArtistShowcaseConfigSchema,
+  DEFAULT_EDWIN_SHOWCASE_CONFIG,
+  type ArtistShowcaseConfig,
+} from '@/lib/schemas/artist-showcase-config';
 import { EDWIN_SHOWCASE_VERTICALS } from '@/lib/artists/edwin-showcase-catalog';
 import {
   CENTRALITA_EAR_OS,
@@ -94,7 +100,28 @@ interface JsonLdGraph {
   '@graph': [JsonLdPerson, JsonLdFaq, JsonLdItemList];
 }
 
-export default function EdwinAgudeloPage(): React.JSX.Element {
+async function loadShowcaseConfig(slug: string): Promise<ArtistShowcaseConfig> {
+  try {
+    const profile = await prisma.artistProfile.findUnique({
+      where: { slug },
+      select: {
+        careerProfile: {
+          select: { careerNotes: true },
+        },
+      },
+    });
+    const raw = profile?.careerProfile?.careerNotes;
+    if (!raw) return DEFAULT_EDWIN_SHOWCASE_CONFIG;
+    const decoded = JSON.parse(raw) as { showcaseConfig?: unknown };
+    const parsed = ArtistShowcaseConfigSchema.safeParse(decoded?.showcaseConfig);
+    return parsed.success ? parsed.data : DEFAULT_EDWIN_SHOWCASE_CONFIG;
+  } catch {
+    return DEFAULT_EDWIN_SHOWCASE_CONFIG;
+  }
+}
+
+export default async function EdwinAgudeloPage(): Promise<React.JSX.Element> {
+  const showcaseConfig = await loadShowcaseConfig('edwin-agudelo');
   const jsonLd: JsonLdGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -191,7 +218,7 @@ export default function EdwinAgudeloPage(): React.JSX.Element {
       />
       <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-[#F4F1EA] pt-24 pb-24 font-sans selection:bg-[#ecb613] selection:text-black">
         <h1 className="sr-only">Edwin Agudelo · Tenor, Cantante y Mariachi de Gala</h1>
-        <EdwinSinglePageNivel5 />
+        <EdwinSinglePageNivel5 initialConfig={showcaseConfig} />
       </main>
     </>
   );
