@@ -276,14 +276,14 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                 <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <p className="text-xs font-mono uppercase tracking-wider text-[#ecb613]">
-                            Catálogo con precio SSOT
+                            Catálogo con tarifa oficial
                         </p>
                         <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
                             Formatos desde {MARIACHI_FORMATS[0]?.basePrice.toFixed(0) ?? '350'} €
                         </h2>
                     </div>
                     <p className="max-w-md text-sm text-gray-400">
-                        El precio de cada formato nace de <code className="text-gray-300">MARIACHI_FORMATS</code> y
+                        El precio de cada formato es oficial y transparente y
                         el depósito de {DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € se descuenta
                         íntegro del importe final.
                     </p>
@@ -389,7 +389,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                     <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-400">
                         {MARIACHI_HUB.geoCount} landings geográficas (40 mercados × 4 verticales) y{' '}
                         {MARIACHI_HUB.intentCount} consultas transaccionales. Cada URL tiene copy
-                        propio, FAQ verificable, sello SHA-256 y salida real al checkout.
+                        propio, FAQ verificable, reserva protegida y contratación directa.
                     </p>
                 </div>
 
