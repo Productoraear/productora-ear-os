@@ -6,13 +6,18 @@ import {
   AlertTriangle,
   Building2,
   Calendar,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   ExternalLink,
   Loader2,
   Lock,
   MapPin,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
+  Star,
   Unlock,
   Users,
 } from 'lucide-react';
@@ -110,6 +115,9 @@ const DEFAULT_BUDGET_BY_ROLE_CENTS: Record<DynamicRoleContext, number> = {
   gran_produccion: 2500000,
 };
 
+const GLOBAL_SLIDER_MIN_EUR = 500;
+const GLOBAL_SLIDER_MAX_EUR = 150000;
+
 function buildInitialPartidas(
   role: DynamicRoleContext,
   totalCents: number
@@ -166,6 +174,10 @@ function formatEur(cents: number): string {
   })} €`;
 }
 
+function clampPct(percent: number): number {
+  return Math.max(0, Math.min(100, percent));
+}
+
 export function DynamicRoleBreakdownPanel({
   initialRole,
   initialProvince,
@@ -196,6 +208,9 @@ export function DynamicRoleBreakdownPanel({
   const [partidas, setPartidas] = useState<PartidaItem[]>(() =>
     buildInitialPartidas(initialRole, startingBudgetCents)
   );
+  const [collapsedCandidates, setCollapsedCandidates] = useState<
+    Record<string, boolean>
+  >({});
   const [balanceWarning, setBalanceWarning] = useState<string | null>(null);
   const [selectedProviders, setSelectedProviders] = useState<
     Record<string, BookingLineItemInput>
@@ -298,6 +313,43 @@ export function DynamicRoleBreakdownPanel({
     applyRebalance(updated, totalBudgetCents, pax, role);
   };
 
+  const handlePartidaSliderChange = (id: string, eurValue: string) => {
+    const parsed = Number(eurValue.replace(',', '.'));
+    if (!Number.isFinite(parsed) || parsed < 0) return;
+    const target = partidas.find((p) => p.id === id);
+    if (!target || target.locked) return;
+
+    const unlockedOthers = partidas.filter((p) => !p.locked && p.id !== id);
+    if (unlockedOthers.length === 0) return;
+
+    const lockedSum = partidas
+      .filter((p) => p.locked)
+      .reduce((acc, p) => acc + p.amountCents, 0);
+    const maxForThis = Math.max(0, totalBudgetCents - lockedSum);
+    const nextAmount = Math.min(maxForThis, Math.round(parsed * 100));
+
+    const tempLocked = partidas.map((p) =>
+      p.id === id ? { ...p, amountCents: nextAmount, locked: true } : p
+    );
+    const result = rebalanceLockedBudget({
+      totalBudgetCents,
+      pax,
+      roleContext: role,
+      partidas: tempLocked,
+    });
+
+    if (result.ok && result.partidas.length > 0) {
+      setPartidas(
+        result.partidas.map((p) =>
+          p.id === id ? { ...p, locked: false } : p
+        )
+      );
+      setBalanceWarning(null);
+    } else {
+      setBalanceWarning(result.errorMessage ?? null);
+    }
+  };
+
   const smartBundle = useMemo(
     () =>
       matchSmartBundle({
@@ -361,6 +413,20 @@ export function DynamicRoleBreakdownPanel({
 
   const b2gExceeded = role === 'b2g' && !smartBundle.b2gMinorContractEligible;
   const maxExceeded = totalBudgetCents > 100_000_000;
+  const partidasSumCents = useMemo(
+    () => partidas.reduce((acc, p) => acc + p.amountCents, 0),
+    [partidas]
+  );
+
+  const globalEur = Math.round(totalBudgetCents / 100);
+  const globalSliderValue = Math.min(
+    GLOBAL_SLIDER_MAX_EUR,
+    Math.max(GLOBAL_SLIDER_MIN_EUR, globalEur)
+  );
+  const globalSliderPct =
+    ((globalSliderValue - GLOBAL_SLIDER_MIN_EUR) /
+      (GLOBAL_SLIDER_MAX_EUR - GLOBAL_SLIDER_MIN_EUR)) *
+    100;
 
   const handleMultiLock = async () => {
     if (dateValidationError) {
@@ -415,21 +481,22 @@ export function DynamicRoleBreakdownPanel({
   return (
     <section
       aria-label="Configurador inteligente de 5 datos maestros y partidas dinámicas"
-      className="rounded-3xl border border-[#ecb613]/25 bg-[#07070B] p-6 sm:p-8 text-[#FFFBF2] space-y-6"
+      className="overflow-hidden rounded-3xl border border-white/10 bg-[#050507] p-5 sm:p-8 text-[#F4F1EA] shadow-2xl space-y-6"
     >
-      {/* 1. CABECERA DE 5 DATOS MAESTROS */}
-      <div className="border-b border-white/10 pb-5 space-y-4">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      {/* 1. CABECERA EDITORIAL + 5 DATOS MAESTROS */}
+      <div className="border-b border-white/10 pb-6 space-y-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              <SlidersHorizontal className="h-3.5 w-3.5" />
               5 Datos Maestros · Partidas Dinámicas · 2 Tramos
             </p>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl">
+            <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl tracking-tight text-[#F4F1EA]">
               Planificador Inteligente de Evento
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="1. Ocasión o formato de evento">
             {(
               [
                 ['particular', 'Artista / Serenata (3)'],
@@ -443,10 +510,10 @@ export function DynamicRoleBreakdownPanel({
                 key={key}
                 type="button"
                 onClick={() => handleRoleChange(key)}
-                className={`rounded-[2px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
                   role === key
-                    ? 'border-[#ecb613] bg-[#ecb613] text-[#080807] font-bold'
-                    : 'border-white/15 bg-black/40 text-[#BDBAB3] hover:border-[#ecb613]/50'
+                    ? 'border-[#ecb613] bg-[#ecb613] text-[#050507] shadow-[0_0_20px_rgba(236,182,19,0.2)]'
+                    : 'border-white/10 bg-[#0A0A0E] text-[#BDBAB3] hover:border-white/25 hover:text-[#F4F1EA]'
                 }`}
               >
                 {label}
@@ -455,76 +522,127 @@ export function DynamicRoleBreakdownPanel({
           </div>
         </div>
 
-        {/* 5 INPUTS MAESTROS */}
-        <div className="grid gap-3 rounded-2xl border border-white/10 bg-black/40 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <label className="mb-1 flex items-center gap-1 font-mono text-[11px] uppercase text-[#ecb613]">
-              <Calendar className="h-3.5 w-3.5" />
-              2. Fecha del evento
-            </label>
-            <input
-              type="date"
-              disabled={exploring}
-              value={eventDate}
-              onChange={(e) => setEventDate(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white disabled:opacity-40"
-            />
-            <label className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-[#BDBAB3]">
+        {/* PANEL DE MANDO OLED: DATOS 2–5 + SLIDER MAESTRO */}
+        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-4 sm:p-5 space-y-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-1.5">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]">
+                <Calendar className="h-3.5 w-3.5 text-[#ecb613]" />
+                2. Fecha del evento
+              </label>
               <input
-                type="checkbox"
-                checked={exploring}
-                onChange={(e) => setExploring(e.target.checked)}
-                className="accent-[#ecb613]"
+                type="date"
+                disabled={exploring}
+                value={eventDate}
+                onChange={(e) => setEventDate(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2.5 text-xs text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#ecb613] focus:outline-none disabled:opacity-40"
               />
-              Solo estoy explorando
-            </label>
+              <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-[11px] text-[#BDBAB3] hover:text-[#F4F1EA]">
+                <input
+                  type="checkbox"
+                  checked={exploring}
+                  onChange={(e) => setExploring(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded accent-[#ecb613]"
+                />
+                Solo estoy explorando
+              </label>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]">
+                <MapPin className="h-3.5 w-3.5 text-[#ecb613]" />
+                3. Provincia (52 reales)
+              </label>
+              <select
+                value={province}
+                onChange={(e) => setProvince(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2.5 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+              >
+                {provinceList.map((prov) => (
+                  <option key={prov.slug} value={prov.name} className="bg-[#050507] text-[#F4F1EA]">
+                    {prov.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]">
+                <Users className="h-3.5 w-3.5 text-[#ecb613]" />
+                4. Invitados (PAX)
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={20000}
+                value={pax}
+                onChange={(e) => handlePaxChange(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2.5 text-xs font-semibold text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="flex items-center justify-between text-xs font-medium text-[#BDBAB3]">
+                <span>5. Presupuesto Global (€)</span>
+                <span className="font-mono text-[10px] text-[#ecb613] tabular-nums">
+                  {formatEur(totalBudgetCents)}
+                </span>
+              </label>
+              <div className="relative">
+                <input
+                  type="number"
+                  min={350}
+                  max={1000000}
+                  step={50}
+                  value={globalEur}
+                  onChange={(e) => handleGlobalBudgetChange(e.target.value)}
+                  className="w-full rounded-xl border border-[#ecb613]/35 bg-[#050507] px-3 py-2.5 pr-8 text-xs font-semibold text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#BDBAB3]">
+                  €
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <label className="mb-1 flex items-center gap-1 font-mono text-[11px] uppercase text-[#ecb613]">
-              <MapPin className="h-3.5 w-3.5" />
-              3. Provincia (52 reales)
-            </label>
-            <select
-              value={province}
-              onChange={(e) => setProvince(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white"
-            >
-              {provinceList.map((prov) => (
-                <option key={prov.slug} value={prov.name}>
-                  {prov.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="mb-1 flex items-center gap-1 font-mono text-[11px] uppercase text-[#ecb613]">
-              <Users className="h-3.5 w-3.5" />
-              4. Invitados (PAX)
-            </label>
-            <input
-              type="number"
-              min={1}
-              max={20000}
-              value={pax}
-              onChange={(e) => handlePaxChange(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-[#050507] px-3 py-2 text-xs font-bold text-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1 block font-mono text-[11px] uppercase text-[#ecb613]">
-              5. Presupuesto Global (€)
-            </label>
-            <input
-              type="number"
-              min={350}
-              step={50}
-              value={Math.round(totalBudgetCents / 100)}
-              onChange={(e) => handleGlobalBudgetChange(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-[#050507] px-3 py-2 text-xs font-bold text-white"
-            />
+          {/* SLIDER MAESTRO DE PRESUPUESTO GLOBAL */}
+          <div className="rounded-xl border border-white/10 bg-[#050507] px-4 py-3.5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-medium text-[#F4F1EA]">
+                Ajuste continuo del presupuesto global
+              </span>
+              <span className="font-mono text-[11px] text-[#BDBAB3] tabular-nums">
+                Suma exacta de partidas:{' '}
+                <strong className="text-[#ecb613]">{formatEur(partidasSumCents)}</strong>
+              </span>
+            </div>
+            <div className="relative flex h-6 items-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-white/10"
+              >
+                <div
+                  className="h-full rounded-full bg-[#ecb613]"
+                  style={{ width: `${clampPct(globalSliderPct)}%` }}
+                />
+              </div>
+              <input
+                type="range"
+                aria-label="Deslizador maestro de presupuesto global en euros"
+                min={GLOBAL_SLIDER_MIN_EUR}
+                max={GLOBAL_SLIDER_MAX_EUR}
+                step={100}
+                value={globalSliderValue}
+                onChange={(e) => handleGlobalBudgetChange(e.target.value)}
+                className="ear-oled-slider relative z-10 w-full bg-transparent text-[#F4F1EA]"
+              />
+            </div>
+            <div className="flex items-center justify-between font-mono text-[10px] text-[#8E8A80] tabular-nums">
+              <span>500 €</span>
+              <span>37.500 €</span>
+              <span>75.000 €</span>
+              <span>150.000 € (entrada manual hasta 1.000.000 €)</span>
+            </div>
           </div>
         </div>
 
@@ -545,10 +663,10 @@ export function DynamicRoleBreakdownPanel({
                 onClick={() =>
                   setExtras((prev) => ({ ...prev, [key]: !prev[key] }))
                 }
-                className={`rounded-full border px-3 py-1 text-[11px] transition-colors ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
-                    : 'border-white/15 text-[#BDBAB3] hover:border-white/35'
+                    ? 'border-[#ecb613]/70 bg-[#ecb613]/15 text-[#ecb613]'
+                    : 'border-white/10 bg-[#0A0A0E] text-[#BDBAB3] hover:border-white/25 hover:text-[#F4F1EA]'
                 }`}
               >
                 {label}
@@ -557,7 +675,8 @@ export function DynamicRoleBreakdownPanel({
           })}
 
           {smartBundle.requiredDependencies.length > 0 ? (
-            <span className="ml-auto font-mono text-[11px] text-amber-300">
+            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-[11px] text-[#ecb613]">
+              <Sparkles className="h-3 w-3" />
               Dependencias activadas: {smartBundle.requiredDependencies.join(', ')}
             </span>
           ) : null}
@@ -566,15 +685,15 @@ export function DynamicRoleBreakdownPanel({
 
       {/* ALERTAS DE VALIDACIÓN */}
       {dateValidationError ? (
-        <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-300">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
           <span>{dateValidationError}</span>
         </div>
       ) : null}
 
       {b2gExceeded ? (
-        <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-300">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
           <span>
             Supera el umbral de contrato menor Art. 118 LCSP (14.250,00 €). Requiere procedimiento de licitación abierta.
           </span>
@@ -582,24 +701,24 @@ export function DynamicRoleBreakdownPanel({
       ) : null}
 
       {maxExceeded ? (
-        <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-300">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
           <span>El presupuesto supera el límite máximo operativo de 1.000.000,00 €.</span>
         </div>
       ) : null}
 
       {balanceWarning && !b2gExceeded && !maxExceeded ? (
-        <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
           <span>{balanceWarning}</span>
         </div>
       ) : null}
 
       {/* CAMPO B2G DIR3 */}
       {role === 'b2g' ? (
-        <div className="grid gap-4 rounded-2xl border border-[#ecb613]/30 bg-black/40 p-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block font-mono text-[11px] uppercase text-[#ecb613]">
+        <div className="grid gap-4 rounded-2xl border border-[#ecb613]/30 bg-[#0A0A0E] p-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <label className="block font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
               Código DIR3 / Órgano Gestor (FACe)
             </label>
             <input
@@ -607,24 +726,34 @@ export function DynamicRoleBreakdownPanel({
               value={dir3Code}
               onChange={(e) => setDir3Code(e.target.value)}
               placeholder="Ej. L01280796"
-              className="w-full rounded-lg border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white"
+              className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] focus:border-[#ecb613] focus:outline-none"
             />
           </div>
           <div className="flex items-center gap-3 text-xs text-[#BDBAB3]">
             <Building2 className="h-5 w-5 shrink-0 text-[#ecb613]" />
             <span>
               Contrato menor Art. 118 LCSP validado hasta{' '}
-              <strong className="text-white">14.250,00 €</strong> (+IVA).
+              <strong className="text-[#F4F1EA] tabular-nums">14.250,00 €</strong> (+IVA).
             </span>
           </div>
         </div>
       ) : null}
 
-      {/* PARTIDAS CON CANDADO + CANDIDATOS ÓPTIMOS EN VIVO */}
-      <div className="grid gap-3 md:grid-cols-2">
+      {/* 2. PARTIDAS CON SLIDER BIDIRECCIONAL, CANDADO Y CANDIDATOS ÓPTIMOS */}
+      <div className="grid gap-4 md:grid-cols-2">
         {partidas.map((p) => {
           const match = matchByPartidaId.get(p.id);
           const cuotaEur = Math.round(p.amountCents / 100);
+          const maxPartidaEur = Math.max(100, globalEur);
+          const sharePct =
+            totalBudgetCents > 0
+              ? Math.min(100, Math.max(0, (p.amountCents / totalBudgetCents) * 100))
+              : 0;
+          const isExpanded = !collapsedCandidates[p.id];
+          const isSelected =
+            Boolean(match?.candidate) &&
+            selectedProviders[p.id]?.providerSlug === match?.candidate?.slug;
+
           const filterHref = `/proveedores?categoria=${encodeURIComponent(
             p.category
           )}&provincia=${encodeURIComponent(
@@ -636,19 +765,34 @@ export function DynamicRoleBreakdownPanel({
           return (
             <article
               key={p.id}
-              className="rounded-2xl border border-white/10 bg-[#0A0A10] p-4 space-y-3"
+              className={`rounded-2xl border p-4 sm:p-5 space-y-4 transition-colors ${
+                p.locked
+                  ? 'border-[#ecb613]/45 bg-[#0C0B08]'
+                  : 'border-white/10 bg-[#0A0A0E] hover:border-white/20'
+              }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-white">
-                  {p.label}
-                </span>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className="truncate text-sm sm:text-base font-semibold text-[#F4F1EA]">
+                      {p.label}
+                    </h3>
+                    <span className="rounded-full border border-white/10 bg-[#050507] px-2 py-0.5 font-mono text-[10px] text-[#BDBAB3] tabular-nums">
+                      {Math.round(sharePct)}%
+                    </span>
+                  </div>
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                    {p.category}
+                  </p>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => toggleLock(p.id)}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[10px] uppercase ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                     p.locked
                       ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
-                      : 'border-white/15 text-[#BDBAB3] hover:border-white/35'
+                      : 'border-white/15 bg-[#050507] text-[#BDBAB3] hover:border-white/35 hover:text-[#F4F1EA]'
                   }`}
                 >
                   {p.locked ? (
@@ -660,101 +804,196 @@ export function DynamicRoleBreakdownPanel({
                 </button>
               </div>
 
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  min={0}
-                  step={10}
-                  value={cuotaEur}
-                  onChange={(e) => handlePartidaAmountChange(p.id, e.target.value)}
-                  className="w-32 rounded-lg border border-white/15 bg-[#050507] px-2.5 py-1.5 text-xs font-bold text-white"
-                />
-                <span className="text-xs text-[#BDBAB3]">
-                  € asignados ({formatEur(p.amountCents)})
-                </span>
-              </div>
-
-              {match && match.candidate ? (
-                <div className="rounded-xl border border-white/10 bg-black/40 p-3 text-xs space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#FFFBF2]">
-                      {match.candidate.name}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#ecb613]">
-                      Nota {match.bayesianScore.toFixed(2)} · {match.distanceKm} km
-                    </span>
+              {/* SLIDER BIDIRECCIONAL + INPUT NUMÉRICO SINCRONIZADO */}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <div className="relative flex h-6 flex-1 items-center">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-white/10"
+                    >
+                      <div
+                        className={`h-full rounded-full ${
+                          p.locked ? 'bg-[#ecb613]/45' : 'bg-[#ecb613]'
+                        }`}
+                        style={{ width: `${clampPct(sharePct)}%` }}
+                      />
+                    </div>
+                    <input
+                      type="range"
+                      aria-label={`Deslizador de presupuesto para ${p.label}`}
+                      min={0}
+                      max={maxPartidaEur}
+                      step={10}
+                      disabled={p.locked}
+                      value={Math.min(maxPartidaEur, cuotaEur)}
+                      onChange={(e) =>
+                        handlePartidaSliderChange(p.id, e.target.value)
+                      }
+                      className="ear-oled-slider relative z-10 w-full bg-transparent text-[#F4F1EA]"
+                    />
                   </div>
-                  {match.neighborNotice ? (
-                    <p className="text-[11px] text-amber-300">
-                      {match.neighborNotice}
-                    </p>
-                  ) : null}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const cand = match.candidate;
-                        if (!cand) return;
-                        setSelectedProviders((prev) => ({
-                          ...prev,
-                          [p.id]: {
-                            providerSlug: cand.slug,
-                            providerName: cand.name,
-                            category: cand.category,
-                            province: cand.province,
-                            totalServiceCents: p.amountCents,
-                            providerRequiredDepositCents:
-                              cand.requiredDepositCents,
-                            distanceKm: match.distanceKm,
-                            isEdwinAgudelo: cand.slug === 'edwin-agudelo',
-                          },
-                        }));
-                      }}
-                      className="rounded-lg bg-[#ecb613]/15 border border-[#ecb613]/40 px-2.5 py-1 text-[11px] font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-[#080807] transition-colors"
-                    >
-                      Seleccionar para bloqueo 100 €
-                    </button>
-                    <Link
-                      href={filterHref}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#BDBAB3] hover:text-[#ecb613]"
-                    >
-                      Ver todos en /proveedores
-                      <ExternalLink className="h-3 w-3" />
-                    </Link>
+                  <div className="relative w-28 shrink-0">
+                    <input
+                      type="number"
+                      aria-label={`Importe en euros para ${p.label}`}
+                      min={0}
+                      step={10}
+                      value={cuotaEur}
+                      onChange={(e) =>
+                        handlePartidaAmountChange(p.id, e.target.value)
+                      }
+                      className="w-full rounded-xl border border-white/10 bg-[#050507] px-2.5 py-1.5 pr-6 text-right text-xs font-semibold text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+                    />
+                    <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#8E8A80]">
+                      €
+                    </span>
                   </div>
                 </div>
+                <div className="flex items-center justify-between text-[11px] text-[#8E8A80] tabular-nums">
+                  <span>
+                    {p.locked
+                      ? 'Cuota fijada manualmente'
+                      : 'Desliza para rebalancear al céntimo'}
+                  </span>
+                  <span className="font-medium text-[#F4F1EA]">
+                    {formatEur(p.amountCents)}
+                  </span>
+                </div>
+              </div>
+
+              {/* TARJETA DE CANDIDATO ÓPTIMO EXPANDIBLE */}
+              {match && match.candidate ? (
+                <div className="rounded-xl border border-white/10 bg-[#050507] overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCollapsedCandidates((prev) => ({
+                        ...prev,
+                        [p.id]: !prev[p.id],
+                      }))
+                    }
+                    className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs hover:bg-white/[0.02] transition-colors"
+                  >
+                    <span className="flex items-center gap-1.5 font-medium text-[#F4F1EA]">
+                      <Star className="h-3.5 w-3.5 text-[#ecb613]" />
+                      Candidato óptimo: {match.candidate.name}
+                    </span>
+                    {isExpanded ? (
+                      <ChevronUp className="h-4 w-4 shrink-0 text-[#8E8A80]" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4 shrink-0 text-[#8E8A80]" />
+                    )}
+                  </button>
+
+                  {isExpanded ? (
+                    <div className="border-t border-white/10 px-3.5 py-3 text-xs space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#BDBAB3] tabular-nums">
+                        <span>
+                          {match.candidate.province} · a {match.distanceKm} km · Nota{' '}
+                          <strong className="text-[#ecb613]">
+                            {match.bayesianScore.toFixed(2)}
+                          </strong>
+                        </span>
+                        <span className="font-semibold text-[#F4F1EA]">
+                          {formatEur(p.amountCents)}
+                        </span>
+                      </div>
+
+                      <p className="text-[11px] text-[#8E8A80] tabular-nums">
+                        {match.candidate.slug === 'edwin-agudelo'
+                          ? 'Reserva directa Edwin Agudelo: 50% señal de contratación.'
+                          : 'Bloqueo 100,00 € en retención + resto según ficha tras aceptación.'}
+                      </p>
+
+                      {match.neighborNotice ? (
+                        <p className="text-[11px] text-amber-300">
+                          {match.neighborNotice}
+                        </p>
+                      ) : null}
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const cand = match.candidate;
+                            if (!cand) return;
+                            setSelectedProviders((prev) => ({
+                              ...prev,
+                              [p.id]: {
+                                providerSlug: cand.slug,
+                                providerName: cand.name,
+                                category: cand.category,
+                                province: cand.province,
+                                totalServiceCents: p.amountCents,
+                                providerRequiredDepositCents:
+                                  cand.requiredDepositCents,
+                                distanceKm: match.distanceKm,
+                                isEdwinAgudelo: cand.slug === 'edwin-agudelo',
+                              },
+                            }));
+                          }}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                            isSelected
+                              ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                              : 'border-[#ecb613]/45 bg-[#ecb613]/15 text-[#ecb613] hover:bg-[#ecb613] hover:text-[#050507]'
+                          }`}
+                        >
+                          {isSelected ? (
+                            <>
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Seleccionado
+                            </>
+                          ) : (
+                            'Seleccionar para bloqueo 100 €'
+                          )}
+                        </button>
+
+                        <Link
+                          href={filterHref}
+                          className="inline-flex items-center gap-1 text-[11px] text-[#BDBAB3] hover:text-[#ecb613] transition-colors"
+                        >
+                          Ver todos en /proveedores
+                          <ExternalLink className="h-3 w-3" />
+                        </Link>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               ) : (
-                <Link
-                  href={filterHref}
-                  className="inline-flex items-center gap-1 text-[11px] text-[#ecb613] hover:underline"
-                >
-                  Ver todos en /proveedores
-                  <ExternalLink className="h-3 w-3" />
-                </Link>
+                <div className="pt-1">
+                  <Link
+                    href={filterHref}
+                    className="inline-flex items-center gap-1 text-[11px] text-[#ecb613] hover:underline"
+                  >
+                    Ver todos en /proveedores
+                    <ExternalLink className="h-3 w-3" />
+                  </Link>
+                </div>
               )}
             </article>
           );
         })}
       </div>
 
-      {/* RESUMEN 2 TRAMOS + SLA 2H */}
+      {/* 3. RESUMEN 2 TRAMOS + SLA 2H */}
       <div className="grid gap-4 md:grid-cols-2">
         {twoStage.breakdowns.map((item) => (
           <article
             key={item.providerSlug}
-            className="rounded-2xl border border-white/10 bg-[#0A0A10] p-4 space-y-2 text-xs"
+            className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-4 space-y-2.5 text-xs"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-sm text-white">
+              <span className="font-semibold text-sm text-[#F4F1EA]">
                 {item.providerName}
               </span>
-              <span className="font-mono uppercase text-[10px] text-[#ecb613]">
+              <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-2.5 py-0.5 font-mono uppercase text-[10px] text-[#ecb613]">
                 {item.category}
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[#BDBAB3]">
+            <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-white/10 text-[#BDBAB3] tabular-nums">
               <span>Precio total:</span>
-              <strong className="text-right text-white">
+              <strong className="text-right text-[#F4F1EA]">
                 {formatEur(item.totalServiceCents)}
               </strong>
               <span>Retención ahora:</span>
@@ -762,14 +1001,14 @@ export function DynamicRoleBreakdownPanel({
                 {formatEur(item.retentionHoldCents)}
               </strong>
               <span>Resto tras aceptación según ficha:</span>
-              <strong className="text-right text-white">
+              <strong className="text-right text-[#F4F1EA]">
                 {formatEur(item.stage2ConditionalCents)}
               </strong>
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5 text-[#ecb613]" />
                 Distancia:
               </span>
-              <strong className="text-right text-white">
+              <strong className="text-right text-[#F4F1EA]">
                 {item.distanceKm} km
               </strong>
             </div>
@@ -777,14 +1016,14 @@ export function DynamicRoleBreakdownPanel({
         ))}
       </div>
 
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-black/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0A0A0E] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1 text-xs text-[#BDBAB3]">
-          <p className="inline-flex items-center gap-1.5 font-semibold text-white">
+          <p className="inline-flex items-center gap-1.5 font-semibold text-[#F4F1EA]">
             <Clock className="h-4 w-4 text-[#ecb613]" />
             SLA 2h horario operativo ({slaPreview.operatingHoursLabel}{' '}
             {slaPreview.timezone})
           </p>
-          <p>
+          <p className="tabular-nums">
             Solo se autoriza retención temporal (
             {formatEur(twoStage.totalRetentionHoldCents)}); si el proveedor no
             confirma en 2h hábiles, escala al candidato #2 o se libera sin coste.
@@ -800,14 +1039,16 @@ export function DynamicRoleBreakdownPanel({
             Boolean(dateValidationError)
           }
           onClick={handleMultiLock}
-          className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#f5c83b] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ecb613] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#050507] transition-all hover:bg-[#f5c83b] disabled:opacity-50"
         >
           {lockLoading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <ShieldCheck className="h-4 w-4" />
           )}
-          Solicitar bloqueo ({formatEur(twoStage.totalRetentionHoldCents)})
+          <span className="tabular-nums">
+            Solicitar bloqueo ({formatEur(twoStage.totalRetentionHoldCents)})
+          </span>
         </button>
       </div>
 

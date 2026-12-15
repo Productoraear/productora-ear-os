@@ -1615,4 +1615,57 @@ p {
 }
 
 
-
+
+/* OLED Editorial Range Sliders (WebKit + Firefox) */
+input[type='range'].ear-oled-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].ear-oled-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input[type='range'].ear-oled-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ecb613;
+  border: 2px solid #050507;
+  box-shadow: 0 0 0 1px rgba(236, 182, 19, 0.55), 0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].ear-oled-slider:not(:disabled)::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(236, 182, 19, 0.2), 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+
+input[type='range'].ear-oled-slider:disabled::-webkit-slider-thumb {
+  background: #a38629;
+  border-color: #0c0b08;
+  box-shadow: 0 0 0 1px rgba(236, 182, 19, 0.35);
+}
+
+input[type='range'].ear-oled-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ecb613;
+  border: 2px solid #050507;
+  box-shadow: 0 0 0 1px rgba(236, 182, 19, 0.55), 0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='range'].ear-oled-slider:disabled::-moz-range-thumb {
+  background: #a38629;
+  border-color: #0c0b08;
+}
