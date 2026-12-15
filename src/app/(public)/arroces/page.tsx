@@ -215,7 +215,7 @@ export default function ArrocesSotaPage() {
 
   // WhatsApp Payload preconfigurado
   const whatsappText = encodeURIComponent(
-    `Hola Productora EAR, deseo cotizar SHOWCOOKING DE ARROCES S-CLASS:\n\n` +
+    `Hola Productora EAR, deseo cotizar SHOWCOOKING DE ARROCES:\n\n` +
     `🍲 Arroz: ${selectedDish.title}\n` +
     `👥 Comensales: ${pax} pax\n` +
     `🍳 Modalidad: ${mode === 'SHOWCOOKING' ? 'Showcooking en Directo con Leña/Gas' : 'Delivery en Paellera Caliente'}\n` +
@@ -258,7 +258,7 @@ export default function ArrocesSotaPage() {
         <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0d0d12] border border-[#ecb613]/40 shadow-[0_0_35px_rgba(236,182,19,0.2)] mb-5">
           <Flame size={15} className="text-[#ecb613] animate-pulse" />
           <span className="text-[11px] font-mono font-bold tracking-[0.25em] uppercase text-zinc-300">
-            MAESTROS ARROCEROS // SHOWCOOKING DE AUTOR S-CLASS
+            MAESTROS ARROCEROS // SHOWCOOKING DE AUTOR
           </span>
         </div>
 
@@ -500,7 +500,7 @@ export default function ArrocesSotaPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <div className="text-xs font-mono text-[#ecb613] tracking-widest uppercase mb-2">
-              CATÁLOGO GASTRONÓMICO S-CLASS
+              CATÁLOGO GASTRONÓMICO
             </div>
             <h2 className="text-3xl sm:text-4xl font-black uppercase font-syne">
               Los 10 Arroces Maestros de Productora EAR
@@ -613,7 +613,7 @@ export default function ArrocesSotaPage() {
             </h2>
             <p className="text-sm text-zinc-400 mt-2 font-light">
               Transparencia absoluta. Sin presupuestos opacos ni cadenas de WhatsApp sin precio cerrado. 
-              Calcula la logística exacta, comensales y extras con tarifa oficial S-Class.
+              Calcula la logística exacta, comensales y extras con tarifa oficial.
             </p>
           </div>
 
@@ -766,7 +766,7 @@ export default function ArrocesSotaPage() {
                 <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
                   <span className="text-xs font-mono text-zinc-400 uppercase">LIQUIDACIÓN DE PRESUPUESTO</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
-                    PRECIO CERRADO S-CLASS
+                    PRECIO CERRADO
                   </span>
                 </div>
 
@@ -854,7 +854,7 @@ export default function ArrocesSotaPage() {
                   className="w-full py-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#ecb613]/50 text-white font-bold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
                 >
                   <Music size={14} className="text-[#ecb613]" />
-                  <span>Maridaje con Show Solista Edwin Agudelo ({TARIFA_BASE_SOLISTA_EUR} € SSOT)</span>
+                  <span>Maridaje con Show Solista Edwin Agudelo ({TARIFA_BASE_SOLISTA_EUR} €)</span>
                 </Link>
 
                 <a

@@ -513,7 +513,7 @@ export default function FincaMenuSimulator2026({
             <div className="border-b border-white/10 pb-4">
               <h3 className="font-syne text-lg font-bold uppercase text-white flex items-center gap-2">
                 <Truck size={18} className="text-[#ecb613]" />
-                <span>3. Parámetros Operativos & Logística S-Class</span>
+                <span>3. Parámetros Operativos &amp; Logística</span>
               </h3>
               <p className="font-mono text-xs text-white/50">
                 Ajuste comensales, kilometraje del hub y porcentaje de afiliación
@@ -579,7 +579,7 @@ export default function FincaMenuSimulator2026({
               <div className="space-y-2">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="text-white/70 flex items-center gap-1.5">
-                    <MapPin size={14} className="text-[#ecb613]" /> Distancia al Hub Méntrida:
+                    <MapPin size={14} className="text-[#ecb613]" /> Distancia desde base:
                   </span>
                   <strong className="text-white text-sm">{distanceKm} km</strong>
                 </div>
@@ -749,7 +749,7 @@ export default function FincaMenuSimulator2026({
                 <h3 className="font-syne text-xl font-bold uppercase text-white">Presupuesto Consolidado</h3>
               </div>
               <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 font-mono text-[10px] font-bold uppercase text-emerald-400">
-                SSOT Válido
+                Tarifa Oficial
               </span>
             </div>
 
@@ -889,7 +889,7 @@ export default function FincaMenuSimulator2026({
             </a>
 
             <div className="flex items-center justify-center gap-4 text-center font-mono text-[10px] text-white/40">
-              <span className="flex items-center gap-1"><ShieldCheck size={11} className="text-emerald-400" /> Sello SHA-256</span>
+              <span className="flex items-center gap-1"><ShieldCheck size={11} className="text-emerald-400" /> Reserva Protegida</span>
               <span>•</span>
               <span>Despacho Inmediato n8n</span>
               <span>•</span>
