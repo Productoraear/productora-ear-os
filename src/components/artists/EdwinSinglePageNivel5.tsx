@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { EdwinCurvedGallery } from "@/components/artists/EdwinCurvedGallery";
 import { FICHA_EDWIN_AGUDELO_JERARQUICA as E } from "@/lib/artists/jerarquia-artistas-schema";
 import { EDWIN_GALERIA_SEO, type GaleriaFotoSeo } from "@/lib/artists/edwin-galeria";
 import { EDWIN_EQUIPO_PRENSA as P } from "@/lib/artists/edwin-equipo";
@@ -78,6 +79,8 @@ export function EdwinSinglePageNivel5() {
           {msg && <span className="text-emerald-300">{msg}</span>}
         </div>
       )}
+
+      {!edit && <EdwinCurvedGallery items={visibles} />}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {visibles.map((g, i) => (
