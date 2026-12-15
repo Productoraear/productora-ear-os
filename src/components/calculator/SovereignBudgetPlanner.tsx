@@ -796,7 +796,7 @@ export default function SovereignBudgetPlanner() {
 
     if (totalBudget > 0 && issues.length === 0 && totalAllocated > 0) {
       issues.push({
-        text: `Equilibrio S-Class: Tu distribución financiera entre las 14 partidas es armónica y perfectamente ejecutable en ${province}.`,
+        text: `Equilibrio óptimo: Tu distribución financiera entre las 14 partidas es armónica y perfectamente ejecutable en ${province}.`,
         severity: 'optimal'
       });
     }

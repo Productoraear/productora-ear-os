@@ -1400,12 +1400,26 @@ export function ProveedoresDirectoryClient({
                               o si el proveedor reclama su ficha.
                             </span>
                           </div>
-                          <div className="bg-white/[0.02] hover:bg-white/[0.04] transition-colors p-5 rounded-2xl border border-white/5">
-                            <span className="text-neutral-500 uppercase block mb-1">Desplazamiento</span>
-                            <span className="text-white font-bold text-lg">
-                              {activeModalProvider.province || 'Madrid'}{' '}
-                              <span className="text-neutral-500 text-sm font-normal">(Nacional)</span>
-                            </span>
+                          <div className="bg-white/[0.02] hover:bg-white/[0.04] transition-colors p-5 rounded-2xl border border-white/5 sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              <span className="text-neutral-500 uppercase block mb-1">Desplazamiento</span>
+                              <span className="text-white font-bold text-lg">
+                                {activeModalProvider.province || 'España'}{' '}
+                                <span className="text-neutral-500 text-sm font-normal">(Cobertura nacional)</span>
+                              </span>
+                            </div>
+                            <Link
+                              href={`/presupuesto?proveedor=${encodeURIComponent(
+                                activeModalProvider.slug || activeModalProvider.id
+                              )}&categoria=${encodeURIComponent(
+                                activeModalProvider.category || ''
+                              )}&provincia=${encodeURIComponent(
+                                activeModalProvider.province || ''
+                              )}`}
+                              className="inline-flex items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2.5 text-xs font-bold text-[#030305] hover:bg-[#f5c83b] transition-colors"
+                            >
+                              Añadir al presupuesto
+                            </Link>
                           </div>
                           {activeModalProvider.capacidadMaxPax && (
                             <div className="bg-white/[0.02] hover:bg-white/[0.04] transition-colors p-5 rounded-2xl border border-white/5 sm:col-span-2">

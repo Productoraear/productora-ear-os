@@ -13,6 +13,10 @@ import { isSeatingPlanHash, readPaxFromQuery } from '@/lib/seating/seating-codec
 import { buildDefaultPlan } from '@/lib/seating/seating-plan';
 import SeatingValuePanel from '@/components/seating/SeatingValuePanel';
 import PresupuestoExperienceShell from '@/features/presupuesto/ui/PresupuestoExperienceShell';
+import {
+  DynamicRoleBreakdownPanel,
+  type DynamicRoleContext,
+} from '@/components/presupuesto/DynamicRoleBreakdownPanel';
 
 export const metadata: Metadata = {
   title: 'Diseña tu Presupuesto a Medida | Productora EAR',
@@ -156,6 +160,20 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
   const seatingVenueCapacity = readPaxFromQuery(firstValue(params.aforo)) ?? 0;
   const baseQuery = Number(firstValue(params.base));
   const initialBaseEur = Number.isFinite(baseQuery) && baseQuery > 0 ? baseQuery : undefined;
+  const artistParam = firstValue(params.artista) ?? undefined;
+  const providerParam = firstValue(params.proveedor) ?? undefined;
+  const provinceParam = firstValue(params.provincia) ?? 'Madrid';
+  const rawRole = firstValue(params.rol);
+  const initialRole: DynamicRoleContext =
+    rawRole === 'b2g' ||
+    rawRole === 'empresa' ||
+    rawRole === 'gran_produccion' ||
+    rawRole === 'particular' ||
+    rawRole === 'boda'
+      ? rawRole
+      : artistParam === 'edwin-agudelo'
+      ? 'particular'
+      : 'boda';
   const initialBlackBoxPack = matchBlackBoxPack({
     occasion: 'boda',
     date: '2027-06-19',
@@ -198,6 +216,14 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
             planHash={seatingPlanHash}
           />
         ) : null}
+
+        {/* Partidas dinámicas por rol y retención transparente en 2 tramos */}
+        <DynamicRoleBreakdownPanel
+          initialRole={initialRole}
+          initialProvince={provinceParam}
+          initialArtistSlug={artistParam}
+          initialProviderSlug={providerParam}
+        />
 
         {/* 0c · Cotizador Multi-Proveedor + Arsenal + Ultra-Filtros (absorbe /cotizador) */}
         <PresupuestoExperienceShell
