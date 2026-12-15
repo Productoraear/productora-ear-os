@@ -23,6 +23,10 @@
   --ear-accent-gold: #ecb613;
   --ear-accent-ruby: #FF2B44;
   --ear-accent-cyan: #00E5FF;
+  --grid-max-width: 1920px;
+  --grid-gutter: clamp(16px, 1.11vw, 19.11px);
+  --timing-fast: .25s;
+  --timing-default: .4s;
 }
 
 @tailwind base;
