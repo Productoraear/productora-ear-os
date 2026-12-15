@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { z } from 'zod';
 import {
     executeSettlement,
     ExecuteSettlementParams,
     SettlementExecutionResult,
 } from '@/lib/finance/splitSettlementEngine';
-import { TARIFA_BASE_SOLISTA_EUR, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+    TARIFA_BASE_SOLISTA_EUR,
+    DEPOSITO_STRIPE_EUR,
+    MAX_TOTAL_ESTIMADO_EUR,
+} from '@/lib/constants/ear-os-ssot';
 import { prisma } from '@/lib/prisma';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 
@@ -31,27 +36,54 @@ interface SettlementRequestBody {
     };
 }
 
+const SettlementBodySchema = z.object({
+    eventId: z.string().trim().min(1, 'eventId obligatorio.').max(120),
+    baseAmount: z.coerce.number().finite().positive().optional(),
+    depositPaid: z.coerce.number().finite().nonnegative().optional(),
+    applyIrpf: z.boolean().optional().default(false),
+    irpfRatePercent: z.coerce.number().finite().min(0).max(50).optional(),
+    client: z.object({
+        name: z.string().trim().min(1, 'client.name obligatorio.').max(160),
+        taxId: z.string().trim().min(1, 'client.taxId obligatorio.').max(64),
+        email: z.string().trim().email().max(160).optional(),
+    }),
+    provider: z.object({
+        id: z.string().trim().min(1, 'provider.id obligatorio.').max(120),
+        name: z.string().trim().min(1, 'provider.name obligatorio.').max(160),
+        taxId: z.string().trim().min(1, 'provider.taxId obligatorio.').max(64),
+        stripeAccountId: z.string().trim().max(120).optional(),
+    }),
+});
+
 export async function POST(req: NextRequest): Promise<NextResponse> {
     try {
-        const body = (await req.json()) as Partial<SettlementRequestBody>;
-
-        if (!body.eventId || typeof body.eventId !== 'string') {
+        const rawBody: unknown = await req.json().catch(() => null);
+        const parsed = SettlementBodySchema.safeParse(rawBody);
+        if (!parsed.success) {
             return NextResponse.json(
-                { success: false, error: 'Identificador eventId obligatorio requerido.' },
+                {
+                    ok: false,
+                    success: false,
+                    errorCode: 'INVALID_PAYLOAD',
+                    error: 'Datos de liquidación incompletos o inválidos.',
+                    details: parsed.error.flatten().fieldErrors,
+                },
                 { status: 400 }
             );
         }
 
-        if (!body.client?.name || !body.client?.taxId) {
+        const body = parsed.data;
+        if (
+            (typeof body.baseAmount === 'number' && body.baseAmount > MAX_TOTAL_ESTIMADO_EUR) ||
+            (typeof body.depositPaid === 'number' && body.depositPaid > MAX_TOTAL_ESTIMADO_EUR)
+        ) {
             return NextResponse.json(
-                { success: false, error: 'Datos del cliente para liquidación incompletos (name, taxId requeridos).' },
-                { status: 400 }
-            );
-        }
-
-        if (!body.provider?.id || !body.provider?.name || !body.provider?.taxId) {
-            return NextResponse.json(
-                { success: false, error: 'Datos del proveedor para liquidación incompletos (id, name, taxId requeridos).' },
+                {
+                    ok: false,
+                    success: false,
+                    errorCode: 'OUT_OF_BOUNDS_QUOTE',
+                    error: `El importe supera el máximo operativo (${MAX_TOTAL_ESTIMADO_EUR} €).`,
+                },
                 { status: 400 }
             );
         }
@@ -64,8 +96,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             depositPaid: typeof body.depositPaid === 'number' && body.depositPaid >= 0
                 ? body.depositPaid
                 : DEPOSITO_STRIPE_EUR,
-            applyIrpf: Boolean(body.applyIrpf),
-            irpfRatePercent: typeof body.irpfRatePercent === 'number' ? body.irpfRatePercent : undefined,
+            applyIrpf: body.applyIrpf,
+            irpfRatePercent: body.irpfRatePercent,
             client: {
                 name: body.client.name,
                 taxId: body.client.taxId,
@@ -166,10 +198,29 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             vimumeDonationEur: settlement.breakdown.vimumeDonationEur,
             modelo182Hash: settlement.modelo182Certificate.sha256Hash,
         });
-    } catch (error) {
-        const errorMsg = error instanceof Error ? error.message : 'Error desconocido al liquidar el evento';
+    } catch (error: unknown) {
+        const errObj = error as { code?: string; type?: string } | null;
+        if (errObj?.code === 'P2002') {
+            return NextResponse.json(
+                { ok: false, success: false, errorCode: 'SETTLEMENT_CONFLICT', error: 'Liquidación duplicada.' },
+                { status: 409 }
+            );
+        }
+        if (errObj?.code === 'P2025') {
+            return NextResponse.json(
+                { ok: false, success: false, errorCode: 'SETTLEMENT_NOT_FOUND', error: 'Registro no encontrado para liquidar.' },
+                { status: 404 }
+            );
+        }
+        if (errObj?.type === 'StripeInvalidRequestError') {
+            return NextResponse.json(
+                { ok: false, success: false, errorCode: 'STRIPE_INVALID_REQUEST', error: 'Parámetros rechazados por Stripe.' },
+                { status: 400 }
+            );
+        }
+        console.error('[SETTLEMENT ERROR]', error instanceof Error ? error.message : 'UNKNOWN');
         return NextResponse.json(
-            { success: false, error: errorMsg },
+            { ok: false, success: false, errorCode: 'SETTLEMENT_INTERNAL_ERROR', error: 'Error interno al liquidar el evento.' },
             { status: 500 }
         );
     }

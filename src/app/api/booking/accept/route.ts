@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { DEPOSITO_STRIPE_EUR, SPLIT_SOBERANO, CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import {
     verifyAcceptanceToken,
@@ -23,42 +24,6 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const BOOKING_STATUS_ACCEPTED = 'ACCEPTED_BY_PROVIDER' as const;
-
-interface PendingBookingProposal {
-    requestId: string;
-    providerId: string;
-    providerName: string;
-    category: string;
-    clientName: string;
-    clientPhone: string;
-    eventDate: string;
-    eventLocation: string;
-    startTime?: string;
-    durationHours?: number;
-    eventType?: string;
-    venueAddress?: string;
-    city?: string;
-    guests: number;
-    childrenCount: number;
-    menuName?: string;
-    dietaryTags: readonly string[];
-    notes?: string;
-    seatingPlanToken?: string;
-    budgetEur: number;
-    depositEur: number;
-    acceptUrl: string | null;
-    createdAt: string;
-    expiresAt: string;
-}
-
-function getPendingProposal(requestId: string): PendingBookingProposal | null {
-    const store = (
-        globalThis as unknown as {
-            __earPendingBookingProposals?: Map<string, PendingBookingProposal>;
-        }
-    ).__earPendingBookingProposals;
-    return store?.get(requestId) ?? null;
-}
 
 function isEzkertzaProvider(providerId: string, providerName?: string): boolean {
     const idLower = providerId.toLowerCase();
@@ -85,11 +50,18 @@ interface StoredProviderSignature {
     mode: 'manual' | 'pre-authorized';
 }
 
-interface AcceptRequestBody {
-    token?: string;
-    notes?: string;
-    providerSignature?: ProviderSignatureInput;
-}
+const AcceptBodySchema = z.object({
+    token: z.string().trim().min(1).optional(),
+    notes: z.string().max(1000).optional(),
+    providerSignature: z
+        .object({
+            sha256: z.string().trim().min(1).max(128),
+            timestamp: z.string().trim().min(1).max(64),
+            mode: z.enum(['manual', 'pre-authorized']),
+            dataUrl: z.string().optional(),
+        })
+        .optional(),
+});
 
 function sanitizeProviderSignature(raw: unknown): StoredProviderSignature | null {
     if (typeof raw !== 'object' || raw === null) return null;
@@ -271,56 +243,31 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
             customDepositEur: persisted?.depositEur ?? DEPOSITO_STRIPE_EUR,
         });
 
-        const storedProposal = getPendingProposal(payload.requestId);
-        const proposal = storedProposal
+        const proposal = persisted
             ? {
-                  requestId: storedProposal.requestId,
-                  providerId: storedProposal.providerId,
-                  providerName: storedProposal.providerName,
-                  category: storedProposal.category,
-                  clientName: storedProposal.clientName,
-                  clientPhone: storedProposal.clientPhone,
-                  eventDate: storedProposal.eventDate,
-                  eventLocation: storedProposal.eventLocation,
-                  startTime: storedProposal.startTime ?? null,
-                  durationHours: storedProposal.durationHours ?? null,
-                  eventType: storedProposal.eventType ?? null,
-                  venueAddress: storedProposal.venueAddress ?? null,
-                  city: storedProposal.city ?? null,
-                  guests: storedProposal.guests,
-                  childrenCount: storedProposal.childrenCount,
-                  menuName: storedProposal.menuName ?? null,
-                  dietaryTags: storedProposal.dietaryTags,
-                  notes: storedProposal.notes ?? null,
-                  seatingPlanToken: storedProposal.seatingPlanToken ?? null,
-                  budgetEur: storedProposal.budgetEur,
-                  depositEur: storedProposal.depositEur,
+                  requestId: persisted.requestId,
+                  providerId: persisted.providerId,
+                  providerName: persisted.providerName,
+                  category: persisted.category,
+                  clientName: persisted.clientName,
+                  clientPhone: persisted.clientPhone,
+                  eventDate: persisted.eventDate,
+                  eventLocation: persisted.eventLocation,
+                  startTime: persisted.startTime ?? null,
+                  durationHours: persisted.durationHours ?? null,
+                  eventType: persisted.eventType ?? null,
+                  venueAddress: persisted.venueAddress ?? null,
+                  city: persisted.city ?? null,
+                  guests: persisted.guests,
+                  childrenCount: 0,
+                  menuName: null,
+                  dietaryTags: [] as readonly string[],
+                  notes: persisted.notes ?? null,
+                  seatingPlanToken: null,
+                  budgetEur: persisted.budgetEur,
+                  depositEur: persisted.depositEur,
               }
-            : persisted
-              ? {
-                    requestId: persisted.requestId,
-                    providerId: persisted.providerId,
-                    providerName: persisted.providerName,
-                    category: persisted.category,
-                    clientName: persisted.clientName,
-                    clientPhone: persisted.clientPhone,
-                    eventDate: persisted.eventDate,
-                    eventLocation: persisted.eventLocation,
-                    startTime: persisted.startTime ?? null,
-                    durationHours: persisted.durationHours ?? null,
-                    eventType: persisted.eventType ?? null,
-                    venueAddress: persisted.venueAddress ?? null,
-                    city: persisted.city ?? null,
-                    guests: persisted.guests,
-                    childrenCount: 0,
-                    menuName: null,
-                    dietaryTags: [] as readonly string[],
-                    notes: persisted.notes ?? null,
-                    seatingPlanToken: null,
-                    budgetEur: persisted.budgetEur,
-                    depositEur: persisted.depositEur,
-                }
-              : null;
+            : null;
 
         return NextResponse.json({
             success: true,
@@ -335,7 +282,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
             linePriceEur:
                 typeof persisted?.budgetEur === 'number' && persisted.budgetEur > 0
                     ? persisted.budgetEur
-                    : storedProposal?.budgetEur ?? null,
+                    : null,
             splitNetoArtistaPct: SPLIT_SOBERANO.artista * 100,
             alreadyAccepted,
             checkoutUrl: alreadyAccepted ? (persisted?.checkoutUrl ?? null) : null,
@@ -343,7 +290,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     } catch (err) {
         console.error('[booking/accept][GET] Error interno:', err instanceof Error ? err.message : String(err));
         return NextResponse.json(
-            { success: false, error: 'Error interno al verificar la invitación.' },
+            { ok: false, success: false, errorCode: 'BOOKING_ACCEPT_GET_ERROR', error: 'Error interno al verificar la invitación.' },
             { status: 500 }
         );
     }
@@ -375,13 +322,27 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             );
         }
 
-        const body = bodyRaw as AcceptRequestBody;
+        const parsedBody = AcceptBodySchema.safeParse(bodyRaw);
+        if (!parsedBody.success) {
+            return NextResponse.json(
+                {
+                    ok: false,
+                    success: false,
+                    errorCode: 'INVALID_PAYLOAD',
+                    error: 'Datos de aceptación inválidos.',
+                    details: parsedBody.error.flatten().fieldErrors,
+                },
+                { status: 400 }
+            );
+        }
+
+        const body = parsedBody.data;
         const token = body.token ?? req.nextUrl.searchParams.get('token');
         const providerSignature = sanitizeProviderSignature(body.providerSignature);
 
         if (!token || typeof token !== 'string') {
             return NextResponse.json(
-                { success: false, error: 'Token criptográfico de aceptación ausente.' },
+                { ok: false, success: false, errorCode: 'INVALID_PAYLOAD', error: 'Token criptográfico de aceptación ausente.' },
                 { status: 400 }
             );
         }
@@ -653,13 +614,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         saveProviderSignature(payload.requestId, providerSignature);
         const effectiveSignature = providerSignature ?? getProviderSignature(payload.requestId);
 
-        const storedProposal = getPendingProposal(payload.requestId);
-        const eventDateRaw = storedProposal?.eventDate ?? existing?.eventDate ?? '';
+        const eventDateRaw = existing?.eventDate ?? '';
         const eventIsoDate = eventDateRaw.slice(0, 10);
         let calendarBlocked = false;
 
         if (
-            isEzkertzaProvider(payload.providerId, storedProposal?.providerName ?? existing?.providerName) &&
+            isEzkertzaProvider(payload.providerId, existing?.providerName) &&
             /^\d{4}-\d{2}-\d{2}$/.test(eventIsoDate)
         ) {
             const blockedRecord = await setEntityDateBlock(
@@ -684,12 +644,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                     providerId: payload.providerId,
                     status: BOOKING_STATUS_ACCEPTED,
                     depositEur: String(depositAmountEur),
-                    clientName: storedProposal?.clientName ?? existing?.clientName ?? '',
+                    clientName: existing?.clientName ?? '',
                     eventDate: eventIsoDate,
-                    guests: String(storedProposal?.guests ?? existing?.guests ?? 0),
-                    childrenCount: String(storedProposal?.childrenCount ?? 0),
-                    menuName: storedProposal?.menuName ?? '',
-                    dietaryTags: (storedProposal?.dietaryTags ?? []).join(','),
+                    guests: String(existing?.guests ?? 0),
+                    childrenCount: '0',
+                    menuName: '',
+                    dietaryTags: '',
                     providerSigned: effectiveSignature ? 'true' : 'false',
                     providerSignatureSha256: effectiveSignature ? effectiveSignature.sha256 : '',
                     providerSignatureMode: effectiveSignature ? effectiveSignature.mode : '',
@@ -739,14 +699,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             status: BOOKING_STATUS_ACCEPTED,
             requestId: payload.requestId,
             providerId: payload.providerId,
-            providerName: storedProposal?.providerName ?? existing?.providerName ?? null,
-            clientName: storedProposal?.clientName ?? existing?.clientName ?? null,
-            clientPhone: storedProposal?.clientPhone ?? existing?.clientPhone ?? null,
+            providerName: existing?.providerName ?? null,
+            clientName: existing?.clientName ?? null,
+            clientPhone: existing?.clientPhone ?? null,
             eventDate: eventIsoDate || null,
-            guests: storedProposal?.guests ?? existing?.guests ?? null,
-            childrenCount: storedProposal?.childrenCount ?? 0,
-            menuName: storedProposal?.menuName ?? null,
-            dietaryTags: storedProposal?.dietaryTags ?? [],
+            guests: existing?.guests ?? null,
+            childrenCount: 0,
+            menuName: null,
+            dietaryTags: [],
             depositAmountEur,
             checkoutUrl,
             calendarBlocked,
@@ -770,10 +730,23 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             },
             { status: 200 }
         );
-    } catch (err) {
+    } catch (err: unknown) {
+        const errObj = err as { code?: string } | null;
+        if (errObj?.code === 'P2002') {
+            return NextResponse.json(
+                { ok: false, success: false, errorCode: 'RESERVATION_CONFLICT', error: 'Conflicto de reserva duplicada.' },
+                { status: 409 }
+            );
+        }
+        if (errObj?.code === 'P2025') {
+            return NextResponse.json(
+                { ok: false, success: false, errorCode: 'BOOKING_NOT_FOUND', error: 'Solicitud de reserva no encontrada.' },
+                { status: 404 }
+            );
+        }
         console.error('[booking/accept][POST] Error crítico:', err instanceof Error ? err.message : String(err));
         return NextResponse.json(
-            { success: false, error: 'Error interno al procesar la aceptación de la reserva.' },
+            { ok: false, success: false, errorCode: 'BOOKING_ACCEPT_INTERNAL_ERROR', error: 'Error interno al procesar la aceptación de la reserva.' },
             { status: 500 }
         );
     }

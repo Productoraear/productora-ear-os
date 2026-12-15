@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import {
     B2B_ACCEPTANCE_SLA_MS,
     signAcceptanceToken,
@@ -16,16 +17,20 @@ import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-interface RejectRequestBody {
-    token?: string;
-    orderId?: string;
-    lineId?: string;
-    requestId?: string;
-    providerId?: string;
-    category?: string;
-    destinationText?: string;
-    reason?: 'RECHAZO' | 'SLA_EXPIRED';
-}
+const RejectBodySchema = z
+    .object({
+        token: z.string().trim().min(1).optional(),
+        orderId: z.string().trim().min(1).optional(),
+        lineId: z.string().trim().min(1).optional(),
+        requestId: z.string().trim().min(1).optional(),
+        providerId: z.string().trim().min(1).optional(),
+        category: z.string().trim().max(120).optional(),
+        destinationText: z.string().trim().max(240).optional(),
+        reason: z.enum(['RECHAZO', 'SLA_EXPIRED']).optional().default('RECHAZO'),
+    })
+    .refine((d) => Boolean(d.token || d.providerId), {
+        message: 'Se requiere token o providerId para procesar el rechazo.',
+    });
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
     try {
@@ -34,39 +39,33 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             bodyRaw = await req.json();
         } catch {
             return NextResponse.json(
-                { success: false, error: 'Cuerpo JSON inválido.' },
+                { ok: false, success: false, errorCode: 'INVALID_PAYLOAD', error: 'Cuerpo JSON inválido.' },
                 { status: 400 }
             );
         }
 
-        if (typeof bodyRaw !== 'object' || bodyRaw === null) {
-            return NextResponse.json(
-                { success: false, error: 'El cuerpo debe ser un objeto JSON.' },
-                { status: 400 }
-            );
-        }
-
-        const body = bodyRaw as RejectRequestBody;
-        const reason: 'RECHAZO' | 'SLA_EXPIRED' =
-            body.reason === 'SLA_EXPIRED' ? 'SLA_EXPIRED' : 'RECHAZO';
-
-        const rawToken = typeof body.token === 'string' ? body.token.trim() : '';
-        let orderId = typeof body.orderId === 'string' ? body.orderId.trim() || undefined : undefined;
-        let lineId = typeof body.lineId === 'string' ? body.lineId.trim() || undefined : undefined;
-        let requestId = typeof body.requestId === 'string' ? body.requestId.trim() || undefined : undefined;
-        let providerId = typeof body.providerId === 'string' ? body.providerId.trim() || undefined : undefined;
-
-        if (!rawToken && !providerId) {
+        const parsedBody = RejectBodySchema.safeParse(bodyRaw);
+        if (!parsedBody.success) {
             return NextResponse.json(
                 {
+                    ok: false,
                     success: false,
-                    code: 'TOKEN_OR_PROVIDER_REQUIRED',
-                    reason: 'TOKEN_OR_PROVIDER_REQUIRED',
-                    error: 'Se requiere token criptográfico o providerId explícito para procesar el rechazo.',
+                    errorCode: 'INVALID_PAYLOAD',
+                    error: 'Se requiere token o providerId válido para procesar el rechazo.',
+                    details: parsedBody.error.flatten().fieldErrors,
                 },
-                { status: 401 }
+                { status: 400 }
             );
         }
+
+        const body = parsedBody.data;
+        const reason: 'RECHAZO' | 'SLA_EXPIRED' = body.reason;
+
+        const rawToken = body.token ?? '';
+        let orderId = body.orderId;
+        let lineId = body.lineId;
+        let requestId = body.requestId;
+        let providerId = body.providerId;
 
         if (rawToken) {
             const verification = verifyAcceptanceToken(rawToken);
@@ -339,10 +338,23 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             nextToken,
             booking: updatedReq,
         });
-    } catch (err) {
+    } catch (err: unknown) {
+        const errObj = err as { code?: string } | null;
+        if (errObj?.code === 'P2002') {
+            return NextResponse.json(
+                { ok: false, success: false, errorCode: 'RESERVATION_CONFLICT', error: 'Conflicto de estado en rechazo.' },
+                { status: 409 }
+            );
+        }
+        if (errObj?.code === 'P2025') {
+            return NextResponse.json(
+                { ok: false, success: false, errorCode: 'BOOKING_NOT_FOUND', error: 'Reserva o línea no encontrada.' },
+                { status: 404 }
+            );
+        }
         console.error('[booking/reject][POST] Error:', err instanceof Error ? err.message : String(err));
         return NextResponse.json(
-            { success: false, error: 'Error interno al procesar rechazo / failover Buy Box.' },
+            { ok: false, success: false, errorCode: 'BOOKING_REJECT_INTERNAL_ERROR', error: 'Error interno al procesar rechazo / failover Buy Box.' },
             { status: 500 }
         );
     }

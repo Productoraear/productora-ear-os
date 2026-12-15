@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
 import { z } from 'zod';
-import { CENTRALITA_EAR_OS, DEPOSITO_RESERVA_EUR } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, DEPOSITO_RESERVA_EUR, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 import {
     B2B_ACCEPTANCE_SLA_MS,
     signAcceptanceToken,
@@ -30,43 +30,6 @@ const ALLOWED_DIETARY_TAGS = [
 type DietaryTag = (typeof ALLOWED_DIETARY_TAGS)[number];
 
 const ALLOWED_DIETARY_SET: ReadonlySet<string> = new Set(ALLOWED_DIETARY_TAGS);
-
-interface PendingBookingProposal {
-    requestId: string;
-    providerId: string;
-    providerName: string;
-    category: string;
-    clientName: string;
-    clientPhone: string;
-    eventDate: string;
-    eventLocation: string;
-    startTime?: string;
-    durationHours?: number;
-    eventType?: string;
-    venueAddress?: string;
-    city?: string;
-    guests: number;
-    childrenCount: number;
-    menuName?: string;
-    dietaryTags: readonly DietaryTag[];
-    notes?: string;
-    budgetEur: number;
-    depositEur: number;
-    acceptUrl: string | null;
-    createdAt: string;
-    expiresAt: string;
-}
-
-declare global {
-    var __earPendingBookingProposals: Map<string, PendingBookingProposal> | undefined;
-}
-
-function getPendingProposalsStore(): Map<string, PendingBookingProposal> {
-    if (!globalThis.__earPendingBookingProposals) {
-        globalThis.__earPendingBookingProposals = new Map<string, PendingBookingProposal>();
-    }
-    return globalThis.__earPendingBookingProposals;
-}
 
 interface BookingRequest {
     providerId: string;
@@ -365,23 +328,37 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 // ─── Endpoint: Request-to-Book (sin cobro — el cobro ocurre tras aceptación) ────
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
-    let raw: unknown;
     try {
-        raw = await req.json();
-    } catch {
-        return NextResponse.json({ error: 'JSON inválido en el cuerpo de la solicitud.' }, { status: 422 });
-    }
+        let raw: unknown;
+        try {
+            raw = await req.json();
+        } catch {
+            return NextResponse.json(
+                { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'JSON inválido en el cuerpo de la solicitud.' },
+                { status: 400 }
+            );
+        }
 
-    const result = validateBookingRequest(raw);
+        const result = validateBookingRequest(raw);
 
-    if (!result.valid || result.data === null) {
-        return NextResponse.json(
-            { error: 'Campos inválidos.', invalidFields: result.errors },
-            { status: 422 }
-        );
-    }
+        if (!result.valid || result.data === null) {
+            return NextResponse.json(
+                { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'Campos inválidos.', invalidFields: result.errors },
+                { status: 400 }
+            );
+        }
 
-    const data = result.data;
+        const data = result.data;
+        if (data.budgetEur > MAX_TOTAL_ESTIMADO_EUR) {
+            return NextResponse.json(
+                {
+                    ok: false,
+                    errorCode: 'OUT_OF_BOUNDS_QUOTE',
+                    error: `El presupuesto supera el máximo operativo (${MAX_TOTAL_ESTIMADO_EUR} €).`,
+                },
+                { status: 400 }
+            );
+        }
     const requestId = buildRequestId(data.providerId, data.eventDate, data.clientPhone);
     const depositEur = Math.max(
         DEPOSITO_RESERVA_EUR,
@@ -433,32 +410,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         excludeProviderIds: [data.providerId],
     });
 
-    getPendingProposalsStore().set(requestId, {
-        requestId,
-        providerId: data.providerId,
-        providerName: data.providerName,
-        category: data.category,
-        clientName: data.clientName,
-        clientPhone: data.clientPhone,
-        eventDate: data.eventDate,
-        eventLocation: data.eventLocation,
-        startTime: data.startTime,
-        durationHours: data.durationHours,
-        eventType: data.eventType,
-        venueAddress: data.venueAddress,
-        city: data.city,
-        guests: data.guests,
-        childrenCount: data.childrenCount,
-        menuName: data.menuName,
-        dietaryTags: data.dietaryTags,
-        notes: data.notes,
-        budgetEur: data.budgetEur,
-        depositEur,
-        acceptUrl,
-        createdAt,
-        expiresAt,
-    });
-
     // Despacho no bloqueante a n8n (call-center-intake). Aquí NO se cobra: el
     // depósito solo se habilita tras la aceptación del proveedor.
     fireAndForgetN8n('call-center-intake', {
@@ -497,4 +448,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     };
 
     return NextResponse.json(response, { status: 202 });
+    } catch (error: unknown) {
+        const errObj = error as { code?: string } | null;
+        if (errObj?.code === 'P2002') {
+            return NextResponse.json(
+                { ok: false, errorCode: 'RESERVATION_CONFLICT', error: 'Ya existe una solicitud activa para esa fecha y proveedor.' },
+                { status: 409 }
+            );
+        }
+        console.error('[booking/request][POST] Error:', error instanceof Error ? error.message : 'UNKNOWN');
+        return NextResponse.json(
+            { ok: false, errorCode: 'BOOKING_REQUEST_INTERNAL_ERROR', error: 'Error interno registrando solicitud de reserva.' },
+            { status: 500 }
+        );
+    }
 }
