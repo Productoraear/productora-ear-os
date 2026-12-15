@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import { runGeminiForgeChat, isGeminiConfigured } from '@/lib/compiler/gemini-inference';
 import { runDeepSeekChat, isDeepSeekConfigured } from '@/lib/compiler/deepseek-inference';
@@ -164,6 +166,18 @@ export async function GET(request: NextRequest) {
   );
 }
 
+const OracleChatSchema = z.object({
+  messages: z
+    .array(
+      z.object({
+        role: z.enum(['system', 'user', 'assistant']),
+        content: z.string().trim().min(1, 'message content required'),
+      }),
+    )
+    .min(1, 'messages must be a non-empty array.'),
+  model: z.string().trim().optional(),
+});
+
 /**
  * 🔐 SEC-1 · El Oráculo razona con doctrina interna del SSOT y consume motores
  * de pago (Gemini / DeepSeek / GPU local). Sin sesión admin válida la ruta
@@ -172,6 +186,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin(request);
   if (!auth.ok) return auth.response;
+  const traceId = randomUUID();
 
   let payload: unknown;
 
@@ -179,37 +194,26 @@ export async function POST(request: NextRequest) {
     payload = await request.json();
   } catch {
     return NextResponse.json(
-      { error: 'Invalid JSON body.' },
+      { ok: false, errorCode: 'INVALID_JSON', error: 'Invalid JSON body.', traceId },
       { status: 400 },
     );
   }
 
-  if (typeof payload !== 'object' || payload === null) {
+  const parsed = OracleChatSchema.safeParse(payload);
+  if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Body must be an object.' },
+      {
+        ok: false,
+        errorCode: 'INVALID_PAYLOAD',
+        error: parsed.error.issues[0]?.message ?? 'Invalid chat payload.',
+        traceId,
+      },
       { status: 400 },
     );
   }
 
-  const body = payload as ChatRequestBody;
-
-  if (!Array.isArray(body.messages) || body.messages.length === 0) {
-    return NextResponse.json(
-      { error: 'messages must be a non-empty array.' },
-      { status: 400 },
-    );
-  }
-
-  const validatedMessages: ChatMessage[] = [];
-  for (const message of body.messages) {
-    if (!isChatMessage(message)) {
-      return NextResponse.json(
-        { error: 'Each message must include a valid role and string content.' },
-        { status: 400 },
-      );
-    }
-    validatedMessages.push(message);
-  }
+  const body = parsed.data;
+  const validatedMessages = body.messages;
 
   const lastMessage = validatedMessages[validatedMessages.length - 1];
   if (!lastMessage) {

@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import {
   lockDateAtomically,
   unlockDateAtomically,
@@ -23,48 +25,52 @@ export const dynamic = 'force-dynamic';
  * admin válida la ruta responde 401/403 antes de tocar el motor ACID.
  */
 
-interface DispatchLockBody {
-  eventDate?: unknown;
-  clientName?: unknown;
-  location?: unknown;
-  artistProfileId?: unknown;
-  timeSlot?: unknown;
-  totalEur?: unknown;
-  vendorName?: unknown;
-}
+const DispatchLockSchema = z.object({
+  eventDate: z.string().trim().min(1, 'Fecha de evento requerida'),
+  clientName: z.string().trim().min(1, 'Nombre de cliente requerido'),
+  location: z.string().trim().optional(),
+  artistProfileId: z.string().trim().min(1).optional(),
+  timeSlot: z.string().trim().min(1).optional(),
+  totalEur: z.number().finite().nonnegative().optional().default(0),
+  vendorName: z.string().trim().optional().default(''),
+});
 
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return auth.response;
+  const traceId = randomUUID();
 
   try {
-    let body: DispatchLockBody = {};
+    let rawBody: unknown;
     try {
-      body = await req.json();
+      rawBody = await req.json();
     } catch {
-      // body vacío o no JSON
+      return NextResponse.json(
+        { success: false, errorCode: 'INVALID_JSON', error: 'JSON inválido', traceId },
+        { status: 400 },
+      );
     }
 
-    const eventDate = typeof body.eventDate === 'string' ? body.eventDate.trim() : '';
-    const clientName = typeof body.clientName === 'string' ? body.clientName.trim() : '';
-    const location = typeof body.location === 'string' ? body.location.trim() : '';
-    const artistProfileId =
-      typeof body.artistProfileId === 'string' && body.artistProfileId.trim().length > 0
-        ? body.artistProfileId.trim()
-        : undefined;
-    const timeSlot =
-      typeof body.timeSlot === 'string' && body.timeSlot.trim().length > 0
-        ? body.timeSlot.trim()
-        : undefined;
-    const totalEur =
-      typeof body.totalEur === 'number' && Number.isFinite(body.totalEur) ? body.totalEur : 0;
-    const vendorName = typeof body.vendorName === 'string' ? body.vendorName.trim() : '';
-
-    if (!eventDate || Number.isNaN(new Date(eventDate).getTime())) {
-      return NextResponse.json({ success: false, error: 'Fecha de evento inválida' }, { status: 400 });
+    const parsed = DispatchLockSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: parsed.error.issues[0]?.message ?? 'Payload inválido',
+          traceId,
+        },
+        { status: 400 },
+      );
     }
-    if (!clientName) {
-      return NextResponse.json({ success: false, error: 'Nombre de cliente requerido' }, { status: 400 });
+
+    const { eventDate, clientName, location, artistProfileId, timeSlot, totalEur, vendorName } = parsed.data;
+
+    if (Number.isNaN(new Date(eventDate).getTime())) {
+      return NextResponse.json(
+        { success: false, errorCode: 'INVALID_DATE', error: 'Fecha de evento inválida', traceId },
+        { status: 400 },
+      );
     }
 
     const lock = await lockDateAtomically({
@@ -119,8 +125,11 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);
-    console.error('[DispatchLockAPI] Error al sellar fecha atómicamente:', message);
-    return NextResponse.json({ success: false, error: message }, { status: 500 });
+    console.error('[DispatchLockAPI] Error al sellar fecha atómicamente:', traceId, message);
+    return NextResponse.json(
+      { success: false, errorCode: 'DISPATCH_LOCK_ERROR', error: 'Error al sellar fecha', traceId },
+      { status: 500 },
+    );
   }
 }
 

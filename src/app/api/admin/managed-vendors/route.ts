@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { lockDateAtomically } from '@/lib/availability/atomicDateLockEngine';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
@@ -220,27 +222,44 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ success: true, count: baseline.length, vendors: baseline });
 }
 
+const ManagedVendorActionSchema = z.object({
+  action: z.enum(['update_status', 'send_concierge_message']),
+  leadId: z.string().trim().min(1, 'leadId requerido'),
+  vendorId: z.string().trim().optional().default(''),
+  replyMessage: z.string().trim().optional().default(''),
+  newStatus: z.enum(['ACCEPTED', 'DECLINED']).optional(),
+});
+
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return auth.response;
+  const traceId = randomUUID();
 
   try {
-    let body: { action?: unknown; leadId?: unknown; vendorId?: unknown; replyMessage?: unknown; newStatus?: unknown } = {};
+    let rawBody: unknown;
     try {
-      body = await req.json();
+      rawBody = await req.json();
     } catch {
-      // body vacío o no JSON
+      return NextResponse.json(
+        { success: false, errorCode: 'INVALID_JSON', error: 'JSON inválido', traceId },
+        { status: 400 },
+      );
     }
 
-    const action = typeof body.action === 'string' ? body.action : '';
-    const leadId = typeof body.leadId === 'string' ? body.leadId.trim() : '';
-    const vendorId = typeof body.vendorId === 'string' ? body.vendorId.trim() : '';
-    const replyMessage = typeof body.replyMessage === 'string' ? body.replyMessage.trim() : '';
-    const newStatus = body.newStatus === 'ACCEPTED' || body.newStatus === 'DECLINED' ? body.newStatus : null;
-
-    if (!leadId || !action) {
-      return NextResponse.json({ success: false, error: 'Faltan parámetros obligatorios (action, leadId)' }, { status: 400 });
+    const parsed = ManagedVendorActionSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: parsed.error.issues[0]?.message ?? 'Payload inválido',
+          traceId,
+        },
+        { status: 400 },
+      );
     }
+
+    const { action, leadId, vendorId, replyMessage, newStatus } = parsed.data;
 
     // Acción 1: Cambiar estado (Aceptar / Rechazar reserva en nombre del proveedor)
     if (action === 'update_status') {

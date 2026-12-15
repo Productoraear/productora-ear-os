@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import {
   getConsolidatedAutomationConfig,
   patchConsolidatedAutomationConfig,
@@ -53,8 +54,10 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
+          errorCode: 'INVALID_PAYLOAD',
           error: 'INVALID_PAYLOAD',
-          issues: parsed.error.issues
+          issues: parsed.error.issues,
+          traceId: randomUUID(),
         },
         { status: 400 }
       );
@@ -69,11 +72,14 @@ export async function PATCH(req: NextRequest) {
       { status: 200 }
     );
   } catch (error) {
-    console.error('[/api/admin/automation-config] Error PATCH:', error);
+    const traceId = randomUUID();
+    console.error('[/api/admin/automation-config] Error PATCH:', traceId, error);
     return NextResponse.json(
       {
         success: false,
-        error: error instanceof Error ? error.message : 'INTERNAL_SERVER_ERROR'
+        errorCode: 'INTERNAL_SERVER_ERROR',
+        error: 'INTERNAL_SERVER_ERROR',
+        traceId,
       },
       { status: 500 }
     );

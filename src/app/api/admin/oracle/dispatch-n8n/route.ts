@@ -1,7 +1,17 @@
 import { NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
+
+const DispatchN8nSchema = z.object({
+  objective: z.string().trim().min(1, 'objective es obligatorio'),
+  input: z.unknown().optional(),
+  pepitaDeOro: z.unknown().optional(),
+  megaprompt: z.unknown().optional(),
+  matchedVaultDocs: z.array(z.unknown()).optional(),
+});
 
 /**
  * 🔐 SEC-1 · Despachar una decisión del Oráculo hacia n8n dispara automatizaciones
@@ -12,9 +22,33 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return auth.response;
+  const traceId = randomUUID();
 
   try {
-    const body = await req.json();
+    let rawBody: unknown;
+    try {
+      rawBody = await req.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, errorCode: 'INVALID_JSON', error: 'JSON inválido', traceId },
+        { status: 400 }
+      );
+    }
+
+    const parsed = DispatchN8nSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: parsed.error.issues[0]?.message ?? 'Payload inválido',
+          traceId,
+        },
+        { status: 400 }
+      );
+    }
+
+    const body = parsed.data;
     const webhookUrl =
       process.env.N8N_ORACLE_WEBHOOK_URL ||
       process.env.N8N_WEBHOOK_URL ||
@@ -49,23 +83,27 @@ export async function POST(req: Request) {
         remoteDispatched = res.ok;
         remoteStatus = res.status;
       } catch (err) {
-        console.warn('[ORACLE_N8N] Webhook dispatch timeout/skipped:', err);
+        console.warn('[ORACLE_N8N] Webhook dispatch timeout/skipped:', traceId, err);
       }
     }
 
     return NextResponse.json({
       success: true,
+      traceId,
       message: 'Flujo n8n procesado con éxito',
       webhookUrl,
       remoteDispatched,
       remoteStatus,
       payload,
     });
-  } catch (err) {
+  } catch (err: unknown) {
+    console.error('[ORACLE_N8N] Error:', traceId, err);
     return NextResponse.json(
       {
         success: false,
-        error: err instanceof Error ? err.message : 'Error desconocido al disparar n8n',
+        errorCode: 'DISPATCH_N8N_ERROR',
+        error: 'Error al disparar n8n',
+        traceId,
       },
       { status: 500 }
     );
