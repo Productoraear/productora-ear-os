@@ -70,12 +70,9 @@ const STATIC_ROUTES: StaticRoute[] = [
     { path: '/artistas/edwin-agudelo', priority: 0.95, changeFrequency: 'weekly' },
     { path: '/artistas/mariachi-mexicanto', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/academia', priority: 0.9, changeFrequency: 'daily' },
-    { path: '/calculadora', priority: 0.9, changeFrequency: 'weekly' },
-    { path: '/cotizador', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/seating-planner', priority: 0.95, changeFrequency: 'daily' },
     { path: '/catalogo-luces', priority: 0.95, changeFrequency: 'daily' },
     { path: '/presupuesto', priority: 0.85, changeFrequency: 'weekly' },
-    { path: '/checkout/presupuesto', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/vimume', priority: 0.95, changeFrequency: 'daily' },
     { path: '/mariachis', priority: 0.95, changeFrequency: 'daily' },
     { path: '/mariachis/unirse', priority: 0.8, changeFrequency: 'weekly' },
@@ -159,19 +156,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // URLs reales resueltas por la plantilla multi-ocasión `/[ocasion]/musica/...`
     // (orden taxonómico género/provincia, canonical de la página; el router semántico
     // acepta también el orden Directiva provincia/género).
-    const artistProvinceSlugs: string[] = [...new Set(
-        Object.values(PROVINCIAS_52_GRAPH).map((prov) => prov.slug).filter(Boolean),
-    )];
-    for (const provSlug of artistProvinceSlugs) {
-        for (const ocasion of ARTIST_OCCASIONS) {
-            entries.push({
-                url: `${BASE_URL}/${ocasion}/musica/mariachis/${provSlug}/edwin-agudelo`,
-                lastModified,
-                changeFrequency: 'weekly',
-                priority: 0.9,
-            });
-        }
-    }
+    // Excluidas rutas 308 /{ocasion}/musica/mariachis/{provSlug}/edwin-agudelo del sitemap canónico.
 
     // Sub-landings mariachi de intención (transaccionales), derivadas del
     // catálogo SSOT `MARIACHI_LANDINGS`. Cada una es una página real de venta.

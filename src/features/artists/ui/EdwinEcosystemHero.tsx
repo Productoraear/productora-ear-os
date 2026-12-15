@@ -137,14 +137,14 @@ export const EdwinEcosystemHero: React.FC = () => {
                     <span className="text-xl font-black text-[#ecb613] font-mono">350 €</span>
                   </div>
                   <h4 className="text-base font-black uppercase text-white font-syne">
-                    Solista Premium S-Class
+                    Solista Premium
                   </h4>
                   <p className="text-xs text-white/70 leading-relaxed">
                     Especial para <strong>Cumpleaños, Fiestas Privadas, Día de la Madre, Día del Padre y San Valentín</strong>. Voz y guitarra con sonido Bose y dedicatoria personalizada.
                   </p>
                 </div>
                 <Link
-                  href="/cotizador?formato=solista-premium"
+                  href="/presupuesto?artista=edwin-agudelo&formato=solista-premium"
                   className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-[#ecb613] text-white hover:text-black font-black text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2"
                 >
                   <span>Reservar Solista (350 €)</span>
@@ -162,14 +162,14 @@ export const EdwinEcosystemHero: React.FC = () => {
                     <span className="text-xl font-black text-white font-mono">750 €</span>
                   </div>
                   <h4 className="text-base font-black uppercase text-white font-syne">
-                    Quinteto de Gala S-Class
+                    Quinteto de Gala
                   </h4>
                   <p className="text-xs text-white/70 leading-relaxed">
                     Formato oficial de agrupación para <strong>Bodas, Ferias y Galas</strong>. 5 Maestros (Voz + 2 Trompetas + Vihuela + Guitarrón) con trajes charros y sonido multicanal.
                   </p>
                 </div>
                 <Link
-                  href="/cotizador?formato=quinteto-5-musicos"
+                  href="/presupuesto?artista=edwin-agudelo&formato=quinteto-5-musicos"
                   className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-[#ecb613] text-white hover:text-black font-black text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2"
                 >
                   <span>Reservar Quinteto (750 €)</span>

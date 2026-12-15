@@ -40,14 +40,14 @@ export default function SovereignFooter() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm leading-relaxed text-zinc-400 font-sans">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2 h-2 rounded-full bg-[#ecb613] shrink-0" />
-            <span>© {new Date().getFullYear()} Productora EAR. Música en directo & Producción técnica S-Class.</span>
+            <span>© {new Date().getFullYear()} Productora EAR. Música en directo &amp; Producción técnica.</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm leading-relaxed">
             <Link href="/aviso-legal" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 hover:text-white transition-colors">Aviso Legal</Link>
             <Link href="/privacidad" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 hover:text-white transition-colors">Privacidad</Link>
             <Link href="/cookies" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 hover:text-white transition-colors">Cookies</Link>
             <Link href="/confianza" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 hover:text-white transition-colors">Registro de Pruebas</Link>
-            <Link href="/cotizador" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-[#ecb613] hover:underline font-bold">Cotizador</Link>
+            <Link href="/presupuesto" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-[#ecb613] hover:underline font-bold">Presupuesto</Link>
             <a href="tel:+34693693048" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-zinc-300 hover:text-white">+34 693 693 048</a>
           </div>
         </div>
@@ -82,7 +82,7 @@ function SovereignFooterContent() {
                   PRODUCTORA <span className="text-[#FF2B44]">EAR</span>
                 </h3>
                 <span className="text-xs font-mono tracking-widest text-[#00E5FF] uppercase block mt-1">
-                  OS V2.4 // S-CLASS
+                  PRODUCTORA EAR · OFICIAL
                 </span>
               </div>
             </div>
@@ -159,7 +159,7 @@ function SovereignFooterContent() {
             <ul className="space-y-1 text-sm leading-relaxed font-mono text-zinc-300">
               <li>
                 <Link href="/artistas" className="min-h-[44px] min-w-[44px] hover:text-white transition-colors flex items-center justify-between group py-1.5">
-                  <span>Artistas (Split 80% Neto)</span>
+                  <span>Artistas y Talento</span>
                   <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity text-[#FF2B44] shrink-0" />
                 </Link>
               </li>
@@ -192,7 +192,7 @@ function SovereignFooterContent() {
               </li>
               <li>
                 <Link href="/proveedores" className="min-h-[44px] min-w-[44px] hover:text-white transition-colors flex items-center justify-between gap-2 group py-1.5">
-                  <span>Directorio & Catálogo S-Class</span>
+                  <span>Directorio y Catálogo</span>
                   <span className="text-xs bg-[#ecb613]/10 text-[#ecb613] px-1.5 py-0.5 rounded border border-[#ecb613]/20 font-mono shrink-0">CULT UI</span>
                 </Link>
               </li>
@@ -205,16 +205,16 @@ function SovereignFooterContent() {
             </ul>
           </div>
 
-          {/* COLUMNA 3: CONVERSIÓN & GOBERNANZA S-CLASS */}
+          {/* COLUMNA 3: CONVERSIÓN Y RESERVAS */}
           <div className="space-y-3 min-w-0">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#00E5FF] flex items-center gap-1.5">
               <ShieldCheck size={13} />
-              <span>Gobernanza & Cierre</span>
+              <span>Gobernanza &amp; Cierre</span>
             </h4>
 
             {/* CTA DESTACADO DE CONVERSIÓN */}
             <Link
-              href="/cotizador"
+              href="/presupuesto"
               className="w-full min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D91E3C] via-[#C2183A] to-[#8F1230] text-white font-mono text-xs font-bold shadow-[0_0_25px_rgba(255,43,68,0.35)] hover:scale-[1.02] transition-transform group"
             >
               <span className="flex items-center gap-2">
@@ -280,7 +280,7 @@ function SovereignFooterContent() {
               </div>
 
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs leading-relaxed text-zinc-300 space-y-1">
-                <p><span className="text-white font-bold">Logística S-Class:</span> 0,50 €/km (&gt; 50 km)</p>
+                <p><span className="text-white font-bold">Desplazamiento:</span> 0,50 €/km (&gt; 100 km)</p>
                 <p><span className="text-white font-bold">Suplemento Hotel:</span> +80 € (&gt; 200 km / fin &ge; 01:00)</p>
                 <p><span className="text-white font-bold">Disponibilidad:</span> Soporte 24/7 en producción</p>
               </div>
@@ -292,14 +292,14 @@ function SovereignFooterContent() {
         {/* PIE DE PÁGINA INFERIOR */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm leading-relaxed font-mono text-zinc-300">
           <div className="min-w-0">
-            © {new Date().getFullYear()} Productora EAR. Todos los derechos reservados. Infraestructura Soberana S-Class.
+            © {new Date().getFullYear()} Productora EAR. Todos los derechos reservados.
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm leading-relaxed">
             <Link href="/aviso-legal" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-zinc-300 hover:text-white transition-colors">Aviso Legal</Link>
             <Link href="/privacidad" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-zinc-300 hover:text-white transition-colors">Privacidad</Link>
             <Link href="/cookies" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-zinc-300 hover:text-white transition-colors">Cookies</Link>
             <Link href="/confianza" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-zinc-300 hover:text-white transition-colors">Registro Público de Pruebas (/confianza)</Link>
-            <Link href="/cotizador" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-[#ecb613] hover:underline font-bold">Cotizador en Tiempo Real</Link>
+            <Link href="/presupuesto" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 text-[#ecb613] hover:underline font-bold">Presupuesto en Tiempo Real</Link>
           </div>
         </div>
 

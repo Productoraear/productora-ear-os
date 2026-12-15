@@ -76,7 +76,7 @@ const PROFILE_CATEGORIES = [
         title: 'Pantallas LED P2.9 HDR',
         subtitle: 'Controladores Novastar UHD 4K',
         price: 'Desde 1.200 €',
-        tag: 'HARDWARE S-CLASS',
+        tag: 'EQUIPAMIENTO OFICIAL',
         image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=600&auto=format&fit=crop',
         specs: ['Tasa de refresco >3840Hz', 'Seguro RC 1.000.000 €']
       },
@@ -107,7 +107,7 @@ const PROFILE_CATEGORIES = [
         price: 'Tarifa Directa',
         tag: 'MASTER ARTIST',
         image: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=600&auto=format&fit=crop',
-        specs: ['Split 80% Artista', 'Firma Contrato eIDAS']
+        specs: ['Caché Directo', 'Firma Contrato Digital']
       },
       {
         id: 'sax-deep-house',
@@ -116,7 +116,7 @@ const PROFILE_CATEGORIES = [
         price: '550 €',
         tag: 'COCKTAIL TREND',
         image: 'https://images.unsplash.com/photo-1525994886773-080587e161c2?q=80&w=600&auto=format&fit=crop',
-        specs: ['Inalámbrico en Toda la Finca', 'Iluminación Beam S-Class']
+        specs: ['Inalámbrico en Toda la Finca', 'Iluminación Escénica']
       }
     ]
   },
@@ -136,7 +136,7 @@ const PROFILE_CATEGORIES = [
         price: 'B2G / Subvención',
         tag: 'MÉTODO PATENTADO',
         image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=600&auto=format&fit=crop',
-        specs: ['Límite <75 dB Homologado', 'Financiado 10% Split EAR']
+        specs: ['Límite <75 dB Homologado', 'Producción Integral']
       }
     ]
   }
@@ -225,7 +225,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
             {/* Header Badge */}
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono tracking-widest">
-                S-CLASS EDITORIAL
+                SELECCIÓN EDITORIAL
               </span>
               <span className="text-[10px] text-white/50 font-mono">
                 2026 GALA
@@ -450,7 +450,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#ecb613] text-black text-[9px] sm:text-[10px] font-black uppercase tracking-widest font-mono">
-                S-CLASS EDITORIAL
+                SELECCIÓN EDITORIAL
               </span>
               <span className="px-2.5 py-1 rounded-full bg-white/10 text-white/70 text-[9px] font-mono border border-white/10">
                 PRODUCCIÓN SOBERANA
@@ -493,7 +493,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
               </Link>
 
               <Link
-                href="/checkout/presupuesto"
+                href="/presupuesto"
                 className="py-3 px-5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all"
               >
                 <ShieldCheck size={14} className="text-[#ecb613]" />

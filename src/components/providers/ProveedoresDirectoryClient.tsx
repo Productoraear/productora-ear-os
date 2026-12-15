@@ -799,9 +799,6 @@ export function ProveedoresDirectoryClient({
     ) {
       list.push(SOVEREIGN_OTZARRETA);
     }
-    if (selectedCategory === 'musica') {
-      list.push(SOVEREIGN_EDWIN_AGUDELO);
-    }
     list.push(...cleanApi);
     return list.map(normalizeDirectoryProvider);
   }, [apiProviders, selectedCategory, selectedSubcategory, selectedProvince, searchQuery]);
@@ -926,9 +923,6 @@ export function ProveedoresDirectoryClient({
         return true;
       })
       .sort((a, b) => {
-        const aSovereign = a.id === SOVEREIGN_EDWIN_AGUDELO.id;
-        const bSovereign = b.id === SOVEREIGN_EDWIN_AGUDELO.id;
-        if (aSovereign !== bSovereign) return aSovereign ? -1 : 1;
         if (a.isPreferred && !b.isPreferred) return -1;
         if (!a.isPreferred && b.isPreferred) return 1;
         return 0;
