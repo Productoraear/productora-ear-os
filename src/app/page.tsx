@@ -1,10 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import HomeVerticalsCinematic from '@/components/home/HomeVerticalsCinematic';
 import { VarenoFeaturedShowcase } from '@/components/home/VarenoFeaturedShowcase';
-import SovereignScrollytellingStage from '@/components/spatial/SovereignScrollytellingStage';
 import { GpuParallaxLayer, SovereignTabularCounter } from '@/components/ui/SovereignMotionPrimitives';
-import { MapPin, ShieldCheck, Music, Truck } from 'lucide-react';
+import { ArrowRight, MapPin, ShieldCheck, Music, Truck } from 'lucide-react';
 import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
@@ -16,7 +16,7 @@ import { listHomeActs } from '@/lib/home-acts/home-acts-store';
 export const metadata: Metadata = {
   title: 'Productora EAR · Distribuidor Soberano de Eventos | EAR OS',
   description:
-    'Distribuidor nacional de contratación directa en las 52 provincias de España: Fincas, Caseríos y Asadores Homologados, Roster Artístico S-Class (Edwin Agudelo y agrupaciones de gala) e Ingeniería Acústica & Alquiler de Sonido Line Array.',
+    'Distribuidor nacional de contratación directa en las 52 provincias de España: Fincas, Caseríos y Asadores Homologados, Roster Artístico (Edwin Agudelo y agrupaciones de gala) e Ingeniería Acústica & Alquiler de Sonido Line Array.',
   alternates: {
     canonical: 'https://productoraear.com',
   },
@@ -99,7 +99,57 @@ export default async function Home(): Promise<React.JSX.Element> {
           </div>
         </GpuParallaxLayer>
       </section>
-      <SovereignScrollytellingStage />
+      <section
+        aria-label="Accesos directos del marketplace"
+        className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Link
+            href="/proveedores"
+            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#050507] p-6 transition-colors hover:border-[#ecb613]/50"
+          >
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[#ecb613]">
+                Directorio Nacional
+              </p>
+              <h2 className="mt-1 font-serif text-xl text-[#F4F1EA]">
+                Explorar Proveedores
+              </h2>
+            </div>
+            <ArrowRight className="h-5 w-5 text-[#ecb613] transition-transform group-hover:translate-x-1" />
+          </Link>
+
+          <Link
+            href="/presupuesto"
+            className="group flex items-center justify-between rounded-2xl border border-[#ecb613]/35 bg-[#0A0A0E] p-6 transition-colors hover:border-[#ecb613]"
+          >
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[#ecb613]">
+                Planificador Multi-Servicio
+              </p>
+              <h2 className="mt-1 font-serif text-xl text-[#F4F1EA]">
+                Configurar Presupuesto
+              </h2>
+            </div>
+            <ArrowRight className="h-5 w-5 text-[#ecb613] transition-transform group-hover:translate-x-1" />
+          </Link>
+
+          <Link
+            href="/artistas/edwin-agudelo"
+            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#050507] p-6 transition-colors hover:border-[#ecb613]/50"
+          >
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[#ecb613]">
+                Contratación Directa
+              </p>
+              <h2 className="mt-1 font-serif text-xl text-[#F4F1EA]">
+                Edwin Agudelo
+              </h2>
+            </div>
+            <ArrowRight className="h-5 w-5 text-[#ecb613] transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

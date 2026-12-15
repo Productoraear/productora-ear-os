@@ -376,6 +376,42 @@ const nextConfig: NextConfig = {
         destination: "/presupuesto",
         permanent: true,
       },
+      // Unificación de verticales heredadas /universo/* hacia el embudo unificado
+      {
+        source: "/universo/musica",
+        destination: "/proveedores?categoria=musica",
+        permanent: true,
+      },
+      {
+        source: "/universo/fincas",
+        destination: "/proveedores?categoria=fincas",
+        permanent: true,
+      },
+      {
+        source: "/universo/catering",
+        destination: "/proveedores?categoria=catering",
+        permanent: true,
+      },
+      {
+        source: "/universo/sonido",
+        destination: "/proveedores?categoria=sonido",
+        permanent: true,
+      },
+      {
+        source: "/universo/decoracion_cad",
+        destination: "/proveedores?categoria=decoracion",
+        permanent: true,
+      },
+      {
+        source: "/universo/ecuestre",
+        destination: "/proveedores?categoria=espectaculos",
+        permanent: true,
+      },
+      {
+        source: "/universo/vimume",
+        destination: "/vimume",
+        permanent: true,
+      },
       // Alias de producción
       {
         source: "/dashboard",
