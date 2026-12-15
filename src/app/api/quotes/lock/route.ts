@@ -1,11 +1,20 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { DEPOSITO_STRIPE_EUR, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
-
 export const runtime = 'nodejs';
+
+const QuotesLockSchema = z.object({
+  amount: z.coerce.number().finite().positive('amount debe ser > 0.'),
+  eventDate: z.string().trim().min(1, 'eventDate obligatorio.').max(32),
+  riderConfig: z.string().trim().max(240).optional().default('Bose F1 Model 812 + FBT Sub'),
+  location: z.string().trim().max(160).optional().default('Madrid / Toledo'),
+  customerEmail: z.string().trim().email().max(160).optional().default('anonimo@productoraear.com'),
+  userId: z.string().trim().max(120).nullable().optional(),
+});
 
 /**
  * 🔒 CONGELADOR DE TARIFA CRIPTOGRÁFICO (PALANCA 8 - PRICE LOCK)
@@ -13,18 +22,31 @@ export const runtime = 'nodejs';
  */
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { 
-      amount, 
-      eventDate, 
-      riderConfig = 'Bose F1 Model 812 + FBT Sub', 
-      location = 'Madrid / Toledo',
-      customerEmail = 'anonimo@productoraear.com',
-      userId
-    } = body;
+    const rawBody: unknown = await req.json().catch(() => null);
+    const parsed = QuotesLockSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Faltan parámetros requeridos: amount y eventDate.',
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
 
-    if (!amount || amount <= 0 || !eventDate) {
-      return NextResponse.json({ error: 'Faltan parámetros requeridos: amount y eventDate' }, { status: 400 });
+    const { amount, eventDate, riderConfig, location, customerEmail, userId } = parsed.data;
+
+    if (amount > MAX_TOTAL_ESTIMADO_EUR) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'OUT_OF_BOUNDS_QUOTE',
+          error: `El importe supera el máximo operativo (${MAX_TOTAL_ESTIMADO_EUR} €).`,
+        },
+        { status: 400 },
+      );
     }
 
     const nonce = crypto.randomBytes(16).toString('hex');
@@ -41,38 +63,49 @@ export async function POST(req: Request) {
     try {
       ledgerEntry = await prisma.commissionLedger.create({
         data: {
-          userId: userId || null,
-          amount: Number(amount),
+          userId: userId ?? null,
+          amount,
           currency: 'EUR',
           status: 'PENDING',
           reference: `LOCK-${priceLockHash.slice(2, 10)}`,
           sourceEvent: 'price_lock_72h',
           description: `Price-Lock 72h: ${riderConfig} | Ubc: ${location} | Hash: ${priceLockHash}`,
           notes: `ExpiresAt: ${expiresAtDate.toISOString()} | Payer: ${customerEmail}`,
-        }
+        },
       });
     } catch (dbErr) {
       console.warn('⚠️ [PRICE-LOCK] Registro diferido en DB (modo memoria activo):', dbErr);
     }
 
-    console.log(`🔒 [PRICE-LOCK EMITTED] Hash: ${priceLockHash} | Amount: ${amount}€ | Expiración: ${expiresAtDate.toISOString()}`);
-
-    return NextResponse.json({
-      success: true,
-      priceLockHash,
-      amount: Number(amount),
-      eventDate,
-      riderConfig,
-      location,
-      lockTimestamp,
-      expiresAt: expiresAtDate.toISOString(),
-      expiresAtMs,
-      depositRequired: DEPOSITO_STRIPE_EUR, // Price-Lock
-      ledgerId: ledgerEntry?.id || null,
-    }, { status: 200 });
-
-  } catch (error: any) {
-    console.error('❌ [PRICE-LOCK ERROR]:', error);
-    return NextResponse.json({ error: error.message || 'Fallo generando congelador de tarifa' }, { status: 500 });
+    return NextResponse.json(
+      {
+        ok: true,
+        success: true,
+        priceLockHash,
+        amount,
+        eventDate,
+        riderConfig,
+        location,
+        lockTimestamp,
+        expiresAt: expiresAtDate.toISOString(),
+        expiresAtMs,
+        depositRequired: DEPOSITO_STRIPE_EUR,
+        ledgerId: ledgerEntry?.id ?? null,
+      },
+      { status: 200 },
+    );
+  } catch (error: unknown) {
+    const errObj = error as { code?: string } | null;
+    if (errObj?.code === 'P2002') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'PRICE_LOCK_CONFLICT', error: 'Referencia de bloqueo duplicada.' },
+        { status: 409 },
+      );
+    }
+    console.error('❌ [PRICE-LOCK ERROR]:', error instanceof Error ? error.message : 'UNKNOWN');
+    return NextResponse.json(
+      { ok: false, errorCode: 'PRICE_LOCK_INTERNAL_ERROR', error: 'Fallo generando congelador de tarifa.' },
+      { status: 500 },
+    );
   }
 }

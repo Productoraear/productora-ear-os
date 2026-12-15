@@ -9,10 +9,11 @@
 
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { z } from 'zod';
 import { ACG_ARTIST_OFFERS } from '@/lib/acg/acgDecisionEngine';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import { computeSovereignLogistics, DEPOSITO_STRIPE } from '@/lib/pricing/sovereign-pricing';
-import { CENTRALITA_EAR_OS, VAT_RATE } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, MAX_TOTAL_ESTIMADO_EUR, VAT_RATE } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -29,24 +30,39 @@ export const runtime = 'nodejs';
  * - Secreto HMAC: exclusivamente `process.env.STRIPE_SECRET_KEY`.
  *   Sin secreto no hay firma. PROHIBIDO cualquier fallback hardcodeado.
  */
+const GenerateLockSchema = z.object({
+  formatId: z.string().trim().min(1, 'formatId obligatorio.').max(120),
+  distanceKm: z.number().finite().nonnegative('distanceKm debe ser >= 0.'),
+  eventDate: z.string().trim().min(1, 'eventDate es obligatorio (YYYY-MM-DD).').max(32),
+  endHour: z.number().finite().min(0).max(24).optional().default(2),
+  clientName: z.string().max(160).optional(),
+  clientPhone: z.string().max(40).optional(),
+  eventType: z.string().max(64).optional(),
+  location: z.string().max(160).optional(),
+});
+
 export async function POST(req: Request) {
   try {
-    // ASVS L3 §5.1: el body es input NO confiable. Sin este control propio, un
-    // JSON malformado escapaba al catch genérico y respondía 500 (excepción no
-    // controlada). Aquí se declara 400 antes de tocar nada más.
     let body: unknown;
     try {
       body = await req.json();
     } catch {
       return NextResponse.json(
-        { error: 'INVALID_JSON', detail: 'El body debe ser JSON válido.' },
+        { ok: false, errorCode: 'INVALID_PAYLOAD', error: 'INVALID_JSON', detail: 'El body debe ser JSON válido.' },
         { status: 400 },
       );
     }
 
-    if (typeof body !== 'object' || body === null) {
+    const parsed = GenerateLockSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: 'INVALID_BODY', detail: 'El body debe ser un objeto JSON.' },
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'INVALID_BODY',
+          detail: 'Parámetros de cotización inválidos.',
+          details: parsed.error.flatten().fieldErrors,
+        },
         { status: 400 },
       );
     }
@@ -55,53 +71,30 @@ export async function POST(req: Request) {
       formatId,
       distanceKm,
       eventDate,
-      endHour = 2,
+      endHour,
       clientName,
       clientPhone,
       eventType,
       location,
-    }: {
-      formatId: string;
-      distanceKm: number;
-      eventDate: string;
-      endHour?: number;
-      clientName?: string;
-      clientPhone?: string;
-      eventType?: string;
-      location?: string;
-    } = body as {
-      formatId: string;
-      distanceKm: number;
-      eventDate: string;
-      endHour?: number;
-      clientName?: string;
-      clientPhone?: string;
-      eventType?: string;
-      location?: string;
-    };
+    } = parsed.data;
+
+    if (distanceKm > 5000) {
+      return NextResponse.json(
+        { ok: false, errorCode: 'OUT_OF_BOUNDS_QUOTE', error: 'OUT_OF_BOUNDS_QUOTE', detail: 'distanceKm supera el máximo operativo (5000 km).' },
+        { status: 400 },
+      );
+    }
 
     // 1. Validación SSOT de formato (fuente única de verdad).
     const currentFormat = ACG_ARTIST_OFFERS.find((f) => f.id === formatId);
     if (!currentFormat) {
       return NextResponse.json(
         {
+          ok: false,
+          errorCode: 'FORMAT_NOT_FOUND',
           error: 'FORMAT_NOT_FOUND',
           detail: `Formato "${formatId}" no existe en ACG_SSOT.`,
         },
-        { status: 400 },
-      );
-    }
-
-    if (typeof distanceKm !== 'number' || !Number.isFinite(distanceKm) || distanceKm < 0) {
-      return NextResponse.json(
-        { error: 'INVALID_DISTANCE', detail: 'distanceKm debe ser un número >= 0.' },
-        { status: 400 },
-      );
-    }
-
-    if (!eventDate || typeof eventDate !== 'string') {
-      return NextResponse.json(
-        { error: 'INVALID_EVENT_DATE', detail: 'eventDate es obligatorio (YYYY-MM-DD).' },
         { status: 400 },
       );
     }
@@ -117,6 +110,13 @@ export async function POST(req: Request) {
     //     Misma fórmula que el terminal de presupuesto (`checkout/presupuesto`).
     const vatAmount = Math.round(totalBaseBeforeVat * VAT_RATE * 100) / 100;
     const totalWithVat = Math.round((totalBaseBeforeVat + vatAmount) * 100) / 100;
+
+    if (totalWithVat > MAX_TOTAL_ESTIMADO_EUR) {
+      return NextResponse.json(
+        { ok: false, errorCode: 'OUT_OF_BOUNDS_QUOTE', error: 'OUT_OF_BOUNDS_QUOTE', detail: 'El total supera el máximo operativo.' },
+        { status: 400 },
+      );
+    }
 
     // 2.c Identidad del lead + trazabilidad (n8n exige `quoteId` para no dejar
     //     huérfano ningún expediente). Se acuña server-side, nunca en cliente.
@@ -146,7 +146,7 @@ export async function POST(req: Request) {
     const secret = process.env.STRIPE_SECRET_KEY;
     if (!secret) {
       return NextResponse.json(
-        { error: 'SIGNING_KEY_MISSING' },
+        { ok: false, errorCode: 'SIGNING_KEY_MISSING', error: 'SIGNING_KEY_MISSING' },
         { status: 503 },
       );
     }
@@ -193,9 +193,9 @@ export async function POST(req: Request) {
       status: 'SECURE',
     });
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : 'UNKNOWN_ERROR';
+    console.error('[GENERATE_LOCK_ERROR]', error instanceof Error ? error.message : 'UNKNOWN');
     return NextResponse.json(
-      { error: 'HASH_GENERATION_FAILED', detail: message },
+      { ok: false, errorCode: 'HASH_GENERATION_FAILED', error: 'HASH_GENERATION_FAILED', detail: 'Error interno generando sello.' },
       { status: 500 },
     );
   }

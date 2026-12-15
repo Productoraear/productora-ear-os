@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { stripe } from '@/lib/payments';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
@@ -6,27 +7,31 @@ import { logger } from '@/lib/logger';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
+const ConnectOnboardSchema = z.object({
+  providerId: z.string().trim().min(1, 'providerId obligatorio.').max(120),
+  email: z.string().trim().email('Email inválido.').max(160),
+});
+
 /**
  * 🏦 STRIPE CONNECT ONBOARDING API ROUTE (P1-12)
- * 
- * Wrapper REST para la lógica de onboarding de Stripe Connect Express.
- * La Server Action canónica vive en stripeConnectActions.ts.
- * Este endpoint permite acceso desde el panel /admin/nexus para onboarding manual.
- * 
- * ⚠️ NO activa transferencias ni dispersión de fondos.
- *    Solo genera el enlace de onboarding KYC de Stripe.
  */
-
 export async function POST(req: NextRequest) {
   try {
-    const { providerId, email } = await req.json();
-
-    if (!providerId || !email) {
+    const rawBody: unknown = await req.json().catch(() => null);
+    const parsed = ConnectOnboardSchema.safeParse(rawBody);
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Se requiere providerId y email para onboarding de Stripe Connect' },
-        { status: 400 }
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          error: 'Se requiere providerId y email válidos para onboarding de Stripe Connect.',
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
       );
     }
+
+    const { providerId, email } = parsed.data;
 
     // 1. Verificar que el proveedor existe y está verificado
     const provider = await prisma.providerProfile.findUnique({
@@ -41,14 +46,21 @@ export async function POST(req: NextRequest) {
     });
 
     if (!provider) {
-      return NextResponse.json({ error: 'Proveedor no encontrado' }, { status: 404 });
+      return NextResponse.json(
+        { ok: false, errorCode: 'PROVIDER_NOT_FOUND', error: 'Proveedor no encontrado.' },
+        { status: 404 },
+      );
     }
 
     if (!provider.isVerified) {
       logger.warn({ event: 'CONNECT_ONBOARD_REJECTED_UNVERIFIED', providerId });
       return NextResponse.json(
-        { error: 'VETO: Solo proveedores verificados pueden iniciar onboarding bancario.' },
-        { status: 403 }
+        {
+          ok: false,
+          errorCode: 'PROVIDER_UNVERIFIED',
+          error: 'VETO: Solo proveedores verificados pueden iniciar onboarding bancario.',
+        },
+        { status: 403 },
       );
     }
 
@@ -56,19 +68,22 @@ export async function POST(req: NextRequest) {
     let stripeAccountId = provider.stripeAccountId;
 
     if (!stripeAccountId) {
-      const account = await stripe.accounts.create({
-        type: 'express',
-        email,
-        country: 'ES',
-        capabilities: {
-          card_payments: { requested: true },
-          transfers: { requested: true },
+      const account = await stripe.accounts.create(
+        {
+          type: 'express',
+          email,
+          country: 'ES',
+          capabilities: {
+            card_payments: { requested: true },
+            transfers: { requested: true },
+          },
+          metadata: {
+            earProviderId: providerId,
+            providerName: provider.name,
+          },
         },
-        metadata: {
-          earProviderId: providerId,
-          providerName: provider.name,
-        },
-      });
+        { idempotencyKey: `connect-acct-${providerId}` },
+      );
 
       stripeAccountId = account.id;
 
@@ -102,18 +117,38 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({
+      ok: true,
       success: true,
       accountId: stripeAccountId,
       url: accountLink.url,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const errObj = error as { type?: string; code?: string } | null;
+    if (errObj?.type === 'StripeInvalidRequestError') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'STRIPE_INVALID_REQUEST', error: 'Parámetros rechazados por Stripe Connect.' },
+        { status: 400 },
+      );
+    }
+    if (errObj?.code === 'P2002') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'CONNECT_ACCOUNT_CONFLICT', error: 'Cuenta Connect duplicada para el proveedor.' },
+        { status: 409 },
+      );
+    }
+    if (errObj?.code === 'P2025') {
+      return NextResponse.json(
+        { ok: false, errorCode: 'PROVIDER_NOT_FOUND', error: 'Proveedor no encontrado.' },
+        { status: 404 },
+      );
+    }
     logger.error({
       event: 'CONNECT_ONBOARD_ERROR',
-      error: error.message,
+      error: error instanceof Error ? error.message : 'UNKNOWN',
     });
     return NextResponse.json(
-      { error: error.message || 'Fallo interno en pasarela Connect' },
-      { status: 500 }
+      { ok: false, errorCode: 'CONNECT_ONBOARD_INTERNAL_ERROR', error: 'Fallo interno en pasarela Connect.' },
+      { status: 500 },
     );
   }
 }
