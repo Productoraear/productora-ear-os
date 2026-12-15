@@ -1,280 +1,353 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   Play,
-  Pause,
-  Disc3,
-  Download,
-  Youtube,
-  Music2,
-  Clock,
+  X,
   ArrowRight,
-  CheckCircle2,
+  Clock,
+  FolderDown,
+  MessageCircle,
+  Sparkles,
+  ExternalLink,
 } from 'lucide-react';
-import { usePersistentAudio, type PersistentAudioTrack } from '@/context/PersistentAudioContext';
-import { useCart } from '@/components/checkout/CartContext';
-import { EDWIN_GALERIA_SEO } from '@/lib/artists/edwin-galeria';
-import {
-  TARIFA_BASE_SOLISTA_EUR,
-  DEPOSITO_STRIPE_EUR,
-} from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 
-const EDWIN_AUDIO_TRACKS: readonly PersistentAudioTrack[] = [
-  {
-    id: 'edwin-podcast-cumpleanos',
-    title: 'Presentación Oficial & Serenata de Gala',
-    artist: 'Edwin Agudelo',
-    genre: 'Voz Tenor & Mariachi',
-    src: '/media/edwin/podcast-cumpleanos-edwin.m4a',
-    coverSrc: '/images/edwin-agudelo/edwin-agudelo-evento-corporativo-madrid-01.webp',
-    bookingHref: '/reservar/solista',
-    priceEur: TARIFA_BASE_SOLISTA_EUR,
-  },
-];
+interface VideoItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  duration: string;
+}
 
-const EDWIN_LIVE_VIDEOS = [
+const EDWIN_VIDEOS: VideoItem[] = [
   {
     id: 'tx3Jc5A-0Lk',
-    title: 'Amantes y Amigos (Videoclip Oficial)',
-    venue: 'Producción Cinematográfica · Pablo Quispe',
-    duration: '01:59',
-    tag: '165K+ Vistas',
+    title: 'Andriu Mathyun, Edwin Agudelo - Amantes y amigos',
+    subtitle: 'Bachata · Official Video',
+    duration: '03:45',
   },
   {
     id: '7yybH70StV0',
-    title: 'Mi Propia Realidad (Directo)',
-    venue: 'Teatro La Latina, Madrid',
-    duration: '03:45',
-    tag: '1.000+ Asistentes',
-  },
-] as const;
-
-const REPERTOIRE_GROUPS = [
-  {
-    group: 'Solista Tenor de Gala',
-    duration: '45 – 60 min',
-    priceEur: TARIFA_BASE_SOLISTA_EUR,
-    items: ['Serenatas privadas y pedidas de mano', 'Cóctel de bienvenida con sonido Bose F1', 'Bolero clásico, ranchera lírica y balada'],
+    title: 'Canción para Emigrantes por el mundo, Mi propia realidad',
+    subtitle: 'Interpretación original en directo',
+    duration: '04:12',
   },
   {
-    group: 'Agrupación Mariachi (4 – 5 Músicos)',
-    duration: '60 min',
-    priceEur: 750,
-    items: ['Ceremonias, bodas de plata/oro y banquetes', '2 trompetas, violín, vihuela, guitarrón y voz', 'Repertorio tradicional mexicano y fusión'],
+    id: '0DSEsWA9JsA',
+    title: 'Algún día Mamá',
+    subtitle: 'Sesión acústica y voz',
+    duration: '03:58',
   },
   {
-    group: 'Gran Concierto & Ayuntamientos',
-    duration: '90 min',
-    priceEur: 1800,
-    items: ['Teatros, plazas mayores y galas corporativas', 'Rider técnico completo con ingeniería acústica', 'Bloqueo de fecha con 100 € deducibles'],
+    id: 'jTU8aBsX2ik',
+    title: 'Acompáñame (Edwin Agudelo)',
+    subtitle: 'Directo oficial',
+    duration: '03:30',
   },
-] as const;
+];
 
-export function EdwinShowcaseStage(): React.JSX.Element {
-  const router = useRouter();
-  const { currentTrack, isPlaying, playTrack } = usePersistentAudio();
-  const { addItem } = useCart();
-  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+interface RepertoireGroup {
+  id: string;
+  title: string;
+  formatLabel: string;
+  duration: string;
+  description: string;
+  pieces: string[];
+  bookingHref: string;
+}
 
-  const handleBookFormat = (groupTitle: string, priceEur: number) => {
-    addItem({
-      id: `edwin-${groupTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      name: `Edwin Agudelo · ${groupTitle}`,
-      category: 'artista',
-      providerId: 'edwin-agudelo',
-      providerName: 'Edwin Agudelo',
-      unitPriceEur: priceEur,
-      quantity: 1,
-      badge: 'VERIFICADO',
-    });
-    router.push('/presupuesto');
-  };
+const REPERTOIRE_GROUPS: RepertoireGroup[] = [
+  {
+    id: 'ceremonia',
+    title: 'Ceremonia & Cóctel de Autor',
+    formatLabel: 'Solista · Guitarra & Voz',
+    duration: '60 – 90 min',
+    description:
+      'Selección acústica elegante para entradas nupciales, cóctel en jardín y recepciones privadas.',
+    pieces: [
+      'Boleros clásicos de salón',
+      'Balada acústica internacional',
+      'Adaptaciones a petición de los novios',
+    ],
+    bookingHref: '/presupuesto?artista=edwin-agudelo&formato=solista',
+  },
+  {
+    id: 'gala',
+    title: 'Gala Corporativa & Cena',
+    formatLabel: 'Dúo / Trío Acústico',
+    duration: '90 – 120 min',
+    description:
+      'Repertorio versátil para entregas de premios, cenas de empresa y eventos institucionales.',
+    pieces: [
+      'Jazz latino & Bossa nova',
+      'Clásicos en español e inglés',
+      'Clímax progresivo para sobremesa',
+    ],
+    bookingHref: '/presupuesto?artista=edwin-agudelo&formato=trio',
+  },
+  {
+    id: 'fiesta',
+    title: 'Show Central & Gran Formato',
+    formatLabel: 'Banda Completa en Directo',
+    duration: '120 min',
+    description:
+      'Espectáculo de alto impacto con sección rítmica completa para pista, festivales y grandes bodas.',
+    pieces: [
+      'Bachata, salsa y fusión latina',
+      'Éxitos bailables de todas las décadas',
+      'Cierre con repertorio de fiesta',
+    ],
+    bookingHref: '/presupuesto?artista=edwin-agudelo&formato=banda',
+  },
+];
+
+const EPK_DRIVE_URL =
+  'https://drive.google.com/drive/u/1/folders/1rPxwYyY-evLP-ayAhTBDaZ7Ws03rgFPJ';
+
+interface EdwinShowcaseStageProps {
+  gallerySlot?: React.ReactNode;
+}
+
+export function EdwinShowcaseStage({
+  gallerySlot,
+}: EdwinShowcaseStageProps): React.JSX.Element {
+  const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
+  const whatsappDigits = CENTRALITA_EAR_OS.replace(/\D/g, '');
+  const whatsappUrl = `https://wa.me/${whatsappDigits}`;
 
   return (
-    <div className="space-y-12">
-      {/* 1. VOLTS: Reproductor Persistente & Formatos */}
-      <section aria-label="Audición oficial y formatos" className="rounded-3xl border border-[#ecb613]/25 bg-[#050507] p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+    <>
+      {/* BLOQUE 2: VÍDEOS EN DIRECTO (4 IDS REALES + MODAL NOCOOKIE) */}
+      <section
+        id="videos"
+        aria-label="Vídeos en directo de Edwin Agudelo"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+      >
+        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-widest text-[#ecb613]">Escucha en directo sin cortes</p>
-            <h3 className="mt-1 font-serif text-2xl text-[#F4F1EA]">Audición Oficial · Edwin Agudelo</h3>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+              Directos &amp; Videoclips
+            </p>
+            <h2 className="mt-1 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
+              Escenario en vivo
+            </h2>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-medium text-[#ecb613]">
-            <Disc3 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Reproductor persistente al navegar</span>
-          </span>
+          <p className="text-sm text-[#F4F1EA]/65">
+            Selecciona cualquier actuación para reproducirla en pantalla limpia.
+          </p>
         </div>
 
-        <div className="mt-5 grid gap-4">
-          {EDWIN_AUDIO_TRACKS.map((track) => {
-            const isCurrent = currentTrack?.id === track.id;
-            const playingThis = isCurrent && isPlaying;
-            return (
-              <div
-                key={track.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/40 p-4"
-              >
-                <div className="flex items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => playTrack(track)}
-                    aria-label={playingThis ? `Pausar ${track.title}` : `Reproducir ${track.title}`}
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#ecb613] text-black transition hover:bg-[#f6c83b]"
-                  >
-                    {playingThis ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="h-5 w-5" aria-hidden="true" />}
-                  </button>
-                  <div>
-                    <p className="font-semibold text-[#F4F1EA]">{track.title}</p>
-                    <p className="text-xs text-[#8E8A80]">{track.artist} · {track.genre}</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleBookFormat('Solista Tenor de Gala', TARIFA_BASE_SOLISTA_EUR)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-4 py-2 text-xs font-semibold text-[#ecb613] hover:bg-[#ecb613]/20"
-                >
-                  <span>Reservar formato ({TARIFA_BASE_SOLISTA_EUR} €)</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 2. REYNA: Video Carousel en directo */}
-      <section aria-label="Vídeos en directo" className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-widest text-[#ecb613]">Escenario & Cinematografía</p>
-            <h3 className="mt-1 font-serif text-2xl text-[#F4F1EA]">Actuaciones y Videoclips</h3>
-          </div>
-        </div>
-        <div className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory">
-          {EDWIN_LIVE_VIDEOS.map((vid) => {
-            const isOpen = activeVideoId === vid.id;
-            return (
-              <div
-                key={vid.id}
-                className="w-full min-w-[290px] sm:min-w-[420px] snap-center overflow-hidden rounded-2xl border border-white/10 bg-[#050507]"
-              >
-                <div className="relative aspect-video w-full bg-black">
-                  {isOpen ? (
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${vid.id}?autoplay=1`}
-                      title={vid.title}
-                      allow="autoplay; encrypted-media; picture-in-picture"
-                      allowFullScreen
-                      className="h-full w-full border-0"
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setActiveVideoId(vid.id)}
-                      className="group relative flex h-full w-full items-center justify-center"
-                      aria-label={`Reproducir vídeo ${vid.title}`}
-                    >
-                      <img
-                        src={`https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg`}
-                        alt={vid.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover opacity-80 transition group-hover:opacity-100"
-                      />
-                      <span className="absolute flex h-14 w-14 items-center justify-center rounded-full bg-[#ecb613] text-black shadow-lg">
-                        <Youtube className="h-6 w-6" aria-hidden="true" />
-                      </span>
-                    </button>
-                  )}
-                </div>
-                <div className="flex items-center justify-between gap-3 p-4">
-                  <div>
-                    <p className="font-semibold text-sm text-[#F4F1EA]">{vid.title}</p>
-                    <p className="text-xs text-[#8E8A80]">{vid.venue}</p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-white/15 px-2.5 py-0.5 text-[11px] tabular-nums text-[#ecb613]">
-                    {vid.duration} · {vid.tag}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 3. Repertorio en 3 grupos con duraciones + reserva 1 clic */}
-      <section aria-label="Repertorio y formatos con duración" className="space-y-4">
-        <div>
-          <p className="text-xs uppercase tracking-widest text-[#ecb613]">Repertorio & Contratación Directa</p>
-          <h3 className="mt-1 font-serif text-2xl text-[#F4F1EA]">Tres Formatos Listos para Reservar</h3>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {REPERTOIRE_GROUPS.map((grp) => (
-            <div
-              key={grp.group}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#050507] p-5"
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {EDWIN_VIDEOS.map((video) => (
+            <button
+              key={video.id}
+              type="button"
+              onClick={() => setActiveVideo(video)}
+              className="group overflow-hidden rounded-2xl border border-[#ecb613]/20 bg-[#0A0A0F] text-left transition-all hover:border-[#ecb613]/60 hover:-translate-y-0.5"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-[#ecb613]">
-                  <span className="inline-flex items-center gap-1">
-                    <Music2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    Formato oficial
-                  </span>
-                  <span className="inline-flex items-center gap-1 tabular-nums text-white/70">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    {grp.duration}
+              <div className="relative aspect-video w-full overflow-hidden bg-black">
+                <img
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt={video.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/35 transition-colors group-hover:bg-black/20">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ecb613] text-[#030305] shadow-lg transition-transform group-hover:scale-110">
+                    <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </div>
-                <h4 className="mt-2 font-serif text-xl text-[#F4F1EA]">{grp.group}</h4>
-                <p className="mt-1 text-2xl font-bold tabular-nums text-[#ecb613]">
-                  {grp.priceEur.toLocaleString('es-ES')} €
-                </p>
-                <ul className="mt-4 space-y-2 text-xs text-zinc-300">
-                  {grp.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <span className="absolute bottom-2 right-2 rounded bg-black/80 px-2 py-0.5 text-[11px] font-medium text-[#F4F1EA]">
+                  {video.duration}
+                </span>
               </div>
-              <button
-                type="button"
-                onClick={() => handleBookFormat(grp.group, grp.priceEur)}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2.5 text-xs font-bold text-black hover:bg-[#f6c83b]"
-              >
-                <span>Bloquear fecha ({DEPOSITO_STRIPE_EUR} € fianza)</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
+              <div className="p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ecb613]">
+                  {video.subtitle}
+                </p>
+                <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#F4F1EA]">
+                  {video.title}
+                </h3>
+              </div>
+            </button>
           ))}
         </div>
       </section>
 
-      {/* 4. Kit de Prensa (EPK) con descarga directa de fotos aprobadas */}
-      <section aria-label="Kit de prensa descargable" className="rounded-2xl border border-white/10 bg-[#050507] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* BLOQUE 3: REPERTORIO EN 3 FORMATOS */}
+      <section
+        id="repertorio"
+        aria-label="Repertorio y formatos de Edwin Agudelo"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+      >
+        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-widest text-[#ecb613]">Prensa, Festivales & Ayuntamientos</p>
-            <h3 className="mt-1 font-serif text-xl text-[#F4F1EA]">Kit de Prensa & Fotos Oficiales Aprobadas</h3>
-            <p className="mt-1 text-xs text-[#8E8A80]">Descarga directa en alta resolución para cartelería y programas culturales.</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+              Repertorio Oficial
+            </p>
+            <h2 className="mt-1 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
+              Tres formatos a medida
+            </h2>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {EDWIN_GALERIA_SEO.slice(0, 3).map((foto, i) => (
-              <a
-                key={foto.src}
-                href={foto.src}
-                download
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-[#F4F1EA] hover:border-[#ecb613]/50 hover:text-[#ecb613]"
+          <p className="text-sm text-[#F4F1EA]/65">
+            Desde ceremonia íntima hasta gran formato con banda completa.
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {REPERTOIRE_GROUPS.map((group) => (
+            <article
+              key={group.id}
+              className="flex flex-col justify-between rounded-3xl border border-[#ecb613]/20 bg-[#0A0A0F]/90 p-6 transition-colors hover:border-[#ecb613]/50"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs text-[#ecb613]">
+                  <span className="font-semibold uppercase tracking-wider">
+                    {group.formatLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#ecb613]/30 px-2.5 py-0.5 text-[11px]">
+                    <Clock className="h-3 w-3" />
+                    {group.duration}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-serif text-2xl font-bold text-[#F4F1EA]">
+                  {group.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#F4F1EA]/75">
+                  {group.description}
+                </p>
+                <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm text-[#F4F1EA]/85">
+                  {group.pieces.map((piece) => (
+                    <li key={piece} className="flex items-start gap-2">
+                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#ecb613]" />
+                      <span>{piece}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <Link
+                href={group.bookingHref}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 py-3 text-sm font-bold text-[#030305] transition-colors hover:bg-[#f5c83b]"
               >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Foto Prensa 0{i + 1}</span>
+                Solicitar este formato
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* BLOQUE 4: GALERÍA CURVA CONTENIDA */}
+      {gallerySlot ? (
+        <section
+          id="galeria"
+          aria-label="Galería fotográfica de Edwin Agudelo"
+          className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+        >
+          {gallerySlot}
+        </section>
+      ) : null}
+
+      {/* BLOQUE 5: CONTRATACIÓN Y KIT DE PRENSA (EPK) */}
+      <section
+        id="contratacion-epk"
+        aria-label="Contratación y Kit de Prensa"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+      >
+        <div className="rounded-3xl border border-[#ecb613]/30 bg-gradient-to-br from-[#0D0D14] via-[#07070B] to-[#030305] p-8 sm:p-10">
+          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+                Booking &amp; Prensa
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
+                Lleva a Edwin Agudelo a tu escenario
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F4F1EA]/75">
+                Calcula tu presupuesto personalizado al instante, habla directamente con nuestro
+                equipo de contratación o accede al Kit de Prensa oficial con material aprobado para
+                medios y promotores.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/presupuesto?artista=edwin-agudelo"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-5 py-3.5 text-sm font-bold text-[#030305] transition-colors hover:bg-[#f5c83b]"
+              >
+                Calcular presupuesto y reservar
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#0A0A0F] px-5 py-3.5 text-sm font-semibold text-[#F4F1EA] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+              >
+                <MessageCircle className="h-4 w-4 text-[#ecb613]" />
+                WhatsApp Contratación ({CENTRALITA_EAR_OS})
               </a>
-            ))}
+              <a
+                href={EPK_DRIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-[#F4F1EA]/90 transition-colors hover:border-[#ecb613]/50 hover:text-[#ecb613]"
+              >
+                <FolderDown className="h-4 w-4 text-[#ecb613]" />
+                Descargar Kit de Prensa (EPK Oficial)
+                <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
-    </div>
+
+      {/* MODAL LIMPIO YOUTUBE NOCOOKIE */}
+      {activeVideo ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideo.title}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setActiveVideo(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#ecb613]/40 bg-[#050507] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <div className="min-w-0 pr-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ecb613]">
+                  {activeVideo.subtitle}
+                </p>
+                <h3 className="truncate text-sm font-semibold text-[#F4F1EA]">
+                  {activeVideo.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Cerrar vídeo"
+                onClick={() => setActiveVideo(null)}
+                className="rounded-lg p-1.5 text-[#F4F1EA]/70 transition-colors hover:bg-white/10 hover:text-[#F4F1EA]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1&rel=0`}
+                title={activeVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

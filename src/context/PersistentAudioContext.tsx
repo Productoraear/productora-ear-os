@@ -187,7 +187,11 @@ function PersistentAudioBar(): React.JSX.Element | null {
     closePlayer,
   } = usePersistentAudio();
 
+  // A1: Oculto hasta que existan pistas oficiales reales en public/audio/edwin/
+  const audioPlayerEnabled = false;
+
   if (
+    !audioPlayerEnabled ||
     !currentTrack ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/panel') ||
