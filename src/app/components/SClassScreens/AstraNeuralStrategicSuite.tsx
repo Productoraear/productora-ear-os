@@ -139,7 +139,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               </div>
               <div className="pt-6 border-t border-white/5 flex justify-between items-center">
                 <span className="text-xl font-black font-mono text-white">1.250 € - 3.500 €</span>
-                <Link href="/cotizador?service=mariachi-imperial" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
+                <Link href="/presupuesto?service=mariachi-imperial" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
                   Cotizar <ArrowRight size={12} />
                 </Link>
               </div>
@@ -163,7 +163,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               </div>
               <div className="pt-6 border-t border-white/5 flex justify-between items-center">
                 <span className="text-xl font-black font-mono text-white">1.850 € - 4.500 €</span>
-                <Link href="/cotizador?service=espectaculo-hibrido" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
+                <Link href="/presupuesto?service=espectaculo-hibrido" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
                   Cotizar <ArrowRight size={12} />
                 </Link>
               </div>
@@ -184,7 +184,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               </div>
               <div className="pt-6 border-t border-white/5 flex justify-between items-center">
                 <span className="text-xl font-black font-mono text-white">3.500 € - 12.000 €</span>
-                <Link href="/cotizador?service=produccion-titan" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
+                <Link href="/presupuesto?service=produccion-titan" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
                   Cotizar <ArrowRight size={12} />
                 </Link>
               </div>

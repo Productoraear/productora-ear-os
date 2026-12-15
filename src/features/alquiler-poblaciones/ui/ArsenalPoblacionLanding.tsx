@@ -96,7 +96,7 @@ export const ArsenalPoblacionLanding: React.FC<ArsenalPoblacionLandingProps> = (
         {/* CTAs Principales */}
         <div className="flex flex-wrap items-center gap-3 pt-4 font-mono text-xs">
           <Link
-            href="/cotizador"
+            href="/presupuesto"
             className="px-6 py-3.5 rounded-xl bg-[#ecb613] hover:bg-[#ecb613]/90 text-black font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#ecb613]/20 transition-all hover:scale-[1.02]"
           >
             <span>Calcular Presupuesto en {profile.poblacionName}</span>
@@ -246,7 +246,7 @@ export const ArsenalPoblacionLanding: React.FC<ArsenalPoblacionLandingProps> = (
 
             <div className="p-5 pt-0 flex items-center gap-2 font-mono text-xs">
               <Link
-                href="/cotizador"
+                href="/presupuesto"
                 className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-[#ecb613] hover:text-black text-white text-center font-bold transition-all border border-white/10 flex items-center justify-center gap-1.5"
               >
                 <span>Reservar</span>
@@ -499,7 +499,7 @@ export const ArsenalPoblacionLanding: React.FC<ArsenalPoblacionLandingProps> = (
         </p>
         <div className="flex flex-wrap justify-center gap-4 font-mono text-xs">
           <Link
-            href="/cotizador"
+            href="/presupuesto"
             className="px-6 py-3 rounded-xl bg-[#ecb613] hover:bg-[#ecb613]/90 text-black font-bold uppercase tracking-wider transition-colors"
           >
             Configurar en el Cotizador S-Class

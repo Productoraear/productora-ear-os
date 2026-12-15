@@ -219,7 +219,7 @@ export function buildComparativaBodasNetVsEarOs(): BodasNetVsEarOsRow[] {
     {
       concepto: 'Comisión por lead / contacto',
       bodasNet: 'Tarifa del portal',
-      earOs: '10% Split Soberano',
+      earOs: '10% Producción Integral',
       ventaja: 'EAR',
     },
     {
@@ -498,4 +498,4 @@ export function calculateFounderFeeMatch(
       totalNetLifetimeAdvantageEur: lifetimeSavings.netLifetimeAdvantageEur,
     },
   };
-}
+}

@@ -506,7 +506,7 @@ export const AstraNeuralExperience: React.FC = () => {
                   </div>
 
                   <Link
-                    href="/cotizador"
+                    href="/presupuesto"
                     className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-black uppercase rounded-2xl transition-all text-center flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/10"
                   >
                     <Lock size={14} /> Aplicar Caché a Cotizador Oficial
@@ -930,7 +930,7 @@ export const AstraNeuralExperience: React.FC = () => {
                 ¿Deseas analizar tu caché de mercado o resolver una duda técnica sobre tu próximo bolo con el Oráculo Astra?
               </p>
               <Link
-                href="/cotizador"
+                href="/presupuesto"
                 className="block w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-center rounded-xl font-bold uppercase tracking-wider"
               >
                 Abrir Cotizador S-Class
