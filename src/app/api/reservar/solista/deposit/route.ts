@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import crypto from 'crypto';
+import { z } from 'zod';
 import { checkDateAvailability, lockDateAtomically, unlockDateAtomically } from '@/lib/availability/atomicDateLockEngine';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import { DEPOSITO_STRIPE_EUR, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
@@ -134,9 +135,26 @@ interface DepositRequestError {
  * Narrowing tipado y sanitización del payload. Cero `any`: `req.json()` es
  * `unknown` hasta que este guardián lo convierte en un contrato verificable.
  */
+const SolistaDepositEnvelopeSchema = z.object({
+  fecha: z.string().trim().min(8),
+  formato: z.string().trim().max(MAX_FORMATO_CHARS).optional(),
+  distanciaKm: z.union([z.number(), z.string()]),
+  horaFin: z.string().optional(),
+  totalEstimado: z.union([z.number(), z.string()]).optional(),
+  artistProfileId: z.string().optional(),
+  idempotencyKey: z.string().optional(),
+  landingSlug: z.string().optional(),
+  landingCluster: z.string().optional(),
+  landingFormatId: z.string().optional(),
+});
+
 function parseDepositRequest(rawBody: unknown): SanitizedDepositRequest | DepositRequestError {
-  if (typeof rawBody !== 'object' || rawBody === null || Array.isArray(rawBody)) {
-    return { error: 'Payload inválido: se espera un objeto JSON de reserva.' };
+  const envelope = SolistaDepositEnvelopeSchema.safeParse(rawBody);
+  if (!envelope.success) {
+    return {
+      error: 'Payload inválido: se espera un objeto JSON de reserva con fecha y distanciaKm.',
+      code: 'INVALID_PAYLOAD',
+    };
   }
 
   const body = rawBody as DepositRequestBody;

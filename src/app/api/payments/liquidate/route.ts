@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { NexusPayments } from '@/lib/services/nexus_payments';
 
@@ -14,6 +15,7 @@ const LiquidateSchema = z.object({
 // 💰 API LIQUIDACIONES S-CLASS
 // ============================================================================
 export async function POST(req: Request) {
+  const traceId = randomUUID();
   try {
     const rawBody: unknown = await req.json().catch(() => null);
     const parsed = LiquidateSchema.safeParse(rawBody);
@@ -24,6 +26,7 @@ export async function POST(req: Request) {
           errorCode: 'INVALID_PAYLOAD',
           error: 'Datos de liquidación inválidos.',
           details: parsed.error.flatten().fieldErrors,
+          traceId,
         },
         { status: 400 },
       );
@@ -68,9 +71,9 @@ export async function POST(req: Request) {
         { status: 404 },
       );
     }
-    console.error('❌ [LIQUIDATION API ERROR]', error instanceof Error ? error.message : 'UNKNOWN');
+    console.error('❌ [LIQUIDATION API ERROR]', traceId, error instanceof Error ? error.message : 'UNKNOWN');
     return NextResponse.json(
-      { ok: false, errorCode: 'LIQUIDATION_INTERNAL_ERROR', error: 'Fallo crítico en el nexo de liquidación.' },
+      { ok: false, errorCode: 'LIQUIDATION_INTERNAL_ERROR', error: 'Fallo crítico en el nexo de liquidación.', traceId },
       { status: 500 },
     );
   }

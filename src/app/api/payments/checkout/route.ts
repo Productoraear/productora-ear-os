@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import { createCheckoutSession } from '@/lib/payments';
 import {
   CANONICAL_DEPOSIT_CENTS,
@@ -56,8 +58,23 @@ function isValidEmail(value: unknown): value is string {
  * Respuesta de rechazo: SIEMPRE HTTP 400 con `errorCode` público.
  * Cero `422` y cero `500` con `error.message` interno en este circuito (P0-1).
  */
-function reject(errorCode: StripeAmountRejectionCode | string, details: string, status: 400 | 502 | 503 = 400) {
-  return NextResponse.json({ ok: false, error: errorCode, errorCode, details }, { status });
+const CheckoutEnvelopeSchema = z.object({
+  orderId: z.string().trim().min(1).optional(),
+  concept: z.string().trim().min(1).optional(),
+  amount: z.number().finite(),
+  currency: z.string().trim().length(3).optional(),
+  customerEmail: z.string().trim().email().optional(),
+  metadata: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
+  priceLock: z.unknown().optional(),
+});
+
+function reject(
+  errorCode: StripeAmountRejectionCode | string,
+  details: string,
+  status: 400 | 502 | 503 = 400,
+  traceId?: string,
+) {
+  return NextResponse.json({ ok: false, error: errorCode, errorCode, details, traceId }, { status });
 }
 
 /**
@@ -218,18 +235,24 @@ function parseCheckoutRequest(payload: unknown): CheckoutRequest | null {
   };
 }
 export async function POST(request: NextRequest) {
+  const traceId = randomUUID();
   let payload: unknown;
 
   try {
     payload = await request.json();
   } catch {
-    return reject('INVALID_JSON', 'El cuerpo de la petición no es JSON válido.');
+    return reject('INVALID_JSON', 'El cuerpo de la petición no es JSON válido.', 400, traceId);
+  }
+
+  const envelope = CheckoutEnvelopeSchema.safeParse(payload);
+  if (!envelope.success) {
+    return reject('INVALID_PAYLOAD', 'Payload de checkout inválido o incompleto.', 400, traceId);
   }
 
   const checkout = parseCheckoutRequest(payload);
 
   if (!checkout) {
-    return reject('INVALID_JSON', 'Payload de checkout inválido o incompleto.');
+    return reject('INVALID_JSON', 'Payload de checkout inválido o incompleto.', 400, traceId);
   }
 
   // ── BARRERA 1 · MONEDA (lista blanca de la pasarela) ───────────────────────
@@ -325,11 +348,12 @@ export async function POST(request: NextRequest) {
     );
   } catch (error: unknown) {
     // 503 + código público: el mensaje interno de Stripe NUNCA viaja al cliente.
-    console.error('❌ [PAYMENTS_CHECKOUT_STRIPE_ERROR]:', error instanceof Error ? error.message : 'unknown');
+    console.error('❌ [PAYMENTS_CHECKOUT_STRIPE_ERROR]:', traceId, error instanceof Error ? error.message : 'unknown');
     return reject(
       'STRIPE_CHECKOUT_UNAVAILABLE',
       'La pasarela de pago no está disponible en este momento.',
       503,
+      traceId,
     );
   }
 }

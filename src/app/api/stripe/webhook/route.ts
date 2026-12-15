@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { createHash } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 import { prisma } from '@/lib/prisma';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import {
@@ -69,9 +69,9 @@ const WEBHOOK_ERROR_CODES = Object.freeze({
   LEDGER_PERSIST_FAILED: 'LEDGER_PERSIST_FAILED',
 } as const);
 
-/** Respuesta 4xx/5xx instrumentada: `errorCode` público + `ok:false`. */
-function webhookReject(errorCode: string, details: string, status: 400 | 500 | 503) {
-  return NextResponse.json({ ok: false, error: errorCode, errorCode, details }, { status });
+/** Respuesta 4xx/5xx instrumentada: `errorCode` público + `ok:false` + `traceId`. */
+function webhookReject(errorCode: string, details: string, status: 400 | 500 | 503, traceId = randomUUID()) {
+  return NextResponse.json({ ok: false, error: errorCode, errorCode, details, traceId }, { status });
 }
 
 /**
