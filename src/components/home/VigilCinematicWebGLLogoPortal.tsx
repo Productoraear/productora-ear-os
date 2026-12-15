@@ -139,8 +139,11 @@ export function VigilCinematicWebGLLogoPortal({ activeVertical = 'default', vert
     const uMouseLoc = gl.getUniformLocation(program, 'u_mouse');
     const uVerticalColorLoc = gl.getUniformLocation(program, 'u_vertical_color');
 
-    let animId: number;
-    let startTime = performance.now();
+    let animId: number | null = null;
+    const startTime = performance.now();
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isVisible = true;
+    let isTabActive = document.visibilityState === 'visible';
 
     const resize = () => {
       if (!canvas) return;
@@ -154,33 +157,78 @@ export function VigilCinematicWebGLLogoPortal({ activeVertical = 'default', vert
       }
     };
 
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
-
-    const render = (now: number) => {
+    const drawFrame = (elapsedSec: number) => {
       if (!gl) return;
-      const elapsed = (now - startTime) * 0.001;
-
       gl.useProgram(program);
       gl.enableVertexAttribArray(posAttrLoc);
       gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
       gl.vertexAttribPointer(posAttrLoc, 2, gl.FLOAT, false, 0, 0);
 
       gl.uniform2f(uResLoc, canvas.width, canvas.height);
-      gl.uniform1f(uTimeLoc, elapsed);
+      gl.uniform1f(uTimeLoc, elapsedSec);
       gl.uniform2f(uMouseLoc, 0.5, 0.5);
       if (uVerticalColorLoc) {
         gl.uniform3f(uVerticalColorLoc, colorRef.current[0], colorRef.current[1], colorRef.current[2]);
       }
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    const stopLoop = () => {
+      if (animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    };
+
+    const render = (now: number) => {
+      if (reducedMotionQuery.matches || !isVisible || !isTabActive) {
+        animId = null;
+        return;
+      }
+      drawFrame((now - startTime) * 0.001);
       animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    const syncLoop = () => {
+      if (reducedMotionQuery.matches) {
+        stopLoop();
+        drawFrame(0);
+        return;
+      }
+      if (isVisible && isTabActive && animId === null) {
+        animId = requestAnimationFrame(render);
+      } else if ((!isVisible || !isTabActive) && animId !== null) {
+        stopLoop();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        syncLoop();
+      },
+      { threshold: 0.01 },
+    );
+    observer.observe(canvas);
+
+    const onVisibilityChange = () => {
+      isTabActive = document.visibilityState === 'visible';
+      syncLoop();
+    };
+    const onReducedMotionChange = () => syncLoop();
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    syncLoop();
 
     return () => {
-      cancelAnimationFrame(animId);
+      stopLoop();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      reducedMotionQuery.removeEventListener('change', onReducedMotionChange);
       window.removeEventListener('resize', resize);
       if (gl && program) gl.deleteProgram(program);
     };

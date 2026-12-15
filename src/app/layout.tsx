@@ -37,7 +37,6 @@ import { RoleSkinProvider } from "@/app/context/RoleSkinProvider";
 import { SovereignProvider } from "@/shared/context/SovereignContext";
 import { AtmosphereProvider } from "@/app/context/AtmosphereProvider";
 import { EventCartProvider } from "@/context/EventCartContext";
-import SmoothScrollProvider from '@/app/context/SmoothScrollProvider';
 import { ThemeProvider } from "@/app/context/ThemeContext";
 import { TenantRoleProvider } from "@/contexts/TenantRoleContext";
 import { MobileExperienceProvider } from "@/lib/config/mobile-experience-store";
@@ -166,7 +165,6 @@ export default function RootLayout({
                     <AtmosphereProvider>
                       <EventCartProvider>
                         <CartProvider>
-                          <SmoothScrollProvider>
                             {/* `id="app-shell"` + `overflow-x: clip` (globals.css):
                                 este wrapper es `relative` ⇒ es el bloque contenedor de
                                 todos los descendientes `position:absolute`. Un `clip` en
@@ -199,7 +197,6 @@ export default function RootLayout({
                               <GlobalLiveVisualEditor />
                               {process.env.NODE_ENV === 'development' && <DevVisualAuditor />}
                             </div>
-                          </SmoothScrollProvider>
                         </CartProvider>
                       </EventCartProvider>
                     </AtmosphereProvider>

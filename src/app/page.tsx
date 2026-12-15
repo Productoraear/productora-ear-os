@@ -2,6 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import HomeVerticalsCinematic from '@/components/home/HomeVerticalsCinematic';
 import SovereignScrollytellingStage from '@/components/spatial/SovereignScrollytellingStage';
+import { GpuParallaxLayer, SovereignTabularCounter } from '@/components/ui/SovereignMotionPrimitives';
+import { MapPin, ShieldCheck, Music, Truck } from 'lucide-react';
+import {
+  TARIFA_BASE_SOLISTA_EUR,
+  DEPOSITO_STRIPE_EUR,
+  LOGISTICA_KM_EXENTOS,
+} from '@/lib/constants/ear-os-ssot';
+import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { listHomeActs } from '@/lib/home-acts/home-acts-store';
 
 export const metadata: Metadata = {
@@ -49,10 +57,46 @@ export default async function Home(): Promise<React.JSX.Element> {
   const snapshot = await listHomeActs();
   const activeActs = snapshot.acts.filter((act) => act.isActive);
   const acts = activeActs.length > 0 ? activeActs : snapshot.acts;
+  const totalProvinces = Object.keys(PROVINCIAS_52_GRAPH).length;
 
   return (
     <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#030305] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
       <HomeVerticalsCinematic acts={acts} mode={snapshot.mode} />
+      <section
+        aria-label="Indicadores operativos"
+        className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+      >
+        <GpuParallaxLayer speed={0.04} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+            <MapPin className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+            <div className="text-2xl font-semibold text-[#f4f4f5]">
+              <SovereignTabularCounter value={totalProvinces} />
+            </div>
+            <p className="mt-1 text-xs text-white/60">Provincias cubiertas</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+            <Music className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+            <div className="text-2xl font-semibold text-[#f4f4f5]">
+              <SovereignTabularCounter value={TARIFA_BASE_SOLISTA_EUR} suffix=" €" />
+            </div>
+            <p className="mt-1 text-xs text-white/60">Tarifa base oficial</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+            <ShieldCheck className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+            <div className="text-2xl font-semibold text-[#f4f4f5]">
+              <SovereignTabularCounter value={DEPOSITO_STRIPE_EUR} suffix=" €" />
+            </div>
+            <p className="mt-1 text-xs text-white/60">Fianza deducible</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+            <Truck className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+            <div className="text-2xl font-semibold text-[#f4f4f5]">
+              <SovereignTabularCounter value={LOGISTICA_KM_EXENTOS} suffix=" km" />
+            </div>
+            <p className="mt-1 text-xs text-white/60">Desplazamiento incluido</p>
+          </div>
+        </GpuParallaxLayer>
+      </section>
       <SovereignScrollytellingStage />
     </main>
   );
