@@ -391,7 +391,7 @@ export default function SolistaReservationPage() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            venueName: 'Evento Solista S-Class',
+            venueName: 'Evento Solista · Edwin Agudelo',
             venueType,
             guestCount,
             destinationProvince: provinceForRadar,

@@ -15,8 +15,9 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Edwin Agudelo · Cantante y Mariachi de Gala | EAR OS',
-  description: `Cantante y compositor arropado por la figura del mariachi. Disponibilidad mundial 24/7 con exclusividad absoluta en la fecha. Tarifa solista ${TARIFA_BASE_SOLISTA_EUR} €. Sonorización Bose F1 sonido profesional Bose F1.`,
+  title: 'Edwin Agudelo · Tenor, Mariachi y Gala en Directo | EAR',
+  description:
+    'Contrata a Edwin Agudelo en toda España: formato solista desde 350 € o mariachi de 5, 9 y 13 músicos con sonido profesional y fianza protegida.',
 };
 
 const WHATSAPP_URL = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;

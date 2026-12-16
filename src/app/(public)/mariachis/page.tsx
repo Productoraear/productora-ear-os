@@ -207,8 +207,11 @@ export default function MariachisPage() {
           </h1>
 
           <p className="max-w-3xl text-sm sm:text-base md:text-xl text-white/80 font-sans leading-relaxed font-light">
-            Sin llamadas a ciegas ni regateos interminables. Selecciona tu formación desde solista de gala hasta ensamble monumental,
-            calcula la distancia exacta en kilómetros desde la sede más cercana y asegura tu fecha en segundos con un
+            Sin llamadas a ciegas ni regateos interminables. Selecciona tu agrupación de mariachis (5, 9 o 13 músicos) —y si buscas formato solista visita{' '}
+            <a href="/reservar/solista" className="text-[#ecb613] underline">
+              /reservar/solista
+            </a>
+            — y asegura tu fecha en segundos con un
             <strong className="text-white font-semibold"> depósito de 100 € en Stripe</strong> (100% deducible de la liquidación final).
           </p>
 
@@ -397,7 +400,7 @@ export default function MariachisPage() {
             <span className="text-5xl font-black font-mono text-[#ecb613]/60">01</span>
             <h3 className="text-xl font-bold font-syne text-white">Elige Formato y Destino</h3>
             <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
-              Selecciona entre solista de gala, cuarteto, ensamble imperial o sinfónico. Nuestro motor calcula la distancia exacta por GPS y te muestra el precio final cerrado.
+              Selecciona entre formación de 5, 9 o 13 músicos. Nuestro motor calcula la distancia exacta y te muestra el precio final cerrado.
             </p>
           </div>
 

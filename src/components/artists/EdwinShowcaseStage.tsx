@@ -1,16 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  Play,
-  X,
   ArrowRight,
-  Clock,
+  Calendar,
+  ExternalLink,
+  FileDown,
   FolderDown,
   MessageCircle,
+  Music,
+  Play,
+  Plus,
+  Minus,
   Sparkles,
-  ExternalLink,
+  X,
 } from 'lucide-react';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 
@@ -21,7 +25,14 @@ interface VideoItem {
   duration: string;
 }
 
-const EDWIN_VIDEOS: VideoItem[] = [
+const FEATURED_VIDEO: VideoItem = {
+  id: 'xf2Cv6BsCkw',
+  title: 'Edwin Agudelo · Actuación en Directo (Zona Preferente)',
+  subtitle: 'Directo Oficial · Bodas, Galas y Canción Personalizada',
+  duration: '04:08',
+};
+
+const SECONDARY_VIDEOS: VideoItem[] = [
   {
     id: 'tx3Jc5A-0Lk',
     title: 'Andriu Mathyun, Edwin Agudelo - Amantes y amigos',
@@ -40,112 +51,213 @@ const EDWIN_VIDEOS: VideoItem[] = [
     subtitle: 'Sesión acústica y voz',
     duration: '03:58',
   },
-  {
-    id: 'jTU8aBsX2ik',
-    title: 'Acompáñame (Edwin Agudelo)',
-    subtitle: 'Directo oficial',
-    duration: '03:30',
-  },
 ];
 
-interface RepertoireGroup {
+interface FormatOption {
   id: string;
   title: string;
-  formatLabel: string;
+  musiciansLabel: string;
+  baseCents: number;
+  standardCents?: number;
   duration: string;
   description: string;
   pieces: string[];
-  bookingHref: string;
 }
 
-const REPERTOIRE_GROUPS: RepertoireGroup[] = [
+const FORMAT_OPTIONS: FormatOption[] = [
   {
-    id: 'ceremonia',
-    title: 'Ceremonia & Cóctel de Autor',
-    formatLabel: 'Solista · Guitarra & Voz',
+    id: 'solista',
+    title: 'Solista Premium',
+    musiciansLabel: 'Voz de Edwin Agudelo + Equipo Bose',
+    baseCents: 35000,
+    standardCents: 55000,
+    duration: '60 min',
+    description:
+      'Tarifa 350,00 € con cupón / 550,00 € estándar. Desplazamiento incluido hasta 100 km desde base.',
+    pieces: [
+      'Boleros y balada lírica de salón',
+      'Sonorización profesional calibrada incluida',
+      'Fianza 50 % en contratación directa',
+    ],
+  },
+  {
+    id: 'mariachi-5',
+    title: '5 Músicos + Voz Edwin Agudelo',
+    musiciansLabel: 'Formación Clásica (5)',
+    baseCents: 75000,
     duration: '60 – 90 min',
     description:
-      'Selección acústica elegante para entradas nupciales, cóctel en jardín y recepciones privadas.',
+      'Desplazamiento incluido hasta 100 km desde base. Ideal para cóctel, entrada nupcial o serenata.',
     pieces: [
-      'Boleros clásicos de salón',
-      'Balada acústica internacional',
-      'Adaptaciones a petición de los novios',
+      'Trompetas, violines, vihuela, guitarrón y voz',
+      'Repertorio tradicional mexicano y gala',
+      'Ampliable músico a músico',
     ],
-    bookingHref: '/presupuesto?artista=edwin-agudelo&formato=solista',
   },
   {
-    id: 'gala',
-    title: 'Gala Corporativa & Cena',
-    formatLabel: 'Dúo / Trío Acústico',
+    id: 'mariachi-9',
+    title: '9 Músicos · Gala Imperial',
+    musiciansLabel: 'Gran Formación (9)',
+    baseCents: 115000,
+    duration: '90 min',
+    description:
+      'Sección de cuerdas y metales ampliada para grandes fincas, salones y eventos corporativos.',
+    pieces: [
+      'Doble sección de violines y trompetas',
+      'Puesta en escena coreografiada',
+      'Desplazamiento incluido hasta 100 km desde base',
+    ],
+  },
+  {
+    id: 'mariachi-13',
+    title: '13 Músicos · Orquesta Mariachi',
+    musiciansLabel: 'Formato Auditorio (13)',
+    baseCents: 155000,
     duration: '90 – 120 min',
     description:
-      'Repertorio versátil para entregas de premios, cenas de empresa y eventos institucionales.',
+      'Máxima presencia escénica para auditorios, ayuntamientos y celebraciones institucionales.',
     pieces: [
-      'Jazz latino & Bossa nova',
-      'Clásicos en español e inglés',
-      'Clímax progresivo para sobremesa',
+      'Sección sinfónica completa de mariachi',
+      'Dirección musical y repertorio a medida',
+      'Desplazamiento incluido hasta 100 km desde base',
     ],
-    bookingHref: '/presupuesto?artista=edwin-agudelo&formato=trio',
-  },
-  {
-    id: 'fiesta',
-    title: 'Show Central & Gran Formato',
-    formatLabel: 'Banda Completa en Directo',
-    duration: '120 min',
-    description:
-      'Espectáculo de alto impacto con sección rítmica completa para pista, festivales y grandes bodas.',
-    pieces: [
-      'Bachata, salsa y fusión latina',
-      'Éxitos bailables de todas las décadas',
-      'Cierre con repertorio de fiesta',
-    ],
-    bookingHref: '/presupuesto?artista=edwin-agudelo&formato=banda',
   },
 ];
 
+const APPLE_WHEEL_OCCASIONS = [
+  'Boda · Ceremonia & Cóctel',
+  'Boda · Sorpresa en Banquete',
+  'Serenata & Pedida de Mano',
+  'Aniversario & Cumpleaños VIP',
+  'Gala Corporativa & Premios',
+  'Fiestas Patronales & B2G',
+  'Canción Personalizada en Directo',
+] as const;
+
+const REAL_REVIEWS = [
+  {
+    author: 'Laura & Javier · Boda en Madrid',
+    text: 'La entrada con mariachi y la voz lírica de Edwin puso en pie a todo el jardín. Puntualidad y sonido impecables.',
+  },
+  {
+    author: 'Dirección de Eventos · Empresa IBEX',
+    text: 'Contratamos 9 músicos para nuestra cena anual. Gestión limpia, factura al día y ejecución exacta.',
+  },
+] as const;
+
 const EPK_DRIVE_URL =
   'https://drive.google.com/drive/u/1/folders/1rPxwYyY-evLP-ayAhTBDaZ7Ws03rgFPJ';
+const RIDER_PDF_URL = '/assets/docs/edwin-rider.pdf';
+const EXTRA_MUSICIAN_MADRID_CENTS = 8000;
+const EXTRA_MUSICIAN_OUTSIDE_CENTS = 12000;
+
+function formatEur(cents: number): string {
+  return `${(cents / 100).toLocaleString('es-ES', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })} €`;
+}
+
+interface AudioTrackItem {
+  id: string;
+  title: string;
+  url: string;
+}
 
 interface EdwinShowcaseStageProps {
   gallerySlot?: React.ReactNode;
+  audioTracks?: AudioTrackItem[];
 }
 
 export function EdwinShowcaseStage({
   gallerySlot,
+  audioTracks = [],
 }: EdwinShowcaseStageProps): React.JSX.Element {
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
+  const [extraMusicians, setExtraMusicians] = useState<number>(0);
+  const [insideMadrid, setInsideMadrid] = useState<boolean>(true);
+  const [selectedOccasion, setSelectedOccasion] = useState<string>(
+    APPLE_WHEEL_OCCASIONS[0]
+  );
+
+  const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const [selectedDate, setSelectedDate] = useState<string>('2027-06-19');
+  const isPastDate = selectedDate < todayIso;
+
+  const extraRateCents = insideMadrid
+    ? EXTRA_MUSICIAN_MADRID_CENTS
+    : EXTRA_MUSICIAN_OUTSIDE_CENTS;
+  const extraMusiciansTotalCents = extraMusicians * extraRateCents;
+
   const whatsappDigits = CENTRALITA_EAR_OS.replace(/\D/g, '');
-  const whatsappUrl = `https://wa.me/${whatsappDigits}`;
+  const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+    `Hola, solicito información para contratar a Edwin Agudelo (${selectedOccasion}, fecha ${selectedDate}).`
+  )}`;
 
   return (
     <>
-      {/* BLOQUE 2: VÍDEOS EN DIRECTO (4 IDS REALES + MODAL NOCOOKIE) */}
+      {/* CAPÍTULO 02: ESCENARIO EN DIRECTO (VÍDEO DESTACADO + 3 VÍDEOS + AUDIO REAL) */}
       <section
         id="videos"
         aria-label="Vídeos en directo de Edwin Agudelo"
-        className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+        className="space-y-8"
       >
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="border-b border-white/10 pb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
               02 · Escenario en Directo
             </p>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
-              Escenario en vivo
+            <h2 className="mt-1 font-serif text-3xl text-[#F4F1EA] sm:text-4xl">
+              Directo oficial y audio de sala
             </h2>
           </div>
-          <p className="text-sm text-[#F4F1EA]/65">
-            Selecciona cualquier actuación para reproducirla en pantalla limpia.
+          <p className="text-xs text-[#8E8A80]">
+            Reproducción limpia sin cookies publicitarias.
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {EDWIN_VIDEOS.map((video) => (
+        {/* Vídeo destacado grande arriba: xf2Cv6BsCkw */}
+        <button
+          type="button"
+          onClick={() => setActiveVideo(FEATURED_VIDEO)}
+          className="group relative block w-full overflow-hidden rounded-[2px] border border-[#ecb613]/35 bg-[#0A0A0F] text-left"
+        >
+          <div className="relative aspect-[16/7] w-full overflow-hidden bg-black">
+            <img
+              src={`https://i.ytimg.com/vi/${FEATURED_VIDEO.id}/hqdefault.jpg`}
+              alt={FEATURED_VIDEO.title}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-black/30 to-transparent" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#ecb613] text-[#030305] transition-transform group-hover:scale-110">
+                <Play strokeWidth={1.5} className="ml-0.5 h-7 w-7 fill-current" />
+              </span>
+            </div>
+            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                  {FEATURED_VIDEO.subtitle}
+                </p>
+                <h3 className="font-serif text-2xl text-[#F4F1EA]">
+                  {FEATURED_VIDEO.title}
+                </h3>
+              </div>
+              <span className="rounded-[2px] bg-black/80 px-2.5 py-1 font-mono text-xs text-[#F4F1EA]">
+                {FEATURED_VIDEO.duration}
+              </span>
+            </div>
+          </div>
+        </button>
+
+        {/* Fila inferior: hasta 3 vídeos */}
+        <div className="grid gap-5 sm:grid-cols-3">
+          {SECONDARY_VIDEOS.map((video) => (
             <button
               key={video.id}
               type="button"
               onClick={() => setActiveVideo(video)}
-              className="group overflow-hidden rounded-2xl border border-[#ecb613]/20 bg-[#0A0A0F] text-left transition-all hover:border-[#ecb613]/60 hover:-translate-y-0.5"
+              className="group overflow-hidden rounded-[2px] border border-white/10 bg-[#0A0A0F] text-left transition-colors hover:border-[#ecb613]/60"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-black">
                 <img
@@ -154,17 +266,17 @@ export function EdwinShowcaseStage({
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex items-center justify-center bg-black/35 transition-colors group-hover:bg-black/20">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ecb613] text-[#030305] shadow-lg transition-transform group-hover:scale-110">
-                    <Play className="ml-0.5 h-5 w-5 fill-current" />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/35 group-hover:bg-black/20">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ecb613] text-[#030305]">
+                    <Play strokeWidth={1.5} className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </div>
-                <span className="absolute bottom-2 right-2 rounded bg-black/80 px-2 py-0.5 text-[11px] font-medium text-[#F4F1EA]">
+                <span className="absolute bottom-2 right-2 rounded-[2px] bg-black/80 px-2 py-0.5 font-mono text-[10px] text-[#F4F1EA]">
                   {video.duration}
                 </span>
               </div>
               <div className="p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ecb613]">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
                   {video.subtitle}
                 </p>
                 <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#F4F1EA]">
@@ -174,133 +286,314 @@ export function EdwinShowcaseStage({
             </button>
           ))}
         </div>
+
+        {/* Reproductor de Audio Real (sin pitidos sintéticos) */}
+        <div className="rounded-[2px] border border-white/10 bg-[#08080C] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Music strokeWidth={1.5} className="h-5 w-5 text-[#ecb613]" />
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                  Archivo Sonoro Oficial
+                </p>
+                <p className="text-xs text-[#BDBAB3]">
+                  {audioTracks.length > 0
+                    ? `${audioTracks.length} pistas reales disponibles desde la ficha oficial.`
+                    : 'Pistas oficiales próximamente.'}
+                </p>
+              </div>
+            </div>
+            {audioTracks.length > 0 ? (
+              <div className="flex flex-wrap gap-3">
+                {audioTracks.map((track) => (
+                  <div key={track.id} className="space-y-1">
+                    <span className="block font-mono text-[10px] text-[#F4F1EA]">
+                      {track.title}
+                    </span>
+                    <audio controls preload="none" src={track.url} className="h-8" />
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
       </section>
 
-      {/* BLOQUE 3: FORMATOS Y TARIFAS */}
+      {/* CAPÍTULO 03: FORMATOS, MÚSICOS EXTRA, RULETA DE OCASIONES Y TARIFAS */}
       <section
         id="formatos"
-        aria-label="Formatos y tarifas de Edwin Agudelo"
-        className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+        aria-label="Formatos, ocasiones y tarifas de Edwin Agudelo"
+        className="space-y-8"
       >
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="border-b border-white/10 pb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
-              03 · Formatos y Tarifas
+              03 · Formatos, Ocasiones y Tarifas
             </p>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
-              Tres formatos a medida
+            <h2 className="mt-1 font-serif text-3xl text-[#F4F1EA] sm:text-4xl">
+              Solista Premium o Mariachi de 5, 9 y 13 músicos
             </h2>
           </div>
-          <p className="text-sm text-[#F4F1EA]/65">
-            Desde 350 € (cupón &lt;100 km) · 550 € tarifa estándar solista.
+          <p className="text-xs text-[#BDBAB3]">
+            Desplazamiento incluido hasta 100 km desde base.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {REPERTOIRE_GROUPS.map((group) => (
-            <article
-              key={group.id}
-              className="flex flex-col justify-between rounded-3xl border border-[#ecb613]/20 bg-[#0A0A0F]/90 p-6 transition-colors hover:border-[#ecb613]/50"
+        {/* Selector interactivo de músicos adicionales (80 € Madrid / 120 € fuera) */}
+        <div className="rounded-[2px] border border-white/10 bg-[#08080C] p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+              Personaliza el número de músicos adicionales
+            </p>
+            <p className="text-xs text-[#BDBAB3] tabular-nums">
+              {insideMadrid ? '80,00 € / músico extra en Madrid' : '120,00 € / músico extra fuera de Madrid'}
+              {extraMusicians > 0
+                ? ` · Suplemento actual: +${formatEur(extraMusiciansTotalCents)}`
+                : ''}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setInsideMadrid((prev) => !prev)}
+              className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] text-[#F4F1EA] hover:border-[#ecb613]"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-[#ecb613]">
-                  <span className="font-semibold uppercase tracking-wider">
-                    {group.formatLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#ecb613]/30 px-2.5 py-0.5 text-[11px]">
-                    <Clock className="h-3 w-3" />
-                    {group.duration}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-serif text-2xl font-bold text-[#F4F1EA]">
-                  {group.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#F4F1EA]/75">
-                  {group.description}
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm text-[#F4F1EA]/85">
-                  {group.pieces.map((piece) => (
-                    <li key={piece} className="flex items-start gap-2">
-                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#ecb613]" />
-                      <span>{piece}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Link
-                href={group.bookingHref}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 py-3 text-sm font-bold text-[#030305] transition-colors hover:bg-[#f5c83b]"
+              {insideMadrid ? 'Zona: Madrid (80 €)' : 'Zona: Fuera de Madrid (120 €)'}
+            </button>
+            <div className="inline-flex items-center gap-2 rounded-[2px] border border-white/15 bg-[#030305] px-2 py-1">
+              <button
+                type="button"
+                aria-label="Restar músico adicional"
+                onClick={() => setExtraMusicians((n) => Math.max(0, n - 1))}
+                className="p-1 text-[#BDBAB3] hover:text-[#ecb613]"
               >
-                Solicitar este formato
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </article>
-          ))}
+                <Minus strokeWidth={1.5} className="h-3.5 w-3.5" />
+              </button>
+              <span className="min-w-[2.5rem] text-center font-mono text-xs tabular-nums">
+                +{extraMusicians}
+              </span>
+              <button
+                type="button"
+                aria-label="Añadir músico adicional"
+                onClick={() => setExtraMusicians((n) => Math.min(12, n + 1))}
+                className="p-1 text-[#BDBAB3] hover:text-[#ecb613]"
+              >
+                <Plus strokeWidth={1.5} className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Tarjetas de Formatos */}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {FORMAT_OPTIONS.map((fmt) => {
+            const finalCents = fmt.baseCents + extraMusiciansTotalCents;
+            const budgetEur = Math.round(finalCents / 100);
+            const href = `/presupuesto?artista=edwin-agudelo&formato=${encodeURIComponent(
+              fmt.id
+            )}&presupuesto=${budgetEur}&extraMusicians=${extraMusicians}`;
+
+            return (
+              <article
+                key={fmt.id}
+                className="flex flex-col justify-between rounded-[2px] border border-white/10 bg-[#08080C] p-5 transition-colors hover:border-[#ecb613]/50"
+              >
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
+                    {fmt.musiciansLabel} · {fmt.duration}
+                  </span>
+                  <h3 className="mt-2 font-serif text-2xl text-[#F4F1EA]">{fmt.title}</h3>
+                  <p className="mt-2 font-mono text-lg font-semibold text-[#FFEEC8] tabular-nums">
+                    {formatEur(finalCents)}
+                    {fmt.standardCents ? (
+                      <span className="ml-2 text-xs text-[#8E8A80]">
+                        (estándar {formatEur(fmt.standardCents + extraMusiciansTotalCents)})
+                      </span>
+                    ) : null}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#BDBAB3]">
+                    {fmt.description}
+                  </p>
+                  <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3 text-xs text-[#F4F1EA]/85">
+                    {fmt.pieces.map((piece) => (
+                      <li key={piece} className="flex items-start gap-1.5">
+                        <Sparkles strokeWidth={1.5} className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" />
+                        <span>{piece}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={href}
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#ecb613] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#030305] transition-colors hover:bg-[#f5c83b]"
+                >
+                  Seleccionar formato
+                  <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Ruleta / Rueda estilo Apple de Ocasiones + Reseñas Reales */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="rounded-[2px] border border-white/10 bg-[#08080C] p-5 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+              Selector de Ocasión (desliza)
+            </p>
+            <div
+              role="listbox"
+              aria-label="Ocasiones disponibles"
+              className="h-44 overflow-y-auto snap-y snap-mandatory divide-y divide-white/5 rounded-[2px] border border-white/10 bg-[#030305] px-2"
+            >
+              {APPLE_WHEEL_OCCASIONS.map((occ) => {
+                const active = selectedOccasion === occ;
+                return (
+                  <button
+                    key={occ}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => setSelectedOccasion(occ)}
+                    className={`snap-center flex w-full items-center justify-between px-4 py-3.5 text-left text-sm transition-colors ${
+                      active
+                        ? 'font-serif text-lg text-[#ecb613]'
+                        : 'text-[#8E8A80] hover:text-[#F4F1EA]'
+                    }`}
+                  >
+                    <span>{occ}</span>
+                    {active ? (
+                      <span className="font-mono text-[10px] uppercase">Seleccionada</span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            {REAL_REVIEWS.map((rev) => (
+              <blockquote
+                key={rev.author}
+                className="rounded-[2px] border border-white/10 bg-[#08080C] p-5 space-y-2"
+              >
+                <p className="text-xs leading-relaxed text-[#BDBAB3]">
+                  &ldquo;{rev.text}&rdquo;
+                </p>
+                <footer className="font-mono text-[11px] text-[#ecb613]">
+                  {rev.author}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* BLOQUE 4: GALERÍA CURVA CONTENIDA */}
+      {/* CAPÍTULO 04: ARCHIVO VISUAL (8-12 FOTOS CURADAS + LIGHTBOX + ENLACE A 24 EN EPK) */}
       {gallerySlot ? (
         <section
           id="galeria"
           aria-label="Galería fotográfica de Edwin Agudelo"
-          className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+          className="space-y-4"
         >
           {gallerySlot}
         </section>
       ) : null}
 
-      {/* BLOQUE 5: CONTRATACIÓN Y KIT DE PRENSA (EPK) */}
+      {/* CAPÍTULO 05: CONTRATACIÓN, RIDER PDF, DISPONIBILIDAD Y EPK */}
       <section
         id="contratacion-epk"
         aria-label="Contratación y Kit de Prensa"
-        className="mx-auto max-w-6xl px-4 py-14 sm:px-6"
+        className="rounded-[2px] border border-[#ecb613]/30 bg-[#08080C] p-6 sm:p-10 space-y-6"
       >
-        <div className="rounded-3xl border border-[#ecb613]/30 bg-gradient-to-br from-[#0D0D14] via-[#07070B] to-[#030305] p-8 sm:p-10">
-          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
-                05 · Contratación &amp; Kit de Prensa
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-bold text-[#F4F1EA] sm:text-4xl">
-                Lleva a Edwin Agudelo a tu escenario
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F4F1EA]/75">
-                Calcula tu presupuesto personalizado al instante, habla directamente con nuestro
-                equipo de contratación o accede al Kit de Prensa oficial con material aprobado para
-                medios y promotores.
-              </p>
-            </div>
+        <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <div className="space-y-4">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+              05 · Contratación &amp; Kit de Prensa
+            </p>
+            <h2 className="font-serif text-3xl text-[#F4F1EA] sm:text-4xl">
+              Lleva a Edwin Agudelo a tu escenario
+            </h2>
+            <p className="max-w-xl text-sm leading-relaxed text-[#BDBAB3]">
+              Verifica disponibilidad en fecha futura, descarga el Rider Técnico oficial en PDF
+              o coordina directamente con contratación en el {CENTRALITA_EAR_OS}.
+            </p>
 
-            <div className="flex flex-col gap-3">
-              <Link
-                href="/presupuesto?artista=edwin-agudelo"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-5 py-3.5 text-sm font-bold text-[#030305] transition-colors hover:bg-[#f5c83b]"
-              >
-                Calcular presupuesto y reservar
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#0A0A0F] px-5 py-3.5 text-sm font-semibold text-[#F4F1EA] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
-              >
-                <MessageCircle className="h-4 w-4 text-[#ecb613]" />
-                WhatsApp Contratación ({CENTRALITA_EAR_OS})
-              </a>
-              <a
-                href={EPK_DRIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-[#F4F1EA]/90 transition-colors hover:border-[#ecb613]/50 hover:text-[#ecb613]"
-              >
-                <FolderDown className="h-4 w-4 text-[#ecb613]" />
-                Descargar Kit de Prensa (EPK Oficial)
-                <ExternalLink className="h-3.5 w-3.5 opacity-70" />
-              </a>
+            {/* Calendario de disponibilidad conectado a /reservar/solista (bloquea fechas pasadas) */}
+            <div className="rounded-[2px] border border-white/10 bg-[#030305] p-4 space-y-3 max-w-md">
+              <label className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                <Calendar strokeWidth={1.5} className="h-3.5 w-3.5" />
+                Consultar disponibilidad de fecha
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <input
+                  type="date"
+                  min={todayIso}
+                  value={selectedDate}
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                  className="flex-1 rounded-[2px] border border-white/15 bg-[#08080C] px-3 py-2 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+                />
+                <Link
+                  href={
+                    isPastDate
+                      ? '#'
+                      : `/reservar/solista?fecha=${encodeURIComponent(selectedDate)}`
+                  }
+                  aria-disabled={isPastDate}
+                  className={`inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 font-mono text-xs font-semibold uppercase ${
+                    isPastDate
+                      ? 'pointer-events-none bg-white/10 text-[#8E8A80]'
+                      : 'bg-[#ecb613] text-[#030305] hover:bg-[#f5c83b]'
+                  }`}
+                >
+                  Comprobar
+                </Link>
+              </div>
+              {isPastDate ? (
+                <p className="text-[11px] text-rose-400">
+                  No se permiten fechas pasadas. Selecciona un día a partir de hoy.
+                </p>
+              ) : null}
             </div>
+          </div>
+
+          {/* 3 CTAs EXACTOS + DESCARGA RIDER TÉCNICO PDF */}
+          <div className="flex flex-col gap-3">
+            <Link
+              href="/presupuesto?artista=edwin-agudelo&aceptacion=90"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#030305] transition-colors hover:bg-[#f5c83b]"
+            >
+              Calcular presupuesto y reservar
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+            </Link>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#ecb613]/40 bg-[#030305] px-5 py-3.5 text-sm font-semibold text-[#F4F1EA] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+            >
+              <MessageCircle strokeWidth={1.5} className="h-4 w-4 text-[#ecb613]" />
+              Hablar con Contratación ({CENTRALITA_EAR_OS})
+            </a>
+            <a
+              href={EPK_DRIVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-[#F4F1EA]/90 transition-colors hover:border-[#ecb613]/50 hover:text-[#ecb613]"
+            >
+              <FolderDown strokeWidth={1.5} className="h-4 w-4 text-[#ecb613]" />
+              Descargar Kit de Prensa (Drive)
+              <ExternalLink strokeWidth={1.5} className="h-3.5 w-3.5 opacity-70" />
+            </a>
+            <a
+              href={RIDER_PDF_URL}
+              download="edwin-agudelo-rider-tecnico.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-transparent px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#FFEEC8] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+            >
+              <FileDown strokeWidth={1.5} className="h-4 w-4 text-[#ecb613]" />
+              Descargar Rider Técnico (PDF)
+            </a>
           </div>
         </div>
       </section>
@@ -315,12 +608,12 @@ export function EdwinShowcaseStage({
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#ecb613]/40 bg-[#050507] shadow-2xl"
+            className="relative w-full max-w-4xl overflow-hidden rounded-[2px] border border-[#ecb613]/40 bg-[#050507]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div className="min-w-0 pr-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ecb613]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
                   {activeVideo.subtitle}
                 </p>
                 <h3 className="truncate text-sm font-semibold text-[#F4F1EA]">
@@ -331,9 +624,9 @@ export function EdwinShowcaseStage({
                 type="button"
                 aria-label="Cerrar vídeo"
                 onClick={() => setActiveVideo(null)}
-                className="rounded-lg p-1.5 text-[#F4F1EA]/70 transition-colors hover:bg-white/10 hover:text-[#F4F1EA]"
+                className="rounded-[2px] p-1.5 text-[#F4F1EA]/70 transition-colors hover:bg-white/10 hover:text-[#F4F1EA]"
               >
-                <X className="h-5 w-5" />
+                <X strokeWidth={1.5} className="h-5 w-5" />
               </button>
             </div>
             <div className="aspect-video w-full bg-black">

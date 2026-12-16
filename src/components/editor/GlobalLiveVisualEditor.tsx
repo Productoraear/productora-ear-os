@@ -107,15 +107,15 @@ export function GlobalLiveVisualEditor() {
     setSelectedElement(null);
     setToolbarPos(null);
 
-    // El constructor S-Class estará disponible en localhost (desarrollo activo), rutas admin (/admin, /command-center), o con ?admin=true / ?edit=1 / ear_admin_mode
-    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     const isAdminRoute = Boolean(
       path.startsWith('/admin') ||
       path.startsWith('/command-center')
     );
-    const hasAdminParam = window.location.search.includes('admin=true') || window.location.search.includes('edit=1');
-    const hasAdminStorage = localStorage.getItem('ear_admin_mode') === 'true';
-    setIsAdminMode(isLocalhost || isAdminRoute || hasAdminParam || hasAdminStorage);
+    const hasAdminSession =
+      typeof document !== 'undefined' &&
+      (document.cookie.includes('ear_role=admin') ||
+        document.cookie.includes('ear_auth_signal='));
+    setIsAdminMode(hasAdminSession && isAdminRoute);
 
     const loadMutations = async () => {
       let localMutations: Record<string, BlockMutation> = {};

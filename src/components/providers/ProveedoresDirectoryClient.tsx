@@ -1620,10 +1620,38 @@ export function ProveedoresDirectoryClient({
                               </button>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setUnlockNotice(
-                                    `Desbloqueo directo opcional (${CONTACT_DIRECT_UNLOCK_EUR},00 €) disponible tras activación de pasarela. Mientras tanto puedes coordinar gratis por Centralita +34 693 693 048.`
-                                  );
+                                onClick={async () => {
+                                  setUnlockNotice('Iniciando pasarela segura (10,00 €)...');
+                                  try {
+                                    const res = await fetch('/api/providers/contact-unlock', {
+                                      method: 'POST',
+                                      headers: { 'Content-Type': 'application/json' },
+                                      body: JSON.stringify({
+                                        providerSlug:
+                                          activeModalProvider.slug || String(activeModalProvider.id),
+                                        providerName: activeModalProvider.name,
+                                        returnPath: '/proveedores',
+                                      }),
+                                      signal: AbortSignal.timeout(8000),
+                                    });
+                                    const json = (await res.json()) as {
+                                      ok?: boolean;
+                                      url?: string;
+                                      error?: string;
+                                    };
+                                    if (res.ok && json.ok && json.url) {
+                                      window.location.href = json.url;
+                                      return;
+                                    }
+                                    setUnlockNotice(
+                                      json.error ??
+                                        'No se pudo abrir la pasarela. Puedes consultar gratis en Centralita +34 693 693 048.'
+                                    );
+                                  } catch {
+                                    setUnlockNotice(
+                                      'Error de conexión. Puedes consultar gratis por Centralita +34 693 693 048.'
+                                    );
+                                  }
                                 }}
                                 className="inline-flex items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2.5 text-xs font-medium text-[#ecb613] hover:bg-[#ecb613]/20 transition-colors"
                               >

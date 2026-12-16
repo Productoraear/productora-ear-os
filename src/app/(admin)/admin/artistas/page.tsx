@@ -1,6 +1,7 @@
 import React from 'react';
 import { prisma } from '@/lib/prisma';
 import { ArtistMultimediaStudio } from '@/components/admin/ArtistMultimediaStudio';
+import ArtistMediaUploader from '@/components/artists/ArtistMediaUploader';
 import {
   ArtistShowcaseConfigSchema,
   DEFAULT_EDWIN_SHOWCASE_CONFIG,
@@ -36,8 +37,9 @@ export default async function AdminArtistasPage(): Promise<React.JSX.Element> {
 
   return (
     <main className="min-h-screen bg-[#030305] px-4 py-8 sm:px-8">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl space-y-8">
         <ArtistMultimediaStudio initialConfig={initialConfig} />
+        <ArtistMediaUploader />
       </div>
     </main>
   );

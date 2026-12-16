@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronUp, ChevronDown, Pause, Play } from 'lucide-react';
+import { ChevronUp, ChevronDown, Maximize2, Pause, Play, X } from 'lucide-react';
 import { FocusPullFrame } from '@/components/ui/ViewfinderPrimitives';
 import type { GaleriaFotoSeo } from '@/lib/artists/edwin-galeria';
 
@@ -30,6 +30,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
   const [dragOffset, setDragOffset] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const pointerRef = useRef<{ active: boolean; startY: number; dragging: boolean }>({
@@ -224,6 +225,15 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
             </button>
             <button
               type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label="Abrir fotografía a pantalla completa"
+              className="flex h-9 items-center gap-1.5 rounded-full border border-[#ecb613]/40 bg-black/70 px-3 text-xs text-[#ecb613] hover:bg-[#ecb613] hover:text-[#030305]"
+            >
+              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Ampliar</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? 'Reanudar galería' : 'Pausar galería'}
               className="flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-3 text-xs text-[#F4F1EA] hover:border-[#ecb613]/60 hover:text-[#ecb613]"
@@ -234,6 +244,59 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
           </div>
         </div>
       </div>
+
+      {/* LIGHTBOX A PANTALLA COMPLETA CON BRACKETS 1PX Y PIE EDITORIAL */}
+      {lightboxOpen && activeItem ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeItem.title}
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full border border-[#ecb613]/40 bg-[#050507] p-3 sm:p-5 rounded-[2px]"
+          >
+            <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-4 w-4 border-l border-t border-[#ecb613]" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-4 w-4 border-r border-t border-[#ecb613]" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-4 w-4 border-b border-l border-[#ecb613]" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-4 w-4 border-b border-r border-[#ecb613]" />
+
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <span className="font-mono text-xs text-[#ecb613]">
+                {activeIdx + 1} / {count} · {activeItem.title}
+              </span>
+              <button
+                type="button"
+                aria-label="Cerrar lightbox"
+                onClick={() => setLightboxOpen(false)}
+                className="rounded-[2px] p-1 text-[#F4F1EA]/80 hover:text-[#ecb613]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="relative max-h-[72vh] overflow-hidden bg-black">
+              <img
+                src={activeItem.src}
+                alt={activeItem.alt}
+                className="mx-auto max-h-[72vh] w-auto object-contain"
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#BDBAB3]">
+              <p>{activeItem.caption || activeItem.alt}</p>
+              <a
+                href="https://drive.google.com/drive/u/1/folders/1rPxwYyY-evLP-ayAhTBDaZ7Ws03rgFPJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[11px] text-[#ecb613] hover:underline"
+              >
+                Ver las 24 fotos oficiales en EPK →
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
