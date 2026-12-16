@@ -7,16 +7,16 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Artistas para Eventos | EAR OS',
+  title: 'Artistas para Eventos y Bodas en Directo | Productora EAR',
   description:
-    'Contrata artistas en directo para bodas, eventos corporativos y celebraciones privadas. Tarifa solista transparente y reserva inmediata.',
+    'Contrata artistas en directo para bodas, eventos corporativos y celebraciones privadas en toda España con tarifa oficial transparente y reserva garantizada.',
   alternates: {
     canonical: '/artistas/eventos',
   },
   openGraph: {
-    title: 'Artistas para Eventos | EAR OS',
+    title: 'Artistas para Eventos y Bodas en Directo | Productora EAR',
     description:
-      'Contrata artistas en directo para bodas, eventos corporativos y celebraciones privadas. Tarifa solista transparente y reserva inmediata.',
+      'Contrata artistas en directo para bodas, eventos corporativos y celebraciones privadas en toda España con tarifa oficial transparente y reserva garantizada.',
     url: '/artistas/eventos',
     type: 'website',
   },

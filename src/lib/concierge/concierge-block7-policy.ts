@@ -45,6 +45,9 @@ export const ConciergeChatRequestSchema = z.object({
     })
     .optional(),
   adminAssistantMode: z.boolean().optional(),
+  sendEmailSummary: z.boolean().optional(),
+  paymentConfirmed: z.boolean().optional(),
+  isPaidCategoryClient: z.boolean().optional(),
   emailSummaryRequest: z
     .object({
       recipientEmail: z.string().trim().email().max(180).optional(),

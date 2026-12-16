@@ -8,6 +8,7 @@ import {
   Montserrat,
 } from "next/font/google";
 import "./globals.css";
+import { RgpdConsentBanner } from "@/components/legal/RgpdConsentBanner";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -141,7 +142,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <VimumeThemeInjector />
-        {/* Google Analytics 4 (GA4) */}
+        {/* Google Analytics 4 (GA4) + Consent Mode v2 (bloqueado hasta consentimiento RGPD explícito) */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || 'G-W0JKLSZRQV'}`}
           strategy="afterInteractive"
@@ -150,20 +151,42 @@ export default function RootLayout({
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            var hasConsent = false;
+            try { hasConsent = window.localStorage.getItem('ear_rgpd_consent') === 'accepted'; } catch (e) {}
+            gtag('consent', 'default', {
+              analytics_storage: hasConsent ? 'granted' : 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
             gtag('js', new Date());
             gtag('config', '${process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || 'G-W0JKLSZRQV'}', {
               page_path: window.location.pathname,
+              anonymize_ip: true
+            });
+            window.addEventListener('ear:rgpd-consent-accepted', function() {
+              gtag('consent', 'update', { analytics_storage: 'granted' });
             });
           `}
         </Script>
         {process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID && (
           <Script id="microsoft-clarity" strategy="afterInteractive">
             {`
-              (function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID}");
+              (function(){
+                function loadClarity() {
+                  if (window.__earClarityLoaded) return;
+                  window.__earClarityLoaded = true;
+                  (function(c,l,a,r,i,t,y){
+                      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                  })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID}");
+                }
+                try {
+                  if (window.localStorage.getItem('ear_rgpd_consent') === 'accepted') loadClarity();
+                } catch (e) {}
+                window.addEventListener('ear:rgpd-consent-accepted', loadClarity);
+              })();
             `}
           </Script>
         )}
@@ -207,6 +230,7 @@ export default function RootLayout({
                               <UnifiedSearch />
                               <SovereignCartDrawer />
                               <GlobalLiveVisualEditor />
+                              <RgpdConsentBanner />
                               {process.env.NODE_ENV === 'development' && <DevVisualAuditor />}
                             </div>
                           </PersistentAudioProvider>

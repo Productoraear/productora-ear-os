@@ -191,14 +191,31 @@ export async function POST(request: Request) {
     }
 
     const bodyRecord = rawBody as Record<string, unknown>;
-    const { message, pathname: rawPathname, emailSummaryRequest, adminAssistantMode } = parsedBody.data;
+    const {
+      message,
+      pathname: rawPathname,
+      emailSummaryRequest,
+      sendEmailSummary,
+      paymentConfirmed,
+      isPaidCategoryClient,
+      adminAssistantMode,
+    } = parsedBody.data;
     const provinceSlug = typeof bodyRecord.provinceSlug === 'string' ? bodyRecord.provinceSlug : undefined;
     const categorySlug = typeof bodyRecord.categorySlug === 'string' ? bodyRecord.categorySlug : undefined;
     const activeAsin = parsedBody.data.activeEntity?.asin || (typeof bodyRecord.asin === 'string' && bodyRecord.asin.trim() ? bodyRecord.asin.trim() : undefined);
     const activeEntityName = parsedBody.data.activeEntity?.name || (typeof bodyRecord.entityName === 'string' && bodyRecord.entityName.trim() ? bodyRecord.entityName.trim() : undefined);
     const safePathname = rawPathname ?? '';
 
-    if (emailSummaryRequest && !canSendConciergeEmailSummary(emailSummaryRequest)) {
+    const wantsEmailSummary =
+      sendEmailSummary === true ||
+      Boolean(emailSummaryRequest) ||
+      bodyRecord.sendEmailSummary === true;
+    const effectiveEmailAuth = {
+      paymentConfirmed: emailSummaryRequest?.paymentConfirmed ?? paymentConfirmed ?? (bodyRecord.paymentConfirmed === true),
+      isPaidCategoryClient: emailSummaryRequest?.isPaidCategoryClient ?? isPaidCategoryClient ?? (bodyRecord.isPaidCategoryClient === true),
+    };
+
+    if (wantsEmailSummary && !canSendConciergeEmailSummary(effectiveEmailAuth)) {
       void recordConciergeAuditEvent({
         traceId,
         action: 'concierge.email_summary_blocked',

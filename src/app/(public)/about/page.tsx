@@ -3,13 +3,13 @@ import { Suspense } from 'react';
 import About from '@/widgets/about/AboutWidget';
 import SocialImpactWidget from '@/widgets/about/SocialImpactWidget';
 
-const SITE_URL = 'https://productoraear.com';
+const SITE_URL = 'https://www.productoraear.com';
 const PAGE_PATH = '/about';
-const PAGE_TITLE = 'Quiénes Somos | Productora EAR';
+const PAGE_TITLE = 'Quiénes Somos | Productora EAR · Bodas y Eventos España';
 const PAGE_DESCRIPTION =
-  'Productora EAR: casa productora audiovisual en México. Dirección creativa, producción ejecutiva y postproducción para marcas, artistas y proyectos culturales. Portafolio, equipo y metodología de trabajo.';
+  'Productora EAR en España: dirección artística, música en directo, fincas verificadas y producción integral de bodas, empresas e instituciones con reserva protegida.';
 const OG_DESCRIPTION =
-  'Casa productora audiovisual en México. Dirección creativa, producción ejecutiva y postproducción para marcas, artistas y proyectos culturales.';
+  'Dirección artística, música en directo, fincas verificadas y producción integral de eventos en las 52 provincias de España.';
 
 export const metadata: Metadata = {
   title: {
@@ -19,14 +19,12 @@ export const metadata: Metadata = {
   description: PAGE_DESCRIPTION,
   keywords: [
     'Productora EAR',
-    'productora audiovisual',
+    'producción de eventos España',
     'quiénes somos',
-    'casa productora México',
-    'dirección creativa',
+    'música en directo bodas',
+    'dirección artística',
     'producción ejecutiva',
-    'postproducción',
-    'impacto social',
-    'S-Class',
+    'impacto social VIMUME',
   ],
   alternates: {
     canonical: PAGE_PATH,

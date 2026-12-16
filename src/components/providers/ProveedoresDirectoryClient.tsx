@@ -1064,7 +1064,7 @@ export function ProveedoresDirectoryClient({
                   Directorio de Proveedores con Sello Verificado
                 </h1>
                 <p className="text-neutral-400 text-xs sm:text-sm max-w-3xl font-light leading-relaxed">
-                  Selección de profesionales de España. El seguro de RC de 1.000.000 €, el rider acústico y la reserva protegida de 100,00 € se acreditan ficha a ficha: solo las fichas con teléfono real verificable muestran el sello S-Class.
+                  Selección de profesionales de España. El seguro de RC de 1.000.000 €, la cobertura acústica y la reserva protegida de 100,00 € se acreditan ficha a ficha: solo las fichas con acreditación completada muestran el distintivo de proveedor verificado.
                 </p>
               </div>
 

@@ -52,6 +52,7 @@ export default function robots(): MetadataRoute.Robots {
                     '/nexus/',
                     '/portal/',
                     '/login',
+                    '/login/',
                     '/proveedores/prov-',
                 ],
             },

@@ -851,7 +851,17 @@ export async function POST(req: Request): Promise<NextResponse> {
     const traceId = randomUUID();
 
     const rawRecord = rawBody as Record<string, unknown>;
-    if (rawRecord.emailSummaryRequest && !canSendConciergeEmailSummary(rawRecord.emailSummaryRequest as { paymentConfirmed?: boolean; isPaidCategoryClient?: boolean })) {
+    const wantsEmailSummary =
+      rawRecord.sendEmailSummary === true || Boolean(rawRecord.emailSummaryRequest);
+    const emailReqObj = (rawRecord.emailSummaryRequest ?? {}) as {
+      paymentConfirmed?: boolean;
+      isPaidCategoryClient?: boolean;
+    };
+    const effectiveEmailAuth = {
+      paymentConfirmed: emailReqObj.paymentConfirmed ?? (rawRecord.paymentConfirmed === true),
+      isPaidCategoryClient: emailReqObj.isPaidCategoryClient ?? (rawRecord.isPaidCategoryClient === true),
+    };
+    if (wantsEmailSummary && !canSendConciergeEmailSummary(effectiveEmailAuth)) {
       void recordConciergeAuditEvent({
         traceId,
         action: 'agents.chat.email_summary_blocked',

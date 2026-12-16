@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "generatedOffline": true,
+  "sources": [
+    "Productora Ear Estructura.xmind",
+    "Productora Ear centro gravitacional .xmind",
+    "Servicios para Eventos - Productora EAR.pdf",
+    "2. Catálogo de Equipos.pdf",
+    "2. Subsubsecciones para Equipos de Sonido.pdf"
+  ],
+  "divisions": [
+    {
+      "id": "artistas",
+      "label": "Artistas y Representación",
+      "directoryCategory": "Música",
+      "presupuestoCategory": "musica",
+      "items": [
+        { "slug": "solistas-y-tenores", "label": "Solistas y Tenores de Gala", "parent": "Representación" },
+        { "slug": "mariachi-de-gala", "label": "Mariachi de Gala y Serenatas", "parent": "Representación" },
+        { "slug": "agrupaciones-y-orquestas", "label": "Agrupaciones y Orquestas en Directo", "parent": "Representación" },
+        { "slug": "giras-y-produccion-en-vivo", "label": "Giras y Producción en Vivo", "parent": "Giras y Producción en Vivo" },
+        { "slug": "academia-ear-studio", "label": "Academia EAR Studio y Masterclasses", "parent": "Academia y Formación" }
+      ]
+    },
+    {
+      "id": "eventos",
+      "label": "Eventos y Celebraciones",
+      "directoryCategory": "Fincas",
+      "presupuestoCategory": "finca",
+      "items": [
+        { "slug": "bodas-y-enlaces", "label": "Bodas y Enlaces Civiles o Religiosos", "parent": "De terceros (Particulares / B2C)" },
+        { "slug": "conciertos-y-galas", "label": "Conciertos, Festivales de Autor y Galas", "parent": "Propios" },
+        { "slug": "fechas-senaladas", "label": "Fechas Señaladas y Aniversarios", "parent": "De terceros (Particulares / B2C)" }
+      ]
+    },
+    {
+      "id": "empresas",
+      "label": "Empresas y Producción Técnica",
+      "directoryCategory": "DJs",
+      "presupuestoCategory": "sonido",
+      "items": [
+        { "slug": "galas-y-cenas-empresa", "label": "Galas y Cenas de Empresa", "parent": "Clientes corporativos (Demanda B2B)" },
+        { "slug": "congresos-y-ferias", "label": "Congresos, Ferias y Lanzamientos de Producto", "parent": "Clientes corporativos (Demanda B2B)" },
+        { "slug": "altavoces-y-sonido-profesional", "label": "Altavoces y Sistemas de Sonido Line Array", "parent": "Equipos de Sonido" },
+        { "slug": "microfonos-profesionales", "label": "Micrófonos Profesionales Inalámbricos", "parent": "Equipos de Sonido" },
+        { "slug": "mezcladores-de-sonido", "label": "Mezcladores de Sonido Digitales", "parent": "Equipos de Sonido" },
+        { "slug": "iluminacion-y-luces-escenario", "label": "Sistemas de Iluminación y Luces de Escenario LED", "parent": "Equipos de Iluminación" },
+        { "slug": "pantallas-led-y-proyeccion", "label": "Pantallas LED, Proyección Visual y Cámaras", "parent": "Equipos Audiovisuales" },
+        { "slug": "catering-y-mobiliario", "label": "Catering, Brasas y Mobiliario de Eventos", "parent": "Proveedores (Oferta / Arsenal)" },
+        { "slug": "transporte-vip", "label": "Transporte VIP e Invitados", "parent": "Proveedores (Oferta / Arsenal)" }
+      ]
+    },
+    {
+      "id": "instituciones",
+      "label": "Instituciones y B2G",
+      "directoryCategory": "Producción",
+      "presupuestoCategory": "b2g",
+      "items": [
+        { "slug": "fiestas-patronales", "label": "Fiestas Patronales y Programación Municipal", "parent": "Ayuntamientos (Contratos Menores)" },
+        { "slug": "programacion-navidad", "label": "Iluminación y Eventos de Navidad", "parent": "Ayuntamientos (Contratos Menores)" },
+        { "slug": "audiovisuales-y-pantallas-b2g", "label": "Audiovisuales y Pantallas Institucionales", "parent": "Ayuntamientos (Contratos Menores)" },
+        { "slug": "ferias-fitur-y-galas", "label": "Ferias Institucionales (FITUR), Cenas de Estado y Recepciones", "parent": "Gobiernos y Diputaciones" },
+        { "slug": "proyecto-vimume", "label": "Proyecto VIMUME (Música y Bienestar para Mayores)", "parent": "Proyecto Vimume" }
+      ]
+    }
+  ]
+}
