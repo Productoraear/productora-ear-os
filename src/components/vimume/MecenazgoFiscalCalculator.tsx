@@ -409,7 +409,7 @@ export function MecenazgoFiscalCalculator({
 
             <div className="flex items-center justify-center gap-2 text-[10px] font-mono text-zinc-500">
               <Lock size={11} />
-              <span>Transacción con firma SHA-256 • Pasarela Stripe SSL 256-bit</span>
+              <span>Transacción con registro verificado • Pasarela Stripe SSL 256-bit</span>
             </div>
           </div>
         </div>
@@ -499,7 +499,7 @@ export function MecenazgoFiscalCalculator({
                 <div className="space-y-1 border-t border-white/10 pt-3">
                   <div className="text-[10px] text-purple-400 uppercase font-bold">Sello Criptográfico Inmutable:</div>
                   <div className="text-[9px] text-zinc-500 break-all bg-black/80 p-2 rounded border border-white/5">
-                    SHA-256: {modelo182Draft.firmaCriptograficaSha256}
+                    Código de verificación: {modelo182Draft.firmaCriptograficaSha256}
                   </div>
                 </div>
 
@@ -550,7 +550,7 @@ export function MecenazgoFiscalCalculator({
                             Impacto Social SROI Generado: ${modelo182Draft.detalleAportacion.sroiGenerado.toFixed(2)} €
                           </div>
                           <div style="margin: 15px 0; border: 1px solid #ccc; padding: 15px; border-radius: 6px; font-size: 10px;">
-                            <strong>FIRMA DIGITAL SHA-256:</strong><br/>
+                            <strong>SELLO DE AUTENTICIDAD:</strong><br/>
                             ${modelo182Draft.firmaCriptograficaSha256}
                           </div>
                           <p style="font-size: 10px; color: #666;">${modelo182Draft.avisoLegalAeat}</p>

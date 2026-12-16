@@ -108,12 +108,12 @@ const FLOW_STEPS: readonly {
 }[] = Object.freeze([
   {
     title: '1 · El cliente cotiza',
-    text: 'Elige formato, dirección y hora. El motor SSOT devuelve precio cerrado con logística y rider en 60 segundos.',
+    text: 'Elige formato, dirección y hora. Nuestro sistema devuelve tarifa oficial garantizada con logística y rider en 60 segundos.',
     icon: 'quote',
   },
   {
     title: '2 · Deposita 100 €',
-    text: 'Stripe (reserva segura) con hash SHA-256. El importe es 100 % deducible del total del evento.',
+    text: 'Stripe (reserva segura) con acuerdo verificado. El importe es 100 % deducible del total del evento.',
     icon: 'lock',
   },
   {
@@ -316,7 +316,7 @@ export default function MariachiJoinNetwork({
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
               <Wallet size={13} />
-              Tarifas cerradas del SSOT
+              Tarifas oficiales garantizadas
             </span>
             <h2 className="font-syne text-3xl sm:text-4xl font-black uppercase text-white">
               Lo que cobra el cliente, sin regateo
@@ -399,7 +399,7 @@ export default function MariachiJoinNetwork({
           <p className="flex items-start gap-2 text-[11px] text-white/50 leading-relaxed">
             <CreditCard size={14} className="mt-0.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
             <span>
-              Logística S-Class: {euro(LOGISTICA_EUR_PER_KM).replace('.', ',')} / km a partir del km{' '}
+              Logística profesional: {euro(LOGISTICA_EUR_PER_KM).replace('.', ',')} / km a partir del km{' '}
               {LOGISTICA_KM_EXENTOS} desde la base fiscal del proveedor hasta el evento. El Hub
               Méntrida solo aplica a Edwin Agudelo y empresas con base en Méntrida.
             </span>

@@ -592,7 +592,7 @@ export default function VimumePortalPage() {
                 <VimumeField
                   id="rsc-email"
                   label="Email de contacto (opcional)"
-                  hint="No se almacena: se convierte en huella SHA-256 antes de salir del servidor."
+                  hint="No se almacena: se convierte en registro verificado antes de salir del servidor."
                 >
                   <input
                     id="rsc-email"
@@ -858,7 +858,7 @@ export default function VimumePortalPage() {
                     <span className="text-white break-all">{certificate.expedienteId}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[#030305] border border-white/10">
-                    <span className="block text-zinc-500 text-[10px]">SHA-256 DEL PAYLOAD</span>
+                    <span className="block text-zinc-500 text-[10px]">SELLO DE AUTENTICIDAD</span>
                     <span className="text-white break-all" title={certificate.payloadSha256}>
                       {certificate.payloadSha256.slice(0, 24)}…
                     </span>
@@ -958,7 +958,7 @@ export default function VimumePortalPage() {
                       </div>
                     </dl>
                     <p className="mt-3 text-[10px] text-zinc-500 font-mono break-all">
-                      SHA-256 del split: {certificate.split.sha256Hash.slice(0, 32)}…
+                      Código de verificación: {certificate.split.sha256Hash.slice(0, 32)}…
                     </p>
                   </div>
                 </div>
@@ -1009,7 +1009,7 @@ export default function VimumePortalPage() {
                       </h3>
                       <p className="text-[11px] leading-relaxed text-zinc-400">
                         El órgano contratante no es donante: la Ley 49/2002 no genera deducción en esta vía.
-                        La factura se presenta por FACe con el DIR3 declarado y el IVA aplicado es el del SSOT.
+                        La factura se presenta por FACe con el DIR3 declarado y el IVA aplicado es el oficial vigente.
                       </p>
                     </div>
                   )}

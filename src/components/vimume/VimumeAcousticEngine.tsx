@@ -180,7 +180,7 @@ export const VimumeAcousticEngine: React.FC = () => {
                   }`}
                 >
                   <Sparkles size={13} className="mx-auto mb-1" />
-                  <span>S-Class</span>
+                  <span>Estándar Clínico</span>
                 </button>
 
                 <button
@@ -272,7 +272,7 @@ export const VimumeAcousticEngine: React.FC = () => {
       <div className="p-4 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
         <div className="flex items-center gap-2.5 text-zinc-300">
           <ShieldCheck size={18} className="text-[#ecb613] shrink-0" />
-          <span>Arreglos Acústicos Bose a sonido profesional calibrado • Ponderación A calibrada &lt; 75 dB SPL • Certificado SHA-256</span>
+          <span>Arreglos Acústicos Bose a sonido profesional calibrado • Ponderación A calibrada &lt; 75 dB SPL • Registro Verificado</span>
         </div>
         <span className="text-[#ecb613] font-bold shrink-0">
           ESTÁNDAR GERIÁTRICO ACREDITADO

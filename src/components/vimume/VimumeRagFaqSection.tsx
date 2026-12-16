@@ -72,7 +72,7 @@ export function VimumeRagFaqSection() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[10px] font-mono tracking-widest uppercase font-bold">
             <HelpCircle size={13} className="text-[#8b5cf6]" />
-            <span>BASE RAG SSOT // BLOQUE 7 DEL CUESTIONARIO MAESTRO (Q121-Q140)</span>
+            <span>PREGUNTAS FRECUENTES // PROTOCOLO CLÍNICO VIMUME</span>
           </div>
           <h3 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne tracking-tight">
             Consultas de Autoridad <span className="text-[#8b5cf6]">Clínica & Jurídica</span>

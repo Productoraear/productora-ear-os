@@ -222,7 +222,7 @@ export function LiveSonometryGuard({
                   onClick={generateAcousticCertificate}
                   className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-mono flex items-center gap-2 transition-all cursor-pointer shadow-lg"
                 >
-                  <Download className="w-3.5 h-3.5" /> Generar Acta Acústica SHA-256
+                  <Download className="w-3.5 h-3.5" /> Generar Acta Acústica Verificada
                 </button>
               )}
             </div>
