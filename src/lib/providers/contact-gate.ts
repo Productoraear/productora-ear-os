@@ -255,7 +255,7 @@ export function resolvePublicProviderDisplayName(input: ProviderIdentityGateInpu
   const loc = String(input.municipality || input.province || 'España').split(',')[0].trim() || 'España';
   const code = formatProtectedProviderCode(input.id ?? input.slug, cleanRealName);
 
-  return `Proveedor Homologado S-Class #${code} · ${catLabel} (${loc})`;
+  return `Proveedor Homologado #${code} · ${catLabel} (${loc})`;
 }
 
 /**

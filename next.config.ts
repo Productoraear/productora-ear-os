@@ -376,6 +376,16 @@ const nextConfig: NextConfig = {
         destination: "/presupuesto",
         permanent: true,
       },
+      {
+        source: "/otzarreta",
+        destination: "/ezkertza-berria",
+        permanent: true,
+      },
+      {
+        source: "/otzarreta/:path*",
+        destination: "/ezkertza-berria",
+        permanent: true,
+      },
       // Unificación de verticales heredadas /universo/* hacia el embudo unificado
       {
         source: "/universo/musica",

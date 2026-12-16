@@ -3,8 +3,6 @@ import { resolveSitemapOrigin } from '@/lib/seo/canonicalSite';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { MARIACHI_LANDINGS } from '@/lib/mariachi/mariachiLandingCatalog';
 import { ARTIST_OCCASIONS } from '@/lib/artists/artist-occasions';
-import { OTZARRETA_LANDINGS } from '@/lib/seo/otzarreta-dominance-engine';
-import { OTZARRETA_126_LANDINGS } from '@/lib/seo/otzarreta-126-cluster-engine';
 import { MARIACHI_LANDINGS as CENTRALITA_LANDINGS } from '@/lib/seo/centralita-mariachis-dominance-engine';
 import { EVENT_LANDINGS } from '@/lib/seo/ear-eventos-dominance-engine';
 import { MUNICIPALITIES_DATASET } from '@/lib/constants/spanish-municipalities';
@@ -176,33 +174,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // puerta de doorway casi idéntica y diluiría el clúster comercial de
     // clientes. Si algún día se indexan, esta exclusión debe revisarse.
 
-    // Clúster Restaurante Ezkertza Berria · Derio (Bizkaia): hub + 126 landings con entidad verificada
-    // (72 geo + 54 intención). Sin entidad verificada detrás no hay URL.
+    // Clúster Restaurante Ezkertza Berria · Derio (Bizkaia): ruta canónica única.
     entries.push({
         url: `${BASE_URL}/ezkertza-berria`,
         lastModified,
         changeFrequency: 'weekly',
         priority: 0.95,
     });
-    for (const landing of OTZARRETA_LANDINGS) {
-        entries.push({
-            url: `${BASE_URL}${landing.path}`,
-            lastModified,
-            changeFrequency: 'weekly',
-            priority: landing.kind === 'geo' ? 0.8 : 0.75,
-        });
-    }
-
-    // Clúster Otzarreta / Ezkertza Berria · Bizkaia / Txorierri: 126 landings transaccionales
-    // (18 municipios × 7 ocasiones de consumo: bodas, ceremonias, empresa, comuniones, asador).
-    for (const landing of OTZARRETA_126_LANDINGS) {
-        entries.push({
-            url: `${BASE_URL}/otzarreta/${landing.slug}`,
-            lastModified,
-            changeFrequency: 'weekly',
-            priority: landing.priority,
-        });
-    }
 
     // Clúster Centralita de Mariachis · España + Europa: hub + 220 landings
     // (160 geo + 60 intención) con operador verificado y depósito deducible.

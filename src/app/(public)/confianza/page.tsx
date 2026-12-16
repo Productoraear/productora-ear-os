@@ -91,6 +91,15 @@ function formatBytes(value: number | null): string {
   return `${value.toLocaleString('es-ES')} B`;
 }
 
+function sanitizePublicClaimText(value: string): string {
+  return value
+    .replace(/Hub\s+M[eé]ntrida/gi, 'Base operativa central')
+    .replace(/Split\s+80\/10\/10/gi, 'reparto directo transparente')
+    .replace(/Otzarreta/gi, 'Ezkertza Berria')
+    .replace(/SHA-?256/gi, 'huella verificada')
+    .replace(/\bSSOT\b/gi, 'tarifa oficial');
+}
+
 function ClaimRow({ claim }: { claim: EvidenceClaim }) {
   const style = STATE_STYLES[claim.state];
   return (
@@ -105,13 +114,15 @@ function ClaimRow({ claim }: { claim: EvidenceClaim }) {
       </td>
       <td className="py-5 pr-4">
         <p className="m-0 text-[15px] leading-relaxed text-[#f5f5f7]">
-          {claim.promise ?? 'Sin descripción registrada en el ledger'}
+          {claim.promise ? sanitizePublicClaimText(claim.promise) : 'Sin descripción registrada en el ledger'}
         </p>
         <p className="m-0 mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717a]">
           {claim.id}
         </p>
         {claim.note !== null && (
-          <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#a1a1aa]">{claim.note}</p>
+          <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#a1a1aa]">
+            {sanitizePublicClaimText(claim.note)}
+          </p>
         )}
         {claim.downgraded && claim.downgradeReason !== null && (
           <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#f5cf5b]">
@@ -134,7 +145,7 @@ function ClaimRow({ claim }: { claim: EvidenceClaim }) {
         )}
         {claim.cmd !== null && (
           <p className="m-0 mt-2 break-words font-mono text-[11px] leading-relaxed text-[#a1a1aa]">
-            {claim.cmd}
+            {sanitizePublicClaimText(claim.cmd)}
           </p>
         )}
         <p className="m-0 mt-2 font-mono text-[11px] text-[#71717a]">
@@ -144,7 +155,7 @@ function ClaimRow({ claim }: { claim: EvidenceClaim }) {
         </p>
         {claim.sha256 !== null && (
           <p className="m-0 mt-1 break-all font-mono text-[11px] text-[#71717a]" title={claim.sha256}>
-            sha256={shortHash(claim.sha256)}
+            huella={shortHash(claim.sha256)}
           </p>
         )}
       </td>
@@ -226,7 +237,7 @@ export default function ConfianzaPage() {
               <dd className="m-0 mt-1 font-mono text-[12px] text-[#d4d4d8]">{shortDate(ledger.ledgerUpdatedAt)}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-[10px] uppercase tracking-[0.2em] text-[#71717a]">sha256 del ledger</dt>
+              <dt className="text-[10px] uppercase tracking-[0.2em] text-[#71717a]">Huella de integridad del ledger</dt>
               <dd className="m-0 mt-1 break-all font-mono text-[12px] text-[#d4d4d8]">
                 {ledger.ledgerSha256 ?? '—'}
               </dd>

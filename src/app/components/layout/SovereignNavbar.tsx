@@ -154,7 +154,7 @@ const SovereignNavbar = () => {
               )}
             </span>
             <span className="text-[8px] font-mono text-zinc-400 uppercase tracking-widest mt-0.5">
-              {pathname?.startsWith('/vimume') ? "Neuroacústica 40Hz" : "Infraestructura S-Class"}
+              {pathname?.startsWith('/vimume') ? "Neuroacústica 40Hz" : "Infraestructura Verificada"}
             </span>
           </div>
         </Link>

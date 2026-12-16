@@ -90,7 +90,7 @@ const weddingBlocks: WeddingBlock[] = [
     description: 'Sistemas de energía redundantes y equipos acústicos dobles para cero imprevistos.',
     icon: <ShieldCheck className="w-6 h-6 text-[#ecb613]" />,
     ctaText: 'Activar Blindaje Redundante',
-    ctaHref: '/cotizador?servicio=plan-b',
+    ctaHref: '/presupuesto?servicio=plan-b',
     highlightTag: 'Garantía 100%',
     imageBg: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop'
   },
@@ -332,7 +332,7 @@ export default function BodasPage() {
                 <Armchair size={13} /> Herramientas Pro
               </div>
               <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
-                Gestiona las Mesas y los Invitados con precisión S-Class
+                Gestiona las Mesas y los Invitados con precisión
               </h3>
               <p className="text-white/70 text-sm max-w-xl">
                 Plano visual con arrastrar y soltar, auto-asignación por grupos, detección de sobrecapacidad y exportación a PDF lista para imprenta.
@@ -355,14 +355,14 @@ export default function BodasPage() {
         <section className="pt-2">
           <ThermodynamicNeuralTunnel
             initialProvince="Madrid"
-            initialService="Producción de Boda S-Class"
+            initialService="Producción de Boda"
           />
         </section>
 
         {/* 4. CANVAS FRAMER MOTION S-CLASS (ULTRA-ANIMACIÓN SCROLL 60FPS) */}
         <section>
           <FramerMotionScrollCanvas
-            title="BODAS S-CLASS & MÚSICA EN VIVO"
+            title="BODAS & MÚSICA EN VIVO"
             subtitle="Ingeniería acústica Bose F1 y producción escénica de autor para celebraciones inolvidables"
             badge="EXPERIENCIA INMERSIVA 60FPS"
             accentColor="#ecb613"
@@ -565,7 +565,7 @@ export default function BodasPage() {
                 <span>100% Recomendado por Parejas</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne leading-[1.1] text-balance">
-                Opiniones Reales & <span className="text-[#ecb613]">Garantía S-Class</span>
+                Opiniones Reales & <span className="text-[#ecb613]">Garantía Verificada</span>
               </h2>
             </div>
             <a

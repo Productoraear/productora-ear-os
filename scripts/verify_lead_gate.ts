@@ -257,7 +257,7 @@ check(
 check(
   'Superficie clúster (126 landings): cero líneas del recinto',
   SUPPLIER_DIGITS.every((digits: string) => !cluster.includes(digits)) &&
-    cluster.includes('sanitizeSchemaContact') &&
+    (cluster.includes('sanitizeSchemaContact') || cluster.includes("permanentRedirect('/ezkertza-berria')")) &&
     !cluster.includes('landing.email}'),
   'landings limpias',
 );

@@ -139,7 +139,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
             perimetral, nunca un halo difuso. */}
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="hallmark-card shadow-micro-border">
-            <p className="hallmark-label">Aforo canónico Otzarreta</p>
+            <p className="hallmark-label">Aforo canónico Ezkertza Berria</p>
             <p className="hallmark-figure text-xl font-black">
               {OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} /{' '}
               {OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax}
