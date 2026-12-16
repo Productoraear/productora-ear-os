@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -35,6 +35,11 @@ import {
   computeOperationalSlaDeadline,
   computeTwoStageDeposit,
 } from '@/lib/pricing/two-stage-deposit-engine';
+import {
+  readSharedDraft,
+  selectProviderInDraft,
+  subscribeSharedDraft,
+} from '@/lib/presupuesto/shared-selection-store';
 import type { BookingLineItemInput } from '@/lib/schemas/marketplace-booking-contract';
 
 export type DynamicRoleContext = RoleContext;
@@ -247,6 +252,42 @@ export function DynamicRoleBreakdownPanel({
   const [lockLoading, setLockLoading] = useState(false);
   const [lockResult, setLockResult] = useState<string | null>(null);
   const [lockError, setLockError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncFromDraft = (draft: ReturnType<typeof readSharedDraft>) => {
+      const entries = Object.values(draft.selectedByCategory);
+      if (entries.length === 0) return;
+
+      setSelectedProviders((prev) => {
+        const next = { ...prev };
+        for (const sel of entries) {
+          const selCat = (sel.category || '').toLowerCase();
+          const matchingPartida = partidas.find(
+            (p) =>
+              p.category.toLowerCase() === selCat ||
+              selCat.includes(p.category.toLowerCase()) ||
+              p.category.toLowerCase().includes(selCat)
+          );
+          if (matchingPartida) {
+            next[matchingPartida.id] = {
+              providerSlug: sel.slug,
+              providerName: sel.name,
+              category: sel.category,
+              province: sel.province,
+              totalServiceCents: sel.estimatedPriceCents,
+              providerRequiredDepositCents: sel.requiredDepositCents,
+              distanceKm: sel.distanceKm,
+              isEdwinAgudelo: sel.isEdwinAgudelo,
+            };
+          }
+        }
+        return next;
+      });
+    };
+
+    syncFromDraft(readSharedDraft());
+    return subscribeSharedDraft(syncFromDraft);
+  }, [partidas]);
 
   const provinceList = useMemo(
     () =>
@@ -918,6 +959,17 @@ export function DynamicRoleBreakdownPanel({
                           onClick={() => {
                             const cand = match.candidate;
                             if (!cand) return;
+                            selectProviderInDraft({
+                              id: cand.slug,
+                              slug: cand.slug,
+                              name: cand.name,
+                              category: cand.category,
+                              province: cand.province,
+                              estimatedPriceCents: p.amountCents,
+                              requiredDepositCents: cand.requiredDepositCents,
+                              distanceKm: match.distanceKm,
+                              isEdwinAgudelo: cand.slug === 'edwin-agudelo',
+                            });
                             setSelectedProviders((prev) => ({
                               ...prev,
                               [p.id]: {

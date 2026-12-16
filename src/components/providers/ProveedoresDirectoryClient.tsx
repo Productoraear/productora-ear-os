@@ -28,6 +28,10 @@ import {
 } from 'lucide-react';
 
 import { useTheme } from '@/app/context/ThemeContext';
+import {
+  discardProviderInDraft,
+  selectProviderInDraft,
+} from '@/lib/presupuesto/shared-selection-store';
 import { AirbnbVendorListingCard } from '@/components/providers/AirbnbVendorListingCard';
 import { BentoFilterBar, type CategoryItem, type SubcategoryItem } from '@/components/providers/BentoFilterBar';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
@@ -1418,18 +1422,56 @@ export function ProveedoresDirectoryClient({
                                 <span className="text-neutral-500 text-sm font-normal">(Cobertura nacional)</span>
                               </span>
                             </div>
-                            <Link
-                              href={`/presupuesto?proveedor=${encodeURIComponent(
-                                activeModalProvider.slug || activeModalProvider.id
-                              )}&categoria=${encodeURIComponent(
-                                activeModalProvider.category || ''
-                              )}&provincia=${encodeURIComponent(
-                                activeModalProvider.province || ''
-                              )}`}
-                              className="inline-flex items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2.5 text-xs font-bold text-[#030305] hover:bg-[#f5c83b] transition-colors"
-                            >
-                              Añadir al presupuesto
-                            </Link>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Link
+                                href={`/presupuesto?proveedor=${encodeURIComponent(
+                                  activeModalProvider.slug || activeModalProvider.id
+                                )}&categoria=${encodeURIComponent(
+                                  activeModalProvider.category || ''
+                                )}&provincia=${encodeURIComponent(
+                                  activeModalProvider.province || ''
+                                )}`}
+                                onClick={() => {
+                                  const rawBase =
+                                    typeof activeModalProvider.basePrice === 'number' &&
+                                    Number.isFinite(activeModalProvider.basePrice) &&
+                                    activeModalProvider.basePrice > 0
+                                      ? Math.round(activeModalProvider.basePrice * 100)
+                                      : 150000;
+                                  const isEdwin =
+                                    (activeModalProvider.slug || activeModalProvider.id) ===
+                                    'edwin-agudelo';
+                                  selectProviderInDraft({
+                                    id: String(activeModalProvider.id),
+                                    slug: activeModalProvider.slug || String(activeModalProvider.id),
+                                    name: activeModalProvider.name,
+                                    category: activeModalProvider.category || 'servicios',
+                                    province: activeModalProvider.province || 'Madrid',
+                                    estimatedPriceCents: rawBase,
+                                    requiredDepositCents: isEdwin
+                                      ? Math.round(rawBase * 0.5)
+                                      : 10000,
+                                    distanceKm: 0,
+                                    isEdwinAgudelo: isEdwin,
+                                  });
+                                }}
+                                className="inline-flex items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2.5 text-xs font-bold text-[#030305] hover:bg-[#f5c83b] transition-colors"
+                              >
+                                Añadir al presupuesto
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  discardProviderInDraft(
+                                    activeModalProvider.slug || String(activeModalProvider.id)
+                                  );
+                                  setActiveModalProvider(null);
+                                }}
+                                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-300 hover:border-rose-400/40 hover:text-rose-300 transition-colors"
+                              >
+                                Descartar
+                              </button>
+                            </div>
                           </div>
                           {activeModalProvider.capacidadMaxPax && (
                             <div className="bg-white/[0.02] hover:bg-white/[0.04] transition-colors p-5 rounded-2xl border border-white/5 sm:col-span-2">

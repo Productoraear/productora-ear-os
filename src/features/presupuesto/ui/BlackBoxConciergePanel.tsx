@@ -2,15 +2,32 @@
 
 const PROVINCIAS_ESPANA_52 = ["Álava","Albacete","Alicante","Almería","Asturias","Ávila","Badajoz","Barcelona","Burgos","Cáceres","Cádiz","Cantabria","Castellón","Ceuta","Ciudad Real","Córdoba","Cuenca","Girona","Granada","Guadalajara","Guipúzcoa","Huelva","Huesca","Islas Baleares","Jaén","La Coruña","La Rioja","Las Palmas","León","Lleida","Lugo","Madrid","Málaga","Melilla","Murcia","Navarra","Ourense","Palencia","Pontevedra","Salamanca","Santa Cruz de Tenerife","Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Vizcaya","Zamora","Zaragoza"] as const;
 
-import React, { useEffect, useState, useTransition } from 'react';
-import { Lock, ShieldCheck, Sparkles, PhoneCall, Clock, CheckCircle2, Loader2 } from 'lucide-react';
+import React, { useCallback, useEffect, useState, useTransition } from 'react';
+import {
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Lock,
+  MapPin,
+  PhoneCall,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Trash2,
+} from 'lucide-react';
 import {
   computeBlackBoxPackAction,
-  matchProvidersForPackAction,
-  type BlackBoxMatchedProvider,
 } from '@/app/(public)/presupuesto/blackbox-actions';
-import { VanguardCalendarPulseIcon, VanguardRadarIcon } from './VanguardAnimatedIcons';
+import { VanguardRadarIcon } from './VanguardAnimatedIcons';
 import type { BlackBoxInput, BlackBoxPackResult } from '@/lib/presupuesto/blackbox-matcher';
+import type { MatchedDirectoryProvider } from '@/app/api/proveedores/match/route';
+import {
+  discardProviderInDraft,
+  readSharedDraft,
+  selectProviderInDraft,
+  subscribeSharedDraft,
+  type SharedPresupuestoDraft,
+} from '@/lib/presupuesto/shared-selection-store';
 
 const EUR = new Intl.NumberFormat('es-ES', {
   minimumFractionDigits: 2,
@@ -78,32 +95,62 @@ export function BlackBoxConciergePanel({
   const [form, setForm] = useState<BlackBoxInput>(initialPack.input);
   const [pack, setPack] = useState<BlackBoxPackResult>(initialPack);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [matchedProviders, setMatchedProviders] = useState<BlackBoxMatchedProvider[]>([]);
+  const [matchedProviders, setMatchedProviders] = useState<MatchedDirectoryProvider[]>([]);
+  const [matchLoading, setMatchLoading] = useState<boolean>(true);
+  const [matchTotal, setMatchTotal] = useState<number>(0);
+  const [sharedDraft, setSharedDraft] = useState<SharedPresupuestoDraft>(() => readSharedDraft());
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    let cancelled = false;
-    void matchProvidersForPackAction(initialPack.input)
-      .then((items) => {
-        if (!cancelled) setMatchedProviders(items);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [initialPack.input]);
+    setSharedDraft(readSharedDraft());
+    return subscribeSharedDraft((next) => setSharedDraft(next));
+  }, []);
+
+  const fetchRealMatches = useCallback(
+    async (criteria: BlackBoxInput, discardedIds: string[]) => {
+      setMatchLoading(true);
+      try {
+        const params = new URLSearchParams({
+          provincia: criteria.provinceOrLocation || 'Madrid',
+          pax: String(criteria.pax || 100),
+          presupuestoMaxCents: String(Math.round((criteria.targetBudgetEur || 12000) * 100)),
+          limit: '6',
+        });
+        if (discardedIds.length > 0) {
+          params.set('excludeIds', discardedIds.join(','));
+        }
+        const res = await fetch(`/api/proveedores/match?${params.toString()}`, {
+          signal: AbortSignal.timeout(8000),
+        });
+        const json = (await res.json()) as {
+          ok?: boolean;
+          total?: number;
+          providers?: MatchedDirectoryProvider[];
+        };
+        if (res.ok && json.ok && Array.isArray(json.providers)) {
+          setMatchedProviders(json.providers);
+          setMatchTotal(typeof json.total === 'number' ? json.total : json.providers.length);
+        }
+      } catch {
+        // Keep current list on transient timeout
+      } finally {
+        setMatchLoading(false);
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    void fetchRealMatches(pack.input, sharedDraft.discardedIds);
+  }, [fetchRealMatches, pack.input, sharedDraft.discardedIds]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMsg(null);
     startTransition(async () => {
       try {
-        const [next, providers] = await Promise.all([
-          computeBlackBoxPackAction(form),
-          matchProvidersForPackAction(form),
-        ]);
+        const next = await computeBlackBoxPackAction(form);
         setPack(next);
-        setMatchedProviders(providers);
       } catch (err) {
         setErrorMsg(err instanceof Error ? err.message : 'Error validando parámetros del pack.');
       }
@@ -320,12 +367,15 @@ export function BlackBoxConciergePanel({
               Proveedores que encajan con tu evento
             </h4>
           </div>
-          <span className="text-[11px] text-zinc-300">
-            Ordenados por afinidad real, aforo y disponibilidad
-          </span>
+          <a
+            href={`/proveedores?provincia=${encodeURIComponent(pack.input.provinceOrLocation)}&pax=${pack.input.pax}`}
+            className="text-[11px] font-medium text-[#ecb613] hover:underline"
+          >
+            Explorar los {matchTotal.toLocaleString('es-ES')} disponibles en /proveedores →
+          </a>
         </div>
 
-        {matchedProviders.length === 0 ? (
+        {matchLoading && matchedProviders.length === 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3" aria-busy="true" aria-label="Cargando proveedores compatibles">
             {[1, 2, 3, 4].map((slot) => (
               <div key={slot} className="min-h-[196px] rounded-2xl border border-white/10 bg-[#0b0b12] p-4 flex flex-col justify-between animate-pulse">
@@ -333,93 +383,116 @@ export function BlackBoxConciergePanel({
                   <div className="h-3 w-28 rounded bg-white/10" />
                   <div className="h-4 w-48 rounded bg-white/15" />
                   <div className="h-3 w-full rounded bg-white/10" />
-                  <div className="h-3 w-3/4 rounded bg-white/10" />
                 </div>
                 <div className="h-12 w-full rounded-xl bg-white/10" />
               </div>
             ))}
           </div>
+        ) : matchedProviders.length === 0 ? (
+          <div className="rounded-2xl border border-white/10 bg-[#0b0b12] p-5 text-xs text-zinc-300">
+            No hay más fichas visibles con estos criterios en la sesión. Pulsa en explorar el catálogo completo en{' '}
+            <a href="/proveedores" className="text-[#ecb613] underline">
+              /proveedores
+            </a>
+            .
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {matchedProviders.map((prov) => (
-              <div
-                key={prov.id}
-                className={`group rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
-                  prov.calendarAvailable
-                    ? 'border-white/10 bg-[#0b0b12] hover:border-[#ecb613]/40'
-                    : 'border-rose-500/25 bg-[#0b0b12]/70 opacity-75'
-                }`}
-              >
-                <div className="space-y-3">
-                  <ProviderCardMedia src={prov.image} alt={prov.name} category={prov.category} />
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300">
-                        {prov.category} · {prov.province}
-                      </span>
-                      <h5 className="text-sm font-bold text-white truncate">{prov.name}</h5>
+            {matchedProviders.map((prov) => {
+              const catKey = (prov.category || 'servicios').toLowerCase();
+              const isSelected =
+                sharedDraft.selectedByCategory[catKey]?.slug === prov.slug ||
+                sharedDraft.selectedByCategory[catKey]?.id === prov.id;
+
+              return (
+                <div
+                  key={prov.id}
+                  className={`group rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
+                    isSelected
+                      ? 'border-emerald-400/50 bg-[#0b120e]'
+                      : 'border-white/10 bg-[#0b0b12] hover:border-[#ecb613]/40'
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <ProviderCardMedia src={prov.img} alt={prov.name} category={prov.category} />
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300">
+                          {prov.category} · {prov.municipality ? `${prov.municipality}, ` : ''}
+                          {prov.province}
+                        </span>
+                        <h5 className="text-sm font-bold text-white truncate">{prov.name}</h5>
+                      </div>
+                      {prov.rating !== null ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#ecb613] tabular-nums">
+                          <Star className="h-3 w-3" />
+                          {prov.rating.toFixed(1)}
+                        </span>
+                      ) : null}
                     </div>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                        prov.affinityTier === 'GUANTE_90'
-                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                          : 'bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/30'
-                      }`}
-                    >
-                      {prov.affinityScore}% encaje
-                    </span>
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span className="inline-flex items-center gap-1 text-zinc-200 font-semibold">
-                      {prov.priceLabel}
-                    </span>
-                    <span className="text-zinc-500">·</span>
-                    <span
-                      className={`inline-flex items-center gap-1 ${
-                        prov.calendarMode === 'LIVE_CALENDAR'
-                          ? prov.calendarAvailable
-                            ? 'text-emerald-400'
-                            : 'text-rose-400'
-                          : 'text-amber-300'
-                      }`}
-                    >
-                      <VanguardCalendarPulseIcon size={13} />
-                      {prov.calendarLabel}
-                    </span>
-                  </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
+                      <span className="font-semibold text-white">
+                        {formatCents(prov.estimatedPriceCents)}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] text-zinc-300">
+                        <MapPin className="h-3 w-3 text-[#ecb613]" />
+                        {prov.isNeighborFallback
+                          ? prov.neighborNotice
+                          : `En ${prov.province} (a ${prov.distanceKm} km)`}
+                      </span>
+                    </div>
 
-                  {prov.reasons.length > 0 && (
-                    <ul className="space-y-1 text-[11px] text-zinc-300">
-                      {prov.reasons.map((r) => (
-                        <li key={r}>✓ {r}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {prov.warnings.length > 0 && (
-                    <p className="text-[11px] text-amber-300/90">
-                      {prov.warnings.join(' · ')}
+                    <p className="text-[11px] text-zinc-400 tabular-nums">
+                      {prov.depositNote}
                     </p>
-                  )}
-                </div>
+                  </div>
 
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <a
-                    href={prov.calendarHref}
-                    className="flex-1 inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2.5 text-xs font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition touch-manipulation"
-                  >
-                    {prov.calendarAvailable ? 'Ver agenda y bloquear fecha' : 'Ver otras fechas disponibles'}
-                  </a>
-                  <a
-                    href={`/proveedores/${encodeURIComponent(prov.slug)}`}
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/15 hover:text-white transition touch-manipulation"
-                  >
-                    Ver ficha
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        selectProviderInDraft({
+                          id: prov.id,
+                          slug: prov.slug,
+                          name: prov.name,
+                          category: prov.category,
+                          province: prov.province,
+                          estimatedPriceCents: prov.estimatedPriceCents,
+                          requiredDepositCents: prov.retentionHoldCents,
+                          distanceKm: prov.distanceKm,
+                          isEdwinAgudelo: prov.isEdwinAgudelo,
+                        })
+                      }
+                      className={`flex-1 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                        isSelected
+                          ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300'
+                          : 'border-[#ecb613]/45 bg-[#ecb613] text-[#050507] hover:bg-[#f5c83b]'
+                      }`}
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      {isSelected ? 'Elegido' : 'Elegir'}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => discardProviderInDraft(prov.id)}
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-rose-400/40 hover:text-rose-300 transition"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Descartar
+                    </button>
+
+                    <a
+                      href={`/proveedores/${encodeURIComponent(prov.slug)}`}
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/15 hover:text-white transition"
+                    >
+                      Ver ficha
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
