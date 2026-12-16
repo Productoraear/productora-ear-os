@@ -19,6 +19,7 @@ export const VarenoEditorialConfigSchema = z.object({
   first100PaidLimit: z.number().int().min(1).max(1000).default(100),
   showCompatibleProvinceServices: z.boolean().default(true),
   showFloatingVenueElements: z.boolean().default(true),
+  showTinderMatcher: z.boolean().default(false),
   methodSteps: z
     .array(MethodStepSchema)
     .length(3)
@@ -45,6 +46,9 @@ export const VarenoEditorialConfigSchema = z.object({
 });
 
 export type VarenoEditorialConfig = z.infer<typeof VarenoEditorialConfigSchema>;
+
+export const DEFAULT_VARENO_EDITORIAL_CONFIG: VarenoEditorialConfig =
+  VarenoEditorialConfigSchema.parse({});
 
 export const HERO_VARIANTS = {
   A: {

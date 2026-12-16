@@ -1,70 +1,407 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import type Stripe from 'stripe';
+import { STRIPE_MASTER_CATALOG } from '@/config/stripe-products';
 import { PriceLockEngine } from '@/features/finance/services/PriceLockEngine';
+import { getStripe } from '@/lib/payments';
 import { CENTRALITA } from '@/lib/phone-constants';
+import { prisma } from '@/lib/prisma';
+import {
+  PresupuestoApiErrorSchema,
+  type PresupuestoErrorCode,
+} from '@/lib/schemas/presupuesto-contract';
 
 export const dynamic = 'force-dynamic';
-
 export const runtime = 'nodejs';
 
-export async function GET(req: NextRequest) {
+const SMOKE_TEST_AMOUNT_CENTS = STRIPE_MASTER_CATALOG.ARTIST_VERIFICATION.unitAmountCents;
+
+function paymentError(
+  status: 401 | 403 | 503,
+  errorCode: PresupuestoErrorCode,
+  error: string,
+  traceId: string
+): NextResponse {
+  const payload = PresupuestoApiErrorSchema.parse({
+    ok: false,
+    errorCode,
+    error,
+    traceId,
+  });
+  return NextResponse.json(payload, {
+    status,
+    headers: { 'Cache-Control': 'private, no-store' },
+  });
+}
+
+function isIsolatedSmokeTest(session: Stripe.Checkout.Session, amountCents: number): boolean {
+  const metadata = session.metadata ?? {};
+  const declaresSmokeTest =
+    metadata.mode === 'SMOKE_TEST' || metadata.tipo === 'SMOKE_TEST_LOCK';
+  if (!declaresSmokeTest) return false;
+  if (session.livemode) return false;
+  return amountCents === SMOKE_TEST_AMOUNT_CENTS;
+}
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function purgeInternalJargon(text: string): string {
+  return text
+    .replace(/s-class/gi, 'Oficial')
+    .replace(/12\s*w\s*\/\s*pax/gi, 'potencia acústica homologada')
+    .replace(/w\s*\/\s*pax/gi, 'potencia acústica')
+    .replace(/\bsplit\s+soberano\b/gi, 'remuneración regularizada')
+    .replace(/\bsplit\b/gi, 'reparto')
+    .replace(/caja\s+negra/gi, 'configuración guiada')
+    .replace(/hub\s+m[eé]ntrida/gi, 'base operativa')
+    .replace(/pending_ack/gi, 'pendiente de confirmación')
+    .replace(/\bssot\b/gi, 'tarifa oficial')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function safeDisplay(raw: string): string {
+  return escapeHtml(purgeInternalJargon(raw));
+}
+
+interface VerifiedDossierSource {
+  service: string;
+  location: string;
+  eventDate: string;
+  baseEur: number;
+  vatEur: number;
+  totalEur: number;
+  depositEur: number;
+  pax: number;
+  clientName: string;
+  cpv: string;
+  dir3: string;
+  isB2G: boolean;
+  isSigned: boolean;
+  signer: string;
+  sigId: string;
+  sigDate: string;
+  hashOverride?: string;
+}
+
+export async function GET(req: NextRequest): Promise<NextResponse> {
+  const traceId = randomUUID();
   const { searchParams } = new URL(req.url);
-  const token = searchParams.get('token');
-  const service = searchParams.get('service') || searchParams.get('objeto') || 'Producción Técnica Audiovisual y Actuación Musical';
-  const location = searchParams.get('location') || searchParams.get('municipio') || 'Madrid';
-  const date = searchParams.get('date') || new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
-  const total = Number(searchParams.get('total') || searchParams.get('presupuesto')) || 1240;
-  const pax = Number(searchParams.get('pax')) || 150;
-  const clientName = searchParams.get('client') || searchParams.get('municipio') || 'Dirección de Contratación';
-  const cpv = searchParams.get('cpv') || '92300000-4 (Servicios de Espectáculos y Técnicos)';
-  const dir3 = searchParams.get('dir3') || 'L01451688';
-  const isB2G = searchParams.get('b2g') === 'true' || !!searchParams.get('municipio') || !!searchParams.get('cpv');
-  const isSigned = searchParams.get('signed') === 'true';
-  const signer = searchParams.get('signer') || '';
-  const sigId = searchParams.get('sigId') || '';
-  const sigDate = searchParams.get('sigDate') || '';
+
+  const token = (searchParams.get('token') ?? '').trim();
+  const sessionId = (
+    searchParams.get('session_id') ??
+    searchParams.get('sessionId') ??
+    ''
+  ).trim();
+  const sigId = (searchParams.get('sigId') ?? '').trim();
+  const signedParam = searchParams.get('signed') === 'true';
+
+  if (!token && !sessionId && !(sigId && signedParam)) {
+    return paymentError(
+      401,
+      'PAYMENT_REQUIRED',
+      'La descarga del dossier oficial requiere una reserva pagada y aprobada o un contrato firmado.',
+      traceId
+    );
+  }
+
+  const rawService =
+    searchParams.get('service') ||
+    searchParams.get('objeto') ||
+    'Producción Técnica Audiovisual y Actuación Musical';
+  const rawLocation =
+    searchParams.get('location') || searchParams.get('municipio') || 'Madrid';
+  const rawDate =
+    searchParams.get('date') ||
+    new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
+  const rawTotal = Number(searchParams.get('total') || searchParams.get('presupuesto')) || 1240;
+  const rawPax = Number(searchParams.get('pax')) || 150;
+  const rawClientName =
+    searchParams.get('client') || searchParams.get('municipio') || 'Dirección de Contratación';
+  const rawCpv =
+    searchParams.get('cpv') || '92300000-4 (Servicios de Espectáculos y Técnicos)';
+  const rawDir3 = searchParams.get('dir3') || 'L01451688';
+  const rawIsB2G =
+    searchParams.get('b2g') === 'true' ||
+    Boolean(searchParams.get('municipio')) ||
+    Boolean(searchParams.get('cpv'));
+  const rawSigner = searchParams.get('signer') || '';
+  const rawSigDate = searchParams.get('sigDate') || '';
+
+  let verifiedSource: VerifiedDossierSource | null = null;
+
+  try {
+    if (token) {
+      const proposal = await prisma.proposal.findUnique({
+        where: { token },
+        include: { lines: { orderBy: { order: 'asc' } } },
+      });
+
+      if (!proposal) {
+        return paymentError(
+          401,
+          'PAYMENT_REQUIRED',
+          'El enlace del presupuesto no corresponde a ninguna reserva verificada.',
+          traceId
+        );
+      }
+
+      if (proposal.status !== 'pagado_aprobado') {
+        return paymentError(
+          403,
+          'PAYMENT_REQUIRED',
+          'La descarga del dossier con marca Productora EAR permanece bloqueada hasta confirmar el pago y aprobación.',
+          traceId
+        );
+      }
+
+      let metaPax = rawPax;
+      let metaIsB2g = rawIsB2G;
+      let metaDir3 = rawDir3;
+      let metaHash = proposal.token;
+      if (proposal.replyText) {
+        try {
+          const meta = JSON.parse(proposal.replyText) as Record<string, unknown>;
+          if (typeof meta.pax === 'number' && Number.isFinite(meta.pax)) {
+            metaPax = Math.max(1, Math.round(meta.pax));
+          }
+          if (meta.roleContext === 'b2g') {
+            metaIsB2g = true;
+          }
+          if (meta.b2g && typeof meta.b2g === 'object') {
+            const b2gObj = meta.b2g as Record<string, unknown>;
+            if (typeof b2gObj.dir3Code === 'string' && b2gObj.dir3Code.trim().length > 0) {
+              metaDir3 = b2gObj.dir3Code.trim();
+            }
+          }
+          if (
+            typeof meta.linkedPriceLockHash === 'string' &&
+            meta.linkedPriceLockHash.trim().length > 0
+          ) {
+            metaHash = meta.linkedPriceLockHash.trim();
+          }
+        } catch {
+          // Ignore malformed replyText
+        }
+      }
+
+      const lineSummary =
+        proposal.lines.length > 0
+          ? proposal.lines.map((l) => l.description).join(' · ')
+          : proposal.title;
+
+      verifiedSource = {
+        service: lineSummary,
+        location: proposal.location,
+        eventDate: proposal.eventDate.toISOString().slice(0, 10),
+        baseEur: Math.round(proposal.baseCents) / 100,
+        vatEur: Math.round(proposal.taxCents) / 100,
+        totalEur: Math.round(proposal.totalCents) / 100,
+        depositEur: Math.round(proposal.costCents) / 100,
+        pax: metaPax,
+        clientName: metaIsB2g ? `Entidad Contratante (${proposal.location})` : 'Cliente Confirmado',
+        cpv: rawCpv,
+        dir3: metaDir3,
+        isB2G: metaIsB2g,
+        isSigned: signedParam,
+        signer: rawSigner,
+        sigId,
+        sigDate: rawSigDate,
+        hashOverride: metaHash,
+      };
+    } else if (sessionId) {
+      const ledger = await prisma.commissionLedger.findUnique({
+        where: { reference: sessionId },
+        select: { status: true, amount: true, description: true },
+      });
+
+      if (ledger && ledger.status === 'PAID') {
+        verifiedSource = {
+          service: rawService,
+          location: rawLocation,
+          eventDate: rawDate,
+          baseEur: rawTotal,
+          vatEur: Math.round(rawTotal * 0.21 * 100) / 100,
+          totalEur: Math.round(rawTotal * 1.21 * 100) / 100,
+          depositEur: 100,
+          pax: rawPax,
+          clientName: rawClientName,
+          cpv: rawCpv,
+          dir3: rawDir3,
+          isB2G: rawIsB2G,
+          isSigned: signedParam,
+          signer: rawSigner,
+          sigId,
+          sigDate: rawSigDate,
+          hashOverride: sessionId,
+        };
+      } else {
+        let stripeSession: Stripe.Checkout.Session | null = null;
+        try {
+          stripeSession = await getStripe().checkout.sessions.retrieve(sessionId);
+        } catch {
+          stripeSession = null;
+        }
+
+        if (!stripeSession) {
+          return paymentError(
+            403,
+            'PAYMENT_REQUIRED',
+            'No se pudo verificar el pago de la sesión indicada.',
+            traceId
+          );
+        }
+
+        const paidCents = stripeSession.amount_total ?? 0;
+        if (
+          stripeSession.payment_status !== 'paid' ||
+          isIsolatedSmokeTest(stripeSession, paidCents)
+        ) {
+          return paymentError(
+            403,
+            'PAYMENT_REQUIRED',
+            'La sesión de pago no consta como liquidada y confirmada.',
+            traceId
+          );
+        }
+
+        verifiedSource = {
+          service: rawService,
+          location: stripeSession.metadata?.municipio || rawLocation,
+          eventDate: stripeSession.metadata?.fecha || stripeSession.metadata?.eventDate || rawDate,
+          baseEur: rawTotal,
+          vatEur: Math.round(rawTotal * 0.21 * 100) / 100,
+          totalEur: Math.round(rawTotal * 1.21 * 100) / 100,
+          depositEur: Math.round(paidCents) / 100,
+          pax: rawPax,
+          clientName: rawClientName,
+          cpv: rawCpv,
+          dir3: rawDir3,
+          isB2G: rawIsB2G,
+          isSigned: signedParam,
+          signer: rawSigner,
+          sigId,
+          sigDate: rawSigDate,
+          hashOverride: stripeSession.metadata?.priceLockHash || stripeSession.id,
+        };
+      }
+    } else if (sigId && signedParam) {
+      const contract = await prisma.smartContract.findFirst({
+        where: {
+          stripeSessionId: sigId,
+          status: 'SIGNED_AND_SEALED',
+        },
+        select: { id: true, title: true, deposit: true, signedAt: true },
+      });
+
+      if (!contract) {
+        return paymentError(
+          403,
+          'PAYMENT_REQUIRED',
+          'La firma electrónica indicada no consta sellada en el registro oficial.',
+          traceId
+        );
+      }
+
+      verifiedSource = {
+        service: contract.title || rawService,
+        location: rawLocation,
+        eventDate: rawDate,
+        baseEur: rawTotal,
+        vatEur: Math.round(rawTotal * 0.21 * 100) / 100,
+        totalEur: Math.round(rawTotal * 1.21 * 100) / 100,
+        depositEur: typeof contract.deposit === 'number' ? contract.deposit : 100,
+        pax: rawPax,
+        clientName: rawClientName,
+        cpv: rawCpv,
+        dir3: rawDir3,
+        isB2G: rawIsB2G,
+        isSigned: true,
+        signer: rawSigner || 'Entidad Firmante Verificada',
+        sigId,
+        sigDate: contract.signedAt?.toISOString() ?? rawSigDate,
+        hashOverride: sigId,
+      };
+    }
+  } catch (dbErr: unknown) {
+    console.error(
+      '[DOSSIER_PDF_GATE]',
+      traceId,
+      dbErr instanceof Error ? dbErr.message : 'UNKNOWN'
+    );
+    return paymentError(
+      503,
+      'SERVICE_UNAVAILABLE',
+      'No se pudo validar la credencial del dossier en este momento.',
+      traceId
+    );
+  }
+
+  if (!verifiedSource) {
+    return paymentError(
+      401,
+      'PAYMENT_REQUIRED',
+      'Credencial insuficiente para descargar el dossier oficial.',
+      traceId
+    );
+  }
 
   let quote: ReturnType<typeof PriceLockEngine.generateQuote>;
   try {
     quote = PriceLockEngine.generateQuote({
-      serviceName: service,
-      location,
-      eventDate: date,
-      baseAmount: total,
-      pax,
-      clientName,
-      isB2G,
+      serviceName: purgeInternalJargon(verifiedSource.service),
+      location: verifiedSource.location,
+      eventDate: verifiedSource.eventDate,
+      baseAmount: verifiedSource.baseEur,
+      depositAmount: verifiedSource.depositEur > 0 ? verifiedSource.depositEur : undefined,
+      pax: verifiedSource.pax,
+      clientName: verifiedSource.clientName,
+      isB2G: verifiedSource.isB2G,
     });
   } catch (error: unknown) {
-    console.error('DOSSIER_PDF_ERROR:', error);
-    return NextResponse.json({ error: 'No se pudo generar el dossier.' }, { status: 500 });
+    console.error(
+      'DOSSIER_PDF_ERROR:',
+      traceId,
+      error instanceof Error ? error.message : 'UNKNOWN'
+    );
+    return paymentError(
+      503,
+      'SERVICE_UNAVAILABLE',
+      'No se pudo generar el dossier oficial.',
+      traceId
+    );
   }
 
-  if (token) {
-    try {
-      const decoded = JSON.parse(Buffer.from(token, 'base64url').toString('utf8'));
-      quote.hash = decoded.h || quote.hash;
-      quote.pricing.totalAmount = decoded.t || quote.pricing.totalAmount;
-      quote.client.location = decoded.loc || quote.client.location;
-    } catch (e) {
-      console.warn('Token decoding fallback:', e);
-    }
-  }
+  const displaySubtotal = token ? verifiedSource.baseEur : quote.pricing.subtotal;
+  const displayVat = token ? verifiedSource.vatEur : quote.pricing.vatAmount;
+  const displayTotal = token ? verifiedSource.totalEur : quote.pricing.totalAmount;
+  const displayDeposit =
+    verifiedSource.depositEur > 0 ? verifiedSource.depositEur : quote.pricing.depositRequired;
+  const sealHash = verifiedSource.hashOverride || quote.hash;
 
   const html = `
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Dossier ${isB2G ? 'Técnico LCSP Art. 118' : 'Oficial S-Class'} | Productora EAR</title>
+  <title>Dossier ${verifiedSource.isB2G ? 'Técnico LCSP Art. 118' : 'Oficial Confirmado'} | Productora EAR</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
-    
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-    
+
     body {
       font-family: 'Montserrat', sans-serif;
       background-color: #050505;
@@ -74,7 +411,7 @@ export async function GET(req: NextRequest) {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    
+
     .container {
       max-width: 820px;
       margin: 0 auto;
@@ -99,7 +436,7 @@ export async function GET(req: NextRequest) {
       text-transform: uppercase;
       white-space: nowrap;
     }
-    
+
     header {
       display: flex;
       justify-content: space-between;
@@ -110,7 +447,7 @@ export async function GET(req: NextRequest) {
       position: relative;
       z-index: 1;
     }
-    
+
     .brand h1 {
       font-size: 24px;
       font-weight: 900;
@@ -118,13 +455,13 @@ export async function GET(req: NextRequest) {
       letter-spacing: 2px;
       text-transform: uppercase;
     }
-    
+
     .brand p {
       font-size: 11px;
       color: #888888;
       font-family: 'JetBrains Mono', monospace;
     }
-    
+
     .badge {
       background: rgba(236, 182, 19, 0.1);
       border: 1px solid #ecb613;
@@ -137,7 +474,7 @@ export async function GET(req: NextRequest) {
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    
+
     .section-title {
       font-size: 12px;
       color: #ecb613;
@@ -149,7 +486,7 @@ export async function GET(req: NextRequest) {
       align-items: center;
       gap: 8px;
     }
-    
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -158,14 +495,14 @@ export async function GET(req: NextRequest) {
       position: relative;
       z-index: 1;
     }
-    
+
     .card {
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 16px;
     }
-    
+
     .card h3 {
       font-size: 10px;
       color: #777;
@@ -173,25 +510,25 @@ export async function GET(req: NextRequest) {
       margin-bottom: 6px;
       font-family: 'JetBrains Mono', monospace;
     }
-    
+
     .card p {
       font-size: 14px;
       font-weight: 700;
       color: #fff;
     }
-    
+
     .table-container {
       margin-bottom: 25px;
       position: relative;
       z-index: 1;
     }
-    
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
     }
-    
+
     th {
       text-align: left;
       padding: 10px 14px;
@@ -202,20 +539,20 @@ export async function GET(req: NextRequest) {
       text-transform: uppercase;
       font-size: 10px;
     }
-    
+
     td {
       padding: 12px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       color: #ccc;
     }
-    
+
     .total-row {
       font-size: 14px;
       font-weight: 800;
       color: #ecb613;
       background: rgba(236, 182, 19, 0.05);
     }
-    
+
     .ods-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -248,7 +585,7 @@ export async function GET(req: NextRequest) {
       position: relative;
       z-index: 1;
     }
-    
+
     .signature-box {
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
@@ -259,14 +596,14 @@ export async function GET(req: NextRequest) {
       flex-direction: column;
       justify-content: space-between;
     }
-    
+
     .signature-box span {
       font-size: 10px;
       color: #666;
       font-family: 'JetBrains Mono', monospace;
       text-transform: uppercase;
     }
-    
+
     .hash-seal {
       margin-top: 20px;
       padding: 12px;
@@ -318,7 +655,7 @@ export async function GET(req: NextRequest) {
 </head>
 <body>
   <div class="container">
-    <div class="watermark">${isB2G ? 'LCSP ART. 118' : 'S-CLASS 72H'}</div>
+    <div class="watermark">${verifiedSource.isB2G ? 'LCSP ART. 118' : 'PRODUCTORA EAR'}</div>
 
     <header>
       <div class="brand">
@@ -327,32 +664,32 @@ export async function GET(req: NextRequest) {
         <p>Central de Producción y Despacho: ${CENTRALITA.display}</p>
       </div>
       <div class="badge">
-        ${isB2G ? 'Adjudicación Directa <15.000 €' : 'Price-Lock SHA-256 Activo'}
+        ${verifiedSource.isB2G ? 'Adjudicación Directa Art. 118 LCSP' : 'Reserva Confirmada · Price-Lock SHA-256'}
       </div>
     </header>
 
     <div class="section-title">01. Identificación y Parámetros del Expediente</div>
     <div class="grid">
       <div class="card">
-        <h3>${isB2G ? 'Órgano de Contratación / Municipio' : 'Cliente / Entidad'}</h3>
-        <p>${quote.client.name}</p>
+        <h3>${verifiedSource.isB2G ? 'Órgano de Contratación / Municipio' : 'Cliente / Entidad'}</h3>
+        <p>${safeDisplay(quote.client.name)}</p>
       </div>
       <div class="card">
         <h3>Ubicación / Sede</h3>
-        <p>${quote.client.location}</p>
+        <p>${safeDisplay(quote.client.location)}</p>
       </div>
       <div class="card">
         <h3>Fecha de Ejecución Prevista</h3>
-        <p>${quote.client.eventDate}</p>
+        <p>${safeDisplay(quote.client.eventDate)}</p>
       </div>
       <div class="card">
-        <h3>${isB2G ? 'Código CPV Oficial' : 'Aforo Homologado (12 W/pax)'}</h3>
-        <p>${isB2G ? cpv : `${quote.technicalSpecs.pax} PAX · ${quote.technicalSpecs.acousticWatts} W RMS`}</p>
+        <h3>${verifiedSource.isB2G ? 'Código CPV Oficial' : 'Aforo y Potencia Acústica Recomendada'}</h3>
+        <p>${verifiedSource.isB2G ? safeDisplay(verifiedSource.cpv) : `${quote.technicalSpecs.pax} PAX · ${quote.technicalSpecs.acousticWatts} W RMS orientativos`}</p>
       </div>
     </div>
 
-    ${isB2G ? `
-    <div class="section-title">02. Marco Legal & Alineación ODS Agenda 2030</div>
+    ${verifiedSource.isB2G ? `
+    <div class="section-title">02. Marco Legal &amp; Alineación ODS Agenda 2030</div>
     <div class="ods-grid">
       <div class="ods-card">
         <strong>ODS 3: Salud y Bienestar</strong>
@@ -360,7 +697,7 @@ export async function GET(req: NextRequest) {
       </div>
       <div class="ods-card">
         <strong>ODS 8: Trabajo Decente</strong>
-        Contratación directa 100% regularizada en Régimen de Artistas y Split Soberano.
+        Contratación directa 100% regularizada en Régimen de Artistas y liquidación transparente.
       </div>
       <div class="ods-card">
         <strong>ODS 11: Ciudades Sostenibles</strong>
@@ -369,18 +706,18 @@ export async function GET(req: NextRequest) {
     </div>
     ` : ''}
 
-    <div class="section-title">${isB2G ? '03' : '02'}. Configuración Técnica & Rider Homologado</div>
+    <div class="section-title">${verifiedSource.isB2G ? '03' : '02'}. Configuración Técnica &amp; Rider Homologado</div>
     <div class="card" style="margin-bottom: 25px;">
-      <h3>Equipamiento Audiovisual & Póliza de Cobertura</h3>
+      <h3>Equipamiento Audiovisual &amp; Póliza de Cobertura</h3>
       <p style="font-size: 13px; font-weight: 500; color: #ddd; margin-bottom: 8px;">
-        ${quote.technicalSpecs.riderSummary}
+        ${safeDisplay(quote.technicalSpecs.riderSummary)}
       </p>
       <p style="font-size: 11px; color: #ecb613; font-family: 'JetBrains Mono', monospace;">
-        ✓ ${quote.technicalSpecs.warranty}
+        ✓ ${safeDisplay(quote.technicalSpecs.warranty)}
       </p>
     </div>
 
-    <div class="section-title">${isB2G ? '04' : '03'}. Liquidación Económica & Memoria Justificativa</div>
+    <div class="section-title">${verifiedSource.isB2G ? '04' : '03'}. Liquidación Económica &amp; Memoria Justificativa</div>
     <div class="table-container card" style="padding: 0; overflow: hidden;">
       <table>
         <thead>
@@ -393,22 +730,22 @@ export async function GET(req: NextRequest) {
         </thead>
         <tbody>
           <tr>
-            <td>${service}</td>
-            <td>${quote.pricing.subtotal.toFixed(2)} €</td>
-            <td>${quote.pricing.vatAmount.toFixed(2)} €</td>
-            <td>${quote.pricing.totalAmount.toFixed(2)} €</td>
+            <td>${safeDisplay(verifiedSource.service)}</td>
+            <td>${displaySubtotal.toFixed(2)} €</td>
+            <td>${displayVat.toFixed(2)} €</td>
+            <td>${displayTotal.toFixed(2)} €</td>
           </tr>
           <tr class="total-row">
-            <td colspan="3">${isB2G ? 'IMPORTE TOTAL CONTRATO MENOR (ART. 118 LCSP)' : 'DEPÓSITO DE BLOQUEO DE FECHA (Price-Lock 72h)'}</td>
-            <td>${isB2G ? `${quote.pricing.totalAmount.toFixed(2)} €` : `${quote.pricing.depositRequired.toFixed(2)} €`}</td>
+            <td colspan="3">${verifiedSource.isB2G ? 'IMPORTE TOTAL CONTRATO MENOR (ART. 118 LCSP)' : 'DEPÓSITO DE BLOQUEO DE FECHA CONFIRMADO'}</td>
+            <td>${verifiedSource.isB2G ? `${displayTotal.toFixed(2)} €` : `${displayDeposit.toFixed(2)} €`}</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="hash-seal">
-      SELLO CRIPTOGRÁFICO: ${quote.hash}<br>
-      VÁLIDO HASTA: ${quote.expiresAt} · ${isB2G ? `EXPEDIENTE DIR3: ${dir3}` : 'VERIFICACIÓN OFICIAL DE DISPONIBILIDAD'}
+      SELLO CRIPTOGRÁFICO: ${safeDisplay(sealHash)}<br>
+      TRAZA: ${traceId} · ${verifiedSource.isB2G ? `EXPEDIENTE DIR3: ${safeDisplay(verifiedSource.dir3)}` : 'VERIFICACIÓN OFICIAL DE RESERVA'}
     </div>
 
     <div class="signatures">
@@ -419,26 +756,26 @@ export async function GET(req: NextRequest) {
           <span style="font-size: 9px; color: #888;">Certificado Digital Emitido / FacturaE FACe</span>
         </div>
       </div>
-      <div class="signature-box" style="${isSigned ? 'border-color: #10b981; background: rgba(16, 185, 129, 0.08);' : ''}">
-        <span>Por la Entidad ${isB2G ? 'Municipal' : 'Contratante'} / Firma Digital:</span>
-        ${isSigned ? `
+      <div class="signature-box" style="${verifiedSource.isSigned ? 'border-color: #10b981; background: rgba(16, 185, 129, 0.08);' : ''}">
+        <span>Por la Entidad ${verifiedSource.isB2G ? 'Municipal' : 'Contratante'} / Firma Digital:</span>
+        ${verifiedSource.isSigned ? `
           <div style="font-size: 11px; font-weight: 700; color: #10b981;">
-            ✓ FIRMADO DIGITALMENTE: ${signer}<br>
+            ✓ FIRMADO DIGITALMENTE: ${safeDisplay(verifiedSource.signer)}<br>
             <span style="font-size: 9px; color: #aaa; font-family: 'JetBrains Mono', monospace;">
-              Ref: ${sigId} · ${new Date(sigDate || Date.now()).toLocaleString('es-ES')}<br>
+              Ref: ${safeDisplay(verifiedSource.sigId)} · ${new Date(verifiedSource.sigDate || Date.now()).toLocaleString('es-ES')}<br>
               eIDAS (Reglamento UE 910/2014) · Verificado
             </span>
           </div>
         ` : `
           <div style="font-size: 11px; color: #aaa; border-bottom: 1px solid #333; padding-bottom: 4px;">
-            Firma Electrónica / Aceptación de Presupuesto
+            Reserva Abonada y Aprobada · Dossier Oficial
           </div>
         `}
       </div>
     </div>
 
     <div class="no-print">
-      <button class="btn-print" onclick="window.print()">🖨️ Descargar e Imprimir Dossier Oficial</button>
+      <button class="btn-print" onclick="window.print()">Descargar e Imprimir Dossier Oficial</button>
     </div>
   </div>
 </body>
@@ -446,9 +783,10 @@ export async function GET(req: NextRequest) {
   `;
 
   return new NextResponse(html, {
+    status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      'Cache-Control': 'private, no-store',
     },
   });
 }

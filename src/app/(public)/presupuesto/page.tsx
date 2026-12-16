@@ -1,35 +1,35 @@
 import React from 'react';
-import Link from 'next/link';
 import { Metadata } from 'next';
 import TinderMatcherClient from '@/app/components/public/TinderMatcherClient';
-import { CommercialEventCalculator } from '@/components/calculator/CommercialEventCalculator';
-import { MultiPricer } from '@/features/finance/ui/MultiPricer';
-import { TripleEngineStatusStrip } from '@/components/presupuesto/TripleEngineStatusStrip';
 import { BlackBoxConciergePanel } from '@/features/presupuesto/ui/BlackBoxConciergePanel';
-import { matchBlackBoxPack } from '@/lib/presupuesto/blackbox-matcher';
-import { Sparkles, SlidersHorizontal, ArrowRight, LayoutList, ShieldCheck } from 'lucide-react';
+import { matchBlackBoxPack, type BlackBoxInput } from '@/lib/presupuesto/blackbox-matcher';
+import { validateRealEventDate } from '@/lib/presupuesto/presupuesto-engine';
+import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
+import {
+  PROVINCES_52_NEIGHBORS,
+  normalizeProvinceKey,
+} from '@/lib/matching/neighbor-provinces-geo';
+import { ArrowRight, LayoutList, ShieldCheck } from 'lucide-react';
 import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { isSeatingPlanHash, readPaxFromQuery } from '@/lib/seating/seating-codec';
 import { buildDefaultPlan } from '@/lib/seating/seating-plan';
 import SeatingValuePanel from '@/components/seating/SeatingValuePanel';
-import PresupuestoExperienceShell from '@/features/presupuesto/ui/PresupuestoExperienceShell';
+import PresupuestoExperienceShell, {
+  type PreselectionInfo,
+} from '@/features/presupuesto/ui/PresupuestoExperienceShell';
 import {
   DynamicRoleBreakdownPanel,
   type DynamicRoleContext,
 } from '@/components/presupuesto/DynamicRoleBreakdownPanel';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Diseña tu Presupuesto a Medida | Productora EAR',
-  description: 'Calcula tu presupuesto en 30 segundos, explora por estilo o desglosa cada servicio al céntimo en las 52 provincias.',
+  description:
+    'Configura tu presupuesto en 5 pasos claros: compara pack llave en mano o selección a medida partida por partida en las 52 provincias.',
 };
 
-/**
- * VALOR DE CATÁLOGO DEL SEATING PLANNER (ancla del lead magnet).
- * Mismo criterio que `src/app/(public)/seating-planner/page.tsx`: la cifra vive
- * en la RUTA (marketing), nunca en la Zona Cero `ear-os-ssot.ts` (INV-05).
- * INV-03: la cortesía NO altera el depósito — sigue siendo `DEPOSITO_STRIPE_EUR`
- * y 100 % deducible; no existe un segundo cobro.
- */
 const SEATING_PLANNER_CATALOG_VALUE_EUR = 190;
 
 const EUR_FORMAT = new Intl.NumberFormat('es-ES', {
@@ -37,7 +37,6 @@ const EUR_FORMAT = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 2,
 });
 
-/** Next.js 16: `searchParams` es una promesa (resolución obligatoria). */
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 function firstValue(value: string | string[] | undefined): string | null {
@@ -46,12 +45,22 @@ function firstValue(value: string | string[] | undefined): string | null {
   return null;
 }
 
-/**
- * ── SUTURA SEATING PLANNER → PRESUPUESTO (BLOQUE 3) ─────────────────────────
- * Detecta `?seatingPlan=<hash>` (con `leadMagnet=true`) y devuelve el banner de
- * valor. Sólo se pinta cuando el hash tiene forma válida: una query manipulada
- * (`?seatingPlan=<script>`) NO activa el banner (cero confianza en la URL).
- */
+function resolveCanonicalProvince(raw: string): string {
+  const key = normalizeProvinceKey(raw || 'Madrid');
+  return PROVINCES_52_NEIGHBORS[key]?.name ?? (raw || 'Madrid');
+}
+
+function formatPreselectedDisplayName(slug: string): string {
+  if (slug === 'edwin-agudelo') return 'Edwin Agudelo (Solista / Gala)';
+  if (slug === 'restaurante-ezkertza-berria') {
+    return 'Restaurante Ezkertza Berria';
+  }
+  return slug
+    .split('-')
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ''))
+    .join(' ');
+}
+
 function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
   return (
     <section
@@ -67,18 +76,19 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
             id="seating-courtesy-title"
             className="font-syne text-lg font-black uppercase leading-tight text-white sm:text-xl"
           >
-            Seating Planner Pro ({EUR_FORMAT.format(SEATING_PLANNER_CATALOG_VALUE_EUR)} €) incluido de
-            cortesía con tu depósito de {EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €
+            Seating Planner Pro ({EUR_FORMAT.format(SEATING_PLANNER_CATALOG_VALUE_EUR)} €) incluido de cortesía con tu depósito de {EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €
           </h2>
           <p className="max-w-3xl text-xs leading-relaxed text-zinc-400">
             Tu plano viaja con este presupuesto (referencia{' '}
             <span className="font-mono text-[#ecb613]">{planHash}</span>). El depósito de{' '}
-            <span className="font-mono text-white">{EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €</span> es
-            100 % deducible del importe total del evento: no hay un segundo cobro por el plano.
+            <span className="font-mono text-white">
+              {EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €
+            </span>{' '}
+            es 100 % deducible del importe total del evento: no hay un segundo cobro por el plano.
           </p>
         </div>
         <a
-          href="#terminal-costes"
+          href="#configurador-partidas"
           className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-[#f5c94a]"
         >
           Cotizar ahora <ArrowRight size={14} aria-hidden="true" />
@@ -92,17 +102,6 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
   );
 }
 
-/**
- * ── VALORACIÓN REPRODUCIBLE DEL PLANO ───────────────────────────────────────
- * El enlace del planner llega con `?seatingPlan=<hash>&pax=<n>`. El hash es
- * OPACO por diseño (no reconoce geometría), así que reconstruir la colocación
- * exacta aquí sería inventársela. Lo que SÍ es reproducible desde la URL es el
- * plano normativo para ese aforo (`buildDefaultPlan` es determinista), y sobre
- * él se expone el desglose de cobro elemento a elemento.
- *
- * AF-2: la referencia del plano original se muestra en pantalla, de modo que el
- * cliente distingue "lo que he dibujado" de "lo que este presupuesto valora".
- */
 function SeatingValuationPanel({
   pax,
   venueCapacity,
@@ -114,7 +113,10 @@ function SeatingValuationPanel({
 }) {
   const plan = buildDefaultPlan({ pax, venueCapacity, eventName: 'Evento' });
   return (
-    <section aria-labelledby="seating-valuation-title" className="scroll-mt-32 space-y-3">
+    <section
+      aria-labelledby="seating-valuation-title"
+      className="scroll-mt-32 space-y-3"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
           id="seating-valuation-title"
@@ -127,8 +129,7 @@ function SeatingValuationPanel({
         </span>
       </div>
       <p className="max-w-3xl text-xs leading-relaxed text-zinc-400">
-        Cada concepto del montaje se cobra por separado y se puede quitar: mesas, etiquetas de sitio, carteles e
-        incluso la gestión de comensales por encima del aforo del espacio. Nada se agrupa en una cifra opaca.
+        Cada concepto del montaje se detalla por separado y se puede ajustar: mesas, etiquetas de sitio, carteles y gestión de invitados.
       </p>
       <SeatingValuePanel
         plan={plan}
@@ -140,30 +141,34 @@ function SeatingValuationPanel({
   );
 }
 
-/**
- * RUTA CANÓNICA DEL COTIZADOR (ORDEN 2026-11-11 §1).
- *
- * Antes: `/presupuesto` sólo servía el matcher y el conmutador enviaba a
- * `/cotizador`, ruta que NO existía (enlace muerto = INV-09 roto). Ahora la
- * canónica sirve los DOS flujos en la misma página, con el estado en un único
- * formulario: el recomendador arriba y el terminal de costes debajo.
- * `/calculadora` y `/cotizador` redirigen aquí con 301 (next.config.ts).
- */
-export default async function PresupuestoPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function PresupuestoPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const params = await searchParams;
+  const varenoConfig = getVarenoEditorialConfig();
+
   const seatingPlanHash = firstValue(params.seatingPlan);
-  const showSeatingBanner = seatingPlanHash !== null && isSeatingPlanHash(seatingPlanHash);
-  // Aforo y aforo del espacio: la MISMA guarda que usa el planner en origen.
-  // Una query manipulada (`?pax=abc`, `?pax=99999`) devuelve `null` y se usa el
-  // aforo de respaldo; nunca se propaga basura al motor de valor.
+  const showSeatingBanner =
+    seatingPlanHash !== null && isSeatingPlanHash(seatingPlanHash);
   const seatingPax = readPaxFromQuery(firstValue(params.pax)) ?? 0;
   const seatingVenueCapacity = readPaxFromQuery(firstValue(params.aforo)) ?? 0;
-  const baseQuery = Number(firstValue(params.base));
-  const initialBaseEur = Number.isFinite(baseQuery) && baseQuery > 0 ? baseQuery : undefined;
+
+  const quoteTokenParam = firstValue(params.quote) ?? undefined;
+  const sessionIdParam = firstValue(params.session_id) ?? undefined;
   const artistParam = firstValue(params.artista) ?? undefined;
   const providerParam = firstValue(params.proveedor) ?? undefined;
-  const provinceParam = firstValue(params.provincia) ?? 'Madrid';
+
+  const rawProvince =
+    firstValue(params.provincia) ??
+    (providerParam === 'restaurante-ezkertza-berria' ? 'Bizkaia' : 'Madrid');
+  const provinceParam = resolveCanonicalProvince(rawProvince);
+
   const dateParam = firstValue(params.fecha) ?? '2027-06-19';
+  const dateValidation = validateRealEventDate(dateParam, false);
+  const safePackDate = dateValidation.ok ? dateValidation.isoDate : '2027-06-19';
+
   const paxParamRaw = Number(firstValue(params.pax));
   const initialPax =
     Number.isFinite(paxParamRaw) && paxParamRaw > 0
@@ -171,11 +176,16 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
       : seatingPax > 0
       ? seatingPax
       : 100;
+
+  const baseQuery = Number(firstValue(params.base));
+  const initialBaseEur =
+    Number.isFinite(baseQuery) && baseQuery > 0 ? baseQuery : undefined;
   const budgetParamRaw = Number(firstValue(params.presupuesto));
   const initialBudgetEur =
     Number.isFinite(budgetParamRaw) && budgetParamRaw >= 350
       ? budgetParamRaw
       : initialBaseEur;
+
   const rawRole = firstValue(params.rol) ?? firstValue(params.vertical);
   const initialRole: DynamicRoleContext =
     rawRole === 'b2g' ||
@@ -187,13 +197,52 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
       : artistParam === 'edwin-agudelo'
       ? 'particular'
       : 'boda';
+
+  const occasionForPack: BlackBoxInput['occasion'] =
+    initialRole === 'b2g'
+      ? 'ayuntamiento_b2g'
+      : initialRole === 'empresa'
+      ? 'corporativo'
+      : initialRole === 'particular'
+      ? 'fiesta_privada'
+      : 'boda';
+
+  const safePackBudget =
+    initialBudgetEur && initialBudgetEur >= 350
+      ? initialBudgetEur > 500000
+        ? 500000
+        : initialBudgetEur
+      : 12000;
+
+  const safePackPax =
+    initialPax < 10 ? 10 : initialPax > 2000 ? 2000 : initialPax;
+
   const initialBlackBoxPack = matchBlackBoxPack({
-    occasion: 'boda',
-    date: '2027-06-19',
-    provinceOrLocation: 'Madrid',
-    pax: seatingPax > 0 ? seatingPax : 100,
-    targetBudgetEur: initialBaseEur && initialBaseEur >= 350 ? initialBaseEur : 12000,
+    occasion: occasionForPack,
+    date: safePackDate,
+    provinceOrLocation: provinceParam,
+    pax: safePackPax,
+    targetBudgetEur: safePackBudget,
   });
+
+  const preselection: PreselectionInfo | null = artistParam
+    ? {
+        kind: 'artista',
+        slug: artistParam,
+        displayName: formatPreselectedDisplayName(artistParam),
+        province: provinceParam,
+      }
+    : providerParam
+    ? {
+        kind: 'proveedor',
+        slug: providerParam,
+        displayName: formatPreselectedDisplayName(providerParam),
+        province: provinceParam,
+      }
+    : null;
+
+  const validSeatingHash =
+    showSeatingBanner && seatingPlanHash !== null ? seatingPlanHash : null;
 
   return (
     <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-32 pb-24 px-4 md:px-8">
@@ -201,36 +250,43 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
         <header className="border-b border-white/10 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
-              01 · Configurador de Evento
+              01 · Configurador Editorial de Evento
             </p>
             <h1 className="mt-1 font-serif text-3xl sm:text-5xl text-[#FFFBF2]">
               Presupuesto <span className="italic text-[#FFEEC8]">transparente</span>
             </h1>
           </div>
           <p className="max-w-md text-xs sm:text-sm text-[#BDBAB3]">
-            Desglose claro por partidas antes de reservar. Sin costes ocultos; bloqueo de fecha protegido 72h.
+            Desglose claro por partidas antes de reservar. Ventana operativa de 2 horas y cobertura en las 52 provincias.
           </p>
         </header>
-        
 
-        {/* 00b · Concierge Caja Negra (5 pasos -> 380 campos, Blur-Lock) */}
-        
-
-        {/* 0 · Banner de cortesía del Seating Planner (sólo si llega un plano válido) */}
-        {showSeatingBanner && seatingPlanHash !== null ? (
-          <SeatingPlanningBanner planHash={seatingPlanHash} />
+        {validSeatingHash ? (
+          <div className="min-h-[120px]">
+            <SeatingPlanningBanner planHash={validSeatingHash} />
+          </div>
         ) : null}
 
-        {/* 0b · Desglose de cobro del plano (sólo si llega aforo válido) */}
-        {showSeatingBanner && seatingPlanHash !== null && seatingPax > 0 ? (
-          <SeatingValuationPanel
-            pax={seatingPax}
-            venueCapacity={seatingVenueCapacity}
-            planHash={seatingPlanHash}
-          />
+        {validSeatingHash && seatingPax > 0 ? (
+          <div className="min-h-[160px]">
+            <SeatingValuationPanel
+              pax={seatingPax}
+              venueCapacity={seatingVenueCapacity}
+              planHash={validSeatingHash}
+            />
+          </div>
         ) : null}
 
-        {/* Partidas dinámicas por rol y retención transparente en 2 tramos */}
+        <PresupuestoExperienceShell
+          showTinderMatcher={varenoConfig.showTinderMatcher}
+          preselection={preselection}
+          optionComparison={initialBlackBoxPack.optionComparison}
+          blackBoxSlot={<BlackBoxConciergePanel initialPack={initialBlackBoxPack} />}
+          matcherSlot={
+            varenoConfig.showTinderMatcher ? <TinderMatcherClient /> : null
+          }
+        />
+
         <DynamicRoleBreakdownPanel
           initialRole={initialRole}
           initialProvince={provinceParam}
@@ -239,21 +295,10 @@ export default async function PresupuestoPage({ searchParams }: { searchParams: 
           initialBudgetEur={initialBudgetEur}
           initialArtistSlug={artistParam}
           initialProviderSlug={providerParam}
-        />
-
-        {/* 0c · Cotizador Multi-Proveedor + Arsenal + Ultra-Filtros (absorbe /cotizador) */}
-        <PresupuestoExperienceShell
-          blackBoxSlot={<BlackBoxConciergePanel initialPack={initialBlackBoxPack} />}
-          matcherSlot={<TinderMatcherClient />}
-          detailedSlot={
-            <div className="space-y-10">
-              <MultiPricer />
-              <CommercialEventCalculator />
-            </div>
-          }
+          initialQuoteToken={quoteTokenParam}
+          initialSessionId={sessionIdParam}
         />
       </div>
     </main>
   );
 }
-

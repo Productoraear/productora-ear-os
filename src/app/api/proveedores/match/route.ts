@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
-import { z } from 'zod';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
-import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import {
   findCanonicalProvinceName,
   normalizeBodasNetCategory,
@@ -16,40 +15,36 @@ import {
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
 } from '@/lib/providers/directory-search-server';
+import { validateRealEventDate } from '@/lib/presupuesto/presupuesto-engine';
+import {
+  MatchProvidersQuerySchema,
+  MatchProvidersResponseSchema,
+  PresupuestoApiErrorSchema,
+  type MatchedProviderItem,
+  type PresupuestoErrorCode,
+} from '@/lib/schemas/presupuesto-contract';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const MatchQuerySchema = z.object({
-  categoria: z.string().trim().max(80).optional(),
-  provincia: z.string().trim().min(2).max(80).optional().default('Madrid'),
-  pax: z.coerce.number().int().min(1).max(20000).optional().default(100),
-  presupuestoMaxCents: z.coerce.number().int().min(0).max(100_000_000).optional(),
-  excludeIds: z.string().trim().max(4000).optional(),
-  limit: z.coerce.number().int().min(1).max(24).optional().default(8),
-});
-
-export interface MatchedDirectoryProvider {
-  id: string;
-  slug: string;
-  name: string;
-  category: string;
-  province: string;
-  municipality: string | null;
-  rating: number | null;
-  reviewsCount: number;
-  estimatedPriceCents: number;
-  retentionHoldCents: number;
-  stage2RemainingCents: number;
-  depositNote: string;
-  distanceKm: number;
-  isNeighborFallback: boolean;
-  neighborNotice: string | null;
-  img: string | null;
-  isEdwinAgudelo: boolean;
-}
-
 const DEFAULT_HOLD_CENTS = Math.round(DEPOSITO_STRIPE_EUR * 100);
+
+function apiError(
+  status: 400 | 503,
+  errorCode: PresupuestoErrorCode,
+  error: string,
+  traceId: string,
+  issues?: Array<{ path: string; message: string }>
+): NextResponse {
+  const payload = PresupuestoApiErrorSchema.parse({
+    ok: false,
+    errorCode,
+    error,
+    traceId,
+    ...(issues && issues.length > 0 ? { issues } : {}),
+  });
+  return NextResponse.json(payload, { status });
+}
 
 function estimateProviderPriceCents(p: ProviderItem, pax: number): number {
   if (typeof p.basePrice === 'number' && Number.isFinite(p.basePrice) && p.basePrice > 0) {
@@ -71,9 +66,9 @@ function estimateProviderPriceCents(p: ProviderItem, pax: number): number {
     }
   }
   const cat = (p.category || '').toLowerCase();
-  if (cat.includes('catering')) return Math.max(250000, pax * 9500);
+  if (cat.includes('catering')) return Math.max(250000, Math.round(pax * 9500));
   if (cat.includes('finca') || cat.includes('espacio')) return 350000;
-  if (cat.includes('sonido')) return Math.max(45000, pax * 800);
+  if (cat.includes('sonido')) return Math.max(45000, Math.round(pax * 800));
   return 95000;
 }
 
@@ -83,32 +78,38 @@ function toMatchedCandidate(
   distanceKm: number,
   isNeighborFallback: boolean,
   neighborNotice: string | null
-): MatchedDirectoryProvider {
-  const idStr = String(p.id);
-  const slugStr = p.slug || idStr;
+): MatchedProviderItem {
+  const idStr = String(p.id).trim() || 'provider';
+  const slugStr = (p.slug || idStr).trim() || idStr;
   const isEdwin = slugStr === 'edwin-agudelo' || idStr === 'edwin-agudelo';
-  const estimatedPriceCents = estimateProviderPriceCents(p, pax);
+  const estimatedPriceCents = Math.max(0, estimateProviderPriceCents(p, pax));
   const retentionHoldCents = isEdwin
     ? Math.round(estimatedPriceCents * 0.5)
     : DEFAULT_HOLD_CENTS;
   const stage2RemainingCents = Math.max(0, estimatedPriceCents - retentionHoldCents);
+  const rawReviews =
+    typeof p.reviewsCount === 'number' && Number.isFinite(p.reviewsCount)
+      ? p.reviewsCount
+      : typeof p.reviews === 'number' && Number.isFinite(p.reviews)
+        ? p.reviews
+        : 0;
 
   return {
     id: idStr,
     slug: slugStr,
-    name: p.name,
-    category: p.category || 'servicios',
-    province: p.province || 'España',
+    name: (p.name || slugStr).trim() || slugStr,
+    category: (p.category || 'servicios').trim() || 'servicios',
+    province: (p.province || 'España').trim() || 'España',
     municipality: p.municipality ?? null,
     rating: typeof p.rating === 'number' && Number.isFinite(p.rating) ? p.rating : null,
-    reviewsCount: typeof p.reviewsCount === 'number' ? p.reviewsCount : typeof p.reviews === 'number' ? p.reviews : 0,
+    reviewsCount: Math.max(0, Math.round(rawReviews)),
     estimatedPriceCents,
     retentionHoldCents,
     stage2RemainingCents,
     depositNote: isEdwin
       ? 'Reserva directa Edwin Agudelo: 50% de señal.'
-      : 'Bloqueo 100,00 € en retención + resto según condiciones de ficha.',
-    distanceKm,
+      : 'Bloqueo de 100,00 € deducible en la liquidación final.',
+    distanceKm: Math.max(0, distanceKm),
     isNeighborFallback,
     neighborNotice,
     img: p.img || null,
@@ -125,25 +126,49 @@ export async function GET(request: Request): Promise<NextResponse> {
     provincia: searchParams.get('provincia') ?? searchParams.get('province') ?? undefined,
     pax: searchParams.get('pax') ?? undefined,
     presupuestoMaxCents: searchParams.get('presupuestoMaxCents') ?? undefined,
+    fecha: searchParams.get('fecha') ?? searchParams.get('eventDate') ?? undefined,
+    exploring: searchParams.get('exploring') ?? undefined,
     excludeIds: searchParams.get('excludeIds') ?? undefined,
     limit: searchParams.get('limit') ?? undefined,
   };
 
-  const parsed = MatchQuerySchema.safeParse(rawQuery);
+  const parsed = MatchProvidersQuerySchema.safeParse(rawQuery);
   if (!parsed.success) {
-    return NextResponse.json(
-      {
-        ok: false,
-        errorCode: 'INVALID_QUERY_PARAMS',
-        error: parsed.error.issues[0]?.message ?? 'Parámetros de búsqueda inválidos.',
-        traceId,
-      },
-      { status: 400 }
+    const issues = parsed.error.issues.map((issue) => ({
+      path: issue.path.join('.') || 'query',
+      message: issue.message,
+    }));
+    const isDateIssue = parsed.error.issues.some((i) => i.path.includes('fecha'));
+    return apiError(
+      400,
+      isDateIssue ? 'INVALID_EVENT_DATE' : 'OUT_OF_BOUNDS_QUOTE',
+      parsed.error.issues[0]?.message ?? 'Parámetros de búsqueda inválidos.',
+      traceId,
+      issues
     );
   }
 
+  const {
+    categoria,
+    provincia,
+    pax,
+    presupuestoMaxCents,
+    fecha,
+    exploring,
+    excludeIds,
+    limit,
+  } = parsed.data;
+
+  if (typeof fecha === 'string' && fecha.trim().length > 0) {
+    const dateCheck = validateRealEventDate(fecha, exploring);
+    if (!dateCheck.ok) {
+      return apiError(400, 'INVALID_EVENT_DATE', dateCheck.reason, traceId, [
+        { path: 'fecha', message: dateCheck.reason },
+      ]);
+    }
+  }
+
   try {
-    const { categoria, provincia, pax, presupuestoMaxCents, excludeIds, limit } = parsed.data;
     const normalizedCat =
       categoria && categoria.toLowerCase() !== 'all'
         ? normalizeBodasNetCategory(categoria)
@@ -160,12 +185,15 @@ export async function GET(request: Request): Promise<NextResponse> {
         .filter(Boolean)
     );
 
+    const requestedLimit = limit + excludedSet.size + 8;
+    const primaryLimit = requestedLimit > 40 ? 40 : requestedLimit;
+
     const primaryRes = await searchProvidersServer({
       category: normalizedCat,
       province: canonicalProv,
       maxPrice: maxPriceEur,
       page: 1,
-      limit: Math.min(40, limit + excludedSet.size + 8),
+      limit: primaryLimit,
       requestUrl: request.url,
     });
 
@@ -173,29 +201,37 @@ export async function GET(request: Request): Promise<NextResponse> {
       (p) => !excludedSet.has(String(p.id)) && (!p.slug || !excludedSet.has(p.slug))
     );
 
-    const results: MatchedDirectoryProvider[] = sanitizedPrimary
+    const results: MatchedProviderItem[] = sanitizedPrimary
       .slice(0, limit)
       .map((p) => toMatchedCandidate(p, pax, 0, false, null));
 
-    let totalAvailable = primaryRes.total;
+    let totalAvailable = Math.max(0, Math.round(primaryRes.total));
 
-    // Salto a provincias limítrofes si no hay cobertura suficiente en la provincia elegida
     if (results.length === 0) {
       const provKey = normalizeProvinceKey(canonicalProv);
       const provMeta = PROVINCES_52_NEIGHBORS[provKey];
       const neighbors = provMeta?.neighbors ?? [];
 
-      for (const nbSlug of neighbors) {
+      const sortedNeighbors = [...neighbors]
+        .map((nbSlug) => {
+          const nbMeta = PROVINCES_52_NEIGHBORS[nbSlug];
+          const distanceKm =
+            provMeta && nbMeta
+              ? haversineKm(provMeta.lat, provMeta.lon, nbMeta.lat, nbMeta.lon)
+              : 65;
+          return {
+            nbSlug,
+            nbName: nbMeta?.name ?? nbSlug,
+            distanceKm,
+          };
+        })
+        .sort((a, b) => a.distanceKm - b.distanceKm);
+
+      for (const neighbor of sortedNeighbors) {
         if (results.length >= limit) break;
-        const nbMeta = PROVINCES_52_NEIGHBORS[nbSlug];
-        const nbName = nbMeta?.name ?? nbSlug;
-        const distanceKm =
-          provMeta && nbMeta
-            ? haversineKm(provMeta.lat, provMeta.lon, nbMeta.lat, nbMeta.lon)
-            : 65;
         const nbRes = await searchProvidersServer({
           category: normalizedCat,
-          province: nbName,
+          province: neighbor.nbName,
           maxPrice: maxPriceEur,
           page: 1,
           limit: limit + excludedSet.size + 4,
@@ -205,35 +241,63 @@ export async function GET(request: Request): Promise<NextResponse> {
           (p) => !excludedSet.has(String(p.id)) && (!p.slug || !excludedSet.has(p.slug))
         );
         if (sanitizedNb.length > 0) {
-          totalAvailable += nbRes.total;
-          const notice = `El más cercano está a ${distanceKm} km (${nbName})`;
+          totalAvailable += Math.max(0, Math.round(nbRes.total));
+          const notice = `El proveedor compatible más cercano está a ${neighbor.distanceKm} km (${neighbor.nbName})`;
           for (const p of sanitizedNb) {
             if (results.length >= limit) break;
-            results.push(toMatchedCandidate(p, pax, distanceKm, true, notice));
+            results.push(toMatchedCandidate(p, pax, neighbor.distanceKm, true, notice));
           }
         }
       }
     }
 
-    return NextResponse.json({
-      ok: true,
+    const centralitaFallback =
+      results.length === 0
+        ? {
+            active: true,
+            phone: CENTRALITA_EAR_OS,
+            notice: `Sin disponibilidad directa en ${canonicalProv} ni en provincias limítrofes. Derivación directa a Centralita ${CENTRALITA_EAR_OS}.`,
+          }
+        : {
+            active: false,
+            phone: CENTRALITA_EAR_OS,
+            notice: null,
+          };
+
+    const candidatePayload = {
+      ok: true as const,
       traceId,
       source: primaryRes.source,
       provincia: canonicalProv,
       categoria: normalizedCat ?? 'ALL',
       total: totalAvailable,
       providers: results,
-    });
+      centralitaFallback,
+    };
+
+    const validated = MatchProvidersResponseSchema.safeParse(candidatePayload);
+    if (!validated.success) {
+      console.error('[API_PROVEEDORES_MATCH] Response contract mismatch:', traceId);
+      return apiError(
+        503,
+        'SERVICE_UNAVAILABLE',
+        'No se pudo validar la respuesta del catálogo de proveedores.',
+        traceId
+      );
+    }
+
+    return NextResponse.json(validated.data, { status: 200 });
   } catch (err: unknown) {
-    console.error('[API_PROVEEDORES_MATCH] Error:', traceId, err);
-    return NextResponse.json(
-      {
-        ok: false,
-        errorCode: 'MATCH_SEARCH_ERROR',
-        error: 'Error al consultar el catálogo real de proveedores.',
-        traceId,
-      },
-      { status: 500 }
+    console.error(
+      '[API_PROVEEDORES_MATCH] Error:',
+      traceId,
+      err instanceof Error ? err.message : 'UNKNOWN'
+    );
+    return apiError(
+      503,
+      'SERVICE_UNAVAILABLE',
+      'El catálogo de proveedores no está disponible temporalmente. Intenta de nuevo en unos instantes.',
+      traceId
     );
   }
 }

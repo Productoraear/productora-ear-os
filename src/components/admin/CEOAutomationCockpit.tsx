@@ -7,6 +7,24 @@ import {
   AutomationGlobalConfig,
   getDefaultAutomationConfig
 } from '@/lib/admin/automation-config-types';
+import { adminFetch } from '@/lib/admin/adminFetch';
+import { VarenoMatcherToggleCard } from './VarenoMatcherToggleCard';
+
+type AutomationConfigPayload =
+  | AutomationGlobalConfig
+  | { config?: AutomationGlobalConfig };
+
+function unwrapAutomationConfig(
+  payload: AutomationConfigPayload
+): AutomationGlobalConfig | null {
+  if ('config' in payload && payload.config) {
+    return payload.config;
+  }
+  if ('masterHitlAutonomyLevel' in payload) {
+    return payload;
+  }
+  return null;
+}
 
 interface DepartmentGroup {
   id: string;
@@ -27,15 +45,14 @@ export function CEOAutomationCockpit() {
     let mounted = true;
     async function loadConfig() {
       try {
-        const res = await fetch('/api/admin/automation-config');
-        if (res.ok) {
-          const json = await res.json();
-          if (json.success && json.config) {
-            if (mounted) {
-              setConfig(json.config);
-              setTasks(json.config.tasks || {});
-            }
-          }
+        const data = await adminFetch<AutomationConfigPayload>(
+          '/api/admin/automation-config',
+          { signal: AbortSignal.timeout(8000) }
+        );
+        const resolved = unwrapAutomationConfig(data);
+        if (mounted && resolved) {
+          setConfig(resolved);
+          setTasks(resolved.tasks || {});
         }
       } catch (err) {
         console.warn('Error loading automation config:', err);
@@ -43,7 +60,7 @@ export function CEOAutomationCockpit() {
         if (mounted) setLoading(false);
       }
     }
-    loadConfig();
+    void loadConfig();
     return () => {
       mounted = false;
     };
@@ -64,20 +81,20 @@ export function CEOAutomationCockpit() {
         tasks: updatedTasks ?? tasks
       };
 
-      const res = await fetch('/api/admin/automation-config', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success && json.config) {
-          setConfig(json.config);
-          setTasks(json.config.tasks || {});
-          setSaveSuccess(true);
-          setTimeout(() => setSaveSuccess(false), 2500);
+      const data = await adminFetch<AutomationConfigPayload>(
+        '/api/admin/automation-config',
+        {
+          method: 'PATCH',
+          body: payload,
+          signal: AbortSignal.timeout(8000),
         }
+      );
+      const resolved = unwrapAutomationConfig(data);
+      if (resolved) {
+        setConfig(resolved);
+        setTasks(resolved.tasks || {});
+        setSaveSuccess(true);
+        setTimeout(() => setSaveSuccess(false), 2500);
       }
     } catch (err) {
       console.error('Error saving automation config:', err);
@@ -133,7 +150,7 @@ export function CEOAutomationCockpit() {
         <div>
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-              S-CLASS PROTOCOL Ω-ROJO
+              PROTOCOLO DE CONTROL OPERATIVO
             </span>
             <span className="text-xs font-mono text-zinc-500">
               40 AUTOMATIZACIONES · 8 DIRECCIONES
@@ -295,6 +312,9 @@ export function CEOAutomationCockpit() {
           )}
         </div>
       </div>
+
+      {/* CONTROL DE VISIBILIDAD EDITORIAL VARENO (/presupuesto) */}
+      <VarenoMatcherToggleCard />
 
       {/* MATRIZ DE LAS 40 AUTOMATIZACIONES (8 DIRECCIONES) */}
       <div className="space-y-6">

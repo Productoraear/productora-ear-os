@@ -1,27 +1,41 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
   Building2,
   Calendar,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Clock,
+  Copy,
+  CreditCard,
   ExternalLink,
+  FileText,
+  Landmark,
   Loader2,
   Lock,
   MapPin,
+  PhoneCall,
+  Save,
+  Share2,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Star,
+  Tag,
   Unlock,
   Users,
+  Volume2,
 } from 'lucide-react';
-import { PROVINCES_52_NEIGHBORS } from '@/lib/matching/neighbor-provinces-geo';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import {
+  PROVINCES_52_NEIGHBORS,
+  normalizeProvinceKey,
+} from '@/lib/matching/neighbor-provinces-geo';
 import {
   matchSmartBundle,
   type PartidaCandidateMatch,
@@ -32,41 +46,69 @@ import {
   type RoleContext,
 } from '@/lib/pricing/locked-budget-rebalancer';
 import {
-  computeOperationalSlaDeadline,
-  computeTwoStageDeposit,
-} from '@/lib/pricing/two-stage-deposit-engine';
+  computeAcousticGuidance,
+  computeOptionComparison,
+  evaluateB2gLcsp,
+  resolvePaymentRouting,
+  validateRealEventDate,
+} from '@/lib/presupuesto/presupuesto-engine';
 import {
+  clearConfiguratorDraft,
+  generateDraftIdempotencyKey,
+  readConfiguratorDraft,
   readSharedDraft,
   selectProviderInDraft,
   subscribeSharedDraft,
+  updateConfiguratorDraft,
 } from '@/lib/presupuesto/shared-selection-store';
+import {
+  MAX_QUOTE_TOTAL_CENTS,
+  SOLISTA_FLOOR_CENTS,
+  TRANSFER_BIZUM_THRESHOLD_CENTS,
+  type CentralitaFallback,
+  type CreateQuoteRequest,
+  type CreateQuoteResponse,
+  type GetQuoteResponse,
+  type MatchProvidersResponse,
+  type MatchedProviderItem,
+  type PresupuestoApiError,
+  type QuoteActionResponse,
+  type QuoteLineItemInput,
+  type QuoteOccasion,
+  type QuoteOptionMode,
+  type QuoteStatus,
+  type ValidateCouponResponse,
+} from '@/lib/schemas/presupuesto-contract';
 import type { BookingLineItemInput } from '@/lib/schemas/marketplace-booking-contract';
 
 export type DynamicRoleContext = RoleContext;
 
 interface DynamicRoleBreakdownPanelProps {
-  initialRole: DynamicRoleContext;
-  initialProvince: string;
-  initialDate?: string;
-  initialPax?: number;
-  initialBudgetEur?: number;
-  initialArtistSlug?: string;
-  initialProviderSlug?: string;
+  readonly initialRole: DynamicRoleContext;
+  readonly initialProvince: string;
+  readonly initialDate?: string;
+  readonly initialPax?: number;
+  readonly initialBudgetEur?: number;
+  readonly initialArtistSlug?: string;
+  readonly initialProviderSlug?: string;
+  readonly initialQuoteToken?: string;
+  readonly initialSessionId?: string;
+  readonly initialOptionMode?: QuoteOptionMode;
 }
 
 interface PartidaTemplate {
-  id: string;
-  label: string;
-  category: string;
-  weight: number;
-  paxSensitive?: boolean;
+  readonly id: string;
+  readonly label: string;
+  readonly category: string;
+  readonly weight: number;
+  readonly paxSensitive?: boolean;
 }
 
 const ROLE_TEMPLATES: Record<DynamicRoleContext, readonly PartidaTemplate[]> = {
   particular: [
     { id: 'artista', label: 'Artista / Serenata', category: 'musica', weight: 0.6 },
     { id: 'sonido', label: 'Sonido profesional', category: 'sonido', weight: 0.25, paxSensitive: true },
-    { id: 'desplazamiento', label: 'Desplazamiento', category: 'transporte', weight: 0.15, paxSensitive: true },
+    { id: 'desplazamiento', label: 'Logística de actuación', category: 'transporte', weight: 0.15, paxSensitive: true },
   ],
   boda: [
     { id: 'finca', label: 'Finca / Espacio', category: 'finca', weight: 0.22 },
@@ -108,20 +150,33 @@ const ROLE_TEMPLATES: Record<DynamicRoleContext, readonly PartidaTemplate[]> = {
     { id: 'camerinos', label: 'Camerinos y hospitalidad', category: 'catering', weight: 0.06, paxSensitive: true },
     { id: 'seguridad', label: 'Seguridad y vallas', category: 'servicios', weight: 0.07 },
     { id: 'flota', label: 'Transporte flota', category: 'transporte', weight: 0.07, paxSensitive: true },
-    { id: 'carga', label: 'Personal de carga (35–65 partidas modulares)', category: 'servicios', weight: 0.06 },
+    { id: 'carga', label: 'Personal de carga y producción modular', category: 'servicios', weight: 0.06 },
   ],
 };
 
 const DEFAULT_BUDGET_BY_ROLE_CENTS: Record<DynamicRoleContext, number> = {
-  particular: 85000,
+  particular: 55000,
   boda: 1200000,
   empresa: 600000,
   b2g: 950000,
   gran_produccion: 2500000,
 };
 
-const GLOBAL_SLIDER_MIN_EUR = 500;
+const OCCASION_BY_ROLE: Record<DynamicRoleContext, QuoteOccasion> = {
+  particular: 'fiesta_privada',
+  boda: 'boda',
+  empresa: 'corporativo',
+  b2g: 'ayuntamiento_b2g',
+  gran_produccion: 'gran_produccion',
+};
+
+const GLOBAL_SLIDER_MIN_EUR = 350;
 const GLOBAL_SLIDER_MAX_EUR = 150000;
+
+function resolveCanonicalProvince(raw: string): string {
+  const key = normalizeProvinceKey(raw || 'Madrid');
+  return PROVINCES_52_NEIGHBORS[key]?.name ?? (raw || 'Madrid');
+}
 
 function buildInitialPartidas(
   role: DynamicRoleContext,
@@ -147,31 +202,6 @@ function buildInitialPartidas(
   });
 }
 
-function isValidCalendarDate(dateStr: string): string | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-    return 'Formato de fecha inválido.';
-  }
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  if (
-    dt.getUTCFullYear() !== y ||
-    dt.getUTCMonth() !== m - 1 ||
-    dt.getUTCDate() !== d
-  ) {
-    return 'La fecha seleccionada no existe en el calendario.';
-  }
-  const today = new Date();
-  const todayUtc = Date.UTC(
-    today.getUTCFullYear(),
-    today.getUTCMonth(),
-    today.getUTCDate()
-  );
-  if (dt.getTime() < todayUtc) {
-    return 'Selecciona una fecha futura o marca "Solo estoy explorando".';
-  }
-  return null;
-}
-
 function formatEur(cents: number): string {
   return `${(cents / 100).toLocaleString('es-ES', {
     minimumFractionDigits: 2,
@@ -179,8 +209,20 @@ function formatEur(cents: number): string {
   })} €`;
 }
 
-function clampPct(percent: number): number {
-  return Math.max(0, Math.min(100, percent));
+function clampSliderPct(percent: number): number {
+  if (!Number.isFinite(percent)) return 0;
+  if (percent < 0) return 0;
+  if (percent > 100) return 100;
+  return percent;
+}
+
+function formatPreselectedName(slug: string): string {
+  if (slug === 'edwin-agudelo') return 'Edwin Agudelo (Solista / Gala)';
+  if (slug === 'restaurante-ezkertza-berria') return 'Restaurante Ezkertza Berria';
+  return slug
+    .split('-')
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ''))
+    .join(' ');
 }
 
 export function DynamicRoleBreakdownPanel({
@@ -191,25 +233,40 @@ export function DynamicRoleBreakdownPanel({
   initialBudgetEur,
   initialArtistSlug,
   initialProviderSlug,
+  initialQuoteToken,
+  initialSessionId,
+  initialOptionMode = 'pack_llave_en_mano',
 }: DynamicRoleBreakdownPanelProps): React.JSX.Element {
   const startingBudgetCents =
     initialBudgetEur && initialBudgetEur >= 350
       ? Math.round(initialBudgetEur * 100)
       : DEFAULT_BUDGET_BY_ROLE_CENTS[initialRole];
 
+  const resolvedInitialProvince = resolveCanonicalProvince(initialProvince);
+  const initialPreselectedSlug = initialArtistSlug ?? initialProviderSlug ?? null;
+
   const [role, setRole] = useState<DynamicRoleContext>(initialRole);
-  const [province, setProvince] = useState<string>(initialProvince || 'Madrid');
+  const [optionMode, setOptionMode] = useState<QuoteOptionMode>(initialOptionMode);
+  const [province, setProvince] = useState<string>(resolvedInitialProvince);
   const [eventDate, setEventDate] = useState<string>(initialDate);
   const [exploring, setExploring] = useState<boolean>(false);
   const [pax, setPax] = useState<number>(initialPax);
+  const [endHour, setEndHour] = useState<number>(22);
+  const [distanceKm, setDistanceKm] = useState<number>(0);
+  const [isOutdoor, setIsOutdoor] = useState<boolean>(false);
+  const [clientProvidesLodging, setClientProvidesLodging] = useState<boolean>(false);
+  const [showExpandedDetails, setShowExpandedDetails] = useState<boolean>(false);
+  const [showAcousticGuide, setShowAcousticGuide] = useState<boolean>(false);
   const [totalBudgetCents, setTotalBudgetCents] =
     useState<number>(startingBudgetCents);
+
   const [extras, setExtras] = useState({
     allergens: false,
     accommodation: false,
     verifiedOnly2025: true,
     lateNightEnd: false,
   });
+
   const [partidas, setPartidas] = useState<PartidaItem[]>(() =>
     buildInitialPartidas(initialRole, startingBudgetCents)
   );
@@ -217,6 +274,7 @@ export function DynamicRoleBreakdownPanel({
     Record<string, boolean>
   >({});
   const [balanceWarning, setBalanceWarning] = useState<string | null>(null);
+
   const [selectedProviders, setSelectedProviders] = useState<
     Record<string, BookingLineItemInput>
   >(() => {
@@ -226,7 +284,7 @@ export function DynamicRoleBreakdownPanel({
         providerSlug: 'edwin-agudelo',
         providerName: 'Edwin Agudelo (Solista / Gala)',
         category: 'musica',
-        province: initialProvince || 'Madrid',
+        province: resolvedInitialProvince,
         totalServiceCents: 55000,
         providerRequiredDepositCents: 27500,
         distanceKm: 0,
@@ -236,11 +294,11 @@ export function DynamicRoleBreakdownPanel({
     if (initialProviderSlug && initialProviderSlug !== 'edwin-agudelo') {
       init.finca = {
         providerSlug: initialProviderSlug,
-        providerName: initialProviderSlug,
+        providerName: formatPreselectedName(initialProviderSlug),
         category: 'finca',
-        province: initialProvince || 'Madrid',
+        province: resolvedInitialProvince,
         totalServiceCents: 320000,
-        providerRequiredDepositCents: 50000,
+        providerRequiredDepositCents: 10000,
         fallbackCandidateSlug: 'alternativa-homologada-provincia',
         distanceKm: 18,
         isEdwinAgudelo: false,
@@ -248,13 +306,320 @@ export function DynamicRoleBreakdownPanel({
     }
     return init;
   });
-  const [dir3Code, setDir3Code] = useState('');
-  const [lockLoading, setLockLoading] = useState(false);
-  const [lockResult, setLockResult] = useState<string | null>(null);
-  const [lockError, setLockError] = useState<string | null>(null);
 
+  // B2G fields
+  const [organoGestor, setOrganoGestor] = useState<string>('');
+  const [dir3Code, setDir3Code] = useState<string>('');
+  const [faceEnabled, setFaceEnabled] = useState<boolean>(false);
+
+  // Coupon state
+  const [couponInput, setCouponInput] = useState<string>('');
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    afiliado: string | null;
+    discountCents: number;
+  } | null>(null);
+  const [couponLoading, setCouponLoading] = useState<boolean>(false);
+  const [couponError, setCouponError] = useState<string | null>(null);
+
+  // Institutional 2-step verification > 1.000.000 €
+  const [institutionalVerificationRequested, setInstitutionalVerificationRequested] =
+    useState<boolean>(false);
+  const [institutionalEntityName, setInstitutionalEntityName] = useState<string>('');
+  const [institutionalTaxId, setInstitutionalTaxId] = useState<string>('');
+
+  // Live provider search (/api/proveedores/match)
+  const [liveMatches, setLiveMatches] = useState<MatchedProviderItem[]>([]);
+  const [liveMatchLoading, setLiveMatchLoading] = useState<boolean>(false);
+  const [liveMatchError, setLiveMatchError] = useState<string | null>(null);
+  const [centralitaFallback, setCentralitaFallback] = useState<CentralitaFallback>({
+    active: false,
+    phone: CENTRALITA_EAR_OS,
+    notice: null,
+  });
+
+  // Persistence, 2h window, share URL, payment & unlock state
+  const [idempotencyKey, setIdempotencyKey] = useState<string>(() =>
+    generateDraftIdempotencyKey()
+  );
+  const [quoteToken, setQuoteToken] = useState<string | null>(
+    initialQuoteToken ?? null
+  );
+  const [quoteStatus, setQuoteStatus] = useState<QuoteStatus>('borrador');
+  const [reservationExpiresAt, setReservationExpiresAt] = useState<string | null>(
+    null
+  );
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [copiedShareLink, setCopiedShareLink] = useState<boolean>(false);
+
+  const [paymentApproved, setPaymentApproved] = useState<boolean>(false);
+  const [pdfUnlocked, setPdfUnlocked] = useState<boolean>(false);
+  const [callUnlocked, setCallUnlocked] = useState<boolean>(false);
+
+  const [actionLoading, setActionLoading] = useState<boolean>(false);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [conflictAlternatives, setConflictAlternatives] = useState<string[]>([]);
+
+  const [transferMethod, setTransferMethod] = useState<'transferencia' | 'bizum'>(
+    'transferencia'
+  );
+  const [transferTaxId, setTransferTaxId] = useState<string>('');
+  const [preferredCallSlot, setPreferredCallSlot] = useState<string>('Mañana (10:00–14:00)');
+
+  const [preselectedSlug, setPreselectedSlug] = useState<string | null>(
+    initialPreselectedSlug
+  );
+  const [preselectedConfirmed, setPreselectedConfirmed] = useState<boolean>(
+    !initialPreselectedSlug
+  );
+  const [draftHydrated, setDraftHydrated] = useState<boolean>(false);
+  const [draftResumedNotice, setDraftResumedNotice] = useState<string | null>(null);
+
+  const applyServerQuoteState = useCallback((data: GetQuoteResponse) => {
+    setQuoteToken(data.quoteToken);
+    setQuoteStatus(data.status);
+    setReservationExpiresAt(data.reservationExpiresAt);
+    setShareUrl(`/presupuesto?quote=${encodeURIComponent(data.quoteToken)}`);
+    setRole(data.input.roleContext);
+    setOptionMode(data.input.optionMode);
+    setExploring(data.input.exploring);
+    setEventDate(data.input.eventDate);
+    setEndHour(data.input.endHour);
+    setProvince(resolveCanonicalProvince(data.input.province));
+    setPax(data.input.pax);
+    setDistanceKm(data.input.distanceKm);
+    setClientProvidesLodging(data.input.clientProvidesLodging);
+    setIsOutdoor(Boolean(data.input.isOutdoor));
+    setPreselectedSlug(data.input.preselectedSlug ?? null);
+    setPreselectedConfirmed(data.input.preselectedConfirmed ?? true);
+    if (data.input.b2g) {
+      setDir3Code(data.input.b2g.dir3Code ?? '');
+      setOrganoGestor(data.input.b2g.organoGestor ?? '');
+      setFaceEnabled(Boolean(data.input.b2g.faceEnabled));
+    }
+    if (data.input.couponCode && data.pricing.discountCents > 0) {
+      setCouponInput(data.input.couponCode);
+      setAppliedCoupon({
+        code: data.input.couponCode,
+        afiliado: null,
+        discountCents: data.pricing.discountCents,
+      });
+    }
+    const baseBudget =
+      data.pricing.baseCents > 0
+        ? data.pricing.baseCents
+        : DEFAULT_BUDGET_BY_ROLE_CENTS[data.input.roleContext];
+    setTotalBudgetCents(baseBudget);
+    setPartidas(buildInitialPartidas(data.input.roleContext, baseBudget));
+    setPaymentApproved(data.paymentApproved);
+    setPdfUnlocked(data.pdfUnlocked);
+    setCallUnlocked(data.callUnlocked);
+  }, []);
+
+  // Hydrate from ?quote= / ?session_id= / ?resume=1 / localStorage draft
   useEffect(() => {
-    const syncFromDraft = (draft: ReturnType<typeof readSharedDraft>) => {
+    let cancelled = false;
+
+    async function hydrateInitialState() {
+      // 1. If returning from Stripe with quote + session_id, confirm payment first
+      if (initialQuoteToken && initialSessionId) {
+        try {
+          const confirmRes = await fetch('/api/quotes/lock', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'CONFIRM_PAYMENT',
+              stripeSessionId: initialSessionId,
+              quoteToken: initialQuoteToken,
+            }),
+            signal: AbortSignal.timeout(8000),
+          });
+          const confirmJson = (await confirmRes.json()) as
+            | QuoteActionResponse
+            | PresupuestoApiError;
+          if (!cancelled && confirmRes.ok && confirmJson.ok) {
+            setPaymentApproved(confirmJson.paymentApproved);
+            setPdfUnlocked(confirmJson.pdfUnlocked);
+            setCallUnlocked(confirmJson.callUnlocked);
+            setQuoteStatus(confirmJson.status);
+            setActionMessage(confirmJson.message);
+          }
+        } catch {
+          // Non-blocking: GET below still retrieves latest status
+        }
+      }
+
+      // 2. Load quote by token if provided
+      if (initialQuoteToken) {
+        try {
+          const res = await fetch(
+            `/api/quotes/lock?token=${encodeURIComponent(initialQuoteToken)}`,
+            { signal: AbortSignal.timeout(8000) }
+          );
+          const json = (await res.json()) as
+            | GetQuoteResponse
+            | PresupuestoApiError;
+          if (!cancelled && res.ok && json.ok) {
+            applyServerQuoteState(json);
+            setDraftResumedNotice(
+              `Presupuesto recuperado (${json.quoteToken}).`
+            );
+            return;
+          }
+        } catch {
+          // Fall through to local draft cleanly
+        }
+      }
+
+      // 3. Try session resume if user has an authenticated session and no explicit preselection URL
+      if (!initialArtistSlug && !initialProviderSlug && !initialBudgetEur) {
+        try {
+          const resumeRes = await fetch('/api/quotes/lock?resume=1', {
+            signal: AbortSignal.timeout(8000),
+          });
+          if (!cancelled && resumeRes.ok) {
+            const resumeJson = (await resumeRes.json()) as
+              | GetQuoteResponse
+              | PresupuestoApiError;
+            if (resumeJson.ok) {
+              applyServerQuoteState(resumeJson);
+              setDraftResumedNotice(
+                'Configuración anterior reanudada desde tu sesión.'
+              );
+              return;
+            }
+          }
+        } catch {
+          // Anonymous exploration falls back to local draft
+        }
+
+        const localCfg = readConfiguratorDraft();
+        if (!cancelled && localCfg) {
+          const validRole: DynamicRoleContext =
+            localCfg.roleContext === 'particular' ||
+            localCfg.roleContext === 'boda' ||
+            localCfg.roleContext === 'empresa' ||
+            localCfg.roleContext === 'b2g' ||
+            localCfg.roleContext === 'gran_produccion'
+              ? localCfg.roleContext
+              : initialRole;
+          setRole(validRole);
+
+          if (localCfg.idempotencyKey) setIdempotencyKey(localCfg.idempotencyKey);
+          if (localCfg.quoteToken) {
+            setQuoteToken(localCfg.quoteToken);
+            setShareUrl(
+              `/presupuesto?quote=${encodeURIComponent(localCfg.quoteToken)}`
+            );
+          }
+          if (localCfg.optionMode) setOptionMode(localCfg.optionMode);
+          if (localCfg.province) {
+            setProvince(resolveCanonicalProvince(localCfg.province));
+          }
+          if (typeof localCfg.exploring === 'boolean') {
+            setExploring(localCfg.exploring);
+          }
+          if (localCfg.eventDate) setEventDate(localCfg.eventDate);
+          const restoredPax =
+            typeof localCfg.pax === 'number' && localCfg.pax >= 1
+              ? localCfg.pax
+              : initialPax;
+          setPax(restoredPax);
+          if (typeof localCfg.endHour === 'number') setEndHour(localCfg.endHour);
+          if (typeof localCfg.isOutdoor === 'boolean') {
+            setIsOutdoor(localCfg.isOutdoor);
+          }
+          if (typeof localCfg.clientProvidesLodging === 'boolean') {
+            setClientProvidesLodging(localCfg.clientProvidesLodging);
+          }
+          const restoredBudgetCents =
+            typeof localCfg.totalBudgetCents === 'number' &&
+            localCfg.totalBudgetCents >= SOLISTA_FLOOR_CENTS
+              ? localCfg.totalBudgetCents
+              : DEFAULT_BUDGET_BY_ROLE_CENTS[validRole];
+          setTotalBudgetCents(restoredBudgetCents);
+          const freshPartidas = buildInitialPartidas(validRole, restoredBudgetCents);
+          const rebalanced = rebalanceLockedBudget({
+            totalBudgetCents: restoredBudgetCents,
+            pax: restoredPax,
+            roleContext: validRole,
+            partidas: freshPartidas,
+          });
+          setPartidas(rebalanced.partidas.length > 0 ? rebalanced.partidas : freshPartidas);
+          setDraftResumedNotice('Borrador de exploración restaurado.');
+        }
+      } else if (!cancelled && initialPreselectedSlug) {
+        const localCfg = readConfiguratorDraft();
+        if (
+          localCfg?.preselectedSlug === initialPreselectedSlug &&
+          localCfg.preselectedConfirmed === true
+        ) {
+          setPreselectedConfirmed(true);
+        } else {
+          setPreselectedConfirmed(false);
+        }
+      }
+      if (!cancelled) {
+        setDraftHydrated(true);
+      }
+    }
+
+    void hydrateInitialState();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    applyServerQuoteState,
+    initialArtistSlug,
+    initialBudgetEur,
+    initialPax,
+    initialPreselectedSlug,
+    initialProviderSlug,
+    initialQuoteToken,
+    initialRole,
+    initialSessionId,
+  ]);
+
+  // Sync shared draft selections & optionMode/preselection from PresupuestoExperienceShell / BlackBoxConciergePanel
+  useEffect(() => {
+    const syncFromDraft = (
+      draft: ReturnType<typeof readSharedDraft>,
+      isLiveUpdate: boolean
+    ) => {
+      if (draft.configurator?.optionMode) {
+        setOptionMode(draft.configurator.optionMode);
+      }
+      if (isLiveUpdate) {
+        if (
+          draft.configurator?.preselectedSlug === null &&
+          draft.configurator?.preselectedConfirmed === false
+        ) {
+          setPreselectedSlug(null);
+          setPreselectedConfirmed(true);
+          if (initialPreselectedSlug) {
+            setSelectedProviders((prev) => {
+              const next = { ...prev };
+              for (const [k, v] of Object.entries(next)) {
+                if (
+                  v.providerSlug === initialPreselectedSlug ||
+                  (initialPreselectedSlug === 'edwin-agudelo' && k === 'artista') ||
+                  (initialPreselectedSlug !== 'edwin-agudelo' && k === 'finca')
+                ) {
+                  delete next[k];
+                }
+              }
+              return next;
+            });
+          }
+        } else if (draft.configurator?.preselectedSlug !== undefined) {
+          setPreselectedSlug(draft.configurator.preselectedSlug ?? null);
+          if (typeof draft.configurator?.preselectedConfirmed === 'boolean') {
+            setPreselectedConfirmed(draft.configurator.preselectedConfirmed);
+          }
+        }
+      }
+
       const entries = Object.values(draft.selectedByCategory);
       if (entries.length === 0) return;
 
@@ -285,9 +650,49 @@ export function DynamicRoleBreakdownPanel({
       });
     };
 
-    syncFromDraft(readSharedDraft());
-    return subscribeSharedDraft(syncFromDraft);
-  }, [partidas]);
+    syncFromDraft(readSharedDraft(), false);
+    return subscribeSharedDraft((nextDraft) => syncFromDraft(nextDraft, true));
+  }, [initialPreselectedSlug, partidas]);
+
+  // Persist lightweight configurator draft on changes (debounced in store for INP < 50ms)
+  useEffect(() => {
+    if (!draftHydrated) return;
+    updateConfiguratorDraft({
+      quoteToken,
+      idempotencyKey,
+      occasion: OCCASION_BY_ROLE[role],
+      roleContext: role,
+      optionMode,
+      province,
+      eventDate,
+      exploring,
+      pax,
+      endHour,
+      totalBudgetCents,
+      clientProvidesLodging,
+      isOutdoor,
+      couponCode: appliedCoupon?.code ?? null,
+      preselectedSlug,
+      preselectedConfirmed,
+    });
+  }, [
+    appliedCoupon?.code,
+    clientProvidesLodging,
+    draftHydrated,
+    endHour,
+    eventDate,
+    exploring,
+    idempotencyKey,
+    isOutdoor,
+    optionMode,
+    pax,
+    preselectedConfirmed,
+    preselectedSlug,
+    province,
+    quoteToken,
+    role,
+    totalBudgetCents,
+  ]);
 
   const provinceList = useMemo(
     () =>
@@ -297,7 +702,12 @@ export function DynamicRoleBreakdownPanel({
     []
   );
 
-  const dateValidationError = exploring ? null : isValidCalendarDate(eventDate);
+  // Real calendar + future date validation
+  const dateCheck = useMemo(
+    () => validateRealEventDate(eventDate, exploring),
+    [eventDate, exploring]
+  );
+  const dateValidationError = dateCheck.ok ? null : dateCheck.reason;
 
   const applyRebalance = (
     nextPartidas: PartidaItem[],
@@ -305,6 +715,12 @@ export function DynamicRoleBreakdownPanel({
     nextPax: number,
     nextRole: DynamicRoleContext
   ) => {
+    if (nextBudgetCents > MAX_QUOTE_TOTAL_CENTS) {
+      setBalanceWarning(
+        'El presupuesto supera el límite estándar de 1.000.000,00 €. Solicita verificación institucional en 2 pasos o ajusta el importe.'
+      );
+      return;
+    }
     const result = rebalanceLockedBudget({
       totalBudgetCents: nextBudgetCents,
       pax: nextPax,
@@ -332,9 +748,10 @@ export function DynamicRoleBreakdownPanel({
   };
 
   const handlePaxChange = (rawPax: string) => {
-    const parsed = Math.max(1, Math.min(20000, Number(rawPax) || 1));
-    setPax(parsed);
-    applyRebalance(partidas, totalBudgetCents, parsed, role);
+    const numeric = Number(rawPax) || 1;
+    const bounded = numeric < 1 ? 1 : numeric > 20000 ? 20000 : Math.round(numeric);
+    setPax(bounded);
+    applyRebalance(partidas, totalBudgetCents, bounded, role);
   };
 
   const toggleLock = (id: string) => {
@@ -367,7 +784,8 @@ export function DynamicRoleBreakdownPanel({
       .filter((p) => p.locked)
       .reduce((acc, p) => acc + p.amountCents, 0);
     const maxForThis = Math.max(0, totalBudgetCents - lockedSum);
-    const nextAmount = Math.min(maxForThis, Math.round(parsed * 100));
+    const rawCents = Math.round(parsed * 100);
+    const nextAmount = rawCents > maxForThis ? maxForThis : rawCents;
 
     const tempLocked = partidas.map((p) =>
       p.id === id ? { ...p, amountCents: nextAmount, locked: true } : p
@@ -391,6 +809,11 @@ export function DynamicRoleBreakdownPanel({
     }
   };
 
+  const safeBundleBudgetCents =
+    totalBudgetCents > MAX_QUOTE_TOTAL_CENTS
+      ? MAX_QUOTE_TOTAL_CENTS
+      : totalBudgetCents;
+
   const smartBundle = useMemo(
     () =>
       matchSmartBundle({
@@ -399,8 +822,11 @@ export function DynamicRoleBreakdownPanel({
         exploring,
         province,
         pax,
-        totalBudgetCents,
-        extras,
+        totalBudgetCents: safeBundleBudgetCents,
+        extras: {
+          ...extras,
+          lateNightEnd: endHour >= 1 && endHour < 12,
+        },
         partidas: partidas.map((p) => ({
           id: p.id,
           label: p.label,
@@ -409,7 +835,17 @@ export function DynamicRoleBreakdownPanel({
           locked: p.locked,
         })),
       }),
-    [role, exploring, eventDate, province, pax, totalBudgetCents, extras, partidas]
+    [
+      role,
+      exploring,
+      eventDate,
+      province,
+      pax,
+      safeBundleBudgetCents,
+      extras,
+      endHour,
+      partidas,
+    ]
   );
 
   const matchByPartidaId = useMemo(() => {
@@ -420,138 +856,689 @@ export function DynamicRoleBreakdownPanel({
     return map;
   }, [smartBundle.matches]);
 
-  const lineItems: BookingLineItemInput[] = useMemo(() => {
-    const values = Object.values(selectedProviders);
-    if (values.length > 0) return values;
-    return [
-      {
-        providerSlug: 'seleccion-catalogo-ear',
-        providerName: 'Proveedor Homologado de Catálogo',
-        category: role === 'b2g' ? 'produccion' : 'catering',
-        province,
-        totalServiceCents: Math.min(totalBudgetCents, 280000),
-        providerRequiredDepositCents: 30000,
-        fallbackCandidateSlug: 'alternativa-homologada-provincia',
-        distanceKm: 12,
-        isEdwinAgudelo: false,
-      },
-    ];
-  }, [province, role, selectedProviders, totalBudgetCents]);
+  // Quote line items in canonical schema
+  const quoteLineItems: QuoteLineItemInput[] = useMemo(() => {
+    const selectedList = Object.values(selectedProviders);
+    if (selectedList.length > 0) {
+      return selectedList.map((item, idx) => ({
+        id: `${item.providerSlug}-${idx}`,
+        label: item.providerName,
+        category: item.category,
+        providerSlug: item.providerSlug,
+        providerName: item.providerName,
+        totalCents: item.totalServiceCents,
+        depositCents: item.providerRequiredDepositCents,
+        isEdwinAgudelo: item.isEdwinAgudelo,
+      }));
+    }
 
-  const twoStage = useMemo(
+    if (totalBudgetCents > MAX_QUOTE_TOTAL_CENTS) {
+      return [
+        {
+          id: 'produccion-institucional',
+          label: 'Producción Integral Gran Formato',
+          category: role === 'b2g' ? 'servicios' : 'musica',
+          providerSlug: 'produccion-integral-ear',
+          providerName: 'Equipo Técnico Productora EAR',
+          totalCents: totalBudgetCents,
+          isEdwinAgudelo: false,
+        },
+      ];
+    }
+
+    return partidas.map((p) => {
+      const match = matchByPartidaId.get(p.id);
+      const isEdwin = match?.candidate?.slug === 'edwin-agudelo';
+      return {
+        id: p.id,
+        label: p.label,
+        category: p.category,
+        providerSlug: match?.candidate?.slug,
+        providerName: match?.candidate?.name,
+        totalCents: p.amountCents,
+        depositCents: match?.candidate?.requiredDepositCents,
+        isEdwinAgudelo: isEdwin,
+      };
+    });
+  }, [matchByPartidaId, partidas, role, selectedProviders, totalBudgetCents]);
+
+  const effectiveDistanceKm = useMemo(() => {
+    if (distanceKm > 0) return distanceKm;
+    const selectedVals = Object.values(selectedProviders);
+    if (selectedVals.length > 0) {
+      return selectedVals.reduce(
+        (maxKm, item) => (item.distanceKm > maxKm ? item.distanceKm : maxKm),
+        0
+      );
+    }
+    return 0;
+  }, [distanceKm, selectedProviders]);
+
+  const optionComparison = useMemo(
     () =>
-      computeTwoStageDeposit(
-        lineItems,
-        exploring ? undefined : eventDate
-      ),
-    [lineItems, exploring, eventDate]
+      computeOptionComparison({
+        items: quoteLineItems,
+        optionMode,
+        distanceKm: effectiveDistanceKm,
+        endHour,
+        clientProvidesLodging,
+        discountCents: appliedCoupon?.discountCents ?? 0,
+      }),
+    [
+      appliedCoupon?.discountCents,
+      clientProvidesLodging,
+      effectiveDistanceKm,
+      endHour,
+      optionMode,
+      quoteLineItems,
+    ]
   );
 
-  const slaPreview = useMemo(
-    () => computeOperationalSlaDeadline(new Date(), 'Europe/Madrid'),
-    []
+  const acousticGuidance = useMemo(
+    () => computeAcousticGuidance(pax, isOutdoor),
+    [pax, isOutdoor]
   );
 
-  const b2gExceeded = role === 'b2g' && !smartBundle.b2gMinorContractEligible;
-  const maxExceeded = totalBudgetCents > 100_000_000;
+  const fallbackBaseCents = totalBudgetCents;
+  const activePricing = optionComparison.ok
+    ? optionComparison.pricing
+    : {
+        baseCents: fallbackBaseCents,
+        travelCents: 0,
+        lodgingCents: 0,
+        discountCents: 0,
+        vatCents: Math.round(fallbackBaseCents * 0.21),
+        totalCents: fallbackBaseCents + Math.round(fallbackBaseCents * 0.21),
+        depositCents: 10000,
+        packSavingsCents: 0,
+      };
+
+  const hasEdwinAgudelo = optionComparison.ok
+    ? optionComparison.hasEdwinAgudelo
+    : quoteLineItems.some(
+        (item) =>
+          item.isEdwinAgudelo || item.providerSlug === 'edwin-agudelo'
+      );
+
+  const b2gEval = useMemo(
+    () => evaluateB2gLcsp(role, activePricing.baseCents),
+    [role, activePricing.baseCents]
+  );
+
+  const paymentRoutingEval = useMemo(
+    () =>
+      resolvePaymentRouting({
+        roleContext: role,
+        exploring,
+        baseCents: activePricing.baseCents,
+        totalCents: activePricing.totalCents,
+        hasEdwinAgudelo,
+        depositCents: activePricing.depositCents,
+        institutionalVerificationRequested,
+        institutionalEntityName,
+        institutionalTaxId,
+      }),
+    [
+      activePricing.baseCents,
+      activePricing.depositCents,
+      activePricing.totalCents,
+      exploring,
+      hasEdwinAgudelo,
+      institutionalEntityName,
+      institutionalTaxId,
+      institutionalVerificationRequested,
+      role,
+    ]
+  );
+
+  // Search providers via GET /api/proveedores/match
+  const handleSearchLiveProviders = useCallback(async () => {
+    setLiveMatchLoading(true);
+    setLiveMatchError(null);
+    try {
+      const params = new URLSearchParams({
+        provincia: province,
+        pax: String(pax),
+        presupuestoMaxCents: String(
+          totalBudgetCents > MAX_QUOTE_TOTAL_CENTS
+            ? MAX_QUOTE_TOTAL_CENTS
+            : totalBudgetCents
+        ),
+        exploring: String(exploring),
+        limit: '6',
+      });
+      if (!exploring && eventDate) {
+        params.set('fecha', eventDate);
+      }
+      const res = await fetch(`/api/proveedores/match?${params.toString()}`, {
+        signal: AbortSignal.timeout(8000),
+      });
+      const json = (await res.json()) as
+        | MatchProvidersResponse
+        | PresupuestoApiError;
+      if (!res.ok || !json.ok) {
+        setLiveMatchError(
+          'error' in json ? json.error : 'No se pudo consultar el catálogo.'
+        );
+        setCentralitaFallback({
+          active: true,
+          phone: CENTRALITA_EAR_OS,
+          notice: `Atención directa disponible en Centralita ${CENTRALITA_EAR_OS}.`,
+        });
+        return;
+      }
+      setLiveMatches(json.providers);
+      setCentralitaFallback(json.centralitaFallback);
+    } catch {
+      setLiveMatchError('Tiempo de espera agotado consultando proveedores.');
+      setCentralitaFallback({
+        active: true,
+        phone: CENTRALITA_EAR_OS,
+        notice: `Para confirmar disponibilidad inmediata contacta con Centralita ${CENTRALITA_EAR_OS}.`,
+      });
+    } finally {
+      setLiveMatchLoading(false);
+    }
+  }, [eventDate, exploring, pax, province, totalBudgetCents]);
+
+  useEffect(() => {
+    void handleSearchLiveProviders();
+  }, [handleSearchLiveProviders]);
+
+  // Coupon validation via POST /api/quote/validate-coupon
+  const handleApplyCoupon = async () => {
+    setCouponError(null);
+    const trimmed = couponInput.trim();
+    if (!trimmed) {
+      setCouponError('Introduce un código promocional antes de validar.');
+      return;
+    }
+
+    setCouponLoading(true);
+    try {
+      const edwinItem = quoteLineItems.find(
+        (i) => i.isEdwinAgudelo || i.providerSlug === 'edwin-agudelo'
+      );
+      const res = await fetch('/api/quote/validate-coupon', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: trimmed,
+          artistSlug: edwinItem ? 'edwin-agudelo' : undefined,
+          baseCents: edwinItem
+            ? edwinItem.totalCents
+            : activePricing.baseCents,
+          appliedCodes: appliedCoupon ? [appliedCoupon.code] : [],
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+
+      const json = (await res.json()) as
+        | ValidateCouponResponse
+        | PresupuestoApiError;
+
+      if (!res.ok || !json.ok) {
+        setCouponError(
+          'error' in json
+            ? `${json.error} (${json.errorCode})`
+            : 'Cupón no válido.'
+        );
+        return;
+      }
+
+      setAppliedCoupon({
+        code: json.code,
+        afiliado: json.afiliado,
+        discountCents: json.discountCents,
+      });
+      setCouponError(null);
+    } catch {
+      setCouponError('No se pudo validar el cupón en este momento.');
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  // Persist quote via POST /api/quotes/lock
+  const persistQuoteOnServer = async (): Promise<CreateQuoteResponse | null> => {
+    if (preselectedSlug && !preselectedConfirmed) {
+      setActionError(
+        'Confirma o cambia la ficha preseleccionada en el Paso 01 antes de guardar o reservar tu presupuesto.'
+      );
+      return null;
+    }
+    if (dateValidationError) {
+      setActionError(dateValidationError);
+      return null;
+    }
+    if (!paymentRoutingEval.ok) {
+      setActionError(paymentRoutingEval.reason);
+      return null;
+    }
+    if (!optionComparison.ok) {
+      setActionError(optionComparison.reason);
+      return null;
+    }
+
+    const effectiveKey =
+      idempotencyKey || generateDraftIdempotencyKey();
+    if (!idempotencyKey) {
+      setIdempotencyKey(effectiveKey);
+    }
+
+    const payload: CreateQuoteRequest = {
+      idempotencyKey: effectiveKey,
+      occasion: OCCASION_BY_ROLE[role],
+      roleContext: role,
+      optionMode,
+      exploring,
+      eventDate: exploring && !eventDate ? '' : eventDate,
+      endHour,
+      province,
+      pax,
+      totalBudgetCents,
+      distanceKm: effectiveDistanceKm,
+      clientProvidesLodging,
+      isOutdoor,
+      couponCode: appliedCoupon?.code ?? null,
+      preselectedConfirmed,
+      preselectedSlug,
+      institutionalVerificationRequested,
+      institutionalEntityName: institutionalEntityName.trim() || undefined,
+      institutionalTaxId: institutionalTaxId.trim() || undefined,
+      b2g:
+        role === 'b2g'
+          ? {
+              dir3Code: dir3Code.trim() || undefined,
+              organoGestor: organoGestor.trim() || undefined,
+              faceEnabled,
+            }
+          : undefined,
+      items: quoteLineItems,
+    };
+
+    const res = await fetch('/api/quotes/lock', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000),
+    });
+
+    const json = (await res.json()) as
+      | CreateQuoteResponse
+      | PresupuestoApiError;
+
+    if (!res.ok || !json.ok) {
+      const apiErr = json as PresupuestoApiError;
+      setConflictAlternatives(
+        Array.isArray(apiErr.alternatives) ? apiErr.alternatives : []
+      );
+      setActionError(`${apiErr.error} (${apiErr.errorCode})`);
+      return null;
+    }
+
+    setConflictAlternatives([]);
+    setQuoteToken(json.quoteToken);
+    setQuoteStatus(json.status);
+    setReservationExpiresAt(json.reservationWindow.expiresAtIso);
+    setShareUrl(json.shareUrl);
+    updateConfiguratorDraft({
+      quoteToken: json.quoteToken,
+      idempotencyKey: json.idempotencyKey,
+    });
+    return json;
+  };
+
+  const handleSaveQuote = async () => {
+    setActionLoading(true);
+    setActionError(null);
+    setActionMessage(null);
+    try {
+      const saved = await persistQuoteOnServer();
+      if (saved) {
+        setActionMessage(
+          exploring
+            ? `Borrador guardado sin bloqueo de fecha (${saved.quoteToken}).`
+            : saved.paymentRouting.channel === 'institutional_n8n_2step'
+            ? `Expediente enviado a verificación institucional en 2 pasos (${saved.quoteToken}).`
+            : `Presupuesto guardado con ventana operativa de 2 horas (${saved.quoteToken}).`
+        );
+      }
+    } catch {
+      setActionError('Error de red al guardar el presupuesto.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // High-temp Stripe Checkout routing
+  const handleStripeCheckout = async () => {
+    if (exploring) {
+      setActionError(
+        'Desactiva "Solo estoy explorando" e indica la fecha real del evento para bloquear en pasarela.'
+      );
+      return;
+    }
+    setActionLoading(true);
+    setActionError(null);
+    setActionMessage(null);
+
+    try {
+      const saved = await persistQuoteOnServer();
+      if (!saved) return;
+
+      if (hasEdwinAgudelo) {
+        const adjustedEdwinBaseCents = Math.max(
+          SOLISTA_FLOOR_CENTS,
+          saved.pricing.depositCents * 2 -
+            saved.pricing.travelCents -
+            saved.pricing.lodgingCents
+        );
+        const res = await fetch('/api/reservar/artist-deposit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            artistId: 'edwin-agudelo',
+            artistName: 'Edwin Agudelo',
+            fecha: eventDate,
+            municipio: province,
+            totalEstimado: adjustedEdwinBaseCents / 100,
+            tarifaBaseEur: adjustedEdwinBaseCents / 100,
+            suplementoKmEur: saved.pricing.travelCents / 100,
+            suplementoHotelEur: saved.pricing.lodgingCents / 100,
+            distanciaKm: effectiveDistanceKm,
+            occasionSlug: OCCASION_BY_ROLE[role],
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        const depositJson = (await res.json()) as {
+          ok?: boolean;
+          url?: string;
+          orderId?: string;
+          priceLockHash?: string;
+          error?: string;
+        };
+        if (!res.ok || !depositJson.url || !depositJson.orderId || !depositJson.priceLockHash) {
+          setActionError(
+            depositJson.error ?? 'No se pudo iniciar la reserva de señal del 50 %.'
+          );
+          return;
+        }
+
+        const linkRes = await fetch('/api/quotes/lock', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'LINK_CHECKOUT_INTENT',
+            quoteToken: saved.quoteToken,
+            linkedOrderId: depositJson.orderId,
+            linkedPriceLockHash: depositJson.priceLockHash,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!linkRes.ok) {
+          const linkErr = (await linkRes.json().catch(() => ({}))) as {
+            error?: string;
+          };
+          setActionError(
+            linkErr.error ?? 'No se pudo vincular el intento de pago al presupuesto.'
+          );
+          return;
+        }
+
+        window.location.href = depositJson.url;
+        return;
+      }
+
+      // Terceros: fianza fija de 100 €
+      const primaryName =
+        quoteLineItems[0]?.providerName || 'Reserva Productora EAR';
+      const verticalMap: Record<DynamicRoleContext, string> = {
+        boda: 'bodas',
+        empresa: 'empresas',
+        b2g: 'gobiernos',
+        particular: 'familia',
+        gran_produccion: 'arsenal',
+      };
+
+      const res = await fetch('/api/payments/create-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: 100,
+          concept: `Señal de reserva de fecha (${saved.quoteToken})`,
+          metadata: {
+            orderId: saved.quoteToken,
+            intentSlug: saved.quoteToken,
+            quoteToken: saved.quoteToken,
+            vertical: verticalMap[role],
+            providerName: primaryName,
+            eventDate,
+          },
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+
+      const sessionJson = (await res.json()) as {
+        id?: string;
+        url?: string;
+        details?: string;
+        error?: string;
+      };
+      if (!res.ok || !sessionJson.url) {
+        setActionError(
+          sessionJson.details ??
+            sessionJson.error ??
+            'No se pudo abrir la pasarela de pago.'
+        );
+        return;
+      }
+
+      if (sessionJson.id) {
+        const linkRes = await fetch('/api/quotes/lock', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'LINK_CHECKOUT_INTENT',
+            quoteToken: saved.quoteToken,
+            linkedOrderId: sessionJson.id,
+            linkedPriceLockHash: saved.quoteToken,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!linkRes.ok) {
+          const linkErr = (await linkRes.json().catch(() => ({}))) as {
+            error?: string;
+          };
+          setActionError(
+            linkErr.error ?? 'No se pudo vincular el intento de pago al presupuesto.'
+          );
+          return;
+        }
+      }
+
+      window.location.href = sessionJson.url;
+    } catch {
+      setActionError('Error de conexión con la pasarela de pago.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // Transfer / Bizum request (> 1.500 € B2B / B2G)
+  const handleRequestTransferBizum = async () => {
+    setActionLoading(true);
+    setActionError(null);
+    setActionMessage(null);
+    try {
+      const activeToken =
+        quoteToken ?? (await persistQuoteOnServer())?.quoteToken ?? null;
+      if (!activeToken) return;
+
+      const res = await fetch('/api/quotes/lock', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'REQUEST_TRANSFER_BIZUM',
+          quoteToken: activeToken,
+          method: transferMethod,
+          taxId: transferTaxId.trim() || undefined,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+
+      const json = (await res.json()) as
+        | QuoteActionResponse
+        | PresupuestoApiError;
+      if (!res.ok || !json.ok) {
+        setActionError(
+          'error' in json
+            ? `${json.error} (${json.errorCode})`
+            : 'No se pudo registrar la solicitud de transferencia/Bizum.'
+        );
+        return;
+      }
+
+      setQuoteStatus(json.status);
+      setActionMessage(json.message);
+    } catch {
+      setActionError('Error de red solicitando pago por transferencia o Bizum.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  // Producer Call Request (strictly gated until paymentApproved)
+  const handleRequestProducerCall = async () => {
+    if (!paymentApproved || !callUnlocked || !quoteToken) {
+      setActionError(
+        'La llamada con productor se desbloquea únicamente tras completar y confirmar el pago de la señal.'
+      );
+      return;
+    }
+    setActionLoading(true);
+    setActionError(null);
+    setActionMessage(null);
+    try {
+      const res = await fetch('/api/quotes/lock', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'REQUEST_PRODUCER_CALL',
+          quoteToken,
+          preferredSlot: preferredCallSlot,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      const json = (await res.json()) as
+        | QuoteActionResponse
+        | PresupuestoApiError;
+      if (!res.ok || !json.ok) {
+        setActionError(
+          'error' in json
+            ? `${json.error} (${json.errorCode})`
+            : 'Pago requerido para solicitar llamada.'
+        );
+        return;
+      }
+      setActionMessage(json.message);
+    } catch {
+      setActionError('Error solicitando llamada de productor.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleCopyShareUrl = async () => {
+    const pathUrl = shareUrl ?? (quoteToken ? `/presupuesto?quote=${encodeURIComponent(quoteToken)}` : null);
+    if (!pathUrl) return;
+    const fullUrl =
+      typeof window !== 'undefined' ? `${window.location.origin}${pathUrl}` : pathUrl;
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopiedShareLink(true);
+      setTimeout(() => setCopiedShareLink(false), 2000);
+    } catch {
+      setActionMessage(`Enlace compartible: ${fullUrl}`);
+    }
+  };
+
+  const handleClearDraft = () => {
+    clearConfiguratorDraft({ immediate: true });
+    setDraftResumedNotice(null);
+    setQuoteToken(null);
+    setShareUrl(null);
+    setIdempotencyKey(generateDraftIdempotencyKey());
+  };
+
+  const b2gExceeded = role === 'b2g' && !b2gEval.minorContractEligible;
+  const maxExceeded = activePricing.totalCents > MAX_QUOTE_TOTAL_CENTS;
+  const isB2bOrB2g =
+    role === 'empresa' || role === 'b2g' || role === 'gran_produccion';
+  const transferBizumEligible =
+    isB2bOrB2g && activePricing.totalCents > TRANSFER_BIZUM_THRESHOLD_CENTS;
+
   const partidasSumCents = useMemo(
     () => partidas.reduce((acc, p) => acc + p.amountCents, 0),
     [partidas]
   );
 
   const globalEur = Math.round(totalBudgetCents / 100);
-  const globalSliderValue = Math.min(
-    GLOBAL_SLIDER_MAX_EUR,
-    Math.max(GLOBAL_SLIDER_MIN_EUR, globalEur)
-  );
+  const globalSliderValue =
+    globalEur > GLOBAL_SLIDER_MAX_EUR
+      ? GLOBAL_SLIDER_MAX_EUR
+      : globalEur < GLOBAL_SLIDER_MIN_EUR
+      ? GLOBAL_SLIDER_MIN_EUR
+      : globalEur;
   const globalSliderPct =
     ((globalSliderValue - GLOBAL_SLIDER_MIN_EUR) /
       (GLOBAL_SLIDER_MAX_EUR - GLOBAL_SLIDER_MIN_EUR)) *
     100;
 
-  const handleMultiLock = async () => {
-    if (dateValidationError) {
-      setLockError(dateValidationError);
-      return;
-    }
-    setLockLoading(true);
-    setLockError(null);
-    setLockResult(null);
-
-    try {
-      const res = await fetch('/api/reservar/multi-lock', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          idempotencyKey: `ear-${role}-${eventDate}-${lineItems.length}-${Date.now()}`,
-          eventDate: exploring ? '2027-06-19' : eventDate,
-          eventProvince: province,
-          pax,
-          roleContext: role,
-          items: lineItems,
-          action: 'CREATE_HOLD',
-        }),
-        signal: AbortSignal.timeout(8000),
-      });
-      const json = (await res.json()) as {
-        ok?: boolean;
-        error?: string;
-        errorCode?: string;
-        slaWindow?: { deadlineIso?: string };
-      };
-      if (!res.ok || !json.ok) {
-        setLockError(json.error ?? `Error (${json.errorCode ?? res.status})`);
-        return;
-      }
-      setLockResult(
-        `Retención registrada (${formatEur(
-          twoStage.totalRetentionHoldCents
-        )}). Confirmación antes de ${new Date(
-          json.slaWindow?.deadlineIso ?? slaPreview.deadlineIso
-        ).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}.`
-      );
-    } catch (err) {
-      setLockError(
-        err instanceof Error ? err.message : 'Error de red al registrar retención'
-      );
-    } finally {
-      setLockLoading(false);
-    }
-  };
+  const isUnlockedForDossierAndCall =
+    Boolean(quoteToken) && paymentApproved && pdfUnlocked && callUnlocked;
+  const showBalanceNotice = Boolean(balanceWarning) && !b2gExceeded && !maxExceeded;
+  const requiresPreselectionConfirmation =
+    Boolean(preselectedSlug) && !preselectedConfirmed;
 
   return (
     <section
-      aria-label="Configurador inteligente de 5 datos maestros y partidas dinámicas"
-      className="overflow-hidden rounded-3xl border border-white/10 bg-[#050507] p-5 sm:p-8 text-[#F4F1EA] shadow-2xl space-y-6"
+      id="configurador-partidas"
+      aria-label="Pasos 03 a 05. Configurador detallado, validación logística y reserva"
+      className="scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-[#050507] p-5 sm:p-8 text-[#F4F1EA] shadow-2xl space-y-6"
     >
-      {/* 1. CABECERA EDITORIAL + 5 DATOS MAESTROS */}
+      {/* PASO 03 · 5 DATOS MAESTROS + OPCIONES AMPLIABLES */}
       <div className="border-b border-white/10 pb-6 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              5 Datos Maestros · Partidas Dinámicas · 2 Tramos
+              03 · Parámetros del Evento · 5 Entradas Mínimas Ampliables
             </p>
             <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl tracking-tight text-[#F4F1EA]">
-              Planificador Inteligente de Evento
+              Configura cada detalle y valida disponibilidad real
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="1. Ocasión o formato de evento">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="1. Ocasión o formato de evento"
+          >
             {(
               [
-                ['particular', 'Artista / Serenata (3)'],
-                ['boda', 'Boda Completa (14)'],
-                ['empresa', 'Corporativo (6)'],
+                ['particular', 'Artista / Serenata'],
+                ['boda', 'Boda Completa'],
+                ['empresa', 'Corporativo'],
                 ['b2g', 'Ayuntamiento / B2G'],
-                ['gran_produccion', 'Gran Producción (35–65)'],
+                ['gran_produccion', 'Gran Producción / Festival'],
               ] as const
             ).map(([key, label]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => handleRoleChange(key)}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   role === key
                     ? 'border-[#ecb613] bg-[#ecb613] text-[#050507] shadow-[0_0_20px_rgba(236,182,19,0.2)]'
                     : 'border-white/10 bg-[#0A0A0E] text-[#BDBAB3] hover:border-white/25 hover:text-[#F4F1EA]'
@@ -563,15 +1550,33 @@ export function DynamicRoleBreakdownPanel({
           </div>
         </div>
 
-        {/* PANEL DE MANDO OLED: DATOS 2–5 + SLIDER MAESTRO */}
+        {/* Aviso de borrador o presupuesto reanudado */}
+        {draftResumedNotice ? (
+          <div className="min-h-[40px] flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/10 px-4 py-2 text-xs text-[#FFEEC8]">
+            <span>{draftResumedNotice}</span>
+            <button
+              type="button"
+              onClick={handleClearDraft}
+              className="font-mono text-[11px] underline hover:text-white cursor-pointer"
+            >
+              Empezar configuración limpia
+            </button>
+          </div>
+        ) : null}
+
+        {/* PANEL DE 5 ENTRADAS + AMPLIACIÓN */}
         <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-4 sm:p-5 space-y-5">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-1.5">
-              <label className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]">
+              <label
+                htmlFor="presupuesto-event-date"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]"
+              >
                 <Calendar className="h-3.5 w-3.5 text-[#ecb613]" />
                 2. Fecha del evento
               </label>
               <input
+                id="presupuesto-event-date"
                 type="date"
                 disabled={exploring}
                 value={eventDate}
@@ -585,22 +1590,30 @@ export function DynamicRoleBreakdownPanel({
                   onChange={(e) => setExploring(e.target.checked)}
                   className="h-3.5 w-3.5 rounded accent-[#ecb613]"
                 />
-                Solo estoy explorando
+                Solo estoy explorando (sin bloquear fecha)
               </label>
             </div>
 
             <div className="space-y-1.5">
-              <label className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]">
+              <label
+                htmlFor="presupuesto-province"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]"
+              >
                 <MapPin className="h-3.5 w-3.5 text-[#ecb613]" />
                 3. Provincia (52 reales)
               </label>
               <select
+                id="presupuesto-province"
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
                 className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2.5 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
               >
                 {provinceList.map((prov) => (
-                  <option key={prov.slug} value={prov.name} className="bg-[#050507] text-[#F4F1EA]">
+                  <option
+                    key={prov.slug}
+                    value={prov.name}
+                    className="bg-[#050507] text-[#F4F1EA]"
+                  >
                     {prov.name}
                   </option>
                 ))}
@@ -608,11 +1621,15 @@ export function DynamicRoleBreakdownPanel({
             </div>
 
             <div className="space-y-1.5">
-              <label className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]">
+              <label
+                htmlFor="presupuesto-pax"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]"
+              >
                 <Users className="h-3.5 w-3.5 text-[#ecb613]" />
-                4. Invitados (PAX)
+                4. Invitados (Aforo)
               </label>
               <input
+                id="presupuesto-pax"
                 type="number"
                 min={1}
                 max={20000}
@@ -623,7 +1640,10 @@ export function DynamicRoleBreakdownPanel({
             </div>
 
             <div className="space-y-1.5">
-              <label className="flex items-center justify-between text-xs font-medium text-[#BDBAB3]">
+              <label
+                htmlFor="presupuesto-global-budget"
+                className="flex items-center justify-between text-xs font-medium text-[#BDBAB3]"
+              >
                 <span>5. Presupuesto Global (€)</span>
                 <span className="font-mono text-[10px] text-[#ecb613] tabular-nums">
                   {formatEur(totalBudgetCents)}
@@ -631,9 +1651,9 @@ export function DynamicRoleBreakdownPanel({
               </label>
               <div className="relative">
                 <input
+                  id="presupuesto-global-budget"
                   type="number"
                   min={350}
-                  max={1000000}
                   step={50}
                   value={globalEur}
                   onChange={(e) => handleGlobalBudgetChange(e.target.value)}
@@ -646,6 +1666,142 @@ export function DynamicRoleBreakdownPanel({
             </div>
           </div>
 
+          {/* Entradas ampliables: hora fin, distancia estimada, exterior, alojamiento */}
+          <div className="rounded-xl border border-white/10 bg-[#050507] px-4 py-3 space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowExpandedDetails((prev) => !prev)}
+              className="flex w-full items-center justify-between text-xs font-medium text-[#F4F1EA]"
+            >
+              <span>
+                Ampliar detalles logísticos y acústicos (horario de cierre, distancia, alojamiento)
+              </span>
+              {showExpandedDetails ? (
+                <ChevronUp className="h-4 w-4 text-[#ecb613]" />
+              ) : (
+                <ChevronDown className="h-4 w-4 text-[#ecb613]" />
+              )}
+            </button>
+
+            {showExpandedDetails ? (
+              <div className="grid gap-4 sm:grid-cols-3 pt-3 border-t border-white/10 text-xs">
+                <div className="space-y-1">
+                  <label
+                    htmlFor="presupuesto-end-hour"
+                    className="block text-[#BDBAB3]"
+                  >
+                    Hora estimada de finalización
+                  </label>
+                  <select
+                    id="presupuesto-end-hour"
+                    value={endHour}
+                    onChange={(e) => setEndHour(Number(e.target.value))}
+                    className="w-full rounded-xl border border-white/10 bg-[#0A0A0E] px-3 py-2 text-xs text-white"
+                  >
+                    <option value={19}>19:00</option>
+                    <option value={21}>21:00</option>
+                    <option value={22}>22:00</option>
+                    <option value={0}>00:00 (Medianoche)</option>
+                    <option value={1}>01:00 AM (Madrugada)</option>
+                    <option value={3}>03:00 AM (Fin tardío)</option>
+                    <option value={5}>05:00 AM (Cierre madrugada)</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label
+                    htmlFor="presupuesto-distance-km"
+                    className="block text-[#BDBAB3]"
+                  >
+                    Distancia estimada desde base (km)
+                  </label>
+                  <input
+                    id="presupuesto-distance-km"
+                    type="number"
+                    min={0}
+                    max={2500}
+                    value={distanceKm}
+                    onChange={(e) =>
+                      setDistanceKm(Math.max(0, Number(e.target.value) || 0))
+                    }
+                    className="w-full rounded-xl border border-white/10 bg-[#0A0A0E] px-3 py-2 text-xs text-white tabular-nums"
+                  />
+                </div>
+
+                <div className="flex flex-col justify-center gap-2 pt-2">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#F4F1EA]">
+                    <input
+                      type="checkbox"
+                      checked={isOutdoor}
+                      onChange={(e) => setIsOutdoor(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded accent-[#ecb613]"
+                    />
+                    Espacio al aire libre / jardín
+                  </label>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Desplazamiento y Dietas / alojamiento equipo */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
+              <span className="text-[#BDBAB3]">
+                {optionComparison.ok
+                  ? optionComparison.travelAndLodging.travelLabel
+                  : 'Desplazamiento según distancia real desde la base del proveedor'}
+                {activePricing.travelCents > 0
+                  ? ` (+${formatEur(activePricing.travelCents)})`
+                  : ' (incluido en tramo base)'}
+              </span>
+
+              {optionComparison.ok &&
+              optionComparison.travelAndLodging.lodgingRequired ? (
+                <div className="min-h-[40px] flex flex-wrap items-center gap-3 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-1.5">
+                  <span className="font-semibold text-amber-200">
+                    {optionComparison.travelAndLodging.lodgingLabel}:{' '}
+                    {clientProvidesLodging
+                      ? 'Exento (alojamiento aportado)'
+                      : `+${formatEur(activePricing.lodgingCents)}`}
+                  </span>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-white">
+                    <input
+                      type="checkbox"
+                      checked={clientProvidesLodging}
+                      onChange={(e) =>
+                        setClientProvidesLodging(e.target.checked)
+                      }
+                      className="h-3.5 w-3.5 rounded accent-[#ecb613]"
+                    />
+                    {optionComparison.travelAndLodging.lodgingClientOptionLabel}
+                  </label>
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          {/* Orientación acústica opcional (sin jerga interna) */}
+          <div className="rounded-xl border border-white/10 bg-[#050507] px-4 py-3 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs text-[#F4F1EA]">
+                <Volume2 className="h-4 w-4 text-[#ecb613]" />
+                <span>{acousticGuidance.headline}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAcousticGuide((prev) => !prev)}
+                className="text-[11px] font-mono text-[#ecb613] hover:underline cursor-pointer"
+              >
+                {showAcousticGuide
+                  ? 'Ocultar orientación sonora'
+                  : 'Ver orientación sonora recomendada'}
+              </button>
+            </div>
+            {showAcousticGuide ? (
+              <p className="text-xs leading-relaxed text-[#BDBAB3]">
+                {acousticGuidance.description}
+              </p>
+            ) : null}
+          </div>
+
           {/* SLIDER MAESTRO DE PRESUPUESTO GLOBAL */}
           <div className="rounded-xl border border-white/10 bg-[#050507] px-4 py-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -654,7 +1810,9 @@ export function DynamicRoleBreakdownPanel({
               </span>
               <span className="font-mono text-[11px] text-[#BDBAB3] tabular-nums">
                 Suma exacta de partidas:{' '}
-                <strong className="text-[#ecb613]">{formatEur(partidasSumCents)}</strong>
+                <strong className="text-[#ecb613]">
+                  {formatEur(partidasSumCents)}
+                </strong>
               </span>
             </div>
             <div className="relative flex h-6 items-center">
@@ -664,7 +1822,7 @@ export function DynamicRoleBreakdownPanel({
               >
                 <div
                   className="h-full rounded-full bg-[#ecb613]"
-                  style={{ width: `${clampPct(globalSliderPct)}%` }}
+                  style={{ width: `${clampSliderPct(globalSliderPct)}%` }}
                 />
               </div>
               <input
@@ -672,14 +1830,14 @@ export function DynamicRoleBreakdownPanel({
                 aria-label="Deslizador maestro de presupuesto global en euros"
                 min={GLOBAL_SLIDER_MIN_EUR}
                 max={GLOBAL_SLIDER_MAX_EUR}
-                step={100}
+                step={50}
                 value={globalSliderValue}
                 onChange={(e) => handleGlobalBudgetChange(e.target.value)}
                 className="ear-oled-slider relative z-10 w-full bg-transparent text-[#F4F1EA]"
               />
             </div>
             <div className="flex items-center justify-between font-mono text-[10px] text-[#8E8A80] tabular-nums">
-              <span>500 €</span>
+              <span>350 €</span>
               <span>37.500 €</span>
               <span>75.000 €</span>
               <span>150.000 € (entrada manual hasta 1.000.000 €)</span>
@@ -692,8 +1850,8 @@ export function DynamicRoleBreakdownPanel({
           {(
             [
               ['allergens', 'Celíacos / Alérgenos'],
-              ['accommodation', 'Con alojamiento'],
-              ['verifiedOnly2025', 'Solo tarifa confirmada >= 2025'],
+              ['accommodation', 'Gestión de invitados con hotel'],
+              ['verifiedOnly2025', 'Solo tarifas actualizadas'],
             ] as const
           ).map(([key, label]) => {
             const active = extras[key];
@@ -704,7 +1862,7 @@ export function DynamicRoleBreakdownPanel({
                 onClick={() =>
                   setExtras((prev) => ({ ...prev, [key]: !prev[key] }))
                 }
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
                     ? 'border-[#ecb613]/70 bg-[#ecb613]/15 text-[#ecb613]'
                     : 'border-white/10 bg-[#0A0A0E] text-[#BDBAB3] hover:border-white/25 hover:text-[#F4F1EA]'
@@ -724,45 +1882,98 @@ export function DynamicRoleBreakdownPanel({
         </div>
       </div>
 
-      {/* ALERTAS DE VALIDACIÓN */}
-      {dateValidationError ? (
-        <div className="flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
-          <span>{dateValidationError}</span>
-        </div>
-      ) : null}
+      {/* ALERTAS DE VALIDACIÓN CON RESERVA GEOMÉTRICA FIJA */}
+      <div className="space-y-2">
+        {dateValidationError ? (
+          <div className="min-h-[48px] flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+            <span>{dateValidationError} (INVALID_EVENT_DATE)</span>
+          </div>
+        ) : null}
 
-      {b2gExceeded ? (
-        <div className="flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
-          <span>
-            Supera el umbral de contrato menor Art. 118 LCSP (14.250,00 €). Requiere procedimiento de licitación abierta.
-          </span>
-        </div>
-      ) : null}
+        {b2gExceeded ? (
+          <div className="min-h-[52px] flex items-center gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+            <span>{b2gEval.notice}</span>
+          </div>
+        ) : null}
 
-      {maxExceeded ? (
-        <div className="flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
-          <span>El presupuesto supera el límite máximo operativo de 1.000.000,00 €.</span>
-        </div>
-      ) : null}
+        {maxExceeded ? (
+          <div className="min-h-[56px] rounded-2xl border border-red-500/40 bg-red-950/30 p-4 text-xs text-red-200 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+              <span>
+                El presupuesto supera el límite operativo estándar de 1.000.000,00 € (OUT_OF_BOUNDS_QUOTE).
+              </span>
+            </div>
+            <label className="inline-flex cursor-pointer items-center gap-2 text-white">
+              <input
+                type="checkbox"
+                checked={institutionalVerificationRequested}
+                onChange={(e) =>
+                  setInstitutionalVerificationRequested(e.target.checked)
+                }
+                className="h-3.5 w-3.5 rounded accent-[#ecb613]"
+              />
+              Solicitar verificación institucional / festival en 2 pasos (solvencia)
+            </label>
+            {institutionalVerificationRequested ? (
+              <div className="grid gap-3 sm:grid-cols-2 pt-1">
+                <input
+                  type="text"
+                  value={institutionalEntityName}
+                  onChange={(e) => setInstitutionalEntityName(e.target.value)}
+                  placeholder="Entidad o Festival solicitante"
+                  className="rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white"
+                />
+                <input
+                  type="text"
+                  value={institutionalTaxId}
+                  onChange={(e) => setInstitutionalTaxId(e.target.value)}
+                  placeholder="CIF / NIF de la entidad"
+                  className="rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white"
+                />
+              </div>
+            ) : null}
+          </div>
+        ) : null}
 
-      {balanceWarning && !b2gExceeded && !maxExceeded ? (
-        <div className="flex items-center gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
-          <span>{balanceWarning}</span>
-        </div>
-      ) : null}
+        {showBalanceNotice ? (
+          <div className="min-h-[72px] flex items-center gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+            <span>{balanceWarning}</span>
+          </div>
+        ) : null}
+      </div>
 
-      {/* CAMPO B2G DIR3 */}
+      {/* CAMPOS B2G AYUNTAMIENTOS (ÓRGANO GESTOR / DIR3 / FACe) */}
       {role === 'b2g' ? (
-        <div className="grid gap-4 rounded-2xl border border-[#ecb613]/30 bg-[#0A0A0E] p-4 sm:grid-cols-2">
+        <div className="grid gap-4 rounded-2xl border border-[#ecb613]/30 bg-[#0A0A0E] p-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <label className="block font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
-              Código DIR3 / Órgano Gestor (FACe)
+            <label
+              htmlFor="b2g-organo-gestor"
+              className="block font-mono text-[11px] uppercase tracking-wider text-[#ecb613]"
+            >
+              Órgano Gestor
             </label>
             <input
+              id="b2g-organo-gestor"
+              type="text"
+              value={organoGestor}
+              onChange={(e) => setOrganoGestor(e.target.value)}
+              placeholder="Ej. Concejalía de Cultura"
+              className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] focus:border-[#ecb613] focus:outline-none"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label
+              htmlFor="b2g-dir3-code"
+              className="block font-mono text-[11px] uppercase tracking-wider text-[#ecb613]"
+            >
+              Código DIR3
+            </label>
+            <input
+              id="b2g-dir3-code"
               type="text"
               value={dir3Code}
               onChange={(e) => setDir3Code(e.target.value)}
@@ -770,25 +1981,35 @@ export function DynamicRoleBreakdownPanel({
               className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] focus:border-[#ecb613] focus:outline-none"
             />
           </div>
-          <div className="flex items-center gap-3 text-xs text-[#BDBAB3]">
-            <Building2 className="h-5 w-5 shrink-0 text-[#ecb613]" />
-            <span>
-              Contrato menor Art. 118 LCSP validado hasta{' '}
-              <strong className="text-[#F4F1EA] tabular-nums">14.250,00 €</strong> (+IVA).
+          <div className="flex flex-col justify-center gap-2 text-xs text-[#BDBAB3]">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-[#F4F1EA]">
+              <input
+                type="checkbox"
+                checked={faceEnabled}
+                onChange={(e) => setFaceEnabled(e.target.checked)}
+                className="h-3.5 w-3.5 rounded accent-[#ecb613]"
+              />
+              Tramitación electrónica FACe
+            </label>
+            <span className="inline-flex items-center gap-1.5 text-[11px]">
+              <Building2 className="h-4 w-4 shrink-0 text-[#ecb613]" />
+              {b2gEval.minorContractEligible
+                ? 'Contrato menor Art. 118 LCSP (<= 14.250,00 € + IVA)'
+                : 'Licitación abierta / Procedimiento ordinario'}
             </span>
           </div>
         </div>
       ) : null}
 
-      {/* 2. PARTIDAS CON SLIDER BIDIRECCIONAL, CANDADO Y CANDIDATOS ÓPTIMOS */}
+      {/* PARTIDAS CON SLIDER BIDIRECCIONAL, CANDADO Y CANDIDATOS */}
       <div className="grid gap-4 md:grid-cols-2">
         {partidas.map((p) => {
           const match = matchByPartidaId.get(p.id);
           const cuotaEur = Math.round(p.amountCents / 100);
-          const maxPartidaEur = Math.max(100, globalEur);
+          const maxPartidaEur = globalEur > 100 ? globalEur : 100;
           const sharePct =
             totalBudgetCents > 0
-              ? Math.min(100, Math.max(0, (p.amountCents / totalBudgetCents) * 100))
+              ? clampSliderPct((p.amountCents / totalBudgetCents) * 100)
               : 0;
           const isExpanded = !collapsedCandidates[p.id];
           const isSelected =
@@ -830,7 +2051,7 @@ export function DynamicRoleBreakdownPanel({
                 <button
                   type="button"
                   onClick={() => toggleLock(p.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
                     p.locked
                       ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
                       : 'border-white/15 bg-[#050507] text-[#BDBAB3] hover:border-white/35 hover:text-[#F4F1EA]'
@@ -845,7 +2066,6 @@ export function DynamicRoleBreakdownPanel({
                 </button>
               </div>
 
-              {/* SLIDER BIDIRECCIONAL + INPUT NUMÉRICO SINCRONIZADO */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-3">
                   <div className="relative flex h-6 flex-1 items-center">
@@ -857,7 +2077,7 @@ export function DynamicRoleBreakdownPanel({
                         className={`h-full rounded-full ${
                           p.locked ? 'bg-[#ecb613]/45' : 'bg-[#ecb613]'
                         }`}
-                        style={{ width: `${clampPct(sharePct)}%` }}
+                        style={{ width: `${clampSliderPct(sharePct)}%` }}
                       />
                     </div>
                     <input
@@ -867,7 +2087,7 @@ export function DynamicRoleBreakdownPanel({
                       max={maxPartidaEur}
                       step={10}
                       disabled={p.locked}
-                      value={Math.min(maxPartidaEur, cuotaEur)}
+                      value={cuotaEur > maxPartidaEur ? maxPartidaEur : cuotaEur}
                       onChange={(e) =>
                         handlePartidaSliderChange(p.id, e.target.value)
                       }
@@ -895,7 +2115,7 @@ export function DynamicRoleBreakdownPanel({
                   <span>
                     {p.locked
                       ? 'Cuota fijada manualmente'
-                      : 'Desliza para rebalancear al céntimo'}
+                      : 'Desliza para ajustar partida'}
                   </span>
                   <span className="font-medium text-[#F4F1EA]">
                     {formatEur(p.amountCents)}
@@ -903,7 +2123,6 @@ export function DynamicRoleBreakdownPanel({
                 </div>
               </div>
 
-              {/* TARJETA DE CANDIDATO ÓPTIMO EXPANDIBLE */}
               {match && match.candidate ? (
                 <div className="rounded-xl border border-white/10 bg-[#050507] overflow-hidden">
                   <button
@@ -914,11 +2133,11 @@ export function DynamicRoleBreakdownPanel({
                         [p.id]: !prev[p.id],
                       }))
                     }
-                    className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs hover:bg-white/[0.02] transition-colors"
+                    className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs hover:bg-white/[0.02] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-1.5 font-medium text-[#F4F1EA]">
                       <Star className="h-3.5 w-3.5 text-[#ecb613]" />
-                      Candidato óptimo: {match.candidate.name}
+                      Candidato sugerido: {match.candidate.name}
                     </span>
                     {isExpanded ? (
                       <ChevronUp className="h-4 w-4 shrink-0 text-[#8E8A80]" />
@@ -943,8 +2162,8 @@ export function DynamicRoleBreakdownPanel({
 
                       <p className="text-[11px] text-[#8E8A80] tabular-nums">
                         {match.candidate.slug === 'edwin-agudelo'
-                          ? 'Reserva directa Edwin Agudelo: 50% señal de contratación.'
-                          : 'Bloqueo 100,00 € en retención + resto según ficha tras aceptación.'}
+                          ? 'Reserva directa Edwin Agudelo: 50 % señal de contratación.'
+                          : 'Señal de bloqueo 100,00 € deducible + resto según ficha.'}
                       </p>
 
                       {match.neighborNotice ? (
@@ -985,7 +2204,7 @@ export function DynamicRoleBreakdownPanel({
                               },
                             }));
                           }}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                             isSelected
                               ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
                               : 'border-[#ecb613]/45 bg-[#ecb613]/15 text-[#ecb613] hover:bg-[#ecb613] hover:text-[#050507]'
@@ -997,7 +2216,7 @@ export function DynamicRoleBreakdownPanel({
                               Seleccionado
                             </>
                           ) : (
-                            'Seleccionar para bloqueo 100 €'
+                            'Seleccionar para esta partida'
                           )}
                         </button>
 
@@ -1028,90 +2247,483 @@ export function DynamicRoleBreakdownPanel({
         })}
       </div>
 
-      {/* 3. RESUMEN 2 TRAMOS + SLA 2H */}
-      <div className="grid gap-4 md:grid-cols-2">
-        {twoStage.breakdowns.map((item) => (
-          <article
-            key={item.providerSlug}
-            className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-4 space-y-2.5 text-xs"
+      {/* BÚSQUEDA EN VIVO DE PROVEEDORES (/api/proveedores/match) */}
+      <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              Disponibilidad en {province} y radio próximo
+            </p>
+            <h3 className="font-serif text-lg text-white">
+              Proveedores verificados compatibles con tu evento
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => void handleSearchLiveProviders()}
+            disabled={liveMatchLoading}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white hover:bg-white/10 cursor-pointer"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-sm text-[#F4F1EA]">
-                {item.providerName}
-              </span>
-              <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-2.5 py-0.5 font-mono uppercase text-[10px] text-[#ecb613]">
-                {item.category}
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-white/10 text-[#BDBAB3] tabular-nums">
-              <span>Precio total:</span>
-              <strong className="text-right text-[#F4F1EA]">
-                {formatEur(item.totalServiceCents)}
-              </strong>
-              <span>Retención ahora:</span>
-              <strong className="text-right text-[#ecb613]">
-                {formatEur(item.retentionHoldCents)}
-              </strong>
-              <span>Resto tras aceptación según ficha:</span>
-              <strong className="text-right text-[#F4F1EA]">
-                {formatEur(item.stage2ConditionalCents)}
-              </strong>
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[#ecb613]" />
-                Distancia:
-              </span>
-              <strong className="text-right text-[#F4F1EA]">
-                {item.distanceKm} km
-              </strong>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0A0A0E] p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1 text-xs text-[#BDBAB3]">
-          <p className="inline-flex items-center gap-1.5 font-semibold text-[#F4F1EA]">
-            <Clock className="h-4 w-4 text-[#ecb613]" />
-            SLA 2h horario operativo ({slaPreview.operatingHoursLabel}{' '}
-            {slaPreview.timezone})
-          </p>
-          <p className="tabular-nums">
-            Solo se autoriza retención temporal (
-            {formatEur(twoStage.totalRetentionHoldCents)}); si el proveedor no
-            confirma en 2h hábiles, escala al candidato #2 o se libera sin coste.
-          </p>
+            {liveMatchLoading ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Sparkles className="h-3.5 w-3.5 text-[#ecb613]" />
+            )}
+            Actualizar disponibilidad
+          </button>
         </div>
 
-        <button
-          type="button"
-          disabled={
-            lockLoading ||
-            b2gExceeded ||
-            maxExceeded ||
-            Boolean(dateValidationError)
-          }
-          onClick={handleMultiLock}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ecb613] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#050507] transition-all hover:bg-[#f5c83b] disabled:opacity-50"
-        >
-          {lockLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <ShieldCheck className="h-4 w-4" />
-          )}
-          <span className="tabular-nums">
-            Solicitar bloqueo ({formatEur(twoStage.totalRetentionHoldCents)})
-          </span>
-        </button>
+        {centralitaFallback.active && centralitaFallback.notice ? (
+          <div className="min-h-[48px] flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 p-3.5 text-xs text-[#FFEEC8]">
+            <span>{centralitaFallback.notice}</span>
+            <a
+              href="tel:+34693693048"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#ecb613] px-3 py-1.5 font-bold text-black"
+            >
+              <PhoneCall className="h-3.5 w-3.5" />
+              Centralita {CENTRALITA_EAR_OS}
+            </a>
+          </div>
+        ) : null}
+
+        {liveMatchError ? (
+          <div className="min-h-[40px] rounded-xl border border-amber-500/30 bg-amber-950/20 px-3 py-2 text-xs text-amber-200">
+            {liveMatchError}
+          </div>
+        ) : null}
+
+        {liveMatches.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {liveMatches.map((prov) => (
+              <div
+                key={prov.id}
+                className="rounded-xl border border-white/10 bg-[#050507] p-3.5 space-y-2 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[10px] uppercase text-[#ecb613]">
+                      {prov.category} · {prov.province}
+                    </span>
+                    <p className="font-semibold text-white truncate">
+                      {prov.name}
+                    </p>
+                  </div>
+                  <span className="font-mono font-bold text-white shrink-0 tabular-nums">
+                    {formatEur(prov.estimatedPriceCents)}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#BDBAB3]">
+                  {prov.isNeighborFallback && prov.neighborNotice
+                    ? prov.neighborNotice
+                    : `Cobertura local en ${prov.province} (${prov.distanceKm} km)`}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    selectProviderInDraft({
+                      id: prov.id,
+                      slug: prov.slug,
+                      name: prov.name,
+                      category: prov.category,
+                      province: prov.province,
+                      estimatedPriceCents: prov.estimatedPriceCents,
+                      requiredDepositCents: prov.retentionHoldCents,
+                      distanceKm: prov.distanceKm,
+                      isEdwinAgudelo: prov.isEdwinAgudelo,
+                    });
+                    setActionMessage(
+                      `${prov.name} añadido a tu selección (${prov.province}).`
+                    );
+                  }}
+                  className="w-full rounded-lg border border-[#ecb613]/40 bg-[#ecb613]/15 py-1.5 text-[11px] font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors cursor-pointer"
+                >
+                  Incluir en presupuesto
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
 
-      {lockResult ? (
-        <p className="flex items-center gap-2 text-xs text-emerald-400">
-          <Sparkles className="h-4 w-4 shrink-0" />
-          {lockResult}
-        </p>
-      ) : null}
-      {lockError ? (
-        <p className="text-xs text-red-400">{lockError}</p>
+      {/* PASO 04 · CUPÓN, COMPARATIVA OPCIÓN A / B Y GUARDADO CON VENTANA 2H */}
+      <div className="rounded-2xl border border-white/15 bg-[#0A0A0E] p-5 space-y-5">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-white/10 pb-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              04 · Resumen económico, cupón y ventana de reserva
+            </p>
+            <h3 className="mt-1 font-serif text-xl text-white">
+              {optionMode === 'pack_llave_en_mano'
+                ? 'Opción A · Pack recomendado llave en mano'
+                : 'Opción B · Selección a medida partida por partida'}
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setOptionMode('pack_llave_en_mano')}
+              className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                optionMode === 'pack_llave_en_mano'
+                  ? 'border-[#ecb613] bg-[#ecb613] text-black'
+                  : 'border-white/15 bg-[#050507] text-zinc-300'
+              }`}
+            >
+              Opción A · Pack llave en mano
+            </button>
+            <button
+              type="button"
+              onClick={() => setOptionMode('seleccion_a_medida')}
+              className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                optionMode === 'seleccion_a_medida'
+                  ? 'border-[#ecb613] bg-[#ecb613] text-black'
+                  : 'border-white/15 bg-[#050507] text-zinc-300'
+              }`}
+            >
+              Opción B · A medida
+            </button>
+          </div>
+        </div>
+
+        {/* Cupón promocional / afiliado */}
+        <div className="space-y-2">
+          <div className="flex flex-col sm:flex-row gap-2.5 sm:items-center">
+            <div className="relative flex-1">
+              <Tag className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#ecb613]" />
+              <input
+                type="text"
+                value={couponInput}
+                onChange={(e) => setCouponInput(e.target.value)}
+                placeholder="Código promocional o de colaborador (opcional)"
+                aria-label="Código promocional o cupón"
+                className="w-full rounded-xl border border-white/15 bg-[#050507] pl-9 pr-3 py-2.5 text-xs text-white focus:border-[#ecb613] focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              disabled={couponLoading}
+              onClick={() => void handleApplyCoupon()}
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 text-xs font-bold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors cursor-pointer"
+            >
+              {couponLoading ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                'Validar cupón'
+              )}
+            </button>
+            {appliedCoupon ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setAppliedCoupon(null);
+                  setCouponInput('');
+                  setCouponError(null);
+                }}
+                className="text-xs text-zinc-400 underline hover:text-white cursor-pointer"
+              >
+                Quitar cupón
+              </button>
+            ) : null}
+          </div>
+
+          <div className="min-h-[36px]">
+            {couponError ? (
+              <p className="min-h-[36px] flex items-center text-xs text-red-300">
+                {couponError}
+              </p>
+            ) : appliedCoupon ? (
+              <p className="min-h-[36px] flex items-center text-xs text-emerald-300">
+                Cupón {appliedCoupon.code} aplicado: -{formatEur(appliedCoupon.discountCents)}
+                {appliedCoupon.afiliado ? ` (${appliedCoupon.afiliado})` : ''}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Desglose financiero exacto en céntimos */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-white/10 bg-[#050507] p-4 text-xs tabular-nums">
+          <div>
+            <span className="block text-[#BDBAB3]">Base imponible</span>
+            <strong className="text-base text-white">
+              {formatEur(activePricing.baseCents)}
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[#BDBAB3]">IVA (21 %)</span>
+            <strong className="text-base text-white">
+              {formatEur(activePricing.vatCents)}
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[#BDBAB3]">Total presupuesto</span>
+            <strong className="text-base text-[#ecb613]">
+              {formatEur(activePricing.totalCents)}
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[#BDBAB3]">
+              {hasEdwinAgudelo
+                ? 'Señal de reserva (50 % Edwin)'
+                : 'Fianza deducible de reserva'}
+            </span>
+            <strong className="text-base text-emerald-300">
+              {formatEur(activePricing.depositCents)}
+            </strong>
+          </div>
+        </div>
+
+        {activePricing.packSavingsCents > 0 ? (
+          <p className="text-xs text-emerald-300">
+            Ahorro estimado con Opción A (Pack llave en mano):{' '}
+            <strong>{formatEur(activePricing.packSavingsCents)}</strong>
+          </p>
+        ) : null}
+      </div>
+
+      {/* PASO 05 · PERSISTENCIA, ENLACE COMPARTIBLE, PASARELA Y DESBLOQUEO DE PDF/LLAMADA */}
+      <div className="rounded-2xl border border-[#ecb613]/35 bg-[#0A0A0E] p-5 space-y-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1 text-xs text-[#BDBAB3]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              05 · Confirmación, enlace compartible y documentación
+            </p>
+            <p className="inline-flex items-center gap-1.5 font-semibold text-[#F4F1EA]">
+              <Clock className="h-4 w-4 text-[#ecb613]" />
+              Ventana operativa de reserva de 2 horas
+              {reservationExpiresAt
+                ? ` · Vigente hasta ${new Date(
+                    reservationExpiresAt
+                  ).toLocaleTimeString('es-ES', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    timeZone: 'Europe/Madrid',
+                  })}`
+                : ''}
+            </p>
+            <p className="text-[11px]">
+              Estado actual: <strong className="text-white">{quoteStatus}</strong>
+              {quoteToken ? ` · Referencia ${quoteToken}` : ''}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {requiresPreselectionConfirmation ? (
+              <span className="min-h-[36px] inline-flex items-center rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-[11px] font-medium text-amber-200">
+                Confirma o cambia tu preselección en el Paso 01 para guardar o reservar
+              </span>
+            ) : null}
+            <button
+              type="button"
+              disabled={actionLoading || Boolean(dateValidationError) || requiresPreselectionConfirmation}
+              onClick={() => void handleSaveQuote()}
+              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/15 disabled:opacity-50 cursor-pointer"
+            >
+              {actionLoading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4 text-[#ecb613]" />
+              )}
+              {exploring
+                ? 'Guardar borrador de exploración'
+                : 'Guardar presupuesto (ventana 2h)'}
+            </button>
+
+            {quoteToken ? (
+              <button
+                type="button"
+                onClick={() => void handleCopyShareUrl()}
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-4 py-2 text-xs font-semibold text-[#FFEEC8] hover:bg-[#ecb613]/20 cursor-pointer"
+              >
+                {copiedShareLink ? (
+                  <Check className="h-4 w-4 text-emerald-400" />
+                ) : (
+                  <Share2 className="h-4 w-4" />
+                )}
+                {copiedShareLink
+                  ? 'Enlace copiado'
+                  : 'Copiar enlace para novios/socios'}
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Botones de pago según temperatura y rol */}
+        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">
+          {!exploring &&
+          !b2gExceeded &&
+          paymentRoutingEval.ok &&
+          paymentRoutingEval.routing.stripeEndpoint ? (
+            <button
+              type="button"
+              disabled={actionLoading || Boolean(dateValidationError) || requiresPreselectionConfirmation}
+              onClick={() => void handleStripeCheckout()}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-6 py-3 text-xs font-black uppercase tracking-wider text-[#050507] hover:bg-[#f5c83b] disabled:opacity-50 cursor-pointer"
+            >
+              <CreditCard className="h-4 w-4" />
+              {hasEdwinAgudelo
+                ? `Reservar ahora con señal 50 % (${formatEur(
+                    activePricing.depositCents
+                  )})`
+                : `Bloquear fecha en Stripe (${formatEur(
+                    activePricing.depositCents
+                  )} deducibles)`}
+            </button>
+          ) : null}
+
+          {transferBizumEligible && !maxExceeded ? (
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/15 bg-[#050507] p-2">
+              <select
+                aria-label="Método B2B o B2G"
+                value={transferMethod}
+                onChange={(e) =>
+                  setTransferMethod(
+                    e.target.value as 'transferencia' | 'bizum'
+                  )
+                }
+                className="rounded-lg border border-white/10 bg-[#0A0A0E] px-2.5 py-1.5 text-xs text-white"
+              >
+                <option value="transferencia">Transferencia bancaria</option>
+                <option value="bizum">Bizum empresa</option>
+              </select>
+              <input
+                type="text"
+                value={transferTaxId}
+                onChange={(e) => setTransferTaxId(e.target.value)}
+                placeholder="CIF / NIF (opcional)"
+                className="w-36 rounded-lg border border-white/10 bg-[#0A0A0E] px-2.5 py-1.5 text-xs text-white"
+              />
+              <button
+                type="button"
+                disabled={actionLoading}
+                onClick={() => void handleRequestTransferBizum()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+              >
+                <Landmark className="h-3.5 w-3.5" />
+                Solicitar Transferencia / Bizum
+              </button>
+            </div>
+          ) : null}
+        </div>
+
+        {/* Compuerta visual y funcional de PDF y Llamada de Productor */}
+        <div className="rounded-xl border border-white/10 bg-[#050507] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-white flex items-center gap-2">
+              {isUnlockedForDossierAndCall ? (
+                <ShieldCheck className="h-4 w-4 text-emerald-400" />
+              ) : (
+                <Lock className="h-4 w-4 text-[#ecb613]" />
+              )}
+              {isUnlockedForDossierAndCall
+                ? 'Pago confirmado: Dossier PDF y llamada de productor desbloqueados'
+                : 'Dossier PDF oficial y llamada de productor bloqueados hasta confirmar pago'}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {isUnlockedForDossierAndCall && quoteToken ? (
+              <a
+                href={`/api/dossier/pdf?token=${encodeURIComponent(quoteToken)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-500/25"
+              >
+                <FileText className="h-4 w-4" />
+                Descargar Dossier PDF Productora EAR
+              </a>
+            ) : (
+              <button
+                type="button"
+                aria-disabled="true"
+                onClick={() =>
+                  setActionError(
+                    'Descarga de PDF bloqueada: confirma primero el pago de la señal.'
+                  )
+                }
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-400 cursor-not-allowed"
+              >
+                <Lock className="h-3.5 w-3.5 text-[#ecb613]" />
+                Descargar PDF (requiere pago)
+              </button>
+            )}
+
+            {isUnlockedForDossierAndCall ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="text"
+                  value={preferredCallSlot}
+                  onChange={(e) => setPreferredCallSlot(e.target.value)}
+                  aria-label="Franja horaria preferida para la llamada"
+                  className="rounded-xl border border-white/15 bg-[#0A0A0E] px-3 py-2 text-xs text-white"
+                />
+                <button
+                  type="button"
+                  disabled={actionLoading}
+                  onClick={() => void handleRequestProducerCall()}
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2 text-xs font-bold text-black hover:bg-[#f5c83b] cursor-pointer"
+                >
+                  <PhoneCall className="h-4 w-4" />
+                  Solicitar llamada de productor
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                aria-disabled="true"
+                onClick={() =>
+                  setActionError(
+                    'Solicitud de llamada bloqueada: confirma primero el pago de la señal.'
+                  )
+                }
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-400 cursor-not-allowed"
+              >
+                <Lock className="h-3.5 w-3.5 text-[#ecb613]" />
+                Solicitar llamada de productor (requiere pago)
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Mensajes de estado y alternativas ante conflicto 409 */}
+        <div className="min-h-[44px] space-y-2">
+          {actionMessage ? (
+            <p className="min-h-[40px] flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-2 text-xs text-emerald-300">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span>{actionMessage}</span>
+            </p>
+          ) : null}
+
+          {actionError ? (
+            <div className="min-h-[44px] rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-2.5 text-xs text-red-200 space-y-2">
+              <p className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+                <span>{actionError}</span>
+              </p>
+              {conflictAlternatives.length > 0 ? (
+                <p className="text-[11px] text-amber-200">
+                  Alternativas disponibles: {conflictAlternatives.join(' · ')}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      {/* Enlace directo de copia rápida si hay shareUrl */}
+      {shareUrl ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0A0A0E] px-4 py-2.5 text-xs text-[#BDBAB3]">
+          <span className="truncate font-mono">
+            Enlace compartible: <strong className="text-white">{shareUrl}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => void handleCopyShareUrl()}
+            className="inline-flex items-center gap-1 text-[#ecb613] hover:underline cursor-pointer"
+          >
+            <Copy className="h-3.5 w-3.5" />
+            Copiar
+          </button>
+        </div>
       ) : null}
     </section>
   );

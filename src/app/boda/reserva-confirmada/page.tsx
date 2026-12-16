@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
+import { FileText } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
+import { getStripe } from '@/lib/payments';
 import { calculateHaversineDistance } from '@/features/search/utils/mentridaDistanceEngine';
-import {
-  ReservaConfirmadaLiveView
-} from '@/features/fleet/ui/ReservaConfirmadaLiveView';
+import { ReservaConfirmadaLiveView } from '@/features/fleet/ui/ReservaConfirmadaLiveView';
 import type { ClientLiveTrackingData } from '@/features/fleet/ui/ClientLiveTrackingDrawer';
 import { CENTRALITA } from '@/lib/phone-constants';
 
@@ -12,8 +13,8 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Reserva Confirmada | Seguimiento de Convoy en Vivo',
   description:
-    'Tu fianza de 100 € está verificada. Sigue en vivo el convoy logístico hacia tu finca.',
-  robots: { index: false, follow: false }
+    'Tu fianza está verificada. Sigue en vivo el convoy logístico hacia tu espacio.',
+  robots: { index: false, follow: false },
 };
 
 interface ReservaConfirmadaPageProps {
@@ -21,6 +22,7 @@ interface ReservaConfirmadaPageProps {
     session_id?: string;
     production_id?: string;
     order_id?: string;
+    quote?: string;
     tipo?: string;
   }>;
 }
@@ -47,27 +49,67 @@ function asCoords(
   const rec = asRecord(value);
   return {
     lat: asNumber(rec.lat, fallback.lat),
-    lng: asNumber(rec.lng, fallback.lng)
+    lng: asNumber(rec.lng, fallback.lng),
   };
 }
 
 /**
- * Server Component: resuelve searchParams (async), consulta ProductionEvent o la sesión Stripe
- * y construye el ClientLiveTrackingData inicial para el mapa Leaflet HD + drawer con tramo horario.
+ * Server Component: resuelve searchParams (async), confirma el pago del presupuesto
+ * si procede vía PATCH /api/quotes/lock, consulta ProductionEvent o la sesión Stripe
+ * y construye el ClientLiveTrackingData inicial para el mapa Leaflet HD + drawer.
  */
 export default async function ReservaConfirmadaPage({
-  searchParams
+  searchParams,
 }: ReservaConfirmadaPageProps) {
   const resolvedParams = await searchParams;
   const sessionId = resolvedParams.session_id ?? '';
   const productionId = resolvedParams.production_id ?? '';
+  const quoteParam = resolvedParams.quote ?? '';
+
+  let confirmedQuoteToken = quoteParam;
+
+  if (sessionId) {
+    try {
+      const hdrs = await headers();
+      const host = hdrs.get('host');
+      const proto = hdrs.get('x-forwarded-proto') || 'http';
+      const internalOrigin =
+        (host ? `${proto}://${host}` : null) ||
+        process.env.NEXT_PUBLIC_APP_URL ||
+        `http://127.0.0.1:${process.env.PORT || '3007'}`;
+
+      const confirmRes = await fetch(`${internalOrigin}/api/quotes/lock`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'CONFIRM_PAYMENT',
+          stripeSessionId: sessionId,
+          ...(quoteParam ? { quoteToken: quoteParam } : {}),
+        }),
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      });
+
+      if (confirmRes.ok) {
+        const confirmJson = (await confirmRes.json()) as {
+          ok?: boolean;
+          quoteToken?: string;
+        };
+        if (confirmJson.ok && typeof confirmJson.quoteToken === 'string') {
+          confirmedQuoteToken = confirmJson.quoteToken;
+        }
+      }
+    } catch {
+      // Confirmación no bloqueante: el mapa de seguimiento sigue operativo.
+    }
+  }
 
   let initialData: ClientLiveTrackingData | null = null;
 
   if (productionId) {
     try {
       const production = await prisma.productionEvent.findUnique({
-        where: { id: productionId }
+        where: { id: productionId },
       });
 
       if (production) {
@@ -76,11 +118,11 @@ export default async function ReservaConfirmadaPage({
 
         const destinationCoords = asCoords(convoy.destinationCoords, {
           lat: 40.2383,
-          lng: -4.1956
+          lng: -4.1956,
         });
         const originCoords = asCoords(convoy.originCoords, {
           lat: 40.2383,
-          lng: -4.1956
+          lng: -4.1956,
         });
 
         let currentLocationCoords = originCoords;
@@ -95,12 +137,12 @@ export default async function ReservaConfirmadaPage({
         if (fleetUnitId) {
           const lastPosition = await prisma.fleetPosition.findFirst({
             where: { unitId: fleetUnitId },
-            orderBy: { timestamp: 'desc' }
+            orderBy: { timestamp: 'desc' },
           });
           if (lastPosition) {
             currentLocationCoords = {
               lat: lastPosition.latitude,
-              lng: lastPosition.longitude
+              lng: lastPosition.longitude,
             };
             speedKmh = Math.round(lastPosition.speed ?? 0);
             currentStatus = speedKmh > 5 ? 'EN_TRANSITO' : 'EN_ORIGEN';
@@ -122,15 +164,15 @@ export default async function ReservaConfirmadaPage({
         const slotTime = asString(metadata.timeSlot || metadata.horaTramo, '18:00');
         const dateFormatted = production.eventDate
           ? new Date(production.eventDate).toLocaleDateString('es-ES', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
-          })
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })
           : '';
 
         initialData = {
           bookingId: production.id,
-          clientName: asString(production.clientName, 'Cliente EAR OS'),
+          clientName: asString(production.clientName, 'Cliente Productora EAR'),
           venueName: asString(production.location, production.title),
           venueAddress: asString(
             production.location,
@@ -139,18 +181,21 @@ export default async function ReservaConfirmadaPage({
           destinationCoords,
           originPointName: asString(
             convoy.originPointName,
-            'Base Logística Méntrida'
+            'Base Logística Productora EAR'
           ),
           originCoords,
           currentLocationCoords,
           assignedProviderName: asString(
             convoy.assignedProviderName || metadata.artistName,
-            'Productora EAR OS'
+            'Productora EAR'
           ),
-          driverName: asString(convoy.driverName, 'Jefe de Convoy EAR OS'),
+          driverName: asString(convoy.driverName, 'Jefe de Convoy Productora EAR'),
           driverPhone: asString(convoy.driverPhone, CENTRALITA.phone),
           vehiclePlate: asString(convoy.vehiclePlate, 'PENDIENTE'),
-          vehicleModel: asString(convoy.vehicleModel, 'Furgón Logístico S-Class'),
+          vehicleModel: asString(
+            convoy.vehicleModel,
+            'Furgón Logístico Productora EAR'
+          ),
           currentStatus,
           etaMinutes,
           speedKmh,
@@ -163,7 +208,7 @@ export default async function ReservaConfirmadaPage({
           timeSlot: slotTime,
           eventDate: asString(metadata.fecha, dateFormatted),
           serviceType: asString(metadata.formato, 'Artista / Agrupación de Gala'),
-          bufferMinutes: asNumber(metadata.bufferMinutes, 30)
+          bufferMinutes: asNumber(metadata.bufferMinutes, 30),
         };
       }
     } catch {
@@ -174,41 +219,43 @@ export default async function ReservaConfirmadaPage({
   // Fallback si viene directamente de Stripe Checkout sin productionId en query
   if (!initialData && sessionId) {
     try {
-      const Stripe = (await import('stripe')).default;
-      // 🔒 FAIL-CLOSED STRIPE (BLINDAJE SESSION_SECRET P0): sin secreto real, no se consulta Stripe.
-      const stripeKey = process.env.STRIPE_SECRET_KEY;
-      if (!stripeKey || stripeKey === 'sk_test_dummy_key_for_build') {
-        throw new Error('[RESERVA_CONFIRMADA] STRIPE_SECRET_KEY no configurado (fail-closed).');
-      }
-      const stripe = new Stripe(stripeKey, {
-        apiVersion: '2025-01-27.acacia' as any
-      });
+      const stripe = getStripe();
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       if (session && session.metadata) {
         const meta = session.metadata;
         initialData = {
           bookingId: meta.orderId || sessionId,
-          clientName: asString(session.customer_details?.name, 'Cliente EAR OS'),
-          venueName: asString(meta.municipio || 'Ubicación Confirmada', 'Ubicación de Gala'),
+          clientName: asString(
+            session.customer_details?.name,
+            'Cliente Productora EAR'
+          ),
+          venueName: asString(
+            meta.municipio || 'Ubicación Confirmada',
+            'Ubicación de Gala'
+          ),
           venueAddress: asString(meta.municipio, 'Provincia / Sede Seleccionada'),
           destinationCoords: { lat: 40.4168, lng: -3.7038 },
-          originPointName: 'Base Logística Méntrida',
+          originPointName: 'Base Logística Productora EAR',
           originCoords: { lat: 40.2383, lng: -4.1956 },
           currentLocationCoords: { lat: 40.2383, lng: -4.1956 },
-          assignedProviderName: asString(meta.artistName, 'Artista de Roster S-Class'),
-          driverName: 'Despacho Central EAR OS',
+          assignedProviderName: asString(
+            meta.artistName,
+            'Artista de Catálogo Verificado'
+          ),
+          driverName: 'Despacho Central Productora EAR',
           driverPhone: CENTRALITA.phone,
-          vehiclePlate: 'S-CLASS-VIP',
+          vehiclePlate: 'EAR-VERIFICADO',
           vehicleModel: 'Logística In Situ',
           currentStatus: 'EN_ORIGEN',
           etaMinutes: 45,
           speedKmh: 0,
           depositStripeConfirmed: true,
-          clientAccessNotes: 'Reserva con bloqueo de tramo horario y buffer previo de 30 min para accesos y montaje.',
+          clientAccessNotes:
+            'Reserva con bloqueo de tramo horario y margen previo de 30 min para accesos y montaje.',
           timeSlot: asString(meta.horaTramo, '18:00'),
           eventDate: asString(meta.fecha, 'Fecha Confirmada'),
           serviceType: asString(meta.formato, 'Artista / Agrupación'),
-          bufferMinutes: asNumber(meta.bufferMinutes, 30)
+          bufferMinutes: asNumber(meta.bufferMinutes, 30),
         };
       }
     } catch {
@@ -216,11 +263,34 @@ export default async function ReservaConfirmadaPage({
     }
   }
 
+  const dossierParams = new URLSearchParams();
+  if (sessionId) dossierParams.set('session_id', sessionId);
+  if (confirmedQuoteToken) dossierParams.set('token', confirmedQuoteToken);
+  const dossierHref = dossierParams.toString()
+    ? `/api/dossier/pdf?${dossierParams.toString()}`
+    : null;
+
   return (
-    <ReservaConfirmadaLiveView
-      sessionId={sessionId}
-      productionId={productionId}
-      initialData={initialData}
-    />
+    <div className="relative">
+      <ReservaConfirmadaLiveView
+        sessionId={sessionId}
+        productionId={productionId}
+        initialData={initialData}
+      />
+
+      {dossierHref ? (
+        <div className="fixed bottom-4 right-4 z-[600] flex flex-wrap items-center gap-2">
+          <a
+            href={dossierHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#ecb613]/60 bg-black/90 px-4 py-2 text-xs font-bold text-[#ecb613] shadow-xl backdrop-blur-md transition hover:bg-[#ecb613] hover:text-black"
+          >
+            <FileText className="h-4 w-4" />
+            Descargar Dossier Oficial (PDF)
+          </a>
+        </div>
+      ) : null}
+    </div>
   );
 }

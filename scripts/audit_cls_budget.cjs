@@ -45,12 +45,18 @@ for (const arg of args) {
 }
 
 if (routes.length === 0) {
-  routes = ['/experiencia', '/seating-planner', '/ezkertza-berria', '/', '/reservar/solista', '/cotizador'];
+  routes = ['/experiencia', '/seating-planner', '/ezkertza-berria', '/', '/reservar/solista', '/cotizador', '/presupuesto'];
 
 }
 
 /** Mapa canónico de rutas a ficheros fuente de la ruta */
 const ROUTE_FILE_MAP = {
+  '/presupuesto': [
+    'src/app/(public)/presupuesto/page.tsx',
+    'src/features/presupuesto/ui/PresupuestoExperienceShell.tsx',
+    'src/features/presupuesto/ui/BlackBoxConciergePanel.tsx',
+    'src/components/presupuesto/DynamicRoleBreakdownPanel.tsx'
+  ],
   '/experiencia': [
     'src/app/experiencia/page.tsx',
     'src/components/portal/OmniChannelHub360.tsx'

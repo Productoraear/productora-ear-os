@@ -195,13 +195,7 @@ export default async function EzkertzaBerriaFlagshipPage({
       {/* ═══════════════════════════════════════════════════════════════ */}
       <section className="relative mx-auto mt-2 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-panel border border-white/[0.08] bg-[#0A0A0E] shadow-elevation-3">
-          <img
-            src={EZKERTZA_BERRIA_PHOTOS.hero}
-            alt="Fachada y jardines del caserío Restaurante Ezkertza Berria en Derio (Bizkaia)"
-            className="h-[clamp(380px,58svh,600px)] w-full object-cover"
-            fetchPriority="high"
-            decoding="async"
-          />
+          <img src={EZKERTZA_BERRIA_PHOTOS.hero} alt="Fachada y jardines del caserío Restaurante Ezkertza Berria en Derio (Bizkaia)" width={1200} height={800} className="h-[clamp(380px,58svh,600px)] w-full object-cover" fetchPriority="high" decoding="async" />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/70 to-[#030305]/10"
@@ -411,7 +405,7 @@ export default async function EzkertzaBerriaFlagshipPage({
                 </h3>
               </div>
               <a
-                href="/presupuesto?provincia=Bizkaia"
+                href="/presupuesto?proveedor=restaurante-ezkertza-berria&provincia=Bizkaia"
                 className="inline-flex items-center justify-center rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition hover:bg-[#ecb613]/20"
               >
                 Combinar servicios en Bizkaia
