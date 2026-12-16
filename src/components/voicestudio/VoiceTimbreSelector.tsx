@@ -49,7 +49,7 @@ interface VoiceTimbreOption {
   subtitle: string;
   description: string;
   sampleAudio?: string;
-  accent: "#ecb613" | "#00E5FF";
+  accent: "#ecb613" | "#ecb613";
   profile?: VoiceProfile;
 }
 
@@ -76,7 +76,7 @@ const TIMBRE_OPTIONS: VoiceTimbreOption[] = [
     description:
       "Mezcla estereofónica de la voz líder de Edwin con una soprano ceremonial para un cierre coral inolvidable.",
     sampleAudio: DUO_SAMPLE,
-    accent: "#00E5FF",
+    accent: "#ecb613",
     profile: SOPRANO_PROFILE,
   },
 ];

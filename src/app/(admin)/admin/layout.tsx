@@ -152,7 +152,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
 
             <a
               href="/api/auth/logout"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-[#FF2B44] transition-colors"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-[#D94F4F] transition-colors"
               title="Cerrar Sesión"
               aria-label="Cerrar Sesión"
             >

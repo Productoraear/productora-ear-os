@@ -184,7 +184,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "fade",
     recommendedSfx: "3D Chords.nksf.ogg",
-    previewColor: "#FF2B44",
+    previewColor: "#D94F4F",
     previewVideoUrl: "",
   },
 
@@ -209,7 +209,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "fade",
     recommendedSfx: "80s Bell.nksf.ogg",
-    previewColor: "#FF2B44",
+    previewColor: "#D94F4F",
     previewVideoUrl: "",
   },
   {
@@ -272,7 +272,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "fade",
     recommendedSfx: "80s_Analog.nksf.ogg",
-    previewColor: "#FF2B44",
+    previewColor: "#D94F4F",
     previewVideoUrl: "",
   },
   {
@@ -293,7 +293,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "glitch",
     recommendedSfx: "808_Long_Kick.nksf.ogg",
-    previewColor: "#00E5FF",
+    previewColor: "#ecb613",
     previewVideoUrl: "",
   },
   {
@@ -423,7 +423,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "zoom",
     recommendedSfx: "12 OSC Bass.nksf.ogg",
-    previewColor: "#00E5FF",
+    previewColor: "#ecb613",
     previewVideoUrl: "",
   },
   {
@@ -490,7 +490,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "808_Class.nksf.ogg",
-    previewColor: "#00E5FF",
+    previewColor: "#ecb613",
     previewVideoUrl: "",
   },
   {
@@ -553,7 +553,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "glitch",
     recommendedSfx: "2Bar_Up_Mayhem.nksf.ogg",
-    previewColor: "#00E5FF",
+    previewColor: "#ecb613",
     previewVideoUrl: "",
   },
   {
@@ -574,7 +574,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "zoom",
     recommendedSfx: "808_Class.nksf.ogg",
-    previewColor: "#00E5FF",
+    previewColor: "#ecb613",
     previewVideoUrl: "",
   },
 
@@ -641,7 +641,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "zoom",
     recommendedSfx: "3-Fngr Death Punch.nksf.ogg",
-    previewColor: "#FF2B44",
+    previewColor: "#D94F4F",
     previewVideoUrl: "",
   },
   {

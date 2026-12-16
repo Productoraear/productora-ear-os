@@ -786,7 +786,7 @@ export function ProviderUniversalCockpit({
             {importError && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 p-3 rounded-xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 text-xs font-mono text-[#FF2B44]"
+                className="flex items-start gap-2.5 p-3 rounded-xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 text-xs font-mono text-[#D94F4F]"
               >
                 <AlertCircle size={15} className="shrink-0 mt-0.5" />
                 <span>{importError}</span>
@@ -937,7 +937,7 @@ export function ProviderUniversalCockpit({
                             type="button"
                             onClick={() => handleRemovePreviewPhoto(idx)}
                             aria-label={`Quitar foto ${idx + 1} de la galería`}
-                            className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-black/80 text-zinc-200 hover:bg-[#FF2B44] hover:text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all"
+                            className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-black/80 text-zinc-200 hover:bg-[#D94F4F] hover:text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all"
                           >
                             <X size={11} />
                           </button>
@@ -1029,7 +1029,7 @@ export function ProviderUniversalCockpit({
                         ? 'bg-[#57d99a]/15 border-[#57d99a]/40 text-[#57d99a]'
                         : saveBanner.kind === 'info'
                         ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
-                        : 'bg-[#FF2B44]/15 border-[#FF2B44]/40 text-[#FF2B44]'
+                        : 'bg-[#D94F4F]/15 border-[#D94F4F]/40 text-[#D94F4F]'
                     }`}
                   >
                     {saveBanner.kind === 'error' ? (
@@ -1048,7 +1048,7 @@ export function ProviderUniversalCockpit({
                             ? 'text-[#57d99a]'
                             : saveBanner.kind === 'info'
                             ? 'text-[#ecb613]'
-                            : 'text-[#FF2B44]'
+                            : 'text-[#D94F4F]'
                         }`}
                       >
                         {saveBanner.title}
@@ -1231,7 +1231,7 @@ export function ProviderUniversalCockpit({
               <Layers size={14} />
               <span>Ficha 380 Campos</span>
               {hasUnsavedChanges && (
-                <span className="ml-1 px-1.5 py-0.2 bg-[#FF2B44] text-white text-[9px] rounded-full font-bold">
+                <span className="ml-1 px-1.5 py-0.2 bg-[#D94F4F] text-white text-[9px] rounded-full font-bold">
                   {dirtyKeys.length > 0 ? dirtyKeys.length : 'CAT'}
                 </span>
               )}
@@ -1307,10 +1307,10 @@ export function ProviderUniversalCockpit({
               {/* Tarjeta 2: Mediación Soberana & Cobro */}
               <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF]">
+                  <div className="p-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
                     <DollarSign size={18} />
                   </div>
-                  <span className="font-mono text-xs text-[#00E5FF] font-bold">0% Comisión Pro</span>
+                  <span className="font-mono text-xs text-[#ecb613] font-bold">0% Comisión Pro</span>
                 </div>
                 <h3 className="text-lg font-bold text-white font-syne uppercase">Garantía Financiera</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
@@ -1386,7 +1386,7 @@ export function ProviderUniversalCockpit({
 
               <div className="flex items-center gap-3">
                 {hasUnsavedChanges && (
-                  <span className="text-xs font-mono text-[#FF2B44] font-bold">
+                  <span className="text-xs font-mono text-[#D94F4F] font-bold">
                     {dirtyKeys.length > 0
                       ? `${dirtyKeys.length} ${dirtyKeys.length === 1 ? 'campo' : 'campos'} sin guardar`
                       : 'Cambio de categoría pendiente'}
@@ -1429,7 +1429,7 @@ export function ProviderUniversalCockpit({
                       <span className="truncate">{group.label}</span>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {groupDirtyCount > 0 && (
-                          <span className="px-1.5 py-0.2 rounded-full bg-[#FF2B44] text-white text-[8px] font-bold">
+                          <span className="px-1.5 py-0.2 rounded-full bg-[#D94F4F] text-white text-[8px] font-bold">
                             {groupDirtyCount}
                           </span>
                         )}
@@ -1476,7 +1476,7 @@ export function ProviderUniversalCockpit({
                           >
                             <span>{fieldDef.label}</span>
                             {fieldDef.sensitive && (
-                              <span title="Dato sensible protegido por Contact-Gate" className="text-[#FF2B44]">
+                              <span title="Dato sensible protegido por Contact-Gate" className="text-[#D94F4F]">
                                 <Lock size={11} />
                               </span>
                             )}
@@ -1700,8 +1700,8 @@ export function ProviderUniversalCockpit({
                 Límites de Automatización Agéntica (WhatsApp & Concierge)
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2">
-                <div className="p-3 rounded-xl border border-[#FF2B44]/30 bg-[#FF2B44]/5 space-y-1">
-                  <span className="text-xs font-mono font-bold text-[#FF2B44]">5% (HITL Total)</span>
+                <div className="p-3 rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 space-y-1">
+                  <span className="text-xs font-mono font-bold text-[#D94F4F]">5% (HITL Total)</span>
                   <p className="text-[11px] text-zinc-400">Litigios, cancelaciones y contratos B2G &gt; 5.000 €.</p>
                 </div>
                 <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-1">

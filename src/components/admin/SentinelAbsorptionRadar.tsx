@@ -129,7 +129,7 @@ export default function SentinelAbsorptionRadar() {
         >
           <div className="flex items-center justify-between text-zinc-400 mb-2">
             <span className="text-xs font-medium">Documentos pendientes</span>
-            <FileStack className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
+            <FileStack className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
           </div>
           <div
             className="text-3xl font-bold text-white font-mono"
@@ -148,7 +148,7 @@ export default function SentinelAbsorptionRadar() {
         >
           <div className="flex items-center justify-between text-zinc-400 mb-2">
             <span className="text-xs font-medium">Volumen escaneado</span>
-            <HardDrive className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
+            <HardDrive className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
           </div>
           <div
             className="text-3xl font-bold text-white font-mono"
@@ -186,10 +186,10 @@ export default function SentinelAbsorptionRadar() {
         >
           <div className="flex items-center justify-between text-zinc-400 mb-2">
             <span className="text-xs font-medium">Absorción en vivo</span>
-            <Activity className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
+            <Activity className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
           </div>
           <div
-            className="text-3xl font-bold text-[#00E5FF] font-mono"
+            className="text-3xl font-bold text-[#ecb613] font-mono"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -205,7 +205,7 @@ export default function SentinelAbsorptionRadar() {
             className="w-full h-2 bg-zinc-900 rounded-full mt-3 overflow-hidden border border-zinc-800"
           >
             <div
-              className="h-full bg-[#00E5FF] transition-all duration-700"
+              className="h-full bg-[#ecb613] transition-all duration-700"
               style={{ width: `${normalizedPct}%` }}
             />
           </div>
@@ -220,7 +220,7 @@ export default function SentinelAbsorptionRadar() {
           className="p-6 rounded-2xl bg-[#050508] border border-[#1a1a24]"
         >
           <div className="flex items-center gap-2 mb-4">
-            <Radar className="w-5 h-5 text-[#00E5FF]" aria-hidden="true" />
+            <Radar className="w-5 h-5 text-[#ecb613]" aria-hidden="true" />
             <h2
               id="sentinel-radar-heading"
               className="text-sm font-bold text-white font-mono tracking-wide"
@@ -236,7 +236,7 @@ export default function SentinelAbsorptionRadar() {
               aria-label="Cargando radar de absorción"
               className="flex items-center justify-center py-16 text-zinc-500"
             >
-              <Loader2 className="w-6 h-6 animate-spin text-[#00E5FF]" aria-hidden="true" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#ecb613]" aria-hidden="true" />
               <span className="sr-only">Cargando…</span>
             </div>
           ) : scan && scan.sample.length > 0 ? (
@@ -256,7 +256,7 @@ export default function SentinelAbsorptionRadar() {
                     {item.path}
                   </span>
                   <span
-                    className="text-[10px] font-mono text-[#00E5FF] shrink-0"
+                    className="text-[10px] font-mono text-[#ecb613] shrink-0"
                     aria-label={`Tamaño: ${fmtBytes(item.bytes)}`}
                   >
                     {fmtBytes(item.bytes)}
@@ -281,7 +281,7 @@ export default function SentinelAbsorptionRadar() {
           className="p-6 rounded-2xl bg-[#050508] border border-[#1a1a24]"
         >
           <div className="flex items-center gap-2 mb-4">
-            <ShieldCheck className="w-5 h-5 text-[#00E5FF]" aria-hidden="true" />
+            <ShieldCheck className="w-5 h-5 text-[#ecb613]" aria-hidden="true" />
             <h2
               id="sentinel-suggestions-heading"
               className="text-sm font-bold text-white font-mono tracking-wide"
@@ -301,7 +301,7 @@ export default function SentinelAbsorptionRadar() {
                   className="flex items-start gap-3 rounded-lg bg-zinc-950 border border-zinc-900 px-3 py-3"
                 >
                   <span
-                    className="text-xs font-bold text-[#00E5FF] font-mono mt-0.5"
+                    className="text-xs font-bold text-[#ecb613] font-mono mt-0.5"
                     aria-hidden="true"
                   >
                     {String.fromCharCode(65 + idx)}
@@ -362,7 +362,7 @@ export default function SentinelAbsorptionRadar() {
             disabled={loading}
             aria-label="Escanear documentos pendientes"
             aria-busy={loading}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-mono hover:border-[#00E5FF]/50 hover:text-white transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-mono hover:border-[#ecb613]/50 hover:text-white transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
           >
             <RefreshCw
               className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`}
@@ -376,7 +376,7 @@ export default function SentinelAbsorptionRadar() {
             disabled={absorbing || loading}
             aria-label="Absorber y mover documentos ligeros al archivo histórico"
             aria-busy={absorbing}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#00E5FF] text-[#030305] text-xs font-bold font-mono hover:bg-[#00c9e0] transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#ecb613] text-[#030305] text-xs font-bold font-mono hover:bg-[#00c9e0] transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
           >
             {absorbing ? (
               <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -393,7 +393,7 @@ export default function SentinelAbsorptionRadar() {
           role="alert"
           aria-live="assertive"
           aria-atomic="true"
-          className="p-4 rounded-xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 text-[#FF2B44] text-xs font-mono flex items-start gap-2"
+          className="p-4 rounded-xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 text-[#D94F4F] text-xs font-mono flex items-start gap-2"
         >
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>

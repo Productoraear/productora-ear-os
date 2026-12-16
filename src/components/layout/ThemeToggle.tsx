@@ -44,7 +44,7 @@ export default function ThemeToggle() {
     >
       {isLightMode ? (
         <>
-          <Moon size={15} className="text-[#00E5FF]" />
+          <Moon size={15} className="text-[#ecb613]" />
           <span className="hidden sm:inline">Modo OLED</span>
         </>
       ) : (

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -681,7 +681,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedTargetAgent(item.id)}
-                      className={'p-2 rounded-xl text-center border text-xs font-mono transition ' + (selectedTargetAgent === item.id ? 'bg-[#FF2B44]/15 border-[#FF2B44] text-[#FF2B44] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
+                      className={'p-2 rounded-xl text-center border text-xs font-mono transition ' + (selectedTargetAgent === item.id ? 'bg-[#D94F4F]/15 border-[#D94F4F] text-[#D94F4F] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
                     >
                       <div className="truncate">{item.label}</div>
                       <div className="text-[9px] text-zinc-500 truncate">{item.hint}</div>
@@ -730,7 +730,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                 <button
                   onClick={toggleVoice}
                   disabled={isCompiling}
-                  className={'px-3 py-2 rounded-xl border text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-50 ' + (isListening ? 'bg-[#FF2B44]/15 border-[#FF2B44]/50 text-[#FF2B44]' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white hover:border-[#ecb613]/50')}
+                  className={'px-3 py-2 rounded-xl border text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-50 ' + (isListening ? 'bg-[#D94F4F]/15 border-[#D94F4F]/50 text-[#D94F4F]' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white hover:border-[#ecb613]/50')}
                 >
                   {isListening ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
                   {isListening ? 'Detener' : 'Voz'}
@@ -795,7 +795,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
         {/* Right Column: Compiled Manifest DAG & Editable Studio */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {compileError && (
-            <div className="p-4 rounded-2xl bg-[#FF2B44]/10 border border-[#FF2B44]/40 text-xs font-mono text-[#FF2B44]">
+            <div className="p-4 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-xs font-mono text-[#D94F4F]">
               {compileError}
             </div>
           )}

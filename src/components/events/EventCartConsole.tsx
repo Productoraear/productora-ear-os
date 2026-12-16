@@ -305,7 +305,7 @@ export default function EventCartConsole() {
               type="button"
               onClick={() => void chargeGuarantees()}
               disabled={charging || providers.length === 0}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#FF2B44] text-white font-bold font-mono text-xs hover:bg-[#ff4560] transition-all disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#D94F4F] text-white font-bold font-mono text-xs hover:bg-[#ff4560] transition-all disabled:opacity-60"
             >
               {charging ? <Loader2 size={15} className="animate-spin" /> : <Coins size={15} />}
               {charging

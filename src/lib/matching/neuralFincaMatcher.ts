@@ -78,7 +78,7 @@ export const HORMOZI_GRAND_SLAM_CATEGORIES: HormoziCategory[] = [
     subtitle: 'Retirada a sala acoplada con limitador acústico calibrado para bailar hasta que salga el sol.',
     badge: 'Hasta las 6:00 AM',
     icon: '🌅',
-    accentColor: '#00E5FF'
+    accentColor: '#ecb613'
   },
   {
     id: 'cat-finca-con-alojamiento-48h',

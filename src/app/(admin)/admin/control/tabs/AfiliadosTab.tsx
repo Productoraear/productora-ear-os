@@ -296,8 +296,8 @@ function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss: () => 
         <div
             className={`mb-5 flex flex-wrap items-start justify-between gap-3 rounded-2xl border p-4 text-sm ${
                 ok
-                    ? 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]'
-                    : 'border-[#FF2B44]/30 bg-[#FF2B44]/10 text-[#FF2B44]'
+                    ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+                    : 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
             }`}
         >
             <div className="min-w-0">
@@ -336,7 +336,7 @@ function ActiveBadge({ active }: { active: boolean }) {
         <span
             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs ${
                 active
-                    ? 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]'
+                    ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
                     : 'border-white/15 bg-white/5 text-white/45'
             }`}
         >
@@ -368,7 +368,7 @@ function CopyButton({
             className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-white/50 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
         >
             {copied ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
             ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -703,7 +703,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                 </div>
 
                 {formError !== null ? (
-                    <p role="alert" className="mt-3 text-xs font-medium text-[#FF2B44]">
+                    <p role="alert" className="mt-3 text-xs font-medium text-[#D94F4F]">
                         {formError}
                     </p>
                 ) : null}
@@ -744,7 +744,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
             ) : listingFailed && error !== null ? (
                 <div
                     role="alert"
-                    className="rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#FF2B44]"
+                    className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]"
                 >
                     <p className="font-semibold">
                         Error {error.status !== 0 ? `HTTP ${error.status}` : 'de red'} · {error.code}
@@ -872,8 +872,8 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                                                     disabled={busy}
                                                     className={`rounded-full border px-3 py-1 text-xs transition-all duration-300 ease-out disabled:cursor-not-allowed disabled:opacity-40 ${
                                                         row.isActive
-                                                            ? 'border-[#FF2B44]/40 bg-[#FF2B44]/10 text-[#FF2B44] hover:bg-[#FF2B44]/20'
-                                                            : 'border-[#00E5FF]/40 bg-[#00E5FF]/10 text-[#00E5FF] hover:bg-[#00E5FF]/20'
+                                                            ? 'border-[#D94F4F]/40 bg-[#D94F4F]/10 text-[#D94F4F] hover:bg-[#D94F4F]/20'
+                                                            : 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613]/20'
                                                     }`}
                                                 >
                                                     {row.isActive ? 'Suspender' : 'Activar'}

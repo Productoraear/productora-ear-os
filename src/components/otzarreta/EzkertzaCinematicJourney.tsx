@@ -174,7 +174,7 @@ export function EzkertzaCinematicJourney({
                     >
                         <defs>
                             <linearGradient id="ear-ruta-derio" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stopColor="#00E5FF" />
+                                <stop offset="0%" stopColor="#ecb613" />
                                 <stop offset="100%" stopColor="#ecb613" />
                             </linearGradient>
                         </defs>
@@ -192,8 +192,8 @@ export function EzkertzaCinematicJourney({
                             strokeLinecap="round"
                             strokeDasharray="7 7"
                         />
-                        <circle cx="44" cy="176" r="7" fill="#00E5FF" />
-                        <circle cx="44" cy="176" r="14" fill="#00E5FF" fillOpacity="0.18" />
+                        <circle cx="44" cy="176" r="7" fill="#ecb613" />
+                        <circle cx="44" cy="176" r="14" fill="#ecb613" fillOpacity="0.18" />
                         <circle cx="186" cy="104" r="5" fill="#ffffff" fillOpacity="0.75" />
                         <circle cx="356" cy="52" r="7" fill="#ecb613" />
                         <circle cx="356" cy="52" r="14" fill="#ecb613" fillOpacity="0.18" />
@@ -214,7 +214,7 @@ export function EzkertzaCinematicJourney({
                                     </span>
                                     <div className="min-w-0">
                                         <p className="flex items-center gap-2 text-sm font-bold text-white">
-                                            <Icono className="w-4 h-4 text-[#00E5FF] shrink-0" />
+                                            <Icono className="w-4 h-4 text-[#ecb613] shrink-0" />
                                             {parada.titulo}
                                         </p>
                                         <p className="text-xs text-gray-400 leading-relaxed">{parada.detalle}</p>
@@ -243,7 +243,7 @@ export function EzkertzaCinematicJourney({
                         href={MAPA_GOOGLE_DIRECCIONES}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#00E5FF] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#ecb613] hover:text-white transition-colors"
                     >
                         Abrir la ruta real en Google Maps
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export function EzkertzaCinematicJourney({
                     <h4 className="text-lg font-bold text-white">Las cartas, en cristal líquido</h4>
                     <Link
                         href="/rider-tecnico"
-                        className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#00E5FF] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#ecb613] hover:text-white transition-colors"
                     >
                         Ver rider técnico
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -340,7 +340,7 @@ export function EzkertzaCinematicJourney({
                     ))}
                     <LiquidGlassCard variant="frosted" accent="cyan" className="h-full">
                         <div className="flex items-start justify-between gap-3">
-                            <Volume2 className="w-5 h-5 text-[#00E5FF]" />
+                            <Volume2 className="w-5 h-5 text-[#ecb613]" />
                             <span className="font-mono text-[9px] uppercase tracking-widest text-gray-500">
                                 Sala
                             </span>
@@ -350,7 +350,7 @@ export function EzkertzaCinematicJourney({
                             Refuerzo calibrado para discursos y banquete en salón cerrado:
                             rango de ingeniería {RANGO_DBA_SALON} (Ley 37/2003).
                         </p>
-                        <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#00E5FF]">
+                        <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#ecb613]">
                             <TreePine className="w-3.5 h-3.5" /> Interior insonorizado
                         </p>
                     </LiquidGlassCard>
@@ -397,7 +397,7 @@ export function EzkertzaCinematicJourney({
                     href={VIDEO_OFICIAL_HREF}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#00E5FF] hover:text-white underline underline-offset-2"
+                    className="text-[#ecb613] hover:text-white underline underline-offset-2"
                 >
                     verlo en su plataforma
                 </a>

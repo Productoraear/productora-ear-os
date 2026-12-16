@@ -21,8 +21,8 @@
   --ear-bg-void: #030305;
   --ear-bg-surface: #09090d;
   --ear-accent-gold: #ecb613;
-  --ear-accent-ruby: #FF2B44;
-  --ear-accent-cyan: #00E5FF;
+  --ear-accent-ruby: #D94F4F;
+  --ear-accent-cyan: #ecb613;
   --grid-max-width: 1920px;
   --grid-gutter: clamp(16px, 1.11vw, 19.11px);
   --timing-fast: .25s;
@@ -52,37 +52,37 @@
     --muted-foreground: #9ca3af;
 
     /* 10% Accent (Rubí S-Class & Oro Imperial) */
-    --primary: #FF2B44;
+    --primary: #D94F4F;
     --primary-foreground: #ffffff;
     --primary-light: #FF6B7D;
     --primary-dark: #E11D48;
     --primary-aura: rgba(255, 43, 68, 0.28);
 
     /* 💎 PALETA CORPORATIVA DIAMOND EAR OS */
-    --color-ear-cyan: var(--ear-accent-cyan, #00E5FF);
-    --color-ear-blue: var(--ear-accent-cyan, #00E5FF);
+    --color-ear-cyan: var(--ear-accent-cyan, #ecb613);
+    --color-ear-blue: var(--ear-accent-cyan, #ecb613);
     --color-ear-sapphire: var(--ear-bg-void, #030305);
     --color-ear-sapphire-dark: var(--ear-bg-surface, #050507);
-    --color-ear-coral: var(--ear-accent-ruby, #FF2B44);
+    --color-ear-coral: var(--ear-accent-ruby, #D94F4F);
 
     /* 💎 PALETA SOBERANA DIAMANTE ROJO (PRODUCTORA EAR / FUEGO / PASIÓN) */
     --color-ear-red-primary: #E11D48;
-    --color-ear-red-action: #FF2B44;
+    --color-ear-red-action: #D94F4F;
     --color-ear-red-highlight: #FF6B7D;
     --color-ear-red-deep: #9F1239;
     --color-ear-red-light: #FEE2E2;
 
     /* 💎 PALETA SOBERANA DIAMANTE AZUL (VIMUME / NEUROACÚSTICA / CIENCIA) */
     --color-ear-blue-deep: #030305;
-    --color-ear-blue-technical: #00E5FF;
-    --color-ear-blue-electric: #00E5FF;
+    --color-ear-blue-technical: #ecb613;
+    --color-ear-blue-electric: #ecb613;
     --color-ear-blue-ice: #66F0FF;
     --color-ear-blue-sky: #00B8D4;
 
     /* Gradientes & Resplandores Corporativos */
     --grad-ear-sapphire: linear-gradient(185deg, #030305 0%, #000000 100%);
-    --grad-ear-red: linear-gradient(135deg, #FF6B7D 0%, #FF2B44 50%, #E11D48 75%, #9F1239 100%);
-    --grad-ear-blue: linear-gradient(135deg, #66F0FF 0%, #00E5FF 35%, #00B8D4 70%, #00E5FF 100%);
+    --grad-ear-red: linear-gradient(135deg, #FF6B7D 0%, #D94F4F 50%, #E11D48 75%, #9F1239 100%);
+    --grad-ear-blue: linear-gradient(135deg, #66F0FF 0%, #ecb613 35%, #00B8D4 70%, #ecb613 100%);
     --glow-ear-blue: 0 0 25px rgba(0, 229, 255, 0.35);
     --glow-ear-cyan: 0 0 20px rgba(0, 229, 255, 0.25);
     --glow-ear-coral: 0 0 20px rgba(255, 43, 68, 0.35);
@@ -129,10 +129,11 @@
      * nombre que se define.
      */
     --font-montserrat: var(--font-src-montserrat, 'Montserrat'), 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-    --font-inter: var(--font-src-inter, 'Inter'), 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-sans: var(--font-src-montserrat, 'Montserrat'), 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-inter: var(--font-geist, 'Geist'), 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-geist, 'Geist'), 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: var(--font-instrument-serif, 'Instrument Serif'), 'Instrument Serif', Georgia, serif;
     --font-syne: var(--font-src-syne, 'Syne'), 'Syne', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-jetbrains-mono, 'JetBrains Mono'), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-mono: var(--font-fragment-mono, 'Fragment Mono'), 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* 🖋️ FAMILIA EDITORIAL (Fraunces) — token que faltaba (defecto N-1, 2026-10-30)
      *
@@ -189,16 +190,16 @@
     --border-glass: rgba(255, 255, 255, 0.14);
     --muted: #16161c;
     --muted-foreground: #9ca3af;
-    --primary: #FF2B44;
+    --primary: #D94F4F;
     --primary-foreground: #ffffff;
     --primary-light: #FF6B7D;
     --primary-dark: #E11D48;
     --primary-aura: rgba(255, 43, 68, 0.28);
-    --color-ear-cyan: #00E5FF;
-    --color-ear-blue: #00E5FF;
+    --color-ear-cyan: #ecb613;
+    --color-ear-blue: #ecb613;
     --color-ear-sapphire: #030305;
     --color-ear-sapphire-dark: #050507;
-    --color-ear-coral: #FF2B44;
+    --color-ear-coral: #D94F4F;
     --grad-ear-sapphire: linear-gradient(185deg, #030305 0%, #000000 100%);
     --glow-ear-blue: 0 0 25px rgba(0, 229, 255, 0.35);
     --glow-ear-cyan: 0 0 20px rgba(0, 229, 255, 0.25);
@@ -420,7 +421,7 @@
   body.theme-vimume {
     --background: #050507;
     --foreground: #f4f4f5;
-    --primary: #00E5FF;
+    --primary: #ecb613;
     /* Cyan Neón */
     --primary-light: #66F0FF;
     --primary-dark: #00B8D4;
@@ -636,7 +637,7 @@
   }
 
   .btn-ear-blue:hover {
-    background-color: #00E5FF;
+    background-color: #ecb613;
     color: #030305;
     box-shadow: 0 0 35px rgba(0, 229, 255, 0.55);
     transform: translateY(-1px);
@@ -836,9 +837,9 @@ html:not(.light):not(.theme-airbnb) .bg-\[\#8b5cf6\] {
   background-color: #6d28d9; /* blanco encima = 7.1:1 */
 }
 
-/* Rubí como TEXTO: #FF2B44 rinde 4.41:1 sobre sus propias píldoras al 10% de
+/* Rubí como TEXTO: #D94F4F rinde 4.41:1 sobre sus propias píldoras al 10% de
    alfa (suspende AA). Se eleva al rubí claro corporativo (--primary-light). */
-html:not(.light):not(.theme-airbnb) .text-\[\#FF2B44\] {
+html:not(.light):not(.theme-airbnb) .text-\[\#D94F4F\] {
   color: #ff5c72; /* 6.9:1 sobre #030305 · 4.81:1 sobre rubí/10 */
 }
 

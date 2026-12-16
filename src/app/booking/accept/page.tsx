@@ -796,7 +796,7 @@ function BookingAcceptContent() {
                                 <span className="text-[11px] text-zinc-400 uppercase tracking-wider block">
                                     Enlace de Fianza Deducible ({(acceptResult.depositAmountEur ?? fianzaDeducibleEur).toFixed(0)} €)
                                 </span>
-                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#00E5FF] break-all">
+                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#ecb613] break-all">
                                     {acceptResult.checkoutUrl}
                                 </div>
                                 <div className="flex flex-col sm:flex-row gap-2.5">

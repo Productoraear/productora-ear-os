@@ -50,7 +50,7 @@ export default function EventosMunicipalesPage() {
 
       {/* Header Badge */}
       <div className="mb-6 text-center sm:text-left">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/20">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20">
           <Building2 size={13} /> GESTIÓN INSTITUCIONAL &bull; B2G COMPLIANCE
         </span>
         <h1 className="text-3xl sm:text-5xl font-black font-syne uppercase tracking-tight text-white mt-4 leading-tight">
@@ -63,13 +63,13 @@ export default function EventosMunicipalesPage() {
       
       {/* Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#00E5FF]/40">
-          <div className="w-10 h-10 rounded-2xl bg-[#00E5FF]/10 text-[#00E5FF] flex items-center justify-center">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#ecb613]/40">
+          <div className="w-10 h-10 rounded-2xl bg-[#ecb613]/10 text-[#ecb613] flex items-center justify-center">
             <Shield size={20} />
           </div>
           <h2 className="text-xl font-bold font-syne text-white uppercase tracking-tight">Pliegos y Normativa B2G (LCSP)</h2>
           <p className="text-sm text-zinc-400 leading-relaxed font-sans">
-            Presupuestos ajustados al marco <span className="text-[#00E5FF] font-mono font-bold">Art. 118 LCSP</span> para contratos menores con límite legal de <span className="text-white font-mono">{LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €</span> y ajuste preventivo al 95% (<span className="text-[#ecb613] font-mono font-bold">{SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €</span>). Facturación electrónica FACe, certificados de estar al corriente de pagos y cero reparos de intervención.
+            Presupuestos ajustados al marco <span className="text-[#ecb613] font-mono font-bold">Art. 118 LCSP</span> para contratos menores con límite legal de <span className="text-white font-mono">{LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €</span> y ajuste preventivo al 95% (<span className="text-[#ecb613] font-mono font-bold">{SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €</span>). Facturación electrónica FACe, certificados de estar al corriente de pagos y cero reparos de intervención.
           </p>
         </div>
 
@@ -97,7 +97,7 @@ export default function EventosMunicipalesPage() {
         <div className="flex flex-wrap gap-3 items-center justify-center shrink-0">
           <Link
             href="/b2g"
-            className="px-5 py-3 rounded-2xl bg-[#00E5FF] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#66efff] transition-all duration-300 ease-out flex items-center gap-1.5"
+            className="px-5 py-3 rounded-2xl bg-[#ecb613] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#66efff] transition-all duration-300 ease-out flex items-center gap-1.5"
           >
             <FileText size={14} />
             <span>Portal Licitaciones B2G</span>

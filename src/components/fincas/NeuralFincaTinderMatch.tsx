@@ -327,7 +327,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                     )
                   }
                   className={`px-3 py-1.5 rounded-full border text-[11px] font-mono transition-all ${active
-                    ? 'bg-[#00E5FF]/15 border-[#00E5FF] text-[#00E5FF]'
+                    ? 'bg-[#ecb613]/15 border-[#ecb613] text-[#ecb613]'
                     : 'bg-black/40 border-white/10 text-zinc-400 hover:border-white/30'
                     }`}
                 >
@@ -357,7 +357,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                     )
                   }
                   className={`px-3 py-1.5 rounded-full border text-[11px] font-mono transition-all ${active
-                    ? 'bg-[#FF2B44]/15 border-[#FF2B44] text-[#FF2B44]'
+                    ? 'bg-[#D94F4F]/15 border-[#D94F4F] text-[#D94F4F]'
                     : 'bg-black/40 border-white/10 text-zinc-400 hover:border-white/30'
                     }`}
                 >

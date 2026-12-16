@@ -228,7 +228,7 @@ export default function AgendaPanel({
           </button>
           {lockState.message ? (
             <p
-              className={`text-[11px] ${lockState.ok ? 'text-emerald-400' : 'text-[#FF2B44]'}`}
+              className={`text-[11px] ${lockState.ok ? 'text-emerald-400' : 'text-[#D94F4F]'}`}
               role="status"
             >
               {lockState.message}

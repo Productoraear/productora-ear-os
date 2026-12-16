@@ -18,7 +18,7 @@ const OLED_SURFACE = '#0a0a0f' as const;
 const OLED_BORDER = '#1a1a24' as const;
 const OLED_TEXT = '#e8e8f0' as const;
 const OLED_MUTED = '#6b6b7a' as const;
-const OLED_ACCENT = '#00e5ff' as const;
+const OLED_ACCENT = '#ecb613' as const;
 
 export interface BookingCalculatorProps {
   /** Precio base por noche en MXN. */

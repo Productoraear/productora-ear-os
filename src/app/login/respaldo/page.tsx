@@ -565,7 +565,7 @@ function OmniAuthLoginForm() {
                   </label>
                   <input
                     type="text"
-                    maxLength={6}
+                    maxLength={12}
                     autoFocus
                     required
                     value={code2fa}
@@ -785,7 +785,7 @@ function OmniAuthLoginForm() {
                   </label>
                   <input
                     type="text"
-                    maxLength={6}
+                    maxLength={12}
                     autoFocus
                     required
                     value={rec2fa}

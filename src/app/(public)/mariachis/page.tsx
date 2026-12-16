@@ -135,7 +135,7 @@ export default function MariachisPage() {
             <a href="#cotizador-uber" className="hidden md:inline text-white/70 hover:text-white transition-colors">
               Cotizador 1-Clic &rarr;
             </a>
-            <a href="#ver-por-donde-va" className="hidden md:inline text-[#00E5FF]/90 hover:text-[#00E5FF] transition-colors">
+            <a href="#ver-por-donde-va" className="hidden md:inline text-[#ecb613]/90 hover:text-[#ecb613] transition-colors">
               Ver por dónde va (Uber) &rarr;
             </a>
             <a href="#precios" className="hidden lg:inline text-white/70 hover:text-white transition-colors">
@@ -179,7 +179,7 @@ export default function MariachisPage() {
       <section className="relative px-6 pt-20 pb-20 md:pt-32 md:pb-32 border-b border-white/10 awwwards-mesh-gradient overflow-hidden">
         {/* Halos Orgánicos Respiratorios */}
         <div className="absolute top-0 right-0 h-[700px] w-[700px] translate-x-1/4 -translate-y-1/4 rounded-full bg-[#ecb613]/15 blur-[200px] pointer-events-none animate-breathing-halo" />
-        <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/4 translate-y-1/4 rounded-full bg-[#00E5FF]/10 blur-[180px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/4 translate-y-1/4 rounded-full bg-[#ecb613]/10 blur-[180px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto space-y-8 relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -223,7 +223,7 @@ export default function MariachisPage() {
             </div>
 
             <div className="couture-glass-card p-4 rounded-2xl flex items-center gap-3">
-              <Zap size={20} className="text-[#00E5FF] shrink-0" />
+              <Zap size={20} className="text-[#ecb613] shrink-0" />
               <div>
                 <span className="text-white font-bold block">Despacho 24/7</span>
                 <span className="text-white/40 text-[10px]">WhatsApp directo</span>
@@ -239,7 +239,7 @@ export default function MariachisPage() {
             </div>
 
             <div className="couture-glass-card p-4 rounded-2xl flex items-center gap-3">
-              <Heart size={20} className="text-[#FF2B44] shrink-0" />
+              <Heart size={20} className="text-[#D94F4F] shrink-0" />
               <div>
                 <span className="text-white font-bold block">Impacto Social</span>
                 <span className="text-white/40 text-[10px]">10% Sesiones VIMUME</span>
@@ -257,7 +257,7 @@ export default function MariachisPage() {
             </a>
             <a
               href="#ver-por-donde-va"
-              className="inline-flex items-center gap-2.5 px-7 py-5 rounded-2xl bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 border border-[#00E5FF]/35 text-[#00E5FF] font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
+              className="inline-flex items-center gap-2.5 px-7 py-5 rounded-2xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/35 text-[#ecb613] font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
             >
               <Zap size={16} />
               <span>Ver por dónde va (Radar Uber)</span>
@@ -302,7 +302,7 @@ export default function MariachisPage() {
                   <p className="text-zinc-300 text-[11px]">Reserva protegida por Stripe Escrow, artistas de gala verificados, cálculo acústico Bose F1 y cero sorpresas.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1">
-                  <span className="text-[#00E5FF] font-bold block uppercase text-[10px]">Para Músicos &amp; Mariachis:</span>
+                  <span className="text-[#ecb613] font-bold block uppercase text-[10px]">Para Músicos &amp; Mariachis:</span>
                   <p className="text-zinc-300 text-[11px]">Área Privada (`/studio/artist`), calendario ACID, contratos con seguro RC 1M€ y cobro del 80% neto directo a tu cuenta.</p>
                 </div>
               </div>
@@ -455,7 +455,7 @@ export default function MariachisPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2">
-              <Heart size={18} className="text-[#FF2B44]" />
+              <Heart size={18} className="text-[#D94F4F]" />
               <h4 className="font-bold text-white uppercase font-syne">pago directo transparente</h4>
               <p className="text-white/50 font-sans leading-relaxed">
                 80% directo al artista ejecutor, 10% plataforma tecnológica y 10% financia sesiones de neuroacústica VIMUME en residencias de mayores.

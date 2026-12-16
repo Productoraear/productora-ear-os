@@ -514,7 +514,7 @@ export default function EntityCalendarBoard({
                   className={`w-full py-3 rounded-xl font-mono text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300 ease-out ${
                     selectedDay.fullDayBlocked
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30'
-                      : 'bg-[#FF2B44]/15 text-[#FF2B44] border border-[#FF2B44]/40 hover:bg-[#FF2B44]/25'
+                      : 'bg-[#D94F4F]/15 text-[#D94F4F] border border-[#D94F4F]/40 hover:bg-[#D94F4F]/25'
                   }`}
                 >
                   {selectedDay.fullDayBlocked ? <Unlock size={14} /> : <Lock size={14} />}

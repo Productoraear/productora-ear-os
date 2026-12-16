@@ -88,7 +88,7 @@ const PROFILES: ProfileJourney[] = [
     ctaText: 'Catálogo Institucional B2G',
     href: '/ayuntamientos',
     icon: Landmark,
-    accentColor: '#00E5FF',
+    accentColor: '#ecb613',
     bgImage: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1200&auto=format&fit=crop',
     stats: [
       { label: 'Régimen Jurídico', value: 'Art. 118 LCSP' },
@@ -104,7 +104,7 @@ const PROFILES: ProfileJourney[] = [
     ctaText: 'ViajeMusicalPorLaMemoria.com',
     href: '/vimume',
     icon: Heart,
-    accentColor: '#00E5FF',
+    accentColor: '#ecb613',
     bgImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop',
     stats: [
       { label: 'Deducción Fiscal', value: 'Hasta 80% Ley 49' },

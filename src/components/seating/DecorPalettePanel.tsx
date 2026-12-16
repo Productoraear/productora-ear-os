@@ -54,7 +54,7 @@ export interface DecorPalettePanelProps {
 }
 
 const LAYER_BADGE_CLASS: Readonly<Record<CanvasLayer, string>> = Object.freeze({
-  floor: 'border-[#00E5FF]/30 text-[#00E5FF]',
+  floor: 'border-[#ecb613]/30 text-[#ecb613]',
   structure: 'border-[#a1a1aa]/35 text-[#d4d4d8]',
   furniture: 'border-[#d6c7a9]/35 text-[#d6c7a9]',
   seating: 'border-[#57d99a]/35 text-[#57d99a]',

@@ -64,7 +64,7 @@ const STATUS_LABEL: Readonly<Record<EvidenceStatus, { text: string; tone: string
   },
   RECHAZADO: {
     text: 'Rechazado por el motor de mérito',
-    tone: 'border-[#FF2B44]/40 bg-[#FF2B44]/10 text-[#FF2B44]',
+    tone: 'border-[#D94F4F]/40 bg-[#D94F4F]/10 text-[#D94F4F]',
   },
 };
 
@@ -265,7 +265,7 @@ export function IkigaiWorkshop({
       </div>
 
       <div aria-live="polite" className="mt-3 min-h-[1.25rem]">
-        {saveError.length > 0 && <p className="m-0 text-sm text-[#FF2B44]">{saveError}</p>}
+        {saveError.length > 0 && <p className="m-0 text-sm text-[#D94F4F]">{saveError}</p>}
         {record !== null && record.accepted && (
           <p className="m-0 text-sm text-[#10b981]">
             Entrega registrada. Ningún módulo se desbloquea hasta la revisión de un mentor.

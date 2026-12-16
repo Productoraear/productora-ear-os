@@ -1,13 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Syne, Montserrat, Inter, JetBrains_Mono } from "next/font/google";
+import {
+  Instrument_Serif,
+  Geist,
+  Fragment_Mono,
+  Syne,
+  Montserrat,
+} from "next/font/google";
 import "./globals.css";
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const fragmentMono = Fragment_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-fragment-mono",
+  display: "swap",
+});
 
 const syne = Syne({
   subsets: ["latin"],
-  // ⚠️ Prefijo `--font-src-*`: next/font NO puede compartir nombre con el alias de
-  // globals.css. Si comparte (`--font-syne: var(--font-syne), …`) el token se
-  // auto-referencia, es inválido en tiempo de cómputo y el texto cae al serif del UA.
   variable: "--font-src-syne",
   display: "swap",
 });
@@ -15,20 +39,6 @@ const syne = Syne({
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-src-montserrat",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-src-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  // Este token NO se define en globals.css (no había ciclo): se mantiene su nombre
-  // original porque tailwind.config.cjs lo consume directo en `fontFamily.mono`.
-  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -123,11 +133,11 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`dark scroll-smooth ${syne.variable} ${montserrat.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark scroll-smooth ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${syne.variable} ${montserrat.variable}`}
     >
       <head />
       <body
-        className={`antialiased bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black font-montserrat ${montserrat.variable} ${syne.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+        className={`antialiased bg-[#030305] text-[#F4F1EA] selection:bg-[#ecb613] selection:text-[#080807] font-sans ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${montserrat.variable} ${syne.variable}`}
         suppressHydrationWarning
       >
         <VimumeThemeInjector />

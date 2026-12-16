@@ -109,7 +109,7 @@ function GenreSelectorContent({ value, onChange }: GenreSelectorProps) {
         {EAR_SONG_GENRES.map((genre) => {
           const isSelected = selectedId === genre.id;
           const isCyan = genre.accent === "cyan";
-          const accentColor = isCyan ? "#00E5FF" : "#ecb613";
+          const accentColor = isCyan ? "#ecb613" : "#ecb613";
 
           const Icon = isCyan ? Mic2 : genre.id === "mariachi_tradicional" ? Guitar : genre.id === "vals_matrimonial" ? Disc3 : Music2;
 

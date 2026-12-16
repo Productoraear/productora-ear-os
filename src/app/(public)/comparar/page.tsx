@@ -153,7 +153,7 @@ export default function CompararPage() {
                   }`}
                 >
                   <div className="font-bold text-white font-syne flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613]" />
                     {item.feature}
                   </div>
 

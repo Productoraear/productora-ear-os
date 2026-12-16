@@ -101,7 +101,7 @@ export default function QuantumColibri({
         aria-label="Abrir asistente Colibrí Cuántico"
       >
         {/* Halo de luz viva */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#FF2B44]/20 via-[#ecb613]/20 to-[#00E5FF]/20 blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
+        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#D94F4F]/20 via-[#ecb613]/20 to-[#ecb613]/20 blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
 
         {/* Isotipo SVG de Lujo: Colibrí Vectorial con Alas Cinéticas */}
         <svg
@@ -153,24 +153,24 @@ export default function QuantumColibri({
           <defs>
             <linearGradient id="colibriGradBody" x1="48" y1="40" x2="78" y2="58" gradientUnits="userSpaceOnUse">
               <stop stopColor="#ecb613" />
-              <stop offset="0.5" stopColor="#FF2B44" />
-              <stop offset="1" stopColor="#00E5FF" />
+              <stop offset="0.5" stopColor="#D94F4F" />
+              <stop offset="1" stopColor="#ecb613" />
             </linearGradient>
             <linearGradient id="colibriGradWing1" x1="52" y1="12" x2="82" y2="46" gradientUnits="userSpaceOnUse">
               <stop stopColor="#ecb613" />
-              <stop offset="1" stopColor="#FF2B44" />
+              <stop offset="1" stopColor="#D94F4F" />
             </linearGradient>
             <linearGradient id="colibriGradWing2" x1="45" y1="20" x2="68" y2="49" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#00E5FF" />
+              <stop stopColor="#ecb613" />
               <stop offset="1" stopColor="#9F1239" />
             </linearGradient>
             <linearGradient id="colibriGradTail" x1="20" y1="75" x2="50" y2="52" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#00E5FF" />
+              <stop stopColor="#ecb613" />
               <stop offset="1" stopColor="#ecb613" />
             </linearGradient>
             <linearGradient id="colibriGradTail2" x1="15" y1="85" x2="52" y2="50" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#FF2B44" />
-              <stop offset="1" stopColor="#00E5FF" />
+              <stop stopColor="#D94F4F" />
+              <stop offset="1" stopColor="#ecb613" />
             </linearGradient>
           </defs>
         </svg>

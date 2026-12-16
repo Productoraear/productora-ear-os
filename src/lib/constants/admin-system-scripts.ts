@@ -172,13 +172,13 @@ export const SCRIPT_CATEGORY_METADATA: Record<
   runtime_resilience: {
     label: 'Resucitador & Emergencias',
     iconName: 'Flame',
-    color: '#FF2B44',
+    color: '#D94F4F',
     desc: 'Desbloqueo de puertos zombies (3007), purga de caché .next y resucitación.',
   },
   type_sanity: {
     label: 'Sanidad de Código & Tipos',
     iconName: 'ShieldCheck',
-    color: '#00E5FF',
+    color: '#ecb613',
     desc: 'Verificaciones tsc, validación de Zona Cero SSOT y tarifas inmutables.',
   },
   database_seeds: {

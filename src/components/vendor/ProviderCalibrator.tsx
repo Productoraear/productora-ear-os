@@ -306,7 +306,7 @@ function DimensionControl({
                 <label className="text-xs text-zinc-300 font-medium leading-snug">
                     {dim.label}
                     {dim.isKnockout && (
-                        <span className="ml-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FF2B44]/10 border border-[#FF2B44]/30 text-[#FF2B44]">
+                        <span className="ml-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F]">
                             KNOCKOUT
                         </span>
                     )}

@@ -341,8 +341,8 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                             index % 3 === 0
                                 ? 'text-[#ecb613] border-[#ecb613]/40'
                                 : index % 3 === 1
-                                  ? 'text-[#FF2B44] border-[#FF2B44]/40'
-                                  : 'text-[#00E5FF] border-[#00E5FF]/40';
+                                  ? 'text-[#D94F4F] border-[#D94F4F]/40'
+                                  : 'text-[#ecb613] border-[#ecb613]/40';
                         return (
                             <article
                                 key={group.vertical.slug}

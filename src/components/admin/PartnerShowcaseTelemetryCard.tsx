@@ -115,7 +115,7 @@ export function PartnerShowcaseTelemetryCard({
 
         <div className="rounded-2xl border border-white/10 bg-[#030305] p-3.5">
           <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-            <TrendingUp className="w-3.5 h-3.5 text-[#00E5FF]" /> URLs pSEO red
+            <TrendingUp className="w-3.5 h-3.5 text-[#ecb613]" /> URLs pSEO red
           </div>
           <p className="text-xl font-bold font-mono text-white mt-1.5">
             {snapshot ? snapshot.redGlobalUrlsPseo.toLocaleString('es-ES') : '—'}
@@ -125,7 +125,7 @@ export function PartnerShowcaseTelemetryCard({
 
         <div className="rounded-2xl border border-white/10 bg-[#030305] p-3.5">
           <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-            <Eye className="w-3.5 h-3.5 text-[#FF2B44]" /> Sesiones auditadas
+            <Eye className="w-3.5 h-3.5 text-[#D94F4F]" /> Sesiones auditadas
           </div>
           <p className="text-xl font-bold font-mono text-white mt-1.5">
             {snapshot ? snapshot.redGlobalSesionesAuditadas.toLocaleString('es-ES') : '—'}

@@ -4,7 +4,7 @@
  * 💎 ORÁCULO DIAMANTE ROJO — /academia/oraculo (y espejo /oraculo)
  * Suite consultiva algorítmica para artistas validados.
  * Tono: Baño de Realidad con Pasos Accionables S-Class.
- * Estética OLED #030305 · Acento Rubí #FF2B44.
+ * Estética OLED #030305 · Acento Rubí #D94F4F.
  *
  * W12-005 · UX-COPY S-Class:
  * - Cero copy vacío ("revoluciona", "transforma", "experiencia", "sin adornos").
@@ -24,7 +24,7 @@
  * - Estados de carga, vacío y error explícitos y accesibles (role/aria-live).
  * - Empty state con acción de recuperación (reset de filtro).
  * - Error boundary local con reintento sin recargar la página.
- * - Skeleton OLED coherente con la paleta #030305 / #FF2B44.
+ * - Skeleton OLED coherente con la paleta #030305 / #D94F4F.
  * - Cero `any` implícitos; tipos estrictos en todo el árbol.
  */
 
@@ -108,9 +108,9 @@ interface StateShellProps {
 
 function StateShell({ children, tone = 'neutral' }: StateShellProps): ReactNode {
   const border =
-    tone === 'danger' ? 'border-[#FF2B44]/40' : 'border-white/10';
+    tone === 'danger' ? 'border-[#D94F4F]/40' : 'border-white/10';
   const glow =
-    tone === 'danger' ? 'bg-[#FF2B44]/10' : 'bg-white/[0.03]';
+    tone === 'danger' ? 'bg-[#D94F4F]/10' : 'bg-white/[0.03]';
   return (
     <div
       className={`relative overflow-hidden rounded-2xl border ${border} bg-[#050507] p-8 text-center`}
@@ -134,7 +134,7 @@ function LoadingState({ label }: LoadingStateProps): ReactNode {
     <StateShell>
       <Loader2
         size={22}
-        className="animate-spin text-[#FF2B44]"
+        className="animate-spin text-[#D94F4F]"
         aria-hidden="true"
       />
       <p
@@ -177,7 +177,7 @@ function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2 font-mono text-[10px] uppercase tracking-widest text-white transition-all hover:border-[#FF2B44]/40 hover:text-[#FF2B44]"
+          className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2 font-mono text-[10px] uppercase tracking-widest text-white transition-all hover:border-[#D94F4F]/40 hover:text-[#D94F4F]"
         >
           <RotateCcw size={12} aria-hidden="true" /> {actionLabel}
         </button>
@@ -199,7 +199,7 @@ function ErrorState({
 }: ErrorStateProps): ReactNode {
   return (
     <StateShell tone="danger">
-      <AlertTriangle size={22} className="text-[#FF2B44]" aria-hidden="true" />
+      <AlertTriangle size={22} className="text-[#D94F4F]" aria-hidden="true" />
       <h3
         role="alert"
         className="font-syne text-lg font-black uppercase italic tracking-tight text-white"
@@ -211,7 +211,7 @@ function ErrorState({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#FF2B44] px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063]"
+          className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#D94F4F] px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063]"
         >
           <RefreshCw size={12} aria-hidden="true" /> Reintentar
         </button>
@@ -269,19 +269,19 @@ export default function OraculoDiamanteRojoPage() {
   }, []);
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#030305] text-white selection:bg-[#FF2B44]/20">
+    <main className="w-full overflow-x-hidden bg-[#030305] text-white selection:bg-[#D94F4F]/20">
       <div className="mx-auto max-w-7xl px-6 py-24">
         {/* HERO */}
         <section className="relative">
-          <div className="pointer-events-none absolute top-0 right-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/3 rounded-full bg-[#FF2B44]/10 blur-[180px]" />
+          <div className="pointer-events-none absolute top-0 right-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/3 rounded-full bg-[#D94F4F]/10 blur-[180px]" />
           <div className="relative z-10 max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#FF2B44]/30 bg-[#FF2B44]/5 px-5 py-2 text-[11px] font-black uppercase tracking-[0.4em] text-[#FF2B44]">
+            <div className="inline-flex items-center gap-3 rounded-full border border-[#D94F4F]/30 bg-[#D94F4F]/5 px-5 py-2 text-[11px] font-black uppercase tracking-[0.4em] text-[#D94F4F]">
               <Diamond size={14} aria-hidden="true" /> Oráculo Diamante Rojo
             </div>
             <h1 className="font-syne text-5xl font-black uppercase italic leading-[0.8] tracking-tighter md:text-7xl">
               {TOTAL_CASES} Casos Críticos
               <br />
-              <span className="text-[#FF2B44]">
+              <span className="text-[#D94F4F]">
                 {TOTAL_CLUSTERS} Clusters · {TOTAL_TOOLS} Herramientas
               </span>
             </h1>
@@ -294,13 +294,13 @@ export default function OraculoDiamanteRojoPage() {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 href="/academia"
-                className="rounded-full border border-white/10 bg-white/5 px-6 py-3 font-mono text-xs uppercase tracking-widest text-white transition-all hover:border-[#FF2B44]/40"
+                className="rounded-full border border-white/10 bg-white/5 px-6 py-3 font-mono text-xs uppercase tracking-widest text-white transition-all hover:border-[#D94F4F]/40"
               >
                 Volver al Campus
               </Link>
               <Link
                 href="/contacto"
-                className="rounded-full bg-[#FF2B44] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063]"
+                className="rounded-full bg-[#D94F4F] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063]"
               >
                 Solicitar Diagnóstico
               </Link>
@@ -311,7 +311,7 @@ export default function OraculoDiamanteRojoPage() {
         {/* CLUSTERS DE CRECIMIENTO */}
         <section className="mt-20">
           <h2 className="flex items-center gap-3 font-syne text-2xl font-black uppercase italic tracking-tighter">
-            <Target size={22} className="text-[#FF2B44]" aria-hidden="true" />{' '}
+            <Target size={22} className="text-[#D94F4F]" aria-hidden="true" />{' '}
             {TOTAL_CLUSTERS} Clusters de Crecimiento
           </h2>
           {GROWTH_CLUSTERS.length === 0 ? (
@@ -328,7 +328,7 @@ export default function OraculoDiamanteRojoPage() {
               {GROWTH_CLUSTERS.map((cluster) => (
                 <article
                   key={cluster.id}
-                  className="rounded-[2rem] border border-white/10 bg-[#050507] p-8 transition-all hover:border-[#FF2B44]/40"
+                  className="rounded-[2rem] border border-white/10 bg-[#050507] p-8 transition-all hover:border-[#D94F4F]/40"
                 >
                   <h3 className="font-syne text-xl font-black uppercase italic tracking-tight">
                     {cluster.title}
@@ -343,14 +343,14 @@ export default function OraculoDiamanteRojoPage() {
                         className="flex gap-3 text-xs text-white/60"
                       >
                         <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2B44]"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D94F4F]"
                           aria-hidden="true"
                         />
                         {step}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5 rounded-xl bg-white/5 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-[#00E5FF]">
+                  <div className="mt-5 rounded-xl bg-white/5 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-[#ecb613]">
                     {cluster.northStarMetric}
                   </div>
                 </article>
@@ -379,7 +379,7 @@ export default function OraculoDiamanteRojoPage() {
             <h2 className="flex items-center gap-3 font-syne text-2xl font-black uppercase italic tracking-tighter">
               <AlertTriangle
                 size={22}
-                className="text-[#FF2B44]"
+                className="text-[#D94F4F]"
                 aria-hidden="true"
               />{' '}
               {TOTAL_CASES} Casos Críticos de la Industria
@@ -407,7 +407,7 @@ export default function OraculoDiamanteRojoPage() {
                   aria-pressed={isActive}
                   className={`rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-all ${
                     isActive
-                      ? 'border-[#FF2B44] bg-[#FF2B44] text-black font-bold'
+                      ? 'border-[#D94F4F] bg-[#D94F4F] text-black font-bold'
                       : 'border-white/10 bg-white/5 text-white/50 hover:text-white'
                   }`}
                 >
@@ -438,10 +438,10 @@ export default function OraculoDiamanteRojoPage() {
                 {cases.map((caso) => (
                   <article
                     key={caso.id}
-                    className="rounded-2xl border border-white/10 bg-[#050507] p-5 transition-all hover:border-[#FF2B44]/40"
+                    className="rounded-2xl border border-white/10 bg-[#050507] p-5 transition-all hover:border-[#D94F4F]/40"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF2B44]">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#D94F4F]">
                         Caso #{caso.id}
                       </span>
                       <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-white/40">
@@ -461,7 +461,7 @@ export default function OraculoDiamanteRojoPage() {
                         </span>
                         {caso.diagnosis}
                       </p>
-                      <p className="text-[#00E5FF]">
+                      <p className="text-[#ecb613]">
                         <span className="font-mono uppercase tracking-widest text-white/30">
                           Acción ·{' '}
                         </span>
@@ -482,7 +482,7 @@ export default function OraculoDiamanteRojoPage() {
               <h2 className="flex items-center gap-3 font-syne text-2xl font-black uppercase italic tracking-tighter">
                 <FileText
                   size={22}
-                  className="text-[#FF2B44]"
+                  className="text-[#D94F4F]"
                   aria-hidden="true"
                 />{' '}
                 Exportador de Auditoría
@@ -492,7 +492,7 @@ export default function OraculoDiamanteRojoPage() {
                 EAR OS desde la calculadora de salud algorítmica. Documento
                 trazable con hash verificable, listo para tu equipo. Endpoint
                 canónico:{' '}
-                <span className="font-mono text-[#00E5FF]">
+                <span className="font-mono text-[#ecb613]">
                   {ORACULO_API_ROUTES.quote}
                 </span>
                 .
@@ -500,7 +500,7 @@ export default function OraculoDiamanteRojoPage() {
               {error ? (
                 <p
                   role="alert"
-                  className="font-mono text-[10px] uppercase tracking-widest text-[#FF2B44]"
+                  className="font-mono text-[10px] uppercase tracking-widest text-[#D94F4F]"
                 >
                   {error}
                 </p>
@@ -509,7 +509,7 @@ export default function OraculoDiamanteRojoPage() {
             <button
               type="button"
               onClick={handleExportScroll}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#FF2B44] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D94F4F] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063]"
             >
               <Search size={14} aria-hidden="true" /> Ir al Exportador
             </button>

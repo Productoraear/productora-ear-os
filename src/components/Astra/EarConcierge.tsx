@@ -474,7 +474,7 @@ export function EarConcierge(): React.JSX.Element {
               <button
                 type="button"
                 onClick={resetThread}
-                className="flex items-center gap-1 font-mono text-[10px] text-zinc-500 transition-colors duration-300 ease-out hover:text-[#FF2B44] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2B44]"
+                className="flex items-center gap-1 font-mono text-[10px] text-zinc-500 transition-colors duration-300 ease-out hover:text-[#D94F4F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F]"
                 aria-label="Reiniciar la conversación y borrar el historial guardado en este navegador"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" /> Nueva consulta

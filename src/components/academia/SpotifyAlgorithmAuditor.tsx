@@ -15,10 +15,10 @@ import {
 } from '@/lib/academia/oraculoEngine';
 
 const TIER_STYLE: Record<string, string> = {
-  DIAMANTE: 'text-[#00E5FF] border-[#00E5FF]/40 bg-[#00E5FF]/5',
+  DIAMANTE: 'text-[#ecb613] border-[#ecb613]/40 bg-[#ecb613]/5',
   ORO: 'text-amber-300 border-amber-300/40 bg-amber-300/5',
   PLATA: 'text-slate-200 border-slate-200/30 bg-slate-200/5',
-  'EN RIESGO': 'text-[#FF2B44] border-[#FF2B44]/40 bg-[#FF2B44]/5',
+  'EN RIESGO': 'text-[#D94F4F] border-[#D94F4F]/40 bg-[#D94F4F]/5',
 };
 
 interface FieldConfig {
@@ -69,12 +69,12 @@ export default function SpotifyAlgorithmAuditor() {
     <section
       aria-labelledby="spotify-auditor-title"
       aria-describedby="spotify-auditor-desc"
-      className="rounded-[2rem] border border-[#FF2B44]/20 bg-[#030305] p-6 md:p-8"
+      className="rounded-[2rem] border border-[#D94F4F]/20 bg-[#030305] p-6 md:p-8"
     >
       <header className="mb-6 flex items-center gap-3">
         <div
           aria-hidden="true"
-          className="rounded-xl border border-[#FF2B44]/30 bg-[#FF2B44]/5 p-2 text-[#FF2B44]"
+          className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 p-2 text-[#D94F4F]"
         >
           <Gauge size={18} aria-hidden="true" focusable="false" />
         </div>
@@ -108,7 +108,7 @@ export default function SpotifyAlgorithmAuditor() {
                   className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-white/50"
                 >
                   <span>{field.label}</span>
-                  <span id={valueId} className="text-[#FF2B44]" aria-hidden="true">
+                  <span id={valueId} className="text-[#D94F4F]" aria-hidden="true">
                     {input[field.key]}
                     {field.suffix}
                   </span>
@@ -126,7 +126,7 @@ export default function SpotifyAlgorithmAuditor() {
                       [field.key]: Number(e.target.value),
                     }))
                   }
-                  className="w-full accent-[#FF2B44]"
+                  className="w-full accent-[#D94F4F]"
                   aria-label={field.label}
                   aria-valuemin={field.min}
                   aria-valuemax={field.max}
@@ -181,7 +181,7 @@ export default function SpotifyAlgorithmAuditor() {
                 >
                   <div
                     aria-hidden="true"
-                    className="h-full rounded-full bg-[#FF2B44]"
+                    className="h-full rounded-full bg-[#D94F4F]"
                     style={{ width: `${item.normalized}%` }}
                   />
                 </div>
@@ -210,7 +210,7 @@ export default function SpotifyAlgorithmAuditor() {
                     size={12}
                     aria-hidden="true"
                     focusable="false"
-                    className="mt-0.5 shrink-0 text-[#FF2B44]"
+                    className="mt-0.5 shrink-0 text-[#D94F4F]"
                   />
                   {action}
                 </li>
@@ -225,13 +225,13 @@ export default function SpotifyAlgorithmAuditor() {
               placeholder="Nombre del artista"
               aria-label="Nombre del artista para el reporte de auditoría"
               autoComplete="off"
-              className="flex-1 rounded-2xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-[#FF2B44]/50 focus:outline-none"
+              className="flex-1 rounded-2xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-[#D94F4F]/50 focus:outline-none"
             />
             <button
               type="button"
               onClick={handleExport}
               aria-label="Exportar auditoría algorítmica en formato JSON"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FF2B44] px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2B44] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#D94F4F] px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-[#ff5063] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
             >
               <Download size={14} aria-hidden="true" focusable="false" /> Exportar
             </button>
@@ -241,7 +241,7 @@ export default function SpotifyAlgorithmAuditor() {
             <p
               role="status"
               aria-live="polite"
-              className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#00E5FF]"
+              className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#ecb613]"
             >
               <ShieldCheck size={12} aria-hidden="true" focusable="false" /> Auditoría sellada por EAR OS
             </p>

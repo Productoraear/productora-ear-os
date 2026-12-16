@@ -15,7 +15,7 @@ export interface BudgetPartition {
 const PARTITIONS: BudgetPartition[] = [
   { name: 'Catering & Banquete', minPct: 22, maxPct: 30, recommendedPct: 25, color: '#ecb613', description: 'Menú por pax, cóctel, barra libre y servicio de camareros.' },
   { name: 'Espacio, Finca & Alquiler', minPct: 18, maxPct: 25, recommendedPct: 20, color: '#10B981', description: 'Canon de espacio, exclusiva y habitaciones in situ.' },
-  { name: 'Producción & Sonido Bose/PA', minPct: 10, maxPct: 16, recommendedPct: 12, color: '#00E5FF', description: 'Microfonía Shure, PAs Bose F1/S1 Pro, Line Array y técnicos.' },
+  { name: 'Producción & Sonido Bose/PA', minPct: 10, maxPct: 16, recommendedPct: 12, color: '#ecb613', description: 'Microfonía Shure, PAs Bose F1/S1 Pro, Line Array y técnicos.' },
   { name: 'Audiovisual, Foto & Vídeo 4K', minPct: 8, maxPct: 12, recommendedPct: 10, color: '#8b5cf6', description: 'Cobertura completa, brutos, teaser 48h y galería cloud.' },
   { name: 'Decoración, Carpas & Flores', minPct: 10, maxPct: 14, recommendedPct: 12, color: '#ec4899', description: 'Estructuras M2, tarima fenólica, iluminación micro-LED.' },
   { name: 'Contingencia & Imprevistos', minPct: 15, maxPct: 22, recommendedPct: 21, color: '#64748b', description: 'Fianza de daños, generador de rescate y margen de seguridad.' },

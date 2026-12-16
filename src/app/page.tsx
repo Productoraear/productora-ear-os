@@ -1,9 +1,13 @@
 import React from 'react';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import HomeVerticalsCinematic from '@/components/home/HomeVerticalsCinematic';
 import { VarenoFeaturedShowcase } from '@/components/home/VarenoFeaturedShowcase';
 import { GpuParallaxLayer, SovereignTabularCounter } from '@/components/ui/SovereignMotionPrimitives';
+import { ScrollTelemetryRuler } from '@/components/ui/ViewfinderPrimitives';
+import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
 import { ArrowRight, MapPin, ShieldCheck, Music, Truck } from 'lucide-react';
 import {
   TARIFA_BASE_SOLISTA_EUR,
@@ -55,16 +59,38 @@ export const revalidate = 300;
  * ════════════════════════════════════════════════════════════════════════════
  */
 export default async function Home(): Promise<React.JSX.Element> {
-  const snapshot = await listHomeActs();
+  const [snapshot, varenoConfig] = await Promise.all([
+    listHomeActs(),
+    Promise.resolve(getVarenoEditorialConfig()),
+  ]);
   const activeActs = snapshot.acts.filter((act) => act.isActive);
   const acts = activeActs.length > 0 ? activeActs : snapshot.acts;
   const totalProvinces = Object.keys(PROVINCIAS_52_GRAPH).length;
+  const heroVideoExists = fs.existsSync(
+    path.join(process.cwd(), 'public', 'videos', 'hero-vareno.mp4')
+  );
 
   return (
-    <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#030305] font-sans text-[#f4f4f5] selection:bg-[#ecb613] selection:text-[#040407]">
-      <VarenoFeaturedShowcase />
-      <HomeVerticalsCinematic acts={acts} mode={snapshot.mode} />
+    <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#030305] font-sans text-[#F4F1EA] selection:bg-[#ecb613] selection:text-[#080807]">
+      <ScrollTelemetryRuler
+        sectionIds={[
+          'hero-principal',
+          'seleccion-destacada',
+          'verticales-ear',
+          'indicadores-ear',
+          'accesos-ear',
+        ]}
+      />
+      <VarenoFeaturedShowcase
+        heroVariant={varenoConfig.heroVariant}
+        monogramText={varenoConfig.monogramText}
+        heroVideoSrc={heroVideoExists ? '/videos/hero-vareno.mp4' : null}
+      />
+      <div id="verticales-ear">
+        <HomeVerticalsCinematic acts={acts} mode={snapshot.mode} />
+      </div>
       <section
+        id="indicadores-ear"
         aria-label="Indicadores operativos"
         className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
       >
@@ -100,6 +126,7 @@ export default async function Home(): Promise<React.JSX.Element> {
         </GpuParallaxLayer>
       </section>
       <section
+        id="accesos-ear"
         aria-label="Accesos directos del marketplace"
         className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
       >

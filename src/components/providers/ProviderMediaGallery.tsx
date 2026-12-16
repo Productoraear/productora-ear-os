@@ -70,7 +70,7 @@ export const ProviderMediaGallery: React.FC<MediaGalleryProps> = React.memo(func
           <button
             onClick={() => setActiveTab('videos')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all ${activeTab === 'videos'
-                ? 'bg-[#00E5FF] text-black shadow-lg shadow-[#00E5FF]/20'
+                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
                 : 'bg-white/5 text-white/60 hover:text-white'
               }`}
           >

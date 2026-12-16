@@ -106,7 +106,7 @@ export function ReservaConfirmadaLiveView({
         className: 'convoy-pin',
         html: `
           <div style="position: relative; transform: translate(-50%, -50%);">
-            <div style="width: 34px; height: 34px; border-radius: 50%; background: #00E5FF; border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px #00E5FF;">
+            <div style="width: 34px; height: 34px; border-radius: 50%; background: #ecb613; border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px #ecb613;">
               <span style="font-size: 16px;">🚐</span>
             </div>
           </div>
@@ -122,7 +122,7 @@ export function ReservaConfirmadaLiveView({
           [origin.lat, origin.lng],
           [dest.lat, dest.lng]
         ],
-        { color: '#00E5FF', weight: 3, opacity: 0.7, dashArray: '6, 8' }
+        { color: '#ecb613', weight: 3, opacity: 0.7, dashArray: '6, 8' }
       ).addTo(map);
 
       const bounds = L.latLngBounds([
@@ -194,7 +194,7 @@ export function ReservaConfirmadaLiveView({
           </div>
 
           <div className="pointer-events-auto hidden sm:flex bg-black/85 backdrop-blur-xl border border-white/15 rounded-2xl px-4 py-3 items-center gap-2 shadow-2xl">
-            <MapPin size={16} className="text-[#00E5FF]" />
+            <MapPin size={16} className="text-[#ecb613]" />
             <span className="font-mono text-[11px] text-zinc-300">
               {data.venueName}
             </span>

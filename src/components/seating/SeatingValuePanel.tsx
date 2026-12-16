@@ -63,7 +63,7 @@ function OwnershipNotice({
   if (payer === 'client') {
     return (
       <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.10] bg-white/[0.02] p-3">
-        <Info size={14} className="mt-0.5 shrink-0 text-[#00E5FF]" aria-hidden="true" />
+        <Info size={14} className="mt-0.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
         <p className="text-[11px] leading-relaxed text-[#C9C4B8]">
           <span className="font-bold text-white">Ruta sin depósito.</span> El acceso al plano se
           factura a <span className="font-mono text-white">{formatCents(tariff.plannerToolCents)} EUR</span>. Con el
@@ -100,7 +100,7 @@ function PlanWarnings({ plan, valuation }: { readonly plan: SeatingPlan; readonl
 
   if (warnings.length === 0) {
     return (
-      <p className="flex items-center gap-2 text-[11px] font-bold text-[#00E5FF]">
+      <p className="flex items-center gap-2 text-[11px] font-bold text-[#ecb613]">
         <CheckCircle2 size={13} aria-hidden="true" /> Plano válido: cubre el aforo y respeta la
         geometría.
       </p>
@@ -110,7 +110,7 @@ function PlanWarnings({ plan, valuation }: { readonly plan: SeatingPlan; readonl
   return (
     <ul className="space-y-1.5">
       {warnings.map((warning) => (
-        <li key={warning} className="flex items-start gap-2 text-[11px] leading-relaxed text-[#FF2B44]">
+        <li key={warning} className="flex items-start gap-2 text-[11px] leading-relaxed text-[#D94F4F]">
           <AlertTriangle size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>{warning}</span>
         </li>
@@ -259,7 +259,7 @@ export default function SeatingValuePanel({ plan, print, payer, tariff, depositE
           </h3>
         </div>
         <span className="font-mono text-[9px] uppercase tracking-wider text-[#6F6B62]">
-          huella <span className="text-[#00E5FF]">{hashValuation(valuation)}</span>
+          huella <span className="text-[#ecb613]">{hashValuation(valuation)}</span>
         </span>
       </header>
 
@@ -274,11 +274,11 @@ export default function SeatingValuePanel({ plan, print, payer, tariff, depositE
         </div>
         {breakdown.discountApplied ? (
           <div className="flex items-center justify-between text-[11px]">
-            <dt className="text-[#00E5FF]">
+            <dt className="text-[#ecb613]">
               Descuento por volumen ({activeTariff.volumeDiscountPct} % desde{' '}
               {activeTariff.volumeThresholdTables} mesas)
             </dt>
-            <dd className="font-mono text-[#00E5FF]">-{formatCents(breakdown.discountCents)}</dd>
+            <dd className="font-mono text-[#ecb613]">-{formatCents(breakdown.discountCents)}</dd>
           </div>
         ) : null}
         <div className="flex items-center justify-between border-t border-white/[0.10] pt-2">

@@ -69,7 +69,7 @@ const DOCTRINE_CARDS: readonly DoctrineCard[] = [
   {
     id: 'reserva garantizada',
     label: 'reserva garantizada',
-    accent: '#00E5FF',
+    accent: '#ecb613',
     metric: '100 € · SHA-256',
     detail:
       'Firma criptográfica válida 24-72h. Depósito 100% reembolsable si no encaja la fecha.',
@@ -273,7 +273,7 @@ export default function AcgPage() {
                     style={{
                       color:
                         route.method === 'GET'
-                          ? '#00E5FF'
+                          ? '#ecb613'
                           : route.method === 'POST'
                             ? '#ecb613'
                             : route.method === 'PUT'

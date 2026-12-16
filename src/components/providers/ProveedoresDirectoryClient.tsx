@@ -989,7 +989,7 @@ export function ProveedoresDirectoryClient({
           {selectedProvince && (
             <>
               <span>/</span>
-              <span className="text-[#FF2B44] uppercase font-bold">{selectedProvince}</span>
+              <span className="text-[#D94F4F] uppercase font-bold">{selectedProvince}</span>
             </>
           )}
         </nav>
@@ -1062,7 +1062,7 @@ export function ProveedoresDirectoryClient({
                 </span>
                 <a
                   href={CENTRALITA.tel}
-                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:border-[#FF2B44] text-[#FF2B44] flex items-center gap-1.5 transition-colors"
+                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:border-[#D94F4F] text-[#D94F4F] flex items-center gap-1.5 transition-colors"
                 >
                   <PhoneCall size={12} /> {CENTRALITA.display}
                 </a>

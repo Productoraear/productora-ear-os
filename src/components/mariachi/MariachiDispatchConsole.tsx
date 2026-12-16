@@ -312,7 +312,7 @@ export default function MariachiDispatchConsole() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 rounded-[2rem] border border-white/10 bg-[#050508] p-6 md:p-8 space-y-6">
           <div className="border-b border-white/5 pb-4">
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#00E5FF]">
+            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
               <Navigation size={14} />
               Motor Geodésico Multisede (Haversine SSOT)
             </div>
@@ -340,11 +340,11 @@ export default function MariachiDispatchConsole() {
                   }}
                   aria-pressed={selectedDestinationIndex === i && !customDestinationName}
                   className={`p-2.5 min-h-[44px] rounded-xl text-left text-xs transition-all border cursor-pointer truncate ${selectedDestinationIndex === i && !customDestinationName
-                    ? 'bg-[#00E5FF]/10 border-[#00E5FF] text-white font-bold'
+                    ? 'bg-[#ecb613]/10 border-[#ecb613] text-white font-bold'
                     : 'bg-white/5 border-white/5 text-white/60 hover:text-white hover:bg-white/10'
                     }`}
                 >
-                  <MapPin size={12} className="inline mr-1 text-[#00E5FF]" />
+                  <MapPin size={12} className="inline mr-1 text-[#ecb613]" />
                   {dest.name}
                 </button>
               ))}
@@ -358,7 +358,7 @@ export default function MariachiDispatchConsole() {
                 O escribe tu finca / dirección exacta
               </label>
               {customCoords && (
-                <span className="text-[10px] font-mono text-[#00E5FF] flex items-center gap-1">
+                <span className="text-[10px] font-mono text-[#ecb613] flex items-center gap-1">
                   <CheckCircle2 size={11} /> Coordenadas fijadas ({customCoords.lat.toFixed(4)}, {customCoords.lng.toFixed(4)})
                 </span>
               )}
@@ -376,13 +376,13 @@ export default function MariachiDispatchConsole() {
                   setCustomDestinationName(e.target.value);
                   setSelectedDestinationIndex(null);
                 }}
-                className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-10 py-2.5 text-xs text-white placeholder-white/40 focus:border-[#00E5FF] focus:outline-none transition-all"
+                className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-10 py-2.5 text-xs text-white placeholder-white/40 focus:border-[#ecb613] focus:outline-none transition-all"
               />
               <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none">
                 <Search size={14} />
               </div>
               {isLoadingSuggestions && (
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[#00E5FF] animate-spin">
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[#ecb613] animate-spin">
                   <Loader2 size={14} />
                 </div>
               )}
@@ -390,10 +390,10 @@ export default function MariachiDispatchConsole() {
 
             {/* Dropdown de Sugerencias en Vivo (OLED S-Class) */}
             {isDropdownOpen && suggestions.length > 0 && (
-              <div className="absolute z-50 left-0 right-0 mt-1 rounded-2xl bg-[#09090e]/95 backdrop-blur-xl border border-[#00E5FF]/30 shadow-2xl overflow-hidden divide-y divide-white/5 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div className="absolute z-50 left-0 right-0 mt-1 rounded-2xl bg-[#09090e]/95 backdrop-blur-xl border border-[#ecb613]/30 shadow-2xl overflow-hidden divide-y divide-white/5 animate-in fade-in slide-in-from-top-1 duration-150">
                 <div className="px-3 py-1.5 bg-white/5 text-[10px] font-mono uppercase tracking-widest text-white/40 flex items-center justify-between">
                   <span>Sugerencias de localización en tiempo real</span>
-                  <span className="text-[#00E5FF]">España</span>
+                  <span className="text-[#ecb613]">España</span>
                 </div>
                 {suggestions.map((item) => (
                   <button
@@ -405,19 +405,19 @@ export default function MariachiDispatchConsole() {
                       setIsDropdownOpen(false);
                       setSelectedDestinationIndex(null);
                     }}
-                    className="w-full px-4 py-3 text-left hover:bg-[#00E5FF]/10 transition-colors flex items-start gap-3 group cursor-pointer"
+                    className="w-full px-4 py-3 text-left hover:bg-[#ecb613]/10 transition-colors flex items-start gap-3 group cursor-pointer"
                   >
-                    <div className="mt-0.5 p-1.5 rounded-lg bg-white/5 border border-white/10 text-[#00E5FF] group-hover:border-[#00E5FF]/40">
+                    <div className="mt-0.5 p-1.5 rounded-lg bg-white/5 border border-white/10 text-[#ecb613] group-hover:border-[#ecb613]/40">
                       {item.type === 'finca' ? (
                         <Building2 size={13} className="text-[#ecb613]" />
                       ) : item.type === 'calle' ? (
-                        <MapPin size={13} className="text-[#00E5FF]" />
+                        <MapPin size={13} className="text-[#ecb613]" />
                       ) : (
                         <Compass size={13} className="text-white/60" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-semibold text-white group-hover:text-[#00E5FF] transition-colors truncate">
+                      <div className="text-xs font-semibold text-white group-hover:text-[#ecb613] transition-colors truncate">
                         {item.label}
                       </div>
                       {item.sublabel && (
@@ -441,12 +441,12 @@ export default function MariachiDispatchConsole() {
               <span className="text-white/60 font-mono uppercase tracking-wider">
                 Despacho Logístico Inteligente
               </span>
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#00E5FF]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#ecb613]">
                 <input
                   type="checkbox"
                   checked={autoNearestHub}
                   onChange={(e) => setAutoNearestHub(e.target.checked)}
-                  className="rounded accent-[#00E5FF]"
+                  className="rounded accent-[#ecb613]"
                 />
                 Auto-seleccionar Sede Más Cercana
               </label>
@@ -456,7 +456,7 @@ export default function MariachiDispatchConsole() {
               <select
                 value={selectedHubId}
                 onChange={(e) => setSelectedHubId(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-2.5 text-xs text-white focus:border-[#00E5FF] focus:outline-none font-mono"
+                className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-2.5 text-xs text-white focus:border-[#ecb613] focus:outline-none font-mono"
               >
                 {MARIACHI_DISPATCH_HUBS.map((hub) => (
                   <option key={hub.id} value={hub.id}>
@@ -572,7 +572,7 @@ export default function MariachiDispatchConsole() {
               </div>
               <div className="flex justify-between text-white/70">
                 <span>Sede Origen Asignada:</span>
-                <span className="text-[#00E5FF] font-bold">{quote.hub.city}</span>
+                <span className="text-[#ecb613] font-bold">{quote.hub.city}</span>
               </div>
               <div className="flex justify-between text-white/70">
                 <span>Distancia Calculada:</span>

@@ -598,7 +598,7 @@ export default function AcousticSpatialSim({ maxPax = 500 }: AcousticSpatialSimP
         </div>
         <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">Cumplimiento</p>
-          <p className="text-lg md:text-xl font-bold mt-1" style={{ color: profile.isSplCompliant ? '#00E5FF' : '#FF2B44' }}>
+          <p className="text-lg md:text-xl font-bold mt-1" style={{ color: profile.isSplCompliant ? '#ecb613' : '#D94F4F' }}>
             {profile.isSplCompliant ? 'OK' : 'Riesgo'}
           </p>
           <p className="text-[10px] text-white/40 mt-1">≤ {SPL_LIMIT_DB} dB SPL</p>

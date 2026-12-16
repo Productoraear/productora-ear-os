@@ -22,7 +22,7 @@ export function PanelStatus({ probe, what }: { probe: LiveProbe<unknown>; what: 
   if (probe.status === 'ERROR') {
     return (
       <p
-        className="flex items-start gap-2 rounded-lg border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-2.5 py-2 text-[11px] text-[#FF2B44]"
+        className="flex items-start gap-2 rounded-lg border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-2.5 py-2 text-[11px] text-[#D94F4F]"
         role="alert"
       >
         <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />

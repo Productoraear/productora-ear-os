@@ -192,7 +192,7 @@ function resolveSemanticFiles(cleanInput: string): SemanticResolution {
         'src/app/(admin)/admin/layout.tsx'
       ],
       macro:
-        'UNIFICACIÓN CROMÁTICA S-CLASS: 1) Estandarizar fondos OLED profundos (#030305, #050507). 2) Fijar acentos canónicos: Oro (#ecb613) para Admin y Comercial, Rubí (#FF2B44) para Bodas y Acción, y Cyan (#00E5FF) para Ciencia/VIMUME. 3) Eliminar grises lavados y gradientes violeta/azul AI-slop.',
+        'UNIFICACIÓN CROMÁTICA S-CLASS: 1) Estandarizar fondos OLED profundos (#030305, #050507). 2) Fijar acentos canónicos: Oro (#ecb613) para Admin y Comercial, Rubí (#D94F4F) para Bodas y Acción, y Cyan (#ecb613) para Ciencia/VIMUME. 3) Eliminar grises lavados y gradientes violeta/azul AI-slop.',
       validation: 'npx tsc --noEmit -> Exit Code 0'
     };
   }

@@ -159,7 +159,7 @@ export default function CallCenterPanel({
 
           {state.text ? (
             <p
-              className={`text-[11px] ${state.ok ? 'text-emerald-400' : 'text-[#FF2B44]'}`}
+              className={`text-[11px] ${state.ok ? 'text-emerald-400' : 'text-[#D94F4F]'}`}
               role="status"
             >
               {state.text}

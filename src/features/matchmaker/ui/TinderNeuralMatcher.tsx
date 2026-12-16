@@ -163,7 +163,7 @@ export const TinderNeuralMatcher: React.FC = () => {
                   <div>
                     <h2 className="text-xl font-bold font-syne text-white">{candidate.name}</h2>
                     <p className="text-xs text-zinc-300 font-mono flex items-center gap-1">
-                      <MapPin size={12} className="text-[#00E5FF]" /> {candidate.province} • ★ {candidate.rating} ({candidate.reviews})
+                      <MapPin size={12} className="text-[#ecb613]" /> {candidate.province} • ★ {candidate.rating} ({candidate.reviews})
                     </p>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export const TinderNeuralMatcher: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-zinc-400">
                   <span>Logística S-Class ({financial.distanceKm} km):</span>
-                  <strong className="text-[#00E5FF]">+{financial.logisticsFee} €</strong>
+                  <strong className="text-[#ecb613]">+{financial.logisticsFee} €</strong>
                 </div>
                 <div className="pt-2 border-t border-white/10 flex justify-between items-center text-sm font-syne font-bold">
                   <span className="text-white">PRESUPUESTO FINAL TOTAL:</span>
@@ -231,7 +231,7 @@ export const TinderNeuralMatcher: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-mono space-y-1 text-left">
                 <div className="flex justify-between"><span>Depósito Lock:</span><strong className="text-emerald-400">100,00 € Stripe</strong></div>
-                <div className="flex justify-between"><span>Exclusividad:</span><strong className="text-[#00E5FF]">Garantizada SHA-256</strong></div>
+                <div className="flex justify-between"><span>Exclusividad:</span><strong className="text-[#ecb613]">Garantizada SHA-256</strong></div>
                 <div className="flex justify-between"><span>Garantía Acústica:</span><strong className="text-amber-400">12 W/pax Bose/Shure</strong></div>
               </div>
 
@@ -259,12 +259,12 @@ export const TinderNeuralMatcher: React.FC = () => {
       <div className="bg-[#0a0a0f] border border-white/10 rounded-3xl p-6 space-y-6">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
-            <Clock size={18} className="text-[#00E5FF]" />
+            <Clock size={18} className="text-[#ecb613]" />
             <h3 className="text-base font-bold font-syne text-white uppercase">
               Simulador de Despacho & Buffer de Tránsito Uber (Caso Mariachi Real)
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-[#00E5FF] bg-[#00E5FF]/10 px-2 py-0.5 rounded-full border border-[#00E5FF]/20">
+          <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded-full border border-[#ecb613]/20">
             BUFFER MÍNIMO: 60 MINUTOS
           </span>
         </div>

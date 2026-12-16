@@ -92,7 +92,7 @@ export default async function FunnelTelemetryPage(): Promise<ReactElement> {
   return (
     <div className="min-h-screen bg-[#030305] text-white p-6 md:p-10 overflow-x-hidden">
       <header className="max-w-5xl mx-auto mb-8">
-        <span className="inline-block px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF] text-[10px] font-black uppercase tracking-widest font-mono">
+        <span className="inline-block px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-black uppercase tracking-widest font-mono">
           Telemetría · Embudo
         </span>
         <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight mt-3 font-syne">
@@ -107,7 +107,7 @@ export default async function FunnelTelemetryPage(): Promise<ReactElement> {
       {data === null ? (
         <div className="max-w-5xl mx-auto rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-8">
           <p className="text-white/60 font-mono text-sm leading-relaxed">
-            Sin datos todavía. La tabla <code className="text-[#00E5FF]">FunnelEvent</code> se
+            Sin datos todavía. La tabla <code className="text-[#ecb613]">FunnelEvent</code> se
             materializa tras la primera interacción del funnel. Si el modelo aún no está migrado,
             ejecuta <code className="text-[#ecb613]">npx prisma db push</code> en el servidor.
           </p>
@@ -115,13 +115,13 @@ export default async function FunnelTelemetryPage(): Promise<ReactElement> {
       ) : (
         <main className="max-w-5xl mx-auto space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Kpi label="Eventos totales" value={fmt(data.total)} accent="text-[#00E5FF]" />
+            <Kpi label="Eventos totales" value={fmt(data.total)} accent="text-[#ecb613]" />
             <Kpi label="Leads captados" value={fmt(data.leads)} accent="text-[#ecb613]" />
             <Kpi label="Depósitos" value={fmt(data.deposits)} accent="text-emerald-400" />
             <Kpi
               label="Conversión"
               value={data.conversionRate === null ? '—' : `${data.conversionRate}%`}
-              accent="text-[#FF2B44]"
+              accent="text-[#D94F4F]"
             />
           </div>
 
@@ -139,7 +139,7 @@ export default async function FunnelTelemetryPage(): Promise<ReactElement> {
                     </span>
                     <div className="flex-1 h-2 rounded-full bg-white/5 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#00E5FF]/70 transition-all duration-300"
+                        className="h-full rounded-full bg-[#ecb613]/70 transition-all duration-300"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -183,7 +183,7 @@ export default async function FunnelTelemetryPage(): Promise<ReactElement> {
                     className="flex items-center justify-between text-[11px] font-mono"
                   >
                     <span className="text-white/70">{row.archetype ?? 'Sin arquetipo'}</span>
-                    <span className="font-bold text-[#00E5FF]">{fmt(row.count)}</span>
+                    <span className="font-bold text-[#ecb613]">{fmt(row.count)}</span>
                   </div>
                 ))}
               </div>

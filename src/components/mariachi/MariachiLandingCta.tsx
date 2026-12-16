@@ -87,7 +87,7 @@ export default function MariachiLandingCta({ formatId, finalCta, isB2g = false }
                         href="https://wa.me/34693693048?text=Hola,%20solicito%20una%20memoria%20B2G%20desglosada%20para%20contrataci%C3%B3n%20por%20contrato%20menor%20(Art.%20118%20LCSP)%20y%20factura%20FACe"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#00E5FF] hover:bg-cyan-300 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all shadow-lg shadow-[#00E5FF]/20"
+                        className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#ecb613] hover:bg-cyan-300 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all shadow-lg shadow-[#ecb613]/20"
                     >
                         <MessageCircle size={15} />
                         Solicitar memoria B2G por WhatsApp
@@ -96,7 +96,7 @@ export default function MariachiLandingCta({ formatId, finalCta, isB2g = false }
                         href="tel:+34693693048"
                         className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs uppercase tracking-wider transition-all"
                     >
-                        <FileText size={15} className="text-[#00E5FF]" />
+                        <FileText size={15} className="text-[#ecb613]" />
                         Factura FACe · Centralita
                     </a>
                 </>

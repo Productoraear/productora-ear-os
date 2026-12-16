@@ -237,7 +237,7 @@ export default function EspacioEditorSClass() {
     if (unauthorized) {
         return (
             <div className="rounded-3xl bg-[#0a080b] border border-white/10 p-10 text-center space-y-5">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FF2B44]/10 border border-[#FF2B44]/30 grid place-items-center text-[#FF2B44]">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 grid place-items-center text-[#D94F4F]">
                     <AlertCircle size={26} />
                 </div>
                 <h3 className="font-syne font-black text-xl uppercase">Acceso requerido</h3>
@@ -257,7 +257,7 @@ export default function EspacioEditorSClass() {
             {/* ─── Formulario de edición ─── */}
             <div className="space-y-6">
                 {error && (
-                    <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#FF2B44]/10 border border-[#FF2B44]/30 text-[#ff8a99] text-xs">
+                    <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#ff8a99] text-xs">
                         <AlertCircle size={15} className="shrink-0" /> {error}
                     </div>
                 )}
@@ -414,7 +414,7 @@ export default function EspacioEditorSClass() {
                     <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full py-2.5 rounded-2xl bg-transparent border border-white/10 text-white/50 hover:text-[#FF2B44] hover:border-[#FF2B44]/40 text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-2 transition-all"
+                        className="w-full py-2.5 rounded-2xl bg-transparent border border-white/10 text-white/50 hover:text-[#D94F4F] hover:border-[#D94F4F]/40 text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-2 transition-all"
                     >
                         <LogOut size={14} /> Cerrar sesión
                     </button>

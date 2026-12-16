@@ -23,7 +23,7 @@ const EVENT_TYPES: EventType[] = [
     title: 'Bodas & Fincas de Lujo',
     tagline: 'Elegancia nupcial y momentos inolvidables',
     badge: 'Más Solicitado',
-    icon: <Heart className="text-[#FF2B44]" size={24} />,
+    icon: <Heart className="text-[#D94F4F]" size={24} />,
     description: 'Música en vivo para cóctel, ceremonia religiosa/civil o apertura de fiesta. Adaptamos la formación al límite de ruido de cada finca.',
     bulletPoints: [
       'Entrada sorpresa de los novios o cóctel de bienvenida',
@@ -68,7 +68,7 @@ const EVENT_TYPES: EventType[] = [
     title: 'Fiestas Patronales & Ayuntamientos',
     tagline: 'Del mariachi solo a la producción integral llave en mano',
     badge: 'Contrato menor · Art. 118 LCSP',
-    icon: <Landmark className="text-[#00E5FF]" size={24} />,
+    icon: <Landmark className="text-[#ecb613]" size={24} />,
     description: 'Ferias, plazas mayores, semanas culturales y verbenas. Contratamos el mariachi solo o el concierto completo con escenario, sonido, luces y técnicos, en una sola factura electrónica (FACe).',
     bulletPoints: [
       'Actuación de mariachi (solo artístico): presupuesto según formación',

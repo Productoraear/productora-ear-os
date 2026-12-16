@@ -73,7 +73,7 @@ export default function ArtistStudioPage() {
                   <span className="text-sm font-semibold text-white">{selectedArtist.role}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mic2 size={14} className="text-[#00E5FF]" />
+                  <Mic2 size={14} className="text-[#ecb613]" />
                   <span className="text-xs font-mono text-zinc-400">
                     {selectedArtist.voiceProfiles.length} timbres vocales
                   </span>

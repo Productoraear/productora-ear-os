@@ -77,8 +77,8 @@ const TIER_LABEL: Record<VendorTier, string> = {
 
 const TIER_ACCENT: Record<VendorTier, string> = {
   FREE: 'text-[#ecb613] border-[#ecb613]/30 bg-[#ecb613]/10',
-  PREMIUM: 'text-[#00E5FF] border-[#00E5FF]/30 bg-[#00E5FF]/10',
-  PRO: 'text-[#00E5FF] border-[#00E5FF]/30 bg-[#00E5FF]/10',
+  PREMIUM: 'text-[#ecb613] border-[#ecb613]/30 bg-[#ecb613]/10',
+  PRO: 'text-[#ecb613] border-[#ecb613]/30 bg-[#ecb613]/10',
   ELITE: 'text-white border-white/40 bg-white/10',
 };
 

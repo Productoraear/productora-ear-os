@@ -91,7 +91,7 @@ export const SOVEREIGN_MASTER_TAXONOMY_SUPREME: readonly SovereignMasterCategory
     id: 'tecnica-audiovisual',
     name: 'Sonido Profesional, Pantallas LED & Robótica DMX',
     icon: 'tv',
-    accent: '#00E5FF',
+    accent: '#ecb613',
     description: 'Equipos homologados bajo Ley 37/2003 (< 75 dB SPL, 12 W/pax).',
     subcategories: [
       { id: 'pa-bose-linearray', name: 'Sistemas Line Array Bose F1 / L-Acoustics', slug: 'pa-bose-linearray', description: 'Cobertura sonora balanceada para grandes aforos.', requiredAttributes: ['potenciaRmsWatts', 'homologacionDb', 'tecnicoSonidoPresencial'] },

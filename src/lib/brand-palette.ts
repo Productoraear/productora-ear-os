@@ -141,13 +141,13 @@ export const EAR_PALETTE: EarPalette = {
   // Fuente: Cuaderno Manuscrito de Marca & Logotipo Oficial EAR
   diamondRed: {
     primary: '#E11D48',
-    action: '#FF2B44',
+    action: '#D94F4F',
     highlight: '#FF6B7D',
     deep: '#9F1239',
     light: '#FEE2E2',
     glow: 'rgba(255, 43, 68, 0.35)',
     gradient:
-      'linear-gradient(135deg, #FF6B7D 0%, #FF2B44 50%, #E11D48 75%, #9F1239 100%)',
+      'linear-gradient(135deg, #FF6B7D 0%, #D94F4F 50%, #E11D48 75%, #9F1239 100%)',
     borderGlow: '0 0 25px rgba(255, 43, 68, 0.4)'
   },
 

@@ -140,7 +140,7 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
         </section>
 
         <section
-          className={`rounded-2xl border p-5 ${zonesAtRisk.length > 0 ? 'border-[#FF2B44]/40 bg-[#FF2B44]/5' : 'border-emerald-500/30 bg-emerald-950/20'}`}
+          className={`rounded-2xl border p-5 ${zonesAtRisk.length > 0 ? 'border-[#D94F4F]/40 bg-[#D94F4F]/5' : 'border-emerald-500/30 bg-emerald-950/20'}`}
           role="status"
           aria-live="polite"
           aria-label={riskSummaryAria}
@@ -149,7 +149,7 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
             {zonesAtRisk.length > 0 ? (
               <AlertTriangle
                 size={18}
-                className="text-[#FF2B44] shrink-0"
+                className="text-[#D94F4F] shrink-0"
                 aria-hidden="true"
                 focusable="false"
               />
@@ -217,13 +217,13 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
                 role="img"
                 aria-label={`${zone.label}: ${zone.splExposureDb} dB SPL${zone.isTooLoud ? ', requiere reubicación' : ', conforme'}${zone.isSeniorZone ? ', zona sénior' : ''}`}
                 className={`absolute w-14 h-14 rounded-lg border flex flex-col items-center justify-center transition-all ${zone.isTooLoud
-                    ? 'border-[#FF2B44]/60 bg-[#FF2B44]/15'
+                    ? 'border-[#D94F4F]/60 bg-[#D94F4F]/15'
                     : 'border-emerald-500/30 bg-emerald-950/20'
                   }`}
                 style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
               >
                 <span
-                  className={`font-mono text-[9px] font-bold ${zone.isTooLoud ? 'text-[#FF2B44]' : 'text-white/70'}`}
+                  className={`font-mono text-[9px] font-bold ${zone.isTooLoud ? 'text-[#D94F4F]' : 'text-white/70'}`}
                   aria-hidden="true"
                 >
                   {zone.splExposureDb} dB
@@ -249,7 +249,7 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
               <span className="w-3 h-3 rounded bg-emerald-500/30 border border-emerald-500/50" aria-hidden="true" /> Conforme
             </span>
             <span className="flex items-center gap-1.5" role="listitem">
-              <span className="w-3 h-3 rounded bg-[#FF2B44]/20 border border-[#FF2B44]/60" aria-hidden="true" /> Reubicar
+              <span className="w-3 h-3 rounded bg-[#D94F4F]/20 border border-[#D94F4F]/60" aria-hidden="true" /> Reubicar
             </span>
             <span className="flex items-center gap-1.5" role="listitem">
               <CheckCircle2 size={12} className="text-[#10B981]" aria-hidden="true" focusable="false" /> Split 80/10/10 liquidado

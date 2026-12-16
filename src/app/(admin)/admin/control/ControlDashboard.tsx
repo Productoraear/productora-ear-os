@@ -60,7 +60,7 @@ function SessionBanner() {
     return (
         <div
             role="alert"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#FF2B44] backdrop-blur-md"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F] backdrop-blur-md"
         >
             <p className="flex items-center gap-2 font-semibold">
                 <AlertTriangle className="h-4 w-4" />
@@ -68,7 +68,7 @@ function SessionBanner() {
             </p>
             <Link
                 href={LOGIN_HREF}
-                className="rounded-full border border-[#FF2B44]/40 bg-[#FF2B44]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#FF2B44]/25"
+                className="rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25"
             >
                 Volver a iniciar sesión
             </Link>
@@ -94,7 +94,7 @@ function KpiCard({
             <p className="text-xs uppercase tracking-wide text-white/40">{label}</p>
             <p
                 className={`mt-2 text-2xl font-semibold tabular-nums ${
-                    failed ? 'text-[#FF2B44]' : 'text-white'
+                    failed ? 'text-[#D94F4F]' : 'text-white'
                 }`}
             >
                 {value}

@@ -120,10 +120,10 @@ export default function AlianzasPage() {
       />
 
       <div className="mb-8">
-        <span className="inline-block text-xs uppercase font-mono tracking-widest text-[#00E5FF] px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/20 transition-all duration-500 ease-out hover:bg-[#00E5FF]/20 hover:border-[#00E5FF]/50 hover:shadow-[0_0_24px_-6px_rgba(0,229,255,0.6)] hover:scale-[1.03] cursor-default">
+        <span className="inline-block text-xs uppercase font-mono tracking-widest text-[#ecb613] px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 transition-all duration-500 ease-out hover:bg-[#ecb613]/20 hover:border-[#ecb613]/50 hover:shadow-[0_0_24px_-6px_rgba(0,229,255,0.6)] hover:scale-[1.03] cursor-default">
           ECOSISTEMA S-CLASS
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black font-syne uppercase tracking-tight text-white mt-3 transition-colors duration-500 ease-out hover:text-[#00E5FF]/95">
+        <h1 className="text-3xl sm:text-4xl font-black font-syne uppercase tracking-tight text-white mt-3 transition-colors duration-500 ease-out hover:text-[#ecb613]/95">
           Red Soberana de Alianzas &amp; Fincas Homologadas
         </h1>
         <p className="text-sm text-zinc-400 font-mono mt-1 transition-colors duration-500 ease-out hover:text-zinc-300">
@@ -134,17 +134,17 @@ export default function AlianzasPage() {
       <AllianceNetwork />
 
       {/* 🛡️ Alianzas / Prescriptores — Conversión & Presupuesto SSOT S-Class */}
-      <section className="mt-14 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 transition-all duration-500 ease-out hover:border-[#00E5FF]/40 hover:shadow-[0_0_60px_-15px_rgba(0,229,255,0.35)] shadow-2xl group/section">
+      <section className="mt-14 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 transition-all duration-500 ease-out hover:border-[#ecb613]/40 hover:shadow-[0_0_60px_-15px_rgba(0,229,255,0.35)] shadow-2xl group/section">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/20 transition-all duration-300 ease-out group-hover/section:bg-[#00E5FF]/15 group-hover/section:border-[#00E5FF]/40 group-hover/section:shadow-[0_0_20px_-6px_rgba(0,229,255,0.5)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20 transition-all duration-300 ease-out group-hover/section:bg-[#ecb613]/15 group-hover/section:border-[#ecb613]/40 group-hover/section:shadow-[0_0_20px_-6px_rgba(0,229,255,0.5)]">
               <Handshake
                 size={14}
                 className="transition-transform duration-300 ease-out group-hover/section:rotate-12 group-hover/section:scale-110"
               />{' '}
               pago directo transparente &bull; Sin Intermediarios
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase tracking-tight text-white transition-colors duration-500 ease-out group-hover/section:text-[#00E5FF]/95">
+            <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase tracking-tight text-white transition-colors duration-500 ease-out group-hover/section:text-[#ecb613]/95">
               Prescribe con Garantía Técnica &amp; Comisión Inmutable
             </h2>
             <p className="text-sm text-zinc-400 leading-relaxed font-sans transition-colors duration-500 ease-out group-hover/section:text-zinc-300">

@@ -88,7 +88,7 @@ const ROLES: readonly RoleSpec[] = Object.freeze([
     shortLabel: 'Ayuntamientos',
     subtitle: 'Soberanía cultural de tu municipio',
     badge: 'TOWNHALL_B2G',
-    accentHex: '#00E5FF',
+    accentHex: '#ecb613',
     bgGlow: 'rgba(0,229,255,0.16)',
     freqHz: 528,
     metrics: [
@@ -107,7 +107,7 @@ const ROLES: readonly RoleSpec[] = Object.freeze([
     shortLabel: 'Artistas',
     subtitle: 'De emergente a Océano Azul',
     badge: 'SOVEREIGN_ARTIST',
-    accentHex: '#FF2B44',
+    accentHex: '#D94F4F',
     bgGlow: 'rgba(255,43,68,0.16)',
     freqHz: 639,
     metrics: [

@@ -68,7 +68,7 @@ export default function SimulacionMariachisPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
             <div className="bg-[#030305]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
               <span className="text-[10px] text-zinc-400 uppercase tracking-widest block">Base Oficial Salida</span>
-              <strong className="text-sm text-[#00E5FF] font-bold block truncate">Plaza Elíptica (Madrid)</strong>
+              <strong className="text-sm text-[#ecb613] font-bold block truncate">Plaza Elíptica (Madrid)</strong>
               <span className="text-[9px] text-zinc-400 block pt-1">40.3847, -3.7183</span>
             </div>
 
@@ -179,7 +179,7 @@ export default function SimulacionMariachisPage() {
 
                   {/* Señas de acceso */}
                   <div className="p-2.5 rounded-xl bg-black/60 border border-white/5 space-y-1 text-[10px] text-zinc-400">
-                    <span className="text-[#00E5FF] font-bold text-[9px] flex items-center gap-1">
+                    <span className="text-[#ecb613] font-bold text-[9px] flex items-center gap-1">
                       <Key size={11} /> Señas de Acceso del Cliente:
                     </span>
                     <p className="text-zinc-300 italic text-[9.5px] leading-snug">

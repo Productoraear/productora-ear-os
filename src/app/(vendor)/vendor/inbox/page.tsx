@@ -46,7 +46,7 @@ const FILTERS: { key: StatusFilter; label: string }[] = [
 ];
 
 const STATUS_BADGE: Record<VendorBookingStatus, { label: string; cls: string }> = {
-  PENDING: { label: 'Pendiente', cls: 'bg-[#00E5FF]/10 border-[#00E5FF]/30 text-[#00E5FF]' },
+  PENDING: { label: 'Pendiente', cls: 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613]' },
   ACCEPTED: { label: 'Aceptada', cls: 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613]' },
   DECLINED: { label: 'Declinada', cls: 'bg-zinc-800 border-white/10 text-zinc-400' },
   INSTA_BOOKED: { label: 'Reservada 100€', cls: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' },
@@ -153,7 +153,7 @@ export default function VendorInboxPage() {
   return (
     <div className="space-y-6">
       <header className="border-b border-white/10 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#00E5FF]/10 border border-[#00E5FF]/30 rounded-full text-[10px] font-mono text-[#00E5FF] font-bold uppercase mb-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[10px] font-mono text-[#ecb613] font-bold uppercase mb-2">
           <Inbox size={12} />
           <span>CRM · Chat en vivo</span>
         </div>

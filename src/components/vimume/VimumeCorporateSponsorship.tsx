@@ -173,7 +173,7 @@ export default function VimumeCorporateSponsorship({
       <Suspense fallback={<SponsorshipFallback />}>
         <section className="relative w-full overflow-x-hidden bg-[#030305] text-white">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ecb613]/40 to-transparent" />
-      <div className="absolute top-0 right-0 h-[520px] w-[520px] translate-x-1/3 -translate-y-1/3 rounded-full bg-[#00E5FF]/10 blur-[180px] pointer-events-none" />
+      <div className="absolute top-0 right-0 h-[520px] w-[520px] translate-x-1/3 -translate-y-1/3 rounded-full bg-[#ecb613]/10 blur-[180px] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-24">
         {/* Encabezado */}
@@ -189,7 +189,7 @@ export default function VimumeCorporateSponsorship({
           <p className="text-lg md:text-xl text-white/50 leading-relaxed">
             Bajo la Ley 49/2002 (Art. 20) y el RD-ley 6/2023, tu aportación al programa
             sociosanitario VIMUME es deducible en la cuota del Impuesto sobre Sociedades.
-            Cada euro moviliza <strong className="text-[#00E5FF]">{SROI}x</strong> en valor
+            Cada euro moviliza <strong className="text-[#ecb613]">{SROI}x</strong> en valor
             social medido.
           </p>
 
@@ -219,7 +219,7 @@ export default function VimumeCorporateSponsorship({
                 <span className="text-[10px] font-black uppercase tracking-[0.35em] text-[#ecb613]">
                   {tier.name}
                 </span>
-                <BadgeCheck className="h-5 w-5 text-[#00E5FF]" />
+                <BadgeCheck className="h-5 w-5 text-[#ecb613]" />
               </div>
 
               <div className="mt-6 font-mono text-4xl font-bold tracking-tight">
@@ -244,10 +244,10 @@ export default function VimumeCorporateSponsorship({
                   <span className="text-right font-bold text-white">
                     {eur(breakdown.costeRealNeto)}
                   </span>
-                  <span className="flex items-center gap-1 text-[#00E5FF]">
+                  <span className="flex items-center gap-1 text-[#ecb613]">
                     <Leaf size={12} /> SROI generado
                   </span>
-                  <span className="text-right font-bold text-[#00E5FF]">
+                  <span className="text-right font-bold text-[#ecb613]">
                     {eur(breakdown.sroiGenerado)}
                   </span>
                 </div>
@@ -269,7 +269,7 @@ export default function VimumeCorporateSponsorship({
                 <ul className="mt-3 space-y-2 text-xs text-white/50">
                   {tier.deliverables.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <Sparkles size={12} className="mt-0.5 shrink-0 text-[#00E5FF]" />
+                      <Sparkles size={12} className="mt-0.5 shrink-0 text-[#ecb613]" />
                       {item}
                     </li>
                   ))}
@@ -359,7 +359,7 @@ function Metric({
     tone === 'emerald'
       ? 'text-emerald-400'
       : tone === 'cyan'
-        ? 'text-[#00E5FF]'
+        ? 'text-[#ecb613]'
         : 'text-white';
   return (
     <div className="rounded-2xl border border-white/10 bg-black/40 p-5">

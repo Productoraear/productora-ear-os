@@ -218,11 +218,11 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
               {current.members} {current.members === 1 ? "músico" : "músicos"}
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-300">
-              <Music2 size={12} className="text-[#00E5FF]" />
+              <Music2 size={12} className="text-[#ecb613]" />
               {current.repertoireCount} temas en repertorio
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-300">
-              <Lock size={12} className="text-[#FF2B44]" />
+              <Lock size={12} className="text-[#D94F4F]" />
               Depósito {EURO.format(current.depositAmount)} deducible
             </span>
           </div>
@@ -279,7 +279,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
         </div>
 
         {errorMsg ? (
-          <p role="alert" className="mt-4 text-xs font-mono text-[#FF2B44]">
+          <p role="alert" className="mt-4 text-xs font-mono text-[#D94F4F]">
             {errorMsg}
           </p>
         ) : null}

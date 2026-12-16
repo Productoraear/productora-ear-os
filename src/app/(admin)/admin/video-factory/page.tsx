@@ -44,8 +44,8 @@ const RemotionPlayer = dynamic(
 // Presets de Color DaVinci
 const COLOR_PRESETS = [
   { id: "gold", name: "Gala Gold VIP", accent: "#ecb613", b: 1, c: 1.1, s: 1.15, temp: 20 },
-  { id: "cyber", name: "Cyberpunk 2077", accent: "#00E5FF", b: 1.05, c: 1.25, s: 1.35, temp: -25 },
-  { id: "ruby", name: "Ruby Luxury", accent: "#FF2B44", b: 0.95, c: 1.2, s: 1.2, temp: 15 },
+  { id: "cyber", name: "Cyberpunk 2077", accent: "#ecb613", b: 1.05, c: 1.25, s: 1.35, temp: -25 },
+  { id: "ruby", name: "Ruby Luxury", accent: "#D94F4F", b: 0.95, c: 1.2, s: 1.2, temp: 15 },
   { id: "vimume", name: "VIMUME 40Hz", accent: "#10b981", b: 1, c: 1, s: 0.95, temp: -15 },
   { id: "noir", name: "Titanium Noir", accent: "#ffffff", b: 1, c: 1.3, s: 0.1, temp: 0 },
 ];

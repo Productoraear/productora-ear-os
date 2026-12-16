@@ -56,7 +56,7 @@ export default function ExpedientePage(): React.JSX.Element {
                   key={entry.code}
                   className="rounded-2xl border border-white/10 bg-black/40 p-3.5 text-xs space-y-1"
                 >
-                  <div className="font-mono font-bold text-[#00E5FF]">{entry.code}</div>
+                  <div className="font-mono font-bold text-[#ecb613]">{entry.code}</div>
                   <div className="font-semibold text-white">{entry.title}</div>
                   <p className="text-zinc-400">{entry.scope}</p>
                 </div>
@@ -66,7 +66,7 @@ export default function ExpedientePage(): React.JSX.Element {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-white/10">
             <div className="rounded-2xl border border-white/10 bg-black/30 p-4 space-y-1.5">
-              <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#00E5FF]">
+              <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613]">
                 <Volume2 size={15} aria-hidden="true" />
                 Memoria Técnica Acústica (Ley 37/2003)
               </h3>

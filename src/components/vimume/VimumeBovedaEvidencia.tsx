@@ -145,7 +145,7 @@ export function VimumeBovedaEvidencia() {
             <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/20 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
               <Ear size={24} />
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#FF2B44]/10 border border-[#FF2B44]/30 text-[10px] font-mono text-[#FF2B44] uppercase font-bold">
+            <span className="px-3 py-1 rounded-full bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[10px] font-mono text-[#D94F4F] uppercase font-bold">
               Barrera Anti-Reclutamiento Coclear
             </span>
           </div>

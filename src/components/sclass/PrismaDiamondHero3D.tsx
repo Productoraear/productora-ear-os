@@ -11,10 +11,10 @@ interface PrismaDiamondHero3DProps {
 }
 
 const AXIS_NODES = [
-  { id: 'artistas', label: 'Artistas', color: '#FF2B44', angle: 0, tag: 'Split 80%', href: '/artistas' },
+  { id: 'artistas', label: 'Artistas', color: '#D94F4F', angle: 0, tag: 'Split 80%', href: '/artistas' },
   { id: 'eventos', label: 'Eventos', color: '#F59E0B', angle: (2 * Math.PI) / 5, tag: 'sonido profesional calibrado', href: '/eventos' },
   { id: 'empresas', label: 'Empresas', color: '#10B981', angle: (4 * Math.PI) / 5, tag: 'B2B 2FA', href: '/proveedores' },
-  { id: 'instituciones', label: 'Instituciones', color: '#00E5FF', angle: (6 * Math.PI) / 5, tag: 'Art. 118 LCSP', href: '/ayuntamientos' },
+  { id: 'instituciones', label: 'Instituciones', color: '#ecb613', angle: (6 * Math.PI) / 5, tag: 'Art. 118 LCSP', href: '/ayuntamientos' },
   { id: 'vimume', label: 'VIMUME', color: '#8B5CF6', angle: (8 * Math.PI) / 5, tag: '40 Hz Gamma', href: '/vimume' },
 ];
 
@@ -210,8 +210,8 @@ export default React.memo(function PrismaDiamondHero3D({ onSelectRole }: PrismaD
           <div className="relative w-[min(74vw,420px)] aspect-square">
             <div className="absolute inset-0 rounded-full border border-white/10" />
             <div className="absolute inset-[18%] rounded-full border border-white/10" />
-            <div className="absolute inset-[36%] rotate-45 border border-[#FF2B44]/40" />
-            <div className="absolute inset-[36%] border border-[#00E5FF]/30" />
+            <div className="absolute inset-[36%] rotate-45 border border-[#D94F4F]/40" />
+            <div className="absolute inset-[36%] border border-[#ecb613]/30" />
             <div className="absolute -inset-[2%] rounded-full opacity-60 bg-[radial-gradient(circle_at_50%_35%,rgba(255,43,68,0.14)_0%,rgba(0,229,255,0.08)_45%,transparent_70%)]" />
             {AXIS_NODES.map((node) => {
               const x = 50 + Math.cos(node.angle) * 46;
@@ -240,18 +240,18 @@ export default React.memo(function PrismaDiamondHero3D({ onSelectRole }: PrismaD
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,43,68,0.06)_0%,rgba(0,229,255,0.04)_40%,transparent_75%)] pointer-events-none z-10" />
 
       <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col items-center justify-between min-h-full pointer-events-none text-center">
-        <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 border border-[#FF2B44]/40 backdrop-blur-xl shadow-[0_0_25px_rgba(255,43,68,0.3)] animate-in fade-in slide-in-from-top-4 duration-700">
-          <div className="w-2 h-2 rounded-full bg-[#FF2B44] animate-ping" />
+        <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 border border-[#D94F4F]/40 backdrop-blur-xl shadow-[0_0_25px_rgba(255,43,68,0.3)] animate-in fade-in slide-in-from-top-4 duration-700">
+          <div className="w-2 h-2 rounded-full bg-[#D94F4F] animate-ping" />
           <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase text-white">
             PRODUCTORA EAR // CENTRO GRAVITACIONAL 3D
           </span>
-          <span className="text-[9px] font-mono text-[#00E5FF] hidden sm:inline">PRISMA x NEXO</span>
+          <span className="text-[9px] font-mono text-[#ecb613] hidden sm:inline">PRISMA x NEXO</span>
         </div>
 
         <div className="mt-8 sm:mt-12 space-y-3 max-w-3xl">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-syne uppercase tracking-tight text-white leading-tight">
             INFRAESTRUCTURA <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2B44] via-[#00E5FF] to-white italic">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D94F4F] via-[#ecb613] to-white italic">
               5 EJES SOBERANOS
             </span>
           </h1>
@@ -305,7 +305,7 @@ export default React.memo(function PrismaDiamondHero3D({ onSelectRole }: PrismaD
           </span>
           <span>•</span>
           <span className="flex items-center gap-1.5">
-            <Activity size={12} className="text-[#00E5FF]" />
+            <Activity size={12} className="text-[#ecb613]" />
             Rider sonido profesional calibrado Bose
           </span>
           <span>•</span>

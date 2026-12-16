@@ -63,10 +63,10 @@ export function LumenWebGPUShaderCanvas() {
         float mouseDist = length(p - vec2(mouseNorm.x, -mouseNorm.y));
         float mouseGlow = smoothstep(0.8, 0.0, mouseDist) * 0.15;
 
-        // OLED deep palette (#030305 base, subtle gold #ecb613 & cyan #00e5ff highlights)
+        // OLED deep palette (#030305 base, subtle gold #ecb613 & cyan #ecb613 highlights)
         vec3 colBase = vec3(0.012, 0.012, 0.02); // #030305
         vec3 colGold = vec3(0.925, 0.714, 0.075); // #ecb613
-        vec3 colCyan = vec3(0.0, 0.898, 1.0);    // #00e5ff
+        vec3 colCyan = vec3(0.0, 0.898, 1.0);    // #ecb613
 
         float vignette = 1.0 - smoothstep(0.3, 1.4, length(p));
         float goldMask = smoothstep(0.2, 0.7, n) * 0.08;

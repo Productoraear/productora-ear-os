@@ -48,7 +48,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
     <div
       className={`bg-[#09090d] rounded-2xl border transition-all duration-300 overflow-hidden group shadow-lg ${
         isOverBudget
-          ? 'border-[#FF2B44]/40 bg-[#FF2B44]/10'
+          ? 'border-[#D94F4F]/40 bg-[#D94F4F]/10'
           : isNearBudget
             ? 'border-yellow-500/30'
             : 'border-white/10 hover:border-[#ecb613]/40'
@@ -138,7 +138,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
             <span className="text-white/40">
               {category.estimatedCost > 0 ? `${percentage.toFixed(0)}% utilizado` : 'Presupuesto dinámico'}
             </span>
-            <span className={`font-bold font-jetbrains ${isOverBudget ? 'text-[#FF2B44]' : 'text-[#ecb613]'}`}>
+            <span className={`font-bold font-jetbrains ${isOverBudget ? 'text-[#D94F4F]' : 'text-[#ecb613]'}`}>
               {category.estimatedCost > 0 ? `${remainingFormatted} disp.` : `${expensesCount} gastos`}
             </span>
           </div>
@@ -158,7 +158,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 isOverBudget
-                  ? 'bg-[#FF2B44] shadow-[0_0_8px_rgba(255,43,68,0.5)]'
+                  ? 'bg-[#D94F4F] shadow-[0_0_8px_rgba(255,43,68,0.5)]'
                   : isNearBudget
                     ? 'bg-[#ecb613]'
                     : 'bg-gradient-to-r from-[#ecb613] to-amber-500 shadow-[0_0_8px_rgba(236,182,19,0.3)]'

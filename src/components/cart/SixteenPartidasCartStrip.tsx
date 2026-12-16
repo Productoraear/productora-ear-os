@@ -126,7 +126,7 @@ export function SixteenPartidasCartStrip({ measuredWidthPx = 375 }: SixteenParti
         <span
           data-testid="cart-stack-invariant"
           className={`ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider ${
-            stackOk ? 'text-[#57d99a]' : 'text-[#FF2B44]'
+            stackOk ? 'text-[#57d99a]' : 'text-[#D94F4F]'
           }`}
         >
           {stackOk ? <Check size={12} aria-hidden="true" /> : <AlertTriangle size={12} aria-hidden="true" />}

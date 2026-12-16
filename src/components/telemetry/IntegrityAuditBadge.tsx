@@ -61,7 +61,7 @@ export default function IntegrityAuditBadge() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
               <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                 <div className="flex items-center gap-2 text-white font-semibold">
-                  <Cpu size={14} className="text-[#00E5FF]" />
+                  <Cpu size={14} className="text-[#ecb613]" />
                   <span>Motor Bare-Metal</span>
                 </div>
                 <p className="text-[11px] text-white/50 leading-relaxed">
@@ -105,7 +105,7 @@ export default function IntegrityAuditBadge() {
                 <CheckCircle2 size={13} className="text-emerald-400" />
                 <span>Auditoría de Transparencia aprobada bajo Doctrina Antigravity Omega</span>
               </div>
-              <span className="text-[#00E5FF]">Hostinger VPS Bare-Metal • Ubuntu 24.04 • Coolify</span>
+              <span className="text-[#ecb613]">Hostinger VPS Bare-Metal • Ubuntu 24.04 • Coolify</span>
             </div>
           </div>
         )}

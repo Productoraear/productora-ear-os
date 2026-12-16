@@ -72,7 +72,7 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
           </h2>
           <p className="max-w-3xl text-xs leading-relaxed text-zinc-400">
             Tu plano viaja con este presupuesto (referencia{' '}
-            <span className="font-mono text-[#00E5FF]">{planHash}</span>). El depósito de{' '}
+            <span className="font-mono text-[#ecb613]">{planHash}</span>). El depósito de{' '}
             <span className="font-mono text-white">{EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €</span> es
             100 % deducible del importe total del evento: no hay un segundo cobro por el plano.
           </p>
@@ -123,7 +123,7 @@ function SeatingValuationPanel({
           Coste del plano para {pax} comensales
         </h2>
         <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-          plano referenciado <span className="text-[#00E5FF]">{planHash}</span>
+          plano referenciado <span className="text-[#ecb613]">{planHash}</span>
         </span>
       </div>
       <p className="max-w-3xl text-xs leading-relaxed text-zinc-400">

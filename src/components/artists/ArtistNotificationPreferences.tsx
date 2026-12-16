@@ -241,7 +241,7 @@ export default function ArtistNotificationPreferences({
           </p>
         )}
         {status === "error" && (
-          <p className="text-xs font-mono text-[#FF2B44] flex items-center gap-2">
+          <p className="text-xs font-mono text-[#D94F4F] flex items-center gap-2">
             <ExclamationTriangleIcon className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             No se pudo guardar. Cambio revertido: vuelve a intentarlo.
           </p>

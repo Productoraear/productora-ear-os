@@ -209,7 +209,7 @@ export function ProviderPaymentRequestPanel({
       )}
 
       {error !== null && (
-        <p role="alert" className="text-xs text-[#FF2B44] font-mono leading-relaxed">
+        <p role="alert" className="text-xs text-[#D94F4F] font-mono leading-relaxed">
           {error}
         </p>
       )}

@@ -77,8 +77,8 @@ const waLink = (text: string) =>
 
 const SPOTLIGHT_STYLES: Record<SpotlightAccent, string> = {
   gold: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
-  ruby: 'border-[#FF2B44]/30 bg-[#FF2B44]/10 text-[#FF2B44]',
-  cyan: 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]',
+  ruby: 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]',
+  cyan: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
 };
 
 /** Título de menú sin el paréntesis de métricas (el dato va en el badge). */
@@ -197,8 +197,8 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
 
   // Un solo acento por vista (Taste Engine): oro · rubí · cyan
   const accentColor = useMemo(() => {
-    if (isArtistas) return '#FF2B44';
-    if (isProveedor || isB2G) return '#00E5FF';
+    if (isArtistas) return '#D94F4F';
+    if (isProveedor || isB2G) return '#ecb613';
     return '#ecb613';
   }, [isArtistas, isProveedor, isB2G]);
 
@@ -600,7 +600,7 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                         });
                         closeSheet();
                       }}
-                      className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-4 py-3 text-[#FF2B44] transition-all duration-300 ease-out hover:bg-[#FF2B44]/20 active:scale-[0.99]"
+                      className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-4 py-3 text-[#D94F4F] transition-all duration-300 ease-out hover:bg-[#D94F4F]/20 active:scale-[0.99]"
                     >
                       <Activity size={18} className="shrink-0" />
                       <span className="font-syne text-sm font-bold">Urgencia &lt; 7 días</span>

@@ -66,8 +66,8 @@ type TabId = "agregadora" | "radar";
 
 const PLATFORM_ACCENTS: Record<string, string> = {
   Spotify: "#10B981",
-  "YouTube Music": "#FF2B44",
-  TikTok: "#00E5FF",
+  "YouTube Music": "#D94F4F",
+  TikTok: "#ecb613",
   "Instagram Reels": "#ecb613",
 };
 
@@ -117,7 +117,7 @@ function DistributionRadarContent() {
       {/* Encabezado */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#00E5FF]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613]">
             <Globe2 size={12} />
             Distribución & Métricas
           </div>
@@ -241,7 +241,7 @@ function DistributionRadarContent() {
               <button
                 type="button"
                 onClick={copyManifest}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:border-[#00E5FF]/60 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:border-[#ecb613]/60 transition-colors"
               >
                 <Copy size={16} />
                 Copiar Manifiesto
@@ -263,13 +263,13 @@ function DistributionRadarContent() {
                     {item.valid ? (
                       <CheckCircle2 size={18} className="text-[#10B981]" />
                     ) : (
-                      <XCircle size={18} className="text-[#FF2B44]" />
+                      <XCircle size={18} className="text-[#D94F4F]" />
                     )}
                   </div>
                   {item.issues.length > 0 && (
                     <ul className="mt-2 space-y-1">
                       {item.issues.map((issue) => (
-                        <li key={issue} className="text-xs font-mono text-[#FF2B44]">
+                        <li key={issue} className="text-xs font-mono text-[#D94F4F]">
                           · {issue}
                         </li>
                       ))}
@@ -300,7 +300,7 @@ function DistributionRadarContent() {
                 radar.trend === "ascendente"
                   ? "text-[#10B981]"
                   : radar.trend === "descendente"
-                  ? "text-[#FF2B44]"
+                  ? "text-[#D94F4F]"
                   : "text-zinc-400"
               }`}
             >

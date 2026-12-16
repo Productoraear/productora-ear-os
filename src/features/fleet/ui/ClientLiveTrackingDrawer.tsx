@@ -119,7 +119,7 @@ export function ClientLiveTrackingDrawer({ data, onClose }: ClientLiveTrackingDr
         </div>
         <div>
           <span className="text-[9px] text-zinc-500 uppercase block">Velocidad Tránsito:</span>
-          <strong className="text-xl text-[#00E5FF] font-bold">
+          <strong className="text-xl text-[#ecb613] font-bold">
             {data.speedKmh} <span className="text-xs font-normal text-zinc-400">km/h</span>
           </strong>
         </div>
@@ -160,7 +160,7 @@ export function ClientLiveTrackingDrawer({ data, onClose }: ClientLiveTrackingDr
 
       {/* Señas de acceso confirmadas */}
       <div className="p-3 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1 text-[10px] text-zinc-400">
-        <div className="flex items-center gap-1 text-[#00E5FF] font-bold">
+        <div className="flex items-center gap-1 text-[#ecb613] font-bold">
           <Key size={12} />
           <span>Tus Señas de Acceso al Recinto:</span>
         </div>

@@ -223,7 +223,7 @@ export default function ArtistasCinematicPage(): React.JSX.Element {
         className="relative z-10 mx-auto w-full max-w-6xl px-4 py-12 sm:px-6"
       >
         <div className="mb-8 text-center">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF2B44]">
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D94F4F]">
             Océano Azul · Constelación Europeo
           </span>
           <h2 className="mt-2 font-syne text-3xl font-black uppercase text-white sm:text-4xl">

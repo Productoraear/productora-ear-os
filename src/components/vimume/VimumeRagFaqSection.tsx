@@ -45,7 +45,7 @@ const RagFaqFallback: React.FC = () => (
 
 const TAG_COLORS: Record<VimumeSovereignFAQ['authorityTag'], { bg: string; text: string; border: string }> = {
   NEUROCIENCIA: { bg: 'bg-[#8b5cf6]/10', text: 'text-[#8b5cf6]', border: 'border-[#8b5cf6]/30' },
-  AUDIOLOGIA: { bg: 'bg-[#FF2B44]/10', text: 'text-[#FF2B44]', border: 'border-[#FF2B44]/30' },
+  AUDIOLOGIA: { bg: 'bg-[#D94F4F]/10', text: 'text-[#D94F4F]', border: 'border-[#D94F4F]/30' },
   ESTADISTICA: { bg: 'bg-[#AAD6CD]/10', text: 'text-[#AAD6CD]', border: 'border-[#AAD6CD]/30' },
   FISCAL_LEGAL: { bg: 'bg-[#ecb613]/10', text: 'text-[#ecb613]', border: 'border-[#ecb613]/30' },
   CONCERTACION_B2G: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/30' },

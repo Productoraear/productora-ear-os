@@ -325,6 +325,24 @@ export function SovereignConciergeWidget({
     entityName: null,
     category: null,
   });
+  const [homeScrollPassed, setHomeScrollPassed] = useState<boolean>(pathname !== '/');
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      setHomeScrollPassed(true);
+      return;
+    }
+    const checkScroll = () => {
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      setHomeScrollPassed(window.scrollY / maxScroll >= 0.4);
+    };
+    checkScroll();
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    return () => window.removeEventListener('scroll', checkScroll);
+  }, [pathname]);
 
   // Captura dinámica de ASIN desde [data-ear-asin] / meta[name="ear:asin"] al navegar
   useEffect(() => {
@@ -805,8 +823,14 @@ export function SovereignConciergeWidget({
     }
   }, [notifyWebhook, pathname, isInsigniaSurface]);
 
-  // Exclude from admin and portal routes
-  if (!mounted || pathname.startsWith('/admin') || pathname.startsWith('/panel') || pathname.startsWith('/portal')) {
+  // Exclude from admin, portal routes, and initial Home viewport (<40% scroll)
+  if (
+    !mounted ||
+    !homeScrollPassed ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/panel') ||
+    pathname.startsWith('/portal')
+  ) {
     return null;
   }
 

@@ -500,7 +500,7 @@ export function ProfileInteractiveHelpModal({
 
                   <div className="p-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 space-y-1">
                     <div className="flex items-center gap-2 text-zinc-200 font-semibold">
-                      <Zap className="w-4 h-4 text-[#00E5FF]" />
+                      <Zap className="w-4 h-4 text-[#ecb613]" />
                       Acometida CETAC 32A / 16A
                     </div>
                     <p className="text-zinc-400 text-[11px] leading-relaxed">

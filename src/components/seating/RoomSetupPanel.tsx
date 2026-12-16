@@ -98,7 +98,7 @@ function MeterInput({
             onCommit(parsed);
           }
         }}
-        className="w-24 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1.5 font-mono text-[12px] tabular-nums text-white outline-none transition-colors focus:border-[#00E5FF]"
+        className="w-24 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1.5 font-mono text-[12px] tabular-nums text-white outline-none transition-colors focus:border-[#ecb613]"
       />
       <span className="font-mono text-[10px] text-[#8E8A80]">m</span>
     </label>
@@ -195,9 +195,9 @@ export default function RoomSetupPanel({
                 onClick={() => onRoundDiameter(diameterM)}
                 aria-pressed={Math.abs(currentDiameter - diameterM) < 0.01}
                 data-testid={`round-diameter-${diameterM}`}
-                className={`min-h-[40px] rounded-xl border px-3 font-mono text-[11px] tabular-nums transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
+                className={`min-h-[40px] rounded-xl border px-3 font-mono text-[11px] tabular-nums transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
                   Math.abs(currentDiameter - diameterM) < 0.01
-                    ? 'border-[#00E5FF] text-[#00E5FF]'
+                    ? 'border-[#ecb613] text-[#ecb613]'
                     : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
                 }`}
               >
@@ -273,7 +273,7 @@ export default function RoomSetupPanel({
         className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border p-3 text-xs ${
           aisles.ok
             ? 'border-[#57d99a]/30 bg-[#57d99a]/[0.05] text-[#57d99a]'
-            : 'border-[#FF2B44]/45 bg-[#FF2B44]/[0.06] text-[#FF2B44]'
+            : 'border-[#D94F4F]/45 bg-[#D94F4F]/[0.06] text-[#D94F4F]'
         }`}
       >
         {aisles.ok ? (
@@ -313,7 +313,7 @@ export default function RoomSetupPanel({
             data-testid="diet-filter-all"
             className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
               dietTag === 'all'
-                ? 'border-[#00E5FF] text-[#00E5FF]'
+                ? 'border-[#ecb613] text-[#ecb613]'
                 : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
             }`}
           >
@@ -328,7 +328,7 @@ export default function RoomSetupPanel({
               data-testid={`diet-filter-${tag}`}
               className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                 dietTag === tag
-                  ? 'border-[#00E5FF] text-[#00E5FF]'
+                  ? 'border-[#ecb613] text-[#ecb613]'
                   : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
               }`}
             >
@@ -342,7 +342,7 @@ export default function RoomSetupPanel({
               onChange={(event) => setOnlyConfirmed(event.target.checked)}
               data-testid="diet-only-confirmed"
               aria-label="Mostrar sólo asientos con RSVP confirmado"
-              className="h-3.5 w-3.5 accent-[#00E5FF]"
+              className="h-3.5 w-3.5 accent-[#ecb613]"
             />
             Sólo RSVP confirmado
           </label>

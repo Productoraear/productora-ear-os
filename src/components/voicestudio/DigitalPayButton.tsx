@@ -64,7 +64,7 @@ const TIERS: {
   price: string;
   badge: string;
   icon: React.ReactNode;
-  accent: "#ecb613" | "#00E5FF";
+  accent: "#ecb613" | "#ecb613";
   features: string[];
 }[] = [
   {
@@ -82,7 +82,7 @@ const TIERS: {
     price: "99 €",
     badge: "CANCIÓN + VIDEOCLIP IA",
     icon: <Film className="w-5 h-5" />,
-    accent: "#00E5FF",
+    accent: "#ecb613",
     features: ["Todo lo del plan Estándar", "Videoclip cinemático Higgsfield", "Entrega MP4 H.265 masterizada"],
   },
 ];
@@ -188,7 +188,7 @@ function DigitalPayButtonContent({ details, onCheckoutComplete }: DigitalPayButt
       </div>
 
       {error && (
-        <p className="mt-4 text-sm text-[#FF2B44] flex items-center gap-2">
+        <p className="mt-4 text-sm text-[#D94F4F] flex items-center gap-2">
           <ShieldCheck className="w-4 h-4" />
           {error}
         </p>

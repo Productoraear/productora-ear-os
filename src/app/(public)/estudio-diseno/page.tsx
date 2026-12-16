@@ -101,7 +101,7 @@ NUNCA (FILTRO ANTI-SLOP):
             href="/" 
             className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono transition-colors"
           >
-            <ArrowLeft size={13} className="text-[#FF2B44]" aria-hidden="true" />
+            <ArrowLeft size={13} className="text-[#D94F4F]" aria-hidden="true" />
             <span>VOLVER AL NÚCLEO</span>
           </Link>
           <div className="h-4 w-px bg-white/20 hidden sm:block" />
@@ -110,7 +110,7 @@ NUNCA (FILTRO ANTI-SLOP):
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
               ESTUDIO IMPECABLE
             </span>
-            <span className="text-[10px] font-mono text-[#00E5FF] px-1.5 py-0.5 rounded bg-[#00E5FF]/10 border border-[#00E5FF]/20">
+            <span className="text-[10px] font-mono text-[#ecb613] px-1.5 py-0.5 rounded bg-[#ecb613]/10 border border-[#ecb613]/20">
               QWEN & CLINE LOCAL
             </span>
           </div>
@@ -131,13 +131,13 @@ NUNCA (FILTRO ANTI-SLOP):
 
       {/* ── BANNER HERO DE IMPACTO ── */}
       <section className="relative pt-10 pb-8 px-4 sm:px-8 max-w-7xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FF2B44]/10 border border-[#FF2B44]/30 text-[#FF2B44] text-[11px] font-mono font-bold tracking-widest uppercase mb-4">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F] text-[11px] font-mono font-bold tracking-widest uppercase mb-4">
           <Zap size={13} />
           VOCABULARIO DE DISEÑO S-CLASS PARA AGENTES LOCALES
         </div>
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-syne uppercase tracking-tight text-white leading-tight max-w-4xl mx-auto">
           BIBLIOTECA DE ESTILOS & <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2B44] via-[#00E5FF] to-[#ecb613] italic">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D94F4F] via-[#ecb613] to-[#ecb613] italic">
             AUDITORÍA ANTI-SLOP
           </span>
         </h1>
@@ -178,7 +178,7 @@ NUNCA (FILTRO ANTI-SLOP):
             onClick={() => setActiveTab('prompt-builder')}
             className={`flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-mono font-bold transition-all ${
               activeTab === 'prompt-builder'
-                ? 'bg-[#00E5FF] text-black shadow-[0_0_20px_rgba(0,229,255,0.4)] scale-[1.02]'
+                ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(0,229,255,0.4)] scale-[1.02]'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -211,7 +211,7 @@ NUNCA (FILTRO ANTI-SLOP):
             <div className="p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-white/5 via-white/[0.02] to-transparent border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <h3 className="text-sm sm:text-base font-bold font-syne uppercase text-white flex items-center gap-2">
-                  <Eye size={16} className="text-[#00E5FF]" />
+                  <Eye size={16} className="text-[#ecb613]" />
                   REGLA DE ORO: &ldquo;NUNCA EN UNA TOMA. PROYECTA EN GRANDE.&rdquo;
                 </h3>
                 <p className="text-xs font-mono text-zinc-400 mt-1">
@@ -429,7 +429,7 @@ NUNCA (FILTRO ANTI-SLOP):
                   type="button"
                   onClick={() => setSlopSimulated(true)}
                   className={`text-xs font-mono px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
-                    slopSimulated ? 'bg-[#FF2B44] text-white font-bold' : 'text-zinc-400 hover:text-white'
+                    slopSimulated ? 'bg-[#D94F4F] text-white font-bold' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   AI SLOP CLICHÉ
@@ -451,7 +451,7 @@ NUNCA (FILTRO ANTI-SLOP):
                 <div className="text-[10px] font-mono px-2.5 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 mb-4"
                   style={{
                     backgroundColor: slopSimulated ? 'rgba(255,255,255,0.2)' : 'rgba(255,43,68,0.15)',
-                    color: slopSimulated ? '#fff' : '#FF2B44',
+                    color: slopSimulated ? '#fff' : '#D94F4F',
                     border: slopSimulated ? '1px solid rgba(255,255,255,0.3)' : '1px solid rgba(255,43,68,0.3)'
                   }}
                 >
@@ -491,8 +491,8 @@ NUNCA (FILTRO ANTI-SLOP):
                 ) : (
                   /* VERSIÓN IMPECABLE S-CLASS (Alto contraste, tipografía Syne, datos exactos) */
                   <div className="space-y-4">
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-[#00E5FF]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse" />
+                    <div className="flex items-center gap-2 text-[10px] font-mono text-[#ecb613]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] animate-pulse" />
                       <span>RIDER sonido profesional calibrado BOSE · PROTOCOLO ACTIVO</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase text-white tracking-tight leading-tight">
@@ -541,7 +541,7 @@ NUNCA (FILTRO ANTI-SLOP):
                       >
                         <div className="flex items-center gap-2.5">
                           {slopSimulated ? (
-                            <AlertTriangle size={14} className="text-[#FF2B44] shrink-0" />
+                            <AlertTriangle size={14} className="text-[#D94F4F] shrink-0" />
                           ) : (
                             <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
                           )}
@@ -585,7 +585,7 @@ NUNCA (FILTRO ANTI-SLOP):
           <div className="space-y-8 animate-in fade-in duration-300">
             <div className="p-6 rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl [contain:layout_paint_style]">
               <h3 className="text-lg font-black font-syne uppercase text-white flex items-center gap-2">
-                <Terminal size={20} className="text-[#00E5FF]" />
+                <Terminal size={20} className="text-[#ecb613]" />
                 GENERADOR DEL PROMPT DE 4 PARTES PARA AGENTES LOCALES
               </h3>
               <p className="text-xs font-mono text-zinc-400 mt-1">
@@ -600,14 +600,14 @@ NUNCA (FILTRO ANTI-SLOP):
                 {/* 1. Estética */}
                 <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2">
                   <label className="text-xs font-mono font-bold text-white flex items-center gap-2 uppercase">
-                    <span className="w-5 h-5 rounded-full bg-[#FF2B44] text-white flex items-center justify-center text-[10px]">1</span>
+                    <span className="w-5 h-5 rounded-full bg-[#D94F4F] text-white flex items-center justify-center text-[10px]">1</span>
                     ESTÉTICA (FAMILIA DE DISEÑO)
                   </label>
                   <input
                     type="text"
                     value={builderEstetica}
                     onChange={(e) => setBuilderEstetica(e.target.value)}
-                    className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#00E5FF]"
+                    className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
                   />
                   <span className="text-[10px] font-mono text-zinc-500">
                     Ej: Cinematic Monocromo, Impresión Técnica, Dark Brutalist...
@@ -617,14 +617,14 @@ NUNCA (FILTRO ANTI-SLOP):
                 {/* 2. Referencia */}
                 <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2">
                   <label className="text-xs font-mono font-bold text-white flex items-center gap-2 uppercase">
-                    <span className="w-5 h-5 rounded-full bg-[#00E5FF] text-black flex items-center justify-center text-[10px]">2</span>
+                    <span className="w-5 h-5 rounded-full bg-[#ecb613] text-black flex items-center justify-center text-[10px]">2</span>
                     REFERENCIA (SENSACIÓN EXACTA)
                   </label>
                   <input
                     type="text"
                     value={builderReferencia}
                     onChange={(e) => setBuilderReferencia(e.target.value)}
-                    className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#00E5FF]"
+                    className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
                   />
                   <span className="text-[10px] font-mono text-zinc-500">
                     Iguala la sensación del mundo real, nunca copies literalmente.
@@ -641,7 +641,7 @@ NUNCA (FILTRO ANTI-SLOP):
                     type="text"
                     value={builderIntencion}
                     onChange={(e) => setBuilderIntencion(e.target.value)}
-                    className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#00E5FF]"
+                    className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
                   />
                   <span className="text-[10px] font-mono text-zinc-500">
                     ¿Quién es el usuario y qué acción concreta debe realizar?
@@ -666,12 +666,12 @@ NUNCA (FILTRO ANTI-SLOP):
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono text-[#FF2B44] uppercase block mb-1">NUNCA PERMITIR (FILTRO):</span>
+                    <span className="text-[10px] font-mono text-[#D94F4F] uppercase block mb-1">NUNCA PERMITIR (FILTRO):</span>
                     <input
                       type="text"
                       value={builderNunca}
                       onChange={(e) => setBuilderNunca(e.target.value)}
-                      className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#FF2B44]"
+                      className="w-full bg-[#050507] border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#D94F4F]"
                     />
                   </div>
                 </div>
@@ -683,7 +683,7 @@ NUNCA (FILTRO ANTI-SLOP):
                 <div>
                   <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
                     <div className="flex items-center gap-2">
-                      <Terminal size={14} className="text-[#00E5FF]" />
+                      <Terminal size={14} className="text-[#ecb613]" />
                       <span className="text-xs font-mono font-bold text-white uppercase">
                         PAYLOAD COMPILADO PARA CLINE / QWEN
                       </span>

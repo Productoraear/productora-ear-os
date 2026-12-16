@@ -34,19 +34,19 @@ const ACCENT_CLASSES: Readonly<Record<ClusterAccent, { chip: string; link: strin
         link: 'hover:border-[#ecb613]/60 hover:bg-[#ecb613]/[0.06]',
     },
     rubi: {
-        chip: 'data-[active=true]:bg-[#FF2B44] data-[active=true]:text-black data-[active=true]:border-[#FF2B44]',
-        link: 'hover:border-[#FF2B44]/60 hover:bg-[#FF2B44]/[0.06]',
+        chip: 'data-[active=true]:bg-[#D94F4F] data-[active=true]:text-black data-[active=true]:border-[#D94F4F]',
+        link: 'hover:border-[#D94F4F]/60 hover:bg-[#D94F4F]/[0.06]',
     },
     cyan: {
-        chip: 'data-[active=true]:bg-[#00E5FF] data-[active=true]:text-black data-[active=true]:border-[#00E5FF]',
-        link: 'hover:border-[#00E5FF]/60 hover:bg-[#00E5FF]/[0.06]',
+        chip: 'data-[active=true]:bg-[#ecb613] data-[active=true]:text-black data-[active=true]:border-[#ecb613]',
+        link: 'hover:border-[#ecb613]/60 hover:bg-[#ecb613]/[0.06]',
     },
 };
 
 const ACCENT_DOT: Readonly<Record<ClusterAccent, string>> = {
     oro: 'bg-[#ecb613]',
-    rubi: 'bg-[#FF2B44]',
-    cyan: 'bg-[#00E5FF]',
+    rubi: 'bg-[#D94F4F]',
+    cyan: 'bg-[#ecb613]',
 };
 
 /**

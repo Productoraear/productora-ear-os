@@ -101,8 +101,8 @@ const STEM_ICONS: Record<StemTrack["role"], LucideIcon> = {
 
 const STEM_COLORS: Record<StemTrack["role"], string> = {
   "Lead Vocal": "#ecb613",
-  Percusión: "#00E5FF",
-  Bajo: "#FF2B44",
+  Percusión: "#ecb613",
+  Bajo: "#D94F4F",
   Armonía: "#10B981",
 };
 
@@ -315,7 +315,7 @@ function DawWorkspaceContent() {
                     <button
                       type="button"
                       onClick={() => toggleMute(stem.id)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-colors ${stem.muted ? "bg-[#FF2B44] text-white" : "bg-white/5 text-zinc-400 hover:text-white"
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-colors ${stem.muted ? "bg-[#D94F4F] text-white" : "bg-white/5 text-zinc-400 hover:text-white"
                         }`}
                     >
                       Mute
@@ -350,7 +350,7 @@ function DawWorkspaceContent() {
       {/* Master y exportación */}
       <div className="mt-6 pt-6 border-t border-white/10 grid md:grid-cols-[1fr_auto] gap-6 items-end">
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#00E5FF]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613]">
             <Headphones size={12} />
             Master AES TD1004
           </div>
@@ -378,7 +378,7 @@ function DawWorkspaceContent() {
           <select
             value={masterFormat}
             onChange={(e) => setMasterFormat(e.target.value as SunoMasterFormat)}
-            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#00E5FF]/60"
+            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
           >
             <option value="WAV 24-bit" className="bg-[#0D0D15]">WAV 24-bit</option>
             <option value="FLAC 24-bit" className="bg-[#0D0D15]">FLAC 24-bit</option>
@@ -386,7 +386,7 @@ function DawWorkspaceContent() {
           <select
             value={sampleRate}
             onChange={(e) => setSampleRate(Number(e.target.value) as SunoSampleRate)}
-            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#00E5FF]/60"
+            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
           >
             <option value={44100} className="bg-[#0D0D15]">44.1 kHz</option>
             <option value={48000} className="bg-[#0D0D15]">48 kHz</option>

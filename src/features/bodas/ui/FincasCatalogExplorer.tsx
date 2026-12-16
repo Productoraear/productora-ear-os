@@ -169,7 +169,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                     <div className="space-y-3">
                         <div className="flex items-center justify-between">
                             <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                                <Compass size={13} className="text-[#00E5FF]" /> Distancia máx. a Méntrida
+                                <Compass size={13} className="text-[#ecb613]" /> Distancia máx. a Méntrida
                             </span>
                             <span className="text-xs font-black text-white font-syne">{maxKm} km</span>
                         </div>
@@ -180,7 +180,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                             step={5}
                             value={maxKm}
                             onChange={(e) => setMaxKm(Number(e.target.value))}
-                            className="w-full accent-[#00E5FF] cursor-pointer"
+                            className="w-full accent-[#ecb613] cursor-pointer"
                         />
                     </div>
 
@@ -408,7 +408,7 @@ function FincaCard({
                     </div>
                     <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
                         <span className="flex items-center gap-1.5 text-white/40 mb-1">
-                            <Gauge size={12} className="text-[#00E5FF]" /> Logística Hub
+                            <Gauge size={12} className="text-[#ecb613]" /> Logística Hub
                         </span>
                         <span className="text-white font-bold">
                             {finca.distanciaHubMentridaKm} km

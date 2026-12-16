@@ -129,7 +129,7 @@ export const defaultScenes: SceneItem[] = [
     badgeText: 'GARANTÍA DE PRECIO // SHA-256',
     captionText: 'RESERVA ATÓMICA DE FECHA SIN COMISIONES OCULTAS',
     transition: 'glitch',
-    accentColor: '#00E5FF',
+    accentColor: '#ecb613',
     mediaType: 'video',
     mediaOpacity: 0.55,
     kenBurns: true,

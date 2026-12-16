@@ -45,10 +45,10 @@ const Footer: React.FC = () => {
                <img 
                  src="/images/brand/ear_logo_official_diamond.png" 
                  alt="Productora EAR Logotipo Oficial Diamante" 
-                 className="w-12 h-12 rounded-2xl object-cover border border-[#FF2B44]/70 shadow-[0_0_20px_rgba(255,43,68,0.45)] bg-black"
+                 className="w-12 h-12 rounded-2xl object-cover border border-[#D94F4F]/70 shadow-[0_0_20px_rgba(255,43,68,0.45)] bg-black"
                />
                <h2 className="text-2xl lg:text-3xl font-black uppercase tracking-tight text-white font-syne">
-                 PRODUCTORA <span className="text-[#FF2B44]">EAR</span>
+                 PRODUCTORA <span className="text-[#D94F4F]">EAR</span>
                </h2>
             </div>
             <p className="text-white/40 font-body max-w-sm mb-10 leading-relaxed text-sm">

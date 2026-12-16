@@ -66,7 +66,7 @@ export default function CarreraPage(): React.ReactElement {
           className="px-6 py-3 rounded-lg bg-[#ecb613] text-black font-bold disabled:opacity-50">
           {busy ? 'Subiendo…' : 'Seleccionar archivos (≤100 MB)'}
         </button>
-        {err && <p className="text-[#FF2B44] text-sm">{err}</p>}
+        {err && <p className="text-[#D94F4F] text-sm">{err}</p>}
         <ul className="space-y-2">
           {items.map((i) => (
             <li key={i.id} className="rounded-lg border border-white/10 p-3 text-sm">

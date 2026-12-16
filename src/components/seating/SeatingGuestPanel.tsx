@@ -70,7 +70,7 @@ function TagDot({ tag }: { readonly tag: GuestTag }) {
 function TallyBar({ tally }: { readonly tally: SeatingGuestPanelProps['tally'] }) {
   const items = [
     { label: 'Asientos', value: tally.seated + tally.freeSeats, tone: 'text-white' },
-    { label: 'Sentados', value: tally.seated, tone: 'text-[#00E5FF]' },
+    { label: 'Sentados', value: tally.seated, tone: 'text-[#ecb613]' },
     { label: 'RSVP', value: tally.confirmed, tone: 'text-[#57d99a]' },
     { label: 'Libres', value: tally.freeSeats, tone: 'text-[#C9C4B8]' },
   ];
@@ -120,12 +120,12 @@ function QuickAddForm({
           placeholder="Nombre del invitado"
           maxLength={40}
           aria-label="Nombre del invitado"
-          className="min-w-0 flex-1 rounded-lg border border-white/[0.14] bg-black/60 px-2.5 py-1.5 text-xs text-white outline-none placeholder:text-[#6F6B62] focus:border-[#00E5FF]"
+          className="min-w-0 flex-1 rounded-lg border border-white/[0.14] bg-black/60 px-2.5 py-1.5 text-xs text-white outline-none placeholder:text-[#6F6B62] focus:border-[#ecb613]"
         />
         <button
           type="submit"
           aria-label="Añadir invitado a la lista"
-          className="rounded-lg bg-[#00E5FF] px-2.5 py-1.5 text-black transition-colors hover:bg-[#5cf0ff]"
+          className="rounded-lg bg-[#ecb613] px-2.5 py-1.5 text-black transition-colors hover:bg-[#5cf0ff]"
         >
           <Plus size={13} strokeWidth={2} />
         </button>
@@ -264,7 +264,7 @@ function GuestRow({
             type="button"
             onClick={() => onUnseat(guest.id)}
             aria-label={`Liberar el asiento de ${guest.name} en ${seatedTable.label}`}
-            className="inline-flex items-center gap-1 rounded border border-[#00E5FF]/40 px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#00E5FF] transition-colors hover:border-[#00E5FF]"
+            className="inline-flex items-center gap-1 rounded border border-[#ecb613]/40 px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#ecb613] transition-colors hover:border-[#ecb613]"
           >
             {seatedTable.label}
             <X size={8} strokeWidth={2} />
@@ -276,7 +276,7 @@ function GuestRow({
             onChange={(event) => {
               if (event.target.value !== '') onSeatInFirstFree(guest.id, event.target.value);
             }}
-            className="rounded border border-white/[0.14] bg-black/60 px-1 py-0.5 font-mono text-[9px] text-white outline-none focus:border-[#00E5FF]"
+            className="rounded border border-white/[0.14] bg-black/60 px-1 py-0.5 font-mono text-[9px] text-white outline-none focus:border-[#ecb613]"
           >
             <option value="">Sentar en…</option>
             {tables.map((table) => (
@@ -291,7 +291,7 @@ function GuestRow({
           type="button"
           onClick={() => onRemoveGuest(guest.id)}
           aria-label={`Quitar a ${guest.name} de la lista`}
-          className="rounded p-0.5 text-[#6F6B62] transition-colors hover:text-[#FF2B44]"
+          className="rounded p-0.5 text-[#6F6B62] transition-colors hover:text-[#D94F4F]"
         >
           <Trash2 size={10} strokeWidth={1.75} />
         </button>
@@ -396,7 +396,7 @@ function PanelBody(props: SeatingGuestPanelProps) {
           <Wand2 size={10} strokeWidth={1.75} /> Sentar automáticamente
         </button>
         {pending > 0 ? (
-          <span className="font-mono text-[9px] text-[#FF2B44]">{pending} sin asiento</span>
+          <span className="font-mono text-[9px] text-[#D94F4F]">{pending} sin asiento</span>
         ) : (
           <span className="inline-flex items-center gap-1 font-mono text-[9px] text-[#57d99a]">
             <Check size={10} strokeWidth={2} /> todos colocados

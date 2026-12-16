@@ -69,7 +69,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
       {/* 👰 TOP BODAS.NET HEADER & PACK BADGE */}
       <div className="space-y-1">
         <div className="flex items-center justify-between">
-          <span className="px-3 py-1 rounded-full bg-[#FF2B44]/20 border border-[#FF2B44]/40 text-[#FF2B44] text-[9px] font-black uppercase font-mono tracking-widest">
+          <span className="px-3 py-1 rounded-full bg-[#D94F4F]/20 border border-[#D94F4F]/40 text-[#D94F4F] text-[9px] font-black uppercase font-mono tracking-widest">
             BODAS.NET S-CLASS ARCHITECT
           </span>
           <span className="text-[10px] font-mono text-[#ecb613] font-bold">

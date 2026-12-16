@@ -110,7 +110,7 @@ const SClassOmniNavigator: React.FC = () => {
               <Link
                 href="/acg"
                 onClick={handleClose}
-                className="px-3 py-1.5 rounded-lg text-[10px] font-body font-bold uppercase tracking-wide border transition-all border-[#FF2B44]/30 bg-[#FF2B44]/5 text-[#FF2B44] hover:bg-[#FF2B44]/15"
+                className="px-3 py-1.5 rounded-lg text-[10px] font-body font-bold uppercase tracking-wide border transition-all border-[#D94F4F]/30 bg-[#D94F4F]/5 text-[#D94F4F] hover:bg-[#D94F4F]/15"
               >
                 <span className="flex items-center gap-1.5"><Zap size={12} /> ACG Reserva Directa</span>
               </Link>

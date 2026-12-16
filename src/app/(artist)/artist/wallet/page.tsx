@@ -124,9 +124,9 @@ function WalletSkeleton(): React.ReactElement {
 function WalletError({ message }: { message: string }): React.ReactElement {
     return (
         <div className="min-h-screen bg-[#030305] w-full overflow-x-hidden flex items-center justify-center px-6">
-            <div className="max-w-md w-full rounded-3xl bg-[#09090d]/80 border border-[#FF2B44]/30 backdrop-blur-md p-8 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FF2B44]/10 border border-[#FF2B44]/30 flex items-center justify-center">
-                    <svg className="w-8 h-8 text-[#FF2B44]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <div className="max-w-md w-full rounded-3xl bg-[#09090d]/80 border border-[#D94F4F]/30 backdrop-blur-md p-8 text-center">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 flex items-center justify-center">
+                    <svg className="w-8 h-8 text-[#D94F4F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                     </svg>
                 </div>
@@ -265,7 +265,7 @@ async function WalletContent(): Promise<React.ReactElement> {
                                             {formatDate(tx.createdAt)} · {tx.type.toUpperCase()}
                                         </div>
                                     </div>
-                                    <div className={`font-mono font-bold text-sm ml-4 whitespace-nowrap ${tx.amount >= 0 ? 'text-emerald-400' : 'text-[#FF2B44]'}`}>
+                                    <div className={`font-mono font-bold text-sm ml-4 whitespace-nowrap ${tx.amount >= 0 ? 'text-emerald-400' : 'text-[#D94F4F]'}`}>
                                         {tx.amount >= 0 ? '+' : ''}{formatEUR(tx.amount)}
                                     </div>
                                 </div>
@@ -307,7 +307,7 @@ async function WalletContent(): Promise<React.ReactElement> {
                                         <div className="flex-1 h-2 rounded-full bg-white/5 overflow-hidden flex">
                                             <div className="h-full bg-[#ecb613] transition-all duration-500" style={{ width: '80%' }} />
                                             <div className="h-full bg-cyan-500/60 transition-all duration-500" style={{ width: '10%' }} />
-                                            <div className="h-full bg-[#FF2B44]/60 transition-all duration-500" style={{ width: '10%' }} />
+                                            <div className="h-full bg-[#D94F4F]/60 transition-all duration-500" style={{ width: '10%' }} />
                                         </div>
                                         <span className="text-xs font-mono text-zinc-400 whitespace-nowrap">
                                             {formatEUR(event.total)}
@@ -316,7 +316,7 @@ async function WalletContent(): Promise<React.ReactElement> {
                                     <div className="flex items-center gap-4 mt-2 text-[10px] font-mono">
                                         <span className="text-[#ecb613]">80% = {formatEUR(event.artist80)}</span>
                                         <span className="text-cyan-400">10% EAR = {formatEUR(event.earOs10)}</span>
-                                        <span className="text-[#FF2B44]">10% VIM = {formatEUR(event.vimume10)}</span>
+                                        <span className="text-[#D94F4F]">10% VIM = {formatEUR(event.vimume10)}</span>
                                     </div>
                                 </div>
                             ))}

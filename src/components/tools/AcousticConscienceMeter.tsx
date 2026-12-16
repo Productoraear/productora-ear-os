@@ -67,7 +67,7 @@ const NEEDLE_RADIUS = 95;
 
 const COLOR_GREEN = '#10b981';
 const COLOR_AMBER = '#ecb613';
-const COLOR_RUBY = '#FF2B44';
+const COLOR_RUBY = '#D94F4F';
 const COLOR_NEUTRAL = '#3f3f46';
 
 type MeterStatus = 'idle' | 'requesting' | 'active' | 'denied' | 'unsupported';
@@ -419,7 +419,7 @@ export default function AcousticConscienceMeter() {
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
             <p className="m-0 text-xs uppercase tracking-[0.2em] text-[#a1a1aa]">Pico máximo</p>
-            <p className="m-0 mt-1 font-mono text-2xl font-bold text-[#FF2B44]">
+            <p className="m-0 mt-1 font-mono text-2xl font-bold text-[#D94F4F]">
               {formatDb(peakDb)} dBA
             </p>
           </div>
@@ -453,7 +453,7 @@ export default function AcousticConscienceMeter() {
             <button
               type="button"
               onClick={stop}
-              className="inline-flex items-center justify-center rounded-2xl border border-[#FF2B44]/50 bg-[#FF2B44]/10 px-6 py-3 text-sm font-semibold text-[#FF2B44] transition-all duration-300 hover:bg-[#FF2B44]/20"
+              className="inline-flex items-center justify-center rounded-2xl border border-[#D94F4F]/50 bg-[#D94F4F]/10 px-6 py-3 text-sm font-semibold text-[#D94F4F] transition-all duration-300 hover:bg-[#D94F4F]/20"
             >
               Detener medición
             </button>
@@ -478,7 +478,7 @@ export default function AcousticConscienceMeter() {
 
         {/* Estado pedagógico de permisos */}
         {status === 'denied' && (
-          <p className="m-0 mt-4 rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#fecaca]">
+          <p className="m-0 mt-4 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#fecaca]">
             Permiso de micrófono denegado. Actívalo en la configuración del navegador y vuelve a
             intentarlo. Sin tu permiso explícito, no se captura ningún audio.
           </p>

@@ -7,7 +7,7 @@
  * Inspirado en la arquitectura visual de Vigil / HorizonX:
  *  - Canvas interactivo kinético de partículas y horizonte de onda acústica.
  *  - Viaje cinemático en scrollytelling por las 4 verticales de EAR OS.
- *  - Transición de paleta soberana (Oro #ecb613 -> Cyan #00E5FF -> Rubí #FF2B44).
+ *  - Transición de paleta soberana (Oro #ecb613 -> Cyan #ecb613 -> Rubí #D94F4F).
  *  - Sintetizador de audio procedural (Web Audio API) con pulso a 40 Hz y feedback háptico.
  *  - Estética OLED pura (#030305, #07070a, w-full max-w-full overflow-x-hidden).
  * ════════════════════════════════════════════════════════════════════════════
@@ -95,7 +95,7 @@ const STATIONS: Station[] = [
     number: '03',
     vertical: 'VIMUME · Neuroacústica Senior & Sanidad',
     tagline: 'Estimulación Auditiva No Invasiva 40 Hz & SROI 4.85x',
-    accent: '#00E5FF',
+    accent: '#ecb613',
     accentRgb: '0, 229, 255',
     kpi: '40 Hz Gamma Wave',
     subKpi: 'SROI Social 4.85x Certificado',
@@ -115,7 +115,7 @@ const STATIONS: Station[] = [
     number: '04',
     vertical: 'B2G · Municipal Fast-Track',
     tagline: 'Licitaciones & Contratos Menores LCSP Blindados',
-    accent: '#FF2B44',
+    accent: '#D94F4F',
     accentRgb: '255, 43, 68',
     kpi: '< 14.250,00 €',
     subKpi: 'Ajuste Preventivo Art. 118 LCSP',

@@ -108,7 +108,7 @@ export const ArtistFunnelPanel: React.FC<ArtistFunnelPanelProps> = ({ source = '
     return (
         <div className="rounded-[2.5rem] bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 md:p-10 overflow-hidden shadow-[0_20px_70px_rgba(0,0,0,0.8)] relative">
             <div className="absolute top-0 right-0 w-[380px] h-[380px] bg-[#ecb613]/10 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#00E5FF]/5 blur-[100px] rounded-full pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#ecb613]/5 blur-[100px] rounded-full pointer-events-none" />
 
             <div className="relative z-10">
                 {/* Cabecera */}
@@ -280,9 +280,9 @@ export const ArtistFunnelPanel: React.FC<ArtistFunnelPanelProps> = ({ source = '
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <button
                                         onClick={() => handleCompromiso('LIBRE')}
-                                        className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#00E5FF]/50 transition-all text-left group"
+                                        className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#ecb613]/50 transition-all text-left group"
                                     >
-                                        <MessageCircle size={20} className="text-[#00E5FF] mb-3" />
+                                        <MessageCircle size={20} className="text-[#ecb613] mb-3" />
                                         <h5 className="font-black uppercase text-white mb-1">Ruta Libre</h5>
                                         <p className="text-xs text-white/50 leading-relaxed">
                                             WhatsApp directo y asesoría rápida sin coste para resolver dudas y cotizar.

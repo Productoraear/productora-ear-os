@@ -130,10 +130,10 @@ export default function MariachiUberLiveTracker({
   return (
     <div id="ver-por-donde-va" className="space-y-6">
       {/* CABECERA UBER TRACKING SINCRONIZADA CON EL PACK ELEGIDO */}
-      <div className="rounded-[2rem] border border-[#00E5FF]/30 bg-[#050508] p-6 md:p-8 space-y-6">
+      <div className="rounded-[2rem] border border-[#ecb613]/30 bg-[#050508] p-6 md:p-8 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF] text-[10px] font-mono uppercase tracking-[0.25em]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.25em]">
               <Compass size={13} className={isRunning ? 'animate-spin' : ''} />
               RADAR UBER EN VIVO // VER POR DÓNDE VA TU MARIACHI
             </div>
@@ -141,9 +141,9 @@ export default function MariachiUberLiveTracker({
               Seguimiento GPS en Tiempo Real: {quote.format.name}
             </h3>
             <p className="text-xs text-white/60 font-sans">
-              Salida desde <strong className="text-[#00E5FF]">{quote.hub.name}</strong> hasta{' '}
+              Salida desde <strong className="text-[#ecb613]">{quote.hub.name}</strong> hasta{' '}
               <strong className="text-white">{quote.destinationName}</strong> ({quote.distanceKm} km).
-              Tras bloquear con <strong className="text-[#00E5FF]">{DEPOSITO_STRIPE_EUR} €</strong> recibes el enlace de radar activo y contacto directo del jefe de cuadrilla.
+              Tras bloquear con <strong className="text-[#ecb613]">{DEPOSITO_STRIPE_EUR} €</strong> recibes el enlace de radar activo y contacto directo del jefe de cuadrilla.
             </p>
           </div>
 
@@ -176,10 +176,10 @@ export default function MariachiUberLiveTracker({
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
           <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-1">
             <span className="text-[10px] text-zinc-400 uppercase flex items-center gap-1">
-              <Navigation size={11} className="text-[#00E5FF]" /> Base de Salida
+              <Navigation size={11} className="text-[#ecb613]" /> Base de Salida
             </span>
             <strong className="text-white block truncate">{quote.hub.city}</strong>
-            <span className="text-[10px] text-[#00E5FF]">{quote.distanceKm} km ruta directa</span>
+            <span className="text-[10px] text-[#ecb613]">{quote.distanceKm} km ruta directa</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-1">
@@ -225,7 +225,7 @@ export default function MariachiUberLiveTracker({
 
           <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#00E5FF] via-[#ecb613] to-emerald-400 transition-all duration-700"
+              className="h-full rounded-full bg-gradient-to-r from-[#ecb613] via-[#ecb613] to-emerald-400 transition-all duration-700"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -239,7 +239,7 @@ export default function MariachiUberLiveTracker({
               <Car size={12} />
               <span>2. Mariachi en Ruta</span>
             </div>
-            <div className={`flex items-center justify-end gap-1.5 ${stageIndex >= 3 ? 'text-[#00E5FF]' : 'text-zinc-500'}`}>
+            <div className={`flex items-center justify-end gap-1.5 ${stageIndex >= 3 ? 'text-[#ecb613]' : 'text-zinc-500'}`}>
               <ShieldCheck size={12} />
               <span>3. Llegada &amp; Show</span>
             </div>

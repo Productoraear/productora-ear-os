@@ -31,8 +31,8 @@ export function verifyGoogleAuthenticator(token: string, secretBase32: string): 
     const now = Math.floor(Date.now() / 1000);
     const currentCounter = Math.floor(now / timeStep);
 
-    // Permitir ventana de ±30 segundos para descompensaciones de reloj
-    for (let i = -1; i <= 1; i++) {
+    // Permitir ventana de ±60 segundos para descompensaciones de reloj
+    for (let i = -2; i <= 2; i++) {
       const counter = currentCounter + i;
       const buf = Buffer.alloc(8);
       buf.writeBigInt64BE(BigInt(counter), 0);

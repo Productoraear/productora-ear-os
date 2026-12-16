@@ -16,7 +16,7 @@ import { useMemo } from 'react';
 import { LOGISTICA_EUR_PER_KM, LOGISTICA_KM_EXENTOS } from '@/lib/constants/ear-os-ssot';
 import type { MentridaLogistics } from '@/lib/seo/searchIntentEngine';
 
-const ACCENT = '#00E5FF';
+const ACCENT = '#ecb613';
 
 /** Formato español de la tarifa: 0.5 → «0,50». */
 const TARIFA_KM_LABEL = LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',');

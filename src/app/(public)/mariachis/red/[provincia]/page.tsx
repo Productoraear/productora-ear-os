@@ -256,7 +256,7 @@ export default async function MariachiNetworkPlazaPage({
                             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
                                 Modelo de cuota fija
                             </p>
-                            <p className="mt-3 font-syne text-3xl font-black text-[#FF2B44]">
+                            <p className="mt-3 font-syne text-3xl font-black text-[#D94F4F]">
                                 {euro(offer.observedAnnualCostEur)}
                             </p>
                             <p className="mt-2 text-sm leading-relaxed text-white/60">

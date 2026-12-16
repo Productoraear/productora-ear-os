@@ -45,7 +45,7 @@ export default function AdminKpiCard({ metric }: { metric: AdminMetric }) {
         <span className="truncate" title={metric.ref}>
           {metric.ref}
         </span>
-        {isSimulado ? <span className="shrink-0 text-[#FF2B44]">SIMULADO</span> : null}
+        {isSimulado ? <span className="shrink-0 text-[#D94F4F]">SIMULADO</span> : null}
       </div>
     </div>
   );

@@ -164,7 +164,7 @@ export default function NeuralGraph({
       vy: 0,
       radius: 48,
       baseRadius: 48,
-      color: '#00E5FF',
+      color: '#ecb613',
       glowColor: '#FF1A2A',
       depth: 0,
       orbitRadius: 0,
@@ -571,7 +571,7 @@ export default function NeuralGraph({
       ctx.save();
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = beamGrad;
-      ctx.shadowColor = '#00E5FF';
+      ctx.shadowColor = '#ecb613';
       ctx.shadowBlur = 15;
       ctx.beginPath();
       ctx.moveTo(0, -350);
@@ -801,7 +801,7 @@ export default function NeuralGraph({
             ctx.beginPath();
             ctx.arc(n.renderX, n.renderY, n.radius * 0.92, 0, Math.PI * 2);
             ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#00E5FF';
+            ctx.strokeStyle = '#ecb613';
             ctx.stroke();
 
             // Halo sutil exterior
@@ -830,7 +830,7 @@ export default function NeuralGraph({
           ctx.fillStyle = '#ffffff';
           ctx.fillText('PRODUCTORA EAR', n.renderX, n.renderY + n.radius + 15);
           ctx.font = 'bold 8px monospace';
-          ctx.fillStyle = '#00E5FF';
+          ctx.fillStyle = '#ecb613';
           ctx.fillText('CENTRO GRAVITACIONAL', n.renderX, n.renderY + n.radius + 26);
         } else if (n.type === 'primary') {
           ctx.font = 'bold 10px Inter, sans-serif';

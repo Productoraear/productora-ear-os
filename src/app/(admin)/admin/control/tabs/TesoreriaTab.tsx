@@ -305,9 +305,9 @@ async function copyToClipboard(value: string): Promise<boolean> {
 /* ── Piezas de presentación ──────────────────────────────────────────────── */
 
 const NOTICE_TONE: Readonly<Record<Notice['kind'], string>> = {
-    ok: 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]',
+    ok: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
     info: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
-    error: 'border-[#FF2B44]/30 bg-[#FF2B44]/10 text-[#FF2B44]',
+    error: 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]',
 };
 
 function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss: () => void }) {
@@ -370,7 +370,7 @@ function CopyButton({
             className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-white/50 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
         >
             {copied ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
             ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -504,7 +504,7 @@ function PriceLockAckPanel({
             {tampered ? (
                 <p
                     role="alert"
-                    className="mt-3 flex items-start gap-2 rounded-xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 p-3 text-xs text-[#FF2B44]"
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 p-3 text-xs text-[#D94F4F]"
                 >
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
@@ -836,7 +836,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
             {formError !== null ? (
                 <p
                     role="alert"
-                    className="mb-5 flex items-center gap-2 rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-3 text-sm text-[#FF2B44]"
+                    className="mb-5 flex items-center gap-2 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-3 text-sm text-[#D94F4F]"
                 >
                     <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {formError}
@@ -856,7 +856,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                     <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
                 </div>
             ) : listingFailed && error !== null ? (
-                <div className="rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#FF2B44]">
+                <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]">
                     <p className="font-semibold">
                         Error {error.status !== 0 ? `HTTP ${error.status}` : 'de red'} · {error.code}
                     </p>
@@ -867,7 +867,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                     {error.code === 'UNAUTHORIZED' ? (
                         <a
                             href="/login?from=/admin/control"
-                            className="mt-3 inline-flex rounded-full border border-[#FF2B44]/40 bg-[#FF2B44]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#FF2B44]/25"
+                            className="mt-3 inline-flex rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25"
                         >
                             Volver a iniciar sesión
                         </a>

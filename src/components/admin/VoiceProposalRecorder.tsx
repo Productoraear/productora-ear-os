@@ -258,8 +258,8 @@ export function VoiceProposalRecorder() {
             className="w-full rounded-xl border border-white/10 bg-[#0a0a0e] p-4 text-sm text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-[#ecb613]/60 font-sans leading-relaxed"
           />
           {isListening && (
-            <div className="absolute bottom-3 right-3 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#FF2B44]/20 border border-[#FF2B44]/30 text-[#FF2B44] text-[10px] font-mono">
-              <span className="w-2 h-2 rounded-full bg-[#FF2B44] animate-ping" aria-hidden="true" />
+            <div className="absolute bottom-3 right-3 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#D94F4F]/20 border border-[#D94F4F]/30 text-[#D94F4F] text-[10px] font-mono">
+              <span className="w-2 h-2 rounded-full bg-[#D94F4F] animate-ping" aria-hidden="true" />
               Escuchando en vivo...
             </div>
           )}

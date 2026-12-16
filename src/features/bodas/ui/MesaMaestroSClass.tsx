@@ -166,7 +166,7 @@ function loadJSON<T>(key: string, fallback: T): T {
 }
 
 function mesaColor(ocupados: number, sillas: number): string {
-    if (ocupados > sillas) return 'border-[#FF2B44] shadow-[0_0_30px_rgba(255,43,68,0.35)]';
+    if (ocupados > sillas) return 'border-[#D94F4F] shadow-[0_0_30px_rgba(255,43,68,0.35)]';
     if (ocupados === sillas) return 'border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.35)]';
     return 'border-white/15';
 }
@@ -456,7 +456,7 @@ export default function MesaMaestroSClass() {
                 {i.mesaId && (
                     <button
                         onClick={() => unassign(i.id)}
-                        className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-[#FF2B44] transition-all"
+                        className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-[#D94F4F] transition-all"
                         title="Quitar de la mesa"
                     >
                         <X size={13} />
@@ -531,7 +531,7 @@ export default function MesaMaestroSClass() {
                     icon={<AlertTriangle size={16} />}
                     label="Sin sentar"
                     value={metrics.sinSentar}
-                    accent={metrics.sinSentar === 0 ? 'text-emerald-300' : 'text-[#FF2B44]'}
+                    accent={metrics.sinSentar === 0 ? 'text-emerald-300' : 'text-[#D94F4F]'}
                 />
             </div>
 
@@ -539,7 +539,7 @@ export default function MesaMaestroSClass() {
             {(metrics.sobreMesas > 0 || metrics.gruposSeparados.length > 0) && (
                 <div className="mb-6 space-y-2 print:hidden">
                     {metrics.sobreMesas > 0 && (
-                        <div className="flex items-center gap-2 text-xs font-bold text-[#FF2B44] bg-[#FF2B44]/10 border border-[#FF2B44]/30 rounded-xl px-4 py-3">
+                        <div className="flex items-center gap-2 text-xs font-bold text-[#D94F4F] bg-[#D94F4F]/10 border border-[#D94F4F]/30 rounded-xl px-4 py-3">
                             <AlertTriangle size={15} /> {metrics.sobreMesas} mesa(s) con sobrecapacidad
                         </div>
                     )}
@@ -621,7 +621,7 @@ export default function MesaMaestroSClass() {
                                         <button onClick={() => openMesa(m.id)} className="w-6 h-6 rounded-full bg-[#ecb613] text-black grid place-items-center transition-all hover:scale-110">
                                             <Pencil size={11} />
                                         </button>
-                                        <button onClick={() => deleteMesa(m.id)} className="w-6 h-6 rounded-full bg-[#FF2B44] text-white grid place-items-center transition-all hover:scale-110">
+                                        <button onClick={() => deleteMesa(m.id)} className="w-6 h-6 rounded-full bg-[#D94F4F] text-white grid place-items-center transition-all hover:scale-110">
                                             <Trash2 size={11} />
                                         </button>
                                     </div>
@@ -641,7 +641,7 @@ export default function MesaMaestroSClass() {
                                         </h3>
                                         <div className="flex gap-1 print:hidden">
                                             <button onClick={() => openMesa(m.id)} className="text-white/40 hover:text-[#ecb613]"><Pencil size={14} /></button>
-                                            <button onClick={() => deleteMesa(m.id)} className="text-white/40 hover:text-[#FF2B44]"><Trash2 size={14} /></button>
+                                            <button onClick={() => deleteMesa(m.id)} className="text-white/40 hover:text-[#D94F4F]"><Trash2 size={14} /></button>
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -683,7 +683,7 @@ export default function MesaMaestroSClass() {
                             </div>
                             {i.alergias && <span className="text-[10px] text-amber-300" title={i.alergias}>⚠</span>}
                             <button onClick={() => openInv(i.id)} className="text-white/40 hover:text-[#ecb613] transition-all"><Pencil size={14} /></button>
-                            <button onClick={() => deleteInv(i.id)} className="text-white/40 hover:text-[#FF2B44] transition-all"><Trash2 size={14} /></button>
+                            <button onClick={() => deleteInv(i.id)} className="text-white/40 hover:text-[#D94F4F] transition-all"><Trash2 size={14} /></button>
                         </div>
                     ))}
                 </div>

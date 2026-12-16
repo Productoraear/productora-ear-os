@@ -243,7 +243,7 @@ export default function ProhibitedSongsVault() {
                     htmlFor={song.id}
                     className={`flex items-start gap-3 rounded-2xl border p-3 transition-all duration-300 ease-out cursor-pointer ${
                       active
-                        ? 'bg-[#FF2B44]/10 border-[#FF2B44]/30'
+                        ? 'bg-[#D94F4F]/10 border-[#D94F4F]/30'
                         : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.05]'
                     }`}
                   >
@@ -317,7 +317,7 @@ export default function ProhibitedSongsVault() {
                       type="button"
                       onClick={() => removeCustomSong(song.id)}
                       aria-label={`Quitar ${song.title} de la lista negra`}
-                      className="text-zinc-500 hover:text-[#FF2B44] transition-colors text-xs"
+                      className="text-zinc-500 hover:text-[#D94F4F] transition-colors text-xs"
                     >
                       Quitar
                     </button>
@@ -398,7 +398,7 @@ export default function ProhibitedSongsVault() {
               />
               <button
                 type="submit"
-                className="rounded-xl bg-[#00E5FF] text-black px-4 py-2 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
+                className="rounded-xl bg-[#ecb613] text-black px-4 py-2 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
               >
                 Solicitar
               </button>
@@ -406,7 +406,7 @@ export default function ProhibitedSongsVault() {
 
             <div aria-live="polite">
               {guestQuery.trim().length > 0 && liveMatch ? (
-                <p className="text-sm text-[#FF2B44] font-medium">
+                <p className="text-sm text-[#D94F4F] font-medium">
                   ⛔ «{guestQuery.trim()}» está en la lista negra.
                 </p>
               ) : guestQuery.trim().length > 0 ? (
@@ -419,7 +419,7 @@ export default function ProhibitedSongsVault() {
                 <div
                   className={`mt-3 rounded-2xl border p-4 transition-all duration-300 ease-out ${
                     guestResult.verdict === 'bloqueada'
-                      ? 'bg-[#FF2B44]/10 border-[#FF2B44]/40'
+                      ? 'bg-[#D94F4F]/10 border-[#D94F4F]/40'
                       : 'bg-emerald-400/10 border-emerald-400/40'
                   }`}
                 >
@@ -430,7 +430,7 @@ export default function ProhibitedSongsVault() {
                       </p>
                       <p className="text-sm text-zinc-300">
                         «{guestResult.requested}» coincide con{' '}
-                        <span className="text-[#FF2B44]">{guestResult.matched.title}</span>
+                        <span className="text-[#D94F4F]">{guestResult.matched.title}</span>
                         {guestResult.matched.artist ? ` (${guestResult.matched.artist})` : ''} y está
                         vetado por los anfitriones.
                       </p>

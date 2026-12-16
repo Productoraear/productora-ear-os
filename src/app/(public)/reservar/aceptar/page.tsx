@@ -278,7 +278,7 @@ function AcceptBookingContent() {
                                 </div>
                                 <div className="flex items-center justify-between pb-2 border-b border-white/5">
                                     <span className="text-zinc-500">Fianza Deducible Cliente</span>
-                                    <span className="text-[#00E5FF] font-bold">{fianzaDeducibleEur},00 € (Stripe)</span>
+                                    <span className="text-[#ecb613] font-bold">{fianzaDeducibleEur},00 € (Stripe)</span>
                                 </div>
                                 <div className="flex items-center justify-between pt-1">
                                     <div className="flex items-center gap-1.5">
@@ -356,13 +356,13 @@ function AcceptBookingContent() {
                                 <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
                                     Enlace de Fianza Generado para el Cliente (100 €)
                                 </span>
-                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#00E5FF] break-all flex items-center justify-between gap-2">
+                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#ecb613] break-all flex items-center justify-between gap-2">
                                     <span className="truncate">{acceptResult.checkoutUrl}</span>
                                     <a
                                         href={acceptResult.checkoutUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="shrink-0 p-1.5 rounded-lg bg-[#00E5FF]/20 text-[#00E5FF] hover:bg-[#00E5FF] hover:text-black transition-colors"
+                                        className="shrink-0 p-1.5 rounded-lg bg-[#ecb613]/20 text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors"
                                         title="Abrir Pasarela de Pago"
                                     >
                                         <ExternalLink size={14} />

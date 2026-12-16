@@ -45,9 +45,9 @@ const COLUMNS: ColumnConfig[] = [
     key: 'PENDING',
     title: 'Entrantes',
     subtitle: 'Solicitudes por responder',
-    dot: 'bg-[#00E5FF]',
+    dot: 'bg-[#ecb613]',
     badge: 'SLA 24h',
-    badgeClass: 'bg-[#00E5FF]/10 border-[#00E5FF]/30 text-[#00E5FF]',
+    badgeClass: 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613]',
   },
   {
     key: 'ACCEPTED',

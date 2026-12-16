@@ -159,11 +159,11 @@ export default function SplitJustificationModal({
                     {eur(report.split.earOs)}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#00E5FF]/5 border border-[#00E5FF]/30 p-4">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#00E5FF]">
+                <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/30 p-4">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
                     VIMUME · 10%
                   </span>
-                  <div className="mt-2 text-2xl font-black font-mono text-[#00E5FF]">
+                  <div className="mt-2 text-2xl font-black font-mono text-[#ecb613]">
                     {eur(report.split.vimume)}
                   </div>
                 </div>
@@ -189,25 +189,25 @@ export default function SplitJustificationModal({
               </div>
 
               {/* Retorno fiscal */}
-              <div className="rounded-2xl bg-[#00E5FF]/5 border border-[#00E5FF]/25 p-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#00E5FF]">
+              <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/25 p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613]">
                   <Calculator className="w-4 h-4" aria-hidden="true" />
                   Deducción fiscal del 10% VIMUME
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                   <div>
                     <span className="block text-zinc-500">IRPF (80% · tope 250 €)</span>
-                    <strong className="text-[#00E5FF]">{eur(report.fiscal.deduccionIrpf)}</strong>
+                    <strong className="text-[#ecb613]">{eur(report.fiscal.deduccionIrpf)}</strong>
                   </div>
                   <div>
                     <span className="block text-zinc-500">Sociedades (45%)</span>
-                    <strong className="text-[#00E5FF]">{eur(report.fiscal.deduccionSociedades)}</strong>
+                    <strong className="text-[#ecb613]">{eur(report.fiscal.deduccionSociedades)}</strong>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-mono">
-                  <Sparkles className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
+                  <Sparkles className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
                   <span className="text-zinc-300">SROI generado:</span>
-                  <strong className="text-[#00E5FF]">{eur(report.fiscal.sroiGenerado)}</strong>
+                  <strong className="text-[#ecb613]">{eur(report.fiscal.sroiGenerado)}</strong>
                 </div>
               </div>
 
@@ -243,7 +243,7 @@ export default function SplitJustificationModal({
                       key={arg}
                       className="flex gap-2 text-[11px] text-zinc-400 leading-relaxed"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00E5FF]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ecb613]" />
                       {arg}
                     </li>
                   ))}

@@ -142,7 +142,7 @@ export default function B2bQuoteSimulator() {
                             <div className="p-6">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2">
-                                        <Sparkles size={16} className="text-[#00E5FF]" />
+                                        <Sparkles size={16} className="text-[#ecb613]" />
                                         <h2 className="text-sm font-black font-syne text-white uppercase tracking-wider">Servicios</h2>
                                     </div>
                                     <button onClick={add} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300 hover:bg-white/10 transition-all">
@@ -159,23 +159,23 @@ export default function B2bQuoteSimulator() {
                                                         <div>
                                                             <label className="text-[9px] font-mono text-zinc-600 uppercase mb-1 block">Servicio {idx + 1}</label>
                                                             <input type="text" value={s.name} onChange={e => up(s.id, { name: e.target.value })} placeholder="Sonido, DJ…"
-                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:border-[#00E5FF] focus:outline-none transition-all" />
+                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] focus:outline-none transition-all" />
                                                         </div>
                                                         <div>
                                                             <label className="text-[9px] font-mono text-zinc-600 uppercase mb-1 block">Categoría</label>
                                                             <select value={s.cat} onChange={e => up(s.id, { cat: e.target.value as SC })}
-                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#00E5FF] focus:outline-none transition-all">
+                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#ecb613] focus:outline-none transition-all">
                                                                 {CATS.map(c => <option key={c.v} value={c.v} className="bg-[#0a0a12]">{c.l}</option>)}
                                                             </select>
                                                         </div>
                                                         <div>
                                                             <label className="text-[9px] font-mono text-zinc-600 uppercase mb-1 block">Precio (€)</label>
                                                             <input type="number" min={0} max={100000} value={s.price || ''} onChange={e => up(s.id, { price: Number(e.target.value) || 0 })} placeholder="0.00"
-                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono placeholder:text-zinc-600 focus:border-[#00E5FF] focus:outline-none transition-all" />
+                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono placeholder:text-zinc-600 focus:border-[#ecb613] focus:outline-none transition-all" />
                                                         </div>
                                                     </div>
                                                     {svcs.length > 1 && (
-                                                        <button onClick={() => rm(s.id)} className="p-2 rounded-lg text-zinc-600 hover:text-[#FF2B44] hover:bg-[#FF2B44]/10 transition-all shrink-0">
+                                                        <button onClick={() => rm(s.id)} className="p-2 rounded-lg text-zinc-600 hover:text-[#D94F4F] hover:bg-[#D94F4F]/10 transition-all shrink-0">
                                                             <Trash2 size={14} />
                                                         </button>
                                                     )}
@@ -191,7 +191,7 @@ export default function B2bQuoteSimulator() {
                             className="lg:col-span-2 space-y-4">
                             <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6">
                                 <div className="flex items-center gap-2 mb-5">
-                                    <ShieldCheck size={16} className="text-[#00E5FF]" />
+                                    <ShieldCheck size={16} className="text-[#ecb613]" />
                                     <h3 className="text-sm font-black font-syne text-white uppercase tracking-wider">Desglose Transparente</h3>
                                 </div>
                                 <div className="space-y-3">
@@ -280,9 +280,9 @@ export default function B2bQuoteSimulator() {
                             </AnimatePresence>
 
                             {err && (
-                                <div className="rounded-2xl bg-[#FF2B44]/10 border border-[#FF2B44]/30 p-4 flex items-start gap-2">
-                                    <AlertTriangle size={14} className="text-[#FF2B44] mt-0.5 shrink-0" />
-                                    <p className="text-[11px] text-[#FF2B44] font-mono">{err}</p>
+                                <div className="rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 p-4 flex items-start gap-2">
+                                    <AlertTriangle size={14} className="text-[#D94F4F] mt-0.5 shrink-0" />
+                                    <p className="text-[11px] text-[#D94F4F] font-mono">{err}</p>
                                 </div>
                             )}
 

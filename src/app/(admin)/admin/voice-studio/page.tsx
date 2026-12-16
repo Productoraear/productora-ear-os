@@ -636,10 +636,10 @@ export default function VoiceStudioAdminPage() {
             <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-5">
               <div className="flex items-center justify-between border-b border-[#1A1A24] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <Video className="w-5 h-5 text-[#00E5FF]" />
+                  <Video className="w-5 h-5 text-[#ecb613]" />
                   <h2 className="text-lg font-bold text-white">Doblaje de Vídeos Multilingüe (646 Idiomas)</h2>
                 </div>
-                <span className="text-xs font-mono text-[#00E5FF] bg-[#00E5FF]/10 px-2.5 py-1 rounded border border-[#00E5FF]/20">
+                <span className="text-xs font-mono text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-1 rounded border border-[#ecb613]/20">
                   Higgsfield Engine Synced
                 </span>
               </div>
@@ -654,7 +654,7 @@ export default function VoiceStudioAdminPage() {
                     type="text"
                     value={videoTitle}
                     onChange={e => setVideoTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
                   />
                 </div>
 
@@ -665,7 +665,7 @@ export default function VoiceStudioAdminPage() {
                   <select
                     value={higgsfieldPrompt}
                     onChange={e => setHiggsfieldPrompt(e.target.value as any)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
                   >
                     <option value="cinematic_wedding">Tráiler Nupcial S-Class (Atmósfera Emocional)</option>
                     <option value="FPVDRONE">/FPVDRONE Vuelo Rasante Finca & Exteriores</option>
@@ -683,7 +683,7 @@ export default function VoiceStudioAdminPage() {
                     <select
                       value={sourceLang}
                       onChange={e => setSourceLang(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
                     >
                       <option value="es">Español (Castellano)</option>
                       <option value="en">Inglés</option>
@@ -698,7 +698,7 @@ export default function VoiceStudioAdminPage() {
                     <select
                       value={targetLang}
                       onChange={e => setTargetLang(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
                     >
                       <option value="en">Inglés (Global Destination Weddings)</option>
                       <option value="fr">Francés (Haute Couture Gala)</option>
@@ -718,7 +718,7 @@ export default function VoiceStudioAdminPage() {
                   <select
                     value={dubVoiceId}
                     onChange={e => setDubVoiceId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#00E5FF]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
                   >
                     {EAR_VOICE_PROFILES.map(p => (
                       <option key={p.id} value={p.id}>
@@ -735,7 +735,7 @@ export default function VoiceStudioAdminPage() {
                       type="checkbox"
                       checked={syncLips}
                       onChange={e => setSyncLips(e.target.checked)}
-                      className="rounded border-[#262638] bg-[#050507] text-[#00E5FF] focus:ring-0"
+                      className="rounded border-[#262638] bg-[#050507] text-[#ecb613] focus:ring-0"
                     />
                     Sincronización Labial AI (Lip-Sync Neural)
                   </label>
@@ -744,7 +744,7 @@ export default function VoiceStudioAdminPage() {
                       type="checkbox"
                       checked={preserveMusic}
                       onChange={e => setPreserveMusic(e.target.checked)}
-                      className="rounded border-[#262638] bg-[#050507] text-[#00E5FF] focus:ring-0"
+                      className="rounded border-[#262638] bg-[#050507] text-[#ecb613] focus:ring-0"
                     />
                     Preservar Música y Pistas de Fondo
                   </label>
@@ -754,7 +754,7 @@ export default function VoiceStudioAdminPage() {
               <button
                 onClick={handleDubVideo}
                 disabled={isDubbingVideo}
-                className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#00E5FF] to-[#0099FF] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#00E5FF]/20 hover:opacity-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#ecb613] to-[#0099FF] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#ecb613]/20 hover:opacity-95 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isDubbingVideo ? (
                   <>
@@ -776,10 +776,10 @@ export default function VoiceStudioAdminPage() {
             <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-5">
               <div className="flex items-center justify-between border-b border-[#1A1A24] pb-4">
                 <div className="flex items-center gap-2">
-                  <Film className="w-5 h-5 text-[#00E5FF]" />
+                  <Film className="w-5 h-5 text-[#ecb613]" />
                   <h3 className="font-bold text-white text-base">Salida Cinematográfica</h3>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/20">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
                   MP4 H.265 / WebM
                 </span>
               </div>
@@ -801,7 +801,7 @@ export default function VoiceStudioAdminPage() {
                     </div>
                     <div className="flex justify-between text-zinc-400">
                       <span>Traducción:</span>
-                      <span className="text-[#00E5FF] uppercase font-bold">{dubbingResult.sourceLanguage} → {dubbingResult.targetLanguage}</span>
+                      <span className="text-[#ecb613] uppercase font-bold">{dubbingResult.sourceLanguage} → {dubbingResult.targetLanguage}</span>
                     </div>
                     <div className="flex justify-between text-zinc-400">
                       <span>Tiempo de Procesado:</span>
@@ -817,7 +817,7 @@ export default function VoiceStudioAdminPage() {
                     <a
                       href={dubbingResult.dubbedVideoUrl}
                       download
-                      className="flex-1 py-2.5 rounded-lg bg-[#00E5FF] hover:bg-[#00cbe3] text-[#050507] font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+                      className="flex-1 py-2.5 rounded-lg bg-[#ecb613] hover:bg-[#00cbe3] text-[#050507] font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
                     >
                       <Download className="w-4 h-4" />
                       Descargar Vídeo Doblado
@@ -850,7 +850,7 @@ export default function VoiceStudioAdminPage() {
             <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-2">
               <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
                 <span>HARDWARE ACCELERATION</span>
-                <Cpu className="w-4 h-4 text-[#FF2B44]" />
+                <Cpu className="w-4 h-4 text-[#D94F4F]" />
               </div>
               <h3 className="text-lg font-bold text-white font-mono">AMD Radeon RX 7900 XTX</h3>
               <p className="text-xs text-zinc-400">
@@ -858,7 +858,7 @@ export default function VoiceStudioAdminPage() {
               </p>
               <div className="pt-2">
                 <div className="w-full h-1.5 rounded-full bg-[#1A1A24] overflow-hidden">
-                  <div className="w-2/3 h-full bg-[#FF2B44] rounded-full" />
+                  <div className="w-2/3 h-full bg-[#D94F4F] rounded-full" />
                 </div>
                 <span className="text-[10px] font-mono text-zinc-500 mt-1 block">Headroom VRAM: 8.4 GB</span>
               </div>

@@ -20,8 +20,8 @@ import { ShaderGradient, ShaderGradientCanvas } from "shadergradient";
 import type { DemoSlug } from "./demo-registry";
 
 const ACCENT_GOLD = "#ecb613";
-const ACCENT_RUBY = "#FF2B44";
-const ACCENT_CYAN = "#00E5FF";
+const ACCENT_RUBY = "#D94F4F";
+const ACCENT_CYAN = "#ecb613";
 const DEEP_BG = "#030305";
 
 /* ──────────────────────────── ShaderGradient ──────────────────────────── */

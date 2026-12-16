@@ -100,7 +100,7 @@ function IconButton({
 }) {
   const palette =
     tone === 'danger'
-      ? 'border-[#FF2B44]/40 text-[#FF2B44] hover:border-[#FF2B44]'
+      ? 'border-[#D94F4F]/40 text-[#D94F4F] hover:border-[#D94F4F]'
       : tone === 'accent'
         ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-[#ecb613] hover:border-[#ecb613]'
         : 'border-white/[0.14] text-zinc-300 hover:border-white/40 hover:text-white';
@@ -260,7 +260,7 @@ function RotationControls({
             data-testid={`rotation-snap-${step}`}
             className={`rounded border px-1.5 py-0.5 font-mono text-[9px] transition-colors ${
               rotationSnapDeg === step
-                ? 'border-[#00E5FF] text-[#00E5FF]'
+                ? 'border-[#ecb613] text-[#ecb613]'
                 : 'border-white/10 text-[#8E8A80] hover:text-white'
             }`}
           >
@@ -351,7 +351,7 @@ function SeatControls({
             onChangeSeats(table.id, next - table.seats);
           }
         }}
-        className="w-14 rounded-md border border-white/[0.14] bg-black/60 px-1.5 py-1 text-center font-mono text-[12px] font-bold tabular-nums text-white outline-none focus:border-[#00E5FF]"
+        className="w-14 rounded-md border border-white/[0.14] bg-black/60 px-1.5 py-1 text-center font-mono text-[12px] font-bold tabular-nums text-white outline-none focus:border-[#ecb613]"
       >
         {seatOptions.map((count) => (
           <option key={count} value={count}>
@@ -492,7 +492,7 @@ export default function SeatToolbar({
                   aria-pressed={table.shape === shape}
                   className={`rounded-md border px-2 py-1 text-[10px] font-bold uppercase tracking-wider transition-colors ${
                     table.shape === shape
-                      ? 'border-[#00E5FF] text-[#00E5FF]'
+                      ? 'border-[#ecb613] text-[#ecb613]'
                       : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
                   }`}
                 >
@@ -546,7 +546,7 @@ export default function SeatToolbar({
               maxLength={40}
               onChange={(event) => onRename(table.id, event.target.value)}
               aria-label="Nombre de la mesa"
-              className="w-44 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1 font-mono text-[11px] text-white outline-none focus:border-[#00E5FF]"
+              className="w-44 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1 font-mono text-[11px] text-white outline-none focus:border-[#ecb613]"
             />
           </label>
         ) : (

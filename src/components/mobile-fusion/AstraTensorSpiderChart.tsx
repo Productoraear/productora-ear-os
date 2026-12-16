@@ -27,7 +27,7 @@ const LABEL_RADIUS = 82;
 
 const GOLD = '#ecb613';
 const GOLD_BRIGHT = '#f5c538';
-const CYAN = '#00E5FF';
+const CYAN = '#ecb613';
 
 interface Vec2 {
   readonly x: number;

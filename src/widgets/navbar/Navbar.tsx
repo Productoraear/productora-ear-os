@@ -58,7 +58,7 @@ const Navbar: React.FC = () => {
             
             <SClassOmniNavigator />
 
-            <Link href="/acg" className="ml-2 px-5 py-2.5 bg-white/5 border border-[#FF2B44]/40 text-[#FF2B44] hover:bg-[#FF2B44]/10 transition-all duration-500 font-black flex items-center gap-2 rounded-xl text-[9px] uppercase tracking-wider">
+            <Link href="/acg" className="ml-2 px-5 py-2.5 bg-white/5 border border-[#D94F4F]/40 text-[#D94F4F] hover:bg-[#D94F4F]/10 transition-all duration-500 font-black flex items-center gap-2 rounded-xl text-[9px] uppercase tracking-wider">
               <Zap size={14} /> ACG Reserva
             </Link>
 
@@ -103,7 +103,7 @@ const Navbar: React.FC = () => {
               href="/acg" 
               onClick={closeMenus} 
               aria-label="Acceder al Autonomous Commerce Grid"
-              className="w-full py-5 bg-[#FF2B44]/10 border border-[#FF2B44]/40 text-[#FF2B44] font-black uppercase tracking-widest mt-8 flex items-center justify-center gap-3 rounded-2xl text-sm"
+              className="w-full py-5 bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-[#D94F4F] font-black uppercase tracking-widest mt-8 flex items-center justify-center gap-3 rounded-2xl text-sm"
             >
                <Zap size={20} /> MODO ACG · Reserva Directa
             </Link>

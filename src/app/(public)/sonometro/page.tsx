@@ -116,7 +116,7 @@ export default function SonometroPage() {
                   <td className="py-3 pr-4 font-semibold text-white">
                     Límite de salud pública general
                   </td>
-                  <td className="py-3 pr-4 font-mono text-[#FF2B44]">
+                  <td className="py-3 pr-4 font-mono text-[#D94F4F]">
                     &lt; {LIMITE_SPL_DB} dB SPL
                   </td>
                   <td className="py-3 text-[#a1a1aa]">sonido profesional calibrado</td>

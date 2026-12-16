@@ -61,7 +61,7 @@ export default function OracleSearch() {
       )}
 
       {!isLoading && response?.degraded && (
-        <div className="rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/5 p-4 text-xs text-white/70">
+        <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 p-4 text-xs text-white/70">
           El motor RAG no responde en este instante.{' '}
           <a
             href={CENTRALITA.whatsapp}

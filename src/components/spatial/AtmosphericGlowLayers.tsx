@@ -5,8 +5,8 @@ export type AtmosphereTone = 'oro' | 'rubi' | 'cian' | 'brasa';
 
 const TONE_RGB: Readonly<Record<AtmosphereTone, string>> = {
   oro: '236,182,19', // #ecb613 Oro Mate · dinero
-  rubi: '255,43,68', // #FF2B44 · bloqueo de fecha
-  cian: '0,229,255', // #00E5FF · acústica
+  rubi: '255,43,68', // #D94F4F · bloqueo de fecha
+  cian: '0,229,255', // #ecb613 · acústica
   brasa: '255,120,40', // parrilla de carbón
 };
 

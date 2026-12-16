@@ -84,7 +84,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "b-roll",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
     duration: 15,
-    previewColor: "#00E5FF",
+    previewColor: "#ecb613",
     description: "Gran escena de aplausos y emoción en directo.",
   },
   {
@@ -93,7 +93,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "b-roll",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
     duration: 15,
-    previewColor: "#FF2B44",
+    previewColor: "#D94F4F",
     description:
       "Espacios de alta gama para bodas exclusivas y eventos corporativos.",
   },
@@ -133,7 +133,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "soundtrack",
     url: "https://actions.google.com/sounds/v1/sports/baseball_stadium_organ_cheer.ogg",
     duration: 20,
-    previewColor: "#FF2B44",
+    previewColor: "#D94F4F",
     description:
       "Crescendo sinfónico con percusión híbrida de alto impacto.",
   },
@@ -155,7 +155,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "sfx",
     url: "https://actions.google.com/sounds/v1/science_fiction/space_warp_burst.ogg",
     duration: 1.5,
-    previewColor: "#00E5FF",
+    previewColor: "#ecb613",
     description: "Transición rápida de barrido con baja frecuencia.",
   },
   {

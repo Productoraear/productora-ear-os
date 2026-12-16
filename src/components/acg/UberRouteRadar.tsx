@@ -225,7 +225,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           aria-labelledby="acg-logistics-heading"
         >
           <div className="flex items-center gap-2">
-            <MapPin size={15} className="text-[#00E5FF]" aria-hidden="true" />
+            <MapPin size={15} className="text-[#ecb613]" aria-hidden="true" />
             <span
               id="acg-logistics-heading"
               className="font-mono text-[10px] text-white/40 uppercase tracking-widest"
@@ -267,7 +267,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
               value={state.space.venueType}
               onChange={(e) => dispatch({ type: 'SET_SPACE', payload: { venueType: e.target.value as AcgVenueType } })}
               aria-label="Tipo de venue y límite SPL"
-              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#00E5FF]"
+              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#ecb613]"
             >
               {VENUE_OPTIONS.map((v) => (
                 <option key={v.id} value={v.id}>

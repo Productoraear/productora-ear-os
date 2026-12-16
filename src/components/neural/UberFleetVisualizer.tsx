@@ -107,10 +107,10 @@ export function UberFleetVisualizer({
         className: 'custom-base-pin',
         html: `
           <div style="position: relative; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;">
-            <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(0, 229, 255, 0.25); border: 2px solid #00E5FF; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px #00E5FF;">
-              <div style="width: 14px; height: 14px; border-radius: 50%; background: #00E5FF; box-shadow: 0 0 15px #00E5FF;"></div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(0, 229, 255, 0.25); border: 2px solid #ecb613; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px #ecb613;">
+              <div style="width: 14px; height: 14px; border-radius: 50%; background: #ecb613; box-shadow: 0 0 15px #ecb613;"></div>
             </div>
-            <div style="background: rgba(3,3,5,0.95); border: 1px solid #00E5FF; color: #00E5FF; font-family: monospace; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-top: 4px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,0.9);">
+            <div style="background: rgba(3,3,5,0.95); border: 1px solid #ecb613; color: #ecb613; font-family: monospace; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-top: 4px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,0.9);">
               HUB BASE // PLAZA ELÍPTICA
             </div>
           </div>
@@ -122,8 +122,8 @@ export function UberFleetVisualizer({
       L.marker([originLat, originLng], { icon: baseIcon, zIndexOffset: 1000 })
         .addTo(map)
         .bindPopup(`
-          <div style="background:#0a0a12; color:#fff; padding:12px; border-radius:12px; font-family:sans-serif; border:1px solid #00E5FF; min-width:200px;">
-            <strong style="color:#00E5FF; font-size:13px; text-transform:uppercase; display:block;">Plaza Elíptica, Madrid</strong>
+          <div style="background:#0a0a12; color:#fff; padding:12px; border-radius:12px; font-family:sans-serif; border:1px solid #ecb613; min-width:200px;">
+            <strong style="color:#ecb613; font-size:13px; text-transform:uppercase; display:block;">Plaza Elíptica, Madrid</strong>
             <p style="margin:4px 0 0 0; font-size:11px; color:#ddd;">Base Oficial de Despacho Mariachis</p>
             <p style="margin:4px 0 0 0; font-size:10px; color:#888; font-family:monospace;">Flota de 32 Servicios • Radio Cobertura 200 km</p>
           </div>
@@ -250,7 +250,7 @@ export function UberFleetVisualizer({
 
           const accessHtml = `
             <div style="position: relative; transform: translate(-50%, -50%); cursor: pointer;" title="Señas de Acceso Proveedores: ${booking.clientAccessNotes}">
-              <div style="width: 22px; height: 22px; border-radius: 50%; background: #00E5FF; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px #00E5FF;">
+              <div style="width: 22px; height: 22px; border-radius: 50%; background: #ecb613; border: 2px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px #ecb613;">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 2l-2 2m-1.5 1.5L14 9l-1.5-1.5 3.5-3.5 5 5-2 2z"/>
                   <circle cx="7.5" cy="16.5" r="4.5"/>
@@ -421,7 +421,7 @@ export function UberFleetVisualizer({
             <p className="text-[10px] text-zinc-400 font-mono flex items-center gap-2">
               <span>{report.totalBookings} Fincas & Bolos</span>
               <span>•</span>
-              <span className="text-[#00E5FF]">Puntos de Acceso / Carga Activos</span>
+              <span className="text-[#ecb613]">Puntos de Acceso / Carga Activos</span>
               <span>•</span>
               <span className="text-amber-400">Zoom hasta Nivel 20</span>
             </p>
@@ -496,7 +496,7 @@ export function UberFleetVisualizer({
             onClick={() => setShowAccessPoints(!showAccessPoints)}
             title="Mostrar / Ocultar Puntos de Acceso y Señas de Entrada"
             className={`px-3 py-2 min-h-[48px] touch-manipulation rounded-xl text-xs font-mono font-bold uppercase transition-all border flex items-center gap-1.5 cursor-pointer ${showAccessPoints
-              ? 'bg-[#00E5FF]/15 text-[#00E5FF] border-[#00E5FF]/40'
+              ? 'bg-[#ecb613]/15 text-[#ecb613] border-[#ecb613]/40'
               : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white'
               }`}
           >
@@ -527,7 +527,7 @@ export function UberFleetVisualizer({
           <button
             onClick={() => setTileMode('satellite')}
             className={`px-3 py-1.5 min-h-[48px] touch-manipulation rounded-xl text-[10px] font-mono uppercase font-bold transition-all flex items-center gap-1.5 cursor-pointer ${tileMode === 'satellite'
-              ? 'bg-[#00E5FF] text-black shadow-md'
+              ? 'bg-[#ecb613] text-black shadow-md'
               : 'text-zinc-400 hover:text-white'
               }`}
           >
@@ -569,7 +569,7 @@ export function UberFleetVisualizer({
           <button
             onClick={handleRecenter}
             title="Centrar en Plaza Elíptica"
-            className="w-12 h-12 min-w-[48px] min-h-[48px] touch-manipulation rounded-2xl bg-black/85 backdrop-blur-xl border border-white/15 text-white hover:text-[#00E5FF] hover:border-[#00E5FF] flex items-center justify-center transition-all shadow-xl cursor-pointer"
+            className="w-12 h-12 min-w-[48px] min-h-[48px] touch-manipulation rounded-2xl bg-black/85 backdrop-blur-xl border border-white/15 text-white hover:text-[#ecb613] hover:border-[#ecb613] flex items-center justify-center transition-all shadow-xl cursor-pointer"
           >
             <LocateFixed size={18} />
           </button>
@@ -691,7 +691,7 @@ export function UberFleetVisualizer({
 
               {/* 🔑 SECCIÓN 2: SEÑAS Y DETALLES DEL CLIENTE (LLEGADA Y APARCAMIENTO) */}
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5 text-xs font-mono">
-                <div className="flex items-center gap-1.5 text-[#00E5FF] font-bold text-[11px] uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-[#ecb613] font-bold text-[11px] uppercase tracking-wider">
                   <Key size={14} />
                   <span>Señas de Acceso Proveedores (Cliente)</span>
                 </div>
@@ -716,7 +716,7 @@ export function UberFleetVisualizer({
               <div className="grid grid-cols-2 gap-2 font-mono text-[10px] bg-black/60 p-3 rounded-2xl border border-white/5">
                 <div>
                   <span className="text-zinc-500 block uppercase">Distancia Base:</span>
-                  <strong className="text-[#00E5FF]">{selectedBooking.distanceFromPlazaElipticaKm} km</strong>
+                  <strong className="text-[#ecb613]">{selectedBooking.distanceFromPlazaElipticaKm} km</strong>
                 </div>
                 <div>
                   <span className="text-zinc-500 block uppercase">ETA Estimado:</span>
@@ -761,11 +761,11 @@ export function UberFleetVisualizer({
       <div className="p-4 border-t border-white/10 bg-black/90 flex flex-wrap items-center justify-between gap-4 text-[10px] font-mono text-zinc-400">
         <div className="flex items-center gap-6 flex-wrap">
           <div className="flex items-center gap-2">
-            <div className="w-3.5 h-3.5 rounded-full bg-[#00E5FF] border-2 border-white shadow-[0_0_10px_#00E5FF]" />
+            <div className="w-3.5 h-3.5 rounded-full bg-[#ecb613] border-2 border-white shadow-[0_0_10px_#ecb613]" />
             <span className="text-white font-bold">Base: Plaza Elíptica</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-[#00E5FF] border border-white" />
+            <div className="w-3 h-3 rounded-full bg-[#ecb613] border border-white" />
             <span>Punto Señas de Acceso (Cliente)</span>
           </div>
           <div className="flex items-center gap-2">

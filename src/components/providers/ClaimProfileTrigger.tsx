@@ -51,7 +51,7 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
     description: 'Cada cliente formaliza su fecha congelando un depósito de garantía inmutable de 100€ en Stripe. Tu perfil homologado en la red S-Class transmite prestigio y seriedad inmediata.',
     ctaText: 'Reclamar Ficha & Activar Garantía Stripe',
     icon: ShieldCheck,
-    accentColor: '#00E5FF'
+    accentColor: '#ecb613'
   },
   C: {
     badge: 'MODELO HÍBRIDO · RED DE ÉLITE S-CLASS',
@@ -59,7 +59,7 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
     description: 'Ahorro directo sin intermediarios, cobro ágil garantizado y homologación acústica y técnica con soporte 24/7 de Productora EAR para bodas de alta distinción en tu provincia.',
     ctaText: 'Reclamar Ficha Homologada S-Class',
     icon: Sparkles,
-    accentColor: '#FF2B44'
+    accentColor: '#D94F4F'
   }
 };
 

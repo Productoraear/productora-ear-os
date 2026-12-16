@@ -104,7 +104,7 @@ export function VimumeClinicalPortal() {
               <Activity size={12} />
               <span>40 HZ GAMMA • N=45 (p &lt; 0.05)</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF2B44]/10 border border-[#FF2B44]/30 text-[#FF2B44] text-[10px] font-mono tracking-widest uppercase font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F] text-[10px] font-mono tracking-widest uppercase font-bold">
               <ShieldCheck size={12} />
               <span>&lt; 75 dB SPL CALIBRADO</span>
             </div>

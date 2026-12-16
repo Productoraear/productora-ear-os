@@ -820,7 +820,7 @@ export default function SeatingPlanner({
         className={`flex flex-wrap items-center gap-x-5 gap-y-2 rounded-card border p-4 text-xs shadow-inset-hairline ${
           validation.ok && corridorAudit.ok
             ? 'border-[#57d99a]/30 bg-[#57d99a]/[0.05]'
-            : 'border-[#FF2B44]/40 bg-[#FF2B44]/[0.05]'
+            : 'border-[#D94F4F]/40 bg-[#D94F4F]/[0.05]'
         }`}
       >
         <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#F4F1EA]">
@@ -837,7 +837,7 @@ export default function SeatingPlanner({
         </span>
 
         {validation.missingSeats > 0 ? (
-          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#FF2B44]">
+          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#D94F4F]">
             <AlertTriangle size={14} aria-hidden="true" /> faltan {validation.missingSeats} asientos
           </span>
         ) : (
@@ -847,7 +847,7 @@ export default function SeatingPlanner({
         )}
 
         {!corridorAudit.ok ? (
-          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#FF2B44]">
+          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#D94F4F]">
             <AlertTriangle size={14} aria-hidden="true" /> {corridorAudit.warnings.length} pasillo(s) &lt;{' '}
             {corridorAudit.thresholdCm} cm (mín {corridorAudit.minClearanceCm ?? 0} cm)
           </span>
@@ -864,7 +864,7 @@ export default function SeatingPlanner({
         ) : null}
 
         {validation.exceedsVenue ? (
-          <span className="flex items-center gap-1.5 tabular-nums text-[#FF2B44]">
+          <span className="flex items-center gap-1.5 tabular-nums text-[#D94F4F]">
             <AlertTriangle size={14} aria-hidden="true" /> el espacio admite {plan.venueCapacity}, sobran{' '}
             {validation.overflow}
           </span>
@@ -993,7 +993,7 @@ export default function SeatingPlanner({
         </div>
 
         {shareState === 'error' ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#FF2B44]">
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#D94F4F]">
             <Copy size={12} aria-hidden="true" /> El navegador bloqueó el portapapeles: copia la barra de
             direcciones.
           </p>
@@ -1194,7 +1194,7 @@ export default function SeatingPlanner({
               type="button"
               onClick={handleRemoveUnderlay}
               disabled={underlay === null}
-              className="inline-flex min-h-[30px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-2.5 text-[10px] font-bold text-[#FF6B7D] transition-colors hover:bg-[#FF2B44]/20 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[30px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-2.5 text-[10px] font-bold text-[#FF6B7D] transition-colors hover:bg-[#D94F4F]/20 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Trash2 size={12} aria-hidden="true" />
               Quitar calco

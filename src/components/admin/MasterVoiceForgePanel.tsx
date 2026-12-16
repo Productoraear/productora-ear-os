@@ -577,7 +577,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
       {errorMsg ? (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-3 py-2 text-[11px] text-[#FF2B44]"
+          className="flex items-start gap-2 rounded-xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-3 py-2 text-[11px] text-[#D94F4F]"
         >
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>

@@ -341,7 +341,7 @@ export function TrojanOnboardingModal({
                 }}
                 className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
               />
-              {errors.businessName && <p className="text-[11px] text-[#FF2B44] mt-1">{errors.businessName}</p>}
+              {errors.businessName && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.businessName}</p>}
             </div>
 
             <div>
@@ -357,7 +357,7 @@ export function TrojanOnboardingModal({
                   className="bg-transparent text-white focus:outline-none flex-1 ml-1"
                 />
               </div>
-              {errors.providerSlug && <p className="text-[11px] text-[#FF2B44] mt-1">{errors.providerSlug}</p>}
+              {errors.providerSlug && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.providerSlug}</p>}
             </div>
 
             <div className="pt-4 flex justify-between items-center">
@@ -403,7 +403,7 @@ export function TrojanOnboardingModal({
                   onChange={(e) => setFormData({ ...formData, cifNif: e.target.value.toUpperCase() })}
                   className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono uppercase"
                 />
-                {errors.cifNif && <p className="text-[11px] text-[#FF2B44] mt-1">{errors.cifNif}</p>}
+                {errors.cifNif && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.cifNif}</p>}
               </div>
 
               <div>
@@ -417,7 +417,7 @@ export function TrojanOnboardingModal({
                   onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
                   className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
                 />
-                {errors.contactPhone && <p className="text-[11px] text-[#FF2B44] mt-1">{errors.contactPhone}</p>}
+                {errors.contactPhone && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.contactPhone}</p>}
               </div>
             </div>
 
@@ -432,7 +432,7 @@ export function TrojanOnboardingModal({
                 onChange={(e) => setFormData({ ...formData, billingIban: e.target.value.toUpperCase() })}
                 className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono uppercase"
               />
-              {errors.billingIban && <p className="text-[11px] text-[#FF2B44] mt-1">{errors.billingIban}</p>}
+              {errors.billingIban && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.billingIban}</p>}
             </div>
 
             <div className="pt-4 flex justify-between items-center">
@@ -469,12 +469,12 @@ export function TrojanOnboardingModal({
                 onClick={() => setFormData({ ...formData, membershipTier: 'CLAIMED_PRO' })}
                 className={`cursor-pointer rounded-2xl p-5 border transition-all ${
                   formData.membershipTier === 'CLAIMED_PRO'
-                    ? 'border-[#00E5FF] bg-[#00E5FF]/10 ring-1 ring-[#00E5FF]/40'
+                    ? 'border-[#ecb613] bg-[#ecb613]/10 ring-1 ring-[#ecb613]/40'
                     : 'border-white/10 bg-black/40 hover:border-white/20'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase font-bold text-[#00E5FF]">Modalidad Abierta</span>
+                  <span className="text-xs font-mono uppercase font-bold text-[#ecb613]">Modalidad Abierta</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white">0 € Cuota</span>
                 </div>
                 <h4 className="text-base font-bold text-white mb-2">pago directo transparente</h4>

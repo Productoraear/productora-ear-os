@@ -72,7 +72,7 @@ export default function NeuralClientCompanion() {
     FIRE: {
       label: 'Fuego (Cierre & Bloqueo Atómico)',
       badge: 'STRIPE 100€ PRICE-LOCK',
-      color: '#ff2b44',
+      color: '#D94F4F',
       icon: <Zap className="w-4 h-4 text-rose-500" />,
       description: 'Tu fecha está disponible. Garantiza la exclusividad con un depósito seguro de 100,00 € en Stripe.',
       ctaLabel: 'Bloquear Exclusividad',

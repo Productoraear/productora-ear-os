@@ -102,9 +102,9 @@ export default function AdminOperationsConsole() {
   const renderIcon = (cat: ScriptCategory) => {
     switch (cat) {
       case 'runtime_resilience':
-        return <Flame className="w-4 h-4 text-[#FF2B44]" />;
+        return <Flame className="w-4 h-4 text-[#D94F4F]" />;
       case 'type_sanity':
-        return <ShieldCheck className="w-4 h-4 text-[#00E5FF]" />;
+        return <ShieldCheck className="w-4 h-4 text-[#ecb613]" />;
       case 'database_seeds':
         return <Database className="w-4 h-4 text-[#ecb613]" />;
       case 'payments_webhooks':

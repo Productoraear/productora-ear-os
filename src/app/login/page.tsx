@@ -174,7 +174,7 @@ function LoginCard(): ReactElement {
           {error && (
             <div
               role="alert"
-              className="rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 px-4 py-3 font-inter text-xs leading-relaxed text-[#FF2B44]"
+              className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-4 py-3 font-inter text-xs leading-relaxed text-[#D94F4F]"
             >
               {error}
             </div>
@@ -211,9 +211,9 @@ function LoginCard(): ReactElement {
 
           <Link
             href="/login/respaldo"
-            className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 font-inter text-xs text-zinc-300 transition-all duration-300 ease-out hover:border-[#00E5FF]/40 hover:bg-[#00E5FF]/10 hover:text-white"
+            className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 font-inter text-xs text-zinc-300 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:bg-[#ecb613]/10 hover:text-white"
           >
-            <KeyRound className="h-4 w-4 text-[#00E5FF]" />
+            <KeyRound className="h-4 w-4 text-[#ecb613]" />
             Acceso de emergencia (contraseña · 2FA · recuperación)
           </Link>
 

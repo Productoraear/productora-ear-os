@@ -250,9 +250,9 @@ function StatusPill({ value }: { value?: string | null }): ReactElement {
     const tone = !isTherapistStatus(value)
         ? 'border-white/15 bg-white/5 text-white/60'
         : value === 'ACTIVE'
-          ? 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]'
+          ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
           : value === 'SUSPENDED'
-            ? 'border-[#FF2B44]/30 bg-[#FF2B44]/10 text-[#FF2B44]'
+            ? 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
             : 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]';
 
     return (
@@ -271,7 +271,7 @@ function ActivePill({ active }: { active: boolean }): ReactElement {
         <span
             className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
                 active
-                    ? 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]'
+                    ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
                     : 'border-white/15 bg-white/5 text-white/45'
             }`}
         >
@@ -567,7 +567,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
             </div>
 
             <p className="mb-5 flex items-start gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-white/50">
-                <HeartPulse className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00E5FF]" aria-hidden="true" />
+                <HeartPulse className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
                 El alta y el estado los decide el servidor: el panel no envía `status` ni `isActive` al
                 crear; nacen ACTIVE y activos. Para retirar a un profesional del servicio se escribe el par
                 `isActive=false` + `status=SUSPENDED` en un único PATCH, de modo que ambos campos no puedan
@@ -577,7 +577,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
             {sessionExpired ? (
                 <div
                     role="alert"
-                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#FF2B44]"
+                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]"
                 >
                     <p className="flex items-center gap-2 font-semibold">
                         <AlertTriangle className="h-4 w-4" aria-hidden="true" />
@@ -585,7 +585,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     </p>
                     <Link
                         href="/login?from=/admin/control"
-                        className="rounded-full border border-[#FF2B44]/40 bg-[#FF2B44]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#FF2B44]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2B44]"
+                        className="rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
                     >
                         Volver a iniciar sesión
                     </Link>
@@ -597,8 +597,8 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     <div
                         className={`mb-4 rounded-2xl border p-4 text-sm ${
                             notice.kind === 'ok'
-                                ? 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]'
-                                : 'border-[#FF2B44]/30 bg-[#FF2B44]/10 text-[#FF2B44]'
+                                ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+                                : 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
                         }`}
                     >
                         <p className="flex items-center gap-2 font-semibold">
@@ -626,7 +626,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     <span className="sr-only">Cargando terapeutas…</span>
                 </div>
             ) : loadError !== null ? (
-                <div className="rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#FF2B44]">
+                <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]">
                     <p className="font-semibold">
                         Error {loadError.status !== 0 ? `HTTP ${loadError.status}` : 'de red'} ·{' '}
                         {loadError.code}
@@ -635,7 +635,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="mt-3 rounded-full border border-[#FF2B44]/40 bg-[#FF2B44]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#FF2B44]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2B44]"
+                        className="mt-3 rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
                     >
                         Reintentar
                     </button>
@@ -734,8 +734,8 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                                 onClick={() => void toggleActive(row, !isActive)}
                                                 className={`rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
                                                     isActive
-                                                        ? 'border-[#FF2B44]/40 bg-[#FF2B44]/15 text-[#FF2B44] hover:bg-[#FF2B44]/25 focus-visible:outline-[#FF2B44]'
-                                                        : 'border-[#00E5FF]/40 bg-[#00E5FF]/15 text-[#00E5FF] hover:bg-[#00E5FF]/25 focus-visible:outline-[#00E5FF]'
+                                                        ? 'border-[#D94F4F]/40 bg-[#D94F4F]/15 text-[#D94F4F] hover:bg-[#D94F4F]/25 focus-visible:outline-[#D94F4F]'
+                                                        : 'border-[#ecb613]/40 bg-[#ecb613]/15 text-[#ecb613] hover:bg-[#ecb613]/25 focus-visible:outline-[#ecb613]'
                                                 }`}
                                             >
                                                 {isActive ? 'Suspender' : 'Activar'}
@@ -892,7 +892,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                             {formError !== null ? (
                                 <p
                                     role="alert"
-                                    className="rounded-xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 px-3 py-2 text-xs text-[#FF2B44]"
+                                    className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-3 py-2 text-xs text-[#D94F4F]"
                                 >
                                     {formError}
                                 </p>

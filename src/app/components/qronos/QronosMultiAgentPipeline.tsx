@@ -123,7 +123,7 @@ export function QronosMultiAgentPipeline({
                 <stop offset="0%" stopColor="#f8fafc" />
                 <stop offset="42%" stopColor="#ecb613" />
                 <stop offset="70%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#FF2B44" />
+                <stop offset="100%" stopColor="#D94F4F" />
               </linearGradient>
 
               <linearGradient id="qronos-router-silver" x1="306" y1="53" x2="411" y2="123" gradientUnits="userSpaceOnUse">
@@ -186,7 +186,7 @@ export function QronosMultiAgentPipeline({
               <animateMotion dur="1.15s" repeatCount="indefinite" begin="0.28s" path="M411,88 L448,88" />
             </circle>
             {/* To Agent 3 (B2G Tenders) */}
-            <circle r="2.2" fill="#FF2B44">
+            <circle r="2.2" fill="#D94F4F">
               <animateMotion dur="1.4s" repeatCount="indefinite" begin="0.45s" path="M411,88 C425,88 435,126 448,126" />
             </circle>
 
@@ -213,7 +213,7 @@ export function QronosMultiAgentPipeline({
               <text x="358" y="95" textAnchor="middle" fontSize="12" fill="#ffffff" fontWeight="700" fontFamily="sans-serif">Qwen 27B Local</text>
               <circle cx="346" cy="111" r="2.8" fill="#ecb613" className="pipeline-pulse" />
               <circle cx="358" cy="111" r="2.8" fill="#ffffff" className="pipeline-pulse" style={{ animationDelay: '0.3s' }} />
-              <circle cx="370" cy="111" r="2.8" fill="#FF2B44" className="pipeline-pulse" style={{ animationDelay: '0.6s' }} />
+              <circle cx="370" cy="111" r="2.8" fill="#D94F4F" className="pipeline-pulse" style={{ animationDelay: '0.6s' }} />
               <text x="358" y="137" textAnchor="middle" fontSize="8" fill="rgba(236,182,19,0.9)" fontFamily="monospace">GPU Bare-Metal</text>
             </g>
 
@@ -235,7 +235,7 @@ export function QronosMultiAgentPipeline({
             <g className="cursor-pointer">
               <rect x="448" y="111" width="124" height="30" rx="7" fill="#111116" stroke="rgba(255,255,255,0.08)" strokeWidth="0.6" />
               <text x="502" y="129.5" textAnchor="middle" fontSize="10.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Licitaciones B2G</text>
-              <circle cx="560" cy="119" r="3" fill="#FF2B44" className="pipeline-status-dot" />
+              <circle cx="560" cy="119" r="3" fill="#D94F4F" className="pipeline-status-dot" />
             </g>
           </svg>
         </div>

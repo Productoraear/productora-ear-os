@@ -89,7 +89,7 @@ export default React.memo(function SClassCrystalHero() {
       {/* Background Refractive Crystal Gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden">
         <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-[#ecb613]/10 rounded-full blur-[140px] crystal-aura-wave" />
-        <div className="absolute top-20 right-1/4 w-[400px] h-[400px] bg-[#00E5FF]/5 rounded-full blur-[120px] crystal-aura-wave" />
+        <div className="absolute top-20 right-1/4 w-[400px] h-[400px] bg-[#ecb613]/5 rounded-full blur-[120px] crystal-aura-wave" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_transparent_30%,_#030305_95%)]" />
       </div>
 
@@ -132,7 +132,7 @@ export default React.memo(function SClassCrystalHero() {
               Tarifa Base 350,00 €
             </span>
             <span className="crystal-pill-badge">
-              <Volume2 className="w-3.5 h-3.5 text-[#00E5FF]" />
+              <Volume2 className="w-3.5 h-3.5 text-[#ecb613]" />
               &lt; 75 dB SPL Normativa
             </span>
             <span className="crystal-pill-badge">

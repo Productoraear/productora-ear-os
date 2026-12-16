@@ -138,7 +138,7 @@ export default function MariachiEscaparateEdwin() {
                 <span>Formación adaptada al límite de ruido de la finca</span>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/5">
-                <Sparkles size={16} className="text-[#00E5FF] shrink-0" />
+                <Sparkles size={16} className="text-[#ecb613] shrink-0" />
                 <span>Bloqueo exclusivo de fecha en agenda</span>
               </div>
             </div>

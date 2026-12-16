@@ -117,14 +117,14 @@ export function B2GDossierView({
       <style>{PRINT_CSS}</style>
 
       <div className="b2g-no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#00E5FF]">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#ecb613]">
           Contratación menor · LCSP Art. 118
         </p>
         <button
           type="button"
           onClick={handlePrint}
           disabled={!expediente}
-          className="inline-flex items-center gap-2 rounded-3xl border border-[#00E5FF]/40 bg-[#09090d]/80 px-6 py-3 text-sm font-semibold text-[#00E5FF] backdrop-blur-md transition-all duration-300 ease-out hover:scale-105 hover:bg-[#00E5FF]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-3xl border border-[#ecb613]/40 bg-[#09090d]/80 px-6 py-3 text-sm font-semibold text-[#ecb613] backdrop-blur-md transition-all duration-300 ease-out hover:scale-105 hover:bg-[#ecb613]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Printer className="h-4 w-4" aria-hidden="true" />
           Imprimir / Guardar en PDF
@@ -138,8 +138,8 @@ export function B2GDossierView({
       )}
 
       {error && !loading && (
-        <div role="alert" className="b2g-no-print rounded-3xl border border-[#FF2B44]/40 bg-[#09090d]/80 p-8 text-center backdrop-blur-md">
-          <p className="mb-4 text-[#FF2B44]">{error}</p>
+        <div role="alert" className="b2g-no-print rounded-3xl border border-[#D94F4F]/40 bg-[#09090d]/80 p-8 text-center backdrop-blur-md">
+          <p className="mb-4 text-[#D94F4F]">{error}</p>
           <button
             type="button"
             onClick={() => void load()}

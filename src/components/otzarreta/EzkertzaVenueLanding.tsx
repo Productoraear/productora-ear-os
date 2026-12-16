@@ -179,7 +179,7 @@ export function EzkertzaVenueLanding({
                                     </span>
                                 </div>
                                 <span className="hidden sm:flex items-center gap-1.5 text-xs text-gray-300">
-                                    <Users className="w-4 h-4 text-[#00E5FF]" />
+                                    <Users className="w-4 h-4 text-[#ecb613]" />
                                     Recomendado por el {EZKERTZA_DERIO_VENUE.recommendationPercent}% de las parejas
                                 </span>
                             </div>
@@ -308,7 +308,7 @@ export function EzkertzaVenueLanding({
                             const ServiceIcon = SERVICE_ICONS[index] ?? Sparkles;
                             return (
                                 <li key={service} className="flex items-center gap-2.5 text-sm text-gray-300">
-                                    <ServiceIcon className="w-4 h-4 text-[#00E5FF] shrink-0" />
+                                    <ServiceIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
                                     {service}
                                 </li>
                             );
@@ -361,7 +361,7 @@ export function EzkertzaVenueLanding({
                                         <UtensilsCrossed className="w-4 h-4 text-[#ecb613]" />
                                         {menu.name}
                                         {menu.badge ? (
-                                            <span className="px-2.5 py-0.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF] text-[10px] font-mono">
+                                            <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono">
                                                 {menu.badge}
                                             </span>
                                         ) : null}
@@ -428,7 +428,7 @@ export function EzkertzaVenueLanding({
                 </div>
                 <div className="min-w-0 space-y-4 rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 sm:p-8">
                     <h3 className="text-base font-bold text-white flex items-center gap-2">
-                        <Bus className="w-4 h-4 shrink-0 text-[#00E5FF]" />
+                        <Bus className="w-4 h-4 shrink-0 text-[#ecb613]" />
                         Accesos y logística
                     </h3>
                     <ul className="space-y-3">

@@ -55,14 +55,14 @@ const PatientDossierFallback: React.FC = () => (
 );
 
 const MILESTONE_META: Record<ClinicalMilestoneType, { label: string; icon: LucideIcon; accent: string }> = {
-  SPEECH_RECOVERY: { label: 'Habla Recuperada', icon: Brain, accent: '#00E5FF' },
+  SPEECH_RECOVERY: { label: 'Habla Recuperada', icon: Brain, accent: '#ecb613' },
   CMAI_REDUCTION: { label: 'Reducción Agitación', icon: TrendingDown, accent: '#8b5cf6' },
   PSYCHOTROPIC_DESCALATION: { label: 'Desescalada Fármacos', icon: ShieldCheck, accent: '#10B981' },
   MOTOR_REACTIVATION: { label: 'Reactivación Motora', icon: Activity, accent: '#ecb613' },
-  SOCIAL_RECONNECTION: { label: 'Reconexión Social', icon: HeartPulse, accent: '#FF2B44' },
+  SOCIAL_RECONNECTION: { label: 'Reconexión Social', icon: HeartPulse, accent: '#D94F4F' },
   SLEEP_REGULATION: { label: 'Regulación del Sueño', icon: CalendarClock, accent: '#AAD6CD' },
   EMOTIONAL_WELLBEING: { label: 'Bienestar Emocional', icon: HeartPulse, accent: '#ecb613' },
-  COGNITIVE_STIMULATION: { label: 'Estimulación Cognitiva', icon: Brain, accent: '#00E5FF' }
+  COGNITIVE_STIMULATION: { label: 'Estimulación Cognitiva', icon: Brain, accent: '#ecb613' }
 };
 
 /**
@@ -116,7 +116,7 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
         {/* Dashboard de progreso */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <MetricCard label="CMAI Basal" value={String(analytics.baselineCmai)} suffix="/100" accent="#ecb613" icon={Activity} />
-          <MetricCard label="CMAI Actual" value={String(analytics.currentCmai)} suffix="/100" accent="#00E5FF" icon={TrendingDown} />
+          <MetricCard label="CMAI Actual" value={String(analytics.currentCmai)} suffix="/100" accent="#ecb613" icon={TrendingDown} />
           <MetricCard label="Reducción Agitación" value={`${analytics.cmaiDeltaPercent}%`} accent="#10B981" icon={ShieldCheck} />
           <MetricCard label="Retorno SROI" value={`${analytics.sroiReturn}x`} accent="#8b5cf6" icon={HeartPulse} />
         </div>
@@ -158,18 +158,18 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
         {/* Banda Sonora Vital */}
         <div>
           <h4 className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-zinc-300 font-bold mb-3">
-            <Music4 className="w-4 h-4 text-[#00E5FF]" />
+            <Music4 className="w-4 h-4 text-[#ecb613]" />
             Banda Sonora Vital™ · {VIMUME_SENIOR_SSOT.VITAL_SOUNDTRACK_TRACKS} temas · {VIMUME_SENIOR_SSOT.VITAL_SOUNDTRACK_AGE_RANGE} años
           </h4>
 
           {activeTrack ? (
-            <div className="rounded-2xl bg-gradient-to-b from-[#0b0b14] to-[#030305] border border-[#00E5FF]/20 p-4 space-y-3">
+            <div className="rounded-2xl bg-gradient-to-b from-[#0b0b14] to-[#030305] border border-[#ecb613]/20 p-4 space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-bold text-white font-sans">{activeTrack.title}</p>
                   <p className="text-[11px] text-zinc-400 font-sans">{activeTrack.artist} · {activeTrack.genre}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF] text-[10px] font-mono font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold">
                   {activeTrack.frequencyHz} Hz · {activeTrack.bpm} BPM
                 </span>
               </div>
@@ -193,7 +193,7 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
                     title={track.title}
                     className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-colors ${
                       track.id === selectedTrack
-                        ? 'bg-[#00E5FF]/20 border border-[#00E5FF]/50 text-white'
+                        ? 'bg-[#ecb613]/20 border border-[#ecb613]/50 text-white'
                         : 'bg-white/[0.02] border border-white/10 text-zinc-400 hover:text-white'
                     }`}
                   >

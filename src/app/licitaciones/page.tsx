@@ -114,7 +114,7 @@ export default function LicitacionesPage(): React.JSX.Element {
               href="/b2g"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all"
             >
-              <Scale size={15} className="text-[#00E5FF]" />
+              <Scale size={15} className="text-[#ecb613]" />
               <span>Portal Institucional B2G</span>
             </Link>
           </div>
@@ -127,7 +127,7 @@ export default function LicitacionesPage(): React.JSX.Element {
       {/* CÓDIGOS CPV OFICIALES, MEMORIA ACÚSTICA Y RETORNO SOCIAL VIMUME */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-12 space-y-6">
         <div className="rounded-3xl bg-[#09090d]/85 border border-white/10 p-6 sm:p-8">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#00E5FF] font-mono font-bold mb-4">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#ecb613] font-mono font-bold mb-4">
             <Scale size={15} />
             Clasificación CPV Oficial Vinculada al Expediente
           </div>
@@ -147,7 +147,7 @@ export default function LicitacionesPage(): React.JSX.Element {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-3xl bg-[#09090d]/85 border border-white/10 p-6 sm:p-8 space-y-3">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#00E5FF] font-mono font-bold">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#ecb613] font-mono font-bold">
               <Volume2 size={16} />
               Memoria Técnica Acústica · Ley 37/2003
             </div>

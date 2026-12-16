@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useMemo, useState } from 'react';
 import {
@@ -177,7 +177,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
             </span>
           )}
           {cuponAplicado && !validacion.valido && (
-            <span className="text-[#FF2B44] flex items-start gap-1.5">
+            <span className="text-[#D94F4F] flex items-start gap-1.5">
               <AlertTriangle
                 size={12}
                 className="shrink-0 mt-0.5"

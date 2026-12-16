@@ -39,7 +39,7 @@ export default function SplitSovereignCard({
       pct: SOVEREIGN_SPLIT_RATIOS.vimume * 100,
       amount: baseFee * SOVEREIGN_SPLIT_RATIOS.vimume,
       icon: HeartPulse,
-      accent: '#00E5FF',
+      accent: '#ecb613',
       desc: 'Deducible Ley 49/2002 · SROI 4.85x.',
     },
   ];
@@ -139,7 +139,7 @@ export default function SplitSovereignCard({
       />
 
       <p className="flex items-center gap-2 text-[10px] font-mono text-white/40">
-        <Scale size={12} className="text-[#00E5FF]" aria-hidden="true" />
+        <Scale size={12} className="text-[#ecb613]" aria-hidden="true" />
         El 10% social es deducible, no un canon parasitario. Ley 49/2002 · Modelo 182 AEAT.
       </p>
     </div>

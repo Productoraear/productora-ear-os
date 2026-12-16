@@ -61,8 +61,8 @@ export interface MariachiLandingDefinition {
  */
 export const MARIACHI_ACCENT_HEX: Readonly<Record<MariachiLandingAccent, string>> = {
     oro: '#ecb613',
-    rubi: '#FF2B44',
-    cyan: '#00E5FF',
+    rubi: '#D94F4F',
+    cyan: '#ecb613',
 };
 
 /**

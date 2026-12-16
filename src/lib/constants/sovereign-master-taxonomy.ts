@@ -189,7 +189,7 @@ export const SOVEREIGN_MASTER_TAXONOMY: readonly SovereignMasterCategory[] = Obj
     id: 'tecnica-audiovisual',
     name: 'Sonido, Iluminación & Pantallas LED',
     icon: 'tv',
-    accent: '#00E5FF',
+    accent: '#ecb613',
     description: 'Equipamiento técnico homologado bajo la Ley 37/2003 y microfonía de emisión.',
     subcategories: [
       {

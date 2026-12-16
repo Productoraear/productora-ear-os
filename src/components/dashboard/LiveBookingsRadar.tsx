@@ -218,7 +218,7 @@ export function LiveBookingsRadar({
                 );
             case 'ACCEPTED_BY_PROVIDER':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/30">
                         <CheckCircle2 size={11} />
                         <span>Aceptada · Pendiente Fianza</span>
                     </span>
@@ -266,14 +266,14 @@ export function LiveBookingsRadar({
                     </span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#09090d]/90 border border-[#00E5FF]/30 backdrop-blur-md">
+                <div className="p-4 rounded-2xl bg-[#09090d]/90 border border-[#ecb613]/30 backdrop-blur-md">
                     <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#00E5FF] block">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] block">
                             Aceptadas por Artista
                         </span>
-                        <CheckCircle2 size={14} className="text-[#00E5FF]" />
+                        <CheckCircle2 size={14} className="text-[#ecb613]" />
                     </div>
-                    <span className="text-2xl font-black font-syne text-[#00E5FF] mt-1 block">
+                    <span className="text-2xl font-black font-syne text-[#ecb613] mt-1 block">
                         {stats.confirmadas}
                     </span>
                 </div>

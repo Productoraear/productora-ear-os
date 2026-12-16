@@ -78,7 +78,7 @@ export default function OperationalTrainingManual() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-syne">
         {[
           { id: 'call_center' as OperationalRole, label: 'Agentes Centralita', icon: PhoneCall, color: '#ecb613' },
-          { id: 'marketing' as OperationalRole, label: 'Marketing & Growth', icon: TrendingUp, color: '#00E5FF' },
+          { id: 'marketing' as OperationalRole, label: 'Marketing & Growth', icon: TrendingUp, color: '#ecb613' },
           { id: 'video_prod' as OperationalRole, label: 'Grabación 4K & VIMUME', icon: Video, color: '#a855f7' },
           { id: 'ceo_governance' as OperationalRole, label: 'Dirección & CEO', icon: Award, color: '#10B981' }
         ].map((tab) => {
@@ -247,7 +247,7 @@ export default function OperationalTrainingManual() {
       {activeRole === 'marketing' && (
         <div className="rounded-[2rem] bg-[#050508] border border-white/10 p-6 md:p-8 space-y-6">
           <div className="border-b border-white/5 pb-4">
-            <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#00E5FF]">
+            <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
               GROWTH ACCELERATION // pSEO + PAID ACQUISITION
             </div>
             <h3 className="text-xl font-bold font-syne text-white mt-1">
@@ -260,7 +260,7 @@ export default function OperationalTrainingManual() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-              <div className="text-[#00E5FF] font-bold uppercase text-[11px]">
+              <div className="text-[#ecb613] font-bold uppercase text-[11px]">
                 1. Arquitectura pSEO Provincial
               </div>
               <p className="text-white/60 font-sans leading-relaxed">
@@ -272,7 +272,7 @@ export default function OperationalTrainingManual() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-              <div className="text-[#00E5FF] font-bold uppercase text-[11px]">
+              <div className="text-[#ecb613] font-bold uppercase text-[11px]">
                 2. Meta & TikTok Ads Directo a WA
               </div>
               <p className="text-white/60 font-sans leading-relaxed">
@@ -284,7 +284,7 @@ export default function OperationalTrainingManual() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-              <div className="text-[#00E5FF] font-bold uppercase text-[11px]">
+              <div className="text-[#ecb613] font-bold uppercase text-[11px]">
                 3. Alianzas con Fincas (10% Afiliación)
               </div>
               <p className="text-white/60 font-sans leading-relaxed">
@@ -387,7 +387,7 @@ export default function OperationalTrainingManual() {
 
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
               <span className="text-white/40 uppercase text-[10px] block">Límite B2G LCSP</span>
-              <div className="text-xl font-bold text-[#00E5FF]">&lt; 14.250 €</div>
+              <div className="text-xl font-bold text-[#ecb613]">&lt; 14.250 €</div>
               <p className="text-[11px] text-white/50">Adjudicación directa preventiva Art. 118</p>
             </div>
 

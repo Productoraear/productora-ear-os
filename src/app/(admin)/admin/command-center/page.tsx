@@ -367,7 +367,7 @@ export default function AdminCommandCenterPage() {
             </button>
           </div>
           {oracleError && (
-            <div role="alert" className="mt-4 p-4 rounded-xl bg-[#FF2B44]/10 border border-[#FF2B44]/40 text-xs font-mono text-[#FF2B44]">
+            <div role="alert" className="mt-4 p-4 rounded-xl bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-xs font-mono text-[#D94F4F]">
               {oracleError}
             </div>
           )}

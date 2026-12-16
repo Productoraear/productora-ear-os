@@ -798,7 +798,7 @@ export default function FincaMenuSimulator2026({
               {/* Barra de Distribución Visual */}
               <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden flex">
                 <div style={{ width: '80%' }} className="bg-[#ecb613] h-full" title="80% Artista / Proveedores" />
-                <div style={{ width: '10%' }} className="bg-[#00E5FF] h-full" title="10% EAR OS Infraestructura" />
+                <div style={{ width: '10%' }} className="bg-[#ecb613] h-full" title="10% EAR OS Infraestructura" />
                 <div style={{ width: '10%' }} className="bg-pink-500 h-full" title="10% VIMUME Impacto Social" />
               </div>
 
@@ -811,7 +811,7 @@ export default function FincaMenuSimulator2026({
                 </div>
                 <div>
                   <span className="text-white/40 block">10% EAR OS:</span>
-                  <strong className="text-[#00E5FF] truncate block">
+                  <strong className="text-[#ecb613] truncate block">
                     {pricingResult ? formatCentsEur(pricingResult.split.earOsCents) : '...'}
                   </strong>
                 </div>
@@ -828,7 +828,7 @@ export default function FincaMenuSimulator2026({
             <div className="rounded-2xl border border-white/5 bg-black/40 p-4 space-y-2 font-mono text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-white/70 flex items-center gap-1.5">
-                  <Volume2 size={13} className="text-[#00E5FF]" /> Rider Acústico Certificado:
+                  <Volume2 size={13} className="text-[#ecb613]" /> Rider Acústico Certificado:
                 </span>
                 <span className="text-[10px] rounded bg-emerald-500/10 text-emerald-400 px-2 py-0.5 border border-emerald-500/20 font-bold">
                   &lt; 75 dB SPL (Ley 37/2003)

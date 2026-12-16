@@ -156,7 +156,7 @@ export function LiveFleetTracker({
       aria-label={`Seguimiento de la misión ${missionId}`}
     >
       <header className="mb-8 flex items-center gap-3">
-        <Truck className="h-8 w-8 text-[#00E5FF]" aria-hidden="true" />
+        <Truck className="h-8 w-8 text-[#ecb613]" aria-hidden="true" />
         <div>
           <h2 className="text-xl font-bold tracking-tight">Radar del Día D</h2>
           <p className="font-mono text-xs text-white/70">Misión {missionId}</p>
@@ -165,15 +165,15 @@ export function LiveFleetTracker({
 
       {state === "cargando" && (
         <div className="mb-8 flex items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.02] px-5 py-4">
-          <LoaderCircle className="h-5 w-5 animate-spin text-[#00E5FF]" aria-hidden="true" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-[#ecb613]" aria-hidden="true" />
           <p className="text-sm text-white/70">Conectando con el radar de telemetría…</p>
         </div>
       )}
 
       {state === "error" && (
-        <div className="mb-8 rounded-3xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-5 py-4">
+        <div className="mb-8 rounded-3xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-5 py-4">
           <p className="flex items-center gap-2 text-sm text-white">
-            <TriangleAlert className="h-5 w-5 text-[#FF2B44]" aria-hidden="true" />
+            <TriangleAlert className="h-5 w-5 text-[#D94F4F]" aria-hidden="true" />
             No se pudo leer la telemetría en este momento. Reintentando automáticamente…
           </p>
         </div>
@@ -185,7 +185,7 @@ export function LiveFleetTracker({
           className="mb-8 rounded-3xl border border-white/10 bg-white/[0.02] px-5 py-4"
         >
           <p className="flex items-center gap-2 text-sm text-white">
-            <Radio className="h-5 w-5 text-[#00E5FF]" aria-hidden="true" />
+            <Radio className="h-5 w-5 text-[#ecb613]" aria-hidden="true" />
             Sin señal en vivo todavía. El seguimiento se activa automáticamente a la hora pactada.
           </p>
         </div>
@@ -200,7 +200,7 @@ export function LiveFleetTracker({
         className="mb-6 h-2 w-full overflow-hidden rounded-full bg-white/10"
       >
         <div
-          className="h-full rounded-full bg-[#00E5FF] transition-all duration-700 ease-out"
+          className="h-full rounded-full bg-[#ecb613] transition-all duration-700 ease-out"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -215,17 +215,17 @@ export function LiveFleetTracker({
               aria-current={active ? "step" : undefined}
               className={`flex items-center gap-3 rounded-3xl border px-4 py-3 transition-all duration-300 ease-out hover:scale-[1.01] ${
                 active
-                  ? "border-[#00E5FF]/60 bg-[#00E5FF]/10"
+                  ? "border-[#ecb613]/60 bg-[#ecb613]/10"
                   : "border-white/10 bg-white/[0.02]"
               }`}
             >
               <CheckCircle2
-                className={`h-5 w-5 ${reached ? "text-[#00E5FF]" : "text-white/30"}`}
+                className={`h-5 w-5 ${reached ? "text-[#ecb613]" : "text-white/30"}`}
                 aria-hidden="true"
               />
               <span className={reached ? "text-white" : "text-white/60"}>{s.label}</span>
               {active && (
-                <span className="ml-auto font-mono text-xs text-[#00E5FF]">EN VIVO</span>
+                <span className="ml-auto font-mono text-xs text-[#ecb613]">EN VIVO</span>
               )}
             </li>
           );
@@ -237,7 +237,7 @@ export function LiveFleetTracker({
           <p className="mb-1 flex items-center gap-2 text-sm text-white/70">
             <Clock className="h-4 w-4" aria-hidden="true" /> Última señal
           </p>
-          <p className="font-mono text-3xl font-bold text-[#00E5FF]">
+          <p className="font-mono text-3xl font-bold text-[#ecb613]">
             {formatSignalTime(lastSignalAt)}
           </p>
           {state === "en_vivo" && lastPosition !== null && (
@@ -266,7 +266,7 @@ export function LiveFleetTracker({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contactar por WhatsApp ante cualquier incidencia del seguimiento"
-          className="inline-flex items-center gap-2 rounded-3xl bg-[#FF2B44] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="inline-flex items-center gap-2 rounded-3xl bg-[#D94F4F] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <Phone className="h-4 w-4" aria-hidden="true" /> Emergencia WhatsApp
         </a>

@@ -98,7 +98,7 @@ const SovereignNavbar = () => {
     ROLE_B2C: "border-white/15 bg-[#050507]/95",
     ROLE_ADMIN: "border-[#ecb613]/50 bg-black/95 shadow-[0_0_40px_rgba(236,182,19,0.3)]",
     ROLE_GUEST: "border-white/15 bg-[#050507]/95",
-    ROLE_ARTIST: "border-[#FF2B44]/30 bg-[#0f0507]/95",
+    ROLE_ARTIST: "border-[#D94F4F]/30 bg-[#0f0507]/95",
     ROLE_PROVIDER: "border-[#ecb613]/25 bg-[#0a0805]/95",
     ROLE_AFFILIATE: "border-[#ecb613]/25 bg-[#0a0805]/95",
     ROLE_CLIENT: "border-white/15 bg-[#050507]/95"
@@ -132,10 +132,10 @@ const SovereignNavbar = () => {
           <div className={cn(
             "w-9 h-9 rounded-2xl overflow-hidden border p-0.5 flex items-center justify-center transition-all group-hover:scale-105 bg-black",
             pathname?.startsWith('/vimume')
-              ? "border-[#00E5FF]/60 shadow-[0_0_20px_rgba(0,229,255,0.4)]"
+              ? "border-[#ecb613]/60 shadow-[0_0_20px_rgba(0,229,255,0.4)]"
               : role === 'ROLE_B2G'
                 ? "border-[#ecb613]/60 shadow-[0_0_20px_rgba(236,182,19,0.4)]"
-                : "border-[#FF2B44]/70 shadow-[0_0_20px_rgba(255,43,68,0.45)]"
+                : "border-[#D94F4F]/70 shadow-[0_0_20px_rgba(255,43,68,0.45)]"
           )}>
             <img
               src={pathname?.startsWith('/vimume') ? "/images/brand/colibri_isotipo.png" : "/images/brand/ear_logo_official_diamond.png"}
@@ -146,11 +146,11 @@ const SovereignNavbar = () => {
           <div className="flex flex-col">
             <span className="text-sm md:text-base font-black font-syne tracking-tight text-white leading-none">
               {pathname?.startsWith('/vimume') ? (
-                <>VIMUME <span className="text-[#00E5FF]">OS</span></>
+                <>VIMUME <span className="text-[#ecb613]">OS</span></>
               ) : role === 'ROLE_B2G' ? (
                 <>EAR OS <span className="text-[#ecb613]">B2G</span></>
               ) : (
-                <>PRODUCTORA <span className="text-[#FF2B44]">EAR</span></>
+                <>PRODUCTORA <span className="text-[#D94F4F]">EAR</span></>
               )}
             </span>
             <span className="text-[8px] font-mono text-zinc-400 uppercase tracking-widest mt-0.5">
@@ -192,7 +192,7 @@ const SovereignNavbar = () => {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="whitespace-nowrap">{folder.shortLabel}</span>
-                  <ChevronDown size={13} className={cn("transition-transform duration-200 text-white/50", isOpen && "rotate-180 text-[#FF2B44]")} />
+                  <ChevronDown size={13} className={cn("transition-transform duration-200 text-white/50", isOpen && "rotate-180 text-[#D94F4F]")} />
                 </Link>
 
                 {/* DESPLEGABLE CON SUBCARPETAS */}
@@ -229,16 +229,16 @@ const SovereignNavbar = () => {
                             onClick={() => setActiveDropdown(null)}
                             className="group/item flex items-start gap-3 p-2.5 rounded-xl transition-all hover:bg-white/5"
                           >
-                            <div className="w-8 h-8 rounded-lg bg-black/60 border border-white/10 flex items-center justify-center shrink-0 group-hover/item:border-[#FF2B44]/50 group-hover/item:text-[#FF2B44] text-white/70 transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-black/60 border border-white/10 flex items-center justify-center shrink-0 group-hover/item:border-[#D94F4F]/50 group-hover/item:text-[#D94F4F] text-white/70 transition-colors">
                               <Icon size={14} />
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-1">
-                                <span className="font-syne text-xs font-bold text-white group-hover/item:text-[#FF2B44] transition-colors truncate">
+                                <span className="font-syne text-xs font-bold text-white group-hover/item:text-[#D94F4F] transition-colors truncate">
                                   {subitem.title}
                                 </span>
                                 {subitem.badge && (
-                                  <span className="shrink-0 font-mono text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-[#FF2B44]/20 text-[#FF2B44] border border-[#FF2B44]/30">
+                                  <span className="shrink-0 font-mono text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-[#D94F4F]/20 text-[#D94F4F] border border-[#D94F4F]/30">
                                     {subitem.badge}
                                   </span>
                                 )}
@@ -262,7 +262,7 @@ const SovereignNavbar = () => {
             "shrink-0 flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 xl:px-3 py-1.5 rounded-full border transition-all uppercase tracking-wider whitespace-nowrap",
             role === 'ROLE_B2G'
               ? "border-[#ecb613]/50 bg-[#ecb613]/10 hover:bg-[#ecb613]/20 text-[#ecb613]"
-              : "border-[#00E5FF]/30 hover:border-[#00E5FF] hover:bg-[#00E5FF]/10 text-[#00E5FF]"
+              : "border-[#ecb613]/30 hover:border-[#ecb613] hover:bg-[#ecb613]/10 text-[#ecb613]"
           )}>
             <Activity size={13} className="shrink-0" />
             <span>VIMUME</span>
@@ -271,27 +271,49 @@ const SovereignNavbar = () => {
           {/* ALIANZAS ESTRATÉGICAS */}
           <Link
             href="/alianzas"
-            className="shrink-0 flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 xl:px-3 py-1.5 rounded-full border transition-all uppercase tracking-wider border-[#FF2B44]/30 hover:border-[#FF2B44] hover:bg-[#FF2B44]/10 text-[#FF2B44] whitespace-nowrap"
+            className="shrink-0 flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 xl:px-3 py-1.5 rounded-full border transition-all uppercase tracking-wider border-[#D94F4F]/30 hover:border-[#D94F4F] hover:bg-[#D94F4F]/10 text-[#D94F4F] whitespace-nowrap"
           >
             <Handshake size={13} className="shrink-0" />
             <span>Alianzas</span>
           </Link>
 
-          {/* PRESUPUESTADOR S-CLASS HIGHLIGHT */}
+          {/* PRESUPUESTADOR HIGHLIGHT */}
           <Link
-            href="/calculadora"
+            href="/presupuesto"
             className={cn(
-              "shrink-0 flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 xl:px-3.5 py-1.5 rounded-full border transition-all uppercase tracking-wider whitespace-nowrap",
-              pathname === '/calculadora'
-                ? "bg-[#ecb613] text-black border-[#ecb613] shadow-[0_0_15px_rgba(236,182,19,0.35)]"
-                : "border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613] hover:text-black hover:border-[#ecb613]"
+              "shrink-0 flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 xl:px-3.5 py-1.5 rounded-[2px] border transition-all uppercase tracking-wider whitespace-nowrap",
+              pathname === '/presupuesto'
+                ? "bg-[#ecb613] text-[#080807] border-[#ecb613]"
+                : "border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613] hover:text-[#080807] hover:border-[#ecb613]"
             )}
           >
-            <Calculator size={13} className="shrink-0" />
-            {/* Rótulo corto también en 2xl: «Presupuestador» añadía 32 px que
-                el botón ADMIN necesita cuando hay sesión iniciada. */}
+            <Calculator strokeWidth={1.5} size={13} className="shrink-0" />
             <span className="whitespace-nowrap">Presupuesto</span>
           </Link>
+
+          {/* ENLACE DINÁMICO POR ROL DEL VISITANTE (BODAS / ARTISTAS / B2G) */}
+          {pathname.startsWith('/bodas') ? (
+            <Link
+              href="/fincas"
+              className="shrink-0 flex items-center gap-1.5 text-xs font-mono px-2.5 py-1.5 rounded-[2px] border border-white/15 text-[#F4F1EA]/85 hover:border-[#ecb613] hover:text-[#ecb613] transition-colors whitespace-nowrap"
+            >
+              Fincas &amp; Espacios
+            </Link>
+          ) : pathname.startsWith('/artistas') ? (
+            <Link
+              href="/portal/artista"
+              className="shrink-0 flex items-center gap-1.5 text-xs font-mono px-2.5 py-1.5 rounded-[2px] border border-white/15 text-[#F4F1EA]/85 hover:border-[#ecb613] hover:text-[#ecb613] transition-colors whitespace-nowrap"
+            >
+              Portal Artista
+            </Link>
+          ) : pathname.startsWith('/ayuntamientos') || pathname.startsWith('/b2g') ? (
+            <Link
+              href="/licitaciones"
+              className="shrink-0 flex items-center gap-1.5 text-xs font-mono px-2.5 py-1.5 rounded-[2px] border border-white/15 text-[#F4F1EA]/85 hover:border-[#ecb613] hover:text-[#ecb613] transition-colors whitespace-nowrap"
+            >
+              Licitaciones
+            </Link>
+          ) : null}
         </div>
 
         {/* DISPARADOR COMPACTO · franja 1024–1535 px (lg → 2xl).
@@ -318,7 +340,7 @@ const SovereignNavbar = () => {
             <span>Explorar</span>
             <ChevronDown
               size={13}
-              className={cn("shrink-0 transition-transform duration-200 text-white/50", exploreOpen && "rotate-180 text-[#FF2B44]")}
+              className={cn("shrink-0 transition-transform duration-200 text-white/50", exploreOpen && "rotate-180 text-[#D94F4F]")}
             />
           </button>
 
@@ -340,7 +362,7 @@ const SovereignNavbar = () => {
                         onClick={() => setExploreOpen(false)}
                         className="flex items-center justify-between gap-2 group/folder"
                       >
-                        <span className="font-syne text-xs font-bold text-white group-hover/folder:text-[#FF2B44] transition-colors">
+                        <span className="font-syne text-xs font-bold text-white group-hover/folder:text-[#D94F4F] transition-colors">
                           {folder.label}
                         </span>
                         <span className="font-mono text-[10px] text-[#AAD6CD] shrink-0">Ver todo →</span>
@@ -372,8 +394,8 @@ const SovereignNavbar = () => {
                         link.accent === 'gold'
                           ? "border-[#ecb613]/40 text-[#ecb613] hover:bg-[#ecb613]/10"
                           : link.accent === 'cyan'
-                            ? "border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF]/10"
-                            : "border-[#FF2B44]/40 text-[#FF2B44] hover:bg-[#FF2B44]/10"
+                            ? "border-[#ecb613]/40 text-[#ecb613] hover:bg-[#ecb613]/10"
+                            : "border-[#D94F4F]/40 text-[#D94F4F] hover:bg-[#D94F4F]/10"
                       )}
                     >
                       <span className="text-xs font-mono font-bold uppercase tracking-wider">{link.label}</span>
@@ -389,30 +411,29 @@ const SovereignNavbar = () => {
         {/* OMNI-SEARCH & WALLET */}
         <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
           <button
-            className="flex items-center gap-1.5 xl:gap-2 bg-black/50 border border-white/10 hover:border-[#FF2B44]/50 px-2.5 xl:px-3.5 py-1.5 rounded-full text-white/50 text-xs font-mono transition-all group cursor-pointer shrink-0"
+            className="flex items-center gap-1.5 xl:gap-2 bg-black/50 border border-white/10 hover:border-[#D94F4F]/50 px-2.5 xl:px-3.5 py-1.5 rounded-full text-white/50 text-xs font-mono transition-all group cursor-pointer shrink-0"
             onClick={() => setIsSearchOpen(true)}
             aria-label="Buscar servicio"
           >
-            <Search size={13} className="group-hover:text-[#FF2B44] transition-colors shrink-0" />
+            <Search size={13} className="group-hover:text-[#D94F4F] transition-colors shrink-0" />
             {/* En 2xl el teléfono y las carpetas ya ocupan su espacio: el texto
                 del buscador se retira y queda icono + ⌘K (cero solapes). */}
             <span className="hidden lg:inline 2xl:hidden">Buscar...</span>
             <kbd className="hidden lg:inline bg-white/10 px-1.5 py-0.5 rounded text-[10px] font-mono text-white/70">⌘K</kbd>
           </button>
 
-          {/* ACCIÓN DE LLAMADA INMEDIATA S-CLASS */}
-          <a
-            href="tel:+34693693048"
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono text-white/80 hover:text-white transition-all shrink-0 whitespace-nowrap"
+          {/* CONTACT-GATE: sin teléfono directo en el header */}
+          <Link
+            href="/contacto"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono text-[#F4F1EA]/85 hover:text-[#ecb613] transition-colors shrink-0 whitespace-nowrap"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-            <span>693 693 048</span>
-          </a>
+            <span>Contacto</span>
+          </Link>
 
           {/* ADMIN O LOGOUT */}
           {(isAdmin || role === 'ROLE_B2B' || role === 'ROLE_ADMIN') && (
             <div className="flex items-center gap-2">
-              <Link href="/admin" className="px-4 py-1.5 bg-[#FF2B44] text-white rounded-full font-bold text-xs hover:scale-105 shadow-[0_0_15px_rgba(255,43,68,0.4)] transition-all font-mono uppercase tracking-wider">
+              <Link href="/admin" className="px-4 py-1.5 bg-[#D94F4F] text-white rounded-full font-bold text-xs hover:scale-105 shadow-[0_0_15px_rgba(255,43,68,0.4)] transition-all font-mono uppercase tracking-wider">
                 ADMIN
               </Link>
               <button
@@ -437,7 +458,7 @@ const SovereignNavbar = () => {
             type="button"
             aria-label="Abrir menú de navegación"
             aria-controls="ear-mobile-menu-sheet"
-            className="lg:hidden -mr-1 flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors hover:text-[#FF2B44] active:bg-white/10 touch-manipulation"
+            className="lg:hidden -mr-1 flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors hover:text-[#D94F4F] active:bg-white/10 touch-manipulation"
             onClick={() => {
               if (typeof window !== 'undefined') {
                 window.dispatchEvent(new CustomEvent(MOBILE_MENU_EVENT));

@@ -18,7 +18,7 @@ export default async function PacienteDetailPage({ params }: PageProps) {
       <div className="max-w-6xl mx-auto space-y-8">
         <Link 
           href="/vimume/centros" 
-          className="inline-flex items-center gap-2 text-xs font-mono text-[#00E5FF] hover:underline"
+          className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] hover:underline"
         >
           <ArrowLeft size={14} /> VOLVER AL DIRECTORIO DE CENTROS
         </Link>

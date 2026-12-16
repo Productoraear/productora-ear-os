@@ -36,13 +36,13 @@ export default function BudgetOverview({ budget }: Props) {
       value: totalSpent,
       icon: CreditCard,
       color: isOverBudget
-        ? 'from-[#FF2B44]/20 to-[#FF2B44]/5'
+        ? 'from-[#D94F4F]/20 to-[#D94F4F]/5'
         : 'from-emerald-500/20 to-emerald-500/5',
-      textColor: isOverBudget ? 'text-[#FF2B44]' : 'text-emerald-400',
-      borderColor: isOverBudget ? 'border-[#FF2B44]/30' : 'border-emerald-500/30',
+      textColor: isOverBudget ? 'text-[#D94F4F]' : 'text-emerald-400',
+      borderColor: isOverBudget ? 'border-[#D94F4F]/30' : 'border-emerald-500/30',
       badge: `${percentageUsed.toFixed(1)}% Usado`,
       badgeStyle: isOverBudget
-        ? 'bg-[#FF2B44]/10 text-[#FF2B44] border-[#FF2B44]/20'
+        ? 'bg-[#D94F4F]/10 text-[#D94F4F] border-[#D94F4F]/20'
         : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
     },
     {
@@ -52,9 +52,9 @@ export default function BudgetOverview({ budget }: Props) {
       color:
         remaining >= 0
           ? 'from-purple-500/20 to-purple-500/5'
-          : 'from-[#FF2B44]/20 to-[#FF2B44]/5',
-      textColor: remaining >= 0 ? 'text-purple-300' : 'text-[#FF2B44] font-bold',
-      borderColor: remaining >= 0 ? 'border-purple-500/30' : 'border-[#FF2B44]/50',
+          : 'from-[#D94F4F]/20 to-[#D94F4F]/5',
+      textColor: remaining >= 0 ? 'text-purple-300' : 'text-[#D94F4F] font-bold',
+      borderColor: remaining >= 0 ? 'border-purple-500/30' : 'border-[#D94F4F]/50',
       badge:
         remaining >= 0
           ? `${(budget.totalBudget > 0 ? (remaining / budget.totalBudget) * 100 : 0).toFixed(1)}% Libre`
@@ -62,7 +62,7 @@ export default function BudgetOverview({ budget }: Props) {
       badgeStyle:
         remaining >= 0
           ? 'bg-purple-500/10 text-purple-300 border-purple-500/20'
-          : 'bg-[#FF2B44]/20 text-[#FF2B44] border-[#FF2B44]/40 animate-pulse',
+          : 'bg-[#D94F4F]/20 text-[#D94F4F] border-[#D94F4F]/40 animate-pulse',
     },
     {
       title: 'Liquidado / Pagado',

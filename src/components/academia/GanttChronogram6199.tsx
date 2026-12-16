@@ -46,7 +46,7 @@ const PhaseRow = memo(function PhaseRow({
       data-index={index}
     >
       <div
-        className="w-24 shrink-0 font-mono text-[10px] uppercase tracking-widest text-[#FF2B44]"
+        className="w-24 shrink-0 font-mono text-[10px] uppercase tracking-widest text-[#D94F4F]"
         aria-hidden="true"
       >
         {phase.window}
@@ -62,7 +62,7 @@ const PhaseRow = memo(function PhaseRow({
       >
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 flex items-center rounded-xl border border-[#FF2B44]/30 bg-gradient-to-r from-[#FF2B44]/25 to-[#FF2B44]/5 pl-3"
+          className="absolute inset-y-0 left-0 flex items-center rounded-xl border border-[#D94F4F]/30 bg-gradient-to-r from-[#D94F4F]/25 to-[#D94F4F]/5 pl-3"
           style={{ width: `${barWidth}%` }}
         >
           <span className="truncate text-xs font-bold text-white">
@@ -98,13 +98,13 @@ export default function GanttChronogram6199() {
     <section
       aria-labelledby="gantt-chronogram-title"
       aria-describedby="gantt-chronogram-desc"
-      className="rounded-[2rem] border border-[#FF2B44]/20 bg-[#030305] p-6 md:p-8"
+      className="rounded-[2rem] border border-[#D94F4F]/20 bg-[#030305] p-6 md:p-8"
     >
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div
             aria-hidden="true"
-            className="rounded-xl border border-[#FF2B44]/30 bg-[#FF2B44]/5 p-2 text-[#FF2B44]"
+            className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 p-2 text-[#D94F4F]"
           >
             <CalendarRange size={18} aria-hidden="true" focusable="false" />
           </div>
@@ -136,9 +136,9 @@ export default function GanttChronogram6199() {
               onClick={() => handleSelect(c)}
               aria-pressed={cycle === c}
               aria-label={`Cronograma de ${c} días`}
-              className={`rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2B44] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
+              className={`rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
                 cycle === c
-                  ? 'bg-[#FF2B44] text-black font-bold'
+                  ? 'bg-[#D94F4F] text-black font-bold'
                   : 'text-white/50 hover:text-white'
               }`}
             >

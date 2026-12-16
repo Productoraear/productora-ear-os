@@ -101,7 +101,7 @@ export default async function VendorCalendarPage() {
 
         <div className="p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-4">
           <h3 className="text-sm font-bold font-syne text-white flex items-center gap-2">
-            <Lock size={14} className="text-[#FF2B44]" />
+            <Lock size={14} className="text-[#D94F4F]" />
             <span>Aislamiento multi-rol</span>
           </h3>
           <p className="text-[11px] text-zinc-400 font-light">

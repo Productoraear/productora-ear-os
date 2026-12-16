@@ -348,10 +348,10 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                         </div>
                         <div className="flex items-center justify-between">
                             <span className="text-xs text-white/60 flex items-center gap-1.5">
-                                <Lock size={12} className="text-[#00E5FF]" aria-hidden="true" focusable="false" />
+                                <Lock size={12} className="text-[#ecb613]" aria-hidden="true" focusable="false" />
                                 Fianza Stripe (reserva segura) (100% deducible)
                             </span>
-                            <span className="font-mono text-sm text-[#00E5FF] font-bold">
+                            <span className="font-mono text-sm text-[#ecb613] font-bold">
                                 {EUR.format(presupuesto.fianza)}
                             </span>
                         </div>
@@ -379,18 +379,18 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                     </div>
 
                     {errorMensaje && (
-                        <p className="text-xs text-[#FF2B44] font-mono" role="alert">
+                        <p className="text-xs text-[#D94F4F] font-mono" role="alert">
                             {errorMensaje}
                         </p>
                     )}
 
                     {estado === 'success' ? (
                         <div
-                            className="rounded-2xl border border-[#00E5FF]/30 bg-[#00E5FF]/[0.06] p-4 flex items-center gap-3"
+                            className="rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/[0.06] p-4 flex items-center gap-3"
                             role="status"
                             aria-label="Reserva enviada con éxito"
                         >
-                            <CheckCircle2 size={20} className="text-[#00E5FF] shrink-0" aria-hidden="true" focusable="false" />
+                            <CheckCircle2 size={20} className="text-[#ecb613] shrink-0" aria-hidden="true" focusable="false" />
                             <div>
                                 <p className="font-syne text-sm font-bold text-white">Lead despachado</p>
                                 <p className="mt-1 text-xs text-white/70">

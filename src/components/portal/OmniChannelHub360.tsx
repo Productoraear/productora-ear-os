@@ -216,7 +216,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
       </ul>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p role="status" className={`text-sm ${error === "" ? "text-white/60" : "text-[#FF2B44]"}`}>
+        <p role="status" className={`text-sm ${error === "" ? "text-white/60" : "text-[#D94F4F]"}`}>
           {statusText}
         </p>
         <p className="font-mono text-xs text-white/50">
@@ -386,7 +386,7 @@ function GobiernoPanel(): React.JSX.Element {
           aria-invalid={!valid}
           className="mt-2 w-full rounded-2xl border border-white/10 bg-[#030305] px-4 py-3 font-mono text-white focus:border-[#ecb613] focus:outline-none transition-all duration-300 ease-out"
         />
-        <p className={`mt-2 text-sm ${valid ? "text-[#ecb613]" : "text-[#FF2B44]"}`} role="status">
+        <p className={`mt-2 text-sm ${valid ? "text-[#ecb613]" : "text-[#D94F4F]"}`} role="status">
           {valid ? "Apto como contrato menor." : "Supera el límite de contrato menor."}
         </p>
       </div>
@@ -398,7 +398,7 @@ function GobiernoPanel(): React.JSX.Element {
         {feedback !== "" && (
           <p
             role="status"
-            className={`mt-3 text-sm ${status === "error" ? "text-[#FF2B44]" : "text-white/80"}`}
+            className={`mt-3 text-sm ${status === "error" ? "text-[#D94F4F]" : "text-white/80"}`}
           >
             {feedback}
           </p>

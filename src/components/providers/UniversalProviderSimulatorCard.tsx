@@ -101,8 +101,8 @@ export function UniversalProviderSimulatorCard({
             bar: 'bg-[#ecb613]',
           }
         : {
-            badge: 'bg-[#FF2B44]/15 border-[#FF2B44]/40 text-[#FF2B44]',
-            bar: 'bg-[#FF2B44]',
+            badge: 'bg-[#D94F4F]/15 border-[#D94F4F]/40 text-[#D94F4F]',
+            bar: 'bg-[#D94F4F]',
           };
 
   const menus = provider.menus ?? [];

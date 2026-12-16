@@ -577,7 +577,7 @@ export const UnifiedSearch: React.FC = () => {
                       <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                       Evidencia neuronal ({oracle.hits.length})
                     </span>
-                    {oracle.degraded && <span className="text-[#FF2B44]">degradado</span>}
+                    {oracle.degraded && <span className="text-[#D94F4F]">degradado</span>}
                   </div>
                   <ul className="space-y-1.5">
                     {oracle.hits.map((hit) => (
@@ -677,16 +677,16 @@ export const UnifiedSearch: React.FC = () => {
                         onClick={() => navigate(taxonomyRow.row.href)}
                         className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all duration-300 ease-out ${
                           selectedIndex === taxonomyRow.index
-                            ? 'border-[#00E5FF]/70 bg-[#00E5FF]/10'
-                            : 'border-[#00E5FF]/25 bg-[#00E5FF]/[0.03] hover:border-[#00E5FF]/50'
+                            ? 'border-[#ecb613]/70 bg-[#ecb613]/10'
+                            : 'border-[#ecb613]/25 bg-[#ecb613]/[0.03] hover:border-[#ecb613]/50'
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00E5FF]/30 bg-black/60">
-                            <Music className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ecb613]/30 bg-black/60">
+                            <Music className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
                           </span>
                           <span className="min-w-0">
-                            <span className="block font-mono text-[10px] uppercase tracking-wider text-[#00E5FF]">
+                            <span className="block font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
                               {taxonomyMatch.family?.label ?? 'Género'} · formato resuelto
                             </span>
                             <span className="block truncate text-sm font-bold text-white">
@@ -697,7 +697,7 @@ export const UnifiedSearch: React.FC = () => {
                             </span>
                           </span>
                         </span>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-[#00E5FF]" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
                       </button>
                     </div>
                   )}
@@ -712,7 +712,7 @@ export const UnifiedSearch: React.FC = () => {
                         <span>Proveedores en base de datos ({providerRows.length})</span>
                         {liveProviders.loading && <span className="text-[#ecb613]">consultando…</span>}
                         {liveProviders.degraded && !liveProviders.loading && (
-                          <span className="text-[#FF2B44]">BD no alcanzable</span>
+                          <span className="text-[#D94F4F]">BD no alcanzable</span>
                         )}
                       </div>
                       {providerRows.map(({ row, index }) =>

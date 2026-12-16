@@ -22,7 +22,7 @@ import { TARIFA_BASE_SOLISTA_EUR, DEPOSITO_STRIPE_EUR } from "@/lib/constants/ea
  * SOVEREIGN ARSENAL COMMERCE HUB — OMEGA DIAMANTE V10
  * ══════════════════════════════════════════════════════════════════════════════
  * Componente híbrido: E-commerce Audiovisual + SaaS Calibrador + Directorio de Stock.
- * Diseñado con estética OLED ultra-profunda (#030305), acentos oro (#ecb613) y rubí (#ff2b44).
+ * Diseñado con estética OLED ultra-profunda (#030305), acentos oro (#ecb613) y rubí (#D94F4F).
  * Código 100% offline, adaptado con micro-interacciones inspiradas en 21st.dev.
  */
 

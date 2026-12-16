@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -445,7 +445,7 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
 function inputClass(hasError: boolean): string {
   return [
     'w-full px-4 py-3 bg-[#12121a] border rounded-xl text-white text-sm font-sans placeholder:text-white/25',
-    hasError ? 'border-[#FF2B44]' : 'border-white/10 focus:border-[#ecb613]',
+    hasError ? 'border-[#D94F4F]' : 'border-white/10 focus:border-[#ecb613]',
     'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d] transition-colors duration-300',
   ].join(' ');
 }
@@ -896,7 +896,7 @@ export function RequestToBookModal({
               aria-live="polite"
               className={
                 serverError
-                  ? 'min-h-[20px] p-3 rounded-xl bg-[#FF2B44]/10 border border-[#FF2B44]/40 text-[#FF6B7D] text-xs'
+                  ? 'min-h-[20px] p-3 rounded-xl bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-[#FF6B7D] text-xs'
                   : 'min-h-[20px] text-xs text-transparent select-none pointer-events-none'
               }
             >

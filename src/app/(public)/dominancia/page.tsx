@@ -188,7 +188,7 @@ https://productoraear.com/checkout?amount=100`;
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Acústica S-Class</span>
-                <span className="text-[#00E5FF] font-bold text-sm">12 W / pax</span>
+                <span className="text-[#ecb613] font-bold text-sm">12 W / pax</span>
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Fianza Stripe</span>
@@ -200,7 +200,7 @@ https://productoraear.com/checkout?amount=100`;
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Techo B2G LCSP</span>
-                <span className="text-[#FF2B44] font-bold text-sm">&lt; 14.250 €</span>
+                <span className="text-[#D94F4F] font-bold text-sm">&lt; 14.250 €</span>
               </div>
             </div>
           </div>
@@ -251,7 +251,7 @@ https://productoraear.com/checkout?amount=100`;
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/60 pb-6">
                     <div>
-                      <div className="text-[11px] font-mono text-[#FF2B44] uppercase tracking-widest flex items-center gap-1.5">
+                      <div className="text-[11px] font-mono text-[#D94F4F] uppercase tracking-widest flex items-center gap-1.5">
                         <Flame size={14} /> AUDITORÍA FORENSE DE LA CUENTA PRODUCTORA EAR EN BODAS.NET
                       </div>
                       <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase mt-1">
@@ -314,7 +314,7 @@ https://productoraear.com/checkout?amount=100`;
                         <tr>
                           <td className="p-4 font-bold text-white">Filtro de Calidad Acústica</td>
                           <td className="p-4 text-zinc-400">Cero. Cualquiera con altavoz doméstico y tarjeta paga visibilidad.</td>
-                          <td className="p-4 text-[#00E5FF] font-bold">sonido profesional calibrado obligatorio. Bose F1 / Shure Beta 87A certificado.</td>
+                          <td className="p-4 text-[#ecb613] font-bold">sonido profesional calibrado obligatorio. Bose F1 / Shure Beta 87A certificado.</td>
                         </tr>
                         <tr>
                           <td className="p-4 font-bold text-white">Cierre Transaccional</td>
@@ -374,7 +374,7 @@ https://productoraear.com/checkout?amount=100`;
 
                     <div className="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-1.5">
                       <span className="text-[10px] font-mono text-zinc-500 uppercase">Prioridad de Sonido & Fiesta</span>
-                      <div className="text-3xl font-black font-syne text-[#00E5FF]">72,9%</div>
+                      <div className="text-3xl font-black font-syne text-[#ecb613]">72,9%</div>
                       <p className="text-xs text-zinc-400 font-light leading-relaxed">
                         De los novios considera la música y el sonido el recuerdo más emotivo y duradero, por encima de flores o papelería.
                       </p>
@@ -493,9 +493,9 @@ https://productoraear.com/checkout?amount=100`;
                       </p>
                     </div>
 
-                    <div className="p-6 rounded-2xl bg-zinc-900/60 border border-[#00E5FF]/30 relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#00E5FF]/10 rounded-full blur-2xl pointer-events-none" />
-                      <span className="px-3 py-1 bg-[#00E5FF]/20 text-[#00E5FF] text-[10px] font-mono font-bold rounded-full uppercase">
+                    <div className="p-6 rounded-2xl bg-zinc-900/60 border border-[#ecb613]/30 relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#ecb613]/10 rounded-full blur-2xl pointer-events-none" />
+                      <span className="px-3 py-1 bg-[#ecb613]/20 text-[#ecb613] text-[10px] font-mono font-bold rounded-full uppercase">
                         10% Productora EAR OS
                       </span>
                       <div className="text-3xl font-black font-syne text-white mt-4">35,00 € <span className="text-xs text-zinc-400 font-normal">por bolo de 350€</span></div>
@@ -540,7 +540,7 @@ https://productoraear.com/checkout?amount=100`;
                         <p className="text-zinc-500 text-[11px]">4 músicos (Violín, Trompeta, Guitarrón, Voz). Sonido de gala.</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
-                        <span className="text-[#00E5FF] font-bold block">Sonorización 150 pax (sonido profesional calibrado)</span>
+                        <span className="text-[#ecb613] font-bold block">Sonorización 150 pax (sonido profesional calibrado)</span>
                         <span className="text-xl font-black text-white font-syne">450,00 €</span>
                         <p className="text-zinc-500 text-[11px]">Bose F1 812 + Subwoofer 1.000W + Iluminación LED ambiental.</p>
                       </div>
@@ -550,7 +550,7 @@ https://productoraear.com/checkout?amount=100`;
                         <p className="text-zinc-500 text-[11px]">Primeros 100 km sin cargo. +80 € hotel si fin &ge; 1:00 AM o &gt; 200 km.</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
-                        <span className="text-[#FF2B44] font-bold block">Licitación B2G Art. 118 LCSP</span>
+                        <span className="text-[#D94F4F] font-bold block">Licitación B2G Art. 118 LCSP</span>
                         <span className="text-xl font-black text-white font-syne">&lt; 14.250 €</span>
                         <p className="text-zinc-500 text-[11px]">Memoria técnica municipal con limitador acústico &lt;75 dB SPL.</p>
                       </div>
@@ -662,7 +662,7 @@ https://productoraear.com/checkout?amount=100`;
                   className="space-y-8"
                 >
                   <div className="border-b border-zinc-800/60 pb-6">
-                    <div className="text-[11px] font-mono text-[#00E5FF] uppercase tracking-widest">
+                    <div className="text-[11px] font-mono text-[#ecb613] uppercase tracking-widest">
                       EL PACTO DE LA SOBERANÍA
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase mt-1">
@@ -696,7 +696,7 @@ https://productoraear.com/checkout?amount=100`;
                     </div>
 
                     <div className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-3">
-                      <div className="text-[#00E5FF] font-bold text-sm font-syne flex items-center gap-2">
+                      <div className="text-[#ecb613] font-bold text-sm font-syne flex items-center gap-2">
                         <Compass size={16} /> Logística Méntrida Transparente
                       </div>
                       <p className="text-xs text-zinc-400 leading-relaxed">

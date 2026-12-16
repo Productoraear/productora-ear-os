@@ -1091,7 +1091,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
               aria-label={isListening ? 'Detener micrófono' : 'Hablar con el Omni-Supervisor'}
               title={isListening ? 'Escuchando… pulsa para detener' : 'Pulsa y habla (es-ES)'}
               className={`flex h-11 w-11 items-center justify-center rounded-xl border text-lg transition-all ${
-                isListening ? 'animate-pulse border-[#FF2B44] bg-[#FF2B44]/20 text-[#FF2B44]' : 'border-white/15 bg-black/60 text-white/70 hover:border-[#ecb613] hover:text-[#ecb613]'
+                isListening ? 'animate-pulse border-[#D94F4F] bg-[#D94F4F]/20 text-[#D94F4F]' : 'border-white/15 bg-black/60 text-white/70 hover:border-[#ecb613] hover:text-[#ecb613]'
               }`}
             >
               🎙
@@ -1126,7 +1126,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
             </button>
           </form>
           {(micError || isListening) && (
-            <div className={`mt-2 font-mono text-[11px] ${micError ? 'text-[#FF2B44]' : 'text-[#ecb613]'}`}>
+            <div className={`mt-2 font-mono text-[11px] ${micError ? 'text-[#D94F4F]' : 'text-[#ecb613]'}`}>
               {micError || '🎙 Escuchando… habla ahora; se enviará solo al terminar.'}
             </div>
           )}

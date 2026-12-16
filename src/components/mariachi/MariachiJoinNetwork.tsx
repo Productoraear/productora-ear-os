@@ -284,13 +284,13 @@ export default function MariachiJoinNetwork({
                   {row.label}
                 </span>
                 {row.critical ? (
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FF2B44]/15 border border-[#FF2B44]/30 text-[#FF2B44]">
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D94F4F]/15 border border-[#D94F4F]/30 text-[#D94F4F]">
                     P0
                   </span>
                 ) : null}
               </div>
               <div className="md:col-span-4 flex items-start gap-2 text-xs text-zinc-400">
-                <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#FF2B44]">
+                <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#D94F4F]">
                   ✕
                 </span>
                 <span>{row.traditional}</span>
@@ -371,7 +371,7 @@ export default function MariachiJoinNetwork({
             aria-label={`Reparto: ${Math.round(SPLIT_SOBERANO.artista * 100)} % artista, ${Math.round(SPLIT_SOBERANO.earOs * 100)} % infraestructura, ${Math.round(SPLIT_SOBERANO.vimume * 100)} % obra social`}
           >
             <div className="bg-[#ecb613]" style={{ width: `${SPLIT_SOBERANO.artista * 100}%` }} />
-            <div className="bg-[#00E5FF]/70" style={{ width: `${SPLIT_SOBERANO.earOs * 100}%` }} />
+            <div className="bg-[#ecb613]/70" style={{ width: `${SPLIT_SOBERANO.earOs * 100}%` }} />
             <div className="bg-emerald-500/80" style={{ width: `${SPLIT_SOBERANO.vimume * 100}%` }} />
           </div>
 
@@ -382,8 +382,8 @@ export default function MariachiJoinNetwork({
               </span>
               <span className="text-white/60">Artista ejecutante, el mismo día del bolo.</span>
             </div>
-            <div className="rounded-2xl bg-[#00E5FF]/5 border border-[#00E5FF]/20 p-4">
-              <span className="block text-[#00E5FF] text-lg font-black">
+            <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 p-4">
+              <span className="block text-[#ecb613] text-lg font-black">
                 {Math.round(SPLIT_SOBERANO.earOs * 100)} %
               </span>
               <span className="text-white/60">Stripe, lock de fecha, telemetría y soporte.</span>
@@ -724,7 +724,7 @@ export default function MariachiJoinNetwork({
               {feedback ? (
                 <p
                   className={`flex items-start gap-2 text-[11px] leading-relaxed ${
-                    status === 'error' ? 'text-[#FF2B44]' : 'text-emerald-300'
+                    status === 'error' ? 'text-[#D94F4F]' : 'text-emerald-300'
                   }`}
                 >
                   <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />

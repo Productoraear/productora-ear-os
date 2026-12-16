@@ -450,8 +450,8 @@ export function GlobalLiveVisualEditor() {
       newBlock.className += ' border-neutral-800 bg-neutral-950/80';
       newBlock.innerHTML = `<p class="text-neutral-300 text-sm md:text-base leading-relaxed">Escribe aquí la descripción comercial, detalles técnicos del rider o especificaciones de producción para este evento.</p>`;
     } else if (type === 'button') {
-      newBlock.className += ' border-[#FF2B44]/50 bg-neutral-950 flex justify-center';
-      newBlock.innerHTML = `<a href="/reservar/solista" class="px-6 py-3 bg-[#FF2B44] text-white font-mono font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all">RESERVAR CON DEPÓSITO 100€ (PRICE-LOCK)</a>`;
+      newBlock.className += ' border-[#D94F4F]/50 bg-neutral-950 flex justify-center';
+      newBlock.innerHTML = `<a href="/reservar/solista" class="px-6 py-3 bg-[#D94F4F] text-white font-mono font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all">RESERVAR CON DEPÓSITO 100€ (PRICE-LOCK)</a>`;
     } else if (type === 'alert') {
       newBlock.className += ' border-cyan-500/50 bg-cyan-950/20 text-cyan-300 text-xs font-mono';
       newBlock.innerHTML = `<strong>RIDER ACÚSTICO & PRESIÓN HOMOLOGADA (Ley 37/2003):</strong> Festejos (90-102 dBA) · Bodas/Fincas (85-90 dBA) · Gala/Solista (70-80 dBA) · Bose F1 / Sub1 · 12 W/pax`;
@@ -596,15 +596,15 @@ export function GlobalLiveVisualEditor() {
               title="Color Oro S-Class"
             />
             <button
-              onClick={() => updateSelectedStyle('color', '#FF2B44')}
+              onClick={() => updateSelectedStyle('color', '#D94F4F')}
               aria-label="Color Rubí Festejos"
-              className="w-3.5 h-3.5 rounded-full bg-[#FF2B44] hover:scale-125 transition-transform"
+              className="w-3.5 h-3.5 rounded-full bg-[#D94F4F] hover:scale-125 transition-transform"
               title="Color Rubí Festejos"
             />
             <button
-              onClick={() => updateSelectedStyle('color', '#00E5FF')}
+              onClick={() => updateSelectedStyle('color', '#ecb613')}
               aria-label="Color Cyan High-Tech"
-              className="w-3.5 h-3.5 rounded-full bg-[#00E5FF] hover:scale-125 transition-transform"
+              className="w-3.5 h-3.5 rounded-full bg-[#ecb613] hover:scale-125 transition-transform"
               title="Color Cyan High-Tech"
             />
             <button
@@ -849,7 +849,7 @@ export function GlobalLiveVisualEditor() {
                     </button>
                     <button
                       onClick={() => handleInsertBlock('button')}
-                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#FF2B44] text-white rounded text-center truncate transition-colors"
+                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#D94F4F] text-white rounded text-center truncate transition-colors"
                       title="Añadir Botón de Pago Stripe 100€"
                     >
                       + Botón CTA
@@ -967,7 +967,7 @@ export function GlobalLiveVisualEditor() {
                   handleGenerateAiCopy('boton_cta');
                 }}
                 className={`p-2 rounded-xl border text-left transition-all ${aiStyle === 'boton_cta'
-                  ? 'border-[#FF2B44] bg-[#FF2B44]/10 text-[#FF2B44]'
+                  ? 'border-[#D94F4F] bg-[#D94F4F]/10 text-[#D94F4F]'
                   : 'border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700'
                   }`}
               >
@@ -1059,8 +1059,8 @@ export function GlobalLiveVisualEditor() {
       {/* MODAL PARA CAMBIAR ENLACE (HREF) */}
       {showLinkModal && (
         <div role="presentation" className="fixed inset-0 z-[9999999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-label="Editar destino del enlace" className="bg-[#0b0b10] border border-[#00E5FF] p-5 rounded-2xl max-w-md w-full text-white font-mono shadow-2xl">
-            <h3 className="text-sm font-bold text-[#00E5FF] mb-3 flex items-center gap-2">
+          <div role="dialog" aria-modal="true" aria-label="Editar destino del enlace" className="bg-[#0b0b10] border border-[#ecb613] p-5 rounded-2xl max-w-md w-full text-white font-mono shadow-2xl">
+            <h3 className="text-sm font-bold text-[#ecb613] mb-3 flex items-center gap-2">
               <LinkIcon className="w-4 h-4" /> EDITAR DESTINO DEL ENLACE (HREF)
             </h3>
             <p className="text-xs text-neutral-400 mb-3">Introduce la ruta interna o URL de destino para este botón o enlace:</p>
@@ -1069,7 +1069,7 @@ export function GlobalLiveVisualEditor() {
               value={linkUrlInput}
               onChange={(e) => setLinkUrlInput(e.target.value)}
               placeholder="/reservar/solista, /fincas, https://..."
-              className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white mb-4 outline-none focus:border-[#00E5FF]"
+              className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white mb-4 outline-none focus:border-[#ecb613]"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -1080,7 +1080,7 @@ export function GlobalLiveVisualEditor() {
               </button>
               <button
                 onClick={handleSaveLinkModal}
-                className="px-4 py-1.5 bg-[#00E5FF] text-black font-bold rounded-xl text-xs"
+                className="px-4 py-1.5 bg-[#ecb613] text-black font-bold rounded-xl text-xs"
               >
                 Actualizar Enlace
               </button>

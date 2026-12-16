@@ -495,8 +495,8 @@ export default function AfiliadosAdminCatminPage() {
       {/* ===================================================================== */}
       <div className="grid grid-cols-3 gap-3">
         <SplitBar label="80% Artista Ejecutor" pct={80} color="#ecb613" />
-        <SplitBar label="10% Infraestructura EAR" pct={10} color="#00E5FF" />
-        <SplitBar label="10% VIMUME Social" pct={10} color="#FF2B44" />
+        <SplitBar label="10% Infraestructura EAR" pct={10} color="#ecb613" />
+        <SplitBar label="10% VIMUME Social" pct={10} color="#D94F4F" />
       </div>
 
       {/* ===================================================================== */}

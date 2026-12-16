@@ -89,7 +89,7 @@ export default function PublicSchedulerPage() {
       <section className="relative min-h-[90vh] flex flex-col justify-center items-center pt-32 pb-20 px-4 text-center overflow-hidden">
         
         {/* RESPLANDOR AMBIENTAL */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-b from-[#ecb613]/15 via-[#FF2B44]/10 to-transparent blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-b from-[#ecb613]/15 via-[#D94F4F]/10 to-transparent blur-[120px] pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
           

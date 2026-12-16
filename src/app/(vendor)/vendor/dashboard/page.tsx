@@ -98,7 +98,7 @@ export default function VendorDashboardPage() {
   return (
     <main className="min-h-screen bg-[#030305] text-zinc-100 font-sans p-6 sm:p-12 overflow-x-hidden relative">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#ecb613]/5 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#00E5FF]/5 blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#ecb613]/5 blur-[100px] rounded-full pointer-events-none" />
 
       <section className="relative z-10 max-w-6xl mx-auto space-y-12">
         <header className="space-y-3">
@@ -118,8 +118,8 @@ export default function VendorDashboardPage() {
           <KpiCard
             label="Pendientes (SLA 24h)"
             value={String(pendingCount)}
-            icon={<Clock className="w-5 h-5 text-[#00E5FF]" />}
-            valueColor="text-[#00E5FF]"
+            icon={<Clock className="w-5 h-5 text-[#ecb613]" />}
+            valueColor="text-[#ecb613]"
           />
           <KpiCard
             label="Aceptadas"

@@ -207,7 +207,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     name: 'Música en Directo & Shows S-Class',
     allocated: 0,
     isLocked: false,
-    color: '#FF2B44', // Rubí Diamante
+    color: '#D94F4F', // Rubí Diamante
     icon: Music,
     apiCategory: 'musica',
     routeHref: '/artistas',
@@ -220,7 +220,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     name: 'Fotografía & Cinematografía',
     allocated: 0,
     isLocked: false,
-    color: '#00E5FF', // Cyan Eléctrico
+    color: '#ecb613', // Cyan Eléctrico
     icon: Camera,
     apiCategory: 'foto',
     routeHref: '/proveedores?categoria=foto',
@@ -428,8 +428,8 @@ function sha256HexSync(text: string): string {
 const RADAR_TRADES = [
   { key: 'finca', label: 'Espacios & Fincas', icon: Building2, count: '9.978', color: '#ecb613' },
   { key: 'catering', label: 'Catering & Gastro', icon: Utensils, count: '4.494', color: '#f59e0b' },
-  { key: 'musica', label: 'Música & Artistas', icon: Music, count: '6.710', color: '#FF2B44' },
-  { key: 'foto', label: 'Foto & Vídeo', icon: Camera, count: '36.517', color: '#00E5FF' },
+  { key: 'musica', label: 'Música & Artistas', icon: Music, count: '6.710', color: '#D94F4F' },
+  { key: 'foto', label: 'Foto & Vídeo', icon: Camera, count: '36.517', color: '#ecb613' },
   { key: 'decoracion', label: 'Flores & Decoración', icon: Palette, count: '1.750', color: '#a855f7' },
   { key: 'servicios', label: 'Ceremonia & Planners', icon: Heart, count: '9.350', color: '#f43f5e' },
   { key: 'moda', label: 'Moda Nupcial', icon: Sparkles, count: '8.985', color: '#fb7185' },
@@ -1018,7 +1018,7 @@ export default function SovereignBudgetPlanner() {
       <div className="relative rounded-[2.5rem] bg-gradient-to-b from-[#0c0c14] via-[#07070b] to-[#040407] border border-white/15 p-6 sm:p-10 lg:p-12 shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden">
         {/* Glow de Aura Imperial */}
         <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 bg-gradient-radial from-[#ecb613]/15 via-transparent to-transparent blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 bg-gradient-radial from-[#00E5FF]/10 via-transparent to-transparent blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 bg-gradient-radial from-[#ecb613]/10 via-transparent to-transparent blur-[120px]" />
 
         <div className="relative z-10 space-y-8">
 
@@ -1102,7 +1102,7 @@ export default function SovereignBudgetPlanner() {
             <div className="p-5 rounded-3xl bg-[#0e0e17] border border-white/10 space-y-2">
               <div className="flex justify-between items-center text-xs font-mono text-zinc-400">
                 <span className="uppercase font-bold tracking-wider">Invitados (Aforo Pax)</span>
-                <Users size={14} className="text-[#00E5FF]" />
+                <Users size={14} className="text-[#ecb613]" />
               </div>
               <input
                 type="number"
@@ -1111,7 +1111,7 @@ export default function SovereignBudgetPlanner() {
                 value={paxCount}
                 onChange={(e) => setPaxCount(Math.max(1, Number(e.target.value)))}
                 aria-label="Número de invitados"
-                className="w-full bg-transparent text-2xl sm:text-3xl font-black font-mono text-white outline-none focus:text-[#00E5FF] transition"
+                className="w-full bg-transparent text-2xl sm:text-3xl font-black font-mono text-white outline-none focus:text-[#ecb613] transition"
               />
               <span className="text-[10px] font-mono text-zinc-500 block pt-1">
                 Coste medio: {totalBudget > 0 && paxCount > 0 ? `${(totalBudget / paxCount).toFixed(0)} € / invitado` : '0 €/pax'}
@@ -1329,7 +1329,7 @@ export default function SovereignBudgetPlanner() {
       <div className={`rounded-3xl border p-5 sm:p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all ${
         themeMode === 'champagne'
           ? 'bg-gradient-to-r from-[#ecb613]/15 via-[#f5f1e8] to-[#ebe3d3] border-[#d8cdb8]'
-          : 'bg-gradient-to-r from-[#ecb613]/10 via-[#0d0d18] to-[#00E5FF]/5 border-[#ecb613]/30'
+          : 'bg-gradient-to-r from-[#ecb613]/10 via-[#0d0d18] to-[#ecb613]/5 border-[#ecb613]/30'
       }`}>
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ecb613] to-amber-600 text-black flex flex-col items-center justify-center font-black shadow-[0_0_20px_rgba(236,182,19,0.35)] shrink-0">
@@ -1797,7 +1797,7 @@ export default function SovereignBudgetPlanner() {
 
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
             <span className="text-zinc-400">10% Retorno Social VIMUME</span>
-            <span className="text-xl font-black text-[#00E5FF] block">{vimumeSplit.toLocaleString()} €</span>
+            <span className="text-xl font-black text-[#ecb613] block">{vimumeSplit.toLocaleString()} €</span>
             <span className="text-[10px] text-zinc-400">
               Deducción fiscal de hasta <strong>{fiscalDeductionMax.toFixed(0)} €</strong> (Ley 49/2002)
             </span>

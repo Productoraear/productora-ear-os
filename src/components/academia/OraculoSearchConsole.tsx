@@ -91,9 +91,9 @@ const ResultItem = React.memo(function ResultItem({ result }: ResultItemProps) {
         role="article"
         aria-labelledby={`${itemId}-title`}
         aria-describedby={`${itemId}-excerpt`}
-        className="flex gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-[#FF2B44]/30 focus-within:border-[#FF2B44]/40"
+        className="flex gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-[#D94F4F]/30 focus-within:border-[#D94F4F]/40"
       >
-        <span className="mt-0.5 text-[#FF2B44]" aria-hidden="true">
+        <span className="mt-0.5 text-[#D94F4F]" aria-hidden="true">
           {KIND_ICON[result.kind]}
         </span>
         <div className="min-w-0">
@@ -203,11 +203,11 @@ export default function OraculoSearchConsole() {
   return (
     <section
       aria-labelledby={`${inputId}-title`}
-      className="rounded-[2rem] border border-[#FF2B44]/20 bg-[#030305] p-6 md:p-8"
+      className="rounded-[2rem] border border-[#D94F4F]/20 bg-[#030305] p-6 md:p-8"
     >
       <header className="mb-5 flex items-center gap-3">
         <div
-          className="rounded-xl border border-[#FF2B44]/30 bg-[#FF2B44]/5 p-2 text-[#FF2B44]"
+          className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 p-2 text-[#D94F4F]"
           aria-hidden="true"
         >
           <Suspense fallback={<span className="inline-block h-[18px] w-[18px]" aria-hidden="true" />}>
@@ -256,7 +256,7 @@ export default function OraculoSearchConsole() {
           aria-autocomplete="list"
           autoComplete="off"
           spellCheck={false}
-          className="w-full rounded-2xl border border-white/10 bg-black/60 py-4 pl-11 pr-4 text-sm text-white placeholder:text-white/25 focus:border-[#FF2B44]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2B44]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="w-full rounded-2xl border border-white/10 bg-black/60 py-4 pl-11 pr-4 text-sm text-white placeholder:text-white/25 focus:border-[#D94F4F]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
         />
       </form>
 
@@ -272,7 +272,7 @@ export default function OraculoSearchConsole() {
             onClick={() => handleQuickQuery(q)}
             aria-label={`Consultar: ${q}`}
             aria-pressed={query === q}
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/50 transition-all hover:border-[#FF2B44]/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2B44]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/50 transition-all hover:border-[#D94F4F]/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
           >
             {q}
           </button>

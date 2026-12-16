@@ -80,7 +80,7 @@ export default function Sha256StreamingBar({
         </span>
       </div>
       <p
-        className="text-[11px] leading-relaxed font-mono break-all text-[#00E5FF] select-all tabular-nums"
+        className="text-[11px] leading-relaxed font-mono break-all text-[#ecb613] select-all tabular-nums"
         style={{ textShadow: '0 0 8px rgba(0,229,255,0.35)' }}
         aria-label={`Hash SHA-256 del contrato: ${display}`}
       >

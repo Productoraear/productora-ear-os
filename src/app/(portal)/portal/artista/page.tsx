@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Sparkles,
@@ -17,10 +17,12 @@ import {
   Music2,
   Users2,
   Lock,
-  PhoneCall
+  PhoneCall,
+  Upload
 } from 'lucide-react';
 import ArtistPlatformCockpit from '@/components/artists/ArtistPlatformCockpit';
 import ArtistNotificationPreferences from '@/components/artists/ArtistNotificationPreferences';
+import ArtistMediaUploader from '@/components/artists/ArtistMediaUploader';
 import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
@@ -29,7 +31,31 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export default function ArtistPortalHubPage() {
-  const [activeTab, setActiveTab] = useState<'cockpit' | 'agenda' | 'liquidaciones' | 'preferencias'>('cockpit');
+  const [activeTab, setActiveTab] = useState<'resumen' | 'ficha' | 'multimedia' | 'cockpit' | 'agenda' | 'liquidaciones' | 'preferencias'>('resumen');
+  const [specialty, setSpecialty] = useState<'Música en directo' | 'Espectáculos y otras disciplinas'>('Música en directo');
+  const [artistProfile, setArtistProfile] = useState({
+    stageName: 'Edwin Agudelo',
+    baseCity: 'Madrid / Toledo',
+    baseFeeEur: String(TARIFA_BASE_SOLISTA_EUR),
+    riderSummary: 'Bose F1 Model 812 · Microfonía Shure inalámbrica',
+    coverageZones: 'Toda España (52 provincias)',
+    ibanMasked: 'ES•• •••• •••• •••• ••••',
+  });
+  const [savedNotice, setSavedNotice] = useState(false);
+  const [metrics, setMetrics] = useState<{ completionPct?: number; streamsTotal?: number; upcomingShows?: number; status?: string } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/artist/career/metrics', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data) setMetrics(data);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const whatsappHref = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
     'Hola Centralita EAR OS, solicito soporte técnico sobre mi perfil de artista y agenda.'
@@ -75,8 +101,43 @@ export default function ArtistPortalHubPage() {
         </div>
 
         {/* NAVEGACIÓN POR PESTAÑAS DEL CENTRO DE MANDO */}
-        <div className="p-1.5 bg-[#0b0c13] border border-white/10 rounded-2xl max-w-2xl shadow-xl">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        <div className="p-1.5 bg-[#0b0c13] border border-white/10 rounded-2xl max-w-4xl shadow-xl">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
+            <button
+              onClick={() => setActiveTab('resumen')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                activeTab === 'resumen'
+                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <TrendingUp size={14} />
+              <span>Resumen</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('ficha')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                activeTab === 'ficha'
+                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <FileText size={14} />
+              <span>Ficha Artística</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('multimedia')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                activeTab === 'multimedia'
+                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Upload size={14} />
+              <span>Multimedia</span>
+            </button>
             <button
               onClick={() => setActiveTab('cockpit')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
@@ -128,6 +189,149 @@ export default function ArtistPortalHubPage() {
         </div>
 
         {/* CONTENIDO DE PESTAÑAS */}
+        {activeTab === 'resumen' && (
+          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 sm:p-8 space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold">
+                MÉTRICAS DE CARRERA EN VIVO
+              </span>
+              <h2 className="text-2xl font-bold font-syne text-white uppercase">
+                Resumen de Carrera & Completitud
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                <span className="text-zinc-400 uppercase">Completitud Ficha</span>
+                <p className="text-2xl font-black text-[#ecb613]">{metrics?.completionPct ?? 0}%</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                <span className="text-zinc-400 uppercase">Streams Totales</span>
+                <p className="text-2xl font-black text-white">{metrics?.streamsTotal ?? 0}</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                <span className="text-zinc-400 uppercase">Fechas Próximas</span>
+                <p className="text-2xl font-black text-emerald-400">{metrics?.upcomingShows ?? 0}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'ficha' && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSavedNotice(true);
+              setTimeout(() => setSavedNotice(false), 3000);
+            }}
+            className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 sm:p-8 space-y-6 animate-in fade-in duration-200"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold">
+                PERFIL ARTÍSTICO OFICIAL
+              </span>
+              <h2 className="text-2xl font-bold font-syne text-white uppercase">
+                Identidad, Caché, Rider y Datos Fiscales
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-mono text-zinc-400 uppercase">Especialidad:</span>
+              {(['Música en directo', 'Espectáculos y otras disciplinas'] as const).map((sp) => (
+                <button
+                  key={sp}
+                  type="button"
+                  onClick={() => setSpecialty(sp)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-mono border transition ${
+                    specialty === sp
+                      ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold'
+                      : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10'
+                  }`}
+                >
+                  {sp}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <label className="space-y-1.5">
+                <span className="block font-mono uppercase text-zinc-400">Nombre artístico</span>
+                <input
+                  type="text"
+                  value={artistProfile.stageName}
+                  onChange={(e) => setArtistProfile({ ...artistProfile, stageName: e.target.value })}
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                />
+              </label>
+              <label className="space-y-1.5">
+                <span className="block font-mono uppercase text-zinc-400">Base de salida</span>
+                <input
+                  type="text"
+                  value={artistProfile.baseCity}
+                  onChange={(e) => setArtistProfile({ ...artistProfile, baseCity: e.target.value })}
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                />
+              </label>
+              <label className="space-y-1.5">
+                <span className="block font-mono uppercase text-zinc-400">Caché base (€)</span>
+                <input
+                  type="number"
+                  min={350}
+                  value={artistProfile.baseFeeEur}
+                  onChange={(e) => setArtistProfile({ ...artistProfile, baseFeeEur: e.target.value })}
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                />
+              </label>
+              <label className="space-y-1.5">
+                <span className="block font-mono uppercase text-zinc-400">Zona de cobertura</span>
+                <input
+                  type="text"
+                  value={artistProfile.coverageZones}
+                  onChange={(e) => setArtistProfile({ ...artistProfile, coverageZones: e.target.value })}
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                />
+              </label>
+              <label className="space-y-1.5 md:col-span-2">
+                <span className="block font-mono uppercase text-zinc-400">Rider técnico y sonido</span>
+                <input
+                  type="text"
+                  value={artistProfile.riderSummary}
+                  onChange={(e) => setArtistProfile({ ...artistProfile, riderSummary: e.target.value })}
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                />
+              </label>
+              <label className="space-y-1.5 md:col-span-2">
+                <span className="block font-mono uppercase text-zinc-400">Datos fiscales / IBAN de liquidación</span>
+                <input
+                  type="text"
+                  value={artistProfile.ibanMasked}
+                  onChange={(e) => setArtistProfile({ ...artistProfile, ibanMasked: e.target.value })}
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-bold text-xs font-mono uppercase tracking-wider hover:brightness-110 transition"
+              >
+                Guardar ficha artística
+              </button>
+              {savedNotice && (
+                <span className="text-xs font-mono text-emerald-400">
+                  Ficha artística actualizada en sesión.
+                </span>
+              )}
+            </div>
+          </form>
+        )}
+
+        {activeTab === 'multimedia' && (
+          <div className="animate-in fade-in duration-200">
+            <ArtistMediaUploader />
+          </div>
+        )}
+
         {activeTab === 'cockpit' && (
           <div className="space-y-8 animate-in fade-in duration-200">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">

@@ -213,11 +213,11 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
       // Pines origen (Hub Méntrida) y destino (Madrid).
       ctx.beginPath();
       ctx.arc(origin.x, origin.y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#00E5FF';
+      ctx.fillStyle = '#ecb613';
       ctx.fill();
       ctx.beginPath();
       ctx.arc(dest.x, dest.y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#FF2B44';
+      ctx.fillStyle = '#D94F4F';
       ctx.fill();
 
       rafRef.current = requestAnimationFrame(render);

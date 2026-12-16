@@ -104,7 +104,7 @@ export default function DomainParallaxStage({ domain }: DomainParallaxStageProps
 
       {domain === 'b2g' && (
         <div data-depth="0.4" className="absolute right-[8%] top-[12%] h-[70%] w-[min(22vw,160px)]">
-          <svg viewBox="0 0 120 240" className="h-full w-full" fill="none" stroke="#00E5FF" strokeOpacity="0.45" strokeWidth="1">
+          <svg viewBox="0 0 120 240" className="h-full w-full" fill="none" stroke="#ecb613" strokeOpacity="0.45" strokeWidth="1">
             <rect x="20" y="10" width="80" height="30" />
             <rect x="20" y="50" width="80" height="30" />
             <rect x="20" y="90" width="80" height="30" />

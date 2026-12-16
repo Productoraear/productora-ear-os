@@ -177,8 +177,8 @@ export default function AffiliateV2SovereignPanel() {
                         </div>
                         <div className="space-y-2">
                             <SplitRow label="Artista Ejecutor" pct={80} color="#ecb613" />
-                            <SplitRow label="Infraestructura EAR OS" pct={10} color="#00E5FF" />
-                            <SplitRow label="Impacto VIMUME" pct={10} color="#FF2B44" />
+                            <SplitRow label="Infraestructura EAR OS" pct={10} color="#ecb613" />
+                            <SplitRow label="Impacto VIMUME" pct={10} color="#D94F4F" />
                         </div>
                         <div className="p-3 rounded-xl bg-black/40 border border-white/5 text-[11px] text-zinc-400 font-mono leading-relaxed">
                             Tu comisión ({profile?.commissionRate ?? 10}%) se devenga sobre la cuota de infraestructura EAR OS.

@@ -146,10 +146,10 @@ export function RealtimeTelemetryBanner({
       >
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E5FF] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00E5FF]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ecb613] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ecb613]" />
           </span>
-          <span className="font-mono text-[#00E5FF] uppercase tracking-wider text-[11px] font-semibold">
+          <span className="font-mono text-[#ecb613] uppercase tracking-wider text-[11px] font-semibold">
             Telemetría S-Class Live
           </span>
         </div>
@@ -168,12 +168,12 @@ export function RealtimeTelemetryBanner({
           </span>
           <span className="text-zinc-700">•</span>
           <span>
-            <strong className="text-[#00E5FF]">{snapshot.slaResponseMinutes} min</strong> SLA
+            <strong className="text-[#ecb613]">{snapshot.slaResponseMinutes} min</strong> SLA
           </span>
         </div>
 
         <div className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[10px] font-mono text-zinc-400">
-          <Fingerprint className="w-3 h-3 text-[#00E5FF]" />
+          <Fingerprint className="w-3 h-3 text-[#ecb613]" />
           <span>SHA-256:</span>
           <span className="text-zinc-200">{snapshot.sha256Digest.slice(0, 8)}...</span>
         </div>
@@ -188,14 +188,14 @@ export function RealtimeTelemetryBanner({
     >
       {/* Background glow cyan */}
       <div
-        className="absolute top-0 right-1/4 w-96 h-32 bg-[#00E5FF]/5 rounded-full blur-3xl pointer-events-none"
+        className="absolute top-0 right-1/4 w-96 h-32 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Header telemetry status */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-800/80 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] shadow-inner">
+          <div className="w-9 h-9 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] shadow-inner">
             <Radio className="w-4 h-4 animate-pulse" />
           </div>
           <div>
@@ -203,8 +203,8 @@ export function RealtimeTelemetryBanner({
               <h3 className="text-sm font-bold font-['Syne'] text-white tracking-wide uppercase">
                 Telemetría Operativa en Tiempo Real
               </h3>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#00E5FF] text-[10px] font-mono font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-ping" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] animate-ping" />
                 STREAM ACTIVO
               </span>
             </div>
@@ -220,9 +220,9 @@ export function RealtimeTelemetryBanner({
             title={`Firma Criptográfica SHA-256 de Telemetría: ${snapshot.sha256Digest}`}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-zinc-700/60 text-xs font-mono text-zinc-300 shadow-md"
           >
-            <Fingerprint className="w-3.5 h-3.5 text-[#00E5FF]" />
+            <Fingerprint className="w-3.5 h-3.5 text-[#ecb613]" />
             <span className="text-[11px] text-zinc-400">SHA-256:</span>
-            <span className="text-[#00E5FF] font-semibold tracking-wider">
+            <span className="text-[#ecb613] font-semibold tracking-wider">
               {snapshot.sha256Digest.slice(0, 10)}…{snapshot.sha256Digest.slice(-6)}
             </span>
           </div>
@@ -241,12 +241,12 @@ export function RealtimeTelemetryBanner({
       {/* Metrics 5-Card Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5 lg:gap-4 mt-5 relative z-10">
         {/* Metric 1: 24h Inquiries */}
-        <div className="p-3.5 rounded-xl bg-[#08080c]/80 border border-zinc-800/80 hover:border-[#00E5FF]/40 transition group">
+        <div className="p-3.5 rounded-xl bg-[#08080c]/80 border border-zinc-800/80 hover:border-[#ecb613]/40 transition group">
           <div className="flex items-center justify-between text-zinc-400 text-xs mb-1.5">
             <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
               Solicitudes 24h
             </span>
-            <Activity className="w-3.5 h-3.5 text-[#00E5FF] group-hover:scale-110 transition" />
+            <Activity className="w-3.5 h-3.5 text-[#ecb613] group-hover:scale-110 transition" />
           </div>
           <div className="text-xl lg:text-2xl font-bold font-mono text-white tracking-tight">
             {snapshot.activeRequests24h}
@@ -274,14 +274,14 @@ export function RealtimeTelemetryBanner({
         </div>
 
         {/* Metric 3: Saturday Occupancy */}
-        <div className="p-3.5 rounded-xl bg-[#08080c]/80 border border-zinc-800/80 hover:border-[#00E5FF]/40 transition group">
+        <div className="p-3.5 rounded-xl bg-[#08080c]/80 border border-zinc-800/80 hover:border-[#ecb613]/40 transition group">
           <div className="flex items-center justify-between text-zinc-400 text-xs mb-1.5">
             <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
               Ocupación Sábados
             </span>
-            <Calendar className="w-3.5 h-3.5 text-[#00E5FF] group-hover:scale-110 transition" />
+            <Calendar className="w-3.5 h-3.5 text-[#ecb613] group-hover:scale-110 transition" />
           </div>
-          <div className="text-xl lg:text-2xl font-bold font-mono text-[#00E5FF] tracking-tight">
+          <div className="text-xl lg:text-2xl font-bold font-mono text-[#ecb613] tracking-tight">
             {snapshot.seasonSaturdayOccupancyPct}%
           </div>
           <div className="text-[10px] font-mono text-zinc-400 mt-1">

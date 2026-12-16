@@ -144,8 +144,8 @@ export default function AfiliadosPage() {
             </div>
           </div>
 
-          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 backdrop-blur-md transition-all duration-300 hover:border-[#00E5FF]/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#00E5FF]/10">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#00E5FF] mb-3 transition-transform duration-300 group-hover:translate-x-0.5">
+          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 backdrop-blur-md transition-all duration-300 hover:border-[#ecb613]/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#ecb613]/10">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#ecb613] mb-3 transition-transform duration-300 group-hover:translate-x-0.5">
               02 · Blindaje VIP
             </div>
             <h3 className="text-xl font-bold text-white mb-2">
@@ -205,8 +205,8 @@ export default function AfiliadosPage() {
                 ({comisionPctLabel}% de honorarios brutos concertados).
               </p>
             </div>
-            <div className="group p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2 transition-all duration-300 hover:border-[#00E5FF]/40 hover:bg-black/60 hover:-translate-y-0.5">
-              <span className="text-xs text-neutral-400 uppercase font-mono transition-colors duration-300 group-hover:text-[#00E5FF]">
+            <div className="group p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2 transition-all duration-300 hover:border-[#ecb613]/40 hover:bg-black/60 hover:-translate-y-0.5">
+              <span className="text-xs text-neutral-400 uppercase font-mono transition-colors duration-300 group-hover:text-[#ecb613]">
                 Sonorización &amp; Iluminación
               </span>
               <div className="text-lg font-bold text-white">

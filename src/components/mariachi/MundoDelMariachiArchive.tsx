@@ -23,8 +23,8 @@ import {
 /** Acento cromático por familia estilística (un solo tono dominante por bloque). */
 const CATEGORY_ACCENT: Readonly<Record<MariachiSongCategory, string>> = Object.freeze({
   bolero: 'text-[#ecb613] border-[#ecb613]/25 bg-[#ecb613]/5',
-  ranchera: 'text-[#FF2B44] border-[#FF2B44]/20 bg-[#FF2B44]/5',
-  huapango: 'text-[#00E5FF] border-[#00E5FF]/20 bg-[#00E5FF]/5',
+  ranchera: 'text-[#D94F4F] border-[#D94F4F]/20 bg-[#D94F4F]/5',
+  huapango: 'text-[#ecb613] border-[#ecb613]/20 bg-[#ecb613]/5',
   popular: 'text-[#f5c531] border-[#f5c531]/20 bg-[#f5c531]/5',
   clasico: 'text-zinc-200 border-white/20 bg-white/5',
 });

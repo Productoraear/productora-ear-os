@@ -219,11 +219,11 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
       {data.dataMode === 'DB_OFFLINE' && (
         <div
           role="status"
-          className="rounded-2xl border border-[#FF2B44]/40 bg-[#FF2B44]/10 px-4 py-3 flex items-start gap-3"
+          className="rounded-2xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-4 py-3 flex items-start gap-3"
         >
-          <Shield className="w-4 h-4 text-[#FF2B44] shrink-0 mt-0.5" />
+          <Shield className="w-4 h-4 text-[#D94F4F] shrink-0 mt-0.5" />
           <div className="text-xs">
-            <p className="font-bold text-[#FF2B44] uppercase font-mono tracking-wider">
+            <p className="font-bold text-[#D94F4F] uppercase font-mono tracking-wider">
               Sin datos de tesorería · PostgreSQL no responde
             </p>
             <p className="text-zinc-300 mt-1">
@@ -231,7 +231,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
               este panel solo enseña dinero que existe en la base de datos.
             </p>
             {data.dbFailure && (
-              <p className="mt-1.5 font-mono text-[11px] text-[#FF2B44]/90 break-words">
+              <p className="mt-1.5 font-mono text-[11px] text-[#D94F4F]/90 break-words">
                 {data.dbFailure.kind} · code={data.dbFailure.code} → {data.dbFailure.action}
               </p>
             )}

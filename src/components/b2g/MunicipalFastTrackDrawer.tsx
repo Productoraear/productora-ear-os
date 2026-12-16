@@ -163,7 +163,7 @@ export default function MunicipalFastTrackDrawer() {
               />
               <div className="text-[10px] font-mono text-zinc-500 mt-1 flex justify-between">
                 <span>Mínimo: 1.000 €</span>
-                <span className={amountEur > AJUSTE_PREVENTIVO_B2G_EUR ? 'text-[#FF2B44] font-bold' : 'text-zinc-400'}>
+                <span className={amountEur > AJUSTE_PREVENTIVO_B2G_EUR ? 'text-[#D94F4F] font-bold' : 'text-zinc-400'}>
                   Techo Preventivo: {AJUSTE_PREVENTIVO_B2G_EUR.toFixed(2)} €
                 </span>
               </div>

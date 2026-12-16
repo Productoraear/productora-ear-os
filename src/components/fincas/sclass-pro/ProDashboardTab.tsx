@@ -93,9 +93,9 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
         <div className="p-5 rounded-2xl bg-[#09090b] border border-zinc-800 shadow-lg space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-zinc-400 flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-[#00E5FF]" /> Impresiones
+              <Eye className="w-3.5 h-3.5 text-[#ecb613]" /> Impresiones
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
               Histórico
             </span>
           </div>
@@ -210,7 +210,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
         <div className="absolute top-0 right-0 w-80 h-80 bg-rose-500/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="space-y-2 mb-6">
-          <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#FF2B44]/10 border border-[#FF2B44]/30 text-[#FF2B44]">
+          <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F]">
             DICTAMEN FINANCIERO DEMOLEDOR
           </span>
           <h3 className="text-xl sm:text-2xl font-black font-syne text-white uppercase tracking-tight">

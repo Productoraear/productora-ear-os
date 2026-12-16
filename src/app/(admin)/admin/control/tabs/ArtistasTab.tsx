@@ -328,7 +328,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
             {sessionExpired ? (
                 <div
                     role="alert"
-                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#FF2B44]"
+                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]"
                 >
                     <p className="flex items-center gap-2 font-semibold">
                         <AlertTriangle className="h-4 w-4" aria-hidden="true" />
@@ -336,7 +336,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     </p>
                     <Link
                         href="/login?from=/admin/control"
-                        className="rounded-full border border-[#FF2B44]/40 bg-[#FF2B44]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#FF2B44]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2B44]"
+                        className="rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
                     >
                         Volver a iniciar sesión
                     </Link>
@@ -348,8 +348,8 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     <div
                         className={`mb-4 rounded-2xl border p-4 text-sm ${
                             notice.kind === 'ok'
-                                ? 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]'
-                                : 'border-[#FF2B44]/30 bg-[#FF2B44]/10 text-[#FF2B44]'
+                                ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+                                : 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
                         }`}
                     >
                         <p className="flex items-center gap-2 font-semibold">
@@ -377,7 +377,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     <span className="sr-only">Cargando artistas…</span>
                 </div>
             ) : loadError !== null ? (
-                <div className="rounded-2xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 p-4 text-sm text-[#FF2B44]">
+                <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]">
                     <p className="font-semibold">
                         Error {loadError.status !== 0 ? `HTTP ${loadError.status}` : 'de red'} ·{' '}
                         {loadError.code}
@@ -386,7 +386,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="mt-3 rounded-full border border-[#FF2B44]/40 bg-[#FF2B44]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#FF2B44]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2B44]"
+                        className="mt-3 rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
                     >
                         Reintentar
                     </button>
@@ -604,7 +604,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                             {formError !== null ? (
                                 <p
                                     role="alert"
-                                    className="rounded-xl border border-[#FF2B44]/30 bg-[#FF2B44]/10 px-3 py-2 text-xs text-[#FF2B44]"
+                                    className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-3 py-2 text-xs text-[#D94F4F]"
                                 >
                                     {formError}
                                 </p>
@@ -644,7 +644,7 @@ function StatusPill({ value }: { value?: string | null }): ReactElement {
     const label = typeof value === 'string' && value.trim().length > 0 ? value.trim() : 'SIN ESTADO';
     const tone =
         label === 'PUBLISHED'
-            ? 'border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[#00E5FF]'
+            ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
             : label === 'PAUSED'
               ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
               : 'border-white/15 bg-white/5 text-white/60';

@@ -28,7 +28,7 @@ export interface FixtureGlyphProps {
 
 /** Acento plano por elemento (UNSLOP §4 · paleta OLED S-Class). */
 export const FIXTURE_ACCENT: Readonly<Record<FixtureKind, string>> = Object.freeze({
-  dancefloor: '#00E5FF',
+  dancefloor: '#ecb613',
   cakeTable: '#f4a1c0',
   bar: '#ecb613',
   stage: '#8b8bf5',
@@ -69,8 +69,8 @@ export const FIXTURE_ACCENT: Readonly<Record<FixtureKind, string>> = Object.free
   lectern: '#e4d5b7',
   'centerpiece-low': '#57d99a',
   'candelabra-tall': '#ecb613',
-  photocall: '#00E5FF',
-  'photobooth-360': '#00E5FF',
+  photocall: '#ecb613',
+  'photobooth-360': '#ecb613',
   'cake-table': '#f4a1c0',
   'candy-bar': '#f4a1c0',
   'jamon-corner': '#e07a5f',

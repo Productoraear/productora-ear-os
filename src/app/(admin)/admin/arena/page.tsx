@@ -61,8 +61,8 @@ class ArenaErrorBoundary extends Component<ArenaErrorBoundaryProps, ArenaErrorBo
     if (this.state.hasError) {
       return (
         <div className="p-6 md:p-8 max-w-3xl mx-auto">
-          <div className="rounded-2xl border border-[#FF2B44]/40 bg-[#0a0508] p-6 space-y-4">
-            <div className="flex items-center gap-2 text-[#FF2B44] text-xs font-mono font-bold tracking-widest uppercase">
+          <div className="rounded-2xl border border-[#D94F4F]/40 bg-[#0a0508] p-6 space-y-4">
+            <div className="flex items-center gap-2 text-[#D94F4F] text-xs font-mono font-bold tracking-widest uppercase">
               <AlertTriangle className="w-4 h-4" /> Arena Runtime Fault
             </div>
             <h2 className="text-xl font-extrabold text-white font-syne">
@@ -210,7 +210,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-mono font-bold text-[#ecb613] flex items-center gap-2 uppercase tracking-wider">
-            <Flame className="w-4 h-4 text-[#FF2B44]" /> Batalla Activa de Conversión (Side-by-Side)
+            <Flame className="w-4 h-4 text-[#D94F4F]" /> Batalla Activa de Conversión (Side-by-Side)
           </h2>
           <span className="text-xs font-mono text-neutral-500">
             Vota por la variante con mayor poder persuasivo para elevar su ranking Elo

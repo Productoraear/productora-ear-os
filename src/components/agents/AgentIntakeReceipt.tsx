@@ -90,7 +90,7 @@ export function AgentIntakeReceipt({ result, className = '' }: AgentIntakeReceip
             {step.ok ? (
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
             ) : (
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF2B44]" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D94F4F]" aria-hidden="true" />
             )}
             <span className="min-w-0">
               <span className="block font-mono text-[11px] text-white/70">{step.agent}</span>

@@ -268,7 +268,7 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
               <motion.p
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-4 text-sm text-[#FF2B44] flex items-center gap-2"
+                className="mt-4 text-sm text-[#D94F4F] flex items-center gap-2"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 {error}

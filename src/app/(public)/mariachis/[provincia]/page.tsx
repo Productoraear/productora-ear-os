@@ -140,7 +140,7 @@ export default async function EduardoMartinezMasterPage({
               <div className="text-[11px] font-mono text-zinc-400 mt-0.5">Parejas Recomiendan</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#09090d]/80 border border-white/10 text-center">
-              <div className="text-2xl font-black text-[#00E5FF] font-mono">350 pax</div>
+              <div className="text-2xl font-black text-[#ecb613] font-mono">350 pax</div>
               <div className="text-[11px] font-mono text-zinc-400 mt-0.5">Aforo Máximo Grupo</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#09090d]/80 border border-white/10 text-center">
@@ -171,7 +171,7 @@ export default async function EduardoMartinezMasterPage({
 
             <a
               href={calendarVisitHref}
-              className="px-6 py-4 rounded-2xl bg-[#00E5FF]/10 text-[#7DF0FF] font-semibold text-sm sm:text-base hover:bg-[#00E5FF]/20 transition-all border border-[#00E5FF]/40 flex items-center gap-2.5 backdrop-blur-md"
+              className="px-6 py-4 rounded-2xl bg-[#ecb613]/10 text-[#7DF0FF] font-semibold text-sm sm:text-base hover:bg-[#ecb613]/20 transition-all border border-[#ecb613]/40 flex items-center gap-2.5 backdrop-blur-md"
             >
               <CalendarCheck className="w-5 h-5" />
               <span>Solicitar visita técnica</span>

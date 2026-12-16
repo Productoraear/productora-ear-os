@@ -151,7 +151,7 @@ function EspacioLoginForm() {
 
                 <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-6">
                     {error && (
-                        <div className="flex items-start gap-2 p-3 rounded-2xl bg-[#FF2B44]/10 border border-[#FF2B44]/30 text-[#ff8a99] text-xs">
+                        <div className="flex items-start gap-2 p-3 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#ff8a99] text-xs">
                             <AlertCircle size={15} className="shrink-0 mt-0.5" />
                             <span>{error}</span>
                         </div>

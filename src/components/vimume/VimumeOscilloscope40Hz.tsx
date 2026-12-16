@@ -166,7 +166,7 @@ export default function VimumeOscilloscope40Hz({
           ctx.lineTo(x, y);
         }
       }
-      ctx.strokeStyle = '#00E5FF';
+      ctx.strokeStyle = '#ecb613';
       ctx.lineWidth = 2;
       ctx.shadowColor = 'rgba(0, 229, 255, 0.55)';
       ctx.shadowBlur = 12;
@@ -201,11 +201,11 @@ export default function VimumeOscilloscope40Hz({
       <div className="absolute top-0 right-0 w-72 h-72 bg-[#8b5cf6]/10 blur-[100px] pointer-events-none" />
       <div className="relative z-10 flex items-center justify-between pb-4 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-[#00E5FF]/10 border border-[#00E5FF]/30">
-            <AudioWaveform className="w-5 h-5 text-[#00E5FF]" />
+          <div className="p-2.5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30">
+            <AudioWaveform className="w-5 h-5 text-[#ecb613]" />
           </div>
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-widest text-[#00E5FF] font-bold">
+            <p className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold">
               Osciloscopio Neuroacústico
             </p>
             <h4 className="text-2xl font-black font-syne tracking-tight">40 Hz GAMMA</h4>
@@ -232,7 +232,7 @@ export default function VimumeOscilloscope40Hz({
         />
 
         <div className="flex flex-row md:flex-col gap-4 md:gap-6">
-          <MetricRing value={rmsLevel} label="Nivel RMS" accent="#00E5FF" />
+          <MetricRing value={rmsLevel} label="Nivel RMS" accent="#ecb613" />
           <MetricRing value={VIMUME_SENIOR_SSOT.GAMMA_FREQUENCY_HZ / 0.55} label="Portadora" accent="#8b5cf6" />
         </div>
       </div>

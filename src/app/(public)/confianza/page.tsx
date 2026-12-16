@@ -52,8 +52,8 @@ interface StateStyle {
 const STATE_STYLES: Record<EvidenceState, StateStyle> = {
   FACHADA: {
     label: 'Fachada',
-    badge: 'border-[#FF2B44]/50 bg-[#FF2B44]/12 text-[#ff8d99]',
-    dot: 'bg-[#FF2B44]',
+    badge: 'border-[#D94F4F]/50 bg-[#D94F4F]/12 text-[#ff8d99]',
+    dot: 'bg-[#D94F4F]',
     description: 'La interfaz responde, pero el motor o la escritura no existe. Se trata como defecto, no como pendiente.',
   },
   SOSPECHOSO: {
@@ -203,7 +203,7 @@ export default function ConfianzaPage() {
         </div>
 
         {ledger.deployBlocked && (
-          <div className="mb-6 rounded-3xl border border-[#FF2B44]/40 bg-[#FF2B44]/[0.06] p-6">
+          <div className="mb-6 rounded-3xl border border-[#D94F4F]/40 bg-[#D94F4F]/[0.06] p-6">
             <h2 className="m-0 text-lg font-semibold tracking-tight text-[#ff8d99]">
               Deploy bloqueado por el ledger
             </h2>
