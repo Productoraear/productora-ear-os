@@ -32,6 +32,15 @@ import {
   discardProviderInDraft,
   selectProviderInDraft,
 } from '@/lib/presupuesto/shared-selection-store';
+import {
+  AFFILIATE_PARTNER_CREDIT_PCT,
+  CONTACT_DIRECT_UNLOCK_EUR,
+  DIRECTORY_UNCLAIMED_COMMISSION_PCT,
+  canAddToFreeComparator,
+  isFreeDirectoryListing,
+  isPre2025Listing,
+  type MarketplaceEventType,
+} from '@/lib/providers/marketplace-rules';
 import { AirbnbVendorListingCard } from '@/components/providers/AirbnbVendorListingCard';
 import { BentoFilterBar, type CategoryItem, type SubcategoryItem } from '@/components/providers/BentoFilterBar';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
@@ -574,6 +583,12 @@ export function ProveedoresDirectoryClient({
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [activeModalProvider, setActiveModalProvider] = useState<ProviderItem | null>(null);
+  const [eventType, setEventType] = useState<MarketplaceEventType>('todos');
+  const [showMapView, setShowMapView] = useState<boolean>(false);
+  const [comparatorItems, setComparatorItems] = useState<ProviderItem[]>([]);
+  const [comparatorNotice, setComparatorNotice] = useState<string | null>(null);
+  const [unlockNotice, setUnlockNotice] = useState<string | null>(null);
+  const [optOutConfirmOpen, setOptOutConfirmOpen] = useState<boolean>(false);
   const [claimModalProvider, setClaimModalProvider] = useState<{
     id: string;
     name: string;
@@ -1103,6 +1118,138 @@ export function ProveedoresDirectoryClient({
           totalResults={effectiveTotal}
         />
 
+        {/* FILTRO TIPO DE EVENTO + TOGGLE MAPA 52 PROVINCIAS + COMPARADOR GRATUITAS */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#07070B] px-4 py-3 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Tipo de evento">
+            {(
+              [
+                ['todos', 'Todos los eventos'],
+                ['boda', 'Boda'],
+                ['empresa', 'Empresa'],
+                ['ayuntamiento', 'Ayuntamiento'],
+                ['privado', 'Privado'],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setEventType(key)}
+                className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
+                  eventType === key
+                    ? 'border-[#ecb613] bg-[#ecb613] text-[#050507] font-semibold'
+                    : 'border-white/15 bg-black/40 text-neutral-300 hover:border-white/30'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowMapView((prev) => !prev)}
+              className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
+                showMapView
+                  ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                  : 'border-white/15 text-neutral-300 hover:border-white/30'
+              }`}
+            >
+              {showMapView ? 'Ocultar mapa 52 provincias' : 'Vista mapa 52 provincias'}
+            </button>
+
+            <span className="rounded-full border border-white/10 bg-black/40 px-3 py-1 font-mono text-[11px] text-neutral-300 tabular-nums">
+              Comparador gratuitas: {comparatorItems.length}/3
+            </span>
+          </div>
+        </div>
+
+        {showMapView ? (
+          <div className="rounded-2xl border border-white/10 bg-[#07070B] p-4 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+              Cobertura Territorial · 52 Provincias
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {provincesList.map((prov) => (
+                <button
+                  key={prov}
+                  type="button"
+                  onClick={() => {
+                    setSelectedProvince(prov);
+                    setCurrentPage(1);
+                  }}
+                  className={`rounded-[2px] border px-2.5 py-1 text-[11px] transition-colors ${
+                    selectedProvince === prov
+                      ? 'border-[#ecb613] bg-[#ecb613] text-[#050507] font-semibold'
+                      : 'border-white/10 bg-[#050507] text-neutral-300 hover:border-[#ecb613]/50'
+                  }`}
+                >
+                  {prov}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {comparatorNotice ? (
+          <div className="rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-2.5 text-xs text-amber-200">
+            {comparatorNotice}
+          </div>
+        ) : null}
+
+        {comparatorItems.length > 0 ? (
+          <section
+            aria-label="Comparador exclusivo de fichas gratuitas"
+            className="rounded-2xl border border-[#ecb613]/35 bg-[#08080C] p-4 space-y-3"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                Comparador lado a lado (exclusivo fichas gratuitas · máx. 3)
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setComparatorItems([]);
+                  setComparatorNotice(null);
+                }}
+                className="text-[11px] text-neutral-400 hover:text-white"
+              >
+                Limpiar comparador
+              </button>
+            </div>
+            <div className="grid gap-3 md:grid-cols-3">
+              {comparatorItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-white/10 bg-[#050507] p-3 text-xs space-y-1.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <strong className="text-white">{item.name}</strong>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setComparatorItems((prev) =>
+                          prev.filter((p) => String(p.id) !== String(item.id))
+                        )
+                      }
+                      className="text-[10px] text-neutral-400 hover:text-rose-300"
+                    >
+                      Quitar
+                    </button>
+                  </div>
+                  <p className="text-neutral-400">
+                    {item.category} · {item.province || 'España'}
+                  </p>
+                  <p className="text-[#ecb613] font-mono">
+                    {item.priceLabel || 'Tarifa según ficha'}
+                    {isPre2025Listing(item) ? ' · Tarifa sujeta a confirmación' : ''}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {selectedCategory === 'finca' && (
           <div className="bg-gradient-to-r from-[#08080c] via-[#0c1017] to-[#08080c] border border-[#258DCD]/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
             <div className="flex items-center gap-3.5">
@@ -1117,7 +1264,7 @@ export function ProveedoresDirectoryClient({
                   ¿Gestiona una finca, cortijo o recinto para bodas?
                 </p>
                 <p className="text-xs text-neutral-400 font-light mt-0.5">
-                  Homologación técnica S-Class, auditoría acústica sonido profesional calibrado y liquidación garantizada de comisiones (380 € - 570 €) en 7 días hábiles.
+                  Homologación técnica, auditoría acústica calibrada y liquidación garantizada de comisiones ({DIRECTORY_UNCLAIMED_COMMISSION_PCT}% estándar / {AFFILIATE_PARTNER_CREDIT_PCT}% saldo socio en producción técnica) en 7 días hábiles.
                 </p>
               </div>
             </div>
@@ -1471,7 +1618,87 @@ export function ProveedoresDirectoryClient({
                               >
                                 Descartar
                               </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setUnlockNotice(
+                                    `Desbloqueo directo opcional (${CONTACT_DIRECT_UNLOCK_EUR},00 €) disponible tras activación de pasarela. Mientras tanto puedes coordinar gratis por Centralita +34 693 693 048.`
+                                  );
+                                }}
+                                className="inline-flex items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2.5 text-xs font-medium text-[#ecb613] hover:bg-[#ecb613]/20 transition-colors"
+                              >
+                                Desbloquear contacto directo ({CONTACT_DIRECT_UNLOCK_EUR},00 €)
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const check = canAddToFreeComparator(
+                                    comparatorItems,
+                                    activeModalProvider
+                                  );
+                                  if (!check.ok) {
+                                    setComparatorNotice(check.reason);
+                                    return;
+                                  }
+                                  setComparatorNotice(null);
+                                  setComparatorItems((prev) =>
+                                    prev.some((p) => String(p.id) === String(activeModalProvider.id))
+                                      ? prev
+                                      : [...prev, activeModalProvider]
+                                  );
+                                }}
+                                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-200 hover:border-[#ecb613]/50 transition-colors"
+                              >
+                                Comparar
+                              </button>
+                              {isFreeDirectoryListing(activeModalProvider) ? (
+                                <>
+                                  <Link
+                                    href={`/portal/proveedor?claim=${encodeURIComponent(
+                                      activeModalProvider.slug || String(activeModalProvider.id)
+                                    )}`}
+                                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-200 hover:border-[#ecb613] transition-colors"
+                                  >
+                                    Reclamar ficha
+                                  </Link>
+                                  <button
+                                    type="button"
+                                    onClick={() => setOptOutConfirmOpen((prev) => !prev)}
+                                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-400 hover:text-rose-300 transition-colors"
+                                  >
+                                    Dar de baja
+                                  </button>
+                                </>
+                              ) : null}
                             </div>
+                            {unlockNotice ? (
+                              <p className="w-full text-[11px] text-[#ecb613]">{unlockNotice}</p>
+                            ) : null}
+                            {optOutConfirmOpen ? (
+                              <div className="w-full rounded-xl border border-white/15 bg-[#050507] p-3 text-xs text-neutral-300 space-y-2">
+                                <p>
+                                  Antes de dar de baja tu ficha pública, puedes reclamarla gratis para actualizar precios y recibir solicitudes verificadas sin coste fijo.
+                                </p>
+                                <div className="flex flex-wrap gap-2">
+                                  <Link
+                                    href={`/portal/proveedor?claim=${encodeURIComponent(
+                                      activeModalProvider.slug || String(activeModalProvider.id)
+                                    )}`}
+                                    className="rounded-lg bg-[#ecb613] px-3 py-1.5 font-semibold text-[#050507]"
+                                  >
+                                    Prefiero reclamarla gratis
+                                  </Link>
+                                  <a
+                                    href={`mailto:hola@productoraear.com?subject=${encodeURIComponent(
+                                      `Solicitud de baja ficha ${activeModalProvider.name}`
+                                    )}`}
+                                    className="rounded-lg border border-white/15 px-3 py-1.5 text-neutral-300 hover:text-white"
+                                  >
+                                    Confirmar baja por correo
+                                  </a>
+                                </div>
+                              </div>
+                            ) : null}
                           </div>
                           {activeModalProvider.capacidadMaxPax && (
                             <div className="bg-white/[0.02] hover:bg-white/[0.04] transition-colors p-5 rounded-2xl border border-white/5 sm:col-span-2">
