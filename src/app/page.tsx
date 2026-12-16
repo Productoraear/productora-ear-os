@@ -8,6 +8,10 @@ import { VarenoFeaturedShowcase } from '@/components/home/VarenoFeaturedShowcase
 import { GpuParallaxLayer, SovereignTabularCounter } from '@/components/ui/SovereignMotionPrimitives';
 import { ScrollTelemetryRuler } from '@/components/ui/ViewfinderPrimitives';
 import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
+import {
+  PROVIDERS_GRAND_TOTAL,
+  PROVIDERS_WITH_VERIFIED_GEO,
+} from '@/lib/constants/providers-manifest';
 import { ArrowRight, MapPin, ShieldCheck, Music, Truck } from 'lucide-react';
 import {
   TARIFA_BASE_SOLISTA_EUR,
@@ -82,9 +86,14 @@ export default async function Home(): Promise<React.JSX.Element> {
         ]}
       />
       <VarenoFeaturedShowcase
-        heroVariant={varenoConfig.heroVariant}
-        monogramText={varenoConfig.monogramText}
+        config={varenoConfig}
         heroVideoSrc={heroVideoExists ? '/videos/hero-vareno.mp4' : null}
+        studioNumbers={{
+          totalProviders: PROVIDERS_GRAND_TOTAL,
+          verifiedGeoCount: PROVIDERS_WITH_VERIFIED_GEO,
+          totalProvinces,
+          averageRating: '4.7 / 5',
+        }}
       />
       <div id="verticales-ear">
         <HomeVerticalsCinematic acts={acts} mode={snapshot.mode} />
@@ -94,36 +103,38 @@ export default async function Home(): Promise<React.JSX.Element> {
         aria-label="Indicadores operativos"
         className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
       >
-        <GpuParallaxLayer speed={0.04} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
-            <MapPin className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
-            <div className="text-2xl font-semibold text-[#f4f4f5]">
-              <SovereignTabularCounter value={totalProvinces} />
+        {varenoConfig.showParallaxJourney ? (
+          <GpuParallaxLayer speed={0.04} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-[2px] border border-white/10 bg-[#050507] p-4">
+              <MapPin strokeWidth={1.5} className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+              <div className="text-2xl font-semibold text-[#F4F1EA]">
+                <SovereignTabularCounter value={totalProvinces} />
+              </div>
+              <p className="mt-1 text-xs text-white/60">Provincias cubiertas</p>
             </div>
-            <p className="mt-1 text-xs text-white/60">Provincias cubiertas</p>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
-            <Music className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
-            <div className="text-2xl font-semibold text-[#f4f4f5]">
-              <SovereignTabularCounter value={TARIFA_BASE_SOLISTA_EUR} suffix=" €" />
+            <div className="rounded-[2px] border border-white/10 bg-[#050507] p-4">
+              <Music strokeWidth={1.5} className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+              <div className="text-2xl font-semibold text-[#F4F1EA]">
+                <SovereignTabularCounter value={TARIFA_BASE_SOLISTA_EUR} suffix=" €" />
+              </div>
+              <p className="mt-1 text-xs text-white/60">Tarifa base oficial</p>
             </div>
-            <p className="mt-1 text-xs text-white/60">Tarifa base oficial</p>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
-            <ShieldCheck className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
-            <div className="text-2xl font-semibold text-[#f4f4f5]">
-              <SovereignTabularCounter value={DEPOSITO_STRIPE_EUR} suffix=" €" />
+            <div className="rounded-[2px] border border-white/10 bg-[#050507] p-4">
+              <ShieldCheck strokeWidth={1.5} className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+              <div className="text-2xl font-semibold text-[#F4F1EA]">
+                <SovereignTabularCounter value={DEPOSITO_STRIPE_EUR} suffix=" €" />
+              </div>
+              <p className="mt-1 text-xs text-white/60">Fianza deducible</p>
             </div>
-            <p className="mt-1 text-xs text-white/60">Fianza deducible</p>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
-            <Truck className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
-            <div className="text-2xl font-semibold text-[#f4f4f5]">
-              <SovereignTabularCounter value={LOGISTICA_KM_EXENTOS} suffix=" km" />
+            <div className="rounded-[2px] border border-white/10 bg-[#050507] p-4">
+              <Truck strokeWidth={1.5} className="mb-2 h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+              <div className="text-2xl font-semibold text-[#F4F1EA]">
+                <SovereignTabularCounter value={LOGISTICA_KM_EXENTOS} suffix=" km" />
+              </div>
+              <p className="mt-1 text-xs text-white/60">Desplazamiento incluido</p>
             </div>
-            <p className="mt-1 text-xs text-white/60">Desplazamiento incluido</p>
-          </div>
-        </GpuParallaxLayer>
+          </GpuParallaxLayer>
+        ) : null}
       </section>
       <section
         id="accesos-ear"

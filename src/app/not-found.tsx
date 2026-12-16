@@ -1,43 +1,70 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '404 | Productora EAR',
-  description: 'La ruta solicitada no existe o ha sido redirigida al nuevo estándar canónico S-Class.',
+  title: 'Ruta no encontrada | Productora EAR',
+  description:
+    'Encuentra al instante proveedores verificados, calcula tu presupuesto o habla con nuestro asistente de eventos.',
   robots: { index: false, follow: false },
 };
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-[#030305] text-white flex items-center justify-center p-6 selection:bg-[#ecb613]/30 selection:text-black">
-      <div className="max-w-md w-full text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 text-[#ecb613] text-xs font-mono border border-[#ecb613]/20">
-          <Sparkles size={14} aria-hidden />
-          <span>Error 404 // Productora EAR</span>
+    <main className="min-h-screen bg-[#030305] text-[#F4F1EA] flex items-center justify-center px-6 py-20 selection:bg-[#ecb613] selection:text-[#080807]">
+      <div className="max-w-xl w-full space-y-8 border border-white/10 bg-[#08080C] p-8 sm:p-10 rounded-[2px]">
+        <div className="space-y-3">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            Productora EAR · Guía de acceso
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl leading-[1.05] text-[#F4F1EA]">
+            No encontramos esa página,{' '}
+            <span className="italic text-[#FFEEC8]">pero sí tu evento.</span>
+          </h1>
+          <p className="text-sm leading-relaxed text-[#BDBAB3]">
+            Esta dirección ha cambiado o ya no está disponible. Puedes buscar
+            directamente en nuestro catálogo de 52 provincias o diseñar tu
+            presupuesto al céntimo.
+          </p>
         </div>
 
-        <h1 className="text-4xl md:text-5xl font-black uppercase italic tracking-tight font-syne text-white">
-          Página no <span className="text-[#ecb613]">encontrada</span>
-        </h1>
-
-        <p className="text-zinc-400 text-sm leading-relaxed">
-          La ruta solicitada no existe o ha sido redirigida al nuevo estándar canónico S-Class.
-        </p>
-
-        <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#ecb613] text-black font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-white transition-all font-mono"
+        <form action="/proveedores" method="GET" className="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="text"
+            name="q"
+            placeholder="Buscar finca, catering, mariachi, sonido..."
+            className="flex-1 rounded-[2px] border border-white/15 bg-[#030305] px-4 py-3 text-xs text-[#F4F1EA] placeholder:text-[#8E8A80] focus:border-[#ecb613] focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#ecb613] bg-[#ecb613] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#f5c83b]"
           >
-            Volver al Inicio
-            <ArrowRight size={14} aria-hidden />
+            <Search strokeWidth={1.5} className="h-3.5 w-3.5" />
+            Buscar
+          </button>
+        </form>
+
+        <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-white/10">
+          <Link
+            href="/proveedores"
+            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+          >
+            <span>Proveedores</span>
+            <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
           </Link>
           <Link
-            href="/arsenal"
-            className="inline-flex items-center justify-center px-6 py-3 bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-white/10 transition-all font-mono"
+            href="/presupuesto"
+            className="inline-flex items-center justify-between rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/10 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#ecb613] hover:bg-[#ecb613] hover:text-[#080807] transition-colors"
           >
-            Ver Arsenal
+            <span>Presupuesto</span>
+            <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            href="/contacto"
+            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+          >
+            <span>Asistente</span>
+            <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>

@@ -10,11 +10,7 @@ export { HERO_VARIANTS, VarenoEditorialConfigSchema, type VarenoEditorialConfig 
 
 const CONFIG_PATH = path.join(process.cwd(), 'data', 'vareno-editorial-config.json');
 
-const DEFAULT_CONFIG: VarenoEditorialConfig = {
-  heroVariant: 'A',
-  defaultTheme: 'dark',
-  monogramText: 'EAR',
-};
+const DEFAULT_CONFIG: VarenoEditorialConfig = VarenoEditorialConfigSchema.parse({});
 
 let memoryFallback: VarenoEditorialConfig = { ...DEFAULT_CONFIG };
 

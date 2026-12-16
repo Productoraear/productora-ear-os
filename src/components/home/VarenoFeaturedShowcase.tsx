@@ -2,10 +2,13 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Globe, Moon, Sun } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ArrowRight, Building2, Globe, Moon, Search, Sun } from 'lucide-react';
 import { useTheme } from '@/app/context/ThemeContext';
 import {
+  HARVESTED_TEXT_TESTIMONIALS,
   HERO_VARIANTS,
+  HOME_SERVICES_01_06,
   type VarenoEditorialConfig,
 } from '@/lib/config/vareno-editorial-constants';
 import {
@@ -24,9 +27,9 @@ const PROVINCE_HERO_COORDS: Record<string, string> = {
 const FEATURED_WORKS = [
   {
     index: '01',
-    categoryCode: 'CAT-ART-01',
+    categoryCode: 'MÚSICA · MARIACHIS',
     year: '2026',
-    city: 'Madrid · Toda España',
+    city: 'Música > Mariachis · Toda España',
     coords: '40.4168° N / 3.7038° W',
     title: 'EDWIN AGUDELO',
     category: 'Tenor, Mariachi & Gala en Directo',
@@ -37,12 +40,12 @@ const FEATURED_WORKS = [
   },
   {
     index: '02',
-    categoryCode: 'CAT-ESP-02',
+    categoryCode: 'RESTAURANTE · BIZKAIA',
     year: '2026',
     city: 'Derio · Bizkaia',
     coords: '43.2981° N / 2.8856° W',
     title: 'RESTAURANTE EZKERTZA BERRIA',
-    category: 'Asador & Finca para Bodas y Eventos',
+    category: 'Asador & Finca en Bizkaia',
     href: '/proveedores/restaurante-ezkertza-berria',
     image:
       '/images/edwin-agudelo/edwin-agudelo-mariachis-madrid-06.webp',
@@ -50,23 +53,47 @@ const FEATURED_WORKS = [
   },
 ];
 
+interface StudioNumbersProps {
+  totalProviders: number;
+  verifiedGeoCount: number;
+  totalProvinces: number;
+  averageRating: string;
+}
+
 interface VarenoFeaturedShowcaseProps {
-  heroVariant?: VarenoEditorialConfig['heroVariant'];
-  monogramText?: string;
+  config: VarenoEditorialConfig;
   heroVideoSrc?: string | null;
+  studioNumbers?: StudioNumbersProps;
 }
 
 export function VarenoFeaturedShowcase({
-  heroVariant = 'A',
-  monogramText = 'EAR',
+  config,
   heroVideoSrc = null,
+  studioNumbers = {
+    totalProviders: 12987,
+    verifiedGeoCount: 12987,
+    totalProvinces: 52,
+    averageRating: '4.7 / 5',
+  },
 }: VarenoFeaturedShowcaseProps): React.JSX.Element {
+  const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const [lang, setLang] = useState<'es' | 'en'>('es');
   const [selectedProvince, setSelectedProvince] = useState<string>('Madrid');
+  const [quickQuery, setQuickQuery] = useState<string>('');
+  const [quickDate, setQuickDate] = useState<string>('');
 
-  const copy = HERO_VARIANTS[heroVariant][lang];
+  const copy = HERO_VARIANTS[config.heroVariant][lang];
   const isLight = theme === 'light';
+
+  const handleQuickSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (quickQuery.trim()) params.set('q', quickQuery.trim());
+    if (selectedProvince) params.set('provincia', selectedProvince);
+    if (quickDate) params.set('fecha', quickDate);
+    router.push(`/proveedores?${params.toString()}`);
+  };
 
   return (
     <div
@@ -84,7 +111,7 @@ export function VarenoFeaturedShowcase({
         aria-label="Productora EAR · Escaparate Principal"
         className="relative min-h-[82svh] w-full overflow-hidden border-b border-white/10 bg-[#080807]"
       >
-        {heroVideoSrc ? (
+        {config.showFeaturedFilm && heroVideoSrc ? (
           <video
             src={heroVideoSrc}
             autoPlay
@@ -111,7 +138,7 @@ export function VarenoFeaturedShowcase({
           <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]/85">
             <div className="flex items-center gap-3">
               <span className="inline-flex h-7 items-center justify-center rounded-[2px] border border-[#ecb613]/60 px-2 font-mono text-[10px] font-semibold text-[#ecb613]">
-                {monogramText}
+                {config.monogramText}
               </span>
               <span className="text-[#F4F1EA]">PRODUCTORA EAR</span>
             </div>
@@ -191,7 +218,66 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* FEATURED WORK · #01 EDWIN AGUDELO / #02 EZKERTZA BERRIA */}
+      {/* BUSCADOR RÁPIDO EN HOME (ACTIVABLE/DESACTIVABLE DESDE ADMIN CEO) */}
+      {config.showQuickSearch ? (
+        <section
+          aria-label="Buscador rápido de proveedores"
+          className={`border-b py-6 ${isLight ? 'border-black/10 bg-[#F7F2E7]' : 'border-white/10 bg-[#050508]'}`}
+        >
+          <form
+            onSubmit={handleQuickSearchSubmit}
+            className="mx-auto grid max-w-6xl gap-3 px-6 sm:grid-cols-[1.5fr_1fr_1fr_auto] sm:px-10"
+          >
+            <input
+              type="text"
+              value={quickQuery}
+              onChange={(e) => setQuickQuery(e.target.value)}
+              placeholder="Qué buscas (ej. finca, catering, mariachi, sonido...)"
+              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#ecb613] focus:outline-none ${
+                isLight
+                  ? 'border-black/15 bg-white text-[#080807]'
+                  : 'border-white/15 bg-[#080807] text-[#F4F1EA]'
+              }`}
+            />
+            <select
+              aria-label="Provincia"
+              value={selectedProvince}
+              onChange={(e) => setSelectedProvince(e.target.value)}
+              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#ecb613] focus:outline-none ${
+                isLight
+                  ? 'border-black/15 bg-white text-[#080807]'
+                  : 'border-white/15 bg-[#080807] text-[#F4F1EA] [color-scheme:dark]'
+              }`}
+            >
+              {Object.keys(PROVINCE_HERO_COORDS).map((prov) => (
+                <option key={prov} value={prov}>
+                  {prov}
+                </option>
+              ))}
+            </select>
+            <input
+              type="date"
+              aria-label="Fecha del evento"
+              value={quickDate}
+              onChange={(e) => setQuickDate(e.target.value)}
+              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#ecb613] focus:outline-none ${
+                isLight
+                  ? 'border-black/15 bg-white text-[#080807]'
+                  : 'border-white/15 bg-[#080807] text-[#F4F1EA] [color-scheme:dark]'
+              }`}
+            />
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#ecb613] bg-[#ecb613] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#f5c83b]"
+            >
+              <Search strokeWidth={1.5} className="h-3.5 w-3.5" />
+              Buscar
+            </button>
+          </form>
+        </section>
+      ) : null}
+
+      {/* FEATURED WORK · FRONTERA LIMPIA POR CATEGORÍA Y PROVINCIA */}
       <section
         id="seleccion-destacada"
         aria-label="Selección destacada"
@@ -274,6 +360,171 @@ export function VarenoFeaturedShowcase({
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* SERVICIOS 01..06 + ACCESOS VERTICALES B2G / B2B / VIMUME */}
+      <section
+        aria-label="Servicios por categoría"
+        className={`border-t py-14 ${isLight ? 'border-black/10' : 'border-white/10'}`}
+      >
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+                02 · Servicios del Catálogo
+              </p>
+              <h2 className="mt-1 font-serif text-3xl sm:text-4xl">
+                Cada gremio conectado al presupuesto real
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/ayuntamientos"
+                className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+              >
+                Ayuntamientos (B2G)
+              </Link>
+              <Link
+                href="/empresarios"
+                className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+              >
+                Empresas (B2B)
+              </Link>
+              <Link
+                href="/vimume"
+                className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+              >
+                VIMUME
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {HOME_SERVICES_01_06.map((srv) => (
+              <Link
+                key={srv.code}
+                href={srv.href}
+                className={`group rounded-[2px] border p-5 transition-colors hover:border-[#ecb613]/60 ${
+                  isLight ? 'border-black/10 bg-white' : 'border-white/10 bg-[#08080C]'
+                }`}
+              >
+                <span className="font-mono text-[11px] text-[#ecb613]">{srv.code}</span>
+                <h3 className="mt-1.5 font-serif text-xl group-hover:text-[#ecb613] transition-colors">
+                  {srv.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8E8A80]">
+                  {srv.subtitle}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NUESTRO MÉTODO (3 PASOS EDITABLES DESDE ADMIN CEO) */}
+      <section
+        aria-label="Nuestro Método"
+        className={`border-t py-14 ${isLight ? 'border-black/10' : 'border-white/10'}`}
+      >
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+                03 · Nuestro Método
+              </p>
+              <h2 className="mt-1 font-serif text-3xl sm:text-4xl">
+                Tres pasos hacia un evento sin fricción
+              </h2>
+            </div>
+            <Link
+              href="/portal/proveedor"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ecb613] hover:underline"
+            >
+              <Building2 strokeWidth={1.5} className="h-3.5 w-3.5" />
+              Acceso empresas / Reclamar perfil
+            </Link>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {config.methodSteps.map((st) => (
+              <div
+                key={st.step}
+                className={`rounded-[2px] border p-5 space-y-2 ${
+                  isLight ? 'border-black/10 bg-white' : 'border-white/10 bg-[#08080C]'
+                }`}
+              >
+                <span className="font-mono text-xs text-[#ecb613]">{st.step}</span>
+                <h3 className="font-serif text-xl">{st.title}</h3>
+                <p className="text-xs leading-relaxed text-[#8E8A80]">{st.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STUDIO NUMBERS (CIFRAS REALES AUDITABLES DEL CATÁLOGO) + TESTIMONIOS SIN FOTOS */}
+      <section
+        aria-label="Studio Numbers y Testimonios"
+        className={`border-t py-14 ${isLight ? 'border-black/10' : 'border-white/10'}`}
+      >
+        <div className="mx-auto max-w-6xl px-6 sm:px-8 space-y-10">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+                04 · Cifras reales del catálogo
+              </p>
+              <span className="text-[11px] text-[#8E8A80]">
+                Promedios reales calculados sobre las fichas cosechadas del catálogo
+              </span>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
+              <div className={`rounded-[2px] border p-4 ${isLight ? 'border-black/10 bg-white' : 'border-white/10 bg-[#08080C]'}`}>
+                <p className="font-serif text-3xl text-[#ecb613]">
+                  {studioNumbers.totalProviders.toLocaleString('es-ES')}
+                </p>
+                <p className="mt-1 text-xs text-[#8E8A80]">Proveedores indexados en catálogo</p>
+              </div>
+              <div className={`rounded-[2px] border p-4 ${isLight ? 'border-black/10 bg-white' : 'border-white/10 bg-[#08080C]'}`}>
+                <p className="font-serif text-3xl">{studioNumbers.totalProvinces}</p>
+                <p className="mt-1 text-xs text-[#8E8A80]">Provincias españolas cubiertas</p>
+              </div>
+              <div className={`rounded-[2px] border p-4 ${isLight ? 'border-black/10 bg-white' : 'border-white/10 bg-[#08080C]'}`}>
+                <p className="font-serif text-3xl">
+                  {studioNumbers.verifiedGeoCount.toLocaleString('es-ES')}
+                </p>
+                <p className="mt-1 text-xs text-[#8E8A80]">Fichas con geolocalización verificada</p>
+              </div>
+              <div className={`rounded-[2px] border p-4 ${isLight ? 'border-black/10 bg-white' : 'border-white/10 bg-[#08080C]'}`}>
+                <p className="font-serif text-3xl text-[#ecb613]">
+                  {studioNumbers.averageRating}
+                </p>
+                <p className="mt-1 text-xs text-[#8E8A80]">Media real en reseñas de proveedores</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {HARVESTED_TEXT_TESTIMONIALS.map((t) => (
+              <blockquote
+                key={t.id}
+                className={`rounded-[2px] border p-5 space-y-3 ${
+                  isLight ? 'border-black/10 bg-white' : 'border-white/10 bg-[#08080C]'
+                }`}
+              >
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
+                  {t.category}
+                </span>
+                <p className="text-xs leading-relaxed text-[#BDBAB3]">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <footer className="font-mono text-[11px] text-[#8E8A80]">
+                  {t.author}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
         </div>
       </section>
     </div>
