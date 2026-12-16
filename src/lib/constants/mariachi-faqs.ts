@@ -22,11 +22,11 @@ const eur = (value: number): string =>
 export const MARIACHI_FAQS: FaqItem[] = [
   {
     question: "¿Cuánto cuesta contratar un mariachi en España con EAR OS?",
-    answer: `Nuestros precios son cerrados y públicos: Solista Serenata Express desde ${eur(TARIFA_BASE_SOLISTA_EUR)} €, Cuarteto Tradicional Ranchero por 600 €, Ensamble de Gala Imperial (mínimo 6 integrantes con Edwin Agudelo) por 900 €, y Ensamble Monumental S-Class (8 músicos) por 1.300 €. A la tarifa base se añade únicamente el kilometraje real (${eur(LOGISTICA_EUR_PER_KM)} €/km a partir del km ${LOGISTICA_KM_EXENTOS} desde la sede más cercana). No existen comisiones ocultas ni sorpresas de última hora.`
+    answer: `Nuestros precios son cerrados y públicos: Solista Serenata Express desde ${eur(TARIFA_BASE_SOLISTA_EUR)} €, Cuarteto Tradicional Ranchero por 600 €, Ensamble de Gala Imperial (mínimo 6 integrantes con Edwin Agudelo) por 900 €, y Ensamble Monumental de Gala (8 músicos) por 1.300 €. A la tarifa base se añade únicamente el kilometraje real (${eur(LOGISTICA_EUR_PER_KM)} €/km a partir del km ${LOGISTICA_KM_EXENTOS} desde la sede más cercana). No existen comisiones ocultas ni sorpresas de última hora.`
   },
   {
     question: "¿Cómo funciona el depósito de 100 € de Stripe y por qué es 100% deducible?",
-    answer: "El depósito de 100 € a través de la pasarela segura de Stripe bloquea de manera atómica e irreversible la fecha y franja horaria en la agenda del mariachi (motor atomicDateLockEngine). Este importe se resta íntegro (100% deducible) de la factura final del evento, actuando como garantía mutua de seriedad que protege tu fecha y reserva la exclusividad de los músicos."
+    answer: "El depósito de 100 € a través de la pasarela segura de Stripe bloquea de forma exclusiva la fecha y franja horaria en la agenda del mariachi. Este importe se resta íntegro (100% deducible) de la factura final del evento, actuando como garantía mutua de seriedad que protege tu fecha y reserva la exclusividad de los músicos."
   },
   {
     question: "¿Con cuánta antelación debo reservar mi mariachi?",
@@ -34,7 +34,7 @@ export const MARIACHI_FAQS: FaqItem[] = [
   },
   {
     question: "¿Cómo se calcula el kilometraje si mi evento es en una finca o pueblo?",
-    answer: `Aplicamos la regla SSOT de EAR OS: los primeros ${LOGISTICA_KM_EXENTOS} km desde la sede o hub provincial más cercano están incluidos. A partir del kilómetro ${LOGISTICA_KM_EXENTOS}, se factura a ${eur(LOGISTICA_EUR_PER_KM)} €/km ida y vuelta. Si la actuación finaliza después de las 01:00 AM o la distancia supera los ${LOGISTICA_KM_HOTEL} km, se añade un suplemento de alojamiento de ${eur(SUPLEMENTO_HOTEL_EUR)} € para garantizar el descanso y la seguridad de los músicos en carretera.`
+    answer: `Aplicamos tarifa transparente de kilometraje: los primeros ${LOGISTICA_KM_EXENTOS} km desde la sede o hub provincial más cercano están incluidos. A partir del kilómetro ${LOGISTICA_KM_EXENTOS}, se factura a ${eur(LOGISTICA_EUR_PER_KM)} €/km ida y vuelta. Si la actuación finaliza después de las 01:00 AM o la distancia supera los ${LOGISTICA_KM_HOTEL} km, se añade un suplemento de alojamiento de ${eur(SUPLEMENTO_HOTEL_EUR)} € para garantizar el descanso y la seguridad de los músicos en carretera.`
   },
   {
     question: "¿Cumple el mariachi con las normativas de ruido de fincas (Ley 37/2003)?",

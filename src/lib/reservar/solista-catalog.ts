@@ -52,7 +52,7 @@ export const ARTIST_FORMATS: readonly SClassArtistFormat[] = Object.freeze([
     id: 'edwin-solista',
     ssotFormatId: 'solista',
     name: 'Edwin Agudelo (Tenor Lírico)',
-    role: 'Solista Insignia S-Class',
+    role: 'Solista Insignia Productora EAR',
     category: 'solista',
     baseRate: MARIACHI_FORMAT_BY_ID.solista.basePrice,
     members: MARIACHI_FORMAT_BY_ID.solista.members,
@@ -116,7 +116,7 @@ export const ARTIST_FORMATS: readonly SClassArtistFormat[] = Object.freeze([
     description:
       'Mariachi Imperial de Bilbao: 2 trompetas, 2 violines, vihuela y guitarrón, con dirección y voz de Edwin Agudelo. Repertorio: El Rey, Si nos dejan, Volver Volver, Cielito Lindo, Gorbea, boleros y rancheras de sobremesa.',
     repertoire: ['El Rey', 'Si nos dejan', 'Volver Volver', 'Cielito Lindo', 'Gorbea'],
-    rider: 'Bose F1 Model 812 (12 W/pax) + Microfonía inalámbrica',
+    rider: 'Bose F1 Model 812 (sonido calibrado) + Microfonía inalámbrica',
   },
   {
     id: 'mariachi-gran-ensamble',

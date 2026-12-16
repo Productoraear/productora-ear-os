@@ -88,7 +88,7 @@ const MARIACHI_PACKS = [
   },
   {
     id: 'gala-imperial',
-    name: 'Mariachi Monumental S-Class',
+    name: 'Mariachi Monumental de Gala',
     members: '13 Músicos de Gala',
     price: 1300,
     desc: 'Orquesta charra completa con sección sinfónica de cuerdas, metales de alta precisión y dirección musical de Edwin Agudelo.',
@@ -97,8 +97,8 @@ const MARIACHI_PACKS = [
 ];
 
 const HUBS_PROVINCIAS = [
-  { name: 'Madrid', base: '0 km (Hub Méntrida)', tag: 'Inmediato' },
-  { name: 'Toledo', base: 'Base Central Méntrida', tag: 'Inmediato' },
+  { name: 'Madrid', base: 'Base Operativa Madrid', tag: 'Inmediato' },
+  { name: 'Toledo', base: 'Base Zona Centro', tag: 'Inmediato' },
   { name: 'Barcelona', base: 'Red Cataluña Homologada', tag: 'Red Nacional' },
   { name: 'Valencia', base: 'Red Levante Homologada', tag: 'Red Nacional' },
   { name: 'Sevilla', base: 'Red Andalucía Homologada', tag: 'Red Nacional' },

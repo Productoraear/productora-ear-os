@@ -94,7 +94,7 @@ export const MARIACHI_FORMATS: readonly MariachiFormat[] = Object.freeze([
   },
   {
     id: 'monumental',
-    name: 'Mariachi Monumental S-Class',
+    name: 'Mariachi Monumental de Gala',
     members: 8,
     basePrice: tierPrice('grupo-13-mariachi-premium'),
     description:

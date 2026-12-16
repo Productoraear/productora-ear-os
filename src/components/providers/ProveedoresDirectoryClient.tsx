@@ -884,7 +884,7 @@ export function ProveedoresDirectoryClient({
     const sclassSpecialServices: ProviderItem[] = [
       {
         id: 'sclass-arroces-showcooking',
-        name: 'Maestros Arroceros S-Class: Showcooking de Paellas Gigantes',
+        name: 'Maestros Arroceros de Gala: Showcooking de Paellas Gigantes',
         category: 'catering',
         province: 'Madrid',
         description:
@@ -894,12 +894,12 @@ export function ProveedoresDirectoryClient({
         reviews: 64,
         img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800&auto=format&fit=crop&q=80',
         isPreferred: true,
-        badge: 'SHOWCOOKING S-CLASS',
+        badge: 'SHOWCOOKING DE GALA',
         customUrl: '/arroces',
       },
       {
         id: 'sclass-bbq-iberico',
-        name: 'Catering de Brasas S-Class: Ritual Ibérico de Gala',
+        name: 'Catering de Brasas de Autor: Ritual Ibérico de Gala',
         category: 'catering',
         province: 'Madrid',
         description:

@@ -351,6 +351,15 @@ export function SovereignConciergeWidget({
     return () => window.removeEventListener('scroll', checkScroll);
   }, [pathname]);
 
+  useEffect(() => {
+    const onOpenRequest = () => {
+      setHomeScrollPassed(true);
+      setIsOpen(true);
+    };
+    window.addEventListener('ear:open-concierge', onOpenRequest);
+    return () => window.removeEventListener('ear:open-concierge', onOpenRequest);
+  }, []);
+
   // Captura dinámica de ASIN desde [data-ear-asin] / meta[name="ear:asin"] al navegar
   useEffect(() => {
     setActiveEntityContext({ asin: null, entityName: null, category: null });

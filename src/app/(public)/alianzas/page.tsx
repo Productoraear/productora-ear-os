@@ -13,7 +13,7 @@ const SITE_URL = 'https://productoraear.com';
 const CANONICAL_PATH = '/alianzas';
 const CANONICAL_URL = `${SITE_URL}${CANONICAL_PATH}`;
 
-const PAGE_TITLE = 'Red de Alianzas Estratégicas S-Class | Productora EAR';
+const PAGE_TITLE = 'Red de Alianzas Estratégicas y Partners B2B | Productora EAR';
 const PAGE_DESCRIPTION =
   'Red de colaboradores, fincas monumentales, wedding planners y empresas de catering de alta fidelidad homologadas en EAR OS. pago directo transparente sin intermediarios.';
 
@@ -120,8 +120,8 @@ export default function AlianzasPage() {
       />
 
       <div className="mb-8">
-        <span className="inline-block text-xs uppercase font-mono tracking-widest text-[#ecb613] px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 transition-all duration-500 ease-out hover:bg-[#ecb613]/20 hover:border-[#ecb613]/50 hover:shadow-[0_0_24px_-6px_rgba(0,229,255,0.6)] hover:scale-[1.03] cursor-default">
-          ECOSISTEMA S-CLASS
+        <span className="inline-block text-xs uppercase font-mono tracking-widest text-[#ecb613] px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 transition-all duration-500 ease-out hover:bg-[#ecb613]/20 hover:border-[#ecb613]/50 hover:scale-[1.03] cursor-default">
+          ECOSISTEMA DE PARTNERS B2B
         </span>
         <h1 className="text-3xl sm:text-4xl font-black font-syne uppercase tracking-tight text-white mt-3 transition-colors duration-500 ease-out hover:text-[#ecb613]/95">
           Red Soberana de Alianzas &amp; Fincas Homologadas
@@ -133,7 +133,46 @@ export default function AlianzasPage() {
 
       <AllianceNetwork />
 
-      {/* 🛡️ Alianzas / Prescriptores — Conversión & Presupuesto SSOT S-Class */}
+      {/* 🛡️ Alianzas / Prescriptores & Músicos sin Web */}
+      <section className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="rounded-[2px] border border-[#ecb613]/30 bg-[#080807] p-6 space-y-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ecb613]">
+            Wedding Planners &amp; Agencias · 5 % Comisión Afiliado
+          </p>
+          <h2 className="font-serif text-2xl text-[#FFFBF2]">
+            Presupuesto multirrol con liquidación protegida
+          </h2>
+          <p className="text-xs leading-relaxed text-[#BDBAB3]">
+            Centraliza finca, catering, sonido y música en un único enlace compartible y recibe un 5 % de comisión directa en cada producción confirmada.
+          </p>
+          <Link
+            href="/presupuesto?rol=wedding-planner"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807]"
+          >
+            Abrir Modo Wedding Planner →
+          </Link>
+        </div>
+
+        <div className="rounded-[2px] border border-white/15 bg-[#080807] p-6 space-y-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ecb613]">
+            Red de 438 Músicos y Agrupaciones sin Web
+          </p>
+          <h2 className="font-serif text-2xl text-[#FFFBF2]">
+            Tu escaparate profesional sin cuota fija
+          </h2>
+          <p className="text-xs leading-relaxed text-[#BDBAB3]">
+            Activa tu ficha editorial con calendario sincronizado, cartera de cobros segura y posicionamiento en 52 provincias desde 0 € al mes.
+          </p>
+          <Link
+            href="/mariachis/unirse"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] hover:bg-[#ecb613] hover:text-[#080807]"
+          >
+            Dar de alta agrupación o artista →
+          </Link>
+        </div>
+      </section>
+
+      {/* 🛡️ Alianzas / Prescriptores */}
       <section className="mt-14 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 transition-all duration-500 ease-out hover:border-[#ecb613]/40 hover:shadow-[0_0_60px_-15px_rgba(0,229,255,0.35)] shadow-2xl group/section">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">

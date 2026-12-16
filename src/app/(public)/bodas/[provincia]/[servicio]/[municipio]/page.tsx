@@ -103,7 +103,7 @@ const b2gSchema = {
             itemOffered: {
               '@type': 'Service',
               name: 'Tarifa Solista EAR OS — Producción Técnica Base',
-              description: 'Servicio técnico profesional de producción audiovisual con tarifa oficial SSOT.'
+              description: 'Servicio técnico profesional de producción audiovisual con tarifa oficial garantizada.'
             },
             price: TARIFA_BASE_SOLISTA_EUR.toFixed(2),
             priceCurrency: 'EUR'
@@ -126,7 +126,7 @@ export default function B2GPage() {
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 sm:p-12 transition-all duration-500 hover:border-white/20 hover:bg-[#09090d]/90">
           <p className="text-xs uppercase tracking-[0.3em] text-white/50">
-            Tarifa Oficial SSOT
+            Tarifa Oficial Garantizada
           </p>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-white">
             Contratación directa desde {TARIFA_BASE_SOLISTA_EUR} €

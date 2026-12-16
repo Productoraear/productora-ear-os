@@ -88,7 +88,7 @@ export function AudioReactiveVisualizer({
 
       <div className="mt-2 flex items-center justify-between text-[9px] font-mono text-white/40">
         <span>20 Hz</span>
-        <span>Protocolo 12 W/pax · Bose F1</span>
+        <span>Calibración acústica · Bose F1</span>
         <span>20 kHz</span>
       </div>
     </div>

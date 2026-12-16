@@ -314,7 +314,7 @@ export default function MariachiDispatchConsole() {
           <div className="border-b border-white/5 pb-4">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
               <Navigation size={14} />
-              Motor Geodésico Multisede (Haversine SSOT)
+              Motor Geodésico Multisede
             </div>
             <h3 className="text-xl font-bold text-white font-syne mt-1">
               2. Ubicación del Evento y Horario
@@ -621,7 +621,7 @@ export default function MariachiDispatchConsole() {
             <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-black/40 to-transparent border border-[#ecb613]/30 space-y-2.5 text-xs font-mono">
               <div className="text-[#ecb613] font-bold text-[10px] uppercase tracking-widest flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Sparkles size={13} className="text-[#ecb613]" /> Pila de Valor S-Class (0 € Extra)
+                  <Sparkles size={13} className="text-[#ecb613]" /> Servicios de Gala Incluidos (0 € Extra)
                 </span>
                 <span className="px-2 py-0.5 rounded bg-[#ecb613]/20 text-[#ecb613] text-[9px] font-bold">
                   VALOR REAL +245 €

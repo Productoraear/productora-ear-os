@@ -12,7 +12,7 @@
       "visible": true,
       "badgeText": "ALIANZA DIRECTA CON LA PROPIEDAD · EAR OS",
       "h1": "Celebra tu boda inolvidable en Jardines La Cartuja con depósito deducible de 100 €",
-      "subheadline": "Espacio histórico del Siglo XVII, sonido Bose/Shure calibrado a 12 W/pax y catering de autor directamente con la propiedad.",
+      "subheadline": "Espacio histórico del Siglo XVII, sonido Bose/Shure calibrado para salas de gran aforo y catering de autor directamente con la propiedad.",
       "ctaText": "Bloquear Fecha con 100,00 €"
     },
     {
@@ -1547,14 +1547,14 @@
           "description": "Acceso exclusivo al Salón Ara Christi (200 pax) o Salón Invernadero (400 pax) con la Noria del S.XVII."
         },
         {
-          "title": "Rider Acústico S-Class (Bose F1 / Shure)",
+          "title": "Rider Acústico Homologado (Bose F1 / Shure)",
           "price": "850 €",
-          "description": "Sonido calibrado a 12 W/pax con microfonía Shure Beta 87A. Cumplimiento acústico verificable y sonido cristalino."
+          "description": "Sonido calibrado para eventos con microfonía Shure Beta 87A. Cumplimiento acústico verificable y sonido cristalino."
         },
         {
-          "title": "Sello de contenido SHA-256",
+          "title": "Garantía de tarifa cerrada",
           "price": "Verificable",
-          "description": "La ficha publicada queda sellada con SHA-256. El presupuesto se cierra en la visita técnica, sin sobrecostes por inflación."
+          "description": "La ficha publicada queda sellada contractualmente. El presupuesto se cierra en la visita técnica, sin sobrecostes por inflación."
         },
         {
           "title": "Compromiso Social VIMUME",
@@ -1603,7 +1603,7 @@
         },
         {
           "question": "¿Cómo funciona la Garantía de Depósito 100,00 € Price-Lock?",
-          "answer": "Al realizar la reserva inicial de 100,00 €, el sistema genera un Hash SHA-256 que congela tu tarifa. Tienes 14 días para la devolución del 100% si no quedas satisfecho."
+          "answer": "Al realizar la reserva inicial de 100,00 €, el sistema emite tu resguardo oficial y congela tu tarifa. Tienes 14 días para la devolución del 100% si no quedas satisfecho."
         },
         {
           "question": "¿Cómo aplico la deducción fiscal del 10% VIMUME?",

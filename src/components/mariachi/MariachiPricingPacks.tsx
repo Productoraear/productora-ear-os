@@ -165,7 +165,7 @@ export default function MariachiPricingPacks() {
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
           <Sparkles size={14} />
-          TARIFAS TRANSPARENTES // SSOT EAR OS S-CLASS
+          TARIFAS TRANSPARENTES // PRODUCTORA EAR
         </div>
         <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
           Packs Cerrados con <br />

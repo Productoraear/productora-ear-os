@@ -246,7 +246,7 @@ export default function JardinesLaCartujaGrandSlam({
         newBlock = {
           ...newBlock,
           title: "¡Reserva tu Fecha Exclusiva con Precio Congelado!",
-          subtext: "Garantía de depósito 100,00 € con inmutabilidad de tarifa SHA-256.",
+          subtext: "Garantía de depósito 100,00 € con tarifa bloqueada.",
           buttonText: "Bloquear Fecha Ahora",
           buttonLink: "#configurador"
         };
@@ -294,7 +294,7 @@ export default function JardinesLaCartujaGrandSlam({
         if (isPublish) {
           setPublishedHash(data.publishedHash);
           setLastPublishedAt(data.lastPublishedAt);
-          alert("✨ ¡Publicación Certificada SHA-256 emitida! Todos los novios verán los cambios inmediatamente.");
+          alert("✨ ¡Publicación en vivo emitida! Todos los novios verán los cambios inmediatamente.");
         } else {
           alert("💾 Borrador guardado correctamente.");
         }
@@ -903,7 +903,7 @@ export default function JardinesLaCartujaGrandSlam({
             className="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 hover:brightness-110 text-white font-bold transition-all shadow-lg flex items-center gap-2"
           >
             <Globe size={14} />
-            Publicar en Vivo (Certificado SHA-256)
+            Publicar en Vivo
           </button>
         </div>
       )}
@@ -1001,7 +1001,7 @@ export default function JardinesLaCartujaGrandSlam({
               <X size={20} />
             </button>
             <div className="space-y-4 font-mono text-xs">
-              <h3 className="font-syne font-bold text-lg text-white">Reserva Inmutable S-Class</h3>
+              <h3 className="font-syne font-bold text-lg text-white">Reserva Garantizada</h3>
               <p className="text-[#ecb613]">Depósito de Bloqueo 100,00 € Stripe (reserva segura)</p>
               <div className="bg-white/5 p-4 rounded-xl space-y-2 border border-white/10">
                 <div className="flex justify-between">

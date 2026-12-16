@@ -108,6 +108,16 @@ function ActBackdrop({
   );
 }
 
+const DIRECT_VERTICAL_CTA: Record<HomeAct['verticalKey'], string> = {
+  musica: '/artistas/edwin-agudelo',
+  fincas: '/fincas',
+  catering: '/proveedores?categoria=catering',
+  sonido: '/proveedores?categoria=sonido',
+  decoracion_cad: '/presupuesto',
+  ecuestre: '/ayuntamientos',
+  vimume: '/vimume',
+};
+
 function ActCopy({
   act,
   index,
@@ -149,10 +159,11 @@ function ActCopy({
         ))}
       </div>
       <Link
-        href={act.destinationUrl}
-        className="pointer-events-auto mt-2 inline-flex w-fit items-center gap-2 rounded-2xl bg-[#ecb613] px-6 py-3 text-sm font-bold text-black shadow-[0_0_24px_rgba(236,182,19,0.35)] transition-transform hover:scale-[1.03]"
+        href={DIRECT_VERTICAL_CTA[act.verticalKey] ?? act.destinationUrl}
+        data-viewfinder-label={HOME_ACT_VERTICAL_LABELS[act.verticalKey]}
+        className="pointer-events-auto mt-2 inline-flex w-fit items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8]/10 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
       >
-        Explorar Universo de {HOME_ACT_VERTICAL_LABELS[act.verticalKey]}
+        Explorar {HOME_ACT_VERTICAL_LABELS[act.verticalKey]}
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </Link>
     </motion.article>

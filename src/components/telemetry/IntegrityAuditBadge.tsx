@@ -21,14 +21,14 @@ export default function IntegrityAuditBadge() {
             <div>
               <div className="flex items-center gap-2">
                 <h4 className="text-sm font-bold font-syne text-white uppercase tracking-wider">
-                  Certificado de Integridad y Rendimiento S-Class
+                  Certificado de Integridad y Rendimiento
                 </h4>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   Lighthouse 100
                 </span>
               </div>
               <p className="text-xs text-white/50">
-                Arquitectura Next.js 15 Bare-Metal • Cero Scripts de Rastreo Invasivos • SHA-256 Verificado
+                Arquitectura Next.js 16 Bare-Metal • Cero Scripts de Rastreo Invasivos • Integridad Verificada
               </p>
             </div>
           </div>

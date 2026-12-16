@@ -16,7 +16,12 @@ import { cn } from '@/lib/utils';
 import { useSharedContext } from '@/app/context/SharedContext';
 import { useSovereignRole } from '@/shared/hooks/useSovereignRole';
 import { usePathname } from 'next/navigation';
-import { MENU_FOLDERS, MOBILE_MENU_EVENT, SPOTLIGHT_LINKS } from '@/lib/config/sovereign-navigation';
+import {
+  MENU_FOLDERS,
+  MOBILE_MENU_EVENT,
+  SPOTLIGHT_LINKS,
+  resolveRoleNavigationFolders,
+} from '@/lib/config/sovereign-navigation';
 
 const SovereignNavbar = () => {
   const pathname = usePathname();
@@ -166,7 +171,7 @@ const SovereignNavbar = () => {
             disparador compacto. Los 4.000 px de rótulos largos que había antes
             no caben ni en un monitor de 1.920 px. */}
         <div className="hidden 2xl:flex items-center justify-center gap-1 2xl:gap-2 flex-1 min-w-0 px-2">
-          {MENU_FOLDERS.map((folder, index) => {
+          {resolveRoleNavigationFolders(pathname, role).map((folder, index, folders) => {
             const isCurrentSection = pathname?.startsWith(folder.href);
             const isOpen = activeDropdown === folder.id;
 
@@ -208,7 +213,7 @@ const SovereignNavbar = () => {
                         // abiertos desde el borde del viewport ya no se salen
                         // de pantalla (causa real de recortes en 1280–1400 px).
                         "absolute top-full mt-3 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/15 bg-[#08080c]/95 backdrop-blur-2xl p-2.5 shadow-[0_25px_60px_rgba(0,0,0,0.95)] z-50 space-y-1",
-                        index >= MENU_FOLDERS.length - 2 ? "right-0" : "left-0"
+                        index >= folders.length - 2 ? "right-0" : "left-0"
                       )}
                     >
                       <div className="px-3 py-1.5 border-b border-white/10 mb-1 flex items-center justify-between">

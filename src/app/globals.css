@@ -23,8 +23,9 @@
   --ear-accent-gold: #ecb613;
   --ear-accent-ruby: #D94F4F;
   --ear-accent-cyan: #ecb613;
-  --grid-max-width: 1920px;
-  --grid-gutter: clamp(16px, 1.11vw, 19.11px);
+  --grid-max-width: 1440px;
+  --grid-gutter: clamp(16px, 1.1111vw, 19.11px);
+  --grid-margin: clamp(24px, 1.6667vw, 28.67px);
   --timing-fast: .25s;
   --timing-default: .4s;
 }

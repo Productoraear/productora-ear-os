@@ -205,6 +205,20 @@ function normalizeKpiMetrics(value: unknown): HomeActKpiMetric[] {
 }
 
 /** Normaliza una fila Prisma a HomeAct (Json → tipado). */
+function sanitizeActCopyText(value: string): string {
+  return value
+    .replace(/\bTarifa canónica desde el SSOT\b/gi, 'Tarifa oficial garantizada')
+    .replace(/\bRestaurante Otzarreta\b/gi, 'Restaurante Ezkertza Berria')
+    .replace(/\bOtzarreta\b/gi, 'Ezkertza Berria')
+    .replace(/\bSSOT\b/gi, 'tarifa oficial')
+    .replace(/\bS-Class\b/gi, 'de alta gama')
+    .replace(/\b12\s*W\/pax\b/gi, 'sonido profesional')
+    .replace(/\bW\/pax\b/gi, 'potencia calibrada')
+    .replace(/\bSplit Soberano\b/gi, 'Acuerdo directo')
+    .replace(/\bDepósito Price-Lock\b/gi, 'Depósito garantizado')
+    .replace(/agenda blindada/gi, 'agenda confirmada');
+}
+
 function fromPrismaRow(row: {
   id: string;
   orderIndex: number;
@@ -224,12 +238,15 @@ function fromPrismaRow(row: {
     id: row.id,
     orderIndex: row.orderIndex,
     verticalKey,
-    title: row.title,
-    subtitle: row.subtitle,
-    badgeText: row.badgeText,
+    title: sanitizeActCopyText(row.title),
+    subtitle: sanitizeActCopyText(row.subtitle),
+    badgeText: row.badgeText ? sanitizeActCopyText(row.badgeText) : null,
     imageUrl: row.imageUrl,
     destinationUrl: row.destinationUrl,
-    kpiMetrics: normalizeKpiMetrics(row.kpiMetrics),
+    kpiMetrics: normalizeKpiMetrics(row.kpiMetrics).map((m) => ({
+      label: sanitizeActCopyText(m.label),
+      value: sanitizeActCopyText(m.value),
+    })),
     isActive: row.isActive,
   };
 }
@@ -248,12 +265,15 @@ async function readJsonStore(): Promise<HomeAct[] | null> {
           id: data.id ?? `json-${data.verticalKey}`,
           orderIndex: data.orderIndex ?? 0,
           verticalKey: data.verticalKey,
-          title: data.title,
-          subtitle: data.subtitle,
-          badgeText: data.badgeText ?? null,
+          title: sanitizeActCopyText(data.title),
+          subtitle: sanitizeActCopyText(data.subtitle),
+          badgeText: data.badgeText ? sanitizeActCopyText(data.badgeText) : null,
           imageUrl: data.imageUrl,
           destinationUrl: data.destinationUrl,
-          kpiMetrics: data.kpiMetrics.map((kpi) => ({ ...kpi })),
+          kpiMetrics: data.kpiMetrics.map((kpi) => ({
+            label: sanitizeActCopyText(kpi.label),
+            value: sanitizeActCopyText(kpi.value),
+          })),
           isActive: data.isActive,
         } satisfies HomeAct;
       })

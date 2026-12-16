@@ -144,7 +144,29 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
       onKeyDown={onKeyDown}
       className="relative overflow-hidden rounded-3xl border border-[#ecb613]/25 bg-[#030305]"
     >
-      <div className="relative h-[520px] sm:h-[600px] w-full overflow-hidden">
+      {/* Galería táctil nativa con scroll-snap en móvil */}
+      <div className="md:hidden flex gap-3 overflow-x-auto snap-x snap-mandatory p-4 scroll-smooth">
+        {items.map((item, idx) => (
+          <figure
+            key={`snap-${item.src}`}
+            className="snap-center shrink-0 w-[84%] overflow-hidden rounded-[2px] border border-white/15 bg-[#080807]"
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              width={600}
+              height={420}
+              loading="lazy"
+              className={`h-64 w-full object-cover ${focalClass(item.focal)}`}
+            />
+            <figcaption className="px-3 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8]">
+              {String(idx + 1).padStart(2, '0')} · {item.title}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div className="relative hidden md:block h-[520px] sm:h-[600px] w-full overflow-hidden">
         <FocusPullFrame className="h-full w-full" label="AF Lock · Archivo">
           <img
             key={activeItem.src}

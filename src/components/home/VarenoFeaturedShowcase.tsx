@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Building2, Globe, Moon, Search, Sun } from 'lucide-react';
 import { useTheme } from '@/app/context/ThemeContext';
+import { getXmindServicesCatalog } from '@/lib/catalog/xmind-services-index';
+import { ALL_SPANISH_PROVINCES } from '@/lib/constants/spain-regions-and-categories';
 import {
   HARVESTED_TEXT_TESTIMONIALS,
   HERO_VARIANTS,
@@ -80,8 +82,11 @@ export function VarenoFeaturedShowcase({
   const { theme, toggleTheme } = useTheme();
   const [lang, setLang] = useState<'es' | 'en'>('es');
   const [selectedProvince, setSelectedProvince] = useState<string>('Madrid');
+  const [selectedServiceSlug, setSelectedServiceSlug] = useState<string>('');
   const [quickQuery, setQuickQuery] = useState<string>('');
   const [quickDate, setQuickDate] = useState<string>('');
+  const xmindCatalog = getXmindServicesCatalog();
+  const todayIso = new Date().toISOString().slice(0, 10);
 
   const copy = HERO_VARIANTS[config.heroVariant][lang];
   const isLight = theme === 'light';
@@ -90,8 +95,9 @@ export function VarenoFeaturedShowcase({
     e.preventDefault();
     const params = new URLSearchParams();
     if (quickQuery.trim()) params.set('q', quickQuery.trim());
+    if (selectedServiceSlug) params.set('categoria', selectedServiceSlug);
     if (selectedProvince) params.set('provincia', selectedProvince);
-    if (quickDate) params.set('fecha', quickDate);
+    if (quickDate && quickDate >= todayIso) params.set('fecha', quickDate);
     router.push(`/proveedores?${params.toString()}`);
   };
 
@@ -100,47 +106,58 @@ export function VarenoFeaturedShowcase({
       className={
         isLight
           ? 'bg-[#FFFBF2] text-[#080807] transition-colors duration-300'
-          : 'bg-[#030305] text-[#F4F1EA] transition-colors duration-300'
+          : 'bg-[#080807] text-[#FFFBF2] transition-colors duration-300'
       }
     >
       <ViewfinderCursor />
 
-      {/* HERO FULL-BLEED ESTILO VARENO (SOLO 2 CTAs · SIN BARRA HUD COMPITIENDO) */}
+      {/* HERO FULL-BLEED ESTILO VARENO (SOLO 2 CTAs · COORDENADAS SOLO SOBRE LA ESCENA) */}
       <section
         id="hero-principal"
         aria-label="Productora EAR · Escaparate Principal"
         className="relative min-h-[82svh] w-full overflow-hidden border-b border-white/10 bg-[#080807]"
       >
-        {config.showFeaturedFilm && heroVideoSrc ? (
-          <video
-            src={heroVideoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Producción audiovisual y eventos en directo Productora EAR"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
-          />
-        ) : (
-          <img
-            src="/images/edwin-agudelo/edwin-agudelo-evento-corporativo-madrid-01.webp"
-            alt="Producción musical y eventos de gala Productora EAR"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
-          />
-        )}
+        <div
+          data-viewfinder-media="true"
+          data-viewfinder-label="PRODUCTORA EAR · ESCENA PRINCIPAL"
+          className="absolute inset-0"
+        >
+          {config.showFeaturedFilm && heroVideoSrc ? (
+            <video
+              src={heroVideoSrc}
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label="Producción audiovisual y eventos en directo Productora EAR"
+              className="h-full w-full object-cover object-center opacity-55"
+            />
+          ) : (
+            <img
+              src="/images/edwin-agudelo/edwin-agudelo-evento-corporativo-madrid-01.webp"
+              alt="Producción musical y eventos de gala Productora EAR"
+              width={1920}
+              height={1080}
+              className="h-full w-full object-cover object-center opacity-55"
+            />
+          )}
+          <span className="pointer-events-none absolute bottom-3 left-[20px] z-20 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8]/80 min-[810px]:left-[48px] min-[1200px]:left-[64px] tabular-nums">
+            {PROVINCE_HERO_COORDS[selectedProvince] ?? 'Madrid · España'}
+          </span>
+        </div>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/55 to-[#030305]/70"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/55 to-[#080807]/70"
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[82svh] max-w-[1920px] flex-col justify-between px-6 py-6 sm:px-10 sm:py-10">
-          {/* Línea editorial superior: Marca paraguas + Selector ES/EN + Tema + Coordenadas dinámicas */}
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]/85">
+        <div className="relative z-10 mx-auto flex min-h-[82svh] max-w-[1440px] flex-col justify-between px-[20px] py-6 min-[810px]:px-[48px] min-[1200px]:px-[64px] sm:py-10">
+          {/* Línea editorial superior: Marca paraguas + Selector ES/EN + Tema (SIN coordenadas en header) */}
+          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8]/85">
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-7 items-center justify-center rounded-[2px] border border-[#ecb613]/60 px-2 font-mono text-[10px] font-semibold text-[#ecb613]">
+              <span className="inline-flex h-7 items-center justify-center rounded-[2px] border border-[#FFEEC8]/60 px-2 font-mono text-[10px] font-semibold text-[#FFEEC8]">
                 {config.monogramText}
               </span>
-              <span className="text-[#F4F1EA]">PRODUCTORA EAR</span>
+              <span className="text-[#FFFBF2]">PRODUCTORA EAR</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
@@ -148,7 +165,7 @@ export function VarenoFeaturedShowcase({
                 aria-label="Seleccionar provincia de referencia"
                 value={selectedProvince}
                 onChange={(e) => setSelectedProvince(e.target.value)}
-                className="rounded-[2px] border border-white/15 bg-[#080807]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFEEC8] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+                className="rounded-[2px] border border-white/15 bg-[#080807]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
               >
                 {Object.keys(PROVINCE_HERO_COORDS).map((prov) => (
                   <option key={prov} value={prov}>
@@ -156,10 +173,6 @@ export function VarenoFeaturedShowcase({
                   </option>
                 ))}
               </select>
-
-              <span className="hidden text-[#BDBAB3] md:inline tabular-nums">
-                {PROVINCE_HERO_COORDS[selectedProvince]}
-              </span>
 
               <button
                 type="button"
@@ -218,38 +231,62 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* BUSCADOR RÁPIDO EN HOME (ACTIVABLE/DESACTIVABLE DESDE ADMIN CEO) */}
+      {/* BUSCADOR RÁPIDO EN HOME CON CATÁLOGO XMIND + 52 PROVINCIAS + FECHA */}
       {config.showQuickSearch ? (
         <section
-          aria-label="Buscador rápido de proveedores"
-          className={`border-b py-6 ${isLight ? 'border-black/10 bg-[#F7F2E7]' : 'border-white/10 bg-[#050508]'}`}
+          aria-label="Buscador rápido de proveedores y servicios"
+          className={`border-b py-6 ${isLight ? 'border-black/10 bg-[#F7F2E7]' : 'border-white/10 bg-[#080807]'}`}
         >
           <form
             onSubmit={handleQuickSearchSubmit}
-            className="mx-auto grid max-w-6xl gap-3 px-6 sm:grid-cols-[1.5fr_1fr_1fr_auto] sm:px-10"
+            className="mx-auto grid max-w-[1440px] gap-3 px-[20px] min-[810px]:px-[48px] min-[1200px]:grid-cols-[1.2fr_1.2fr_1fr_1fr_auto] min-[1200px]:px-[64px] sm:grid-cols-2"
           >
+            <select
+              aria-label="Categoría y subcategoría de servicio"
+              value={selectedServiceSlug}
+              onChange={(e) => setSelectedServiceSlug(e.target.value)}
+              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#FFEEC8] focus:outline-none ${
+                isLight
+                  ? 'border-black/15 bg-white text-[#080807]'
+                  : 'border-white/15 bg-[#080807] text-[#FFFBF2] [color-scheme:dark]'
+              }`}
+            >
+              <option value="">Todas las categorías y servicios</option>
+              {xmindCatalog.divisions.map((div) => (
+                <optgroup key={div.id} label={div.label}>
+                  <option value={div.directoryCategory}>
+                    Todo {div.label}
+                  </option>
+                  {div.items.map((item) => (
+                    <option key={item.slug} value={div.directoryCategory}>
+                      {item.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
             <input
               type="text"
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
-              placeholder="Qué buscas (ej. finca, catering, mariachi, sonido...)"
-              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#ecb613] focus:outline-none ${
+              placeholder="Qué buscas (ej. finca, mariachi, line array...)"
+              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#FFEEC8] focus:outline-none ${
                 isLight
                   ? 'border-black/15 bg-white text-[#080807]'
-                  : 'border-white/15 bg-[#080807] text-[#F4F1EA]'
+                  : 'border-white/15 bg-[#080807] text-[#FFFBF2]'
               }`}
             />
             <select
-              aria-label="Provincia"
+              aria-label="Provincia (52 provincias)"
               value={selectedProvince}
               onChange={(e) => setSelectedProvince(e.target.value)}
-              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#ecb613] focus:outline-none ${
+              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#FFEEC8] focus:outline-none ${
                 isLight
                   ? 'border-black/15 bg-white text-[#080807]'
-                  : 'border-white/15 bg-[#080807] text-[#F4F1EA] [color-scheme:dark]'
+                  : 'border-white/15 bg-[#080807] text-[#FFFBF2] [color-scheme:dark]'
               }`}
             >
-              {Object.keys(PROVINCE_HERO_COORDS).map((prov) => (
+              {ALL_SPANISH_PROVINCES.map((prov) => (
                 <option key={prov} value={prov}>
                   {prov}
                 </option>
@@ -257,21 +294,22 @@ export function VarenoFeaturedShowcase({
             </select>
             <input
               type="date"
+              min={todayIso}
               aria-label="Fecha del evento"
               value={quickDate}
               onChange={(e) => setQuickDate(e.target.value)}
-              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#ecb613] focus:outline-none ${
+              className={`rounded-[2px] border px-3.5 py-2.5 text-xs focus:border-[#FFEEC8] focus:outline-none ${
                 isLight
                   ? 'border-black/15 bg-white text-[#080807]'
-                  : 'border-white/15 bg-[#080807] text-[#F4F1EA] [color-scheme:dark]'
+                  : 'border-white/15 bg-[#080807] text-[#FFFBF2] [color-scheme:dark]'
               }`}
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#ecb613] bg-[#ecb613] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#f5c83b]"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-transparent px-5 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
             >
               <Search strokeWidth={1.5} className="h-3.5 w-3.5" />
-              Buscar
+              Buscar →
             </button>
           </form>
         </section>
@@ -281,7 +319,7 @@ export function VarenoFeaturedShowcase({
       <section
         id="seleccion-destacada"
         aria-label="Selección destacada"
-        className="mx-auto max-w-[1920px] px-6 py-16 sm:px-10"
+        className="mx-auto max-w-[1440px] px-[20px] py-16 min-[810px]:px-[48px] min-[1200px]:px-[64px]"
       >
         <div
           className={`mb-8 flex flex-wrap items-end justify-between gap-4 border-b pb-5 ${

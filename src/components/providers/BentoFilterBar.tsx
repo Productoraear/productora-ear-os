@@ -64,7 +64,7 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
             {totalResults.toLocaleString()} {totalResults === 1 ? 'ficha indexada' : 'fichas indexadas'}
           </p>
           <p className="text-[10px] text-neutral-400 font-mono mt-1">
-            Solo las fichas con teléfono real verificable muestran sello S-Class.
+            Solo las fichas con teléfono directo verificado muestran distintivo de disponibilidad inmediata.
           </p>
         </div>
 

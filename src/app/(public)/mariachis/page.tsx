@@ -185,7 +185,7 @@ export default function MariachisPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-xl text-[#ecb613] text-[11px] font-mono uppercase tracking-[0.3em] shadow-lg shadow-black/50">
               <Sparkles size={14} className="text-[#ecb613] animate-pulse" />
-              <span>RED NACIONAL S-CLASS // PRECIO CERRADO &amp; RESERVA INMEDIATA</span>
+              <span>RED NACIONAL PRODUCTORA EAR // PRECIO CERRADO &amp; RESERVA INMEDIATA</span>
             </div>
 
             <div className="flex items-center gap-3 text-xs font-mono">
@@ -353,7 +353,9 @@ export default function MariachisPage() {
             Elige Pack, Paga en 1 Clic y Ve Por Dónde Va
           </h2>
           <p className="text-sm sm:text-base text-white/60 font-sans">
-            Experiencia híbrida Mariachis.es + Amazon + Uber: elige tu formación y extras con precio cerrado SSOT, bloquea tu fecha con 100 € en Stripe y sigue el recorrido GPS en vivo.
+            Elige tu formación de mariachi y extras con precio oficial cerrado, bloquea tu fecha con 100 € en Stripe y coordina la llegada en vivo. Si buscas solo voz solista sin agrupación, accede a{' '}
+            <a href="/reservar/solista" className="text-[#ecb613] underline underline-offset-2">/reservar/solista</a> o visita la{' '}
+            <a href="/artistas/edwin-agudelo" className="text-[#ecb613] underline underline-offset-2">ficha oficial de Edwin Agudelo</a>.
           </p>
         </div>
 
@@ -430,7 +432,7 @@ export default function MariachisPage() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono uppercase">
               <ShieldCheck size={14} />
-              GARANTÍA DE CONTRATO S-CLASS
+              GARANTÍA DE CONTRATO PRODUCTORA EAR
             </div>
             <h3 className="text-2xl sm:text-4xl font-black font-syne uppercase text-white">
               El Escudo de Valor de Productora EAR

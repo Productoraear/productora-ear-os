@@ -22,17 +22,17 @@ import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { listHomeActs } from '@/lib/home-acts/home-acts-store';
 
 export const metadata: Metadata = {
-  title: 'Productora EAR · Distribuidor Soberano de Eventos | EAR OS',
+  title: 'Productora EAR · Bodas, Eventos y Música en 52 Provincias',
   description:
-    'Distribuidor nacional de contratación directa en las 52 provincias de España: Fincas, Caseríos y Asadores Homologados, Roster Artístico (Edwin Agudelo y agrupaciones de gala) e Ingeniería Acústica & Alquiler de Sonido Line Array.',
+    'Plataforma de contratación directa en 52 provincias de España: fincas verificadas, música en directo con Edwin Agudelo y producción técnica integral con fianza protegida.',
   alternates: {
-    canonical: 'https://productoraear.com',
+    canonical: 'https://www.productoraear.com',
   },
   openGraph: {
-    title: 'Productora EAR · Distribuidor Soberano de Contratación Directa (52 Provincias)',
+    title: 'Productora EAR · Bodas, Eventos y Música en 52 Provincias',
     description:
-      'Gastronomía y Fincas Homologadas en toda España, Música en Directo (Edwin Agudelo) y Sonorización Profesional Line Array sin intermediarios.',
-    url: 'https://productoraear.com',
+      'Gastronomía y fincas verificadas en toda España, música en directo (Edwin Agudelo) y sonido profesional con presupuesto cerrado.',
+    url: 'https://www.productoraear.com',
     siteName: 'Productora EAR',
     locale: 'es_ES',
     type: 'website',
@@ -101,7 +101,7 @@ export default async function Home(): Promise<React.JSX.Element> {
       <section
         id="indicadores-ear"
         aria-label="Indicadores operativos"
-        className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+        className="mx-auto max-w-[1440px] px-[20px] py-10 min-[810px]:px-[48px] min-[1200px]:px-[64px]"
       >
         {varenoConfig.showParallaxJourney ? (
           <GpuParallaxLayer speed={0.04} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -139,7 +139,7 @@ export default async function Home(): Promise<React.JSX.Element> {
       <section
         id="accesos-ear"
         aria-label="Accesos directos del marketplace"
-        className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
+        className="mx-auto max-w-[1440px] px-[20px] pb-16 min-[810px]:px-[48px] min-[1200px]:px-[64px]"
       >
         <div className="grid gap-4 sm:grid-cols-3">
           <Link

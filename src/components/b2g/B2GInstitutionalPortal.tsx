@@ -179,7 +179,7 @@ export default function B2GInstitutionalPortal() {
         <div className="relative mx-auto max-w-7xl space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#AAD6CD]">
             <Landmark size={12} className="shrink-0" aria-hidden="true" />
-            <span>Soberanía Administrativa · Bloque 6 SSOT</span>
+            <span>Contratación Pública Institucional · Art. 118 LCSP</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">

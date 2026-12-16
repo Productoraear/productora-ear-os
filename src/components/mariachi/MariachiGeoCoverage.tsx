@@ -40,7 +40,7 @@ export default function MariachiGeoCoverage() {
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
           <Compass size={14} />
-          COBERTURA NACIONAL S-CLASS // RED 50 PROVINCIAS
+          COBERTURA NACIONAL // RED 50 PROVINCIAS
         </div>
         <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
           Mariachis en tu Ciudad con <br />

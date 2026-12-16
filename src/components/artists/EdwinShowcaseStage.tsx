@@ -198,7 +198,7 @@ export function EdwinShowcaseStage({
     <>
       {/* CAPÍTULO 02: ESCENARIO EN DIRECTO (VÍDEO DESTACADO + 3 VÍDEOS + AUDIO REAL) */}
       <section
-        id="videos"
+        id="escenario"
         aria-label="Vídeos en directo de Edwin Agudelo"
         className="space-y-8"
       >
@@ -391,7 +391,7 @@ export function EdwinShowcaseStage({
             const budgetEur = Math.round(finalCents / 100);
             const href = `/presupuesto?artista=edwin-agudelo&formato=${encodeURIComponent(
               fmt.id
-            )}&presupuesto=${budgetEur}&extraMusicians=${extraMusicians}`;
+            )}&musicosExtra=${extraMusicians}&presupuesto=${budgetEur}`;
 
             return (
               <article
@@ -493,7 +493,7 @@ export function EdwinShowcaseStage({
       {/* CAPÍTULO 04: ARCHIVO VISUAL (8-12 FOTOS CURADAS + LIGHTBOX + ENLACE A 24 EN EPK) */}
       {gallerySlot ? (
         <section
-          id="galeria"
+          id="archivo"
           aria-label="Galería fotográfica de Edwin Agudelo"
           className="space-y-4"
         >
@@ -503,7 +503,7 @@ export function EdwinShowcaseStage({
 
       {/* CAPÍTULO 05: CONTRATACIÓN, RIDER PDF, DISPONIBILIDAD Y EPK */}
       <section
-        id="contratacion-epk"
+        id="contratacion"
         aria-label="Contratación y Kit de Prensa"
         className="rounded-[2px] border border-[#ecb613]/30 bg-[#08080C] p-6 sm:p-10 space-y-6"
       >
@@ -555,6 +555,9 @@ export function EdwinShowcaseStage({
                   No se permiten fechas pasadas. Selecciona un día a partir de hoy.
                 </p>
               ) : null}
+              <p className="text-[11px] text-[#BDBAB3]">
+                Islas (Baleares / Canarias): requiere consulta previa de disponibilidad y logística aérea en {CENTRALITA_EAR_OS}.
+              </p>
             </div>
           </div>
 

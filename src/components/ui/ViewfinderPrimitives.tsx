@@ -4,11 +4,15 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Crosshair, Volume2, VolumeX } from 'lucide-react';
 
 /**
- * Retícula de enfoque GPU (translate3d) activa únicamente sobre imágenes y vídeos
- * en dispositivos con puntero fino (@media (pointer: fine)) y sin prefers-reduced-motion.
+ * Mira de enfoque GPU (translate3d) en dispositivos con puntero fino (@media (pointer: fine)):
+ * - Sobre tarjetas multimedia, CTAs o enlaces de imagen: retícula 64×64px (scale 2.4 -> 1),
+ *   velo backdrop-filter: blur(18px), 4 esquinas #FFEEC8 y etiqueta AF Lock.
+ * - Lejos de medios/enlaces: mira limpia discreta.
  */
 export function ViewfinderCursor(): React.JSX.Element | null {
   const cursorRef = useRef<HTMLDivElement | null>(null);
+  const reticleRef = useRef<HTMLDivElement | null>(null);
+  const labelRef = useRef<HTMLSpanElement | null>(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -32,34 +36,47 @@ export function ViewfinderCursor(): React.JSX.Element | null {
     if (!enabled) return;
 
     let rafId = 0;
-    let targetX = -100;
-    let targetY = -100;
-    let visible = false;
+    let targetX = -120;
+    let targetY = -120;
+    let locked = false;
+    let lockCategory = 'AF Lock';
+    let insideViewport = false;
 
     const render = () => {
       rafId = 0;
       const el = cursorRef.current;
-      if (!el) return;
+      const reticle = reticleRef.current;
+      const label = labelRef.current;
+      if (!el || !reticle || !label) return;
       el.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-      el.style.opacity = visible ? '1' : '0';
+      el.style.opacity = insideViewport ? '1' : '0';
+      reticle.style.transform = locked ? 'scale(1)' : 'scale(0.45)';
+      reticle.style.backdropFilter = locked ? 'blur(18px)' : 'none';
+      reticle.style.opacity = locked ? '1' : '0.45';
+      label.textContent = lockCategory;
+      label.style.opacity = locked ? '1' : '0';
     };
 
     const onMove = (e: PointerEvent) => {
       if (document.visibilityState !== 'visible') return;
       const target = e.target;
-      const overMedia =
-        target instanceof HTMLElement &&
-        Boolean(target.closest('img, video, [data-viewfinder-media="true"]'));
+      const mediaEl =
+        target instanceof HTMLElement
+          ? target.closest('a, button, img, video, [data-viewfinder-media="true"]')
+          : null;
+      insideViewport = true;
       targetX = e.clientX;
       targetY = e.clientY;
-      visible = overMedia;
+      locked = Boolean(mediaEl);
+      lockCategory =
+        mediaEl?.getAttribute('data-viewfinder-label') || 'AF Lock';
       if (!rafId) {
         rafId = window.requestAnimationFrame(render);
       }
     };
 
     const onLeave = () => {
-      visible = false;
+      insideViewport = false;
       if (!rafId) {
         rafId = window.requestAnimationFrame(render);
       }
@@ -80,11 +97,26 @@ export function ViewfinderCursor(): React.JSX.Element | null {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[90] -ml-4 -mt-4 hidden h-8 w-8 items-center justify-center opacity-0 transition-opacity duration-200 md:flex"
+      className="pointer-events-none fixed left-0 top-0 z-[90] -ml-8 -mt-8 hidden h-16 w-16 items-center justify-center opacity-0 transition-opacity duration-200 md:flex"
       style={{ willChange: 'transform, opacity' }}
     >
-      <span className="absolute inset-0 rounded-full border border-[#ecb613]/55" />
-      <Crosshair strokeWidth={1.5} className="h-3.5 w-3.5 text-[#ecb613]/85" />
+      <div
+        ref={reticleRef}
+        className="relative flex h-16 w-16 items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ transform: 'scale(2.4)' }}
+      >
+        <span className="absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-[#FFEEC8]" />
+        <span className="absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-[#FFEEC8]" />
+        <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-[#FFEEC8]" />
+        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-[#FFEEC8]" />
+        <Crosshair strokeWidth={1.25} className="h-3.5 w-3.5 text-[#FFEEC8]/85" />
+      </div>
+      <span
+        ref={labelRef}
+        className="pointer-events-none absolute -bottom-5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.14em] text-[#FFEEC8] opacity-0 transition-opacity duration-200"
+      >
+        AF Lock
+      </span>
     </div>
   );
 }
@@ -102,14 +134,15 @@ const DEFAULT_SECTIONS = [
 ];
 
 /**
- * Regla HUD lateral fija (hidden xl:flex) con progreso de escena SC 01 / 05 .. SC 05 / 05
- * y micro-sonido de cámara ultrasutil opcional tras interacción del usuario.
+ * Reglas HUD laterales duales (izquierda y derecha, hidden xl:flex) con progreso SC 01 / 05
+ * moviéndose en sentidos opuestos al hacer scroll (GPU translate3d, respects reduced-motion).
  */
 export function ScrollTelemetryRuler({
   sectionIds = DEFAULT_SECTIONS,
 }: ScrollTelemetryRulerProps): React.JSX.Element {
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(false);
+  const [scrollOffsetPx, setScrollOffsetPx] = useState(0);
   const userInteractedRef = useRef(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const lastSoundIndexRef = useRef(0);
@@ -156,6 +189,28 @@ export function ScrollTelemetryRuler({
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId || document.visibilityState !== 'visible') return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        setScrollOffsetPx(Math.round((pct - 0.5) * 44));
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -193,41 +248,79 @@ export function ScrollTelemetryRuler({
   const totalLabel = String(total).padStart(2, '0');
 
   return (
-    <aside
-      aria-label="Progreso editorial"
-      className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
-    >
-      <span className="pointer-events-none font-mono text-[10px] tracking-[0.22em] text-[#ecb613] tabular-nums">
-        SC {currentLabel} / {totalLabel}
-      </span>
-      <div className="pointer-events-none flex flex-col items-end gap-1.5" aria-hidden="true">
-        {sectionIds.map((id, idx) => {
-          const active = idx === activeIndex;
-          return (
-            <span
-              key={id}
-              className="h-[1px] transition-all duration-300"
-              style={{
-                width: active ? '22px' : '10px',
-                backgroundColor: active ? '#ecb613' : 'rgba(244, 241, 234, 0.28)',
-              }}
-            />
-          );
-        })}
-      </div>
-      <button
-        type="button"
-        onClick={() => setMuted((prev) => !prev)}
-        aria-label={muted ? 'Activar micro-sonido de cámara' : 'Silenciar micro-sonido de cámara'}
-        className="mt-1 inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-white/15 bg-[#030305]/80 text-[#F4F1EA]/70 transition-colors hover:border-[#ecb613]/50 hover:text-[#ecb613]"
+    <>
+      {/* Lateral izquierdo: movimiento opuesto (+scrollOffsetPx) */}
+      <aside
+        aria-hidden="true"
+        className="pointer-events-none fixed left-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-start gap-3 xl:flex"
       >
-        {muted ? (
-          <VolumeX strokeWidth={1.5} className="h-3.5 w-3.5" />
-        ) : (
-          <Volume2 strokeWidth={1.5} className="h-3.5 w-3.5" />
-        )}
-      </button>
-    </aside>
+        <div
+          className="flex flex-col items-start gap-2 motion-reduce:transform-none"
+          style={{ transform: `translate3d(0, ${scrollOffsetPx}px, 0)` }}
+        >
+          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8]/80 tabular-nums">
+            SC {currentLabel} / {totalLabel}
+          </span>
+          <div className="flex flex-col items-start gap-1.5">
+            {sectionIds.map((id, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <span
+                  key={`left-${id}`}
+                  className="h-[1px] transition-all duration-300"
+                  style={{
+                    width: active ? '22px' : '10px',
+                    backgroundColor: active ? '#FFEEC8' : 'rgba(255, 251, 242, 0.24)',
+                  }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </aside>
+
+      {/* Lateral derecho: movimiento inverso (-scrollOffsetPx) */}
+      <aside
+        aria-label="Progreso editorial"
+        className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
+      >
+        <div
+          className="flex flex-col items-end gap-2.5 motion-reduce:transform-none"
+          style={{ transform: `translate3d(0, ${-scrollOffsetPx}px, 0)` }}
+        >
+          <span className="pointer-events-none font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8] tabular-nums">
+            SC {currentLabel} / {totalLabel}
+          </span>
+          <div className="pointer-events-none flex flex-col items-end gap-1.5" aria-hidden="true">
+            {sectionIds.map((id, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <span
+                  key={`right-${id}`}
+                  className="h-[1px] transition-all duration-300"
+                  style={{
+                    width: active ? '22px' : '10px',
+                    backgroundColor: active ? '#FFEEC8' : 'rgba(255, 251, 242, 0.28)',
+                  }}
+                />
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => setMuted((prev) => !prev)}
+            aria-label={muted ? 'Activar micro-sonido de cámara' : 'Silenciar micro-sonido de cámara'}
+            className="mt-1 inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-white/15 bg-[#080807]/85 text-[#FFFBF2]/70 transition-colors hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
+          >
+            {muted ? (
+              <VolumeX strokeWidth={1.5} className="h-3.5 w-3.5" />
+            ) : (
+              <Volume2 strokeWidth={1.5} className="h-3.5 w-3.5" />
+            )}
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
 
@@ -240,7 +333,7 @@ interface FocusPullFrameProps {
 
 /**
  * Contenedor Focus Pull (blur(16px) -> nítido 1.4s cubic-bezier(0.16, 1, 0.3, 1)),
- * Brackets 1px al hover/focus y etiqueta sutil del código de categoría.
+ * velo backdrop-filter blur(18px) al hover, brackets #FFEEC8 1px y etiqueta AF Lock.
  */
 export function FocusPullFrame({
   children,
@@ -276,13 +369,14 @@ export function FocusPullFrame({
     return () => observer.disconnect();
   }, []);
 
-  const badgeText = categoryCode || label || 'CAT-01';
+  const badgeText = categoryCode || label || 'AF Lock';
 
   return (
     <div
       ref={frameRef}
       data-viewfinder-media="true"
-      className={`group relative overflow-hidden bg-[#030305] ${className}`}
+      data-viewfinder-label={badgeText}
+      className={`group relative overflow-hidden bg-[#080807] ${className}`}
     >
       <div
         className="h-full w-full transition-[filter,transform] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
@@ -294,36 +388,33 @@ export function FocusPullFrame({
         {children}
       </div>
 
-      {/* Degradado Shade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030305]/80 via-transparent to-[#030305]/25 opacity-80 transition-opacity duration-500 group-hover:opacity-60"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807]/80 via-transparent to-[#080807]/25 opacity-80 transition-all duration-500 group-hover:backdrop-blur-[2px] group-hover:opacity-65"
       />
 
-      {/* Brackets TL / TR / BL / BR (1px al hover/focus) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-2.5 top-2.5 h-3 w-3 border-l border-t border-[#ecb613]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute left-2.5 top-2.5 h-3 w-3 border-l border-t border-[#FFEEC8]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 top-2.5 h-3 w-3 border-r border-t border-[#ecb613]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute right-2.5 top-2.5 h-3 w-3 border-r border-t border-[#FFEEC8]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 border-b border-l border-[#ecb613]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 border-b border-l border-[#FFEEC8]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#ecb613]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#FFEEC8]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       />
 
-      {/* Etiqueta sutil del código de categoría */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-4 top-3.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4F1EA]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute left-4 top-3.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
       >
-        {badgeText}
+        {badgeText} · AF Lock
       </span>
     </div>
   );

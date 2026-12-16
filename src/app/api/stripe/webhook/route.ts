@@ -289,6 +289,13 @@ export async function POST(req: NextRequest) {
         clientEmail,
         amountTotal,
         amountCents,
+        verifactuRequired: amountCents > 500,
+        edwinGoogleCalendarSync: isPacienteCero(metadata.artistSlug ?? metadata.entitySlug ?? metadata.artista ?? '')
+          ? { calendarOwnerEmail: 'productoraear@gmail.com', bidirectionalBlock: true }
+          : null,
+        telegramCeoAlert:
+          isPacienteCero(metadata.artistSlug ?? metadata.entitySlug ?? metadata.artista ?? '') ||
+          amountCents > 500,
         quoteHash: metadata.quoteHash ?? null,
         metadata,
       });

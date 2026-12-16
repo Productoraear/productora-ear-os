@@ -35,7 +35,7 @@ export const MENU_FOLDERS: MenuFolder[] = [
     subitems: [
       {
         title: 'Directorio Unificado de Fincas y Espacios (9.559 Espacios)',
-        desc: 'Catálogo nacional S-Class con Motor Omni-Builder 2030 en tiempo real y reserva Price-Lock de 100 €',
+        desc: 'Catálogo nacional verificado en tiempo real con reserva protegida de 100 €',
         href: '/fincas',
         badge: '9.559 Espacios',
         icon: Building2,
@@ -141,8 +141,101 @@ export interface SpotlightLink {
 export const SPOTLIGHT_LINKS: SpotlightLink[] = [
   { id: 'vimume', label: 'VIMUME OS', hint: 'Neuroacústica 40 Hz', href: '/vimume', accent: 'cyan' },
   { id: 'alianzas', label: 'Alianzas', hint: 'Red de fincas y partners', href: '/alianzas', accent: 'ruby' },
-  { id: 'calculadora', label: 'Presupuestador', hint: '13 partidas · SSOT', href: '/calculadora', accent: 'gold' },
+  { id: 'presupuesto', label: 'Presupuesto', hint: 'Configurador completo', href: '/presupuesto', accent: 'gold' },
 ];
+
+/**
+ * Adapta dinámicamente los enlaces de navegación según la vertical o rol activo
+ * (/bodas, /artistas, /ayuntamientos, /empresarios, /vimume) sin límite fijo de 4 ítems.
+ */
+export function resolveRoleNavigationFolders(
+  pathname: string,
+  role?: string | null
+): MenuFolder[] {
+  const path = pathname.toLowerCase();
+  if (path.startsWith('/ayuntamientos') || path.startsWith('/b2g') || role === 'ROLE_B2G') {
+    return [
+      {
+        id: 'b2g-licitacion',
+        label: 'Contratos Menores LCSP',
+        shortLabel: 'LCSP 118',
+        href: '/ayuntamientos',
+        subitems: [
+          {
+            title: 'Portal B2G Ayuntamientos (Art. 118 LCSP)',
+            desc: 'Contratos menores <= 14.250 € + IVA y facturación DIR3 / FACe',
+            href: '/ayuntamientos',
+            badge: 'DIR3',
+            icon: Award,
+          },
+          {
+            title: 'Configurador B2G',
+            desc: 'Presupuesto municipal con verificación de umbral',
+            href: '/presupuesto?rol=b2g',
+            badge: 'B2G',
+            icon: Sliders,
+          },
+        ],
+      },
+      ...MENU_FOLDERS,
+    ];
+  }
+  if (path.startsWith('/bodas')) {
+    return [
+      {
+        id: 'bodas-vertical',
+        label: 'Bodas & Celebraciones',
+        shortLabel: 'Bodas',
+        href: '/bodas',
+        subitems: [
+          {
+            title: 'Fincas y Banquetes de Boda',
+            desc: 'Caseríos, fincas y restaurantes verificados en 52 provincias',
+            href: '/fincas',
+            badge: '52 Provincias',
+            icon: Building2,
+          },
+          {
+            title: 'Diseño de Mesas (Seating)',
+            desc: 'Distribución interactiva de salón y comensales',
+            href: '/seating-planner',
+            badge: 'Gratis',
+            icon: Users,
+          },
+        ],
+      },
+      ...MENU_FOLDERS,
+    ];
+  }
+  if (path.startsWith('/empresarios')) {
+    return [
+      {
+        id: 'corporativo',
+        label: 'Eventos Corporativos',
+        shortLabel: 'Empresas',
+        href: '/empresarios',
+        subitems: [
+          {
+            title: 'Galas, Congresos y Producción B2B',
+            desc: 'Sonido Line Array, pantallas LED y dirección técnica integral',
+            href: '/empresarios',
+            badge: 'B2B',
+            icon: Building2,
+          },
+          {
+            title: 'Partners y Comisiones',
+            desc: 'Red de agencias, planners y proveedores asociados',
+            href: '/alianzas',
+            badge: '5 % Partner',
+            icon: Award,
+          },
+        ],
+      },
+      ...MENU_FOLDERS,
+    ];
+  }
+  return MENU_FOLDERS;
+}
 
 /** Evento global para abrir el menú móvil unificado desde cualquier disparador. */
 export const MOBILE_MENU_EVENT = 'ear:toggle-mobile-menu';

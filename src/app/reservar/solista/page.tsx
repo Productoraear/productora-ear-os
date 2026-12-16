@@ -489,7 +489,7 @@ export default function SolistaReservationPage() {
           <div className="flex min-w-0 items-center gap-2">
             <ShieldCheck className="text-[#258DCD] shrink-0" size={20} />
             <span className="truncate font-bold text-xs sm:text-sm tracking-widest uppercase">
-              Edwin Agudelo <span className="text-[#258DCD]">S-Class</span>
+              Edwin Agudelo <span className="text-[#258DCD]">Directo</span>
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-4 text-xs font-mono text-zinc-400">
@@ -572,7 +572,7 @@ export default function SolistaReservationPage() {
               </strong>
               <p className="text-xs text-zinc-300 font-mono leading-relaxed">
                 {depositConfirmStatus === 'confirmed'
-                  ? `Tu depósito vinculante de 100 € ha sido verificado. La fecha ${depositConfirmMeta?.eventDate ?? ''} quedó bloqueada de forma inmutable (lock atómico SHA-256).`
+                  ? `Tu depósito vinculante de 100 € ha sido verificado. La fecha ${depositConfirmMeta?.eventDate ?? ''} quedó bloqueada de forma confirmada.`
                   : depositConfirmStatus === 'canceled'
                     ? 'No se ha completado ningún cargo. Puedes reintentar el bloqueo cuando lo desees.'
                     : depositConfirmStatus === 'failed'
@@ -599,7 +599,7 @@ export default function SolistaReservationPage() {
         <div className="mb-10 text-center sm:mb-12">
           <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#258DCD]/30 bg-[#258DCD]/10 px-3 py-1 text-[10px] font-mono text-[#AAD6CD] sm:text-xs">
             <Sparkles size={13} className="shrink-0 text-[#258DCD]" />
-            <span className="min-w-0 text-left">SISTEMA OFICIAL DE BLOQUEO DE FECHAS S-CLASS</span>
+            <span className="min-w-0 text-left">SISTEMA OFICIAL DE BLOQUEO DE FECHAS · PRODUCTORA EAR</span>
           </div>
           <h1 className="mb-4 text-2xl font-black leading-tight tracking-tight [overflow-wrap:break-word] sm:text-4xl md:text-5xl">
             Reserva Oficial de Artista & <span className="text-[#258DCD]">Disponibilidad en Vivo</span>
@@ -623,7 +623,7 @@ export default function SolistaReservationPage() {
                   <CalendarIcon className="shrink-0 text-[#258DCD]" size={22} />
                   <div className="min-w-0">
                     <h2 className="text-lg font-bold tracking-wide">Calendario de Actuaciones</h2>
-                    <p className="text-xs text-zinc-500 font-mono">Cobertura Territorial: {selectedProvince || 'Selecciona provincia'} (Logística calculada según SSOT)</p>
+                    <p className="text-xs text-zinc-500 font-mono">Cobertura Territorial: {selectedProvince || 'Selecciona provincia'} · ¿Buscas grupo completo? <a href="/mariachis" className="text-[#258DCD] underline">Ver mariachis</a> o <a href="/artistas/edwin-agudelo" className="text-[#258DCD] underline">ficha de Edwin Agudelo</a></p>
                   </div>
                 </div>
 
@@ -953,7 +953,7 @@ export default function SolistaReservationPage() {
                     onChange={(e) => setGuestCount(Number(e.target.value))}
                     className="w-full accent-[#258DCD]"
                   />
-                  <p className="text-[11px] text-zinc-500 font-mono">Potencia calculada a sonido calibrado (SSOT).</p>
+                  <p className="text-[11px] text-zinc-500 font-mono">Potencia acústica recomendada para el aforo seleccionado.</p>
                 </div>
 
                 <div className="space-y-3">
@@ -1030,7 +1030,7 @@ export default function SolistaReservationPage() {
                     </div>
                   )}
                   <div className="pt-2 border-t border-white/10">
-                    <span className="text-[10px] text-zinc-500 font-mono break-all">SHA-256: {acousticRider.sha256}</span>
+                    <span className="text-[10px] text-zinc-500 font-mono break-all">Referencia verificada: {acousticRider.sha256.slice(0, 12)}</span>
                   </div>
                 </div>
               )}
@@ -1039,7 +1039,7 @@ export default function SolistaReservationPage() {
             {/* SPECS PANEL */}
             <div className="bg-[#050505] border border-white/5 rounded-2xl p-6 sm:p-8">
               <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 flex items-center gap-2">
-                <Music size={16} /> Rider Técnico S-Class Incluido
+                <Music size={16} /> Equipo de Sonido Profesional Incluido
               </h3>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
@@ -1129,7 +1129,7 @@ export default function SolistaReservationPage() {
                   <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[#258DCD]">{DEPOSIT.toFixed(2)} €</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-zinc-400">
-                  Pago seguro oficial vía Stripe (SHA-256). El abono de este depósito formaliza el bloqueo atómico e inmutable de tu fecha en nuestro calendario oficial. <strong className="text-white">100% deducible del importe total:</strong> los {DEPOSIT.toFixed(0)} € se descuentan íntegros de la liquidación final el día del evento.
+                  Pago seguro oficial vía Stripe. El abono de este depósito formaliza el bloqueo exclusivo de tu fecha en nuestro calendario oficial. <strong className="text-white">100% deducible del importe total:</strong> los {DEPOSITO_STRIPE_EUR.toFixed(0)} € se descuentan íntegros de la liquidación final el día del evento.
                 </p>
               </div>
 
@@ -1146,7 +1146,7 @@ export default function SolistaReservationPage() {
                         <ShieldCheck className="text-[#258DCD] shrink-0 mt-0.5" size={18} />
                         <div className="text-xs">
                           <strong className="block text-[#258DCD] font-bold mb-0.5 uppercase tracking-widest">Garantía de Match Bilateral</strong>
-                          <span className="text-zinc-300">El 85% de las fincas en esta zona exigen limitación acústica. Nuestro Rider S-Class asegura el cumplimiento normativo.</span>
+                          <span className="text-zinc-300">El 85% de las fincas en esta zona exigen limitación acústica. Nuestro equipo técnico asegura el cumplimiento normativo.</span>
                         </div>
                       </div>
                     </div>

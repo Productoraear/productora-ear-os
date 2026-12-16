@@ -77,9 +77,11 @@ export function EdwinSinglePageNivel5({
   };
 
   return (
-    <div className="bg-[#030305] text-[#F4F1EA]">
+    <div id="top" className="bg-[#030305] text-[#F4F1EA]">
       <ViewfinderCursor />
-      <ScrollTelemetryRuler />
+      <ScrollTelemetryRuler
+        sectionIds={['interprete', 'escenario', 'formatos', 'archivo', 'contratacion']}
+      />
 
       {/* HERO FULL-BLEED LIMPIO (PORTADA FIJA 07, SIN CALCULADORA TAPANDO LA FOTO) */}
       <section
@@ -107,6 +109,23 @@ export function EdwinSinglePageNivel5({
           </p>
         </div>
       </section>
+
+      {/* Navegación editorial por anclas directas (INDIGO) */}
+      <nav
+        aria-label="Capítulos de Edwin Agudelo"
+        className="border-b border-white/10 bg-[#080807] px-4 py-3"
+      >
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#BDBAB3]">
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="#interprete" className="hover:text-[#FFEEC8] transition-colors">01 Intérprete</a>
+            <a href="#escenario" className="hover:text-[#FFEEC8] transition-colors">02 Escenario</a>
+            <a href="#formatos" className="hover:text-[#FFEEC8] transition-colors">03 Formatos</a>
+            <a href="#archivo" className="hover:text-[#FFEEC8] transition-colors">04 Archivo</a>
+            <a href="#contratacion" className="text-[#ecb613] hover:text-[#FFEEC8] transition-colors">05 Contratación</a>
+          </div>
+          <a href="#top" className="hover:text-[#FFEEC8] transition-colors">↑ Arriba</a>
+        </div>
+      </nav>
 
       <div className="mx-auto max-w-6xl px-4 py-12 space-y-16">
         {/* CAPÍTULO 01 · EL INTÉRPRETE ([STORY] foto 10 a la derecha + [CRAFTING] foto 14 a la izquierda) */}
@@ -302,6 +321,14 @@ export function EdwinSinglePageNivel5({
           </div>
         )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <div className="flex justify-end pt-4">
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#BDBAB3] hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
+          >
+            ↑ Volver arriba (#top)
+          </a>
+        </div>
       </div>
     </div>
   );
