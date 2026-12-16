@@ -15,7 +15,6 @@ import {
 } from '@/lib/config/vareno-editorial-constants';
 import {
   FocusPullFrame,
-  ViewfinderCursor,
 } from '@/components/ui/ViewfinderPrimitives';
 
 const PROVINCE_HERO_COORDS: Record<string, string> = {
@@ -109,8 +108,6 @@ export function VarenoFeaturedShowcase({
           : 'bg-[#080807] text-[#FFFBF2] transition-colors duration-300'
       }
     >
-      <ViewfinderCursor />
-
       {/* HERO FULL-BLEED ESTILO VARENO (SOLO 2 CTAs · COORDENADAS SOLO SOBRE LA ESCENA) */}
       <section
         id="hero-principal"

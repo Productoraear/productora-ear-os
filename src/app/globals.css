@@ -1671,3 +1671,71 @@ input[type='range'].ear-oled-slider:disabled::-moz-range-thumb {
   background: #a38629;
   border-color: #0c0b08;
 }
+
+/* ==========================================================================
+   FOCUS PULL GLOBAL & AF LOCK (VARENO — NUNCA DESENFOCAR EN HOVER)
+   ========================================================================== */
+.ear-focus-pull-frame .ear-focus-media,
+.ear-public-media-item {
+  transition:
+    filter 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ear-focus-pull-frame[data-focused='false'] .ear-focus-media {
+  filter: blur(16px);
+  transform: scale(1.03);
+}
+
+.ear-focus-pull-frame[data-focused='true'] .ear-focus-media,
+.ear-focus-pull-frame:hover .ear-focus-media,
+.ear-focus-pull-frame:focus-within .ear-focus-media,
+.ear-public-media-item:hover,
+.ear-public-media-item:focus-within,
+*:hover > .ear-public-media-item,
+*:focus-within > .ear-public-media-item {
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+.ear-focus-pull-frame .ear-focus-veil {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 1;
+  transition:
+    opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ear-focus-pull-frame[data-focused='true'] .ear-focus-veil,
+.ear-focus-pull-frame:hover .ear-focus-veil,
+.ear-focus-pull-frame:focus-within .ear-focus-veil {
+  opacity: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.ear-focus-pull-frame .ear-focus-reticle {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(2.4);
+  transition:
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ear-focus-pull-frame:hover .ear-focus-reticle,
+.ear-focus-pull-frame:focus-within .ear-focus-reticle {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ear-focus-pull-frame .ear-focus-media,
+  .ear-focus-pull-frame .ear-focus-veil,
+  .ear-focus-pull-frame .ear-focus-reticle,
+  .ear-public-media-item {
+    transition: none;
+    filter: blur(0px);
+    transform: none;
+  }
+}

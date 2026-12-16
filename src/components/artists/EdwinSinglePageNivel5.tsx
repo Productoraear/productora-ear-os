@@ -6,7 +6,6 @@ import { EdwinShowcaseStage } from '@/components/artists/EdwinShowcaseStage';
 import {
   FocusPullFrame,
   ScrollTelemetryRuler,
-  ViewfinderCursor,
 } from '@/components/ui/ViewfinderPrimitives';
 import { FICHA_EDWIN_AGUDELO_JERARQUICA as E } from '@/lib/artists/jerarquia-artistas-schema';
 import { EDWIN_GALERIA_SEO, type GaleriaFotoSeo } from '@/lib/artists/edwin-galeria';
@@ -78,7 +77,6 @@ export function EdwinSinglePageNivel5({
 
   return (
     <div id="top" className="bg-[#030305] text-[#F4F1EA]">
-      <ViewfinderCursor />
       <ScrollTelemetryRuler
         sectionIds={['interprete', 'escenario', 'formatos', 'archivo', 'contratacion']}
       />

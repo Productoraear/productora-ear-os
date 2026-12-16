@@ -8,6 +8,10 @@ import { resolvePageContext } from '@/lib/agents/pageContext';
 import { resolveTaxonomyMatch, TAXONOMY_QUOTE_HREF, type TaxonomyMatch } from '@/lib/search/taxonomy-index';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
 import {
+  buildRomuDeterministicReply,
+  buildRomuSystemPromptBlock,
+} from '@/lib/concierge/romu-sales-framework';
+import {
   buildCeoAssistantReply,
   buildNeighborProvinceSuggestions,
   canSendConciergeEmailSummary,
@@ -460,15 +464,25 @@ export async function POST(request: Request) {
       ? `\n6. PROTOCOLO B2G INSTITUCIONAL ACTIVO:\n   - Contratos menores Art. 118 LCSP hasta ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € preventivos (límite ${LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € + IVA), Facturae DIR3 vía FACe.`
       : '';
 
+    const romuState = buildRomuDeterministicReply({
+      message,
+      history,
+      pathname: safePathname || '/',
+    });
+    const romuPromptBlock = buildRomuSystemPromptBlock({
+      analysis: romuState.analysis,
+    });
+
     const systemPrompt = `Eres el Maître de Sala de Productora EAR para la Red de Fincas, Artistas y Proveedores de Gala.${otzarretaRoleBlock}
-DIRECTIVA INMUTABLE (HUMANO, EMPÁTICO Y RESOLUTIVO — MÁXIMO 3 LÍNEAS):
+${romuPromptBlock}
+DIRECTIVA INMUTABLE (HUMANO, EMPÁTICO Y RESOLUTIVO — 4 A 6 LÍNEAS EN MÓVIL):
 0. HILO CONDUCTOR (OBLIGATORIO):
    - Recibes el historial de la conversación. Úsalo: si el cliente ya dijo fecha, provincia o tipo de evento, NO se lo vuelvas a preguntar.
    - Continúa la conversación donde se quedó. PROHIBIDO reiniciar el saludo o repetir la bienvenida.
    - Si detectas un dato ya aportado, confírmalo en una sola frase y avanza al siguiente paso.
-1. REGLA DE ORO ANTI-LORO Y SUCINTO (MÁXIMO 3 LÍNEAS / 40 PALABRAS):
+1. REGLA DE ORO ANTI-LORO Y SUCINTO (4 A 6 LÍNEAS):
    - Responde ESTRICTAMENTE a la duda del usuario con empatía y sobriedad.
-   - PROHIBIDO soltar monólogos. Máximo 3 líneas breves y directas.
+   - PROHIBIDO soltar monólogos.
    - PROHIBIDO mencionar licitaciones B2G o Art. 118 LCSP a novios o bodas.
    - PROHIBIDO proponer Otzarreta o caseríos de Derio a consultas fuera de Bizkaia.
    - Bebe la información exclusivamente de la ficha del proveedor o artista en pantalla si está disponible (${activeEntityName || pageContext.name || 'catálogo general'}${activeAsin ? ` · ${activeAsin}` : ''}).
@@ -485,8 +499,19 @@ ${priceRule}
    - Turnos previos en este hilo: ${history.length}
    - Teléfono / WhatsApp oficial: ${CENTRALITA_EAR_OS}${providerBlock}${taxonomyBlock}${b2gRoleBlock}`;
 
+    let romuDeterministicUsed = false;
+    if (
+      romuState.output &&
+      (romuState.analysis.isEdwinRoute ||
+        romuState.analysis.stage === 'DISCOVERY' ||
+        romuState.analysis.stage === 'OBJECTION' ||
+        romuState.analysis.stage === 'ISLANDS_CONSULT')
+    ) {
+      reply = romuState.output.reply;
+      romuDeterministicUsed = true;
+    }
 
-    if (isDeepSeekConfigured()) {
+    if (!reply && isDeepSeekConfigured()) {
       try {
         const dsRes = await runDeepSeekChat({
           model: 'deepseek-chat',
@@ -551,11 +576,14 @@ ${priceRule}
     reply = normalizeCurrencyAndNumbers(reply);
 
     // MAMPARO 3: Cortafuegos determinista anti-alucinación antes de emitir al cliente
-    const firewallCheck = interceptAndValidateOutput(
-      reply,
-      sovereignTurn.executedTools.quote,
-    );
-    reply = sanitizeConciergePublicReply(firewallCheck.sanitizedText, {
+    if (!romuDeterministicUsed) {
+      const firewallCheck = interceptAndValidateOutput(
+        reply,
+        sovereignTurn.executedTools.quote,
+      );
+      reply = firewallCheck.sanitizedText;
+    }
+    reply = sanitizeConciergePublicReply(reply, {
       isEzkertzaFicha: isOtzarreta,
     });
 
@@ -619,6 +647,8 @@ ${priceRule}
       ok: true,
       traceId,
       reply,
+      suggestedAction: romuState.output?.suggestedAction,
+      prefillUrl: romuState.output?.prefillUrl ?? plannerMatch.preloadedBudgetHref ?? undefined,
       providers,
       neighborSuggestions,
       preloadedBudgetHref: plannerMatch.preloadedBudgetHref,

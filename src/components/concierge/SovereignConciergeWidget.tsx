@@ -739,9 +739,21 @@ export function SovereignConciergeWidget({
             const firstActionLink = Array.isArray(data.actionLinks) && data.actionLinks.length > 0
               ? data.actionLinks[0]
               : null;
+            const suggestedActionObj =
+              data.suggestedAction && typeof data.suggestedAction.href === 'string'
+                ? {
+                    type: data.suggestedAction.href.startsWith('https://wa.me/')
+                      ? ('whatsapp' as const)
+                      : ('dossier' as const),
+                    label: String(data.suggestedAction.label || 'Continuar'),
+                    url: String(data.suggestedAction.href),
+                  }
+                : null;
             const resolvedAction: ChatMessage['action'] = data.action
               ? data.action
-              : data.handoff?.requiresHuman
+              : suggestedActionObj
+                ? suggestedActionObj
+                : data.handoff?.requiresHuman
                 ? {
                     type: 'whatsapp',
                     label: `Escalar a Centralita Oficial (${CENTRALITA_EAR_OS})`,

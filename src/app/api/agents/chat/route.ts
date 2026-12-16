@@ -3,6 +3,10 @@ import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
 import {
+  buildRomuDeterministicReply,
+  buildRomuSystemPromptBlock,
+} from '@/lib/concierge/romu-sales-framework';
+import {
   buildCeoAssistantReply,
   canSendConciergeEmailSummary,
   recordConciergeAuditEvent,
@@ -1625,7 +1629,15 @@ export async function POST(req: Request): Promise<NextResponse> {
       pageContext.kind === 'venue' || (typeof pathname === 'string' && pathname.includes('ezkertza'))
         ? assembleMultiVaultRAGContext(message, typeof pathname === 'string' ? pathname : '/ezkertza-berria')
         : '';
-    const systemPrompt: string = buildHardenedSystemPrompt({
+    const romuState = buildRomuDeterministicReply({
+      message,
+      history,
+      pathname: pathname ?? '/',
+    });
+    const romuPromptBlock = buildRomuSystemPromptBlock({
+      analysis: romuState.analysis,
+    });
+    const systemPrompt: string = `${buildHardenedSystemPrompt({
       pathname: pathname ?? '',
       activeFincaName,
       detectedCity,
@@ -1655,12 +1667,23 @@ export async function POST(req: Request): Promise<NextResponse> {
       pageEntityKind: pageContext.kind,
       pageEntityName: pageContext.name,
       pageEntityCategory: pageContext.category,
-    });
+    })}\n\n${romuPromptBlock}`;
 
     const untrustedMessage: string = wrapUntrustedMessage(message);
 
+    if (
+      romuState.output &&
+      (romuState.analysis.isEdwinRoute ||
+        romuState.analysis.stage === 'OBJECTION' ||
+        romuState.analysis.stage === 'ISLANDS_CONSULT' ||
+        (romuState.analysis.stage === 'DISCOVERY' && !multiService?.isMultiServiceQuery))
+    ) {
+      aiReply = romuState.output.reply;
+      replySource = 'deterministic_fallback';
+    }
+
     // Nivel 1: DeepSeek Cloud (Máxima inteligencia analítica y comprensión semántica del español)
-    if (isDeepSeekConfigured()) {
+    if (!aiReply && isDeepSeekConfigured()) {
       try {
         const dsRes = await runDeepSeekChat({
           model: 'deepseek-chat',
@@ -2018,6 +2041,8 @@ export async function POST(req: Request): Promise<NextResponse> {
 
       // ☎️ Veredicto de escalado humano (fail-closed).
       handoff,
+      suggestedAction: romuState.output?.suggestedAction,
+      prefillUrl: romuState.output?.prefillUrl,
       // ⏱️ Presupuesto observado: permite auditar la latencia real del turno
       // (S3) sin depender de instrumentación externa.
       latencyBudget: {

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Crosshair, Volume2, VolumeX } from 'lucide-react';
 
 /**
@@ -50,9 +51,9 @@ export function ViewfinderCursor(): React.JSX.Element | null {
       if (!el || !reticle || !label) return;
       el.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
       el.style.opacity = insideViewport ? '1' : '0';
-      reticle.style.transform = locked ? 'scale(1)' : 'scale(0.45)';
+      reticle.style.transform = locked ? 'scale(1)' : 'scale(2.4)';
       reticle.style.backdropFilter = locked ? 'blur(18px)' : 'none';
-      reticle.style.opacity = locked ? '1' : '0.45';
+      reticle.style.opacity = locked ? '1' : '0';
       label.textContent = lockCategory;
       label.style.opacity = locked ? '1' : '0';
     };
@@ -60,10 +61,20 @@ export function ViewfinderCursor(): React.JSX.Element | null {
     const onMove = (e: PointerEvent) => {
       if (document.visibilityState !== 'visible') return;
       const target = e.target;
-      const mediaEl =
-        target instanceof HTMLElement
-          ? target.closest('a, button, img, video, [data-viewfinder-media="true"]')
-          : null;
+      let mediaEl: HTMLElement | null = null;
+      if (target instanceof HTMLElement && !target.closest('[role="dialog"], [data-no-focus-pull="true"]')) {
+        const candidate = target.closest<HTMLElement>('a, button, img, video, [data-viewfinder-media="true"]');
+        if (candidate) {
+          if (candidate.tagName === 'IMG' || candidate.tagName === 'VIDEO') {
+            const rect = candidate.getBoundingClientRect();
+            if (rect.width >= 48 && rect.height >= 48) {
+              mediaEl = candidate;
+            }
+          } else {
+            mediaEl = candidate;
+          }
+        }
+      }
       insideViewport = true;
       targetX = e.clientX;
       targetY = e.clientY;
@@ -329,22 +340,30 @@ interface FocusPullFrameProps {
   className?: string;
   label?: string;
   categoryCode?: string;
+  isHeroLcp?: boolean;
 }
 
 /**
- * Contenedor Focus Pull (blur(16px) -> nítido 1.4s cubic-bezier(0.16, 1, 0.3, 1)),
- * velo backdrop-filter blur(18px) al hover, brackets #FFEEC8 1px y etiqueta AF Lock.
+ * Contenedor Focus Pull (reposo con blur(16px) opcional en no-LCP -> enfoque nítido
+ * blur(0px) en 1.4s cubic-bezier(0.16, 1, 0.3, 1), velo backdrop-filter blur(18px) que
+ * se desvanece a opacity 0 en hover/focus, retícula 64x64 scale(2.4)->scale(1) y AF Lock).
+ * Nunca desenfoca al hacer hover.
  */
 export function FocusPullFrame({
   children,
   className = '',
   label,
   categoryCode,
+  isHeroLcp = false,
 }: FocusPullFrameProps): React.JSX.Element {
   const frameRef = useRef<HTMLDivElement | null>(null);
-  const [focused, setFocused] = useState(false);
+  const [focused, setFocused] = useState(isHeroLcp);
 
   useEffect(() => {
+    if (isHeroLcp) {
+      setFocused(true);
+      return;
+    }
     const el = frameRef.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -367,31 +386,37 @@ export function FocusPullFrame({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isHeroLcp]);
 
   const badgeText = categoryCode || label || 'AF Lock';
 
   return (
     <div
       ref={frameRef}
+      data-focus-pull-frame="true"
+      data-focused={focused ? 'true' : 'false'}
       data-viewfinder-media="true"
       data-viewfinder-label={badgeText}
-      className={`group relative overflow-hidden bg-[#080807] ${className}`}
+      className={`ear-focus-pull-frame group relative overflow-hidden bg-[#080807] ${className}`}
     >
-      <div
-        className="h-full w-full transition-[filter,transform] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
-        style={{
-          filter: focused ? 'blur(0px)' : 'blur(16px)',
-          transform: focused ? 'scale(1)' : 'scale(1.03)',
-        }}
-      >
+      <div className="ear-focus-media h-full w-full">
         {children}
       </div>
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807]/80 via-transparent to-[#080807]/25 opacity-80 transition-all duration-500 group-hover:backdrop-blur-[2px] group-hover:opacity-65"
+        className="ear-focus-veil pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807]/65 via-transparent to-[#080807]/20"
       />
+
+      <div
+        aria-hidden="true"
+        className="ear-focus-reticle pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+      >
+        <span className="absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-[#FFEEC8]" />
+        <span className="absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-[#FFEEC8]" />
+        <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-[#FFEEC8]" />
+        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-[#FFEEC8]" />
+      </div>
 
       <span
         aria-hidden="true"
@@ -418,4 +443,47 @@ export function FocusPullFrame({
       </span>
     </div>
   );
+}
+
+export const FocusPullMedia = FocusPullFrame;
+
+const PRIVATE_PREFIXES = ['/admin', '/portal', '/panel', '/login'];
+
+/**
+ * Montaje global único en capa pública para activar ViewfinderCursor y Focus Pull
+ * en todas las fotografías y vídeos (>= 48px), excluyendo paneles privados y modales.
+ */
+export function ViewfinderGlobalMount(): React.JSX.Element | null {
+  const pathname = usePathname() || '/';
+  const isPrivate = PRIVATE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+
+  useEffect(() => {
+    if (isPrivate) return;
+    const tagPublicMedia = () => {
+      const nodes = document.querySelectorAll<HTMLElement>('main img, main video');
+      for (const node of nodes) {
+        if (node.closest('[role="dialog"], [data-no-focus-pull="true"], [data-focus-pull-frame="true"]')) {
+          continue;
+        }
+        const rect = node.getBoundingClientRect();
+        if ((rect.width > 0 && rect.width < 48) || (rect.height > 0 && rect.height < 48)) {
+          continue;
+        }
+        node.classList.add('ear-public-media-item');
+        if (!node.getAttribute('data-viewfinder-media')) {
+          node.setAttribute('data-viewfinder-media', 'true');
+        }
+      }
+    };
+
+    tagPublicMedia();
+    const observer = new MutationObserver(() => {
+      tagPublicMedia();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [isPrivate, pathname]);
+
+  if (isPrivate) return null;
+  return <ViewfinderCursor />;
 }
