@@ -204,9 +204,9 @@ export function matchBlackBoxPack(rawInput: BlackBoxInput): BlackBoxPackResult {
         logisticsOriginLabel: 'Equipo propio EAR',
         evaluatedFieldsCount: publicFieldsCount,
         attributesSummary: [
-          `${requiredWatts} W (${WATTS_PER_PAX} W/pax)`,
-          needsLineArrayUpgrade ? 'Upgrade Line Array > 3.000 W activado' : 'Rider estándar S-Class',
-          `Limitador Ley 37/2003 (<75 dB SPL VIMUME)`,
+          `${requiredWatts} W totales calibrados`,
+          needsLineArrayUpgrade ? 'Sistema Line Array > 3.000 W' : 'Equipo de sonido profesional',
+          `Limitador acústico conforme a normativa`,
         ],
       });
       continue;

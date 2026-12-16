@@ -1,480 +1,456 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound, redirect } from 'next/navigation';
 import {
-    ArrowRight,
-    BadgeCheck,
-    CreditCard,
-    Gauge,
-    Landmark,
-    MapPin,
-    MessageCircle,
-    Music4,
-    Phone,
-    ShieldCheck,
-    Sparkles,
+  ArrowRight,
+  BadgeCheck,
+  CalendarCheck,
+  Info,
+  Lock,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  Star,
 } from 'lucide-react';
+import type { ProviderItem } from '@/components/providers/BentoProviderCard';
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
 import {
-    DEPOSITO_STRIPE_EUR,
-    LIMITE_SPL_DB,
-    LOGISTICA_EUR_PER_KM,
-    LOGISTICA_KM_EXENTOS,
-    SUPLEMENTO_HOTEL_EUR,
-    WATTS_PER_PAX,
-} from '@/lib/constants/ear-os-ssot';
-import { EAR_EVENTOS_ENTITY } from '@/lib/constants/ear-eventos-entity';
+  CONTACT_DIRECT_UNLOCK_EUR,
+  MAX_FREE_LISTING_IMAGES,
+  isFreeDirectoryListing,
+  resolvePublicListingName,
+} from '@/lib/providers/marketplace-rules';
 import {
-    EAR_EVENTOS_CANONICAL_BASE,
-    EVENT_HUB,
-    EVENT_LANDINGS,
-    EVENT_PROVINCES,
-} from '@/lib/seo/ear-eventos-dominance-engine';
-import {
-    ClusterMatrixExplorer,
-    type ClusterMatrixGroup,
-} from '@/components/dominance/ClusterMatrixExplorer';
+  sanitizePublicDirectoryProviders,
+  searchProvidersServer,
+} from '@/lib/providers/directory-search-server';
 
-const HUB_URL = `${EAR_EVENTOS_CANONICAL_BASE}/productora-ear`;
-const ACCENTS = ['oro', 'rubi', 'cyan', 'oro'] as const;
+export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-    title: 'Productora EAR · Bodas y Eventos en 52 Provincias | EAR OS',
+interface ProviderSlugPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+function normalizeSlugToken(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+async function resolveProviderBySlug(rawSlug: string): Promise<ProviderItem | null> {
+  const cleanSlug = decodeURIComponent(rawSlug).trim();
+  const normalizedTarget = normalizeSlugToken(cleanSlug);
+
+  const byQuery = await searchProvidersServer({
+    q: cleanSlug.replace(/-/g, ' '),
+    limit: 30,
+  });
+
+  const candidates = sanitizePublicDirectoryProviders(byQuery.providers);
+  const exact = candidates.find((p) => {
+    const pSlug = normalizeSlugToken(p.slug || String(p.id));
+    return pSlug === normalizedTarget || String(p.id) === cleanSlug;
+  });
+  if (exact) return exact;
+
+  // Second pass: direct fallback scan on first page if slug was hyphenated ID
+  const fallback = await searchProvidersServer({ limit: 48 });
+  const fallbackSanitized = sanitizePublicDirectoryProviders(fallback.providers);
+  return (
+    fallbackSanitized.find((p) => {
+      const pSlug = normalizeSlugToken(p.slug || String(p.id));
+      return pSlug === normalizedTarget || String(p.id) === cleanSlug;
+    }) ?? null
+  );
+}
+
+function resolveSchemaType(category: string): 'MusicGroup' | 'EventVenue' | 'LocalBusiness' {
+  const cat = category.toLowerCase();
+  if (cat.includes('music') || cat.includes('mariachi') || cat.includes('dj')) {
+    return 'MusicGroup';
+  }
+  if (cat.includes('finca') || cat.includes('espacio') || cat.includes('hotel')) {
+    return 'EventVenue';
+  }
+  return 'LocalBusiness';
+}
+
+export async function generateMetadata({
+  params,
+}: ProviderSlugPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug === 'restaurante-ezkertza-berria') {
+    return { title: 'Restaurante Ezkertza Berria | Productora EAR' };
+  }
+  if (slug === 'edwin-agudelo') {
+    return { title: 'Edwin Agudelo | Productora EAR' };
+  }
+  const provider = await resolveProviderBySlug(slug);
+  if (!provider) {
+    return { title: 'Ficha no encontrada | Productora EAR' };
+  }
+  const config = getVarenoEditorialConfig();
+  const publicName = resolvePublicListingName(provider, config.antiBypassInitialsMode);
+  const location = [provider.municipality, provider.province].filter(Boolean).join(', ');
+  return {
+    title: `${publicName} · ${provider.category} en ${location || 'España'} | Productora EAR`,
     description:
-        'Producción de bodas y eventos en toda España: 268 landings provinciales, música en directo, sonido homologado Ley 37/2003, depósito de 100 € deducible y presupuesto por escrito.',
-    keywords: [
-        'productora de bodas espana',
-        'bodas y eventos espana',
-        'produccion de bodas',
-        'mariachi para bodas',
-        'boda en finca',
-        'eventos de empresa',
-    ],
-    alternates: { canonical: HUB_URL },
-    openGraph: {
-        title: 'Productora EAR · Bodas y Eventos en España',
-        description:
-            '52 provincias, 268 landings verificadas y una sola productora: música, sonido y coordinación con depósito deducible.',
-        url: HUB_URL,
-        siteName: 'Productora EAR',
-        locale: 'es_ES',
-        type: 'website',
-        images: [
-            {
-                url: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop',
-                width: 1200,
-                height: 630,
-                alt: 'Productora EAR · boda y eventos en España',
-            },
-        ],
+      provider.description?.slice(0, 155) ||
+      `${publicName} en ${location || 'España'}. Solicita disponibilidad y presupuesto con Productora EAR.`,
+    alternates: {
+      canonical: `https://www.productoraear.com/proveedores/${encodeURIComponent(slug)}`,
     },
-};
-
-/** Construye la matriz de 268 URLs (4 verticales + intenciones). */
-function buildExplorerGroups(): readonly ClusterMatrixGroup[] {
-    const geoGroups: ClusterMatrixGroup[] = EVENT_HUB.groups.map((group, index) => ({
-        id: group.vertical.slug,
-        label: group.vertical.label,
-        accent: ACCENTS[index % ACCENTS.length] ?? 'oro',
-        items: group.landings.map((landing) => ({
-            id: landing.slug,
-            label: `${landing.verticalLabel} · ${landing.provinceName}`,
-            href: landing.path,
-            meta: `${landing.community} · ${landing.distanceKm} km de referencia`,
-        })),
-    }));
-
-    const intentGroup: ClusterMatrixGroup = {
-        id: 'intenciones',
-        label: 'Consultas transaccionales',
-        accent: 'cyan',
-        items: EVENT_LANDINGS.filter((landing) => landing.kind === 'intent').map(
-            (landing) => ({
-                id: landing.slug,
-                label: landing.h1,
-                href: landing.path,
-                meta: `${landing.provinceName} · ${landing.eventNoun}`,
-            }),
-        ),
-    };
-
-    return [...geoGroups, intentGroup];
+  };
 }
 
-export default function ProductoraEarHubPage(): React.JSX.Element {
-    const whatsappUrl = `https://wa.me/${EAR_EVENTOS_ENTITY.officialLine.replace(/\D/g, '')}?text=${encodeURIComponent(
-        'Hola Edwin, quiero organizar una boda o evento con Productora EAR. Necesito disponibilidad y presupuesto.',
-    )}`;
-    const groups = buildExplorerGroups();
+export default async function ProviderDetailEditorialPage({
+  params,
+}: ProviderSlugPageProps): Promise<React.JSX.Element> {
+  const { slug } = await params;
 
-    const jsonLd = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'Organization',
-                '@id': `${HUB_URL}#organization`,
-                name: EAR_EVENTOS_ENTITY.brand,
-                legalName: EAR_EVENTOS_ENTITY.legalName,
-                alternateName: EAR_EVENTOS_ENTITY.commercialName,
-                description: EAR_EVENTOS_ENTITY.tagline,
-                url: HUB_URL,
-                telephone: EAR_EVENTOS_ENTITY.officialLine,
-                email: EAR_EVENTOS_ENTITY.email,
-                founder: {
-                    '@type': 'Person',
-                    name: EAR_EVENTOS_ENTITY.operator,
-                    jobTitle: EAR_EVENTOS_ENTITY.operatorRole,
-                },
-                address: {
-                    '@type': 'PostalAddress',
-                    addressLocality: EAR_EVENTOS_ENTITY.baseMunicipality,
-                    addressRegion: EAR_EVENTOS_ENTITY.baseProvince,
-                    addressCountry: 'ES',
-                },
-                areaServed: { '@type': 'Country', name: 'España' },
-            },
-            {
-                '@type': 'CollectionPage',
-                '@id': `${HUB_URL}#collection`,
-                name: 'Productora EAR · malla de dominancia nacional',
-                description: `${EVENT_HUB.total} landings verificadas: ${EVENT_HUB.geoCount} provinciales y ${EVENT_HUB.intentCount} de intención en 52 provincias.`,
-                url: HUB_URL,
-                isPartOf: {
-                    '@type': 'WebSite',
-                    name: 'Productora EAR',
-                    url: EAR_EVENTOS_CANONICAL_BASE,
-                },
-                about: { '@type': 'Organization', name: EAR_EVENTOS_ENTITY.brand },
-                hasPart: EVENT_LANDINGS.slice(0, 24).map((landing) => ({
-                    '@type': 'WebPage',
-                    name: landing.title,
-                    url: `${EAR_EVENTOS_CANONICAL_BASE}${landing.path}`,
-                })),
-            },
-            {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                    {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: 'Inicio',
-                        item: EAR_EVENTOS_CANONICAL_BASE,
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 2,
-                        name: 'Productora EAR · Bodas y Eventos',
-                        item: HUB_URL,
-                    },
-                ],
-            },
-        ],
-    };
+  if (slug === 'restaurante-ezkertza-berria') {
+    redirect('/ezkertza-berria');
+  }
+  if (slug === 'edwin-agudelo') {
+    redirect('/artistas/edwin-agudelo');
+  }
 
-    return (
-        <main className="min-h-screen bg-[#030305] text-white selection:bg-[#D94F4F] selection:text-white pt-28 pb-24 overflow-x-hidden">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-                }}
-            />
+  const provider = await resolveProviderBySlug(slug);
+  if (!provider) {
+    notFound();
+  }
 
+  const config = getVarenoEditorialConfig();
+  const isFree = isFreeDirectoryListing(provider);
+  const publicName = resolvePublicListingName(provider, config.antiBypassInitialsMode);
+  const locationLabel =
+    [provider.municipality, provider.province].filter(Boolean).join(' · ') || 'España';
 
-            <section className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="pointer-events-none absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-600/10 blur-[140px]" />
+  const rawImages = [
+    provider.img,
+    ...(Array.isArray(provider.gallery) ? provider.gallery : []),
+  ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0);
+  const uniqueImages = Array.from(new Set(rawImages));
+  const galleryImages = isFree
+    ? uniqueImages.slice(0, MAX_FREE_LISTING_IMAGES)
+    : uniqueImages;
 
-                <div className="relative mx-auto max-w-4xl space-y-6 text-center">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
-                        <BadgeCheck className="h-4 w-4" />
-                        Operador verificado · 52 provincias
-                    </div>
+  const schemaType = resolveSchemaType(provider.category || '');
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': schemaType,
+    name: publicName,
+    description:
+      provider.description ||
+      `${publicName} · ${provider.category} para eventos en ${locationLabel}.`,
+    url: `https://www.productoraear.com/proveedores/${encodeURIComponent(slug)}`,
+    telephone: CENTRALITA_EAR_OS,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: provider.municipality || provider.province || 'España',
+      addressRegion: provider.province || 'España',
+      addressCountry: 'ES',
+    },
+    ...(typeof provider.rating === 'number' && typeof provider.reviews === 'number' && provider.reviews > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: provider.rating,
+            reviewCount: provider.reviews,
+          },
+        }
+      : {}),
+  };
 
-                    <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-                        Productora EAR
-                        <span className="mt-3 block bg-gradient-to-r from-[#D94F4F] via-rose-200 to-[#D94F4F] bg-clip-text font-serif text-xl font-normal italic text-transparent sm:text-3xl">
-                            Bodas y eventos en toda España
-                        </span>
-                    </h1>
+  const whatsappUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+    `Hola Productora EAR, quiero solicitar disponibilidad para "${publicName}" (${provider.category} en ${locationLabel}).`
+  )}`;
 
-                    <p className="mx-auto max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg">
-                        Una sola productora para ceremonia, banquete y música en directo. 52 provincias,
-                        268 landings verificadas y un depósito de{' '}
-                        {DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € que se descuenta íntegro del
-                        importe final.
-                    </p>
+  const calendarHref = `/calendario/${encodeURIComponent(
+    normalizeSlugToken(provider.category || 'servicios')
+  )}/${encodeURIComponent(slug)}`;
 
-                    <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                        <a
-                            href="/reservar/solista?formato=gala"
-                            className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#D94F4F] via-[#ff5f70] to-[#D94F4F] px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-[#D94F4F]/25 transition-all duration-300 ease-out hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] sm:text-base"
-                        >
-                            <CreditCard className="h-5 w-5" />
-                            Bloquear fecha con {DEPOSITO_STRIPE_EUR.toFixed(0)} €
-                        </a>
-                        <a
-                            href={whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#09090d]/80 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 ease-out hover:bg-white/10 sm:text-base"
-                        >
-                            <MessageCircle className="h-5 w-5 text-[#D94F4F]" />
-                            WhatsApp directo
-                        </a>
-                        <a
-                            href={`tel:${EAR_EVENTOS_ENTITY.officialLineRaw}`}
-                            className="inline-flex items-center gap-2.5 rounded-2xl border border-white/10 px-6 py-4 text-sm font-semibold text-gray-300 transition-all duration-300 ease-out hover:border-white/30 hover:text-white"
-                        >
-                            <Phone className="h-5 w-5" />
-                            {EAR_EVENTOS_ENTITY.officialLine}
-                        </a>
-                    </div>
+  return (
+    <main className="min-h-screen bg-[#030305] pt-24 pb-24 text-[#F4F1EA] selection:bg-[#ecb613] selection:text-black">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
 
-                    <p className="text-[11px] font-mono text-gray-500">
-                        Base logística: {EAR_EVENTOS_ENTITY.baseFullLabel} · Cobertura:{' '}
-                        {EVENT_HUB.coverageLabel}
-                    </p>
+      {/* 01 · EL ESPACIO / PRESENTACIÓN */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E8A80]">
+          <Link href="/" className="hover:text-[#FFEEC8]">
+            Inicio
+          </Link>
+          <span>/</span>
+          <Link href="/proveedores" className="hover:text-[#FFEEC8]">
+            Proveedores
+          </Link>
+          <span>/</span>
+          <span className="text-[#ecb613]">{publicName}</span>
+        </nav>
+
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0E]">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="relative min-h-[280px] lg:col-span-6 lg:min-h-[400px]">
+              {galleryImages[0] ? (
+                  <img
+                    src={galleryImages[0]}
+                    alt={`${publicName} en ${locationLabel}`}
+                    width={800}
+                    height={600}
+                    className="h-full w-full object-cover"
+                  />
+              ) : (
+                <div className="flex h-full min-h-[280px] items-center justify-center bg-[#101014] text-xs font-mono uppercase tracking-widest text-[#8E8A80]">
+                  Imagen en revisión editorial
+                </div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#030305]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-[2px] border border-[#ecb613]/40 bg-[#030305]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]">
+                <MapPin className="h-3.5 w-3.5 text-[#ecb613]" />
+                {locationLabel}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+                  01 · {isFree ? 'Ficha de Directorio' : 'Proveedor Verificado'} · {provider.category}
+                </p>
+                <h1 className="mt-2 font-serif text-3xl text-[#FFFBF2] sm:text-4xl">
+                  {publicName}
+                </h1>
+                {config.antiBypassInitialsMode && isFree && (
+                  <p className="mt-1 font-mono text-[11px] text-[#BDBAB3]">
+                    Identidad comercial reservada hasta confirmar disponibilidad con Productora EAR.
+                  </p>
+                )}
+
+                <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[#D6D2C7]">
+                  {typeof provider.rating === 'number' && (
+                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-white/10 bg-white/5 px-2.5 py-1 font-mono">
+                      <Star className="h-3.5 w-3.5 text-[#ecb613]" />
+                      {provider.rating.toFixed(1)}
+                      {typeof provider.reviews === 'number' ? ` (${provider.reviews})` : ''}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-white/10 bg-white/5 px-2.5 py-1 font-mono">
+                    <BadgeCheck className="h-3.5 w-3.5 text-[#ecb613]" />
+                    {isFree ? 'Directorio Nacional' : 'Miembro Homologado'}
+                  </span>
                 </div>
 
-                <dl className="relative mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {[
-                        { label: 'Landings', value: String(EVENT_HUB.total), icon: Music4 },
-                        { label: 'Provincias', value: String(EVENT_HUB.provinceCount), icon: MapPin },
-                        { label: 'Verticales', value: String(EVENT_HUB.groups.length), icon: Landmark },
-                        {
-                            label: 'Depósito deducible',
-                            value: `${DEPOSITO_STRIPE_EUR.toFixed(0)} €`,
-                            icon: CreditCard,
-                        },
-                    ].map((stat) => (
-                        <div
-                            key={stat.label}
-                            className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#D94F4F]/40"
-                        >
-                            <stat.icon className="h-4 w-4 text-[#D94F4F]" />
-                            <dd className="mt-3 text-2xl font-extrabold text-white">{stat.value}</dd>
-                            <dt className="mt-1 text-[11px] font-mono uppercase tracking-wider text-gray-500">
-                                {stat.label}
-                            </dt>
-                        </div>
-                    ))}
-                </dl>
-            </section>
+                <p className="mt-4 text-sm leading-relaxed text-[#D6D2C7]">
+                  {provider.description ||
+                    `${publicName} ofrece servicios de ${provider.category} con cobertura en ${locationLabel}. Consulta disponibilidad real y coordinación integral a través de Productora EAR.`}
+                </p>
+              </div>
 
-            <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="mb-8">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
-                        Cuatro verticales de producción
-                    </p>
-                    <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                        Qué se produce y con qué formato
-                    </h2>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#ffe066]"
+                >
+                  Solicitar disponibilidad a Productora EAR
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <Link
+                  href={calendarHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#FFFBF2] transition hover:border-[#ecb613]/60"
+                >
+                  <CalendarCheck className="h-4 w-4 text-[#ecb613]" />
+                  Ver calendario EAR OS
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 · RECORRIDO Y VÍDEO */}
+      <section className="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            02 · Recorrido y Experiencia
+          </p>
+          <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2]">
+            {isFree
+              ? 'Propuesta editorial y cobertura territorial'
+              : 'Recorrido audiovisual y puesta en escena'}
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#BDBAB3]">
+            {isFree
+              ? `Esta ficha pertenece al directorio base (5 capítulos y hasta ${MAX_FREE_LISTING_IMAGES} fotografías). Si eres el titular, puedes reclamar tu perfil para incorporar vídeos en YouTube o Vimeo y ampliar capítulos desde tu portal.`
+              : 'Proveedor activo con dossier ampliado, disponibilidad sincronizada y coordinación directa en eventos privados, bodas y producciones corporativas.'}
+          </p>
+        </div>
+      </section>
+
+      {/* 03 · MENÚS, TARIFAS Y AFOROS */}
+      <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            03 · Tarifas y Capacidad
+          </p>
+          <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                Precio orientativo
+              </dt>
+              <dd className="mt-1 font-serif text-xl text-[#FFFBF2] tabular-nums">
+                {provider.price || 'Según formato y fecha'}
+              </dd>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                Zona aproximada
+              </dt>
+              <dd className="mt-1 font-serif text-xl text-[#FFFBF2]">{locationLabel}</dd>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                Reserva protegida
+              </dt>
+              <dd className="mt-1 font-serif text-xl text-[#FFFBF2] tabular-nums">
+                {DEPOSITO_STRIPE_EUR} € deducibles
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* 04 · GALERÍA (MÁX. 12 WEBP EN FICHAS GRATUITAS) */}
+      <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+                04 · Galería
+              </p>
+              <h2 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
+                Fotografías verificadas ({galleryImages.length}
+                {isFree ? ` / ${MAX_FREE_LISTING_IMAGES} máx.` : ''})
+              </h2>
+            </div>
+          </div>
+
+          {galleryImages.length > 0 ? (
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {galleryImages.map((imgUrl, idx) => (
+                <div
+                  key={`${imgUrl}-${idx}`}
+                  className="overflow-hidden rounded-xl border border-white/10 bg-[#050507]"
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`${publicName} fotografía ${idx + 1}`}
+                    width={600}
+                    height={400}
+                    className="h-40 w-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-4 text-sm text-[#8E8A80]">
+              Solicita dossier visual actualizado a través de Productora EAR.
+            </p>
+          )}
+        </div>
+      </section>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {EVENT_HUB.groups.map((group, index) => {
-                        const representative = group.landings[0];
-                        const accentClass =
-                            index % 3 === 0
-                                ? 'border-[#ecb613]/40 text-[#ecb613]'
-                                : index % 3 === 1
-                                  ? 'border-[#D94F4F]/40 text-[#D94F4F]'
-                                  : 'border-[#ecb613]/40 text-[#ecb613]';
-                        return (
-                            <article
-                                key={group.vertical.slug}
-                                className={`rounded-3xl border bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 ${accentClass}`}
-                            >
-                                <div className="flex items-center justify-between gap-3">
-                                    <Sparkles className="h-4 w-4" />
-                                    <span className="text-[11px] font-mono uppercase tracking-wider text-gray-500">
-                                        {group.landings.length} URLs
-                                    </span>
-                                </div>
-                                <h3 className="mt-3 text-lg font-bold text-white">
-                                    {group.vertical.label}
-                                </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-gray-400">
-                                    {group.vertical.promise}.
-                                </p>
-                                <p className="mt-3 text-[11px] font-mono text-gray-500">
-                                    Rider: {group.vertical.noiseRange}
-                                </p>
-                                {representative && (
-                                    <Link
-                                        href={representative.path}
-                                        className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors duration-300 hover:text-[#D94F4F]"
-                                    >
-                                        Ver ficha de referencia
-                                        <ArrowRight className="h-3.5 w-3.5" />
-                                    </Link>
-                                )}
-                            </article>
-                        );
-                    })}
-                </div>
-            </section>
+      {/* 05 · VISITA TÉCNICA, RESERVA, PERMISOS Y RECLAMACIÓN */}
+      <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-[#ecb613]/30 bg-[#0A0A0E] p-6 sm:p-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            05 · Visita Técnica y Reserva
+          </p>
+          <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2]">
+            Coordinación protegida y contacto directo
+          </h2>
 
-            <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="mb-8">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
-                        Malla nacional · {EVENT_HUB.total} URLs
-                    </p>
-                    <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                        Busca tu provincia o tu tipo de evento
-                    </h2>
-                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-400">
-                        {EVENT_HUB.geoCount} landings provinciales (52 provincias × 4 verticales) y{' '}
-                        {EVENT_HUB.intentCount} consultas transaccionales. Cada URL tiene copy propio,
-                        FAQ verificable, sello SHA-256 y salida real al checkout.
-                    </p>
-                </div>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-white/10 bg-[#050507] p-5">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                <ShieldCheck className="h-4 w-4" />
+                Atención Centralizada Productora EAR
+              </div>
+              <p className="mt-2 text-sm text-[#BDBAB3]">
+                Verificamos disponibilidad real para tu fecha en un máximo de 2 horas operativas, sin compromiso previo.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={`tel:${CENTRALITA_EAR_OS.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#FFFBF2] hover:border-[#ecb613]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#ecb613]" />
+                  {CENTRALITA_EAR_OS}
+                </a>
+                {isFree && (
+                  <Link
+                    href={`/proveedores?unlock=${encodeURIComponent(slug)}`}
+                    className="inline-flex items-center gap-2 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2.5 text-xs font-semibold text-[#FFEEC8] hover:bg-[#ecb613]/20"
+                  >
+                    <Lock className="h-3.5 w-3.5" />
+                    Desbloquear contacto directo ({CONTACT_DIRECT_UNLOCK_EUR},00 €)
+                  </Link>
+                )}
+              </div>
+            </div>
 
-                <ClusterMatrixExplorer
-                    groups={groups}
-                    allLabel="Todas"
-                    searchPlaceholder="Busca Madrid, Toledo, finca, empresa, comunión…"
-                    emptyLabel="No hay URLs que coincidan con esa búsqueda. Prueba con otra provincia o vertical."
-                />
-            </section>
+            <div className="rounded-xl border border-white/10 bg-[#050507] p-5">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
+                <Info className="h-4 w-4 text-[#ecb613]" />
+                Permisos y titularidad
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[#BDBAB3]">
+                Aviso informativo: la vigencia de licencias de actividad, aforos y permisos municipales corresponde al espacio u organizador; Productora EAR no asume responsabilidad legal por autorizaciones locales de terceros.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/reclamar-perfil?slug=${encodeURIComponent(slug)}&name=${encodeURIComponent(provider.name)}`}
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ecb613] underline underline-offset-4 hover:text-[#FFEEC8]"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  ¿Eres el titular? Reclamar ficha
+                </Link>
+              </div>
+            </div>
+          </div>
 
-            <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                    <article className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
-                            <ShieldCheck className="h-4 w-4" />
-                            Verificación del operador
-                        </div>
-                        <dl className="mt-5 space-y-3 text-sm">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/5 pb-3">
-                                <dt className="text-gray-500">Titular de la línea</dt>
-                                <dd className="text-gray-200">{EAR_EVENTOS_ENTITY.lineOwner}</dd>
-                            </div>
-                            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/5 pb-3">
-                                <dt className="text-gray-500">Regla</dt>
-                                <dd className="font-mono text-[11px] text-gray-300">
-                                    {EAR_EVENTOS_ENTITY.verificationRule}
-                                </dd>
-                            </div>
-                            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/5 pb-3">
-                                <dt className="text-gray-500">Base logística</dt>
-                                <dd className="text-gray-200">{EAR_EVENTOS_ENTITY.baseFullLabel}</dd>
-                            </div>
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                                <dt className="text-gray-500">Provincias</dt>
-                                <dd className="text-gray-200">{EVENT_PROVINCES.length}</dd>
-                            </div>
-                        </dl>
-                        <p className="mt-5 rounded-2xl border border-white/5 bg-white/[0.02] p-4 text-xs leading-relaxed text-gray-400">
-                            {EAR_EVENTOS_ENTITY.networkPolicy}
-                        </p>
-                    </article>
-
-                    <article className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
-                            <Gauge className="h-4 w-4" />
-                            Reglas del dinero y del sonido
-                        </div>
-                        <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                            {[
-                                { k: 'Depósito', v: `${DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €` },
-                                { k: 'Km exentos', v: `${LOGISTICA_KM_EXENTOS} km` },
-                                {
-                                    k: '€ / km extra',
-                                    v: `${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €`,
-                                },
-                                {
-                                    k: 'Suplemento hotel',
-                                    v: `${SUPLEMENTO_HOTEL_EUR.toFixed(2).replace('.', ',')} €`,
-                                },
-                                { k: 'Potencia', v: `sonido profesional calibrado` },
-                                { k: 'Salud pública', v: `< ${LIMITE_SPL_DB} dB SPL` },
-                            ].map((item) => (
-                                <div
-                                    key={item.k}
-                                    className="rounded-2xl border border-white/5 bg-white/[0.02] p-3"
-                                >
-                                    <dt className="text-[10px] font-mono uppercase tracking-wider text-gray-500">
-                                        {item.k}
-                                    </dt>
-                                    <dd className="mt-1 font-semibold text-white">{item.v}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <p className="mt-4 text-xs leading-relaxed text-gray-400">
-                            Los kilómetros se miden por GPS desde la dirección fiscal del proveedor y se
-                            detallan en el presupuesto. El rider acústico aplica la Ley 37/2003 del Ruido
-                            y se entrega por escrito antes del evento.
-                        </p>
-                    </article>
-                </div>
-            </section>
-
-
-            <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="rounded-3xl border border-[#D94F4F]/30 bg-gradient-to-br from-[#D94F4F]/10 via-[#09090d]/80 to-[#09090d]/80 p-8 backdrop-blur-md sm:p-10">
-                    <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-                        <div className="max-w-2xl space-y-3">
-                            <h2 className="text-2xl font-bold text-white sm:text-3xl">
-                                Cierra la fecha hoy, decide el menú después
-                            </h2>
-                            <p className="text-sm leading-relaxed text-gray-300">
-                                El depósito de {DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} € bloquea
-                                la fecha y se descuenta íntegro. Si el espacio cambia, la producción se
-                                reordena antes de firmar el presupuesto.
-                            </p>
-                        </div>
-                        <div className="flex flex-wrap gap-3">
-                            <a
-                                href="/reservar/solista?formato=gala"
-                                className="inline-flex items-center gap-2 rounded-2xl bg-[#D94F4F] px-6 py-3.5 text-sm font-extrabold text-white transition-all duration-300 ease-out hover:brightness-110"
-                            >
-                                <CreditCard className="h-4 w-4" />
-                                Bloquear fecha
-                            </a>
-                            <a
-                                href={whatsappUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-2xl border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:bg-white/10"
-                            >
-                                <MessageCircle className="h-4 w-4" />
-                                WhatsApp
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <nav className="mt-10 flex flex-wrap items-center gap-3 text-xs font-mono text-gray-400">
-                    <span className="uppercase tracking-wider text-gray-600">Sigue explorando</span>
-                    <Link
-                        href="/bodas"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
-                    >
-                        Bodas
-                    </Link>
-                    <Link
-                        href="/centralita-mariachis"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
-                    >
-                        Centralita de Mariachis
-                    </Link>
-                    <Link
-                        href="/fincas"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
-                    >
-                        Fincas
-                    </Link>
-                    <Link
-                        href="/reservar/solista"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
-                    >
-                        Reservar
-                    </Link>
-                </nav>
-            </section>
-        </main>
-    );
+          {config.showCompatibleProvinceServices && (
+            <div className="mt-6 flex flex-col gap-3 rounded-xl border border-white/10 bg-[#050507] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#ecb613]">
+                  Servicios compatibles en tu provincia
+                </p>
+                <p className="mt-1 text-sm text-[#FFFBF2]">
+                  Combina este espacio o servicio con otros profesionales disponibles en {provider.province || 'tu zona'}.
+                </p>
+              </div>
+              <Link
+                href={`/presupuesto?provincia=${encodeURIComponent(provider.province || '')}`}
+                className="inline-flex items-center justify-center rounded-[2px] bg-white/10 px-4 py-2 text-xs font-semibold text-[#FFFBF2] hover:bg-white/20"
+              >
+                Abrir configurador en {provider.province || 'España'}
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+    </main>
+  );
 }
-
-
-

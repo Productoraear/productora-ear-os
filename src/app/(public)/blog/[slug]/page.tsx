@@ -52,7 +52,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             )}
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white font-serif mb-6 leading-tight">
-            {post ? post.meta.title : `Análisis S-Class: ${slug}`}
+            {post ? post.meta.title : `Artículo Editorial: ${slug}`}
           </h1>
           {post?.meta.description && (
             <p className="text-xl text-gray-400 font-serif italic">

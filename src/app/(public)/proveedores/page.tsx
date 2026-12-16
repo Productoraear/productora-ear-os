@@ -4,6 +4,11 @@ import {
   findCanonicalProvinceName,
   normalizeBodasNetCategory,
 } from '@/lib/constants/spain-regions-and-categories';
+import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
+import {
+  computeDynamicRankingScore,
+  resolvePublicListingName,
+} from '@/lib/providers/marketplace-rules';
 import {
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
@@ -54,7 +59,14 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
     limit: 24,
   });
 
-  const initialProviders = sanitizePublicDirectoryProviders(searchResult.providers);
+  const config = getVarenoEditorialConfig();
+  const hourSeed = new Date().getUTCHours();
+  const initialProviders = sanitizePublicDirectoryProviders(searchResult.providers)
+    .map((p) => ({
+      ...p,
+      name: resolvePublicListingName(p, config.antiBypassInitialsMode),
+    }))
+    .sort((a, b) => computeDynamicRankingScore(b, hourSeed) - computeDynamicRankingScore(a, hourSeed));
 
   return (
     <>

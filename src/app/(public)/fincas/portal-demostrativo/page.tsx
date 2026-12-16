@@ -52,7 +52,7 @@ export default function FincaExecutiveCockpitPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: 'Cockpit Ejecutivo Fincas S-Class',
+            name: 'Cockpit Ejecutivo Fincas Productora EAR',
             description: 'Portal demostrativo de rentabilidad y blindaje acústico para fincas de bodas sin comisiones abusivas.',
             provider: {
               '@type': 'Organization',
@@ -75,7 +75,7 @@ export default function FincaExecutiveCockpitPage() {
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[11px] font-mono uppercase tracking-[0.3em]">
               <Gauge size={14} />
-              FINCASPARABODA.COM · S-CLASS VERTICAL
+              FINCASPARABODA.COM · VERTICAL DE FINCAS
             </div>
             <a
               href="https://fincasparaboda.com"
@@ -144,7 +144,7 @@ export default function FincaExecutiveCockpitPage() {
                 {dashboard.totalFincasHomologadas}
               </p>
               <p className="font-body text-sm text-white/50">
-                Fincas homologadas S-Class en la Zona Centro
+                Fincas verificadas en la Zona Centro
               </p>
             </div>
 

@@ -28,6 +28,7 @@ import EzkertzaSeatingWowSection from '@/components/ezkertza-berria/EzkertzaSeat
 import { EzkertzaCtaTelemetryLink } from '@/components/ezkertza-berria/EzkertzaCtaTelemetryLink';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import { HorizonXGlow } from '@/components/harvested';
+import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
 import {
   resolveProviderCalendarHref,
   resolveProviderContractHref,
@@ -87,6 +88,7 @@ export default async function EzkertzaBerriaFlagshipPage({
   searchParams: Promise<{ malla?: string | string[]; vertical?: string | string[] }>;
 }): Promise<React.JSX.Element> {
   const sp = await searchParams;
+  const editorialConfig = getVarenoEditorialConfig();
   const activeVertical = inferVerticalFromPathOrQuery('/ezkertza-berria', sp.vertical);
   const taxonomyNode = buildUniversalTaxonomyNode({
     vertical: activeVertical,
@@ -149,7 +151,7 @@ export default async function EzkertzaBerriaFlagshipPage({
           { '@type': 'LocationFeatureSpecification', name: `Parking Privado Gratuito más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} Plazas`, value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Parque Infantil con Columpios Homologados', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Accesibilidad Total PMR con Ascensor', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Sonorización Bose F1 Homologada (Ley 37/2003)', value: true },
+          { '@type': 'LocationFeatureSpecification', name: 'Sonorización Bose F1 Homologada', value: true },
         ],
       },
       {
@@ -217,7 +219,7 @@ export default async function EzkertzaBerriaFlagshipPage({
             <div className="max-w-3xl min-w-0 space-y-4 sm:space-y-6">
               <div className="hallmark-badge max-w-full text-[#ecb613]">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
-                <span>ACTO I · LA LLEGADA AL CASERÍO EN DERIO (BIZKAIA)</span>
+                <span>01 · EL ESPACIO · CASERÍO EN DERIO (BIZKAIA)</span>
               </div>
               <h1 className="font-syne text-[clamp(1.6rem,8.2vw,4.25rem)] font-black leading-[1.06] tracking-display-tight text-[#F4F1EA] [overflow-wrap:break-word] [min-width:0]">
                 Restaurante Ezkertza Berria
@@ -273,8 +275,8 @@ export default async function EzkertzaBerriaFlagshipPage({
           {[
             { term: 'Aforo', detail: `${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales máx.` },
             { term: 'Párking', detail: `más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas cerradas` },
-            { term: 'Menús', detail: EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM },
-            { term: 'Conserjería', detail: CENTRALITA_EAR_OS },
+            { term: 'Menús de boda', detail: `${EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM} (otros eventos según formato)` },
+            { term: 'Alojamiento', detail: 'Sin habitaciones propias · Asistencia en hoteles cercanos' },
           ].map((fact) => (
             <div key={fact.term} className="min-w-0">
               <dt className="text-xs text-[#8E8A80]">{fact.term}</dt>
@@ -283,20 +285,69 @@ export default async function EzkertzaBerriaFlagshipPage({
           ))}
         </dl>
 
+        <div className="mt-4 rounded-xl border border-white/10 bg-[#0A0A0E] px-4 py-3 text-xs leading-relaxed text-[#D6D2C7]">
+          <strong className="text-[#FFEEC8]">Alojamiento y tarifa de menús:</strong> El caserío <strong>no dispone de habitaciones de hotel</strong>; nuestro equipo gestiona recomendaciones y acuerdos con alojamientos cercanos en Derio y Bilbao. Los menús de <strong>145 € a 185 € + IVA</strong> corresponden a bodas; para eventos de empresa u otras celebraciones se ofrece carta específica según ficha.
+        </div>
+
         <p className="mt-3 max-w-[75ch] text-xs leading-relaxed text-[#8E8A80]">
           Línea directa de la casa {supplierLineMask(EZKERTZA_BERRIA_ENTITY.primaryPhone)} (verificada): se
-          facilita al confirmar la visita técnica.
+          facilita al confirmar la visita técnica. Conserjería central: {CENTRALITA_EAR_OS}.
         </p>
       </section>
 
-      {/* 2. CARTA DE MENÚS · REJILLA BENTO S-CLASS */}
+      {/* 02 · RECORRIDO Y AMBIENTE */}
+      <section className="mx-auto mt-14 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
+        <div className="border-t border-white/10 pt-10">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            02 · Recorrido y Vídeo
+          </p>
+          <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2] sm:text-3xl">
+            Jardines privados, carpa civil y parrilla de encina en el Txorierri
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[#BDBAB3]">
+            A diez minutos de Bilbao, con acceso directo por corredor del Txorierri y párking cerrado para más de {EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} vehículos.
+          </p>
+        </div>
+      </section>
+
+      {/* 03 · MENÚS Y AFOROS */}
+      <div className="mx-auto mt-8 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          03 · Menús y Aforos
+        </p>
+      </div>
       <BentoMenuSection blockHref={calendarBlockHref} contractHref={contractHref} />
 
-      {/* 2B. MOMENTO WOW · DISEÑADOR DE MESAS INTERACTIVO */}
       <EzkertzaSeatingWowSection />
 
-      {/* 3. GARANTÍA MUTUA: EL DEPÓSITO STRIPE DE 100 € */}
+      {/* 04 · GALERÍA DEL CASERÍO */}
+      <section className="mx-auto mt-14 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
+        <div className="border-t border-white/10 pt-10">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            04 · Galería
+          </p>
+          <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2] sm:text-3xl">
+            Espacios preparados para ceremonias y banquetes
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { src: EZKERTZA_BERRIA_PHOTOS.hero, alt: 'Fachada principal del caserío Ezkertza Berria en Derio' },
+              { src: EZKERTZA_BERRIA_PHOTOS.diningHall, alt: 'Salón acristalado para banquetes en Ezkertza Berria' },
+              { src: EZKERTZA_BERRIA_PHOTOS.patioGala, alt: 'Jardines y terraza chillout para ceremonias civiles en Derio' },
+            ].map((photo, idx) => (
+              <div key={idx} className="overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0E]">
+                <img src={photo.src} alt={photo.alt} width={800} height={533} className="h-56 w-full object-cover" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05 · VISITA TÉCNICA Y RESERVA */}
       <section className="mx-auto my-20 w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+        <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          05 · Visita Técnica y Reserva
+        </p>
         <HorizonXGlow
           glowColor="gold"
           intensity="high"
@@ -347,6 +398,27 @@ export default async function EzkertzaBerriaFlagshipPage({
             </div>
           </div>
         </HorizonXGlow>
+
+        {editorialConfig.showCompatibleProvinceServices && (
+          <div className="mt-10 rounded-2xl border border-white/10 bg-[#0A0A0E] p-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+                  Servicios compatibles en Bizkaia
+                </p>
+                <h3 className="mt-1 font-serif text-xl text-[#FFFBF2]">
+                  Completa tu evento en Derio con música y producción verificada
+                </h3>
+              </div>
+              <a
+                href="/presupuesto?provincia=Bizkaia"
+                className="inline-flex items-center justify-center rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition hover:bg-[#ecb613]/20"
+              >
+                Combinar servicios en Bizkaia
+              </a>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );

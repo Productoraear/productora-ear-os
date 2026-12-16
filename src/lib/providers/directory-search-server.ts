@@ -297,7 +297,7 @@ const OTZARRETA_CANONICAL_API = Object.freeze({
   has_real_gallery: true,
   galleryAugmented: false,
   isPreferred: true,
-  badge: 'ALIANZA VIP S-CLASS · GRUPO OTZARRETA',
+  badge: 'ALIANZA VIP · CASERÍO VERIFICADO',
   customUrl: '/otzarreta',
 });
 
@@ -878,7 +878,7 @@ async function queryStaticProviders(options: {
       capacidadMaxPax: p.capacidadMaxPax ?? extractMaxCapacity(buildCapacityText(p)) ?? undefined,
       price: p.price ?? undefined,
       isPreferred: Boolean(p.isPreferred),
-      badge: p.badge || (p.isPreferred ? 'CASERÍO S-CLASS · ALIANZA VIP' : undefined),
+      badge: p.badge || (p.isPreferred ? 'CASERÍO VERIFICADO · ALIANZA VIP' : undefined),
       customUrl: p.customUrl || undefined,
       profile_url,
       sourceUrl,
@@ -1190,9 +1190,9 @@ export function sanitizePublicDirectoryProviders(
         : undefined;
 
     const cleanDesc = cleanScrapedDescriptionServer(p.description);
-    const rawBadge = (p.badge || '').trim();
+    const rawBadge = (p.badge || '').replace(/\s*S-CLASS\s*/gi, ' ').trim();
     const safeBadge = verified
-      ? rawBadge || 'VERIFICADO S-CLASS'
+      ? rawBadge || 'PROVEEDOR VERIFICADO'
       : rawBadge && !/verificad|homologad/i.test(rawBadge)
         ? rawBadge
         : 'FICHA DEL DIRECTORIO';

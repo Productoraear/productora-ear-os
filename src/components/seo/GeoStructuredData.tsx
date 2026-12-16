@@ -106,7 +106,7 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'DJ para Bodas S-Class con Sonido Bose y Retén de Relevo',
+            name: 'DJ para Bodas con Sonido Bose y Retén de Relevo',
             url: 'https://productoraear.com/bodas/dj'
           },
           price: '450.00',
@@ -202,7 +202,7 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
     },
     {
       question: '¿Cuánto cuesta un DJ profesional para bodas con Productora EAR?',
-      answer: 'El servicio DJ Bodas S-Class tiene una tarifa base desde 450 € para la barra libre (3-4 horas). Incluye cabina Pioneer DJ Opus Quad/Nexus, sonido Bose a sonido profesional Bose F1, iluminación robótica DMX y garantía inmutable 0% cancelaciones con retén de relevo en menos de 90 minutos.'
+      answer: 'El servicio DJ Bodas tiene una tarifa base desde 450 € para la barra libre (3-4 horas). Incluye cabina Pioneer DJ Opus Quad/Nexus, sonido profesional Bose F1, iluminación robótica DMX y garantía 0% cancelaciones con retén de relevo en menos de 90 minutos.'
     },
     {
       question: '¿Cuál es el formato oficial para Mariachi completo en Productora EAR?',

@@ -85,7 +85,7 @@ const HOME_ACTS_FALLBACK_COPY: Record<
   musica: {
     title: 'ACTO I · MÚSICA & ESPECTÁCULOS',
     subtitle:
-      'Edwin Agudelo, voz lírica de gala con Mariachi Imperial y formación clásica. Tarifa canónica desde el SSOT, agenda blindada en el instante en que se sella la reserva.',
+      'Edwin Agudelo, voz lírica de gala con Mariachi Imperial y formación clásica. Tarifa oficial garantizada, agenda confirmada en el instante en que se sella la reserva.',
     badgeText: 'Paciente Cero · Voz Lírica de Gala',
     kpiMetrics: [
       { label: 'Tarifa base', value: eur(TARIFA_BASE_SOLISTA_EUR) },
@@ -95,11 +95,11 @@ const HOME_ACTS_FALLBACK_COPY: Record<
   fincas: {
     title: 'ACTO II · ASADORES, CASERÍOS & ESPACIOS ANCESTRALES',
     subtitle:
-      'Restaurante Otzarreta, bodegas y fincas homologadas con menús de temporada 2026. Bloquea el sábado con la fianza 100 % deducible.',
-    badgeText: 'Red Soberana 52 Provincias',
+      'Restaurantes, caseríos, bodegas y fincas verificadas con menús de temporada 2026. Bloquea el sábado con la fianza 100 % deducible.',
+    badgeText: 'Red Nacional 52 Provincias',
     kpiMetrics: [
-      { label: 'Depósito Price-Lock', value: `${eur(DEPOSITO_STRIPE_EUR)} deducibles` },
-      { label: 'Split Soberano', value: SPLIT_LABEL },
+      { label: 'Depósito garantizado', value: `${eur(DEPOSITO_STRIPE_EUR)} deducibles` },
+      { label: 'Acuerdo directo', value: 'Transparencia total' },
     ],
   },
   catering: {
@@ -109,16 +109,16 @@ const HOME_ACTS_FALLBACK_COPY: Record<
     badgeText: 'Parrilla Ancestral en Directo',
     kpiMetrics: [
       { label: 'Menús 2026', value: 'Blindados por ficha' },
-      { label: 'Split Soberano', value: SPLIT_LABEL },
+      { label: 'Acuerdo directo', value: 'Transparencia total' },
     ],
   },
   sonido: {
     title: 'ACTO IV · INGENIERÍA ACÚSTICA & ILUMINACIÓN',
     subtitle:
-      `Rider acústico de ${WATTS_PER_PAX} W/pax bajo el límite legal de ${LIMITE_SPL_DB} dB SPL (Ley 37/2003), line array autónomo y microfonía de gala con 45 minutos de margen de montaje.`,
-    badgeText: 'Rider Homologado · Ley 37/2003',
+      `Sonorización profesional calibrada bajo el límite legal de ${LIMITE_SPL_DB} dB SPL (Ley 37/2003), line array autónomo y microfonía de gala con 45 minutos de margen de montaje.`,
+    badgeText: 'Sonido Profesional · Ley 37/2003',
     kpiMetrics: [
-      { label: 'Potencia por asistente', value: `${WATTS_PER_PAX} W/pax` },
+      { label: 'Potencia calibrada', value: 'Sonido profesional' },
       { label: 'Límite sonoro', value: `< ${LIMITE_SPL_DB} dB SPL` },
     ],
   },

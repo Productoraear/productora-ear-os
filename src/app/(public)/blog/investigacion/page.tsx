@@ -17,11 +17,11 @@ export default function InvestigacionPage() {
     },
     {
       id: 3,
-      title: "S-Class Scoring System: Curatorial Intelligence",
+      title: "Sistema Curatorial de Calidad: Inteligencia de Selección",
       excerpt: "Implementación de una matriz de 5 dimensiones para la clasificación elite de artistas en el ecosistema EAR OS.",
       date: "14 May 2026",
       author: "Edwin Agudelo",
-      tag: "S-Class",
+      tag: "Calidad",
       readTime: "15 min",
       image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop",
       href: "/blog/investigacion/s-class-scoring"

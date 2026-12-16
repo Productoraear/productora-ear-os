@@ -15,6 +15,10 @@ export const VarenoEditorialConfigSchema = z.object({
   showFeaturedFilm: z.boolean().default(true),
   featuredFilmPosition: z.enum(['start', 'end']).default('start'),
   showMapViewInDirectory: z.boolean().default(false),
+  antiBypassInitialsMode: z.boolean().default(false),
+  first100PaidLimit: z.number().int().min(1).max(1000).default(100),
+  showCompatibleProvinceServices: z.boolean().default(true),
+  showFloatingVenueElements: z.boolean().default(true),
   methodSteps: z
     .array(MethodStepSchema)
     .length(3)

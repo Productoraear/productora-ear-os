@@ -26,9 +26,9 @@ const WHATSAPP_URL = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'Jardines La Cartuja · Experiencia S-Class EAR OS',
+  name: 'Jardines La Cartuja · Experiencia Productora EAR',
   description:
-    'Experiencia inmersiva y cotizador en tiempo real para Jardines La Cartuja (El Puig, Valencia). Reserva de depósito reserva garantizada y garantía acústica S-Class.',
+    'Experiencia inmersiva y cotizador en tiempo real para Jardines La Cartuja (El Puig, Valencia). Reserva con depósito garantizado y calidad acústica verificada.',
   brand: {
     '@type': 'Brand',
     name: 'EAR OS',
@@ -74,7 +74,7 @@ export default function JardinesLaCartujaPage() {
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#ecb613]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Finca S-Class · El Puig, Valencia
+              Finca Verificada · El Puig, Valencia
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-white/60">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function JardinesLaCartujaPage() {
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-            Experiencia inmersiva con cotizador en tiempo real y garantía acústica S-Class.
+            Experiencia inmersiva con cotizador en tiempo real y acústica profesional garantizada.
             Reserva con depósito reserva garantizada de {DEPOSITO_STRIPE_EUR} € y asegura tu fecha.
           </p>
 
@@ -114,7 +114,7 @@ export default function JardinesLaCartujaPage() {
                 Tarifa Solista
               </dt>
               <dd className="mt-1 text-2xl font-black text-white">{TARIFA_BASE_SOLISTA_EUR} €</dd>
-              <dd className="mt-1 text-xs text-white/50">Tarifa base del SSOT</dd>
+              <dd className="mt-1 text-xs text-white/50">Tarifa base oficial</dd>
             </div>
           </dl>
 

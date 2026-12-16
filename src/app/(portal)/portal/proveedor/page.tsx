@@ -22,9 +22,9 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Centro de Mando Soberano del Proveedor | EAR OS',
+  title: 'Portal del Proveedor | Productora EAR',
   description:
-    'Gestión multicanal S-Class, Ficha Universal de 380 campos tipados Zod, Seating Planner Pulpetti integrado y agenda iCal anti-overbooking.',
+    'Gestión multicanal de ficha profesional, distribución de sala y agenda sincronizada iCal.',
   // Herramienta de proveedor: jamás se indexa ni se ofrece al cliente final.
   robots: { index: false, follow: false },
 };

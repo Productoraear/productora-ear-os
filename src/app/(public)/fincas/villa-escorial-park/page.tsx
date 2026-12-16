@@ -31,7 +31,7 @@ export default function VillaEscorialParkPage() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-3 text-xs font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
               <Sparkles size={13} />
-              <span>FINCA HOMOLOGADA S-CLASS // SIERRA DE MADRID</span>
+              <span>FINCA VERIFICADA // SIERRA DE MADRID</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold font-serif tracking-tight">
               Villa Escorial Park

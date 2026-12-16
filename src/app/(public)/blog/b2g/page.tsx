@@ -182,7 +182,7 @@ export default function B2GDossierPage() {
     <div className="min-h-screen bg-[#050505] text-white p-4 md:p-12 font-sans">
       <Suspense fallback={
         <div className="text-center py-20 text-[#ecb613] font-mono animate-pulse">
-          Cargando Dossier B2G S-Class...
+          Cargando Dossier Institucional B2G...
         </div>
       }>
         <B2GDossierContent />

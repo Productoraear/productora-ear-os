@@ -1237,18 +1237,20 @@ export function ProviderUniversalCockpit({
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('seating')}
-              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
-                activeTab === 'seating'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <UtensilsCrossed size={14} />
-              <span>Seating Pulpetti</span>
-            </button>
+            {isVenueOrCatering && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('seating')}
+                className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                  activeTab === 'seating'
+                    ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <UtensilsCrossed size={14} />
+                <span>Seating Pulpetti</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -1353,7 +1355,7 @@ export function ProviderUniversalCockpit({
                     Plano de Mesas & Menús de Temporada Activo
                   </h3>
                   <p className="text-xs text-zinc-400 max-w-2xl">
-                    Herramienta de distribución métrica espacial para Ezkertza Berria &amp; Otzarreta en Derio (Salón Acristalado 200 pax / Finca Completa 350 pax). Mesas de 2 a 12 comensales, gestión de alérgenos y exportación A4 para cocina.
+                    Herramienta de distribución métrica espacial para Ezkertza Berria en Derio (Salón Acristalado 200 pax / Finca Completa 350 pax). Mesas de 2 a 12 comensales, gestión de alérgenos y exportación A4 para cocina.
                   </p>
                 </div>
                 <button

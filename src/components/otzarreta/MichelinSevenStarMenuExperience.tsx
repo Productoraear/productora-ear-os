@@ -1091,7 +1091,7 @@ export function MichelinSevenStarMenuExperience({
             El depósito sella tu fecha en la agenda de Eduardo Martínez (Restaurante Ezkertza
             Berria · Derio) y se descuenta al 100% de la factura final del banquete.{' '}
             <Link href={contractHref} className="text-[#ecb613] underline hover:brightness-125">
-              Consultar términos del split 80/10/10
+              Consultar condiciones del acuerdo directo
             </Link>
           </p>
         </div>
