@@ -29,8 +29,15 @@ export interface RomuAnalysis {
   emotionGoal: string | null;
 }
 
+export interface RomuQuickOption {
+  label: string;
+  prompt?: string;
+  href?: string;
+}
+
 export interface RomuDeterministicOutput {
   reply: string;
+  quickOptions?: RomuQuickOption[];
   suggestedAction?: {
     label: string;
     href: string;
@@ -250,6 +257,48 @@ export function buildRomuDeterministicReply(params: {
   }
 
   if (analysis.stage === 'DISCOVERY') {
+    const asksFormatsOrPricing =
+      /\b(formatos?|precios?|cu[aá]nto\s+cuesta|tarifas?|servicios?|qu[eé]\s+incluye|solista\s+premium)\b/i.test(
+        message,
+      );
+
+    if (analysis.isEdwinRoute && asksFormatsOrPricing) {
+      return {
+        analysis,
+        output: {
+          reply: [
+            `Edwin Agudelo ofrece 4 formatos oficiales con sonido propio Bose 2.000 W (hasta 300 personas al aire libre):`,
+            `• Solista Premium (${TARIFA_ESTANDAR_SOLISTA_EUR} € estándar / ${TARIFA_BASE_SOLISTA_EUR} € cupón): 2 salidas de 30 min, escucha activa, ramo de flores, photocall y foto mesa a mesa.`,
+            `• Formatos de grupo: 5 músicos + voz Edwin, 9 músicos y 13 músicos (músico extra 80 € Madrid / 120 € fuera).`,
+            'Elige un formato abajo para pre-rellenar tu presupuesto o dime provincia y fecha.',
+          ].join('\n'),
+          quickOptions: [
+            {
+              label: `Solista Premium (${TARIFA_ESTANDAR_SOLISTA_EUR} €)`,
+              href: '/presupuesto?artista=edwin-agudelo&formato=solista&musicosExtra=0',
+            },
+            {
+              label: '5 músicos + Edwin',
+              href: '/presupuesto?artista=edwin-agudelo&formato=cuarteto&musicosExtra=0',
+            },
+            {
+              label: '9 músicos (Gala)',
+              href: '/presupuesto?artista=edwin-agudelo&formato=gala&musicosExtra=0',
+            },
+            {
+              label: '13 músicos (Gran Gala)',
+              href: '/presupuesto?artista=edwin-agudelo&formato=monumental&musicosExtra=0',
+            },
+          ],
+          suggestedAction: {
+            label: 'Abrir configurador de Edwin',
+            href: '/presupuesto?artista=edwin-agudelo',
+          },
+          prefillUrl: '/presupuesto?artista=edwin-agudelo',
+        },
+      };
+    }
+
     if (analysis.isEdwinRoute) {
       return {
         analysis,

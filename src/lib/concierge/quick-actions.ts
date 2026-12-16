@@ -48,7 +48,7 @@ export interface ConciergeQuickAction {
 }
 
 /** Máximo de chips simultáneos (regla de reducción de ruido visual). */
-export const MAX_QUICK_ACTIONS = 3;
+export const MAX_QUICK_ACTIONS = 4;
 
 /** Tarifa estándar del solista, leída del SSOT (nunca duplicada). */
 const SOLISTA_TARIFF_LABEL = `${TARIFA_ESTANDAR_SOLISTA_EUR.toLocaleString('es-ES', {
@@ -213,17 +213,85 @@ export function resolveQuickActions(pathname: string | null | undefined): Concie
     if (path.startsWith('/seating-planner')) {
         return [ACTION_MESAS, ACTION_EXPORTAR_PLANO, ACTION_AFORO_MESAS];
     }
+    if (path.startsWith('/artistas/edwin-agudelo')) {
+        return [
+            {
+                id: 'qa-edwin-formatos',
+                label: 'Ver 4 formatos y precios',
+                icon: 'music',
+                prompt: 'Quiero ver los 4 formatos y precios de Edwin Agudelo.',
+            },
+            {
+                id: 'qa-edwin-solista',
+                label: '¿Qué incluye Solista Premium?',
+                icon: 'mic',
+                prompt: '¿Qué incluye exactamente Solista Premium de Edwin Agudelo?',
+            },
+            {
+                id: 'qa-edwin-presupuesto',
+                label: 'Calcular presupuesto',
+                icon: 'layout',
+                href: '/presupuesto?artista=edwin-agudelo',
+            },
+            {
+                id: 'qa-edwin-contratacion',
+                label: 'Hablar con Contratación',
+                icon: 'calendar',
+                prompt: 'Quiero hablar con Contratación para confirmar disponibilidad de Edwin Agudelo.',
+            },
+        ];
+    }
     if (path.startsWith('/artistas') || path.startsWith('/reservar')) {
-        return [ACTION_SOLISTA, ACTION_BLOQUEO, ACTION_MARIACHIS];
+        return [ACTION_SOLISTA, ACTION_BLOQUEO, ACTION_MARIACHIS, ACTION_PRODUCCION_TECNICA];
     }
     if (path.startsWith('/fincas')) {
-        return [ACTION_FINCA_AFORO, ACTION_BLOQUEO, ACTION_PRODUCCION_TECNICA];
+        return [ACTION_FINCA_AFORO, ACTION_BLOQUEO, ACTION_PRODUCCION_TECNICA, ACTION_MUSICA_ARTISTAS];
     }
     if (path.startsWith('/proveedores')) {
-        return [ACTION_PROVEEDOR_DISPO, ACTION_BLOQUEO, ACTION_PRODUCCION_TECNICA];
+        return [
+            {
+                id: 'qa-prov-provincia',
+                label: 'Filtrar por provincia',
+                icon: 'layout',
+                prompt: 'Quiero filtrar proveedores por mi provincia y fecha.',
+            },
+            {
+                id: 'qa-prov-contacto',
+                label: '¿Cómo funciona el contacto?',
+                icon: 'mic',
+                prompt: '¿Cómo funciona el desbloqueo de contacto directo con proveedores?',
+            },
+            {
+                id: 'qa-prov-multi',
+                label: 'Añadir varios servicios',
+                icon: 'music',
+                href: '/presupuesto',
+            },
+            {
+                id: 'qa-prov-centralita',
+                label: 'Centralita 24h',
+                icon: 'calendar',
+                prompt: 'Prefiero coordinar con la Centralita 24h.',
+            },
+        ];
     }
 
-    return [ACTION_BODAS_FINCAS, ACTION_MUSICA_ARTISTAS, ACTION_PRODUCCION_TECNICA];
+    return [
+        ACTION_BODAS_FINCAS,
+        ACTION_MUSICA_ARTISTAS,
+        {
+            id: 'qa-empresa-b2g',
+            label: 'Evento de empresa / B2G',
+            icon: 'mic',
+            prompt: 'Necesito organizar un evento de empresa o contratación pública B2G.',
+        },
+        {
+            id: 'qa-disponibilidad',
+            label: 'Consultar disponibilidad',
+            icon: 'calendar',
+            href: '/presupuesto',
+        },
+    ];
 }
 
 /**

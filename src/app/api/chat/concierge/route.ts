@@ -647,6 +647,7 @@ ${priceRule}
       ok: true,
       traceId,
       reply,
+      quickOptions: romuState.output?.quickOptions,
       suggestedAction: romuState.output?.suggestedAction,
       prefillUrl: romuState.output?.prefillUrl ?? plannerMatch.preloadedBudgetHref ?? undefined,
       providers,

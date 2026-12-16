@@ -59,6 +59,11 @@ interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   timestamp: string;
+  quickOptions?: Array<{
+    label: string;
+    prompt?: string;
+    href?: string;
+  }>;
   action?: {
     type: 'whatsapp' | 'dossier' | 'date_picker' | 'scraper' | 'add_to_cart';
     label: string;
@@ -793,6 +798,7 @@ export function SovereignConciergeWidget({
               role: 'assistant',
               text: data.reply,
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              quickOptions: Array.isArray(data.quickOptions) ? data.quickOptions : undefined,
               action:
                 Array.isArray(data.multiService?.matches) && data.multiService.matches.length > 0
                   ? {
@@ -1010,7 +1016,7 @@ export function SovereignConciergeWidget({
                     <span>{chip.label}</span>
                   </button>
                 ))
-              : quickActions.slice(0, 3).map((action) => (
+              : quickActions.slice(0, 4).map((action) => (
                   <button
                     key={action.id}
                     type="button"
@@ -1051,6 +1057,28 @@ export function SovereignConciergeWidget({
                     </div>
                   )}
                   <p className="whitespace-pre-wrap">{renderMessageTextWithLinks(m.text)}</p>
+
+                  {Array.isArray(m.quickOptions) && m.quickOptions.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {m.quickOptions.map((opt) => (
+                        <button
+                          key={opt.label}
+                          type="button"
+                          onClick={() => {
+                            if (opt.href) {
+                              setIsOpen(false);
+                              router.push(opt.href);
+                            } else if (opt.prompt) {
+                              void handleSendMessage(opt.prompt);
+                            }
+                          }}
+                          className="rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 px-2.5 py-1 text-[11px] font-medium text-[#FFEEC8] transition-colors hover:border-[#ecb613] hover:bg-[#ecb613]/20"
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Attached Action Pill */}
                   {m.action && (

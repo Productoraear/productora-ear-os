@@ -150,6 +150,17 @@ export function EdwinSinglePageNivel5({
                 {chapter01?.storyText ||
                   'Más de 25 años de escenario y más de 400 temas en repertorio. Edwin Agudelo une la potencia del canto lírico con la fuerza del mariachi tradicional y la precisión operativa de un artista empresarial acostumbrado a bodas de alto nivel, galas corporativas y actos institucionales.'}
               </p>
+              <ul className="grid gap-2 pt-1 font-mono text-[11px] text-[#FFEEC8]/90 sm:grid-cols-3">
+                <li className="rounded-[2px] border border-white/10 bg-[#080807] px-3 py-2">
+                  25+ años de escenario
+                </li>
+                <li className="rounded-[2px] border border-white/10 bg-[#080807] px-3 py-2">
+                  +400 temas en repertorio
+                </li>
+                <li className="rounded-[2px] border border-white/10 bg-[#080807] px-3 py-2">
+                  Artista FITUR &amp; giras
+                </li>
+              </ul>
             </div>
             <FocusPullFrame
               className="rounded-[2px] border border-white/10 aspect-[3/2]"
@@ -186,7 +197,7 @@ export function EdwinSinglePageNivel5({
               </h3>
               <p className="text-sm leading-relaxed text-[#BDBAB3]">
                 {chapter01?.craftingText ||
-                  'Cada pase se construye leyendo el pulso real de los invitados para generar recuerdos irrepetibles. El formato Solista Premium incluye equipo profesional Bose F1/S1 Pro, microfonía inalámbrica de alta gama y desplazamiento incluido hasta 100 km desde base.'}
+                  'Cada pase se construye leyendo el pulso real de los invitados para generar recuerdos irrepetibles. El formato Solista Premium incluye equipo propio Bose 2.000 W (hasta 300 personas al aire libre), 2 salidas de 30 min, escucha activa de peticiones, ramo de flores, photocall con sombreros, foto mesa a mesa y filtro elegante de letras.'}
               </p>
               <p className="text-xs font-semibold text-emerald-400">{E.garantia}</p>
             </div>

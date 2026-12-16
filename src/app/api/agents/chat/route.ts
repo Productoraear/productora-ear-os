@@ -2041,6 +2041,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
       // ☎️ Veredicto de escalado humano (fail-closed).
       handoff,
+      quickOptions: romuState.output?.quickOptions,
       suggestedAction: romuState.output?.suggestedAction,
       prefillUrl: romuState.output?.prefillUrl,
       // ⏱️ Presupuesto observado: permite auditar la latencia real del turno
