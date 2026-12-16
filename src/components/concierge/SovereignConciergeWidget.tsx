@@ -257,11 +257,13 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   }
 
   return {
-    title: 'Maître de Sala · EAR OS',
-    badge: 'Atención Personalizada',
-    greeting: 'Buenas tardes y bienvenidos a Productora EAR. Será un placer coordinar cada detalle de vuestra celebración. ¿Qué experiencia o servicio deseáis proyectar?',
+    title: pathname.startsWith('/admin') ? 'Asistente CEO · EAR OS' : 'Asesor Productora EAR',
+    badge: pathname.startsWith('/admin') ? 'Modo Operativo CEO' : 'Atención Personalizada',
+    greeting: pathname.startsWith('/admin')
+      ? 'Modo Asistente Avanzado CEO activo. Pregúntame sobre métricas, reglas B2G Art. 118 LCSP, tarifas o flujos operativos.'
+      : 'Bienvenido a Productora EAR. Dime qué celebras, en qué provincia y para cuándo, y te ayudo a encajar espacios, música y presupuesto sin rodeos.',
     category: 'General',
-    providerName: 'Maître de Sala EAR OS',
+    providerName: 'Productora EAR',
     suggestedWa: 'Hola Productora EAR, estoy navegando por productoraear.com y deseo consultar disponibilidad e información.',
   };
 }
@@ -326,6 +328,7 @@ export function SovereignConciergeWidget({
     category: null,
   });
   const [homeScrollPassed, setHomeScrollPassed] = useState<boolean>(pathname !== '/');
+  const isAdminSurface = pathname.startsWith('/admin');
 
   useEffect(() => {
     if (pathname !== '/') {
@@ -337,7 +340,11 @@ export function SovereignConciergeWidget({
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      setHomeScrollPassed(window.scrollY / maxScroll >= 0.4);
+      const hasWarmLead =
+        typeof window !== 'undefined' &&
+        (window.sessionStorage.getItem('ear_lead_temp') === 'medium' ||
+          window.sessionStorage.getItem('ear_lead_temp') === 'high');
+      setHomeScrollPassed(window.scrollY / maxScroll >= 0.4 || hasWarmLead);
     };
     checkScroll();
     window.addEventListener('scroll', checkScroll, { passive: true });
@@ -427,16 +434,40 @@ export function SovereignConciergeWidget({
     }
   }, []);
 
-  // Mantener ref sincronizado para historial continuo sin cierres obsoletos
+  // Mantener ref sincronizado y persistir hilo en sessionStorage entre rutas públicas
   useEffect(() => {
     messagesRef.current = messages;
-  }, [messages]);
+    if (typeof window !== 'undefined' && messages.length > 0 && !isAdminSurface) {
+      try {
+        window.sessionStorage.setItem(
+          'ear_concierge_history_v1',
+          JSON.stringify(messages.slice(-12))
+        );
+      } catch {
+        // Silencio si sessionStorage está restringido
+      }
+    }
+  }, [messages, isAdminSurface]);
 
-  // Inicializar bienvenida sin reiniciar ni borrar conversaciones activas (§2.4)
+  // Inicializar bienvenida o restaurar hilo persistido en navegación pública
   useEffect(() => {
     const surfaceKey = isInsigniaSurface ? 'ezkertza-berria' : pathname;
     setMessages((prev) => {
       if (prev.length === 0) {
+        if (typeof window !== 'undefined' && !isAdminSurface) {
+          try {
+            const saved = window.sessionStorage.getItem('ear_concierge_history_v1');
+            if (saved) {
+              const parsed = JSON.parse(saved) as ChatMessage[];
+              if (Array.isArray(parsed) && parsed.some((m) => m.role === 'user')) {
+                lastGreetingRouteRef.current = surfaceKey;
+                return parsed;
+              }
+            }
+          } catch {
+            // Continuar con saludo inicial
+          }
+        }
         lastGreetingRouteRef.current = surfaceKey;
         return [
           {
@@ -651,7 +682,7 @@ export function SovereignConciergeWidget({
 
         const historyPayload = messagesRef.current
           .filter((m) => m.id !== 'initial-greeting' && m.id !== userMsg.id)
-          .slice(-40)
+          .slice(-8)
           .map((m) => ({
             role: m.role,
             content: m.text,
@@ -663,7 +694,7 @@ export function SovereignConciergeWidget({
         const activeCategory = activeEntityContext.category ?? domSnapshot.category ?? routeContext.category;
 
         const res = await fetch('/api/agents/chat', {
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(8000),
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -671,6 +702,7 @@ export function SovereignConciergeWidget({
             sessionId: sessionIdRef.current || undefined,
             history: historyPayload,
             pathname,
+            adminAssistantMode: isAdminSurface,
             activeEntity: {
               name: activeEntityName,
               type: activeCategory,
@@ -823,11 +855,11 @@ export function SovereignConciergeWidget({
     }
   }, [notifyWebhook, pathname, isInsigniaSurface]);
 
-  // Exclude from admin, portal routes, and initial Home viewport (<40% scroll)
+  // Ocultar completamente en /portal/*, /login/* y /panel/*; visible en /admin/* en modo CEO y en público tras >=40% scroll o lead templado
   if (
     !mounted ||
-    !homeScrollPassed ||
-    pathname.startsWith('/admin') ||
+    (!isAdminSurface && !homeScrollPassed) ||
+    pathname.startsWith('/login') ||
     pathname.startsWith('/panel') ||
     pathname.startsWith('/portal')
   ) {
@@ -835,15 +867,15 @@ export function SovereignConciergeWidget({
   }
 
   return (
-    <div className="fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-6 right-4 sm:right-6 z-[85] flex flex-col items-end select-none pointer-events-none">
-      {/* ─── CHAT POPOVER S-CLASS ─── */}
+    <div className="fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-6 right-0 sm:right-6 z-[85] flex flex-col items-end select-none pointer-events-none">
+      {/* ─── MODAL CONCIERGE VARENO ─── */}
       {isOpen && (
         <div
           ref={popoverRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Conserjería IA Productora EAR"
-          className="pointer-events-auto mb-3 flex h-[min(600px,85svh)] w-[calc(100%-2rem)] max-w-[420px] flex-col overflow-hidden rounded-card border border-white/[0.10] bg-[#08080C] text-[#F4F1EA] shadow-elevation-2 backdrop-blur-xl"
+          aria-label="Asesor Productora EAR"
+          className="pointer-events-auto mb-0 sm:mb-3 flex h-[100dvh] w-full sm:h-[min(600px,85svh)] sm:w-[420px] flex-col overflow-hidden rounded-none sm:rounded-[2px] border border-[#ecb613]/50 bg-[#030305] text-[#F4F1EA] shadow-elevation-2 backdrop-blur-xl"
         >
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-3">
@@ -889,11 +921,12 @@ export function SovereignConciergeWidget({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => notifyWebhook('whatsapp_agent_handoff')}
-                className="rounded-lg p-1.5 text-emerald-300 transition-colors hover:bg-emerald-500/15 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
-                title="Hablar con un agente por WhatsApp (admite nota de voz)"
-                aria-label="Hablar con un agente por WhatsApp"
+                className="inline-flex items-center gap-1 rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/10 px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-[#FFEEC8] transition-colors hover:bg-[#ecb613]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                title={`Pasar con humano (WhatsApp) · ${CENTRALITA_EAR_OS}`}
+                aria-label="Pasar con humano (WhatsApp)"
               >
-                <MessageSquare size={16} />
+                <MessageSquare size={13} />
+                <span className="hidden sm:inline">Pasar con humano</span>
               </a>
 
               {/* Speaker TTS Toggle */}
@@ -1241,7 +1274,7 @@ export function SovereignConciergeWidget({
           <div className="px-3 py-1.5 border-t border-zinc-800/80 bg-black/60 flex items-center justify-between text-[9px] text-zinc-400 font-mono shrink-0">
             <div className="flex items-center gap-1">
               <ShieldCheck size={11} className="text-[#ecb613]" />
-              <span>Garantía S-Class EAR OS</span>
+              <span>Garantía Productora EAR</span>
             </div>
             <a href={`tel:+${CLEAN_PHONE}`} className="hover:text-[#ecb613] transition-colors flex items-center gap-1">
               <Phone size={9} />
@@ -1251,7 +1284,22 @@ export function SovereignConciergeWidget({
         </div>
       )}
 
-      {/* ─── BURBUJA FLOTANTE PRINCIPAL: erradicado el botón residual 18×14 px cuando está cerrado ─── */}
+      {/* ─── BOTÓN FLOTANTE VARENO (SIN REBOTES CONTINUOS) ─── */}
+      {!isOpen && (
+        <button
+          type="button"
+          id="concierge-trigger-button"
+          data-testid="concierge-trigger"
+          onClick={() => setIsOpen(true)}
+          aria-label={isAdminSurface ? 'Abrir Asistente CEO' : 'Abrir Asesor Productora EAR'}
+          className="pointer-events-auto mr-4 sm:mr-0 flex min-h-[48px] items-center gap-2.5 rounded-[2px] border border-[#ecb613]/60 bg-[#080807]/95 px-4 py-2 text-[#F4F1EA] shadow-elevation-2 backdrop-blur-xl transition-colors hover:border-[#ecb613] hover:bg-[#10100E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] motion-reduce:transition-none"
+        >
+          <Sparkles size={15} className="text-[#ecb613]" aria-hidden="true" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em]">
+            {isAdminSurface ? 'Asistente CEO' : 'Asesor EAR'}
+          </span>
+        </button>
+      )}
       {isOpen && (
         <button
           type="button"

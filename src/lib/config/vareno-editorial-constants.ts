@@ -19,6 +19,14 @@ export const VarenoEditorialConfigSchema = z.object({
   first100PaidLimit: z.number().int().min(1).max(1000).default(100),
   showCompatibleProvinceServices: z.boolean().default(true),
   showFloatingVenueElements: z.boolean().default(true),
+  conciergeWelcomeMessage: z
+    .string()
+    .trim()
+    .min(10)
+    .max(400)
+    .default(
+      'Bienvenido a Productora EAR. Dime qué celebras, en qué provincia y para cuándo, y te ayudo a encajar espacios, música y presupuesto sin rodeos.'
+    ),
   showTinderMatcher: z.boolean().default(false),
   methodSteps: z
     .array(MethodStepSchema)

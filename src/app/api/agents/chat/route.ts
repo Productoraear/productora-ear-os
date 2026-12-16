@@ -1,5 +1,14 @@
+import { randomUUID } from 'node:crypto';
 import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
+import {
+  buildCeoAssistantReply,
+  canSendConciergeEmailSummary,
+  recordConciergeAuditEvent,
+  sanitizeConciergePublicReply,
+  validateConciergeDateInText,
+} from '@/lib/concierge/concierge-block7-policy';
 import { z } from 'zod';
 import {
   isBudgetOutOfBounds,
@@ -839,6 +848,67 @@ export async function POST(req: Request): Promise<NextResponse> {
       );
     }
     const message: string = inputCheck.text;
+    const traceId = randomUUID();
+
+    const rawRecord = rawBody as Record<string, unknown>;
+    if (rawRecord.emailSummaryRequest && !canSendConciergeEmailSummary(rawRecord.emailSummaryRequest as { paymentConfirmed?: boolean; isPaidCategoryClient?: boolean })) {
+      void recordConciergeAuditEvent({
+        traceId,
+        action: 'agents.chat.email_summary_blocked',
+        decision: 'DENY',
+        pathname: pathname ?? '/',
+        reason: 'PAYMENT_REQUIRED',
+      });
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'PAYMENT_REQUIRED',
+          traceId,
+          error: 'El envío de resumen por correo requiere pago confirmado o categoría de pago.',
+        },
+        { status: 403 },
+      );
+    }
+
+    if (rawRecord.adminAssistantMode === true || (pathname && pathname.startsWith('/admin'))) {
+      const adminAuth = await requireAdminFromHeaders();
+      if (!adminAuth.ok) {
+        return NextResponse.json(
+          { ok: false, errorCode: 'FORBIDDEN', traceId, error: 'Acceso restringido al Modo Asistente CEO.' },
+          { status: 403 },
+        );
+      }
+      if (rawRecord.adminAssistantMode === true) {
+        return NextResponse.json({
+          success: true,
+          ok: true,
+          traceId,
+          reply: buildCeoAssistantReply(message),
+          agentUsed: 'ceo-admin-assistant',
+          traces: [],
+        });
+      }
+    }
+
+    const dateValidation = validateConciergeDateInText(message);
+    if (!dateValidation.valid) {
+      void recordConciergeAuditEvent({
+        traceId,
+        action: 'agents.chat.invalid_date',
+        decision: 'DENY',
+        pathname: pathname ?? '/',
+        reason: dateValidation.errorCode,
+      });
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: dateValidation.errorCode,
+          traceId,
+          error: dateValidation.reason,
+        },
+        { status: 400 },
+      );
+    }
 
     if (isBudgetOutOfBounds(message)) {
       return NextResponse.json(
@@ -1853,7 +1923,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     return NextResponse.json({
       success: true,
-      reply: replyText,
+      reply: sanitizeConciergePublicReply(replyText, { isEzkertzaFicha: isEzkertzaFichaContext }),
       source: replySource,
       fallbackReason,
       sessionId: sessionIdForReply,

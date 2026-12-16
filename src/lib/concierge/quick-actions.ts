@@ -67,23 +67,23 @@ const SOLISTA_FLOOR_LABEL = `${TARIFA_BASE_SOLISTA_EUR.toLocaleString('es-ES', {
  */
 const ACTION_BODAS_FINCAS: ConciergeQuickAction = {
     id: 'qa-bodas-fincas',
-    label: 'Bodas & Fincas Singulares',
+    label: 'Organizar boda completa',
     icon: 'layout',
-    href: '/fincas',
+    prompt: 'Quiero organizar una boda completa con finca, catering y música. ¿Qué datos necesitas?',
 };
 
 const ACTION_MUSICA_ARTISTAS: ConciergeQuickAction = {
     id: 'qa-musica-artistas',
-    label: 'Música en Directo & Artistas',
+    label: 'Contratar a Edwin Agudelo',
     icon: 'music',
-    href: '/artistas',
+    href: '/artistas/edwin-agudelo',
 };
 
 const ACTION_PRODUCCION_TECNICA: ConciergeQuickAction = {
     id: 'qa-produccion-tecnica',
-    label: 'Producción Técnica & Presupuesto',
+    label: 'Evento de empresa',
     icon: 'mic',
-    href: '/presupuesto',
+    prompt: 'Necesito organizar un evento de empresa con sonido, espacio y catering.',
 };
 
 const ACTION_SOLISTA: ConciergeQuickAction = {

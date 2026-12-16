@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { getProvidersByLocation } from '@/lib/data/vampire-service';
 import { runDeepSeekChat, isDeepSeekConfigured } from '@/lib/compiler/deepseek-inference';
@@ -5,6 +6,19 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { normalizeCurrencyAndNumbers } from '@/lib/voice/speechNormalizer';
 import { resolvePageContext } from '@/lib/agents/pageContext';
 import { resolveTaxonomyMatch, TAXONOMY_QUOTE_HREF, type TaxonomyMatch } from '@/lib/search/taxonomy-index';
+import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
+import {
+  buildCeoAssistantReply,
+  buildNeighborProvinceSuggestions,
+  canSendConciergeEmailSummary,
+  CONCIERGE_MAX_HISTORY_TURNS,
+  ConciergeChatRequestSchema,
+  detectWeddingPlannerMultiService,
+  recordConciergeAuditEvent,
+  resolveConciergeProviderPhone,
+  sanitizeConciergePublicReply,
+  validateConciergeDateInText,
+} from '@/lib/concierge/concierge-block7-policy';
 import {
   AJUSTE_PREVENTIVO_B2G_EUR,
   CENTRALITA_EAR_OS,
@@ -113,8 +127,8 @@ interface ConciergeHistorTurn {
   content: string;
 }
 
-/** Máximo de turnos aceptados desde el cliente (ventana de memoria). */
-const MAX_HISTORY_TURNS = 14;
+/** Máximo de turnos aceptados desde el cliente (ventana de memoria Silicon Valley). */
+const MAX_HISTORY_TURNS = CONCIERGE_MAX_HISTORY_TURNS;
 
 /** Longitud máxima por turno: corta payload bloat y ataques de contexto. */
 const MAX_TURN_CHARS = 2000;
@@ -143,34 +157,115 @@ function sanitizeConciergeHistory(raw: unknown): ConciergeHistorTurn[] {
 }
 
 export async function POST(request: Request) {
+  const traceId = randomUUID();
   try {
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0] || '127.0.0.1';
     if (!checkRateLimit(ip)) {
       return NextResponse.json(
-        { error: 'Límite de consultas excedido. Por favor, espera un minuto.' },
+        { ok: false, errorCode: 'RATE_LIMITED', traceId, error: 'Límite de consultas excedido. Por favor, espera un minuto.' },
         { status: 429 }
       );
     }
 
-    const body = await request.json();
-    const { message, provinceSlug, categorySlug, pathname, asin, entityName } = body as {
-      message?: string;
-      provinceSlug?: string;
-      categorySlug?: string;
-      pathname?: string;
-      asin?: string;
-      entityName?: string;
-      history?: unknown;
-    };
-    const activeAsin = typeof asin === 'string' && asin.trim().length > 0 ? asin.trim() : undefined;
-    const activeEntityName = typeof entityName === 'string' && entityName.trim().length > 0 ? entityName.trim() : undefined;
-    const safePathname = typeof pathname === 'string' ? pathname : '';
-
-    if (!message || typeof message !== 'string') {
-      return NextResponse.json({ error: 'Mensaje inválido' }, { status: 400 });
+    let rawBody: unknown;
+    try {
+      rawBody = await request.json();
+    } catch {
+      return NextResponse.json(
+        { ok: false, errorCode: 'INVALID_PAYLOAD', traceId, error: 'Cuerpo JSON inválido.' },
+        { status: 400 }
+      );
     }
 
-    const history = sanitizeConciergeHistory(body.history);
+    const parsedBody = ConciergeChatRequestSchema.safeParse(rawBody);
+    if (!parsedBody.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'INVALID_PAYLOAD',
+          traceId,
+          error: parsedBody.error.issues[0]?.message || 'Parámetros de consulta inválidos.',
+        },
+        { status: 400 }
+      );
+    }
+
+    const bodyRecord = rawBody as Record<string, unknown>;
+    const { message, pathname: rawPathname, emailSummaryRequest, adminAssistantMode } = parsedBody.data;
+    const provinceSlug = typeof bodyRecord.provinceSlug === 'string' ? bodyRecord.provinceSlug : undefined;
+    const categorySlug = typeof bodyRecord.categorySlug === 'string' ? bodyRecord.categorySlug : undefined;
+    const activeAsin = parsedBody.data.activeEntity?.asin || (typeof bodyRecord.asin === 'string' && bodyRecord.asin.trim() ? bodyRecord.asin.trim() : undefined);
+    const activeEntityName = parsedBody.data.activeEntity?.name || (typeof bodyRecord.entityName === 'string' && bodyRecord.entityName.trim() ? bodyRecord.entityName.trim() : undefined);
+    const safePathname = rawPathname ?? '';
+
+    if (emailSummaryRequest && !canSendConciergeEmailSummary(emailSummaryRequest)) {
+      void recordConciergeAuditEvent({
+        traceId,
+        action: 'concierge.email_summary_blocked',
+        decision: 'DENY',
+        pathname: safePathname || '/',
+        reason: 'PAYMENT_REQUIRED',
+      });
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'PAYMENT_REQUIRED',
+          traceId,
+          error: 'El envío de resumen por correo está disponible tras confirmar el pago o para clientes de categoría de pago.',
+        },
+        { status: 403 }
+      );
+    }
+
+    if (adminAssistantMode || safePathname.startsWith('/admin')) {
+      const adminAuth = await requireAdminFromHeaders();
+      if (!adminAuth.ok) {
+        return NextResponse.json(
+          { ok: false, errorCode: 'FORBIDDEN', traceId, error: 'Acceso restringido al Modo Asistente CEO.' },
+          { status: 403 }
+        );
+      }
+      if (adminAssistantMode) {
+        const ceoReply = buildCeoAssistantReply(message);
+        void recordConciergeAuditEvent({
+          traceId,
+          action: 'concierge.admin_ceo_turn',
+          decision: 'ALLOW',
+          pathname: safePathname || '/admin',
+        });
+        return NextResponse.json({
+          success: true,
+          ok: true,
+          traceId,
+          reply: ceoReply,
+          adminAssistantMode: true,
+          providers: [],
+          suggestedChips: ['Reglas B2G Art. 118 LCSP', 'Suelo Edwin y fianzas', 'Estado /presupuesto'],
+        });
+      }
+    }
+
+    const dateCheck = validateConciergeDateInText(message);
+    if (!dateCheck.valid) {
+      void recordConciergeAuditEvent({
+        traceId,
+        action: 'concierge.invalid_date',
+        decision: 'DENY',
+        pathname: safePathname || '/',
+        reason: dateCheck.errorCode,
+      });
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: dateCheck.errorCode,
+          traceId,
+          error: dateCheck.reason,
+        },
+        { status: 400 }
+      );
+    }
+
+    const history = sanitizeConciergeHistory(parsedBody.data.history ?? bodyRecord.history);
     const contextProbe = [safePathname, message, ...history.map((h) => h.content)].join(' ').toLowerCase();
 
     const isB2g =
@@ -201,7 +296,7 @@ export async function POST(request: Request) {
     // proveedor de terceros, el concierge habla de ESE proveedor y de su gremio.
     // La ficha manda sobre el catálogo propio (nada de serenata ni tarifa del
     // solista) salvo pregunta expresa por música en directo.
-    const pageContext = resolvePageContext({ pathname, message });
+    const pageContext = resolvePageContext({ pathname: safePathname, message });
     const isProviderFicha: boolean = pageContext.kind === 'provider';
     const fichaCategory: string =
       pageContext.category !== null && pageContext.category.length > 0 ? pageContext.category : 'servicios para eventos';
@@ -223,7 +318,7 @@ export async function POST(request: Request) {
     // 0. EJECUCIÓN AGÉNTICA SOBERANA TIER-1 (5 MAMPAROS)
     const sovereignTurn = await processSovereignAgentTurn({
       message,
-      sessionId: (body as { sessionId?: string }).sessionId || ip,
+      sessionId: parsedBody.data.sessionId || ip,
       providerSlug: isOtzarreta ? 'restaurante-ezkertza-berria' : isProviderFicha ? (pageContext.name || undefined) : undefined,
       pathname: safePathname,
       history,
@@ -270,27 +365,48 @@ export async function POST(request: Request) {
     }
 
     // 2. Consulta a PostgreSQL/Prisma (Read-Layer con caché y fallback)
-    const providers = await getProvidersByLocation(detectedProv, detectedCat, 4);
+    const rawProviders = await getProvidersByLocation(detectedProv, detectedCat, 4);
+    const providers = rawProviders.map((p) => {
+      const rec = p as typeof p & {
+        phone?: string | null;
+        isPaid?: boolean;
+        isClaimed?: boolean;
+        acceptDirectPhoneTransfer?: boolean;
+      };
+      return {
+        ...p,
+        phone: resolveConciergeProviderPhone({
+          phone: rec.phone,
+          isPaid: rec.isPaid,
+          isClaimed: rec.isClaimed,
+          acceptDirectPhoneTransfer: rec.acceptDirectPhoneTransfer,
+        }),
+      };
+    });
 
-    // 3. Recomendación del Roster Soberano (Venta Cruzada)
-    // Cifras desde el SSOT (cero precios hardcodeados).
+    // 3. Recomendación del Roster (Venta Cruzada)
     const rosterRecommendation = {
       artist: 'Edwin Agudelo — Solista de Gala & Tenor Lírico',
-      soundSystem: `Sonorización Bose F1 Line Array (${WATTS_PER_PAX} W/pax) + Microfonía Shure Axient`,
+      soundSystem: 'Sonorización Bose F1 Line Array + Microfonía Shure Axient',
       startingPrice: TARIFA_BASE_SOLISTA_EUR,
-      split: '80% Artista / 10% EAR OS / 10% VIMUME',
       holdDeposit: DEPOSITO_STRIPE_EUR,
       claimText: 'Bloquea este espacio junto con la producción musical oficial en un solo clic.',
     };
 
     const provName = detectedProv ? detectedProv.charAt(0).toUpperCase() + detectedProv.slice(1) : 'España';
     const catName = detectedCat || 'Espacios y Proveedores';
+    const neighborSuggestions =
+      providers.length === 0 && detectedProv
+        ? buildNeighborProvinceSuggestions(provName)
+        : [];
+    const plannerMatch = detectWeddingPlannerMultiService(message, history);
+    const isVimume = /\b(vimume|residencia|mayores|terapia|cl[ií]nic|demencia|alzheimer)\b/i.test(contextProbe);
     // Regla de precio condicionada al anclaje: en ficha de proveedor NO se vende
     // la tarifa del solista (sesgo del roster), se vende la tarifa de su ficha.
     const priceRule: string = isProviderFicha
       ? `   - Si preguntan precio: usa SOLO la tarifa publicada en la ficha del proveedor (bloque 4). PROHIBIDO aplicar, mencionar o insinuar la tarifa del solista de Edwin Agudelo.
    - Depósito de bloqueo: ${DEPOSITO_STRIPE_EUR} euros, íntegramente deducible del total del evento.`
-      : `   - Si preguntan precio del solista Edwin Agudelo: tarifa estándar oficial de ${TARIFA_ESTANDAR_SOLISTA_EUR} euros (${SOLISTA_KM_INCLUIDOS} km incluidos desde Hub Méntrida) y suelo canónico afiliado de ${TARIFA_BASE_SOLISTA_EUR} euros (${SOLISTA_KM_INCLUIDOS} km exentos, ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} euros/km excedente).
+      : `   - Si preguntan precio del solista Edwin Agudelo: tarifa estándar oficial de ${TARIFA_ESTANDAR_SOLISTA_EUR} euros (${SOLISTA_KM_INCLUIDOS} km incluidos) y tarifa base de ${TARIFA_BASE_SOLISTA_EUR} euros (${SOLISTA_KM_INCLUIDOS} km exentos, ${LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} euros/km excedente según distancia real).
    - Para bloquear la fecha en exclusiva en agenda se realiza un depósito de ${DEPOSITO_STRIPE_EUR} euros íntegramente deducible del total del evento.
    - Escribe siempre cantidades redondas y naturales ("${TARIFA_ESTANDAR_SOLISTA_EUR} euros", "${TARIFA_BASE_SOLISTA_EUR} euros", "${DEPOSITO_STRIPE_EUR} euros"). Cero decimales mecánicos como ".00".`;
 
@@ -320,7 +436,7 @@ export async function POST(request: Request) {
     }).join('\n');
 
     const otzarretaRoleBlock = isOtzarreta
-      ? `\n\n---\nROL ESPECIAL: Maître Digital del Asador Restaurante Otzarreta en Derio (Bizkaia)\nMenús Oficiales:\n${otzarretaMenusPrompt}\nDatos Físicos:\n- Parrilla tradicional de carbón de encina y sarmiento.\n- Aforo: Comedor acristalado 50 a 200 comensales (ampliable a 350 con jardín y carpa).\n- Párking privado para más de 120 vehículos.\n- Ceremonia civil exterior en jardín.\n- Cláusula Boda Exclusiva: "Una sola boda por día. Toda la finca y salones en exclusiva".\n---\n`
+      ? `\n\n---\nROL ESPECIAL: Maître Digital de Restaurante Ezkertza Berria en Derio (Bizkaia)\nMenús Oficiales de Bodas:\n${otzarretaMenusPrompt}\nDatos Físicos y Restricciones:\n- Parrilla tradicional de carbón de encina y sarmiento.\n- Aforo: Comedor acristalado 50 a 200 comensales (ampliable a 350 con jardín y carpa).\n- Párking privado para más de 120 vehículos.\n- Sin habitaciones de hotel propias (asistencia en alojamientos cercanos).\n- Suplemento celíacos en bodas: 0 €. Canon mínimo oficial SGAE: 250,10 €.\n- Prohibido mencionar Otzarreta o Zarautz.\n---\n`
       : '';
 
     const b2gRoleBlock = isB2g
@@ -398,14 +514,19 @@ ${priceRule}
 
     if (!reply) {
       if (isProviderFicha) {
-        // Determinista anclado a la ficha: cero lobby del roster, cero invención.
         reply = `Estás en la ficha de **${pageContext.name}**${pageContext.municipality !== null ? ` (${pageContext.municipality})` : ''} (${fichaCategory}). ${pageContext.facts.slice(0, 2).join(' ')}`;
+      } else if (isVimume) {
+        reply = `VIMUME acompaña a residencias y centros con sesiones musicales diseñadas para el bienestar emocional y cognitivo, sin sustituir valoración clínica. Te paso con nuestro equipo humano en ${CENTRALITA_EAR_OS} para coordinarlo.`;
+      } else if (plannerMatch.preloadedBudgetHref) {
+        reply = `Hemos detectado ${plannerMatch.serviceCount} servicios para tu producción como Wedding Planner/Agencia. Puedes abrir el configurador precargado en ${plannerMatch.preloadedBudgetHref} para coordinar todo de una vez.`;
       } else if (isB2g) {
-        reply = `Gabinete B2G activo para contratos menores Art. 118 LCSP (techo preventivo ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €, Facturae DIR3). ¿Qué municipio y fecha de festejo estás planificando?`;
+        reply = `Gabinete institucional B2G activo para contratos menores Art. 118 LCSP (hasta ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €, Órgano Gestor / DIR3 / FACe). ¿Qué municipio y fecha de festejo estás planificando?`;
       } else if (providers.length > 0) {
         reply = `He seleccionado opciones destacadas de **${catName}** en **${provName}** para tu evento. ¿Qué fecha y número aproximado de invitados tenéis previstos?`;
+      } else if (neighborSuggestions.length > 0) {
+        reply = `No tenemos disponibilidad directa en **${provName}** para esa búsqueda, pero podemos cubrirlo desde provincias cercanas (${neighborSuggestions.join(', ')}) o por atención directa en ${CENTRALITA_EAR_OS}.`;
       } else {
-        reply = `Será un placer ayudarte con **${catName}** en **${provName}**. ¿Qué fecha y aforo aproximado tenéis previstos para preparar tu propuesta?`;
+        reply = `Será un placer ayudarte con **${catName}** en **${provName}**. Puedes consultar disponibilidad directa con nuestro equipo en ${CENTRALITA_EAR_OS} indicándonos fecha y asistentes.`;
       }
     }
 
@@ -417,7 +538,17 @@ ${priceRule}
       reply,
       sovereignTurn.executedTools.quote,
     );
-    reply = firewallCheck.sanitizedText;
+    reply = sanitizeConciergePublicReply(firewallCheck.sanitizedText, {
+      isEzkertzaFicha: isOtzarreta,
+    });
+
+    void recordConciergeAuditEvent({
+      traceId,
+      action: providers.length === 0 && !isProviderFicha ? 'concierge.zero_match' : 'concierge.turn',
+      decision: providers.length === 0 && !isProviderFicha ? 'ESCALATE_HITL' : 'ALLOW',
+      pathname: safePathname || '/',
+      reason: providers.length === 0 ? `no_match:${provName}` : undefined,
+    });
 
     const cleanCentralitaDigits = CENTRALITA_EAR_OS.replace(/\D/g, '');
     const initialWaText = activeEntityName
@@ -468,8 +599,12 @@ ${priceRule}
 
     return NextResponse.json({
       success: true,
+      ok: true,
+      traceId,
       reply,
       providers,
+      neighborSuggestions,
+      preloadedBudgetHref: plannerMatch.preloadedBudgetHref,
       detectedLocation: {
         province: provName,
         provinceSlug: detectedProv,
