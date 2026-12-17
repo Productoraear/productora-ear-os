@@ -266,6 +266,10 @@ const MATCH_QUERY_KEYS = [
   'alergenos',
   'dron',
   'iluminacionDmx',
+  'radioKm',
+  'ocasion',
+  'fechaProvisional',
+  'tramoPresupuesto',
 ] as const;
 
 /**
@@ -291,6 +295,10 @@ const MatchPostBodySchema = z
     alergenos: z.union([z.boolean(), z.string().max(8)]).optional(),
     dron: z.union([z.boolean(), z.string().max(8)]).optional(),
     iluminacionDmx: z.union([z.boolean(), z.string().max(8)]).optional(),
+    radioKm: z.union([z.number().int().min(3).max(100), z.string().max(8)]).optional(),
+    ocasion: z.string().trim().max(80).optional(),
+    fechaProvisional: z.union([z.boolean(), z.string().max(8)]).optional(),
+    tramoPresupuesto: z.enum(['total', 'por_persona']).optional(),
   })
   .strict()
   .refine((b) => Boolean(b.categoria) || Boolean(b.provincia), {
@@ -353,6 +361,10 @@ async function runMatch(requestUrl: string, searchParams: URLSearchParams, trace
     alergenos: searchParams.get('alergenos') ?? undefined,
     dron: searchParams.get('dron') ?? undefined,
     iluminacionDmx: searchParams.get('iluminacionDmx') ?? undefined,
+    radioKm: searchParams.get('radioKm') ?? undefined,
+    ocasion: searchParams.get('ocasion') ?? undefined,
+    fechaProvisional: searchParams.get('fechaProvisional') ?? undefined,
+    tramoPresupuesto: searchParams.get('tramoPresupuesto') ?? undefined,
   };
 
   const parsed = MatchProvidersQuerySchema.safeParse(rawQuery);
@@ -389,11 +401,16 @@ async function runMatch(requestUrl: string, searchParams: URLSearchParams, trace
     alergenos,
     dron,
     iluminacionDmx,
+    radioKm,
+    fechaProvisional,
   } = parsed.data;
+
+  const activeExploring = Boolean(exploring || fechaProvisional);
+  const maxRadiusKm = radioKm ?? 100;
 
   let validDateIso: string | null = null;
   if (typeof fecha === 'string' && fecha.trim().length > 0) {
-    const dateCheck = validateRealEventDate(fecha, exploring);
+    const dateCheck = validateRealEventDate(fecha, activeExploring);
     if (!dateCheck.ok) {
       return apiError(400, 'INVALID_EVENT_DATE', dateCheck.reason, traceId, [
         { path: 'fecha', message: dateCheck.reason },
@@ -490,6 +507,7 @@ async function runMatch(requestUrl: string, searchParams: URLSearchParams, trace
             distanceKm,
           };
         })
+        .filter((nb) => nb.distanceKm <= maxRadiusKm)
         .sort((a, b) => a.distanceKm - b.distanceKm);
 
       for (const neighbor of sortedNeighbors) {

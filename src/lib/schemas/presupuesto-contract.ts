@@ -122,6 +122,10 @@ export const MatchProvidersQuerySchema = z.object({
   alergenos: booleanParam.optional(),
   dron: booleanParam.optional(),
   iluminacionDmx: booleanParam.optional(),
+  radioKm: z.coerce.number().int().min(3).max(100).optional(),
+  ocasion: z.string().trim().max(80).optional(),
+  fechaProvisional: booleanParam.optional(),
+  tramoPresupuesto: z.enum(['total', 'por_persona']).optional(),
 });
 
 export type MatchProvidersQuery = z.infer<typeof MatchProvidersQuerySchema>;
@@ -202,6 +206,30 @@ export const LegacyBespokeLockSchema = z.object({
 });
 
 export type LegacyBespokeLock = z.infer<typeof LegacyBespokeLockSchema>;
+
+export const CANONICAL_19_OCCASIONS = [
+  'Aniversarios',
+  'Bautizos',
+  'Bodas',
+  'Celebraciones familiares',
+  'Comuniones',
+  'Conciertos',
+  'Conferencias',
+  'Cumpleaños',
+  'Despedidas de soltero',
+  'Eventos culturales',
+  'Eventos de empresas',
+  'Eventos deportivos',
+  'Eventos infantiles',
+  'Ferias y Congresos',
+  'Fiestas 15 años',
+  'Fiestas privadas',
+  'Graduaciones',
+  'Reuniones de empresas',
+  'Otros Eventos',
+] as const;
+
+export const SEARCH_RADIUS_KM_OPTIONS = [3, 5, 8, 12, 15, 20, 50, 100] as const;
 
 export const QuoteOccasionSchema = z.enum([
   'boda',

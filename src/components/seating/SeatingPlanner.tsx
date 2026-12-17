@@ -94,6 +94,7 @@ import {
   buildShareUrl,
   decodePlan,
   encodePlan,
+  hashSeatingPlan,
   readTokenFromHash,
 } from '@/lib/seating/seating-codec';
 import {
@@ -260,6 +261,24 @@ export default function SeatingPlanner({
     } catch {
       setStorageState('unavailable');
     }
+
+    const syncTimer = window.setTimeout(() => {
+      try {
+        const rawEvent = window.localStorage.getItem('ear:mi-evento:v1');
+        const parsed = rawEvent ? (JSON.parse(rawEvent) as { eventToken?: string }) : null;
+        const eventToken = parsed?.eventToken || 'mi-boda-ear';
+        const planHash = hashSeatingPlan(plan);
+        void fetch('/api/mi-evento/state', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ eventToken, seatingPlanHash: planHash }),
+          signal: AbortSignal.timeout(8000),
+        }).catch(() => {});
+      } catch {
+        // sync no bloqueante
+      }
+    }, 1500);
+    return () => window.clearTimeout(syncTimer);
   }, [plan]);
 
   const validation = useMemo(() => validatePlan(plan), [plan]);

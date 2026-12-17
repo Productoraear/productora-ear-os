@@ -28,8 +28,17 @@ const TurnkeyPackageSchema = z.object({
   eventDate: z.string().trim().min(8).max(32),
   province: z.string().trim().min(2).max(80),
   pax: z.coerce.number().int().min(1).max(20000),
-  occasion: z.string().trim().min(2).max(80).default('boda'),
-  notes: z.string().trim().max(600).optional(),
+  occasion: z.string().trim().min(2).max(80).default('Bodas'),
+  fechaProvisional: z.boolean().optional().default(false),
+  radioKm: z.coerce.number().int().min(3).max(100).optional().default(50),
+  tramoPresupuesto: z.enum(['total', 'por_persona']).optional().default('total'),
+  detalles: z
+    .string()
+    .trim()
+    .min(20, 'Describe los detalles del evento con al menos 20 caracteres.')
+    .max(1200)
+    .optional(),
+  notes: z.string().trim().max(1200).optional(),
   providers: z.array(TurnkeyProviderInputSchema).min(1).max(20),
 });
 

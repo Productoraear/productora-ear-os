@@ -21,11 +21,16 @@ const MAX_BUDGET_CENTS = Math.round(MAX_TOTAL_ESTIMADO_EUR * 100);
 const PresupuestoInputSchema = z
   .object({
     roleContext: QuoteRoleContextSchema,
+    ocasion: z.string().trim().min(2).max(80).optional().default('Bodas'),
     eventDate: z.string().trim().max(10).optional().default(''),
     exploring: z.boolean().optional().default(false),
+    fechaProvisional: z.boolean().optional().default(false),
+    radioKm: z.coerce.number().int().min(3).max(100).optional().default(50),
+    tramoPresupuesto: z.enum(['total', 'por_persona']).optional().default('total'),
     province: z.string().trim().min(2).max(80),
     pax: z.number().int().min(1).max(100000),
     budgetCents: z.number().int().min(0),
+    detalles: z.string().trim().max(1200).optional(),
     services: z.array(z.string().trim().min(1).max(60)).max(60).optional().default([]),
   })
   .strict();
@@ -90,7 +95,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return fail(400, 'OUT_OF_BOUNDS_QUOTE', 'El presupuesto supera el máximo permitido.', traceId);
   }
 
-  const date = validateRealEventDate(input.eventDate, input.exploring);
+  const date = validateRealEventDate(input.eventDate, input.exploring || input.fechaProvisional);
   if (!date.ok) {
     return fail(400, 'INVALID_EVENT_DATE', date.reason, traceId);
   }

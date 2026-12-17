@@ -136,6 +136,8 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/cookies',
   '/confianza',
   '/eventos',
+  '/evento',
+  '/mi-evento',
   '/about',
   '/productora-ear',
   '/servicios',

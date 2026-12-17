@@ -62,7 +62,9 @@ import {
   updateConfiguratorDraft,
 } from '@/lib/presupuesto/shared-selection-store';
 import {
+  CANONICAL_19_OCCASIONS,
   MAX_QUOTE_TOTAL_CENTS,
+  SEARCH_RADIUS_KM_OPTIONS,
   SOLISTA_FLOOR_CENTS,
   TRANSFER_BIZUM_THRESHOLD_CENTS,
   type CentralitaFallback,
@@ -248,8 +250,21 @@ export function DynamicRoleBreakdownPanel({
   const [role, setRole] = useState<DynamicRoleContext>(initialRole);
   const [optionMode, setOptionMode] = useState<QuoteOptionMode>(initialOptionMode);
   const [province, setProvince] = useState<string>(resolvedInitialProvince);
+  const [occasionLabel, setOccasionLabel] = useState<string>(
+    initialRole === 'boda'
+      ? 'Bodas'
+      : initialRole === 'empresa'
+        ? 'Eventos de empresas'
+        : initialRole === 'b2g'
+          ? 'Eventos culturales'
+          : 'Celebraciones familiares',
+  );
   const [eventDate, setEventDate] = useState<string>(initialDate);
   const [exploring, setExploring] = useState<boolean>(false);
+  const [fechaProvisional, setFechaProvisional] = useState<boolean>(false);
+  const [searchRadiusKm, setSearchRadiusKm] = useState<number>(50);
+  const [tramoPresupuesto, setTramoPresupuesto] = useState<'total' | 'por_persona'>('total');
+  const [eventDetailsNotes, setEventDetailsNotes] = useState<string>('');
   const [pax, setPax] = useState<number>(initialPax);
   const [endHour, setEndHour] = useState<number>(22);
   const [distanceKm, setDistanceKm] = useState<number>(0);
@@ -1004,7 +1019,11 @@ export function DynamicRoleBreakdownPanel({
             ? MAX_QUOTE_TOTAL_CENTS
             : totalBudgetCents
         ),
-        exploring: String(exploring),
+        exploring: String(exploring || fechaProvisional),
+        fechaProvisional: String(fechaProvisional),
+        radioKm: String(searchRadiusKm),
+        ocasion: occasionLabel,
+        tramoPresupuesto,
         limit: '6',
       });
       if (!exploring && eventDate) {
@@ -1039,7 +1058,17 @@ export function DynamicRoleBreakdownPanel({
     } finally {
       setLiveMatchLoading(false);
     }
-  }, [eventDate, exploring, pax, province, totalBudgetCents]);
+  }, [
+    eventDate,
+    exploring,
+    fechaProvisional,
+    occasionLabel,
+    pax,
+    province,
+    searchRadiusKm,
+    totalBudgetCents,
+    tramoPresupuesto,
+  ]);
 
   useEffect(() => {
     void handleSearchLiveProviders();
@@ -1592,6 +1621,15 @@ export function DynamicRoleBreakdownPanel({
                 />
                 Solo estoy explorando (sin bloquear fecha)
               </label>
+              <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-[11px] text-[#FFEEC8] hover:text-[#F4F1EA]">
+                <input
+                  type="checkbox"
+                  checked={fechaProvisional}
+                  onChange={(e) => setFechaProvisional(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded accent-[#ecb613]"
+                />
+                Fecha provisional (capturar sin bloqueo)
+              </label>
             </div>
 
             <div className="space-y-1.5">
@@ -1663,6 +1701,83 @@ export function DynamicRoleBreakdownPanel({
                   €
                 </span>
               </div>
+              <div className="flex items-center justify-between pt-0.5 text-[10px] font-mono text-[#BDBAB3]">
+                <span>{Math.round(globalEur / Math.max(1, pax))} € / persona</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setTramoPresupuesto((prev) => (prev === 'total' ? 'por_persona' : 'total'))
+                  }
+                  className="text-[#ecb613] underline"
+                >
+                  Modo: {tramoPresupuesto === 'total' ? 'Total' : 'Por persona'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Anexo 1: 19 ocasiones canónicas + radio Haversine real + detalles (>= 20 chars) */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10 pt-4">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="presupuesto-occasion-19"
+                className="text-xs font-medium text-[#BDBAB3] block"
+              >
+                Tipo de ocasión (19 categorías)
+              </label>
+              <select
+                id="presupuesto-occasion-19"
+                value={occasionLabel}
+                onChange={(e) => setOccasionLabel(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+              >
+                {CANONICAL_19_OCCASIONS.map((occ) => (
+                  <option key={occ} value={occ} className="bg-[#050507] text-[#F4F1EA]">
+                    {occ}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="presupuesto-radius-km"
+                className="text-xs font-medium text-[#BDBAB3] block"
+              >
+                Radio máximo de búsqueda ({searchRadiusKm} km reales)
+              </label>
+              <select
+                id="presupuesto-radius-km"
+                value={searchRadiusKm}
+                onChange={(e) => setSearchRadiusKm(Number(e.target.value))}
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+              >
+                {SEARCH_RADIUS_KM_OPTIONS.map((km) => (
+                  <option key={km} value={km} className="bg-[#050507] text-[#F4F1EA]">
+                    Hasta {km} km desde {province}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="presupuesto-details-notes"
+                className="text-xs font-medium text-[#BDBAB3] flex justify-between"
+              >
+                <span>Detalles del evento</span>
+                <span className="font-mono text-[10px] text-[#ecb613]">
+                  {eventDetailsNotes.trim().length}/20 mín. llave en mano
+                </span>
+              </label>
+              <input
+                id="presupuesto-details-notes"
+                type="text"
+                value={eventDetailsNotes}
+                onChange={(e) => setEventDetailsNotes(e.target.value)}
+                placeholder="Horario aproximado, estilo musical o requisitos de espacio..."
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] placeholder:text-[#7a7872] focus:border-[#ecb613] focus:outline-none"
+              />
             </div>
           </div>
 
