@@ -126,7 +126,7 @@ export function WeddingTaxonomyExplorer() {
 
       {/* Nota de trazabilidad SSOT */}
       <p className="text-[10px] font-mono text-white/30 leading-relaxed pt-2">
-        Cifras derivadas del manifest público del Data Lake (SSOT). Contadores por gremio trazables,
+        Cifras derivadas del manifest público del catálogo público verificado. Contadores por gremio trazables,
         cero cifras inventadas. Reserva garantizada de 100 € y contratación directa transparente gobernados por
         tarifas oficiales.ts (Zona Cero).
       </p>

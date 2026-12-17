@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import {
@@ -247,10 +248,93 @@ function toMatchedCandidate(params: {
   };
 }
 
+const MATCH_QUERY_KEYS = [
+  'categoria',
+  'provincia',
+  'pax',
+  'presupuestoMaxCents',
+  'fecha',
+  'exploring',
+  'excludeIds',
+  'limit',
+  'estilo',
+  'aforoMin',
+  'exclusividad',
+  'alojamiento',
+  'cocinaPropia',
+  'sonidoPropio',
+  'alergenos',
+  'dron',
+  'iluminacionDmx',
+] as const;
+
+/**
+ * Contrato POST (Fase 0 · blindaje): cuerpo JSON plano con las mismas claves
+ * que la query GET. `{}` vacío o sin `categoria`/`provincia` → 400 explícito.
+ */
+const MatchPostBodySchema = z
+  .object({
+    categoria: z.string().trim().min(1).max(80).optional(),
+    provincia: z.string().trim().min(1).max(80).optional(),
+    pax: z.union([z.number().int(), z.string().max(12)]).optional(),
+    presupuestoMaxCents: z.union([z.number().int(), z.string().max(16)]).optional(),
+    fecha: z.string().max(32).optional(),
+    exploring: z.union([z.boolean(), z.string().max(8)]).optional(),
+    excludeIds: z.union([z.array(z.string().max(120)).max(100), z.string().max(4000)]).optional(),
+    limit: z.union([z.number().int(), z.string().max(4)]).optional(),
+    estilo: z.string().max(80).optional(),
+    aforoMin: z.union([z.number().int(), z.string().max(8)]).optional(),
+    exclusividad: z.union([z.boolean(), z.string().max(8)]).optional(),
+    alojamiento: z.union([z.boolean(), z.string().max(8)]).optional(),
+    cocinaPropia: z.union([z.boolean(), z.string().max(8)]).optional(),
+    sonidoPropio: z.union([z.boolean(), z.string().max(8)]).optional(),
+    alergenos: z.union([z.boolean(), z.string().max(8)]).optional(),
+    dron: z.union([z.boolean(), z.string().max(8)]).optional(),
+    iluminacionDmx: z.union([z.boolean(), z.string().max(8)]).optional(),
+  })
+  .strict()
+  .refine((b) => Boolean(b.categoria) || Boolean(b.provincia), {
+    message: 'Indica al menos la categoría o la provincia.',
+    path: ['categoria'],
+  });
+
+export async function POST(request: Request): Promise<NextResponse> {
+  const traceId = randomUUID();
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return apiError(400, 'INVALID_PAYLOAD', 'Cuerpo JSON inválido.', traceId);
+  }
+  const parsed = MatchPostBodySchema.safeParse(body);
+  if (!parsed.success) {
+    return apiError(
+      400,
+      'INVALID_PAYLOAD',
+      parsed.error.issues[0]?.message ?? 'Parámetros de búsqueda inválidos.',
+      traceId,
+      parsed.error.issues.map((issue) => ({
+        path: issue.path.join('.') || 'body',
+        message: issue.message,
+      })),
+    );
+  }
+  const params = new URLSearchParams();
+  for (const key of MATCH_QUERY_KEYS) {
+    const value = parsed.data[key];
+    if (value === undefined) continue;
+    params.set(key, Array.isArray(value) ? value.join(',') : String(value));
+  }
+  return runMatch(request.url, params, traceId);
+}
+
 export async function GET(request: Request): Promise<NextResponse> {
   const traceId = randomUUID();
   const { searchParams } = new URL(request.url);
+  return runMatch(request.url, searchParams, traceId);
+}
 
+async function runMatch(requestUrl: string, searchParams: URLSearchParams, traceId: string): Promise<NextResponse> {
   const rawQuery = {
     categoria: searchParams.get('categoria') ?? searchParams.get('category') ?? undefined,
     provincia: searchParams.get('provincia') ?? searchParams.get('province') ?? undefined,
@@ -356,7 +440,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       alergenos,
       dron,
       iluminacionDmx,
-      requestUrl: request.url,
+      requestUrl,
     });
 
     const sanitizedPrimary = sanitizePublicDirectoryProviders(primaryRes.providers).filter(
@@ -425,7 +509,7 @@ export async function GET(request: Request): Promise<NextResponse> {
           alergenos,
           dron,
           iluminacionDmx,
-          requestUrl: request.url,
+          requestUrl,
         });
         const sanitizedNb = sanitizePublicDirectoryProviders(nbRes.providers).filter(
           (p) => !excludedSet.has(String(p.id)) && (!p.slug || !excludedSet.has(p.slug)),

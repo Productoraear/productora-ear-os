@@ -358,30 +358,32 @@ export function FocusPullFrame({
 }: FocusPullFrameProps): React.JSX.Element {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const [focused, setFocused] = useState(isHeroLcp);
+  const [inView, setInView] = useState(isHeroLcp);
 
   useEffect(() => {
     if (isHeroLcp) {
       setFocused(true);
+      setInView(true);
       return;
     }
     const el = frameRef.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setFocused(true);
+      setInView(true);
       return;
     }
 
+    // Autofoco Vareno al hacer scroll (desktop y móvil): banda central del viewport.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setFocused(true);
-            observer.disconnect();
-            break;
-          }
+          const visible = entry.isIntersecting && entry.intersectionRatio >= AF_INVIEW_THRESHOLD;
+          setInView(visible);
+          if (visible) setFocused(true);
         }
       },
-      { threshold: 0.12 }
+      { rootMargin: AF_INVIEW_ROOT_MARGIN, threshold: [0, AF_INVIEW_THRESHOLD] }
     );
 
     observer.observe(el);
@@ -395,6 +397,7 @@ export function FocusPullFrame({
       ref={frameRef}
       data-focus-pull-frame="true"
       data-focused={focused ? 'true' : 'false'}
+      data-af-inview={inView ? 'true' : 'false'}
       data-viewfinder-media="true"
       data-viewfinder-label={badgeText}
       className={`ear-focus-pull-frame group relative overflow-hidden bg-[#080807] ${className}`}
@@ -449,6 +452,10 @@ export const FocusPullMedia = FocusPullFrame;
 
 const PRIVATE_PREFIXES = ['/admin', '/portal', '/panel', '/login'];
 
+/** Banda de autofoco Vareno (Fase 0): 64 % central del viewport, 35 % visible. */
+const AF_INVIEW_ROOT_MARGIN = '-18% 0px -18% 0px';
+const AF_INVIEW_THRESHOLD = 0.35;
+
 /**
  * Montaje global único en capa pública para activar ViewfinderCursor y Focus Pull
  * en todas las fotografías y vídeos (>= 48px), excluyendo paneles privados y modales.
@@ -459,6 +466,16 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
 
   useEffect(() => {
     if (isPrivate) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const inViewObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const visible = entry.isIntersecting && entry.intersectionRatio >= AF_INVIEW_THRESHOLD;
+          (entry.target as HTMLElement).setAttribute('data-af-inview', visible ? 'true' : 'false');
+        }
+      },
+      { rootMargin: AF_INVIEW_ROOT_MARGIN, threshold: [0, AF_INVIEW_THRESHOLD] }
+    );
     const tagPublicMedia = () => {
       const nodes = document.querySelectorAll<HTMLElement>('main img, main video');
       for (const node of nodes) {
@@ -469,9 +486,15 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
         if ((rect.width > 0 && rect.width < 48) || (rect.height > 0 && rect.height < 48)) {
           continue;
         }
+        if (node.classList.contains('ear-public-media-item')) continue;
         node.classList.add('ear-public-media-item');
         if (!node.getAttribute('data-viewfinder-media')) {
           node.setAttribute('data-viewfinder-media', 'true');
+        }
+        if (reduceMotion) {
+          node.setAttribute('data-af-inview', 'true');
+        } else {
+          inViewObserver.observe(node);
         }
       }
     };
@@ -481,7 +504,10 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
       tagPublicMedia();
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      inViewObserver.disconnect();
+    };
   }, [isPrivate, pathname]);
 
   if (isPrivate) return null;

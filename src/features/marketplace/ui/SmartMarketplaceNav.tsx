@@ -507,7 +507,7 @@ export default function SmartMarketplaceNav() {
         {/* Otras Categorías (Pills) */}
         <div className="pt-2 border-t border-white/10">
           <span className="text-[11px] font-mono uppercase text-zinc-400 font-bold block mb-3">
-            Otras Categorías S-Class:
+            Otras categorías:
           </span>
           <div className="flex flex-wrap items-center gap-2">
             {[

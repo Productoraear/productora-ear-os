@@ -21,7 +21,7 @@ const TIER_ZERO_ARSENAL: CartItem[] = [
   {
     slug: 'bose-f1-array-pack',
     rawName: 'Sistema PA Line Array Bose F1 Model 812 + Dual Subwoofers (4000W Peak)',
-    category: 'Ingeniería Acústica S-Class',
+    category: 'Ingeniería acústica profesional',
     itemType: 'HARDWARE_RIDER',
     estimatedPrice: 450,
     technicalWatts: 2000,
@@ -88,7 +88,7 @@ import { useSearchParams } from 'next/navigation';
 export default function UnifiedMatchmakerPage() {
   return (
     <EventEngineProvider>
-      <React.Suspense fallback={<div className="min-h-screen bg-[#050505] text-white flex items-center justify-center font-mono text-xs text-[#ecb613]">Cargando Matchmaker S-Class...</div>}>
+      <React.Suspense fallback={<div className="min-h-screen bg-[#050505] text-white flex items-center justify-center font-mono text-xs text-[#ecb613]">Cargando buscador de servicios...</div>}>
         <UnifiedMatchmakerContent />
       </React.Suspense>
     </EventEngineProvider>
@@ -138,7 +138,7 @@ function UnifiedMatchmakerContent() {
         <div className="absolute top-[40%] right-[-10%] w-[600px] h-[600px] bg-blue-600/5 blur-[160px] rounded-full" />
       </div>
 
-      <main className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-28">
+      <main className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 pt-28 text-[#FFFBF2]">
 
         {/* 🏢 BANNER PERSISTENTE: RECLAMACIÓN DE PERFIL B2B */}
         <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-[#0a0a0a] to-[#0a0a0a] border border-[#ecb613]/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
@@ -162,12 +162,12 @@ function UnifiedMatchmakerContent() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono tracking-widest uppercase mb-4">
                 <Sparkles size={13} className="animate-pulse" />
-                <span>ECOSISTEMA DE MATCHMAKING & ATMÓSFERA S-CLASS</span>
+                <span>SERVICIOS Y ATMÓSFERA PARA TU EVENTO</span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white uppercase">
-                DISEÑO DE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#ffd700] to-[#fff5c0]">ATMÓSFERA & INGENIERÍA</span>
+              <h1 className="text-3xl md:text-5xl font-serif tracking-tight text-[#FFFBF2]">
+                Diseño de <span className="italic text-[#FFEEC8]">atmósfera e ingeniería</span>
               </h1>
-              <p className="text-sm md:text-base text-white/60 max-w-2xl mt-2">
+              <p className="text-sm md:text-base text-[#BDBAB3] max-w-2xl mt-2">
                 Simulador de Presión Sonora, Balance Acústico y Contratación Directa sin intermediarios con reserva garantizada garantizado.
               </p>
             </div>
@@ -313,7 +313,7 @@ function UnifiedMatchmakerContent() {
                 }`}
             >
               <Sparkles size={15} />
-              INFRAESTRUCTURA TÉCNICA & ARTISTAS S-CLASS ({TIER_ZERO_ARSENAL.length})
+              INFRAESTRUCTURA TÉCNICA Y ARTISTAS ({TIER_ZERO_ARSENAL.length})
             </button>
             <button
               onClick={() => setActiveTab('catalog')}

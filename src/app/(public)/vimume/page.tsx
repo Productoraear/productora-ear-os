@@ -239,39 +239,39 @@ export default function VimumePortalPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-24 pb-20 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
+    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
+      <div className="max-w-[1440px] mx-auto">
         {/* CABECERA VIMUME CON IDENTIDAD SOCIAL */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-4 text-xs font-mono font-medium border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#FFEEC8]">
             <Brain size={13} />
             <span>VIAJE MUSICAL POR LA MEMORIA · NEUROACÚSTICA NO FARMACOLÓGICA</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-serif mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif tracking-tight mb-4 leading-tight text-[#FFFBF2]">
             Música con Propósito Clínico y Social.{' '}
-            <span className="text-[#ecb613] [text-shadow:0_0_28px_rgba(0,229,255,0.35)]">
+            <span className="italic text-[#FFEEC8]">
               Estimulación 40 Hz y Serenidad para Mayores.
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="text-sm sm:text-base text-[#BDBAB3] max-w-2xl mx-auto leading-relaxed mb-8">
             El 10% de cada evento producido por Productora EAR financia sesiones de estimulación neuroacústica en residencias de mayores y personas con deterioro cognitivo.
           </p>
 
           {/* MANIFIESTO DE RIGOR ÉTICO Y TRANSPARENCIA (CERO VENTA DE HUMO) */}
-          <div className="p-5 rounded-2xl bg-zinc-950/80 border border-cyan-500/30 text-left max-w-3xl mx-auto mb-10 shadow-lg">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 mb-2">
+          <div className="p-5 rounded-[2px] bg-[#0d0d0b] border border-[#ecb613]/30 text-left max-w-3xl mx-auto mb-10">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613] mb-2">
               <ShieldCheck size={16} />
-              <span>MANIFIESTO ÉTICO VIMUME // RIGOR CIENTÍFICO SIN ENGAÑOS</span>
+              <span>MANIFIESTO ÉTICO VIMUME · RIGOR CIENTÍFICO SIN ENGAÑOS</span>
             </div>
-            <p className="text-xs text-zinc-300 leading-relaxed">
+            <p className="text-xs text-[#BDBAB3] leading-relaxed">
               En EAR OS y VIMUME <strong>no vendemos milagros ni prometemos curaciones</strong>. La estimulación neuroacústica de 40 Hz es una <strong>línea de investigación no farmacológica</strong> orientada al bienestar emocional, la reducción de agitación y la reconexión de recuerdos mediante la música. Cualquier previsión clínica es una hipótesis de trabajo guiada por profesionales, jamás una promesa médica garantizada.
             </p>
           </div>
 
           {/* Vídeo Oficial de Edwin Agudelo (De Artista a Empresario Social) */}
-          <div className="max-w-3xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,229,255,0.15)] bg-black/80 aspect-video mb-12">
+          <div className="max-w-3xl mx-auto rounded-[2px] overflow-hidden border border-white/15 bg-black/80 aspect-[3/2] mb-12">
             <iframe
               src="https://www.youtube-nocookie.com/embed/qHvmCs0j0OQ?rel=0&modestbranding=1"
               title="De Artista a Empresario con Propósito Social · Edwin Agudelo VIMUME"
@@ -309,11 +309,11 @@ export default function VimumePortalPage() {
                   onClick={() => setSelectedRole(tab.id as StakeholderRole)}
                   className={`p-3.5 rounded-2xl border text-center flex flex-col items-center gap-1.5 transition-all ${
                     isSelected
-                      ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400 shadow-[0_0_20px_rgba(0,229,255,0.25)] scale-105'
-                      : 'bg-zinc-900/60 text-zinc-400 border-white/5 hover:bg-zinc-800'
+                      ? 'bg-[#ecb613]/15 text-[#FFEEC8] border-[#ecb613]'
+                      : 'bg-[#0d0d0b] text-[#BDBAB3] border-white/10 hover:border-white/25'
                   }`}
                 >
-                  <IconComp size={18} className={isSelected ? 'text-cyan-400' : 'opacity-60'} />
+                  <IconComp size={18} className={isSelected ? 'text-[#ecb613]' : 'opacity-60'} />
                   <span className="text-xs font-bold leading-tight">{tab.label}</span>
                 </button>
               );

@@ -153,11 +153,11 @@ export default function B2GInstitutionalPortal() {
   };
 
   return (
-    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-[#050507] text-white selection:bg-[#ecb613] selection:text-black font-sans">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] font-sans">
 
       {/* ── TOPBAR INSTITUCIONAL ── */}
       <aside aria-label="Gobernanza B2G" className="w-full border-b border-white/10 bg-[#09090d]/90 backdrop-blur-md px-4 sm:px-6 py-2 text-xs text-white/60 font-mono">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-[11px]">
+        <div className="mx-auto flex max-w-[1440px] px-5 md:px-12 lg:px-16 flex-wrap items-center justify-between gap-3 text-[11px]">
           <div className="flex items-center gap-2">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#AAD6CD] animate-pulse shrink-0" />
             <span className="text-[#ecb613] font-bold uppercase tracking-wider truncate">Nodo Instituciones · B2G Sovereign Hub</span>
@@ -176,7 +176,7 @@ export default function B2GInstitutionalPortal() {
       <section className="relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-16 px-4 sm:px-6 lg:px-10 border-b border-white/10">
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[850px] max-w-full bg-gradient-radial from-[#258DCD]/10 via-[#ecb613]/5 to-transparent blur-[130px]" />
 
-        <div className="relative mx-auto max-w-7xl space-y-6">
+        <div className="relative mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#AAD6CD]">
             <Landmark size={12} className="shrink-0" aria-hidden="true" />
             <span>Contratación Pública Institucional · Art. 118 LCSP</span>
@@ -277,7 +277,7 @@ export default function B2GInstitutionalPortal() {
       </nav>
 
       {/* ── CUERPO PRINCIPAL DEL PORTAL B2G ── */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 space-y-12">
+      <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 py-12 space-y-12">
 
         {/* ═══════════════════════════════════════════════════════ */}
         {/* VISTA 1: SIMULADOR DE CONTRATO MENOR ART. 118 LCSP */}

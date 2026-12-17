@@ -5,6 +5,7 @@ import {
   type EvidenceClaim,
   type EvidenceState,
 } from '@/lib/evidence/evidence-ledger';
+import { sanitizeFreeTextContact } from '@/lib/security/contact-gate-sanitizer';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
@@ -92,12 +93,33 @@ function formatBytes(value: number | null): string {
 }
 
 function sanitizePublicClaimText(value: string): string {
-  return value
-    .replace(/Hub\s+M[eé]ntrida/gi, 'Base operativa central')
-    .replace(/Split\s+80\/10\/10/gi, 'reparto directo transparente')
-    .replace(/Otzarreta/gi, 'Ezkertza Berria')
-    .replace(/SHA-?256/gi, 'huella verificada')
-    .replace(/\bSSOT\b/gi, 'tarifa oficial');
+  return sanitizeFreeTextContact(
+    value
+      .replace(/Hub\s+M[eé]ntrida/gi, 'Base operativa central')
+      .replace(/Split\s+80\/10\/10/gi, 'reparto directo transparente')
+      .replace(/Otzarreta/gi, 'Ezkertza Berria')
+      .replace(/SHA-?256/gi, 'huella verificada')
+      .replace(/S-?Class/gi, 'estándar profesional')
+      .replace(/W\/pax/gi, 'potencia por invitado')
+      .replace(/PENDING_ACK/gi, 'pendiente de confirmación')
+      .replace(/ssot/gi, 'tarifa oficial'),
+  );
+}
+
+/**
+ * Fase 0 · Leaks=0: solo se publican URLs del dominio canónico, nunca
+ * `localhost`, rutas heredadas ni identificadores internos del ledger.
+ */
+function toPublicProofUrl(raw: string | null): string | null {
+  if (raw === null) return null;
+  try {
+    const parsed = new URL(raw, 'https://www.productoraear.com');
+    if (parsed.hostname !== 'www.productoraear.com' && parsed.hostname !== 'productoraear.com') return null;
+    if (/otzarreta|\/admin|\/api\//i.test(parsed.pathname)) return null;
+    return `https://www.productoraear.com${parsed.pathname}`;
+  } catch {
+    return null;
+  }
 }
 
 function ClaimRow({ claim }: { claim: EvidenceClaim }) {
@@ -116,37 +138,24 @@ function ClaimRow({ claim }: { claim: EvidenceClaim }) {
         <p className="m-0 text-[15px] leading-relaxed text-[#f5f5f7]">
           {claim.promise ? sanitizePublicClaimText(claim.promise) : 'Sin descripción registrada en el ledger'}
         </p>
-        <p className="m-0 mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717a]">
-          {claim.id}
-        </p>
-        {claim.note !== null && (
-          <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#a1a1aa]">
-            {sanitizePublicClaimText(claim.note)}
-          </p>
-        )}
-        {claim.downgraded && claim.downgradeReason !== null && (
+        {claim.downgraded && (
           <p className="m-0 mt-2 text-[12px] leading-relaxed text-[#f5cf5b]">
-            Estado degradado por el validador: {claim.downgradeReason}
+            Estado revisado a la baja por el validador automático.
           </p>
         )}
       </td>
       <td className="py-5 pr-4">
-        {claim.url !== null ? (
+        {toPublicProofUrl(claim.url) !== null ? (
           <a
-            href={claim.url}
+            href={toPublicProofUrl(claim.url) ?? '/'}
             target="_blank"
             rel="noopener noreferrer"
             className="break-all text-[12px] text-[#ecb613] underline decoration-[#ecb613]/30 underline-offset-2 transition-colors duration-300 hover:decoration-[#ecb613]"
           >
-            {claim.url}
+            {toPublicProofUrl(claim.url)}
           </a>
         ) : (
-          <span className="text-[12px] text-[#71717a]">sin URL de prueba</span>
-        )}
-        {claim.cmd !== null && (
-          <p className="m-0 mt-2 break-words font-mono text-[11px] leading-relaxed text-[#a1a1aa]">
-            {sanitizePublicClaimText(claim.cmd)}
-          </p>
+          <span className="text-[12px] text-[#71717a]">prueba interna</span>
         )}
         <p className="m-0 mt-2 font-mono text-[11px] text-[#71717a]">
           exit={claim.exit ?? '—'}
@@ -154,7 +163,7 @@ function ClaimRow({ claim }: { claim: EvidenceClaim }) {
           {claim.bytes !== null ? ` · ${formatBytes(claim.bytes)}` : ''}
         </p>
         {claim.sha256 !== null && (
-          <p className="m-0 mt-1 break-all font-mono text-[11px] text-[#71717a]" title={claim.sha256}>
+          <p className="m-0 mt-1 break-all font-mono text-[11px] text-[#71717a]">
             huella={shortHash(claim.sha256)}
           </p>
         )}
@@ -213,7 +222,7 @@ export default function ConfianzaPage() {
             </p>
             <ul className="m-0 mt-4 space-y-2 pl-5 text-[13px] leading-relaxed text-[#d4d4d8]">
               {ledger.blockReasons.map((reason) => (
-                <li key={reason}>{reason}</li>
+                <li key={reason}>{sanitizePublicClaimText(reason)}</li>
               ))}
             </ul>
           </div>
@@ -224,7 +233,9 @@ export default function ConfianzaPage() {
           <dl className="m-0 mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <dt className="text-[10px] uppercase tracking-[0.2em] text-[#71717a]">Fuente</dt>
-              <dd className="m-0 mt-1 break-all font-mono text-[12px] text-[#d4d4d8]">{ledger.ledgerPath}</dd>
+              <dd className="m-0 mt-1 break-all font-mono text-[12px] text-[#d4d4d8]">
+                Registro público de verificación
+              </dd>
             </div>
             <div>
               <dt className="text-[10px] uppercase tracking-[0.2em] text-[#71717a]">Modo</dt>
@@ -309,7 +320,7 @@ export default function ConfianzaPage() {
               <ul className="m-0 mt-2 space-y-1 pl-5 text-[12px] leading-relaxed text-[#71717a]">
                 {ledger.retiredClaims.map((claim) => (
                   <li key={`${claim.id}-${claim.ts}`}>
-                    <span className="font-mono">{claim.id}</span> · {claim.state} · {shortDate(claim.ts)}
+                    <span className="font-mono">{sanitizePublicClaimText(claim.id)}</span> · {claim.state} · {shortDate(claim.ts)}
                   </li>
                 ))}
               </ul>

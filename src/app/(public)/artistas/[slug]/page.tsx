@@ -485,15 +485,15 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         data-ear-asin={asin}
         data-ear-entity-name={variant.title}
         data-ear-category={variant.showTypeName || 'Artistas'}
-        className="min-h-screen bg-[#050505] text-white pt-32 pb-24 font-sans selection:bg-[#ecb613]/30"
+        className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-32 pb-24 font-sans selection:bg-[#ecb613]/30"
       >
-        <div className="max-w-6xl mx-auto px-6 space-y-16">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-16">
 
           {/* HEADER / HERO DE ARTISTA (EXACTAMENTE UN H1) */}
           <header className="space-y-6 text-center max-w-4xl mx-auto">
             <div className="flex flex-wrap justify-center items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 font-mono flex items-center gap-1.5">
-                <Sparkles size={12} /> S-Class Artist Matrix
+              <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#FFEEC8] border border-[#ecb613]/30 font-mono flex items-center gap-1.5">
+                <Sparkles size={12} /> Artista verificado
               </span>
               <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-zinc-400 bg-white/5 border border-white/10 uppercase">
                 <MapPin size={12} className="inline mr-1 text-[#ecb613]" />
@@ -504,11 +504,11 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase italic tracking-tighter leading-tight text-white font-syne">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl tracking-tight leading-tight text-[#FFFBF2] font-serif">
               {variant.title}
             </h1>
 
-            <p className="text-zinc-400 text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
+            <p className="text-[#BDBAB3] text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
               {variant.uniqueDescription}
             </p>
           </header>
@@ -520,12 +520,12 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             <div className="lg:col-span-8 space-y-8">
 
               {/* Formato y Puesta en Escena */}
-              <div className="p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 space-y-6">
+              <div className="p-8 rounded-[2px] bg-[#0d0d0b] border border-white/10 space-y-6">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <h2 className="text-2xl font-black uppercase italic text-white font-syne">
-                    Formato: <span className="text-[#ecb613]">{variant.showTypeName}</span>
+                  <h2 className="text-2xl text-[#FFFBF2] font-serif">
+                    Formato: <span className="italic text-[#FFEEC8]">{variant.showTypeName}</span>
                   </h2>
-                  <span className="text-xs font-mono text-zinc-500">Protocolo S-Class</span>
+                  <span className="text-xs font-mono text-[#BDBAB3]">Estándar técnico profesional</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

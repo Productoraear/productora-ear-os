@@ -150,6 +150,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/b2g',
   '/comparar',
   '/arsenal',
+  '/blog',
   // — Directorio multi-ocasión de artistas (Directiva CEO §1): la MISMA plantilla
   //   `/[ocasion]/musica/...` sirve bodas, ayuntamientos (B2G · Art. 118 LCSP),
   //   aniversarios, cumpleaños y residencias VIMUME (protocolo 40 Hz). —
@@ -540,6 +541,20 @@ export function proxy(request: NextRequest) {
   }
   if (url.pathname === '/servicios/mariachis' || url.pathname === '/artistas/mariachis') {
     return NextResponse.redirect(new URL('/mariachis', request.url), 301);
+  }
+
+  // 5.9. Portal del proveedor (Fase 0 · blindaje): sin sesión válida de
+  //      back-office ni cookie de proveedor → 307 a `/login?next=/portal/proveedor`.
+  //      La página sigue validando el token en tiempo constante (defensa en profundidad).
+  if (url.pathname === '/portal/proveedor' || url.pathname.startsWith('/portal/proveedor/')) {
+    const hasProviderCookie = Boolean(request.cookies.get('ear_provider_token')?.value);
+    if (!hasValidAdminSession(request) && !hasProviderCookie) {
+      const loginUrl = new URL('/login', request.url);
+      const nextPath = `${url.pathname}${url.search}`;
+      loginUrl.searchParams.set('next', nextPath);
+      loginUrl.searchParams.set('from', nextPath);
+      return NextResponse.redirect(loginUrl, 307);
+    }
   }
 
   // 6. Panel de administración y command-center blindados contra accesos sin sesión.

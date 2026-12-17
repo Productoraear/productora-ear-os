@@ -245,8 +245,8 @@ export default async function PresupuestoPage({
     showSeatingBanner && seatingPlanHash !== null ? seatingPlanHash : null;
 
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-32 pb-24 px-4 md:px-8">
-      <div className="max-w-7xl mx-auto space-y-10">
+    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-32 pb-24">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-10">
         <header className="border-b border-white/10 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">

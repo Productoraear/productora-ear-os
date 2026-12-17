@@ -36,7 +36,7 @@ export function WeddingFacetedFilterBar({
         <div className="flex items-center gap-2.5 min-w-0">
           <SlidersHorizontal className="w-4 h-4 text-[#ecb613] shrink-0" />
           <span className="text-[10px] font-mono font-black uppercase tracking-[0.25em] text-white/40 truncate">
-            Filtros Facetados S-Class
+            Filtros de búsqueda
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0">

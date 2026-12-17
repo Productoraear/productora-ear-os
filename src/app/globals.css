@@ -1739,3 +1739,77 @@ input[type='range'].ear-oled-slider:disabled::-moz-range-thumb {
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   FASE 0 · HOMOLOGACIÓN GLOBAL VARENO (autofoco por scroll + tokens editoriales)
+   - `data-af-inview` lo escribe un IntersectionObserver
+     (rootMargin -18% 0px -18% 0px · threshold 0.35) en desktop y móvil.
+   - :hover sigue resolviendo a nítido de forma inmediata (nunca se invierte).
+   ========================================================================== */
+:root {
+  --vareno-ivory: #FFFBF2;
+  --vareno-muted: #BDBAB3;
+  --vareno-cream: #FFEEC8;
+  --vareno-ink: #080807;
+}
+
+.vareno-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .vareno-container { padding-inline: 3rem; }
+}
+@media (min-width: 1024px) {
+  .vareno-container { padding-inline: 4rem; }
+}
+.vareno-text { color: var(--vareno-ivory); }
+.vareno-text-muted { color: var(--vareno-muted); }
+.vareno-radius { border-radius: 2px; }
+.vareno-display { font-family: var(--font-serif); letter-spacing: -0.01em; }
+.vareno-meta { font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.ear-focus-pull-frame[data-af-inview='true'] .ear-focus-media {
+  filter: blur(0px);
+  transform: scale(1);
+}
+.ear-focus-pull-frame[data-af-inview='true'] .ear-focus-veil {
+  opacity: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.ear-focus-pull-frame[data-af-inview='true'] .ear-focus-reticle {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.ear-focus-pull-frame:hover .ear-focus-media,
+.ear-focus-pull-frame:hover .ear-focus-veil {
+  transition-duration: 0.2s;
+}
+
+.ear-public-media-item {
+  transition:
+    filter 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ear-public-media-item[data-af-inview='false'] {
+  filter: saturate(0.82) brightness(0.9);
+}
+.ear-public-media-item[data-af-inview='true'],
+.ear-public-media-item:hover {
+  filter: none;
+}
+.ear-public-media-item:hover {
+  transition-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ear-public-media-item,
+  .ear-public-media-item[data-af-inview='false'] {
+    transition: none;
+    filter: none;
+  }
+}

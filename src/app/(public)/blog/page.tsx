@@ -43,24 +43,24 @@ const ESSAYS = [
 
 export default function BlogPensamientoPage() {
   return (
-    <div className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-24 pb-20 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
+    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
+      <div className="max-w-[1440px] mx-auto">
         {/* CABECERA EDITORIAL */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-4 text-xs font-mono font-medium border border-amber-500/20 bg-amber-500/10 text-amber-400">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#FFEEC8]">
             <BookOpen size={13} />
-            <span>PENSAMIENTO Y VISIÓN DEL FUNDADOR // EDWIN AGUDELO</span>
+            <span>PENSAMIENTO Y VISIÓN DEL FUNDADOR · EDWIN AGUDELO</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-serif mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-5xl tracking-tight font-serif mb-4 leading-tight text-[#FFFBF2]">
             Ensayos de Liderazgo, Arte y Soberanía.{' '}
-            <span className="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
-              La Filosofía detrás de EAR OS.
+            <span className="italic text-[#FFEEC8]">
+              La Filosofía detrás de Productora EAR.
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-            Las ideas matrices que impulsan nuestro ecosistema: el reparto digno 80/10/10, la unión entre tecnología y emoción, y el compromiso social innegociable con nuestros mayores.
+          <p className="text-sm sm:text-base text-[#BDBAB3] max-w-2xl mx-auto leading-relaxed">
+            Las ideas matrices que impulsan nuestro ecosistema: contratación directa transparente, tecnología al servicio de la emoción y compromiso social con nuestros mayores.
           </p>
         </div>
 
@@ -69,25 +69,25 @@ export default function BlogPensamientoPage() {
           {ESSAYS.map((essay, idx) => (
             <article
               key={essay.id}
-              className="p-6 sm:p-10 rounded-3xl bg-[#09090d]/90 border border-white/10 backdrop-blur-xl shadow-2xl space-y-6"
+              className="p-6 sm:p-10 rounded-[2px] bg-[#0d0d0b] border border-white/10 space-y-6"
             >
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-amber-500 font-bold uppercase tracking-wider">
+                <span className="text-[#ecb613] font-bold uppercase tracking-wider">
                   {essay.tag}
                 </span>
-                <span className="text-zinc-500">{essay.readTime}</span>
+                <span className="text-[#BDBAB3]">{essay.readTime}</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-bold font-serif leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-serif leading-tight text-[#FFFBF2]">
                 {essay.title}
               </h2>
 
-              <p className="text-sm text-zinc-300 leading-relaxed max-w-3xl">
+              <p className="text-sm text-[#BDBAB3] leading-relaxed max-w-3xl">
                 {essay.excerpt}
               </p>
 
               {/* Vídeo Incrustado de YouTube */}
-              <div className="rounded-2xl overflow-hidden border border-white/10 aspect-video bg-black shadow-lg">
+              <div className="rounded-[2px] overflow-hidden border border-white/15 aspect-[3/2] bg-black">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${essay.youtubeId}?rel=0&modestbranding=1`}
                   title={essay.title}
@@ -109,7 +109,7 @@ export default function BlogPensamientoPage() {
                 </div>
                 <Link
                   href="/reservar/solista"
-                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold text-xs transition-all shadow-md hover:scale-105 whitespace-nowrap"
+                  className="px-5 py-2.5 rounded-[2px] bg-[#ecb613] hover:bg-[#FFEEC8] text-[#080807] font-mono font-bold text-xs transition-colors whitespace-nowrap"
                 >
                   Ver Disponibilidad en Calendario
                 </Link>

@@ -83,7 +83,7 @@ export default function EmpresariosPage() {
           })
         }}
       />
-      <div className="max-w-7xl mx-auto space-y-20">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-20 text-[#FFFBF2]">
 
         {/* 🚀 HERO SECTION */}
         <div className="text-center space-y-6 max-w-4xl mx-auto">
@@ -92,14 +92,14 @@ export default function EmpresariosPage() {
             Acompañamiento Estratégico & Táctico
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white font-syne leading-[0.95]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-serif tracking-tight text-[#FFFBF2] leading-[1.02]">
             Los directorios tradicionales cobran por leads <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">
               que luego subastan a tu competencia.
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed max-w-3xl mx-auto">
+          <p className="text-sm sm:text-base text-[#BDBAB3] font-light leading-relaxed max-w-3xl mx-auto">
             Reclama tu ficha dentro de 24.869 proveedores homologados. Cero comisiones ocultas, enlace directo a tu WhatsApp y control total de tu agenda con acompañamiento táctico de alto nivel.
           </p>
 

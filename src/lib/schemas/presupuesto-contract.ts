@@ -27,6 +27,8 @@ export const PresupuestoErrorCodeSchema = z.enum([
   'PAYMENT_REQUIRED',
   'SLOT_CONFLICT',
   'SERVICE_UNAVAILABLE',
+  'INVALID_PAYLOAD',
+  'INVALID_PRESUPUESTO_INPUT',
 ]);
 
 export type PresupuestoErrorCode = z.infer<typeof PresupuestoErrorCodeSchema>;

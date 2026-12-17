@@ -273,7 +273,7 @@ export function WeddingProviderGrid({
                       {card.name}
                     </h3>
                     <p className="text-zinc-400 text-xs line-clamp-2 leading-relaxed font-light">
-                      {card.description || `Servicio profesional homologado en la provincia de ${provinceName} con calibración acústica S-Class.`}
+                      {card.description || `Servicio profesional homologado en la provincia de ${provinceName} con sonido profesional calibrado.`}
                     </p>
                   </div>
 

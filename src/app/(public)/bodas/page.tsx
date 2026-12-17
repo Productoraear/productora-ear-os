@@ -149,7 +149,7 @@ export default function BodasPage() {
       {/* Iluminación ambiental dorada champagne de gala */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1300px] h-[650px] bg-gradient-radial from-[#ecb613]/18 via-[#d4af37]/8 to-transparent blur-[180px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto space-y-20 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-20 relative z-10 text-[#FFFBF2]">
 
         {/* 1. HERO EDITORIAL CINEMATOGRÁFICO — SPLIT LAYOUT (Nivel Awwwards) */}
         <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-4 lg:pt-6">
@@ -174,7 +174,7 @@ export default function BodasPage() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black uppercase tracking-tight text-white font-syne leading-[1.08] text-balance"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-[#FFFBF2] font-serif leading-[1.05] text-balance"
             >
               Bodas de{' '}
               <span className="relative inline-block">
@@ -189,7 +189,7 @@ export default function BodasPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-white/75 text-base sm:text-lg max-w-xl leading-relaxed text-pretty"
+              className="text-[#BDBAB3] text-base sm:text-lg max-w-xl leading-relaxed text-pretty"
             >
               Orquestamos los <strong className="text-white">6 pilares</strong> de una celebración legendaria —música en directo, catering de autor, escenografía monumental y blindaje técnico— con la precisión de una producción de gala y la emoción de un instante irrepetible.
             </motion.p>
@@ -257,7 +257,7 @@ export default function BodasPage() {
               {/* Halo dorado tras el marco */}
               <div className="absolute -inset-6 bg-gradient-radial from-[#ecb613]/22 via-[#ecb613]/5 to-transparent blur-3xl pointer-events-none" />
 
-              <div className="group relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/15 shadow-[0_35px_90px_rgba(0,0,0,0.85)]">
+              <div className="group relative aspect-[3/4] rounded-[2px] overflow-hidden border border-white/15 shadow-[0_35px_90px_rgba(0,0,0,0.85)]">
                 {WEDDING_REEL_URL ? (
                   <video
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
