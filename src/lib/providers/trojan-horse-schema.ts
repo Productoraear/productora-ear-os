@@ -270,3 +270,319 @@ export function formatContactGatePhone(phone: string, tier: string): string {
 
   return cleaned;
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * EXTENSIÓN CABALLO DE TROYA TOTAL — OLEADA 1 (380 + 397 CAMPOS UNIFICADOS)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+export const CanonicalVerticalEnum = z.enum([
+  'FINCAS_Y_ESPACIOS',
+  'MUSICA_Y_ESPECTACULOS',
+  'CATERING_Y_GASTRONOMIA',
+  'FOTO_Y_VIDEO',
+  'SONIDO_E_ILUMINACION',
+  'SERVICIOS_COMPLEMENTARIOS',
+]);
+
+export type CanonicalVertical = z.infer<typeof CanonicalVerticalEnum>;
+
+export const CANONICAL_VERTICAL_LABELS: Readonly<Record<CanonicalVertical, string>> = Object.freeze({
+  FINCAS_Y_ESPACIOS: 'Fincas y Espacios',
+  MUSICA_Y_ESPECTACULOS: 'Música y Espectáculos',
+  CATERING_Y_GASTRONOMIA: 'Catering y Gastronomía',
+  FOTO_Y_VIDEO: 'Foto y Vídeo',
+  SONIDO_E_ILUMINACION: 'Sonido e Iluminación',
+  SERVICIOS_COMPLEMENTARIOS: 'Servicios Complementarios',
+});
+
+export const SECTOR_TO_VERTICAL_MAP: Readonly<Record<string, CanonicalVertical>> = Object.freeze({
+  finca: 'FINCAS_Y_ESPACIOS',
+  fincas: 'FINCAS_Y_ESPACIOS',
+  finca_alquiler: 'FINCAS_Y_ESPACIOS',
+  masia: 'FINCAS_Y_ESPACIOS',
+  masias: 'FINCAS_Y_ESPACIOS',
+  cortijo: 'FINCAS_Y_ESPACIOS',
+  hacienda: 'FINCAS_Y_ESPACIOS',
+  palacio: 'FINCAS_Y_ESPACIOS',
+  castillo: 'FINCAS_Y_ESPACIOS',
+  hotel: 'FINCAS_Y_ESPACIOS',
+  hoteles: 'FINCAS_Y_ESPACIOS',
+  salon: 'FINCAS_Y_ESPACIOS',
+  restaurante: 'FINCAS_Y_ESPACIOS',
+  restaurante_boda: 'FINCAS_Y_ESPACIOS',
+  bodega: 'FINCAS_Y_ESPACIOS',
+  espacio_corporativo: 'FINCAS_Y_ESPACIOS',
+  espacios: 'FINCAS_Y_ESPACIOS',
+  carpa: 'FINCAS_Y_ESPACIOS',
+  catering: 'CATERING_Y_GASTRONOMIA',
+  catering_boda: 'CATERING_Y_GASTRONOMIA',
+  banquetes: 'CATERING_Y_GASTRONOMIA',
+  foodtruck: 'CATERING_Y_GASTRONOMIA',
+  tartas: 'CATERING_Y_GASTRONOMIA',
+  reposteria: 'CATERING_Y_GASTRONOMIA',
+  mesa_dulce: 'CATERING_Y_GASTRONOMIA',
+  cortador_jamon: 'CATERING_Y_GASTRONOMIA',
+  cocteleria: 'CATERING_Y_GASTRONOMIA',
+  musica: 'MUSICA_Y_ESPECTACULOS',
+  musica_directo: 'MUSICA_Y_ESPECTACULOS',
+  mariachi: 'MUSICA_Y_ESPECTACULOS',
+  mariachis: 'MUSICA_Y_ESPECTACULOS',
+  solista: 'MUSICA_Y_ESPECTACULOS',
+  orquesta: 'MUSICA_Y_ESPECTACULOS',
+  banda: 'MUSICA_Y_ESPECTACULOS',
+  cuarteto: 'MUSICA_Y_ESPECTACULOS',
+  flamenco: 'MUSICA_Y_ESPECTACULOS',
+  gospel: 'MUSICA_Y_ESPECTACULOS',
+  animacion: 'MUSICA_Y_ESPECTACULOS',
+  espectaculos: 'MUSICA_Y_ESPECTACULOS',
+  shows_ecuestres: 'MUSICA_Y_ESPECTACULOS',
+  senior_care: 'MUSICA_Y_ESPECTACULOS',
+  dj: 'SONIDO_E_ILUMINACION',
+  discomovil: 'SONIDO_E_ILUMINACION',
+  sonido: 'SONIDO_E_ILUMINACION',
+  iluminacion: 'SONIDO_E_ILUMINACION',
+  produccion_tecnica: 'SONIDO_E_ILUMINACION',
+  escenarios: 'SONIDO_E_ILUMINACION',
+  led: 'SONIDO_E_ILUMINACION',
+  foto: 'FOTO_Y_VIDEO',
+  fotografia: 'FOTO_Y_VIDEO',
+  video: 'FOTO_Y_VIDEO',
+  fotografia_video: 'FOTO_Y_VIDEO',
+  fotomaton: 'FOTO_Y_VIDEO',
+  videomaton: 'FOTO_Y_VIDEO',
+  dron: 'FOTO_Y_VIDEO',
+  floristeria: 'SERVICIOS_COMPLEMENTARIOS',
+  decoracion: 'SERVICIOS_COMPLEMENTARIOS',
+  floristeria_decoracion: 'SERVICIOS_COMPLEMENTARIOS',
+  wedding: 'SERVICIOS_COMPLEMENTARIOS',
+  wedding_planner: 'SERVICIOS_COMPLEMENTARIOS',
+  moda: 'SERVICIOS_COMPLEMENTARIOS',
+  joyeria: 'SERVICIOS_COMPLEMENTARIOS',
+  transporte: 'SERVICIOS_COMPLEMENTARIOS',
+  autobus: 'SERVICIOS_COMPLEMENTARIOS',
+  coches: 'SERVICIOS_COMPLEMENTARIOS',
+  invitaciones: 'SERVICIOS_COMPLEMENTARIOS',
+  detalles: 'SERVICIOS_COMPLEMENTARIOS',
+  servicios: 'SERVICIOS_COMPLEMENTARIOS',
+  servicios_complementarios: 'SERVICIOS_COMPLEMENTARIOS',
+});
+
+export function mapSectorToCanonicalVertical(rawCategory: string | null | undefined): {
+  vertical: CanonicalVertical;
+  subsector: string;
+} {
+  const normalized = String(rawCategory ?? 'servicios')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+
+  if (normalized in SECTOR_TO_VERTICAL_MAP) {
+    return {
+      vertical: SECTOR_TO_VERTICAL_MAP[normalized],
+      subsector: normalized,
+    };
+  }
+  for (const [key, vertical] of Object.entries(SECTOR_TO_VERTICAL_MAP)) {
+    if (normalized.includes(key)) {
+      return { vertical, subsector: normalized || 'servicios' };
+    }
+  }
+  return {
+    vertical: 'SERVICIOS_COMPLEMENTARIOS',
+    subsector: normalized || 'servicios',
+  };
+}
+
+export const CancellationPolicyEnum = z.enum(['FLEXIBLE', 'MODERATE', 'STRICT']);
+export type CancellationPolicyType = z.infer<typeof CancellationPolicyEnum>;
+
+export const CANCELLATION_POLICY_DESCRIPTIONS: Readonly<Record<CancellationPolicyType, string>> = Object.freeze({
+  FLEXIBLE: 'Flexible: reembolso del 100 % de la señal cancelando hasta 14 días antes del evento.',
+  MODERATE: 'Moderada: reembolso del 100 % de la señal cancelando hasta 30 días antes del evento.',
+  STRICT: 'Estricta: señal no reembolsable salvo causa de fuerza mayor acreditada.',
+});
+
+export const STANDARD_72_FAQ_KEYS: readonly string[] = Object.freeze([
+  'exclusividad_un_evento_dia',
+  'aforo_minimo_pax',
+  'aforo_maximo_banquete_pax',
+  'aforo_maximo_coctel_pax',
+  'plan_lluvia_carpa_o_salon_alternativo',
+  'hora_limite_evento',
+  'ampliacion_horario_disponible',
+  'precio_hora_extra_eur',
+  'sonido_propio_incluido',
+  'limitador_acustico_db',
+  'musica_en_directo_exterior_permitida',
+  'horario_musica_exterior',
+  'canon_sgae_incluido',
+  'cocina_propia',
+  'admite_catering_externo',
+  'canon_catering_externo_eur',
+  'menus_desde_eur_pax',
+  'prueba_menu_incluida',
+  'personas_incluidas_prueba_menu',
+  'adaptacion_celiacos_sin_coste',
+  'menus_veganos_vegetarianos',
+  'menus_halal_kosher',
+  'gestion_alergenos_9_categorias',
+  'barra_libre_duracion_horas',
+  'recena_disponible',
+  'espacio_ceremonia_civil',
+  'alojamiento_en_finca',
+  'habitaciones_disponibles',
+  'suite_nupcial_incluida',
+  'aparcamiento_privado',
+  'plazas_aparcamiento',
+  'acceso_autocar_grande',
+  'accesibilidad_movilidad_reducida',
+  'aseos_adaptados',
+  'zona_infantil_o_animacion',
+  'cuidador_infantil_disponible',
+  'admite_mascotas_en_ceremonia',
+  'permite_fuegos_frios_o_chispas',
+  'permite_confeti_biodegradable',
+  'hora_montaje_proveedores',
+  'hora_desmontaje_limite',
+  'toma_corriente_trifasica',
+  'grupo_electrogeno_respaldo',
+  'potencia_acustica_maxima_watts',
+  'microfonia_inalambrica_incluida',
+  'tecnico_sonido_en_sala',
+  'iluminacion_arquitectonica_incluida',
+  'iluminacion_dmx_pista_baile',
+  'proyector_o_pantalla_led',
+  'desplazamiento_km_incluidos',
+  'coste_km_adicional_eur',
+  'cobertura_provincias_limitrofes',
+  'capacidad_eventos_simultaneos_dia',
+  'seguro_rc_vigente_1m',
+  'contrato_por_escrito',
+  'politica_cancelacion',
+  'anticipo_reserva_porcentaje_o_fijo',
+  'segundo_pago_antes_evento',
+  'iva_incluido_o_desglosado',
+  'tipo_iva_aplicable_porcentaje',
+  'idiomas_atencion_es_en',
+  'coordinador_dia_evento_incluido',
+  'seating_planner_compatible',
+  'mesas_rango_comensales',
+  'manteleria_mobiliario_incluido',
+  'iluminacion_emergencia_y_salida',
+  'dron_permitido_en_recinto',
+  'hora_entrega_galeria_fotos_dias',
+  'video_4k_o_resumen_incluido',
+  'equipo_tecnico_repuesto_in_situ',
+  'atencion_b2b_empresas_factura',
+  'admisibilidad_contrato_menor_b2g',
+]);
+
+export const ProviderFaqMapSchema = z.record(
+  z.string().min(2).max(120),
+  z.union([z.boolean(), z.number(), z.string().max(400), z.enum(['si', 'no', 'consultar'])]),
+);
+
+export const FieldSourceOriginEnum = z.enum([
+  'PORTAL_PROVEEDOR',
+  'VERIFICADO_ADMIN',
+  'HTML_COSECHADO',
+]);
+export type FieldSourceOrigin = z.infer<typeof FieldSourceOriginEnum>;
+
+const FIELD_SOURCE_PRIORITY: Readonly<Record<FieldSourceOrigin, number>> = {
+  HTML_COSECHADO: 1,
+  VERIFICADO_ADMIN: 2,
+  PORTAL_PROVEEDOR: 3,
+};
+
+export function canOverwriteFieldByPrecedence(
+  existingSource: FieldSourceOrigin | null | undefined,
+  incomingSource: FieldSourceOrigin,
+): boolean {
+  if (!existingSource) return true;
+  return FIELD_SOURCE_PRIORITY[incomingSource] >= FIELD_SOURCE_PRIORITY[existingSource];
+}
+
+export const ProviderCompletionInputSchema = z.object({
+  realPhotosCount: z.number().int().min(0),
+  hasStructuredRates: z.boolean(),
+  answeredFaqsCount: z.number().int().min(0),
+  hasActiveCalendar: z.boolean(),
+  hasVerifiedIdentityAndPhone: z.boolean(),
+});
+
+export type ProviderCompletionInput = z.infer<typeof ProviderCompletionInputSchema>;
+
+export interface ProviderCompletionResult {
+  readonly completionPct: number;
+  readonly matchmakerEligible: boolean;
+  readonly breakdown: {
+    readonly photosPts: number;
+    readonly ratesPts: number;
+    readonly faqsPts: number;
+    readonly calendarPts: number;
+    readonly identityPts: number;
+  };
+}
+
+/**
+ * Fórmula ponderada oficial (0–100 %):
+ * Fotos reales >= 6 (25 %), Tarifas estructuradas (25 %), FAQs >= 15 (20 %),
+ * Calendario activo (15 %), Verificación fiscal/identidad (15 %).
+ */
+export function computeWeightedCompletionPct(
+  input: ProviderCompletionInput,
+): ProviderCompletionResult {
+  const photosPts =
+    input.realPhotosCount >= 6
+      ? 25
+      : Math.round((Math.max(0, input.realPhotosCount) / 6) * 25);
+  const ratesPts = input.hasStructuredRates ? 25 : 0;
+  const faqsPts =
+    input.answeredFaqsCount >= 15
+      ? 20
+      : Math.round((Math.max(0, input.answeredFaqsCount) / 15) * 20);
+  const calendarPts = input.hasActiveCalendar ? 15 : 0;
+  const identityPts = input.hasVerifiedIdentityAndPhone ? 15 : 0;
+  const completionPct = Math.max(
+    0,
+    Math.min(100, photosPts + ratesPts + faqsPts + calendarPts + identityPts),
+  );
+  return {
+    completionPct,
+    matchmakerEligible: completionPct >= 70 && input.hasVerifiedIdentityAndPhone,
+    breakdown: {
+      photosPts,
+      ratesPts,
+      faqsPts,
+      calendarPts,
+      identityPts,
+    },
+  };
+}
+
+export const ProviderTrojanUnifiedProfileSchema = ProviderTrojanOnboardingSchema.extend({
+  canonicalVertical: CanonicalVerticalEnum,
+  subsector: z.string().trim().min(2).max(80),
+  additionalProvinces: z.array(z.string().trim().min(2).max(80)).max(52).default([]),
+  serviceRadiusKm: z.number().int().min(0).max(1500).default(100),
+  dailyConcurrentCapacity: z.number().int().min(1).max(50).default(1),
+  cancellationPolicy: CancellationPolicyEnum.default('MODERATE'),
+  vatRateBps: z.union([z.literal(2100), z.literal(1000), z.literal(0)]).default(2100),
+  faqMap: ProviderFaqMapSchema.default({}),
+  completionPct: z.number().int().min(0).max(100).default(0),
+});
+
+export type ProviderTrojanUnifiedProfile = z.infer<typeof ProviderTrojanUnifiedProfileSchema>;
+
+/** Validación estricta de capacidad simultánea por fecha (`confirmedBookingsOnDate < dailyConcurrentCapacity`). */
+export function hasDailyConcurrentAvailability(
+  confirmedBookingsOnDate: number,
+  dailyConcurrentCapacity: number,
+): boolean {
+  const safeCap = Math.max(1, Math.round(dailyConcurrentCapacity));
+  const safeBooked = Math.max(0, Math.round(confirmedBookingsOnDate));
+  return safeBooked < safeCap;
+}

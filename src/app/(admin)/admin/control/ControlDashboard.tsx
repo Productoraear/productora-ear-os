@@ -36,6 +36,7 @@ import { FlotaTab, type FleetRow } from './tabs/FlotaTab';
 import { AfiliadosTab, type AffiliateRow } from './tabs/AfiliadosTab';
 import { TesoreriaTab, type TreasuryPayload } from './tabs/TesoreriaTab';
 import { CEOAutomationCockpit } from '@/components/admin/CEOAutomationCockpit';
+import { TrojanProgressCard } from '@/components/admin/TrojanProgressCard';
 
 type TabId = 'artistas' | 'proveedores' | 'terapeutas' | 'flota' | 'afiliados' | 'tesoreria' | 'gobernanza';
 
@@ -173,6 +174,8 @@ export default function ControlDashboard() {
                     <KpiCard key={kpi.id} label={kpi.label} total={kpi.total} status={kpi.status} />
                 ))}
             </div>
+
+            <TrojanProgressCard />
 
             <div className="relative mb-6">
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />

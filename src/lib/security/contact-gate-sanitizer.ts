@@ -180,3 +180,121 @@ export function sanitizeCommercialIdentity(text: string | null | undefined): str
 export function sanitizePublicCopy(text: string | null | undefined): string {
   return maskContactInfo(sanitizeCommercialIdentity(text));
 }
+
+const SPOKEN_DIGIT_WORDS: ReadonlySet<string> = new Set([
+  'cero',
+  'uno',
+  'una',
+  'dos',
+  'tres',
+  'cuatro',
+  'cinco',
+  'seis',
+  'siete',
+  'ocho',
+  'nueve',
+]);
+
+const OBFUSCATED_EMAIL_RE =
+  /\b[A-Za-z0-9._%+-]{2,64}\s*(?:@|\(\s*arroba\s*\)|\[\s*arroba\s*\]|\barroba\b|\(\s*at\s*\)|\[\s*at\s*\])\s*[A-Za-z0-9.-]{2,64}\s*(?:\.|\(\s*punto\s*\)|\[\s*punto\s*\]|\bpunto\b|\(\s*dot\s*\)|\[\s*dot\s*\])\s*[A-Za-z]{2,12}\b/gi;
+
+const SOCIAL_HANDLE_RE = /(?:^|\s)@([A-Za-z0-9_.-]{3,35})\b/g;
+
+const EXTERNAL_BYPASS_URL_RE =
+  /(?:https?:\/\/|www\.)(?!(?:[a-z0-9-]+\.)*productoraear\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:\/[^\s"'<>)]*)?/gi;
+
+const FORBIDDEN_INTERNAL_TERMS_RE =
+  /\b(?:s-class|ssot|sha-256|pending_ack|w\/pax|otzarreta|bodas\.net|zankyou|celebrents|weddingwire)\b/gi;
+
+function maskSpokenPhoneSequences(text: string): string {
+  const tokens = text.split(/(\s+|[.,;!?()[\]{}"']+)/);
+  const wordIndices: number[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const clean = tokens[i]
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    if (SPOKEN_DIGIT_WORDS.has(clean) || /^[0-9]{1,3}$/.test(clean)) {
+      wordIndices.push(i);
+    }
+  }
+  if (wordIndices.length < 7) return text;
+
+  const masked = [...tokens];
+  let runStart = -1;
+  let runDigitCount = 0;
+
+  const flushRun = (endTokenIdx: number) => {
+    if (runStart !== -1 && runDigitCount >= 7) {
+      for (let idx = runStart; idx <= endTokenIdx; idx++) {
+        masked[idx] = idx === runStart ? `[Contacto protegido · Centralita ${CENTRALITA_EAR_OS}]` : '';
+      }
+    }
+    runStart = -1;
+    runDigitCount = 0;
+  };
+
+  for (let i = 0; i < tokens.length; i++) {
+    const raw = tokens[i];
+    if (!raw || /^\s+$/.test(raw) || /^[.,;:-]+$/.test(raw)) continue;
+    const clean = raw
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    const isSpoken = SPOKEN_DIGIT_WORDS.has(clean);
+    const isShortNum = /^[0-9]{1,3}$/.test(clean);
+    if (isSpoken || isShortNum) {
+      if (runStart === -1) runStart = i;
+      runDigitCount += isSpoken ? 1 : clean.length;
+    } else {
+      flushRun(i - 1);
+    }
+  }
+  flushRun(tokens.length - 1);
+
+  return masked.join('').replace(/\s{2,}/g, ' ').trim();
+}
+
+export interface SanitizeFreeTextOptions {
+  /** `true` para fichas pagadas con permiso de enlaces whitelisted o contacto desbloqueado. */
+  readonly allowWhitelistedLinks?: boolean;
+  /** `true` para enmascarar jerga interna y portales externos. */
+  readonly stripInternalTerms?: boolean;
+}
+
+/**
+ * Detector y sanitizador determinista anti-fuga para descripción, FAQs y mensajes
+ * de fichas gratuitas (`DIRECTORY_UNCLAIMED`): bloquea teléfonos numéricos,
+ * dígitos dictados en letra, emails normales u ofuscados ("arroba"), @handles
+ * y URLs externas no autorizadas.
+ */
+export function sanitizeFreeTextContact(
+  text: string | null | undefined,
+  options: SanitizeFreeTextOptions = {},
+): string {
+  if (typeof text !== 'string' || text.length === 0) return '';
+
+  let sanitized = maskContactInfo(sanitizeCommercialIdentity(text));
+
+  sanitized = sanitized.replace(OBFUSCATED_EMAIL_RE, (match: string) => {
+    const lower = match.toLowerCase();
+    if (lower.includes('productoraear')) return match;
+    return MASKED_EMAIL_TOKEN;
+  });
+
+  sanitized = maskSpokenPhoneSequences(sanitized);
+
+  if (!options.allowWhitelistedLinks) {
+    sanitized = sanitized.replace(EXTERNAL_BYPASS_URL_RE, MASKED_LINK_TOKEN);
+    sanitized = sanitized.replace(SOCIAL_HANDLE_RE, (full, handle: string) => {
+      if (handle.toLowerCase().includes('productoraear')) return full;
+      return ` [Canal verificado EAR OS]`;
+    });
+  }
+
+  if (options.stripInternalTerms !== false) {
+    sanitized = sanitized.replace(FORBIDDEN_INTERNAL_TERMS_RE, '');
+  }
+
+  return sanitized.replace(/\s{2,}/g, ' ').trim();
+}

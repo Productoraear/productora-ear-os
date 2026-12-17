@@ -73,9 +73,29 @@ export const MatchedProviderItemSchema = z.object({
   neighborNotice: z.string().nullable(),
   img: z.string().nullable(),
   isEdwinAgudelo: z.boolean(),
+  canonicalVertical: z.string().optional(),
+  subsector: z.string().optional(),
+  affinityScorePct: z.number().int().min(0).max(100).optional(),
+  affinityExplanation: z.string().optional(),
+  completionPct: z.number().int().min(0).max(100).optional(),
+  cancellationPolicy: z.enum(['FLEXIBLE', 'MODERATE', 'STRICT']).optional(),
+  publicGeo: z
+    .object({
+      lat: z.number(),
+      lng: z.number(),
+      precision: z.enum(['MUNICIPAL_RADIUS', 'EXACT']),
+      publicRadiusKm: z.number().nonnegative(),
+      label: z.string(),
+    })
+    .optional(),
+  isIslandTerritory: z.boolean().optional(),
 });
 
 export type MatchedProviderItem = z.infer<typeof MatchedProviderItemSchema>;
+
+const booleanParam = z
+  .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
+  .transform((v) => v === true || v === 'true' || v === '1');
 
 export const MatchProvidersQuerySchema = z.object({
   categoria: z.string().trim().max(80).optional(),
@@ -88,13 +108,18 @@ export const MatchProvidersQuerySchema = z.object({
     .max(MAX_QUOTE_TOTAL_CENTS)
     .optional(),
   fecha: z.string().trim().max(32).optional(),
-  exploring: z
-    .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
-    .transform((v) => v === true || v === 'true' || v === '1')
-    .optional()
-    .default(false),
+  exploring: booleanParam.optional().default(false),
   excludeIds: z.string().trim().max(4000).optional(),
   limit: z.coerce.number().int().min(1).max(24).optional().default(8),
+  estilo: z.string().trim().max(120).optional(),
+  aforoMin: z.coerce.number().int().min(1).max(20000).optional(),
+  exclusividad: booleanParam.optional(),
+  alojamiento: booleanParam.optional(),
+  cocinaPropia: booleanParam.optional(),
+  sonidoPropio: booleanParam.optional(),
+  alergenos: booleanParam.optional(),
+  dron: booleanParam.optional(),
+  iluminacionDmx: booleanParam.optional(),
 });
 
 export type MatchProvidersQuery = z.infer<typeof MatchProvidersQuerySchema>;
@@ -107,6 +132,26 @@ export const MatchProvidersResponseSchema = z.object({
   categoria: z.string().min(1),
   total: z.number().int().nonnegative(),
   providers: z.array(MatchedProviderItemSchema),
+  top3Recommendations: z.array(MatchedProviderItemSchema).optional(),
+  islandProtocol: z
+    .object({
+      isIslandTerritory: z.boolean(),
+      archipelago: z.enum(['Baleares', 'Canarias']).nullable(),
+      instantCheckoutBlocked: z.boolean(),
+      headline: z.string(),
+      message: z.string(),
+      centralitaPhone: z.string(),
+    })
+    .optional(),
+  highTicketProtocol: z
+    .object({
+      isHighTicket: z.boolean(),
+      thresholdCents: z.number().int().nonnegative(),
+      requiresHumanProducerReview: z.boolean(),
+      blindAutoCheckoutBlocked: z.boolean(),
+      reason: z.string().nullable(),
+    })
+    .optional(),
   centralitaFallback: CentralitaFallbackSchema,
 });
 

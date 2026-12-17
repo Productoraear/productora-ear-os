@@ -40,6 +40,9 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
     firstParam(resolved.location);
   const rawQ = firstParam(resolved.q) || firstParam(resolved.search);
   const rawPage = firstParam(resolved.page);
+  const rawVista = firstParam(resolved.vista).toLowerCase();
+  const initialViewMode =
+    rawVista === 'list' || rawVista === 'map' || rawVista === 'grid' ? rawVista : 'grid';
 
   const initialCategory = rawCat ? normalizeBodasNetCategory(rawCat) : 'ALL';
   const initialSubcategory = rawSubcat || 'all';
@@ -111,6 +114,7 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         initialProvince={initialProvince}
         initialQuery={initialQuery}
         initialPage={initialPage}
+        initialViewMode={initialViewMode}
         initialProviders={initialProviders}
         initialTotal={searchResult.total}
       />

@@ -502,7 +502,11 @@ model ServiceOffer {
   /// Gremio lógico de la partida: BASE | MUSIC | GASTRO_EXTRA | PHOTO |
   /// TRANSPORT | DECORATION. Dato, no tabla.
   category        String
+  /// Vertical comercial aplicable: ALL | BODA | EMPRESA_B2B | AYUNTAMIENTO_B2G | PRIVADO
+  verticalScope   String   @default("ALL")
   priceInCents    Int
+  /// IVA en puntos básicos enteros (2100 = 21 %, 1000 = 10 % hostelería, 0 = exento).
+  vatRateBps      Int      @default(2100)
   /// Fianza comercial ofrecida por la entidad. `null` = no publicada: el techo
   /// legal del depósito EAR OS se aplica como límite superior al reservar.
   depositInCents  Int?
@@ -2234,5 +2238,245 @@ model DsarRequest {
   @@index([status, dueAt], name: "idx_dsar_status_due")
   @@index([subjectRef], name: "idx_dsar_subject")
   @@map("dsar_requests")
+}
+
+// ==========================================
+// CABALLO DE TROYA TOTAL — OLEADA 1 (MIGRACION ADITIVA)
+// ==========================================
+
+enum CancellationPolicy {
+  FLEXIBLE
+  MODERATE
+  STRICT
+}
+
+enum ClientContactUnlockStatus {
+  PENDING
+  UNLOCKED
+  CREDITED_48H
+  REDEEMED
+}
+
+/// Metadatos unificados de marketplace para cualquier ficha de proveedor (380+397 campos).
+model ProviderMarketplaceMeta {
+  id                      String             @id @default(cuid())
+  providerSlug            String             @unique
+  canonicalVertical       String
+  subsector               String?
+  membershipTier          String             @default("DIRECTORY_UNCLAIMED")
+  completionPct           Int                @default(0)
+  dailyConcurrentCapacity Int                @default(1)
+  cancellationPolicy      CancellationPolicy @default(MODERATE)
+  additionalProvinces     String[]           @default([])
+  serviceRadiusKm         Int                @default(100)
+  hqLat                   Float?
+  hqLng                   Float?
+  stripeConnectAccountId  String?
+  avgResponseMinutes      Int?
+  responseRatePct         Int?
+  verified2025            Boolean            @default(false)
+  pausedVisibility        Boolean            @default(false)
+  vatRateBps              Int                @default(2100)
+  verticalRatesJson       Json               @default("{}")
+  teamProfilesJson        Json               @default("[]")
+  faqMapJson              Json               @default("{}")
+  facetsJson              Json               @default("{}")
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+
+  @@index([canonicalVertical], name: "idx_pmm_vertical")
+  @@index([membershipTier], name: "idx_pmm_tier")
+  @@index([completionPct], name: "idx_pmm_completion")
+  @@map("provider_marketplace_meta")
+}
+
+/// Recomendaciones cruzadas reales entre proveedores (Grafo B2B sin pay-to-win).
+model VendorEndorsement {
+  id                 String   @id @default(cuid())
+  sourceProviderSlug String
+  targetProviderSlug String
+  relationshipType   String   @default("RECIPROCAL_PARTNER")
+  verifiedMutual     Boolean  @default(false)
+  affinityBoostPct   Int      @default(8)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([sourceProviderSlug, targetProviderSlug], name: "uniq_vendor_endorsement")
+  @@index([sourceProviderSlug], name: "idx_endorsement_source")
+  @@index([targetProviderSlug], name: "idx_endorsement_target")
+  @@map("vendor_endorsements")
+}
+
+/// Promociones tipadas por proveedor respetando siempre el suelo SSOT (350,00 EUR).
+model ProviderPromotion {
+  id             String   @id @default(cuid())
+  providerSlug   String
+  code           String
+  title          String
+  discountType   String   @default("PERCENT")
+  discountValue  Int
+  minBudgetCents Int      @default(0)
+  validFrom      DateTime
+  validUntil     DateTime
+  maxUses        Int      @default(100)
+  usedCount      Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([providerSlug, code], name: "uniq_provider_promotion_code")
+  @@index([providerSlug, isActive], name: "idx_promo_provider_active")
+  @@map("provider_promotions")
+}
+
+/// Jornadas de puertas abiertas, showrooms y degustaciones con aforo real.
+model ProviderShowcaseEvent {
+  id           String   @id @default(cuid())
+  providerSlug String
+  title        String
+  eventType    String   @default("OPEN_DAY")
+  eventDate    DateTime
+  municipality String
+  province     String
+  maxSeats     Int      @default(20)
+  bookedSeats  Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([providerSlug, eventDate], name: "idx_showcase_provider_date")
+  @@index([province, eventDate], name: "idx_showcase_province_date")
+  @@map("provider_showcase_events")
+}
+
+/// Crónicas reales de bodas/eventos con interlinking natural entre participantes.
+model RealWeddingChronicle {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  leadProviderSlug  String
+  collaboratorSlugs String[] @default([])
+  title             String
+  storySummary      String   @db.Text
+  galleryWebp       String[] @default([])
+  province          String
+  eventYear         Int      @default(2026)
+  published         Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([leadProviderSlug], name: "idx_chronicle_lead")
+  @@index([province], name: "idx_chronicle_province")
+  @@map("real_wedding_chronicles")
+}
+
+/// Cartera de Crédito de Cliente (10,00 EUR garantía/desbloqueo, descontable en /presupuesto).
+model ClientCreditBalance {
+  id           String                @id @default(cuid())
+  clientToken  String                @unique
+  clientEmail  String?               @unique
+  balanceCents Int                   @default(0)
+  currency     String                @default("EUR")
+  expiresAt    DateTime?
+  entries      ClientCreditEntry[]
+  unlocks      ClientContactUnlock[]
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  @@index([clientEmail], name: "idx_client_credit_email")
+  @@map("client_credit_balances")
+}
+
+/// Registro de desbloqueo opcional de contacto directo (10,00 EUR con garantía 48 h).
+model ClientContactUnlock {
+  id                  String                    @id @default(cuid())
+  traceId             String                    @unique
+  providerSlug        String
+  clientToken         String
+  clientEmail         String?
+  stripeSessionId     String?                   @unique
+  stripePaymentIntent String?                   @unique
+  amountCents         Int                       @default(1000)
+  currency            String                    @default("EUR")
+  status              ClientContactUnlockStatus @default(PENDING)
+  unlockedAt          DateTime?
+  guaranteeDeadlineAt DateTime?
+  providerRespondedAt DateTime?
+  redeemedQuoteId     String?
+  redeemedAt          DateTime?
+  walletId            String?
+  wallet              ClientCreditBalance?      @relation(fields: [walletId], references: [id], onDelete: SetNull)
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
+
+  @@index([clientToken, providerSlug], name: "idx_unlock_token_provider")
+  @@index([status, guaranteeDeadlineAt], name: "idx_unlock_status_deadline")
+  @@map("client_contact_unlocks")
+}
+
+/// Movimientos append-only de crédito de cliente.
+model ClientCreditEntry {
+  id          String              @id @default(cuid())
+  walletId    String
+  wallet      ClientCreditBalance @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  deltaCents  Int
+  reason      String
+  referenceId String?             @unique
+  createdAt   DateTime            @default(now())
+
+  @@index([walletId, createdAt], name: "idx_client_credit_entry_wallet")
+  @@map("client_credit_entries")
+}
+
+/// Cartera de créditos de proveedor (5-15 créditos por lead, separada de ClientCreditBalance).
+model ProviderLeadCreditAccount {
+  id             String                    @id @default(cuid())
+  providerSlug   String                    @unique
+  creditsBalance Int                       @default(0)
+  totalPurchased Int                       @default(0)
+  totalSpent     Int                       @default(0)
+  entries        ProviderLeadCreditEntry[]
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+
+  @@map("provider_lead_credit_accounts")
+}
+
+model ProviderLeadCreditEntry {
+  id           String                    @id @default(cuid())
+  accountId    String
+  account      ProviderLeadCreditAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  deltaCredits Int
+  vertical     String
+  reason       String
+  leadRef      String?
+  referenceId  String?                   @unique
+  createdAt    DateTime                  @default(now())
+
+  @@index([accountId, createdAt], name: "idx_provider_lead_credit_acct")
+  @@map("provider_lead_credit_entries")
+}
+
+/// Registro correlativo de facturación mercantil / VeriFactu / Holded.
+model ProviderInvoiceRecord {
+  id               String   @id @default(cuid())
+  invoiceNumber    String   @unique
+  fiscalYear       Int
+  sequenceNumber   Int
+  providerSlug     String?
+  orderId          String?
+  stripeSessionId  String?
+  netCents         Int
+  vatRateBps       Int      @default(2100)
+  vatCents         Int
+  totalCents       Int
+  accountingBucket String   @default("INTERMEDIATION_FEE")
+  integritySha256  String
+  verifactuPayload Json?
+  createdAt        DateTime @default(now())
+
+  @@unique([fiscalYear, sequenceNumber], name: "uniq_invoice_fiscal_seq")
+  @@index([providerSlug], name: "idx_invoice_provider_slug")
+  @@index([stripeSessionId], name: "idx_invoice_stripe_session")
+  @@map("provider_invoice_records")
 }
 

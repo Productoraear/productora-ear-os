@@ -20,6 +20,7 @@ import { generateModelo182Draft } from '@/lib/vimume-mecenazgo-engine';
 import { waitUntil } from '@vercel/functions';
 import { createClient } from '@supabase/supabase-js';
 import { getStripe } from '@/lib/payments';
+import { confirmContactUnlockPaid } from '@/lib/payments/client-credit-store';
 import { replenishAfterAnchor } from '@/lib/concierge/deferred-demand';
 import { buildPostConversionScript } from '@/lib/concierge/sovereign-script';
 import {
@@ -331,6 +332,24 @@ export async function POST(req: NextRequest) {
         // se trata como pago REAL. Se deja rastro explícito para auditoría.
         console.warn(
           `⚠️ [STRIPE WEBHOOK] metadata declara SMOKE_TEST pero la sesión ${session.id} NO es aislable (livemode=${String(session.livemode)} amountCents=${amountCents}). Se contabiliza como pago real.`,
+        );
+      }
+
+      if (metadata.type === 'CONTACT_UNLOCK_10EUR' && metadata.providerSlug && metadata.clientToken) {
+        criticalTasks.push(
+          confirmContactUnlockPaid({
+            stripeSessionId: session.id,
+            stripePaymentIntent:
+              typeof session.payment_intent === 'string' ? session.payment_intent : null,
+            providerSlug: metadata.providerSlug,
+            clientToken: metadata.clientToken,
+            clientEmail: clientEmail !== 'unknown' ? clientEmail : null,
+            amountCents,
+          }).then((res) => {
+            if (!res.ok) {
+              throw new Error(`CONTACT_UNLOCK_PERSIST_FAILED:${session.id}`);
+            }
+          }),
         );
       }
 

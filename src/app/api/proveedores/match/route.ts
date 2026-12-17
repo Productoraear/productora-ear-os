@@ -11,10 +11,16 @@ import {
   haversineKm,
   normalizeProvinceKey,
 } from '@/lib/matching/neighbor-provinces-geo';
+import { computeProviderAffinityScore } from '@/lib/matching/top3-matchmaker';
+import { prisma } from '@/lib/prisma';
 import {
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
 } from '@/lib/providers/directory-search-server';
+import {
+  evaluateHighTicketProtocol,
+  evaluateIslandTerritory,
+} from '@/lib/providers/islands-highticket-rules';
 import { validateRealEventDate } from '@/lib/presupuesto/presupuesto-engine';
 import {
   MatchProvidersQuerySchema,
@@ -34,7 +40,7 @@ function apiError(
   errorCode: PresupuestoErrorCode,
   error: string,
   traceId: string,
-  issues?: Array<{ path: string; message: string }>
+  issues?: Array<{ path: string; message: string }>,
 ): NextResponse {
   const payload = PresupuestoApiErrorSchema.parse({
     ok: false,
@@ -72,15 +78,107 @@ function estimateProviderPriceCents(p: ProviderItem, pax: number): number {
   return 95000;
 }
 
-function toMatchedCandidate(
-  p: ProviderItem,
-  pax: number,
-  distanceKm: number,
-  isNeighborFallback: boolean,
-  neighborNotice: string | null
-): MatchedProviderItem {
+interface DBProviderEnrichment {
+  readonly blockedSlugs: ReadonlySet<string>;
+  readonly bookingsCountBySlug: ReadonlyMap<string, number>;
+  readonly capacityBySlug: ReadonlyMap<string, number>;
+  readonly mutualEndorsedSlugs: ReadonlySet<string>;
+}
+
+async function loadMatchEnrichmentFromDb(
+  slugs: readonly string[],
+  eventDateIso: string | null,
+): Promise<DBProviderEnrichment> {
+  const blockedSlugs = new Set<string>();
+  const bookingsCountBySlug = new Map<string, number>();
+  const capacityBySlug = new Map<string, number>();
+  const mutualEndorsedSlugs = new Set<string>();
+
+  if (slugs.length === 0) {
+    return { blockedSlugs, bookingsCountBySlug, capacityBySlug, mutualEndorsedSlugs };
+  }
+
+  try {
+    const [metas, endorsements] = await Promise.all([
+      prisma.providerMarketplaceMeta.findMany({
+        where: { providerSlug: { in: [...slugs] } },
+        select: {
+          providerSlug: true,
+          dailyConcurrentCapacity: true,
+          pausedVisibility: true,
+        },
+      }),
+      prisma.vendorEndorsement.findMany({
+        where: {
+          OR: [
+            { sourceProviderSlug: { in: [...slugs] } },
+            { targetProviderSlug: { in: [...slugs] } },
+          ],
+          verifiedMutual: true,
+        },
+        select: { sourceProviderSlug: true, targetProviderSlug: true },
+      }),
+    ]);
+
+    for (const meta of metas) {
+      capacityBySlug.set(
+        meta.providerSlug,
+        Math.max(1, meta.dailyConcurrentCapacity),
+      );
+      if (meta.pausedVisibility) {
+        blockedSlugs.add(meta.providerSlug);
+      }
+    }
+
+    for (const e of endorsements) {
+      mutualEndorsedSlugs.add(e.sourceProviderSlug);
+      mutualEndorsedSlugs.add(e.targetProviderSlug);
+    }
+
+    if (eventDateIso) {
+      const start = new Date(`${eventDateIso}T00:00:00.000Z`);
+      const end = new Date(`${eventDateIso}T23:59:59.999Z`);
+      const blocks = await prisma.calendarBlock.findMany({
+        where: {
+          date: { gte: start, lte: end },
+          artistProfileId: { in: [...slugs] },
+        },
+        select: { artistProfileId: true },
+      });
+      for (const b of blocks) {
+        if (!b.artistProfileId) continue;
+        const count = (bookingsCountBySlug.get(b.artistProfileId) ?? 0) + 1;
+        bookingsCountBySlug.set(b.artistProfileId, count);
+        const cap = capacityBySlug.get(b.artistProfileId) ?? 1;
+        if (count >= cap) {
+          blockedSlugs.add(b.artistProfileId);
+        }
+      }
+    }
+  } catch {
+    // Resiliencia DB: continúa con catálogo base
+  }
+
+  return { blockedSlugs, bookingsCountBySlug, capacityBySlug, mutualEndorsedSlugs };
+}
+
+function toMatchedCandidate(params: {
+  readonly p: ProviderItem;
+  readonly targetProvince: string;
+  readonly pax: number;
+  readonly targetBudgetCents?: number | null;
+  readonly eventDateIso: string | null;
+  readonly exploring: boolean;
+  readonly styleQuery?: string | null;
+  readonly distanceOverrideKm?: number;
+  readonly isNeighborFallback: boolean;
+  readonly neighborNotice: string | null;
+  readonly enrichment: DBProviderEnrichment;
+}): MatchedProviderItem {
+  const { p, targetProvince, pax, enrichment } = params;
   const idStr = String(p.id).trim() || 'provider';
   const slugStr = (p.slug || idStr).trim() || idStr;
+  const slugKey = slugStr.toLowerCase();
   const isEdwin = slugStr === 'edwin-agudelo' || idStr === 'edwin-agudelo';
   const estimatedPriceCents = Math.max(0, estimateProviderPriceCents(p, pax));
   const retentionHoldCents = isEdwin
@@ -94,6 +192,27 @@ function toMatchedCandidate(
         ? p.reviews
         : 0;
 
+  const affinity = computeProviderAffinityScore({
+    provider: p,
+    targetProvince,
+    pax,
+    targetBudgetCents: params.targetBudgetCents ?? null,
+    eventDate: params.eventDateIso,
+    exploring: params.exploring,
+    styleQuery: params.styleQuery ?? null,
+    hasDateConflict: enrichment.blockedSlugs.has(slugKey),
+    confirmedBookingsOnDate: enrichment.bookingsCountBySlug.get(slugKey) ?? 0,
+    dailyConcurrentCapacity:
+      enrichment.capacityBySlug.get(slugKey) ?? p.dailyConcurrentCapacity ?? 1,
+    mutualEndorsedSlugs: enrichment.mutualEndorsedSlugs,
+    estimatedPriceCents,
+  });
+
+  const distanceKm =
+    typeof params.distanceOverrideKm === 'number' && params.distanceOverrideKm > 0
+      ? params.distanceOverrideKm
+      : affinity.distanceKm;
+
   return {
     id: idStr,
     slug: slugStr,
@@ -101,7 +220,10 @@ function toMatchedCandidate(
     category: (p.category || 'servicios').trim() || 'servicios',
     province: (p.province || 'España').trim() || 'España',
     municipality: p.municipality ?? null,
-    rating: typeof p.rating === 'number' && Number.isFinite(p.rating) ? p.rating : null,
+    rating:
+      rawReviews > 0 && typeof p.rating === 'number' && Number.isFinite(p.rating)
+        ? p.rating
+        : null,
     reviewsCount: Math.max(0, Math.round(rawReviews)),
     estimatedPriceCents,
     retentionHoldCents,
@@ -110,10 +232,18 @@ function toMatchedCandidate(
       ? 'Reserva directa Edwin Agudelo: 50% de señal.'
       : 'Bloqueo de 100,00 € deducible en la liquidación final.',
     distanceKm: Math.max(0, distanceKm),
-    isNeighborFallback,
-    neighborNotice,
+    isNeighborFallback: params.isNeighborFallback,
+    neighborNotice: params.neighborNotice,
     img: p.img || null,
     isEdwinAgudelo: isEdwin,
+    canonicalVertical: affinity.canonicalVertical,
+    subsector: p.subsector,
+    affinityScorePct: affinity.scorePct,
+    affinityExplanation: affinity.explanation,
+    completionPct: p.completionPct ?? affinity.completionPct,
+    cancellationPolicy: p.cancellationPolicy ?? 'MODERATE',
+    publicGeo: p.publicGeo,
+    isIslandTerritory: Boolean(p.isIslandTerritory),
   };
 }
 
@@ -130,6 +260,15 @@ export async function GET(request: Request): Promise<NextResponse> {
     exploring: searchParams.get('exploring') ?? undefined,
     excludeIds: searchParams.get('excludeIds') ?? undefined,
     limit: searchParams.get('limit') ?? undefined,
+    estilo: searchParams.get('estilo') ?? undefined,
+    aforoMin: searchParams.get('aforoMin') ?? undefined,
+    exclusividad: searchParams.get('exclusividad') ?? undefined,
+    alojamiento: searchParams.get('alojamiento') ?? undefined,
+    cocinaPropia: searchParams.get('cocinaPropia') ?? undefined,
+    sonidoPropio: searchParams.get('sonidoPropio') ?? undefined,
+    alergenos: searchParams.get('alergenos') ?? undefined,
+    dron: searchParams.get('dron') ?? undefined,
+    iluminacionDmx: searchParams.get('iluminacionDmx') ?? undefined,
   };
 
   const parsed = MatchProvidersQuerySchema.safeParse(rawQuery);
@@ -144,7 +283,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       isDateIssue ? 'INVALID_EVENT_DATE' : 'OUT_OF_BOUNDS_QUOTE',
       parsed.error.issues[0]?.message ?? 'Parámetros de búsqueda inválidos.',
       traceId,
-      issues
+      issues,
     );
   }
 
@@ -157,8 +296,18 @@ export async function GET(request: Request): Promise<NextResponse> {
     exploring,
     excludeIds,
     limit,
+    estilo,
+    aforoMin,
+    exclusividad,
+    alojamiento,
+    cocinaPropia,
+    sonidoPropio,
+    alergenos,
+    dron,
+    iluminacionDmx,
   } = parsed.data;
 
+  let validDateIso: string | null = null;
   if (typeof fecha === 'string' && fecha.trim().length > 0) {
     const dateCheck = validateRealEventDate(fecha, exploring);
     if (!dateCheck.ok) {
@@ -166,6 +315,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         { path: 'fecha', message: dateCheck.reason },
       ]);
     }
+    validDateIso = dateCheck.isSentinel ? null : dateCheck.isoDate;
   }
 
   try {
@@ -182,29 +332,60 @@ export async function GET(request: Request): Promise<NextResponse> {
       (excludeIds ?? '')
         .split(',')
         .map((s) => s.trim())
-        .filter(Boolean)
+        .filter(Boolean),
     );
 
-    const requestedLimit = limit + excludedSet.size + 8;
-    const primaryLimit = requestedLimit > 40 ? 40 : requestedLimit;
+    const islandCheck = evaluateIslandTerritory(canonicalProv);
+    const highTicketCheck = evaluateHighTicketProtocol(presupuestoMaxCents ?? 0);
+
+    const requestedLimit = limit + excludedSet.size + 12;
+    const primaryLimit = requestedLimit > 48 ? 48 : requestedLimit;
 
     const primaryRes = await searchProvidersServer({
       category: normalizedCat,
       province: canonicalProv,
+      q: estilo || null,
       maxPrice: maxPriceEur,
       page: 1,
       limit: primaryLimit,
+      aforoMin: aforoMin ?? null,
+      exclusividad,
+      alojamiento,
+      cocinaPropia,
+      sonidoPropio,
+      alergenos,
+      dron,
+      iluminacionDmx,
       requestUrl: request.url,
     });
 
     const sanitizedPrimary = sanitizePublicDirectoryProviders(primaryRes.providers).filter(
-      (p) => !excludedSet.has(String(p.id)) && (!p.slug || !excludedSet.has(p.slug))
+      (p) => !excludedSet.has(String(p.id)) && (!p.slug || !excludedSet.has(p.slug)),
     );
 
-    const results: MatchedProviderItem[] = sanitizedPrimary
-      .slice(0, limit)
-      .map((p) => toMatchedCandidate(p, pax, 0, false, null));
+    const slugsToCheck = sanitizedPrimary
+      .map((p) => (p.slug || String(p.id)).toLowerCase())
+      .filter(Boolean);
+    const enrichment = await loadMatchEnrichmentFromDb(slugsToCheck, validDateIso);
 
+    const rankedPrimary = sanitizedPrimary
+      .map((p) =>
+        toMatchedCandidate({
+          p,
+          targetProvince: canonicalProv,
+          pax,
+          targetBudgetCents: presupuestoMaxCents ?? null,
+          eventDateIso: validDateIso,
+          exploring,
+          styleQuery: estilo ?? null,
+          isNeighborFallback: false,
+          neighborNotice: null,
+          enrichment,
+        }),
+      )
+      .sort((a, b) => (b.affinityScorePct ?? 0) - (a.affinityScorePct ?? 0));
+
+    const results: MatchedProviderItem[] = rankedPrimary.slice(0, limit);
     let totalAvailable = Math.max(0, Math.round(primaryRes.total));
 
     if (results.length === 0) {
@@ -232,31 +413,60 @@ export async function GET(request: Request): Promise<NextResponse> {
         const nbRes = await searchProvidersServer({
           category: normalizedCat,
           province: neighbor.nbName,
+          q: estilo || null,
           maxPrice: maxPriceEur,
           page: 1,
           limit: limit + excludedSet.size + 4,
+          aforoMin: aforoMin ?? null,
+          exclusividad,
+          alojamiento,
+          cocinaPropia,
+          sonidoPropio,
+          alergenos,
+          dron,
+          iluminacionDmx,
           requestUrl: request.url,
         });
         const sanitizedNb = sanitizePublicDirectoryProviders(nbRes.providers).filter(
-          (p) => !excludedSet.has(String(p.id)) && (!p.slug || !excludedSet.has(p.slug))
+          (p) => !excludedSet.has(String(p.id)) && (!p.slug || !excludedSet.has(p.slug)),
         );
         if (sanitizedNb.length > 0) {
           totalAvailable += Math.max(0, Math.round(nbRes.total));
           const notice = `El proveedor compatible más cercano está a ${neighbor.distanceKm} km (${neighbor.nbName})`;
           for (const p of sanitizedNb) {
             if (results.length >= limit) break;
-            results.push(toMatchedCandidate(p, pax, neighbor.distanceKm, true, notice));
+            results.push(
+              toMatchedCandidate({
+                p,
+                targetProvince: canonicalProv,
+                pax,
+                targetBudgetCents: presupuestoMaxCents ?? null,
+                eventDateIso: validDateIso,
+                exploring,
+                styleQuery: estilo ?? null,
+                distanceOverrideKm: neighbor.distanceKm,
+                isNeighborFallback: true,
+                neighborNotice: notice,
+                enrichment,
+              }),
+            );
           }
         }
       }
     }
 
+    const top3Recommendations = [...results]
+      .sort((a, b) => (b.affinityScorePct ?? 0) - (a.affinityScorePct ?? 0))
+      .slice(0, 3);
+
     const centralitaFallback =
-      results.length === 0
+      results.length === 0 || islandCheck.isIslandTerritory
         ? {
             active: true,
             phone: CENTRALITA_EAR_OS,
-            notice: `Sin disponibilidad directa en ${canonicalProv} ni en provincias limítrofes. Derivación directa a Centralita ${CENTRALITA_EAR_OS}.`,
+            notice: islandCheck.isIslandTerritory
+              ? islandCheck.message
+              : `Sin disponibilidad directa en ${canonicalProv} ni en provincias limítrofes. Derivación directa a Centralita ${CENTRALITA_EAR_OS}.`,
           }
         : {
             active: false,
@@ -272,6 +482,22 @@ export async function GET(request: Request): Promise<NextResponse> {
       categoria: normalizedCat ?? 'ALL',
       total: totalAvailable,
       providers: results,
+      top3Recommendations,
+      islandProtocol: {
+        isIslandTerritory: islandCheck.isIslandTerritory,
+        archipelago: islandCheck.archipelago,
+        instantCheckoutBlocked: islandCheck.instantCheckoutBlocked,
+        headline: islandCheck.headline,
+        message: islandCheck.message,
+        centralitaPhone: islandCheck.centralitaPhone,
+      },
+      highTicketProtocol: {
+        isHighTicket: highTicketCheck.isHighTicket,
+        thresholdCents: highTicketCheck.thresholdCents,
+        requiresHumanProducerReview: highTicketCheck.requiresHumanProducerReview,
+        blindAutoCheckoutBlocked: highTicketCheck.blindAutoCheckoutBlocked,
+        reason: highTicketCheck.reason,
+      },
       centralitaFallback,
     };
 
@@ -282,7 +508,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         503,
         'SERVICE_UNAVAILABLE',
         'No se pudo validar la respuesta del catálogo de proveedores.',
-        traceId
+        traceId,
       );
     }
 
@@ -291,13 +517,13 @@ export async function GET(request: Request): Promise<NextResponse> {
     console.error(
       '[API_PROVEEDORES_MATCH] Error:',
       traceId,
-      err instanceof Error ? err.message : 'UNKNOWN'
+      err instanceof Error ? err.message : 'UNKNOWN',
     );
     return apiError(
       503,
       'SERVICE_UNAVAILABLE',
       'El catálogo de proveedores no está disponible temporalmente. Intenta de nuevo en unos instantes.',
-      traceId
+      traceId,
     );
   }
 }

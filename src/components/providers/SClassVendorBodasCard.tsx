@@ -51,11 +51,10 @@ export default function SClassVendorBodasCard({
 
   const imageSrc = imgError || !vendor.img ? FALLBACK_IMAGE : vendor.img;
 
-  // INV-06: el sello de verificación exige teléfono real de la entidad.
-  // Una ficha sin teléfono verificable no puede lucir "VERIFICADO".
   const isVerified = vendor.verified === true && vendor.has_real_phone === true;
+  const rawBadge = (vendor.badge || '').replace(/\s*S-CLASS\s*/gi, ' ').trim();
   const badgeLabel =
-    vendor.badge || (isVerified ? 'VERIFICADO S-CLASS' : 'FICHA DEL DIRECTORIO');
+    rawBadge || (isVerified ? 'PROVEEDOR VERIFICADO' : 'FICHA DEL DIRECTORIO');
 
   const location = vendor.province || 'España';
   const safeName = sanitizeCommercialIdentity(vendor.name);

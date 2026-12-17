@@ -25,8 +25,11 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
   const [isSaved, setIsSaved] = useState<boolean>(false);
 
   const imageSrc = imgError || !vendor.img ? FALLBACK_IMAGE : vendor.img;
-  const ratingValue = vendor.rating ? Number(vendor.rating).toFixed(1) : '5.0';
-  const reviewsCount = vendor.reviews || 24;
+  const reviewsCount = typeof vendor.reviews === 'number' ? vendor.reviews : 0;
+  const ratingValue =
+    reviewsCount > 0 && typeof vendor.rating === 'number'
+      ? Number(vendor.rating).toFixed(1)
+      : null;
 
   const categoryName = (vendor.category || 'Servicio').toUpperCase();
   const locationName = vendor.province || 'España';
@@ -51,10 +54,13 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        {/* BADGE SUPERHOST / VERIFICADO EAR */}
+        {/* BADGE VERIFICADO EAR */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[#222222] text-[10px] font-bold shadow-sm backdrop-blur-sm border border-[#EBEBEB]">
           <ShieldCheck size={13} className="text-[#FF385C]" />
-          <span>{vendor.badge || (vendor.isPreferred ? 'S-Class VIP' : 'Verificado EAR')}</span>
+          <span>
+            {(vendor.badge || '').replace(/\s*S-CLASS\s*/gi, ' ').trim() ||
+              (vendor.isPreferred ? 'Destacado EAR' : 'Verificado EAR')}
+          </span>
         </div>
 
         {/* CORAZÓN DE FAVORITO */}
@@ -75,16 +81,16 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
           />
         </button>
 
-        {/* PILL DE PRECIO TRANSPARENTE EN MÓVIL */}
+        {/* PILL DE DESTACADO EN MÓVIL */}
         {vendor.isPreferred && (
           <div className="absolute bottom-3 left-3 flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/60 text-white text-[10px] font-medium backdrop-blur-sm">
             <Sparkles size={11} className="text-[#FF385C]" />
-            <span>Prioridad S-Class</span>
+            <span>Destacado EAR</span>
           </div>
         )}
       </div>
 
-      {/* 📝 CUERPO DE LA TARJETA */}
+      {/* CUERPO DE LA TARJETA */}
       <div className="flex flex-col flex-1 p-4">
         
         {/* LÍNEA 1: CATEGORÍA + PROVINCIA + RATING */}
@@ -92,11 +98,13 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
           <span className="font-semibold tracking-wide truncate max-w-[65%]">
             {locationName} · {categoryName}
           </span>
-          <div className="flex items-center gap-1 text-[#222222] font-bold shrink-0">
-            <Star size={13} className="text-[#FF385C] fill-[#FF385C]" />
-            <span>{ratingValue}</span>
-            <span className="text-[#484848] font-normal">({reviewsCount})</span>
-          </div>
+          {ratingValue !== null && reviewsCount > 0 && (
+            <div className="flex items-center gap-1 text-[#222222] font-bold shrink-0">
+              <Star size={13} className="text-[#FF385C] fill-[#FF385C]" />
+              <span>{ratingValue}</span>
+              <span className="text-[#484848] font-normal">({reviewsCount})</span>
+            </div>
+          )}
         </div>
 
         {/* LÍNEA 2: NOMBRE DEL PROVEEDOR */}

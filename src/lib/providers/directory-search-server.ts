@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Prisma } from '@prisma/client';
 
-import type { ProviderItem } from '@/components/providers/BentoProviderCard';
+import type { ProviderFacetTags, ProviderItem } from '@/components/providers/BentoProviderCard';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { SCLASS_12_FINCAS_HOMOLOGADAS } from '@/lib/constants/fincas-catalog';
 import { OTZARRETA_ENTITY } from '@/lib/constants/otzarreta-entity';
 import {
@@ -17,10 +18,29 @@ import {
 import { CENTRALITA } from '@/lib/phone-constants';
 import { prisma } from '@/lib/prisma';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
+import { projectPublicGeoLocation } from '@/lib/providers/geo-privacy';
+import { evaluateIslandTerritory } from '@/lib/providers/islands-highticket-rules';
+import { isFreeDirectoryListing } from '@/lib/providers/marketplace-rules';
+import {
+  computeWeightedCompletionPct,
+  mapSectorToCanonicalVertical,
+} from '@/lib/providers/trojan-horse-schema';
+import { sanitizeFreeTextContact } from '@/lib/security/contact-gate-sanitizer';
 
 export type ProviderSearchSource = 'PRISMA_DATABASE' | 'STATIC_EDGE_SYNCHRONIZED';
 
-export interface SearchProvidersServerParams {
+export interface FacetedSearchFilters {
+  readonly aforoMin?: number | null;
+  readonly exclusividad?: boolean;
+  readonly alojamiento?: boolean;
+  readonly cocinaPropia?: boolean;
+  readonly sonidoPropio?: boolean;
+  readonly alergenos?: boolean;
+  readonly dron?: boolean;
+  readonly iluminacionDmx?: boolean;
+}
+
+export interface SearchProvidersServerParams extends FacetedSearchFilters {
   cat?: string | null;
   category?: string | null;
   subcat?: string | null;
@@ -274,13 +294,13 @@ const FINCAS_HOMOLOGADAS_ITEMS: RawProviderRecord[] = SCLASS_12_FINCAS_HOMOLOGAD
 });
 
 const OTZARRETA_CANONICAL_API = Object.freeze({
-  name: `${OTZARRETA_ENTITY.commercialName} & Ezkertza Berria • Eduardo Martínez`,
-  slug: OTZARRETA_ENTITY.slug,
+  name: 'Restaurante Ezkertza Berria · Eduardo Martínez',
+  slug: 'restaurante-ezkertza-berria',
   category: 'finca',
   province: OTZARRETA_ENTITY.provinceAlias,
   municipality: OTZARRETA_ENTITY.municipality,
   address: OTZARRETA_ENTITY.fullAddress,
-  description: `Caserío tradicional vasco y asador en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia · comarca Txorierri / Gran Bilbao): cocina de cazuela vasca y parrilla al carbón de encina dirigida por Eduardo Martínez. Salón acristalado de 50 a 200 comensales y capacidad total de hasta ${OTZARRETA_ENTITY.capacityPax} pax con jardines botánicos para ceremonias civiles, carpa climatizada y ${OTZARRETA_ENTITY.parkingSpaces} plazas de aparcamiento privado.`,
+  description: `Caserío tradicional vasco y asador en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia): cocina de cazuela vasca y parrilla al carbón de encina dirigida por Eduardo Martínez. Salón acristalado de 50 a 200 comensales y capacidad total de hasta ${OTZARRETA_ENTITY.capacityPax} pax con jardines botánicos para ceremonias civiles, carpa climatizada y ${OTZARRETA_ENTITY.parkingSpaces} plazas de aparcamiento privado.`,
   price: `${new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(OTZARRETA_ENTITY.weddingPriceFromEur)} €`,
   priceLabel: 'Desde',
   basePrice: OTZARRETA_ENTITY.weddingPriceFromEur,
@@ -298,7 +318,7 @@ const OTZARRETA_CANONICAL_API = Object.freeze({
   galleryAugmented: false,
   isPreferred: true,
   badge: 'ALIANZA VIP · CASERÍO VERIFICADO',
-  customUrl: '/otzarreta',
+  customUrl: '/ezkertza-berria',
 });
 
 function normalizeSearchText(value: string): string {
@@ -413,6 +433,63 @@ function buildCapacityText(p: {
   faqs?: unknown;
 }): string {
   return `${p.description_full || ''} ${p.description || ''} ${extractFaqText(p.faqs)}`;
+}
+
+export function extractProviderFacets(p: {
+  category?: string | null;
+  description?: string | null;
+  description_full?: string | null;
+  services_list?: unknown;
+  faqs?: unknown;
+}): ProviderFacetTags {
+  const servicesJoined = Array.isArray(p.services_list)
+    ? p.services_list.map((s) => String(s)).join(' ')
+    : '';
+  const faqJoined =
+    typeof p.faqs === 'object' && p.faqs !== null && !Array.isArray(p.faqs)
+      ? Object.entries(p.faqs as Record<string, unknown>)
+          .map(([k, v]) => `${k} ${String(v ?? '')}`)
+          .join(' ')
+      : extractFaqText(p.faqs);
+  const full = `${p.category || ''} ${p.description_full || ''} ${p.description || ''} ${servicesJoined} ${faqJoined}`.toLowerCase();
+
+  return {
+    exclusividad: /exclusiv|un\s*(?:solo|unico|[uú]nico)\s*evento|solo\s+una\s+boda/i.test(full),
+    alojamiento: /alojamiento|habitaci[oó]n|hotel|suites?|dormir|hospedaje/i.test(full),
+    cocinaPropia: /cocina\s+propia|catering\s+propio|chef|fogones|asador/i.test(full),
+    sonidoPropio: /sonido\s+propio|equipo\s+de\s+sonido|bose|altavoces|microfon|aut[oó]nomo/i.test(full),
+    alergenos: /cel[ií]ac|al[eé]rgen|vegano|sin\s+gluten|men[uú]\s+especial/i.test(full),
+    showcooking: /showcooking|brasa|en\s+directo|jam[oó]n\s+al\s+corte|paella/i.test(full),
+    dron: /\bdron\b|a[eé]reas|fpv/i.test(full),
+    iluminacionDmx: /dmx|iluminaci[oó]n|cabezas\s+m[oó]viles|led\s+arquitect[oó]nica/i.test(full),
+  };
+}
+
+export function matchesFacetedFilters(
+  p: {
+    capacidadMaxPax?: number | null;
+    description?: string | null;
+    description_full?: string | null;
+    services_list?: unknown;
+    faqs?: unknown;
+    category?: string | null;
+    facets?: ProviderFacetTags;
+  },
+  filters: FacetedSearchFilters,
+): boolean {
+  const paxCap = p.capacidadMaxPax ?? extractMaxCapacity(buildCapacityText(p));
+  if (typeof filters.aforoMin === 'number' && filters.aforoMin > 0) {
+    if (paxCap !== null && paxCap < filters.aforoMin) return false;
+  }
+  const facets = p.facets ?? extractProviderFacets(p);
+  if (filters.exclusividad && !facets.exclusividad) return false;
+  if (filters.alojamiento && !facets.alojamiento) return false;
+  if (filters.cocinaPropia && !facets.cocinaPropia) return false;
+  if (filters.sonidoPropio && !facets.sonidoPropio) return false;
+  if (filters.alergenos && !facets.alergenos) return false;
+  if (filters.dron && !facets.dron) return false;
+  if (filters.iluminacionDmx && !facets.iluminacionDmx) return false;
+  return true;
 }
 
 function resolveModuleDir(): string | null {
@@ -553,17 +630,36 @@ function resolveEstadoHomologacion(
   return 'ASOCIADO_STANDARD';
 }
 
-async function queryStaticProviders(options: {
-  category?: string | null;
-  province?: string | null;
-  q?: string | null;
-  subcategory?: string | null;
-  maxPrice?: number | null;
-  page: number;
-  limit: number;
-  requestUrl?: string;
-}): Promise<{ total: number; providers: ProviderItem[] }> {
-  const { category, province, q, subcategory, maxPrice, page, limit, requestUrl } = options;
+async function queryStaticProviders(
+  options: {
+    category?: string | null;
+    province?: string | null;
+    q?: string | null;
+    subcategory?: string | null;
+    maxPrice?: number | null;
+    page: number;
+    limit: number;
+    requestUrl?: string;
+  } & FacetedSearchFilters,
+): Promise<{ total: number; providers: ProviderItem[] }> {
+  const {
+    category,
+    province,
+    q,
+    subcategory,
+    maxPrice,
+    page,
+    limit,
+    requestUrl,
+    aforoMin,
+    exclusividad,
+    alojamiento,
+    cocinaPropia,
+    sonidoPropio,
+    alergenos,
+    dron,
+    iluminacionDmx,
+  } = options;
   const normCat = normalizeBodasNetCategory(category);
   const validCats = [
     'finca',
@@ -760,6 +856,30 @@ async function queryStaticProviders(options: {
     });
   }
 
+  if (
+    aforoMin ||
+    exclusividad ||
+    alojamiento ||
+    cocinaPropia ||
+    sonidoPropio ||
+    alergenos ||
+    dron ||
+    iluminacionDmx
+  ) {
+    list = list.filter((p) =>
+      matchesFacetedFilters(p, {
+        aforoMin,
+        exclusividad,
+        alojamiento,
+        cocinaPropia,
+        sonidoPropio,
+        alergenos,
+        dron,
+        iluminacionDmx,
+      }),
+    );
+  }
+
   list = list.filter((p) => {
     const n = (p.name || '').toLowerCase();
     if (
@@ -869,6 +989,7 @@ async function queryStaticProviders(options: {
     const mapped = {
       ...p,
       id: p.id ?? slug ?? cleanedName,
+      vendorId: undefined,
       name: cleanedName || rawName,
       phone: cleanPhone,
       telephone: cleanPhone ?? undefined,
@@ -876,15 +997,16 @@ async function queryStaticProviders(options: {
       isClaimed,
       estadoHomologacion,
       capacidadMaxPax: p.capacidadMaxPax ?? extractMaxCapacity(buildCapacityText(p)) ?? undefined,
+      facets: extractProviderFacets(p),
       price: p.price ?? undefined,
       isPreferred: Boolean(p.isPreferred),
       badge: p.badge || (p.isPreferred ? 'CASERÍO VERIFICADO · ALIANZA VIP' : undefined),
       customUrl: p.customUrl || undefined,
-      profile_url,
-      sourceUrl,
+      profile_url: null,
+      sourceUrl: null,
       originHtml,
-      google_search_url,
-      google_maps_url,
+      google_search_url: undefined,
+      google_maps_url: undefined,
       original_html: originHtml,
       img: finalImages[0] || p.img,
       imageUrls: finalImages,
@@ -1084,6 +1206,14 @@ export async function searchProvidersServer(
     page,
     limit,
     requestUrl: params.requestUrl,
+    aforoMin: params.aforoMin,
+    exclusividad: params.exclusividad,
+    alojamiento: params.alojamiento,
+    cocinaPropia: params.cocinaPropia,
+    sonidoPropio: params.sonidoPropio,
+    alergenos: params.alergenos,
+    dron: params.dron,
+    iluminacionDmx: params.iluminacionDmx,
   });
 
   return {
@@ -1152,6 +1282,24 @@ function cleanScrapedDescriptionServer(raw: string | undefined): string | undefi
   return `${(lastSpace > 120 ? cut.slice(0, lastSpace) : cut).trim()}...`;
 }
 
+function sanitizeFaqsObject(
+  rawFaqs: unknown,
+  allowWhitelistedLinks: boolean,
+): Record<string, string> | undefined {
+  if (!rawFaqs || Array.isArray(rawFaqs) || typeof rawFaqs !== 'object') {
+    return undefined;
+  }
+  const clean: Record<string, string> = {};
+  for (const [k, v] of Object.entries(rawFaqs as Record<string, unknown>)) {
+    const cleanKey = sanitizeFreeTextContact(k, { allowWhitelistedLinks });
+    const cleanVal = sanitizeFreeTextContact(String(v ?? ''), { allowWhitelistedLinks });
+    if (cleanKey && cleanVal) {
+      clean[cleanKey] = cleanVal;
+    }
+  }
+  return Object.keys(clean).length > 0 ? clean : undefined;
+}
+
 export function sanitizePublicDirectoryProviders(
   providers: readonly ProviderItem[],
 ): ProviderItem[] {
@@ -1168,6 +1316,7 @@ export function sanitizePublicDirectoryProviders(
       !digits.includes(centralitaDigits);
     const verified = p.verified === true && hasVerifiableServerPhone;
     const province = findCanonicalProvinceName(p.province || '') || (p.province || '');
+    const isFree = isFreeDirectoryListing(p);
     const displayName = resolvePublicProviderDisplayName({
       id: p.id,
       slug: p.slug,
@@ -1184,12 +1333,12 @@ export function sanitizePublicDirectoryProviders(
         ? p.reviewsCount
         : undefined;
 
-    const cleanFaqs =
-      p.faqs && !Array.isArray(p.faqs)
-        ? p.faqs
-        : undefined;
+    const cleanFaqs = sanitizeFaqsObject(p.faqs, !isFree);
+    const rawCleanDesc = cleanScrapedDescriptionServer(p.description);
+    const cleanDesc = rawCleanDesc
+      ? sanitizeFreeTextContact(rawCleanDesc, { allowWhitelistedLinks: !isFree })
+      : undefined;
 
-    const cleanDesc = cleanScrapedDescriptionServer(p.description);
     const rawBadge = (p.badge || '').replace(/\s*S-CLASS\s*/gi, ' ').trim();
     const safeBadge = verified
       ? rawBadge || 'PROVEEDOR VERIFICADO'
@@ -1197,36 +1346,134 @@ export function sanitizePublicDirectoryProviders(
         ? rawBadge
         : 'FICHA DEL DIRECTORIO';
 
+    const rawWithCoords = p as ProviderItem & { lat?: number; lng?: number };
+    const publicGeo = projectPublicGeoLocation({
+      slug: String(p.slug || p.id),
+      province,
+      municipality: p.municipality,
+      exactLat: typeof rawWithCoords.lat === 'number' ? rawWithCoords.lat : null,
+      exactLng: typeof rawWithCoords.lng === 'number' ? rawWithCoords.lng : null,
+      isFreeDirectory: isFree,
+      hasUnlockedContact: false,
+    });
+
+    const mappedVert = mapSectorToCanonicalVertical(p.category);
+    const galleryLen = Array.isArray(p.gallery) ? p.gallery.length : p.img ? 1 : 0;
+    const completion = computeWeightedCompletionPct({
+      realPhotosCount: galleryLen,
+      hasStructuredRates:
+        (typeof p.basePrice === 'number' && p.basePrice > 0) ||
+        Boolean(p.services_list && p.services_list.length > 0),
+      answeredFaqsCount: cleanFaqs ? Object.keys(cleanFaqs).length : cleanDesc ? 15 : 0,
+      hasActiveCalendar: verified || Boolean(p.isClaimed),
+      hasVerifiedIdentityAndPhone: verified || Boolean(p.isClaimed),
+    });
+    const islandCheck = evaluateIslandTerritory(province || p.municipality || '');
+    const facets = p.facets ?? extractProviderFacets(p);
+
     return {
       id: p.id,
-      name: displayName,
+      name: displayName.replace(/otzarreta/gi, '').replace(/\s{2,}/g, ' ').trim(),
       ...(p.slug ? { slug: p.slug } : {}),
       ...(p.category ? { category: p.category } : {}),
+      canonicalVertical: mappedVert.vertical,
+      subsector: mappedVert.subsector,
       ...(province ? { province } : {}),
       ...(p.municipality ? { municipality: p.municipality } : {}),
       ...(cleanDesc ? { description: cleanDesc } : {}),
       ...(p.price !== undefined && p.price !== null ? { price: p.price } : {}),
       ...(p.priceLabel ? { priceLabel: p.priceLabel } : {}),
       ...(typeof p.basePrice === 'number' ? { basePrice: p.basePrice } : {}),
-      ...(typeof p.rating === 'number' ? { rating: p.rating } : {}),
-      ...(typeof reviewCount === 'number' ? { reviews: reviewCount } : {}),
+      ...(typeof p.rating === 'number' && typeof reviewCount === 'number' && reviewCount > 0 ? { rating: p.rating } : {}),
+      ...(typeof reviewCount === 'number' && reviewCount > 0 ? { reviews: reviewCount } : {}),
       ...(p.img ? { img: p.img } : {}),
-      ...(Array.isArray(p.gallery) ? { gallery: p.gallery.slice(0, 2) } : {}),
-      ...(Array.isArray(p.imageUrls) ? { imageUrls: p.imageUrls.slice(0, 2) } : {}),
+      ...(Array.isArray(p.gallery) ? { gallery: p.gallery.slice(0, 12) } : {}),
+      ...(Array.isArray(p.imageUrls) ? { imageUrls: p.imageUrls.slice(0, 12) } : {}),
       isPreferred: Boolean(p.isPreferred),
       badge: safeBadge,
-      ...(p.customUrl ? { customUrl: p.customUrl } : {}),
-      ...(p.address ? { address: p.address } : {}),
+      ...(p.customUrl ? { customUrl: p.customUrl === '/otzarreta' ? '/ezkertza-berria' : p.customUrl } : {}),
+      ...(p.address && !isFree ? { address: p.address } : {}),
       ...(typeof p.capacidadMaxPax === 'number' ? { capacidadMaxPax: p.capacidadMaxPax } : {}),
-      ...(Array.isArray(p.services_list) ? { services_list: p.services_list } : {}),
+      ...(Array.isArray(p.services_list) ? { services_list: p.services_list.map((s) => sanitizeFreeTextContact(s, { allowWhitelistedLinks: !isFree })) } : {}),
       ...(cleanFaqs ? { faqs: cleanFaqs } : {}),
+      completionPct: completion.completionPct,
+      dailyConcurrentCapacity: p.dailyConcurrentCapacity ?? 1,
+      cancellationPolicy: p.cancellationPolicy ?? 'MODERATE',
+      publicGeo,
+      facets,
+      isIslandTerritory: islandCheck.isIslandTerritory,
       phone: null,
       has_real_phone: verified,
       verified,
       isClaimed: Boolean(p.isClaimed),
+      claimTier: p.isClaimed ? (p.isPreferred ? 'SOVEREIGN_FOUNDER' : 'CLAIMED_PRO') : 'DIRECTORY_UNCLAIMED',
       ...(p.estadoHomologacion ? { estadoHomologacion: p.estadoHomologacion } : {}),
-      ...(p.profile_url ? { profile_url: p.profile_url } : {}),
-      ...(p.sourceUrl ? { sourceUrl: p.sourceUrl } : {}),
     };
   });
+}
+
+/**
+ * Resolución SERVER-ONLY de teléfono real tras confirmar pago/desbloqueo de peaje
+ * (`10,00 €`) o verificación de ficha. JAMÁS importar en componentes cliente.
+ */
+export async function lookupRawProviderPhone(slugOrId: string): Promise<string | null> {
+  const cleanTarget = slugOrId.trim().toLowerCase();
+  if (!cleanTarget) return null;
+
+  if (cleanTarget === 'edwin-agudelo' || cleanTarget === 'prov-ear-sovereign-01') {
+    return CENTRALITA_EAR_OS;
+  }
+
+  try {
+    const profile = await prisma.providerProfile.findFirst({
+      where: {
+        OR: [{ slug: cleanTarget }, { id: slugOrId }],
+      },
+      select: { phone: true },
+    });
+    if (profile?.phone && profile.phone.replace(/\D/g, '').length >= 9) {
+      return profile.phone.trim();
+    }
+  } catch {
+    // Fallback to shadow table / edge JSON partitions
+  }
+
+  try {
+    const shadow = await prisma.vendorShadowProfile.findFirst({
+      where: {
+        OR: [{ id: slugOrId }, { name: { contains: cleanTarget.replace(/-/g, ' '), mode: 'insensitive' } }],
+      },
+      select: { telephone: true },
+    });
+    if (shadow?.telephone && shadow.telephone.replace(/\D/g, '').length >= 9) {
+      return shadow.telephone.trim();
+    }
+  } catch {
+    // Continue to edge partitions
+  }
+
+  const partitionsDir = path.join(process.cwd(), 'public', 'data', 'providers');
+  try {
+    if (fs.existsSync(/*turbopackIgnore: true*/ partitionsDir)) {
+      const files = fs.readdirSync(/*turbopackIgnore: true*/ partitionsDir).filter((f) => f.endsWith('.json'));
+      for (const file of files) {
+        const list = await loadParsedJsonList(file);
+        const hit = list.find((item) => {
+          const s = String(item.slug || '').toLowerCase();
+          const id = String(item.id || '').toLowerCase();
+          return s === cleanTarget || id === cleanTarget;
+        });
+        if (hit) {
+          const raw = String(hit.phone || hit.telephone || '').trim();
+          if (raw.replace(/\D/g, '').length >= 9) {
+            return raw;
+          }
+        }
+      }
+    }
+  } catch {
+    // Fail-closed: returns null
+  }
+
+  return null;
 }

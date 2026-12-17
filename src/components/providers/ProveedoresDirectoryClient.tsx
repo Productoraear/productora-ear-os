@@ -75,6 +75,12 @@ import {
   toCentralitaWaHref,
 } from '@/lib/security/contact-gate-sanitizer';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
+import {
+  EMPTY_FACETS,
+  ProveedoresWave1Bar,
+  type DirectoryViewMode,
+  type FacetState,
+} from '@/components/providers/ProveedoresWave1Bar';
 
 export interface ProveedoresDirectoryClientProps {
   initialCategory: string;
@@ -82,6 +88,7 @@ export interface ProveedoresDirectoryClientProps {
   initialProvince: string;
   initialQuery: string;
   initialPage: number;
+  initialViewMode?: DirectoryViewMode;
   initialProviders: ProviderItem[];
   initialTotal: number;
 }
@@ -547,8 +554,9 @@ function buildFilterKey(
   province: string,
   query: string,
   page: number,
+  facets: FacetState = EMPTY_FACETS,
 ): string {
-  return `${category}|${subcategory}|${province}|${query}|${page}`;
+  return `${category}|${subcategory}|${province}|${query}|${page}|${facets.aforoMin}|${facets.exclusividad}|${facets.alojamiento}|${facets.cocinaPropia}|${facets.sonidoPropio}|${facets.alergenos}|${facets.dron}|${facets.iluminacionDmx}`;
 }
 
 export function ProveedoresDirectoryClient({
@@ -557,6 +565,7 @@ export function ProveedoresDirectoryClient({
   initialProvince,
   initialQuery,
   initialPage,
+  initialViewMode = 'grid',
   initialProviders,
   initialTotal,
 }: ProveedoresDirectoryClientProps) {
@@ -584,7 +593,18 @@ export function ProveedoresDirectoryClient({
 
   const [activeModalProvider, setActiveModalProvider] = useState<ProviderItem | null>(null);
   const [eventType, setEventType] = useState<MarketplaceEventType>('todos');
-  const [showMapView, setShowMapView] = useState<boolean>(false);
+  const [viewMode, setViewMode] = useState<DirectoryViewMode>(initialViewMode);
+  const [facets, setFacets] = useState<FacetState>(EMPTY_FACETS);
+  const showMapView = viewMode === 'map';
+  const handleViewModeChange = (mode: DirectoryViewMode) => {
+    setViewMode(mode);
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      params.set('vista', mode);
+      const nextUrl = `${window.location.pathname}?${params.toString()}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  };
   const [comparatorItems, setComparatorItems] = useState<ProviderItem[]>([]);
   const [comparatorNotice, setComparatorNotice] = useState<string | null>(null);
   const [unlockNotice, setUnlockNotice] = useState<string | null>(null);
@@ -642,6 +662,7 @@ export function ProveedoresDirectoryClient({
       selectedProvince,
       searchQuery,
       currentPage,
+      facets,
     );
     if (currentKey === lastResolvedKeyRef.current) {
       return;
@@ -661,6 +682,14 @@ export function ProveedoresDirectoryClient({
       params.set('subcategory', selectedSubcategory);
     }
     if (searchQuery) params.set('q', searchQuery);
+    if (facets.aforoMin.trim()) params.set('aforoMin', facets.aforoMin.trim());
+    if (facets.exclusividad) params.set('exclusividad', 'true');
+    if (facets.alojamiento) params.set('alojamiento', 'true');
+    if (facets.cocinaPropia) params.set('cocinaPropia', 'true');
+    if (facets.sonidoPropio) params.set('sonidoPropio', 'true');
+    if (facets.alergenos) params.set('alergenos', 'true');
+    if (facets.dron) params.set('dron', 'true');
+    if (facets.iluminacionDmx) params.set('iluminacionDmx', 'true');
     params.set('page', currentPage.toString());
     params.set('limit', pageSize.toString());
 
@@ -787,7 +816,7 @@ export function ProveedoresDirectoryClient({
     return () => {
       isCancelled = true;
     };
-  }, [selectedCategory, selectedSubcategory, selectedProvince, searchQuery, currentPage]);
+  }, [selectedCategory, selectedSubcategory, selectedProvince, searchQuery, currentPage, facets]);
 
   const providersData = useMemo(() => {
     const qNorm = normalizeSearchText(searchQuery || '');
@@ -1118,6 +1147,20 @@ export function ProveedoresDirectoryClient({
           totalResults={effectiveTotal}
         />
 
+        <ProveedoresWave1Bar
+          viewMode={viewMode}
+          onViewModeChange={handleViewModeChange}
+          facets={facets}
+          onFacetsChange={(next) => {
+            setFacets(next);
+            setCurrentPage(1);
+          }}
+          selectedCategory={selectedCategory}
+          selectedProvince={selectedProvince}
+          providersSample={filteredProviders}
+          onSelectProvider={(p) => openModal(p)}
+        />
+
         {/* FILTRO TIPO DE EVENTO + TOGGLE MAPA 52 PROVINCIAS + COMPARADOR GRATUITAS */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#07070B] px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Tipo de evento">
@@ -1148,7 +1191,7 @@ export function ProveedoresDirectoryClient({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setShowMapView((prev) => !prev)}
+              onClick={() => handleViewModeChange(showMapView ? 'grid' : 'map')}
               className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
                 showMapView
                   ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
@@ -1322,7 +1365,13 @@ export function ProveedoresDirectoryClient({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full min-w-0">
+          <div
+            className={
+              viewMode === 'list'
+                ? 'grid grid-cols-1 gap-4 w-full min-w-0'
+                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full min-w-0'
+            }
+          >
             {paginatedProviders.map((provider) => (
               <div key={provider.id} className="min-w-0 w-full h-full">
                 {isAirbnb ? (
@@ -1630,6 +1679,7 @@ export function ProveedoresDirectoryClient({
                                         providerSlug:
                                           activeModalProvider.slug || String(activeModalProvider.id),
                                         providerName: activeModalProvider.name,
+                                        province: activeModalProvider.province,
                                         returnPath: '/proveedores',
                                       }),
                                       signal: AbortSignal.timeout(8000),

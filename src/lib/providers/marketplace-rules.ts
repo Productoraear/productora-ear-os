@@ -4,6 +4,7 @@ export const DIRECTORY_UNCLAIMED_COMMISSION_PCT = 20;
 export const AFFILIATE_PARTNER_CREDIT_PCT = 5;
 export const CONTACT_DIRECT_UNLOCK_EUR = 10;
 export const MAX_FREE_COMPARATOR_ITEMS = 3;
+export const MAX_PRIVATE_MI_EVENTO_COMPARATOR_ITEMS = 3;
 export const MAX_FREE_LISTING_IMAGES = 12;
 export const MAX_FREE_LISTING_CHAPTERS = 5;
 
@@ -12,7 +13,7 @@ export type MarketplaceEventType = 'todos' | 'boda' | 'empresa' | 'ayuntamiento'
 /**
  * Determina si una ficha pertenece al directorio gratuito no reclamado
  * (`DIRECTORY_UNCLAIMED`). Los proveedores de pago (`CLAIMED_PRO`,
- * `SOVEREIGN_FOUNDER`, Edwin Agudelo) quedan excluidos del comparador.
+ * `SOVEREIGN_FOUNDER`, Edwin Agudelo) quedan excluidos del comparador público.
  */
 export function isFreeDirectoryListing(provider: ProviderItem): boolean {
   const slug = (provider.slug || String(provider.id)).toLowerCase();
@@ -47,6 +48,26 @@ export function canAddToFreeComparator(
     return {
       ok: false,
       reason: 'Puedes comparar un máximo de 3 fichas gratuitas simultáneamente.',
+    };
+  }
+  return { ok: true };
+}
+
+/**
+ * Corrección #4 del CEO: en `/mi-evento`, el comparador privado de hasta 3
+ * favoritos acepta CUALQUIER tier (gratuito, `CLAIMED_PRO`, `SOVEREIGN_FOUNDER`).
+ */
+export function canAddToPrivateMiEventoComparator(
+  currentList: readonly ProviderItem[],
+  candidate: ProviderItem
+): { ok: true } | { ok: false; reason: string } {
+  if (currentList.some((p) => String(p.id) === String(candidate.id))) {
+    return { ok: true };
+  }
+  if (currentList.length >= MAX_PRIVATE_MI_EVENTO_COMPARATOR_ITEMS) {
+    return {
+      ok: false,
+      reason: 'Puedes comparar un máximo de 3 favoritos simultáneamente en Mi Evento.',
     };
   }
   return { ok: true };

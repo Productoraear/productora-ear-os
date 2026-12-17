@@ -20,16 +20,33 @@ import {
 import {
   maskContactInfo,
   sanitizeCommercialIdentity,
+  sanitizeFreeTextContact,
   toCentralitaWaHref,
 } from '@/lib/security/contact-gate-sanitizer';
+import type { PublicGeoProjection } from '@/lib/providers/geo-privacy';
+import type { CancellationPolicyType, CanonicalVertical } from '@/lib/providers/trojan-horse-schema';
+
+export interface ProviderFacetTags {
+  readonly exclusividad?: boolean;
+  readonly alojamiento?: boolean;
+  readonly cocinaPropia?: boolean;
+  readonly sonidoPropio?: boolean;
+  readonly alergenos?: boolean;
+  readonly showcooking?: boolean;
+  readonly dron?: boolean;
+  readonly iluminacionDmx?: boolean;
+}
 
 export interface ProviderItem {
   id: string | number;
   name: string;
   slug?: string;
   category?: string;
+  canonicalVertical?: CanonicalVertical;
+  subsector?: string;
   province?: string;
   municipality?: string;
+  additionalProvinces?: string[];
   description?: string;
   description_full?: string;
   price?: string | number;
@@ -54,7 +71,16 @@ export interface ProviderItem {
   capacidadMaxPax?: number;
   services_list?: string[];
   faqs?: Record<string, string> | string[];
-  // ── TRAZABILIDAD CANÓNICA (directivas 5, 6, 7, 8) ──
+  completionPct?: number;
+  dailyConcurrentCapacity?: number;
+  cancellationPolicy?: CancellationPolicyType;
+  publicGeo?: PublicGeoProjection;
+  affinityScorePct?: number;
+  affinityExplanation?: string;
+  distanceKm?: number;
+  isIslandTerritory?: boolean;
+  facets?: ProviderFacetTags;
+  // ── TRAZABILIDAD CANÓNICA ──
   phone?: string | null;
   has_real_phone?: boolean;
   hasDirectPhone?: boolean;
@@ -68,6 +94,7 @@ export interface ProviderItem {
   google_search_url?: string;
   google_maps_url?: string;
   isClaimed?: boolean;
+  claimTier?: 'DIRECTORY_UNCLAIMED' | 'CLAIMED_PRO' | 'SOVEREIGN_FOUNDER';
   estadoHomologacion?: 'CERTIFICADA_GOLD_MASTER' | 'AUDITORIA_VIGENTE' | 'ASOCIADO_STANDARD';
 }
 
@@ -189,15 +216,16 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
   const categoryDisplay = provider.category ? provider.category.toUpperCase() : 'EVENTOS';
 
   const safeName = sanitizeCommercialIdentity(provider.name);
-  const safeDescription = maskContactInfo(
+  const safeDescription = sanitizeFreeTextContact(
     sanitizeCommercialIdentity(
-      provider.description || `${safeName} homologado bajo el SLA de acústica y producción técnica Productora EAR.`,
+      provider.description || `${safeName} homologado con cobertura de RC y producción técnica Productora EAR.`,
     ),
+    { allowWhitelistedLinks: Boolean(provider.isClaimed || provider.isPreferred) },
   );
 
   const reservationUrl = provider.customUrl
     ? provider.customUrl
-    : `/checkout/presupuesto?format=Solista&base=350&venue=${encodeURIComponent(safeName)}`;
+    : `/presupuesto?proveedor=${encodeURIComponent(provider.slug || safeName)}`;
 
   /**
    * ANTI-BYPASS CONTACT-GATE: en tarjetas de catálogo previas a fianza Reserva Garantizada,
@@ -252,12 +280,14 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
           </span>
         </div>
 
-        {/* Rating Superior Derecha */}
-        <div className="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md border border-white/10 text-white px-2 py-0.5 rounded-md text-[10px] font-mono flex items-center gap-1">
-          <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-          <span className="font-bold">{provider.rating || '4.9'}</span>
-          <span className="text-neutral-500 text-[9px]">({provider.reviews || 18})</span>
-        </div>
+        {/* Rating Superior Derecha (solo cuando existen reseñas verificadas > 0) */}
+        {typeof provider.reviews === 'number' && provider.reviews > 0 && typeof provider.rating === 'number' && (
+          <div className="absolute top-2.5 right-2.5 bg-black/80 backdrop-blur-md border border-white/10 text-white px-2 py-0.5 rounded-md text-[10px] font-mono flex items-center gap-1">
+            <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+            <span className="font-bold">{provider.rating.toFixed(1)}</span>
+            <span className="text-neutral-400 text-[9px]">({provider.reviews})</span>
+          </div>
+        )}
 
         {/* Ubicación Inferior Izquierda */}
         <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1 text-[10px] font-mono text-neutral-300 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded border border-white/5">
