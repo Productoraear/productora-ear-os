@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
 import { dispatchToN8n, CampusLeadMagnetPayload, ConciergeWhatsAppDispatchPayload } from '@/lib/services/n8n-dispatcher';
 import { CENTRALITA } from '@/lib/phone-constants';
-import catalogoCampus from '@/data/catalogo_61_campus.json';
+import { getSanitizedCampusAssets, type CampusAsset } from '@/lib/campus/campus-catalog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -83,10 +84,41 @@ export async function GET(): Promise<NextResponse> {
     );
 }
 
+function extractClientIpHash(req: NextRequest, leadId: string): string {
+    const rawIp =
+        req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+        req.headers.get('x-real-ip')?.trim() ||
+        leadId;
+    return createHash('sha256').update(rawIp).digest('hex').slice(0, 24);
+}
+
+async function persistLeadMagnetRecord(params: {
+    assetId: string;
+    targetAudience: string;
+    contactEmail?: string;
+    ipHash: string;
+    leadId: string;
+}): Promise<boolean> {
+    const emailKey = (params.contactEmail || `${params.leadId}@campus.productoraear.com`).toLowerCase();
+    try {
+        await prisma.leadMagnetLog.create({
+            data: {
+                email: emailKey,
+                ipAddress: `${params.ipHash}:${params.assetId}:${params.leadId}`,
+                vertical: `${params.assetId}|${params.targetAudience}`,
+            },
+        });
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 /**
- * POST — Ingesta de Lead Magnet con despacho n8n y WhatsApp Concierge.
+ * POST — Ingesta de Lead Magnet con despacho n8n, persistencia LeadMagnetLog y WhatsApp Concierge.
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {
+    const traceId = `lm_${randomBytes(4).toString('hex')}`;
     // 1. Verificación de Content-Type
     const contentType = req.headers.get('content-type') || '';
     if (!contentType.toLowerCase().includes('application/json')) {
@@ -121,27 +153,35 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const parsed = leadMagnetSchema.safeParse(bodyJson);
     if (!parsed.success) {
         return NextResponse.json(
-            { ok: false, error: 'invalid_schema', issues: parsed.error.flatten() },
+            { ok: false, errorCode: 'INVALID_PAYLOAD', traceId, error: 'invalid_schema', issues: parsed.error.flatten() },
             { status: 400, headers: NO_STORE_HEADERS }
         );
     }
 
     const { assetId, assetTitle, targetAudience, contactPhone, contactEmail, sourceUrl, utm } = parsed.data;
 
-    // 5. Enriquecimiento cruzado con catálogo de 61 activos
-    const catalogList = catalogoCampus as unknown as CatalogItem[];
+    // 5. Enriquecimiento cruzado con catálogo curado de 61 activos
+    const catalogList: readonly CampusAsset[] = getSanitizedCampusAssets();
     const catalogItem = catalogList.find((item) => item.id === assetId);
 
     const cleanTitle = catalogItem?.titulo || assetTitle.replace(/\.(pdf|docx)$/i, '').trim();
-    const categoria = catalogItem?.categoria || 'Campus S-Class';
+    const categoria = catalogItem?.categoria || 'Guía Editorial Productora EAR';
     const audienceLabel = targetAudience === 'parejas' ? 'Pareja' : 'Profesional / Proveedor';
 
     // 6. Construcción de URL oficial de WhatsApp con CENTRALITA (+34 693 693 048)
-    const whatsappMsg = `Hola Edwin, solicito la guía oficial de Campus EAR OS: "${cleanTitle}" (Ref: ${assetId}, Categoría: ${categoria}, Perfil: ${audienceLabel}). ¿Podéis enviármela por WhatsApp o email?`;
+    const whatsappMsg = `Hola Edwin, solicito la guía oficial de Campus Productora EAR: "${cleanTitle}" (Ref: ${assetId}, Categoría: ${categoria}, Perfil: ${audienceLabel}). ¿Podéis enviármela por WhatsApp o email?`;
     const whatsappUrl = `https://wa.me/${CENTRALITA.raw}?text=${encodeURIComponent(whatsappMsg)}`;
 
     const leadId = `campus_lead_${Date.now()}_${randomBytes(3).toString('hex')}`;
     const timestamp = new Date().toISOString();
+    const ipHash = extractClientIpHash(req, leadId);
+    const persisted = await persistLeadMagnetRecord({
+        assetId,
+        targetAudience,
+        contactEmail,
+        ipHash,
+        leadId,
+    });
 
     // 7. Preparación de payloads estrictamente tipados para n8n
     const campusPayload: CampusLeadMagnetPayload = {
@@ -206,6 +246,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json(
         {
             ok: true,
+            traceId,
+            persisted,
             whatsappUrl,
             assetId,
             deliveryChannel: 'whatsapp' as const,

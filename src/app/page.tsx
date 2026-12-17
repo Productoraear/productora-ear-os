@@ -17,6 +17,11 @@ export const metadata: Metadata = {
     'Plataforma de contratación directa en 52 provincias de España: fincas verificadas, música en directo con Edwin Agudelo y producción técnica integral con fianza protegida.',
   alternates: {
     canonical: 'https://www.productoraear.com',
+    languages: {
+      'es-ES': 'https://www.productoraear.com',
+      en: 'https://www.productoraear.com/en',
+      'x-default': 'https://www.productoraear.com',
+    },
   },
   openGraph: {
     title: 'Productora EAR · Bodas, Eventos y Música en 52 Provincias',

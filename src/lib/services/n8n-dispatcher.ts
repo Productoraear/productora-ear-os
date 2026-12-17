@@ -33,7 +33,8 @@ export type N8nWebhookSlug =
     | 'dlq-retry'
     | 'campus-lead-magnet'
     | 'concierge-deferred-demand'
-    | 'concierge-whatsapp-dispatch';
+    | 'concierge-whatsapp-dispatch'
+    | 'security-iban-72h-alert';
 
 export interface CampusLeadMagnetPayload {
     assetId: string;

@@ -2662,6 +2662,48 @@ export function DynamicRoleBreakdownPanel({
           </div>
         </div>
 
+        {/* Desglose Técnico B2B en 4 Partidas (> 1.500 € · DCPRO + EVEN + MICE) */}
+        {isB2bOrB2g && activePricing.totalCents > 150000 ? (() => {
+          const totalCents = activePricing.totalCents;
+          const p1BaseCents = Math.round(totalCents * 0.45);
+          const p2ExtrasCents = Math.round(totalCents * 0.25);
+          const p3TechCents = Math.round(totalCents * 0.22);
+          const p4TransportCents = totalCents - p1BaseCents - p2ExtrasCents - p3TechCents;
+          return (
+            <div className="rounded-xl border border-[#ecb613]/30 bg-[#0d0d0b] p-4 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#ecb613]">
+                  Proforma Técnica B2B en 4 Partidas (&gt; 1.500 €)
+                </span>
+                <span className="font-mono text-[11px] text-[#BDBAB3] tabular-nums">
+                  Total desglosado: {formatEur(totalCents)}
+                </span>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2 text-xs">
+                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
+                  <p className="font-semibold text-[#FFFBF2]">1. Equipamiento base por tramo/aforo</p>
+                  <p className="font-mono text-[#ecb613] tabular-nums mt-0.5">{formatEur(p1BaseCents)}</p>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
+                  <p className="font-semibold text-[#FFFBF2]">2. Extras modulares (microfonía/mesa, LED, Sparkular/CO2)</p>
+                  <p className="font-mono text-[#ecb613] tabular-nums mt-0.5">{formatEur(p2ExtrasCents)}</p>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
+                  <p className="font-semibold text-[#FFFBF2]">3. Técnicos + montaje/desmontaje</p>
+                  <p className="text-[11px] text-[#BDBAB3]">
+                    Incluye 2 h conferencia / 3 h evento (+ suplemento hora extra)
+                  </p>
+                  <p className="font-mono text-[#ecb613] tabular-nums mt-0.5">{formatEur(p3TechCents)}</p>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
+                  <p className="font-semibold text-[#FFFBF2]">4. Transporte por distancia real (Haversine)</p>
+                  <p className="font-mono text-[#ecb613] tabular-nums mt-0.5">{formatEur(p4TransportCents)}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })() : null}
+
         {/* Botones de pago según temperatura y rol */}
         <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">
           {!exploring &&

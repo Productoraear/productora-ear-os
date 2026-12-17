@@ -20,6 +20,8 @@ import {
     CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { resolveEntityAsin } from '@/lib/entities/asin';
+import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
+import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
 
 const FINCAS_HUB_ASIN = resolveEntityAsin('finca', 'fincas-homologadas');
 
@@ -52,7 +54,11 @@ const OFFER_SCHEMA = {
     },
 };
 
-export default function FincasB2BPage() {
+export default async function FincasB2BPage() {
+    const fincasStats = await getLocalConversionStats({
+        category: 'Espacios / Fincas',
+        categoryLabel: 'Fincas y Venues para Eventos',
+    });
     return (
         <div
             data-ear-asin={FINCAS_HUB_ASIN}
@@ -251,7 +257,7 @@ export default function FincasB2BPage() {
                             <Building2 className="text-[#ecb613] shrink-0" size={24} />
                             <div>
                                 <h3 className="font-syne font-bold text-white text-sm">
-                                    Portal B2B de Homologación & Comparativa Bodas.net vs EAR OS
+                                    Portal B2B de Homologación para Fincas Productora EAR
                                 </h3>
                                 <p className="text-xs text-zinc-400 font-sans">
                                     Accede al simulador de Price-Match, cálculo de autofacturas a 7 días y formulario de Onboarding Express en 15 minutos.
@@ -269,6 +275,8 @@ export default function FincasB2BPage() {
 
                 <FincasB2BPortal />
             </section>
+
+            <LocalConversionInsightsBlock stats={fincasStats} />
         </div>
     );
 }

@@ -15,7 +15,9 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
+import crypto from 'node:crypto';
 import { prisma } from '@/lib/prisma';
+import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import {
   buildProviderFieldSet,
   groupProviderFields,
@@ -283,11 +285,88 @@ export async function upsertProviderPaymentMethod(args: {
     updatedBy: args.updatedBy.trim().slice(0, 120) || 'admin',
   };
 
+  const existingRow = await prisma.providerPaymentMethod.findUnique({
+    where: { uniq_provider_payment_kind: { providerSlug, kind } },
+    select: { reference: true },
+  });
+
   const row = await prisma.providerPaymentMethod.upsert({
     where: { uniq_provider_payment_kind: { providerSlug, kind } },
     create: { providerSlug, kind, ...data },
     update: data,
   });
+
+  // Alerta de seguridad PSD2/fraude si se modifica cuenta/IBAN a menos de 72 h de un evento/liquidación.
+  const referenceChanged =
+    existingRow !== null &&
+    data.reference !== null &&
+    existingRow.reference !== data.reference;
+  const isBankOrTransfer = kind === 'transferencia' || /iban|es\d{2}/i.test(data.reference ?? '');
+  if (isBankOrTransfer && (referenceChanged || existingRow === null)) {
+    try {
+      const now = new Date();
+      const plus72h = new Date(now.getTime() + 72 * 60 * 60 * 1000);
+      const [upcomingVendorBookings, upcomingProductionEvents] = await Promise.all([
+        prisma.vendorBooking.count({
+          where: {
+            status: { in: ['CONFIRMED', 'PENDING', 'LOCKED'] },
+            eventDate: { gte: now, lte: plus72h },
+          },
+        }),
+        prisma.productionEvent.count({
+          where: {
+            eventDate: { gte: now, lte: plus72h },
+          },
+        }),
+      ]);
+      const upcomingSettlements = upcomingVendorBookings + upcomingProductionEvents;
+      if (upcomingSettlements > 0) {
+        const alertTraceId = `iban72h_${crypto.randomBytes(4).toString('hex')}`;
+        const maskedRef = data.reference
+          ? `****${data.reference.replace(/\s+/g, '').slice(-4)}`
+          : '****';
+        await prisma.providerProfileField.upsert({
+          where: {
+            uniq_provider_field: {
+              providerSlug,
+              fieldKey: 'iban_change_alert_72h',
+            },
+          },
+          create: {
+            providerSlug,
+            fieldKey: 'iban_change_alert_72h',
+            valueText: JSON.stringify({
+              traceId: alertTraceId,
+              detectedAt: now.toISOString(),
+              upcomingSettlements,
+              maskedRef,
+            }),
+            category: 'fiscal_security',
+            updatedBy: data.updatedBy,
+          },
+          update: {
+            valueText: JSON.stringify({
+              traceId: alertTraceId,
+              detectedAt: now.toISOString(),
+              upcomingSettlements,
+              maskedRef,
+            }),
+            updatedBy: data.updatedBy,
+          },
+        });
+        fireAndForgetN8n('security-iban-72h-alert', {
+          event: 'IBAN_CHANGED_UNDER_72H_BEFORE_SETTLEMENT',
+          traceId: alertTraceId,
+          providerSlug,
+          upcomingSettlements,
+          maskedRef,
+          detectedAt: now.toISOString(),
+        });
+      }
+    } catch {
+      // No impide guardar el método de cobro si falta relación vendor_booking
+    }
+  }
 
   return {
     kind: row.kind,

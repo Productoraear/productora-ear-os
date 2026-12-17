@@ -10,71 +10,71 @@ export interface BlogPost {
 
 export const BLOG_POSTS: Record<string, BlogPost> = {
   "s-class-scoring": {
-    title: "S-Class Scoring System: Curatorial Intelligence",
+    title: "Criterio Curatorial Productora EAR: Excelencia Verificada",
     category: "Investigación",
     date: "14 May 2026",
     author: "Edwin Agudelo",
     readTime: "15 min",
     image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop",
     content: `
-      ## Curación de Élite: La Matriz S-Class
+      ## Curación Editorial: La Matriz de Excelencia Productora EAR
       
-      El sistema de scoring S-Class no es solo un filtro; es una declaración de intenciones. Basado en 15 años de experiencia curatorial del CEO Edwin Agudelo, este sistema evalúa a los artistas en 5 dimensiones críticas:
+      Nuestro sistema de evaluación curatorial no es un simple filtro; es un compromiso de calidad. Basado en más de 25 años de trayectoria escénica del director Edwin Agudelo, evalúa 5 dimensiones críticas:
       
       1. **Música:** Excelencia técnica y repertorio adaptado.
       2. **Logística:** Capacidad de despliegue y puntualidad.
       3. **Estética:** Presencia escénica y alineación con la marca.
-      4. **Equipo Técnico:** Calidad del rider y soporte humano.
+      4. **Equipo Técnico:** Calidad sonora y soporte humano.
       5. **Presencia:** Impacto emocional y gestión del público.
       
       ### Clasificación Jerárquica
       
-      * **S-CLASS ELITE (≥45/50):** El estándar de oro. Artistas que garantizan el éxito absoluto.
-      * **PREMIUM EAR (35-44):** Calidad superior con enfoque comercial.
+      * **CATEGORÍA EXCELENCIA (≥45/50):** El estándar de referencia para eventos singulares.
+      * **PREMIUM EAR (35-44):** Calidad superior con enfoque versátil.
       * **PROFESIONAL (25-34):** Solidez operativa para eventos estándar.
       
-      Esta matriz permite a EAR OS ofrecer una [Garantía de Autoridad](/blog/investigacion/recursive-path-engineering) que la competencia no puede replicar. Consulte nuestro [Catálogo S-Class](/artistas) para ver el roster certificado o utilice el [Cotizador Inteligente](/cotizador) para su próximo proyecto.
+      Esta matriz permite a Productora EAR ofrecer una [Garantía Editorial](/confianza) contrastable. Consulte nuestro [Catálogo Oficial](/artistas) para ver el elenco certificado o utilice el [Configurador de Presupuesto](/presupuesto) para su próximo proyecto.
     `
   },
   "recursive-path-engineering": {
-    title: "Recursive Path Engineering: Navigation Zero-Dead-End",
+    title: "Arquitectura de Experiencia sin Callejones sin Salida",
     category: "Arquitectura",
     date: "15 May 2026",
-    author: "Manus AI",
+    author: "Equipo Editorial EAR",
     readTime: "10 min",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop",
     content: `
       ## Eliminando Nodos Terminales
       
-      En la arquitectura web tradicional, el usuario a menudo llega a un "callejón sin salida" (footer o página sin enlaces relevantes). La ingeniería de **Recursive Path** elimina esto mediante una estructura de bucle infinito.
+      En la planificación tradicional de eventos, el cliente suele quedar atrapado entre directorios sin respuesta ni transparencia. Nuestra arquitectura editorial conecta cada necesidad con su solución real:
       
       ### El Bucle de 3 Nodos
       
-      Cada nodo del ecosistema EAR OS debe, por contrato arquitectónico, enlazar a otros 3 nodos de alta relevancia:
-      1. Un nodo de **Contexto**: [Metodología VIMUME](/vimume).
-      2. Un nodo de **Acción**: [Casos de Éxito](/blog/casos-clinicos).
-      3. Un nodo de **Conversión**: [Centro de Mando](/centro-mando).
+      Cada guía del ecosistema Productora EAR enlaza con tres herramientas reales:
+      1. **Propósito:** [Programa Social VIMUME](/vimume).
+      2. **Inspiración:** [Ensayos y Guías Campus](/blog).
+      3. **Acción:** [Presupuesto Multi-Servicio](/presupuesto).
       
-      Este sistema garantiza que la navegación nunca se detenga, aumentando el tiempo de sesión y la profundidad de marca. Explore nuestra [Soberanía Técnica](/soberania-tecnica) para más detalles.
+      Este sistema garantiza continuidad desde la primera consulta hasta la reserva protegida. Explore nuestra [Página de Confianza](/confianza) para más detalles.
     `
   },
   "atomic-reconstruction": {
-    title: "Case Study: Atomic Reconstruction",
+    title: "Metodología de Producción Integral EAR",
     category: "Casos Clínicos",
     date: "15 May 2026",
-    author: "Manus AI",
-    readTime: "20 min",
+    author: "Equipo Editorial EAR",
+    readTime: "14 min",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
     content: `
-      ## El Protocolo YOLO Alpha en Acción
+      ## Coordinación Precisa de Principio a Fin
       
-      La reconstrucción de EAR OS desde activos dispersos representó un desafío técnico de primer nivel. Usando el [Protocolo YOLO Alpha](/blog/tecnica-sonora/kv-cache-stability), logramos:
+      Orquestar múltiples proveedores requiere método, trazabilidad documental y control de tiempos. En Productora EAR integramos:
       
-      * **Deep Content Mining:** Recuperación de IP curatorial latente en backups locales.
-      * **Saneamiento de RAG:** Estructuración de 4 índices vectoriales ultra-optimizados.
-      * **Integración SAAS:** Unificación de 6 módulos operativos en una sola infraestructura Next.js.
+      * **Curación de Proveedores:** Fichas validadas en 52 provincias españolas.
+      * **Base de Conocimiento Editorial:** Guías prácticas listas para novios y profesionales.
+      * **Planificación Unificada:** Acceso directo desde [Mi Evento](/mi-evento) al plano de mesas y presupuesto cerrado.
       
-      Valor total de activos recuperados: **$800,000 USD**. Conozca más sobre nuestra [Estrategia Digital](/blog/impacto-social/digital-twin-strategy) o revise el [Dossier Institucional](/dossier).
+      Conozca nuestra [Estrategia de Gemelo Digital](/blog/impacto-social/digital-twin-strategy) o visite el [Directorio de Proveedores](/proveedores).
     `
   },
   "vimume-protocol-infrastructure": {
@@ -97,41 +97,41 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     `
   },
   "multi-role-transformation": {
-    title: "Multi-role Transformation: Success Patterns",
+    title: "Transformación Multi-Rol en Eventos de Alto Impacto",
     category: "Impacto Social",
     date: "15 May 2026",
-    author: "Manus AI",
+    author: "Equipo Editorial EAR",
     readTime: "14 min",
     image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop",
     content: `
-      ## El ADN de la Disrupción
+      ## Emparejamiento Inteligente y Contratación Protegida
       
-      EAR OS no reinventa la rueda; la optimiza mediante la absorción de patrones de éxito globales:
+      Productora EAR combina tres capacidades en un solo flujo transparente:
       
-      * **Uber Pattern:** Búsqueda geolocalizada y matching de oferta/demanda en tiempo real.
-      * **Airbnb Pattern:** Sistema de confianza basado en [Scoring S-Class](/blog/investigacion/s-class-scoring) y reviews curadas.
-      * **Tinder Pattern:** Interfaz de selección rápida para matching emocional artista-cliente.
+      * **Geolocalización Real:** Cobertura por provincia y radio operativo verificable.
+      * **Retención Protegida:** Garantía de reserva de fecha con fianza deducible.
+      * **Cesta Multi-Servicio:** Un único presupuesto coordinado entre espacio, gastronomía y música.
       
-      Esta combinación crea un [Market Network](/marketplace) imbatible. Vea cómo nos comparamos con [Bodas.net](/blog/impacto-social/digital-twin-strategy) en nuestra vertical de eventos.
+      Explore nuestro [Directorio Oficial](/proveedores) o calcule su [Presupuesto a Medida](/presupuesto).
     `
   },
   "digital-twin-strategy": {
-    title: "Digital Twin Strategy vs Bodas.net",
+    title: "Contratación Directa vs Directorios Tradicionales",
     category: "Impacto Social",
     date: "15 May 2026",
     author: "Edwin Agudelo",
     readTime: "11 min",
     image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop",
     content: `
-      ## Guerra de Verticales
+      ## Evolución del Sector Nupcial y Corporativo
       
-      Bodas.net domina el mercado con 63k proveedores, pero su tecnología es estática. EAR OS lanza su **Gemelo Digital** con:
+      Los directorios convencionales muestran listados estáticos y publicidad cruzada. Productora EAR ofrece un modelo de contratación directa con precio cerrado:
       
-      1. **Búsqueda Semántica:** [RAG_EVENTOS](/blog/tecnica-sonora/astra-neural-engine) entiende la intención, no solo palabras clave.
-      2. **S-Class Superiority:** Solo los mejores artistas acceden al primer nivel de visibilidad.
-      3. **Contexto Clínico:** Única plataforma que ofrece [Bodas VIMUME](/blog/casos-clinicos/vimume-protocol-infrastructure) para público senior.
+      1. **Búsqueda por Necesidad Real:** Encuentre disponibilidad por fecha, aforo e invitados.
+      2. **Garantía Profesional:** Solo profesionales verificados con documentación en regla.
+      3. **Compromiso Social:** Cada contratación impulsa el programa [VIMUME](/vimume) para residencias de mayores.
       
-      Inicie su [Cotización B2B](/cotizador) ahora o explore el [Arsenal de Marketing](/arsenal).
+      Inicie su [Configuración de Presupuesto](/presupuesto) ahora o consulte nuestros [Proveedores Verificados](/proveedores).
     `
   },
   "institutional-sovereignty": {
@@ -154,41 +154,41 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     `
   },
   "sovereign-seo-territorial": {
-    title: "Sovereign SEO: Territorial Dominance",
+    title: "Presencia Territorial en las 52 Provincias",
     category: "B2G Strategy",
     date: "15 May 2026",
-    author: "Manus AI",
+    author: "Equipo Editorial EAR",
     readTime: "9 min",
     image: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?q=80&w=1200&auto=format&fit=crop",
     content: `
-      ## Dominancia en Google: El Enjambre de 2,100 Landings
+      ## Cobertura Local Real por Provincia
       
-      No basta con estar en la primera página; hay que ser la página. Nuestra estrategia de **SEO Soberano** incluye:
+      Cada territorio tiene horarios, normativas acústicas y gastronomía propia. Nuestro directorio adapta la selección a cada provincia:
       
-      1. **Nodos Locales:** Una landing optimizada por cada provincia y servicio en España.
-      2. **Schema Markup Extremo:** Datos estructurados que garantizan [Rich Snippets](/blog/tecnica-sonora/kv-cache-stability).
-      3. **Vampirization Engine:** Reutilización de contenido de alta autoridad para nutrir el ecosistema local.
+      1. **Nodos Locales:** Información real por provincia y tipo de celebración.
+      2. **Transparencia:** Datos verificados sin promesas genéricas.
+      3. **Guías Campus:** Recursos prácticos actualizados para parejas y empresas.
       
-      Vea un ejemplo en [Madrid / Música para Bodas](/madrid/musica-bodas) o explore nuestra [Infraestructura de Búsqueda](/infraestructura).
+      Explore las opciones de [Mariachis y Música por Provincia](/mariachis) o diseñe su [Presupuesto Online](/presupuesto).
     `
   },
   "astra-neural-engine": {
-    title: "Astra Neural Engine: AI Logistics",
+    title: "Asistente de Contratación y Logística Inteligente",
     category: "Técnica Sonora",
     date: "15 May 2026",
-    author: "Manus AI",
+    author: "Equipo Editorial EAR",
     readTime: "16 min",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop",
     content: `
-      ## El Cerebro de EAR OS
+      ## Asistencia Basada en Datos Verificados
       
-      Astra Neural Engine orquestra el conocimiento disperso mediante un pipeline RAG (Retrieval-Augmented Generation) de alto rendimiento.
+      Nuestro asistente responde únicamente con tarifas, coberturas y guías verificadas:
       
-      * **Recuperación Semántica:** matching de alta fidelidad entre consulta y corpus.
-      * **Razonamiento Contextual:** El motor Astra utiliza el [Kernel EAR OS](/blog/investigacion/recursive-path-engineering) para dar respuestas estratégicas.
-      * **Type-Safe End-to-End:** Integración total con [tRPC](/blog/tecnica-sonora/kv-cache-stability) para máxima seguridad y velocidad.
+      * **Recuperación Precisa:** Consulta guías de planificación, riders técnicos y protocolos municipales.
+      * **Razonamiento Estructurado:** Orientación clara por formato, fecha y provincia.
+      * **Escala Humana 24/7:** Derivación inmediata a Centralita cuando el evento requiere atención personalizada.
       
-      Pruebe el [Chat del Centro de Mando](/centro-mando) o revise nuestra [Soberanía Técnica](/soberania-tecnica).
+      Pruebe nuestro [Configurador de Presupuesto](/presupuesto) o conozca a [Edwin Agudelo](/artistas/edwin-agudelo).
     `
   },
   "kv-cache-stability": {

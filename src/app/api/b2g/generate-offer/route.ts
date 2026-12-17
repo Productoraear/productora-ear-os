@@ -20,7 +20,6 @@ import {
     LIMITE_B2G_LCSP_EUR,
     LIMITE_SPL_DB,
     VAT_RATE,
-    WATTS_PER_PAX,
 } from '@/lib/constants/ear-os-ssot';
 import {
     MoneyContractError,
@@ -163,6 +162,10 @@ export async function POST(req: NextRequest) {
 
         const vat = breakdownWithVat(verdict.amountCents, VAT_RATE);
 
+        const isEdwinSpecificTender = /edwin[\s-]+agudelo/i.test(
+            `${tender.expediente_id} ${tender.objeto_contrato}`,
+        );
+
         const dossierContent = {
             id: `DOSSIER-${tender.expediente_id}`,
             fecha_emision: new Date().toISOString(),
@@ -171,7 +174,9 @@ export async function POST(req: NextRequest) {
             provincia: tender.provincia,
             objeto_contrato: tender.objeto_contrato,
             marco_legal: 'Artículo 118 Ley 9/2017 LCSP (Contratos Menores de Servicios)',
-            adjudicatario_propuesto: 'Productora EAR S.L. / Edwin Agudelo (Exclusividad Art. 168.a.2º LCSP)',
+            adjudicatario_propuesto: isEdwinSpecificTender
+                ? 'Productora EAR Audiovisual S.L. / Edwin Agudelo'
+                : 'Productora EAR Audiovisual S.L. (Contrato menor Art. 118 LCSP)',
             desglose_economico_final: {
                 base_imponible_cents: vat.baseCents,
                 iva_21_cents: vat.vatCents,
@@ -184,9 +189,8 @@ export async function POST(req: NextRequest) {
             prescripcion_tecnica: {
                 rider:
                     tender.prescripcion_tecnica?.rider_acustico ||
-                    'Bose F1 Model 812 Dual Array + Subgraves F1 + Microfonía Shure Axient Digital',
-                presion_acustica: `${WATTS_PER_PAX} W/pax homologada (< ${LIMITE_SPL_DB} dB SPL en perímetro)`,
-                artista_exclusivo: 'Edwin Agudelo (Exclusividad Art. 168.a.2º LCSP)',
+                    'Sistema profesional calibrado de refuerzo sonoro y microfonía inalámbrica homologada',
+                presion_acustica: `Control sonométrico calibrado (< ${LIMITE_SPL_DB} dB SPL en perímetro según Ley 37/2003 del Ruido)`,
                 seguro_rc: 'Póliza Responsabilidad Civil 1.000.000 EUR (vigente)',
             },
             memorias: {

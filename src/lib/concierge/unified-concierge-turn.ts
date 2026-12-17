@@ -1,3 +1,5 @@
+import { prisma } from '@/lib/prisma';
+import { searchCampusAssets } from '@/lib/campus/campus-catalog';
 import {
   buildRomuDeterministicReply,
   buildRomuSystemPromptBlock,
@@ -79,7 +81,13 @@ export function runUnifiedConciergeTurn(
     ? 'HANDOFF'
     : analysis.stage;
 
-  const systemPromptBlock = buildRomuSystemPromptBlock({ analysis });
+  const campusContextBlock = buildCampusConciergeSnippet(input.message);
+  const systemPromptBlock = [
+    buildRomuSystemPromptBlock({ analysis }),
+    campusContextBlock,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 
   const sanitizePublicText = (rawText: string): string =>
     sanitizeConciergePublicReply(rawText, {
@@ -153,4 +161,118 @@ export function appendWhatsAppThreadTurn(
 
 export function clearWhatsAppThread(from: string): void {
   waThreads.delete(normalizeWaPhoneKey(from));
+}
+
+const CONCIERGE_THREADS_SLUG = '__concierge_threads__';
+
+export function buildCampusConciergeSnippet(message: string): string {
+  const hits = searchCampusAssets(message, 2);
+  if (hits.length === 0) return '';
+  const summary = hits
+    .map((hit) => `- ${hit.titulo}: ${hit.resumenEjecutivo} (Guía disponible en /blog#${hit.slug})`)
+    .join('\n');
+  return `[GUÍAS EDITORIALES CAMPUS DISPONIBLES]\n${summary}`;
+}
+
+/**
+ * Persistencia compartida Web <-> WhatsApp en PostgreSQL (`ProviderProfileField`)
+ * manteniendo la caché en RAM sincronizada para baja latencia.
+ */
+export async function loadPersistentConciergeThread(threadKey: string): Promise<RomuHistoryTurn[]> {
+  const normalized = normalizeWaPhoneKey(threadKey);
+  if (!normalized) return [];
+  const inRam = getWhatsAppThreadHistory(normalized);
+  try {
+    const row = await prisma.providerProfileField.findUnique({
+      where: {
+        uniq_provider_field: {
+          providerSlug: CONCIERGE_THREADS_SLUG,
+          fieldKey: `thread:${normalized.slice(0, 80)}`,
+        },
+      },
+      select: { valueText: true, updatedAt: true },
+    });
+    if (!row || !row.valueText) return inRam;
+    if (Date.now() - row.updatedAt.getTime() > WHATSAPP_THREAD_TTL_MS) {
+      return [];
+    }
+    const parsed: unknown = JSON.parse(row.valueText);
+    if (!Array.isArray(parsed)) return inRam;
+    const dbTurns: RomuHistoryTurn[] = parsed
+      .filter((entry): entry is RomuHistoryTurn => {
+        if (typeof entry !== 'object' || entry === null) return false;
+        const candidate = entry as Record<string, unknown>;
+        return (
+          (candidate.role === 'user' || candidate.role === 'assistant') &&
+          typeof candidate.content === 'string'
+        );
+      })
+      .slice(-CONCIERGE_MAX_HISTORY_TURNS);
+    if (dbTurns.length > inRam.length) {
+      waThreads.set(normalized, { turns: dbTurns, updatedAt: row.updatedAt.getTime() });
+      return dbTurns;
+    }
+    return inRam.length > 0 ? inRam : dbTurns;
+  } catch {
+    return inRam;
+  }
+}
+
+export async function appendPersistentConciergeTurn(
+  threadKey: string,
+  userMessage: string,
+  assistantReply: string,
+): Promise<RomuHistoryTurn[]> {
+  const normalized = normalizeWaPhoneKey(threadKey);
+  if (!normalized) return [];
+  const existing = await loadPersistentConciergeThread(normalized);
+  const next: RomuHistoryTurn[] = [
+    ...existing,
+    { role: 'user' as const, content: userMessage.slice(0, 1200) },
+    { role: 'assistant' as const, content: assistantReply.slice(0, 1200) },
+  ].slice(-CONCIERGE_MAX_HISTORY_TURNS);
+
+  waThreads.set(normalized, { turns: next, updatedAt: Date.now() });
+
+  try {
+    await prisma.providerProfileField.upsert({
+      where: {
+        uniq_provider_field: {
+          providerSlug: CONCIERGE_THREADS_SLUG,
+          fieldKey: `thread:${normalized.slice(0, 80)}`,
+        },
+      },
+      create: {
+        providerSlug: CONCIERGE_THREADS_SLUG,
+        fieldKey: `thread:${normalized.slice(0, 80)}`,
+        valueText: JSON.stringify(next),
+        category: 'concierge',
+        updatedBy: 'concierge-unified',
+      },
+      update: {
+        valueText: JSON.stringify(next),
+        updatedBy: 'concierge-unified',
+      },
+    });
+  } catch {
+    // No bloquea respuesta si PostgreSQL estuviera temporalmente degradado
+  }
+
+  return next;
+}
+
+export async function clearPersistentConciergeThread(threadKey: string): Promise<void> {
+  const normalized = normalizeWaPhoneKey(threadKey);
+  clearWhatsAppThread(normalized);
+  if (!normalized) return;
+  try {
+    await prisma.providerProfileField.deleteMany({
+      where: {
+        providerSlug: CONCIERGE_THREADS_SLUG,
+        fieldKey: `thread:${normalized.slice(0, 80)}`,
+      },
+    });
+  } catch {
+    // Silencioso si no existía o degradado
+  }
 }

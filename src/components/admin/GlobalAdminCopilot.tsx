@@ -1,18 +1,37 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Sparkles, X, ChevronRight, Zap, Bot } from 'lucide-react';
+import { Sparkles, X, ChevronRight, Zap, Bot, Loader2, Send } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
-const IDLE_TIMEOUT_MS = 5000;
+const IDLE_TIMEOUT_MS = 12000;
+
+interface TrojanTelemetrySummary {
+  enterpriseFieldsActive?: number;
+  enterpriseFieldsTarget?: number;
+  clientFieldsActive?: number;
+  clientFieldsTarget?: number;
+  overallProgressPct?: number;
+  commitSha?: string;
+}
+
+interface RagPreviewHit {
+  id: string;
+  title: string;
+  snippet: string;
+}
 
 export default function GlobalAdminCopilot(): React.JSX.Element {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [contextMessage, setContextMessage] = useState<string>(
-    'Analizando contexto operativo del sistema...'
+    'Analizando contexto operativo del sistema...',
   );
   const [quickOptions, setQuickOptions] = useState<string[]>([]);
+  const [telemetry, setTelemetry] = useState<TrojanTelemetrySummary | null>(null);
+  const [customQuery, setCustomQuery] = useState<string>('');
+  const [busyAction, setBusyAction] = useState<boolean>(false);
+  const [actionResult, setActionResult] = useState<string | null>(null);
 
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -21,27 +40,49 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
   const evaluateContext = useCallback((path: string): void => {
     if (path.includes('/admin/sourcing')) {
       setContextMessage(
-        'Módulo Sourcing activo. Detecto control de tesorería y pipeline de proveedores homologados.'
+        'Módulo Sourcing activo. Supervisión de tesorería y red de proveedores homologados.',
       );
       setQuickOptions([
-        'Cargar partidas estándar para boda de 120 pax (Finca + Catering + Rider)',
-        'Revisar clientes con aniversario inminente (Copiloto Outreach LTV)',
-        'Verificar el checklist de puertas de producción en campo',
+        'Rider estándar para evento de 120 invitados',
+        'Presupuesto multi-servicio con fianza protegida',
+        'Verificar checklist de producción en finca',
       ]);
     } else if (path.includes('/admin/directorio')) {
-      setContextMessage('Cabina de Directorio Homologado S-Class activa.');
+      setContextMessage('Cabina de Directorio Homologado Productora EAR activa.');
       setQuickOptions([
-        'Auditar proveedores con póliza de seguro RC próxima a caducar',
-        'Vampirizar y migrar nuevos registros desde bases de datos externas',
-        'Exportar catálogo homologado en formato CSV para la finca',
+        'Auditar seguros de responsabilidad civil próximos a caducar',
+        'Importar y normalizar nuevos registros de catálogo',
+        'Checklist documental para onboarding de fincas',
+      ]);
+    } else if (path.includes('/admin/artistas')) {
+      setContextMessage('Consola de Control Multimedia de Artistas activa.');
+      setQuickOptions([
+        'Requisitos de ficha artística y caché mínimo oficial',
+        'Protocolo acústico preventivo en recintos',
+        'Calendario y bloqueo de fechas por depósito',
       ]);
     } else {
-      setContextMessage('Centro de mando EAR OS en modo soberano.');
+      setContextMessage('Centro de mando Productora EAR conectado a telemetría y RAG.');
       setQuickOptions([
-        'Calcular margen neto proyectado para evento corporativo B2G',
-        'Sincronizar base de datos Supabase con archivos locales de respaldo',
-        'Redactar cláusula de potencia eléctrica para contrato de rider',
+        'Contratación menor municipal Art. 118 LCSP',
+        'Protocolo social VIMUME para residencias',
+        'Flujo de retención 24 h y liberación post-evento',
       ]);
+    }
+  }, []);
+
+  const loadTelemetry = useCallback(async (): Promise<void> => {
+    try {
+      const res = await fetch('/api/admin/trojan-progress', {
+        method: 'GET',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as TrojanTelemetrySummary;
+      setTelemetry(data);
+    } catch {
+      // Silencioso si el endpoint admin aún está cargando o sin sesión
     }
   }, []);
 
@@ -76,33 +117,67 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
   }, [pathname, evaluateContext]);
 
   useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
+    if (!isOpen) return;
+    void loadTelemetry();
 
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
         event.preventDefault();
         setIsOpen(false);
-        if (toggleButtonRef.current !== null) {
-          toggleButtonRef.current.focus();
-        }
+        toggleButtonRef.current?.focus();
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
-
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, loadTelemetry]);
 
-  const handleOptionClick = useCallback((option: string): void => {
-    if (typeof window !== 'undefined') {
-      window.alert(`[EAR OS Copiloto]: Ejecutando acción -> "${option}"`);
+  const executeQuery = useCallback(async (queryText: string): Promise<void> => {
+    const clean = queryText.trim();
+    if (!clean) return;
+    setBusyAction(true);
+    setActionResult(null);
+    try {
+      const res = await fetch('/api/rag/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: clean, limit: 3 }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) {
+        setActionResult(`Consulta completada con código HTTP ${res.status}.`);
+        return;
+      }
+      const data = (await res.json()) as {
+        results?: RagPreviewHit[];
+        source?: string;
+      };
+      const hits = data.results ?? [];
+      if (hits.length === 0) {
+        setActionResult(`Sin coincidencias directas en el índice para "${clean}".`);
+      } else {
+        setActionResult(
+          hits
+            .map((hit, i) => `${i + 1}. ${hit.title}: ${hit.snippet}`)
+            .join('\n'),
+        );
+      }
+    } catch {
+      setActionResult('Tiempo de espera agotado al consultar el índice de conocimiento.');
+    } finally {
+      setBusyAction(false);
     }
-    setIsOpen(false);
   }, []);
+
+  const handleOptionClick = useCallback(
+    (option: string): void => {
+      setCustomQuery(option);
+      void executeQuery(option);
+    },
+    [executeQuery],
+  );
 
   const handleToggle = useCallback((): void => {
     evaluateContext(pathname);
@@ -111,9 +186,7 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
 
   const handleClose = useCallback((): void => {
     setIsOpen(false);
-    if (toggleButtonRef.current !== null) {
-      toggleButtonRef.current.focus();
-    }
+    toggleButtonRef.current?.focus();
   }, []);
 
   return (
@@ -129,12 +202,7 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
         aria-haspopup="dialog"
         aria-label={isOpen ? 'Cerrar Copiloto Global EAR OS' : 'Abrir Copiloto Global EAR OS'}
       >
-        <Sparkles
-          className="w-4 h-4 animate-spin"
-          style={{ animationDuration: '4s' }}
-          aria-hidden="true"
-          focusable="false"
-        />
+        <Sparkles className="w-4 h-4" aria-hidden="true" focusable="false" />
         <span>Copiloto IA</span>
       </button>
 
@@ -163,10 +231,12 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
                     id="global-admin-copilot-title"
                     className="text-xs font-mono font-bold text-amber-400 block"
                   >
-                    COPILOTO GLOBAL EAR OS
+                    COPILOTO OPERATIVO EAR OS
                   </span>
                   <span className="text-[10px] text-neutral-400 font-mono">
-                    Asistencia Reactiva (Contexto Automático)
+                    {telemetry?.overallProgressPct !== undefined
+                      ? `Progreso: ${telemetry.overallProgressPct}% · Emp ${telemetry.enterpriseFieldsActive ?? 0}/${telemetry.enterpriseFieldsTarget ?? 397} · Cli ${telemetry.clientFieldsActive ?? 0}/${telemetry.clientFieldsTarget ?? 604}`
+                      : 'Asistencia Contextual en Vivo'}
                   </span>
                 </div>
               </div>
@@ -190,12 +260,47 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
               {contextMessage}
             </p>
 
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void executeQuery(customQuery);
+              }}
+              className="flex items-center gap-2"
+            >
+              <input
+                type="text"
+                value={customQuery}
+                onChange={(e) => setCustomQuery(e.target.value)}
+                placeholder="Consultar base RAG o protocolos..."
+                aria-label="Consulta al Copiloto Admin"
+                className="flex-1 rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-2 text-xs text-neutral-100 placeholder:text-neutral-500 focus:border-amber-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={busyAction}
+                aria-label="Enviar consulta al Copiloto"
+                className="inline-flex items-center justify-center rounded-lg bg-[#ecb613] p-2 text-neutral-950 hover:bg-amber-300 disabled:opacity-50"
+              >
+                {busyAction ? (
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
+            </form>
+
+            {actionResult && (
+              <pre className="whitespace-pre-wrap rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3 text-[11px] font-sans text-emerald-200 max-h-40 overflow-y-auto">
+                {actionResult}
+              </pre>
+            )}
+
             <div className="space-y-1.5 pt-1">
               <span
                 id="global-admin-copilot-options-label"
                 className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block"
               >
-                Opciones recomendadas:
+                Consultas rápidas recomendadas:
               </span>
               <div
                 role="group"

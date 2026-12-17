@@ -25,9 +25,15 @@ import {
   type OfficialCpvCode,
   type OfficialCpvEntry,
 } from './municipal-fast-track-engine';
+import {
+  buildPlacspFourBlocks,
+  classifyB2gContract,
+  type B2gContractClassification,
+  type PlacspFourBlocks,
+} from './placsp-dossier-shared';
 
-export { OFFICIAL_B2G_CPV_CODES, B2GLcspPreventiveCeilingError };
-export type { OfficialCpvCode, OfficialCpvEntry };
+export { OFFICIAL_B2G_CPV_CODES, B2GLcspPreventiveCeilingError, buildPlacspFourBlocks, classifyB2gContract };
+export type { OfficialCpvCode, OfficialCpvEntry, B2gContractClassification, PlacspFourBlocks };
 
 export interface PliegoLcspInput {
   expedienteNumber?: string;
@@ -88,6 +94,8 @@ export interface PliegoLcspDocument {
   acousticTechnicalMemory: PliegoAcousticTechnicalMemory;
   vimumeSocialReturn: PliegoVimumeSocialReturn;
   legalClauses: string[];
+  contractClassification: B2gContractClassification;
+  placspFourBlocks: PlacspFourBlocks;
   contractor: {
     name: string;
     cif: string;
@@ -166,6 +174,19 @@ export function compilePliegoMenorLcsp(input: PliegoLcspInput): PliegoLcspDocume
   const hashContent = `${expedienteNumber}:${input.ayuntamientoName}:${baseAmountEur}:${input.contractorCif}:${input.eventDate}:${cpvCodes.map((c) => c.code).join(',')}:${WATTS_PER_PAX}:${LIMITE_SPL_DB}:${vimumeAmountEur}`;
   const sha256Seal = crypto.createHash('sha256').update(hashContent).digest('hex');
 
+  const placspFourBlocks = buildPlacspFourBlocks({
+    expedienteNumber,
+    ayuntamientoName: input.ayuntamientoName,
+    concejalia: input.concejalía,
+    dir3Code: input.dir3Code,
+    eventName: input.eventName,
+    eventDate: input.eventDate,
+    serviceDescription: input.serviceDescription,
+    baseAmountEur,
+    cpvSummary,
+    contractorName: input.contractorName,
+  });
+
   return {
     expedienteNumber,
     header: {
@@ -192,6 +213,8 @@ export function compilePliegoMenorLcsp(input: PliegoLcspInput): PliegoLcspDocume
     acousticTechnicalMemory,
     vimumeSocialReturn,
     legalClauses,
+    contractClassification: placspFourBlocks.classification,
+    placspFourBlocks,
     contractor: {
       name: input.contractorName,
       cif: input.contractorCif,

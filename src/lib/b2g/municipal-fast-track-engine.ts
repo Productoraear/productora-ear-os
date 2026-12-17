@@ -27,8 +27,18 @@ export type B2GProgramType = 'FESTEJOS_POPULARES' | 'VIMUME_SENIOR_40HZ' | 'GALA
 export type OfficialCpvCode =
   | '92312000-1'
   | '92312100-2'
+  | '92312140-4'
+  | '92300000-4'
+  | '79952000-2'
   | '79952100-3'
-  | '85312100-0';
+  | '85311100-3'
+  | '85312100-0'
+  | '32342410-9'
+  | '38652120-2'
+  | '92000000-1'
+  | '92331210-1'
+  | '51310000-8'
+  | '31527200-8';
 
 export interface OfficialCpvEntry {
   readonly code: OfficialCpvCode;
@@ -36,7 +46,7 @@ export interface OfficialCpvEntry {
   readonly scope: string;
 }
 
-/** Catálogo oficial de códigos CPV vinculados a contratación menor B2G EAR OS. */
+/** Catálogo oficial de códigos CPV vinculados a contratación pública B2G Productora EAR (PLACSP). */
 export const OFFICIAL_B2G_CPV_CODES: readonly OfficialCpvEntry[] = Object.freeze([
   Object.freeze({
     code: '92312000-1',
@@ -45,18 +55,68 @@ export const OFFICIAL_B2G_CPV_CODES: readonly OfficialCpvEntry[] = Object.freeze
   }),
   Object.freeze({
     code: '92312100-2',
-    title: 'Servicios de producción musical / espectáculos',
-    scope: 'Producción técnica audiovisual, escénica y espectáculos municipales',
+    title: 'Servicios artísticos de cantantes',
+    scope: 'Interpretación vocal solista, gala y producción escénica',
+  }),
+  Object.freeze({
+    code: '92312140-4',
+    title: 'Servicios artísticos de orquestas y grupos musicales',
+    scope: 'Agrupaciones musicales, mariachis y conjuntos en directo',
+  }),
+  Object.freeze({
+    code: '92300000-4',
+    title: 'Servicios de entretenimiento y espectáculos',
+    scope: 'Programación de espectáculos municipales y galas culturales',
+  }),
+  Object.freeze({
+    code: '79952000-2',
+    title: 'Servicios de eventos',
+    scope: 'Organización logística y coordinación integral de eventos públicos',
   }),
   Object.freeze({
     code: '79952100-3',
     title: 'Organización de eventos culturales',
-    scope: 'Coordinación integral de ciclos culturales, galas y festejos públicos',
+    scope: 'Ciclos culturales, festivales y celebraciones institucionales',
+  }),
+  Object.freeze({
+    code: '85311100-3',
+    title: 'Servicios de bienestar social para ancianos',
+    scope: 'Intervención musical y estimulación cognitiva VIMUME en residencias',
   }),
   Object.freeze({
     code: '85312100-0',
-    title: 'Servicios sociales / retorno social VIMUME 10%',
-    scope: 'Programa de retorno social VIMUME (10% del Split Soberano) en centros y comunidad',
+    title: 'Servicios sociales y centros de día VIMUME',
+    scope: 'Programa de retorno social VIMUME en centros y comunidad',
+  }),
+  Object.freeze({
+    code: '32342410-9',
+    title: 'Equipos de sonido y megafonía',
+    scope: 'Suministro técnico y sonorización de espacios municipales',
+  }),
+  Object.freeze({
+    code: '38652120-2',
+    title: 'Videoproyectores y sistemas audiovisuales',
+    scope: 'Equipamiento de proyección y pantallas para actos públicos',
+  }),
+  Object.freeze({
+    code: '92000000-1',
+    title: 'Servicios de esparcimiento y culturales',
+    scope: 'Dinamización cultural y agenda festiva municipal',
+  }),
+  Object.freeze({
+    code: '92331210-1',
+    title: 'Servicios de animación infantil y ferias',
+    scope: 'Programación familiar y actividades en ferias municipales',
+  }),
+  Object.freeze({
+    code: '51310000-8',
+    title: 'Instalación de equipos de radio, TV, sonido y vídeo',
+    scope: 'Montaje técnico audiovisual en dependencias y plazas municipales',
+  }),
+  Object.freeze({
+    code: '31527200-8',
+    title: 'Iluminación festiva y ornamental',
+    scope: 'Iluminación escénica y artística para celebraciones municipales',
   }),
 ]);
 

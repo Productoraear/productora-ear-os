@@ -25,6 +25,8 @@ import {
   MARIACHI_LANDINGS,
   MARIACHI_LANDING_BY_SLUG,
 } from '@/lib/mariachi/mariachiLandingCatalog';
+import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
+import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL || 'https://www.productoraear.com';
@@ -331,6 +333,11 @@ export default async function MariachiOccasionOrProvincePage({
   }
 
   const provinceName = formatProvinceTitle(decoded);
+  const localStats = await getLocalConversionStats({
+    province: provinceName,
+    category: 'Música',
+    categoryLabel: 'Mariachis y Música en Directo',
+  });
   const provinceJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -349,6 +356,15 @@ export default async function MariachiOccasionOrProvincePage({
           name: 'Productora EAR',
           telephone: `+${cleanDigits}`,
         },
+        ...(localStats.canEmitAggregateRating && localStats.averageRating !== null
+          ? {
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: localStats.averageRating.toFixed(1),
+                reviewCount: localStats.reviewCount,
+              },
+            }
+          : {}),
         offers: {
           '@type': 'Offer',
           priceCurrency: 'EUR',
@@ -403,6 +419,8 @@ export default async function MariachiOccasionOrProvincePage({
             </a>
           </div>
         </header>
+
+        <LocalConversionInsightsBlock stats={localStats} />
 
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-[#FFFBF2]">

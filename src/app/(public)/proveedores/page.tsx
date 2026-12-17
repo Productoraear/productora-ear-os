@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ProveedoresDirectoryClient } from '@/components/providers/ProveedoresDirectoryClient';
 import { PROVIDERS_GRAND_TOTAL } from '@/lib/constants/providers-manifest';
 import {
@@ -13,8 +14,24 @@ import {
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
 } from '@/lib/providers/directory-search-server';
+import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
+import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Directorio de Fincas, Artistas y Proveedores | Productora EAR',
+  description:
+    'Explora fincas verificadas, catering, música en directo y proveedores homologados en 52 provincias de España con fianza protegida.',
+  alternates: {
+    canonical: 'https://www.productoraear.com/proveedores',
+    languages: {
+      'es-ES': 'https://www.productoraear.com/proveedores',
+      en: 'https://www.productoraear.com/en#directory',
+      'x-default': 'https://www.productoraear.com/proveedores',
+    },
+  },
+};
 
 interface ProveedoresPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -60,6 +77,12 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
     q: initialQuery || null,
     page: initialPage,
     limit: 24,
+  });
+
+  const localStats = await getLocalConversionStats({
+    province: initialProvince || null,
+    category: initialCategory === 'ALL' ? null : initialCategory,
+    categoryLabel: initialCategory === 'ALL' ? 'Proveedores de Eventos' : initialCategory,
   });
 
   const config = getVarenoEditorialConfig();
@@ -118,6 +141,7 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         initialProviders={initialProviders}
         initialTotal={searchResult.total}
       />
+      <LocalConversionInsightsBlock stats={localStats} />
     </>
   );
 }

@@ -72,7 +72,7 @@ export default function FincasB2BPortal() {
   const [selectedFinca, setSelectedFinca] = useState<FincaHomologada | null>(null);
 
   // Estados del Pacto de 100 Fundadores & Simulador Price-Match
-  const [previousPortal, setPreviousPortal] = useState<string>('Bodas.net');
+  const [previousPortal, setPreviousPortal] = useState<string>('Portal Generalista');
   const [previousMonthlyFee, setPreviousMonthlyFee] = useState<number>(250);
   const [founderHorizonYears, setFounderHorizonYears] = useState<number>(5);
   const [founderAnnualWeddings, setFounderAnnualWeddings] = useState<number>(20);
@@ -120,7 +120,7 @@ export default function FincasB2BPortal() {
     accesoConvoy14Plazas: true,
     // Campos del Pacto 100 Fundadores
     isFounderPactApplied: true,
-    portalAnterior: 'Bodas.net',
+    portalAnterior: 'Portal Generalista',
     cuotaAnteriorEurMes: 250,
   });
   const [onboardingResult, setOnboardingResult] = useState<B2BHomologacionResponse | null>(null);
@@ -288,7 +288,7 @@ export default function FincasB2BPortal() {
                 </span>
               </h1>
               <p className="text-white/70 text-sm sm:text-base max-w-3xl leading-relaxed">
-                Acceso reservado a directores y propietarios de fincas. Si estás pagando cuotas en Bodas.net o portales tradicionales, <strong>igualamos tu tarifa mensual como cuota vitalicia congelada (0% IPC)</strong>, garantizamos que ningún competidor se anunciará en tu ficha y te liquidamos de <strong>10% al 15% de comisión por cada banquete</strong> vía SEPA en 7 días.
+                Acceso reservado a directores y propietarios de fincas. Si estás pagando cuotas en portales tradicionales o directorios generalistas, <strong>igualamos tu tarifa mensual como cuota vitalicia congelada (0% IPC)</strong>, garantizamos que ningún competidor se anunciará en tu ficha y te liquidamos de <strong>10% al 15% de comisión por cada banquete</strong> vía SEPA en 7 días.
               </p>
             </div>
 
@@ -503,8 +503,8 @@ export default function FincasB2BPortal() {
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
-                      { name: 'Bodas.net', fee: 250 },
-                      { name: 'Zankyou', fee: 180 },
+                      { name: 'Portal Generalista', fee: 250 },
+                      { name: 'Directorio Nupcial', fee: 180 },
                       { name: 'Guía Regional', fee: 120 },
                       { name: 'Personalizado', fee: previousMonthlyFee },
                     ].map((p) => (
@@ -728,7 +728,7 @@ export default function FincasB2BPortal() {
                   <thead>
                     <tr className="border-b border-white/10 text-zinc-400 uppercase text-[11px]">
                       <th className="py-3 px-4">Concepto Evaluado</th>
-                      <th className="py-3 px-4 text-zinc-400">Bodas.net / Directorios Tradicionales</th>
+                      <th className="py-3 px-4 text-zinc-400">Directorios Tradicionales</th>
                       <th className="py-3 px-4 text-[#ecb613] font-bold">Productora EAR OS (Escaparate Exclusivo)</th>
                       <th className="py-3 px-4 text-right">Ventaja</th>
                     </tr>
@@ -1104,7 +1104,7 @@ export default function FincasB2BPortal() {
                           <label className="block font-mono text-xs text-white/60 mb-1">Portal Anterior Donde te Anuncias:</label>
                           <input
                             type="text"
-                            placeholder="Bodas.net, Zankyou, Guía..."
+                            placeholder="Portal Generalista, Guía..."
                             value={onboardingData.portalAnterior}
                             onChange={(e) => setOnboardingData({ ...onboardingData, portalAnterior: e.target.value })}
                             className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"

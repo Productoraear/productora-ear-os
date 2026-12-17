@@ -13,6 +13,14 @@ import {
   Phone
 } from 'lucide-react';
 import { TARIFA_BASE_SOLISTA_EUR, CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import CampusLeadMagnetsPanel from '@/components/blog/CampusLeadMagnetsPanel';
+import {
+  getSanitizedCampusAssets,
+  getTopCampusLeadMagnets,
+} from '@/lib/campus/campus-catalog';
+
+const CAMPUS_LEAD_MAGNETS = getTopCampusLeadMagnets(10);
+const TOTAL_CAMPUS_ASSETS = getSanitizedCampusAssets().length;
 
 const ESSAYS = [
   {
@@ -117,6 +125,11 @@ export default function BlogPensamientoPage() {
             </article>
           ))}
         </div>
+
+        <CampusLeadMagnetsPanel
+          leadMagnets={CAMPUS_LEAD_MAGNETS}
+          totalCampusCount={TOTAL_CAMPUS_ASSETS}
+        />
       </div>
     </div>
   );

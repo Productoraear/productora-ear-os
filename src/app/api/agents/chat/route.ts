@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
 import {
+  appendPersistentConciergeTurn,
+  loadPersistentConciergeThread,
   runUnifiedConciergeTurn,
 } from '@/lib/concierge/unified-concierge-turn';
 import {
@@ -1078,13 +1080,17 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     // 🧠 MEMORIA MULTI-TURNO (erradica la amnesia entre turnos) + LEAD SESSION KV.
     // El historial llega del cliente y es DATO NO CONFIABLE: se sanea antes de usarlo.
-    const history: ConversationTurn[] = sanitizeHistory(body.history);
+    const clientHistory: ConversationTurn[] = sanitizeHistory(body.history);
     const leadSessionKey: string =
       typeof body.sessionId === 'string' && body.sessionId.trim().length > 0
         ? body.sessionId.trim().slice(0, 80)
         : typeof body.waRef === 'string' && body.waRef.trim().length > 0
           ? body.waRef.trim().slice(0, 80)
           : `web-${createHash('sha256').update(clientIp).digest('hex').slice(0, 16)}`;
+    const persistedTurns =
+      clientHistory.length === 0 ? await loadPersistentConciergeThread(leadSessionKey) : [];
+    const history: ConversationTurn[] =
+      clientHistory.length > 0 ? clientHistory : persistedTurns;
     const explicitDate = parseExplicitDate(message);
     // MEMORIA DE SESIÓN: EXCLUSIVA DEL MODO OPERATIVO. Sin plan de pago no se
     // abre ni se actualiza la ficha del lead: el turno se responde con el
@@ -1958,9 +1964,16 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
     }
 
+    const cleanFinalReply = sanitizeConciergePublicReply(replyText, {
+      isEzkertzaFicha: isEzkertzaFichaContext,
+    });
+    if (allowSessionMemory) {
+      await appendPersistentConciergeTurn(sessionIdForReply, message, cleanFinalReply);
+    }
+
     return NextResponse.json({
       success: true,
-      reply: sanitizeConciergePublicReply(replyText, { isEzkertzaFicha: isEzkertzaFichaContext }),
+      reply: cleanFinalReply,
       source: replySource,
       fallbackReason,
       sessionId: sessionIdForReply,

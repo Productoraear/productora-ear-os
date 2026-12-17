@@ -28,6 +28,14 @@ export const metadata: Metadata = {
   title: 'Diseña tu Presupuesto a Medida | Productora EAR',
   description:
     'Configura tu presupuesto en 5 pasos claros: compara pack llave en mano o selección a medida partida por partida en las 52 provincias.',
+  alternates: {
+    canonical: 'https://www.productoraear.com/presupuesto',
+    languages: {
+      'es-ES': 'https://www.productoraear.com/presupuesto',
+      en: 'https://www.productoraear.com/en#budget',
+      'x-default': 'https://www.productoraear.com/presupuesto',
+    },
+  },
 };
 
 const SEATING_PLANNER_CATALOG_VALUE_EUR = 190;

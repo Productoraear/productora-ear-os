@@ -15,9 +15,9 @@ import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import {
-  appendWhatsAppThreadTurn,
-  clearWhatsAppThread,
-  getWhatsAppThreadHistory,
+  appendPersistentConciergeTurn,
+  clearPersistentConciergeThread,
+  loadPersistentConciergeThread,
   runUnifiedConciergeTurn,
 } from '@/lib/concierge/unified-concierge-turn';
 
@@ -239,7 +239,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const isDirectSimulator = directParsed.success && directText.length > 0;
 
   if (isDirectSimulator && directParsed.data.resetThread) {
-    clearWhatsAppThread(directParsed.data.from);
+    await clearPersistentConciergeThread(directParsed.data.from);
   }
 
   const parsed = isDirectSimulator
@@ -267,7 +267,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     const targetPathname =
       directParsed.data.pathname ||
       (artistSlug === 'edwin-agudelo' ? '/artistas/edwin-agudelo' : `/proveedores/${artistSlug}`);
-    const threadHistory = getWhatsAppThreadHistory(fromPhone);
+    const threadHistory = await loadPersistentConciergeThread(fromPhone);
     const unified = runUnifiedConciergeTurn({
       message: directText,
       history: threadHistory,
@@ -291,7 +291,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       unified.sanitizePublicText(
         `Perfecto, tomo nota de tu consulta sobre ${artistSlug}. Dinos provincia, fecha y número de invitados para concretar disponibilidad.`,
       );
-    const updatedTurns = appendWhatsAppThreadTurn(fromPhone, directText, replyText);
+    const updatedTurns = await appendPersistentConciergeTurn(fromPhone, directText, replyText);
 
     return result(200, true, 'turno conversacional unificado procesado.', {
       endpoint: 'whatsapp-concierge',
@@ -539,10 +539,13 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const useUnifiedEdwinBrain =
     capabilities.contract.canTriggerProactiveAutomation && inboundEvent.kind === 'TEXT';
+  const unifiedHistory = useUnifiedEdwinBrain
+    ? await loadPersistentConciergeThread(inboundEvent.waRef)
+    : [];
   const unifiedMetaTurn = useUnifiedEdwinBrain
     ? runUnifiedConciergeTurn({
         message: inboundEvent.text,
-        history: getWhatsAppThreadHistory(inboundEvent.waRef),
+        history: unifiedHistory,
         pathname: '/artistas/edwin-agudelo',
       })
     : null;
@@ -553,7 +556,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     plan.replyText;
 
   if (useUnifiedEdwinBrain && !unifiedMetaTurn?.dateValidationError) {
-    appendWhatsAppThreadTurn(inboundEvent.waRef, inboundEvent.text, finalReplyText);
+    await appendPersistentConciergeTurn(inboundEvent.waRef, inboundEvent.text, finalReplyText);
   }
 
   const origin: string = resolvePublicOrigin(request);

@@ -108,6 +108,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/gobiernos',
   '/celebraciones',
   '/profesionales',
+  '/en',
   // `/restaurante-otzarreta` es un alias que hace `redirect('/otzarreta')`
   // (src/app/(public)/restaurante-otzarreta/page.tsx). Sin certificar el
   // destino, el viaje era alias → /otzarreta → GATE → /celebraciones: la ficha

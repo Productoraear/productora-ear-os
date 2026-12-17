@@ -1,7 +1,7 @@
 [
   {
     "id": "doc-01",
-    "nombreOriginal": "Documentos_Tendencias Bodas_Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Tendencias Bodas - Edicion Productora EAR.pdf",
     "titulo": "Libro Blanco: Tendencias Nupciales y Presupuesto Medio en España",
     "sizeMB": "56.40",
     "categoria": "Informes & Libros Blancos",
@@ -18,11 +18,11 @@
     "estimatedMinutes": 12,
     "slug": "tendencias-nupciales-presupuesto-provincia",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Tendencias Bodas_Bodas.net PRO.pdf"
+    "nombre": "Guia_Tendencias Bodas - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-02",
-    "nombreOriginal": "Documentos_Promociones irresistibles_Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Promociones irresistibles - Edicion Productora EAR.pdf",
     "titulo": "Estrategia de Ofertas Irresistibles y Cierre de Contratos sin Descuentos",
     "sizeMB": "44.59",
     "categoria": "Ventas & Cierre",
@@ -34,16 +34,16 @@
       "Sustituir descuentos monetarios por extras de alto valor (ej. tema exclusivo o iluminación acústica)",
       "Fijar una validez máxima de 72 horas para presupuestos personalizados",
       "Exigir depósito de reserva inmediato (100 € Stripe Price-Lock) para bloquear la fecha",
-      "Incluir comparativa visual de servicio estándar vs experiencia S-Class"
+      "Incluir comparativa visual de servicio estándar vs experiencia de alto nivel"
     ],
     "estimatedMinutes": 8,
     "slug": "ofertas-irresistibles-cierre-sin-descuentos",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Promociones irresistibles_Bodas.net PRO.pdf"
+    "nombre": "Guia_Promociones irresistibles - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-03",
-    "nombreOriginal": "Documentos_Informe sector nupcial- Bodas.net.pdf",
+    "nombreOriginal": "Guia_Informe sector nupcial- Productora EAR.pdf",
     "titulo": "Libro Blanco del Sector Nupcial: Hábitos de Contratación y Gasto Medio",
     "sizeMB": "22.62",
     "categoria": "Informes & Libros Blancos",
@@ -60,11 +60,11 @@
     "estimatedMinutes": 10,
     "slug": "libro-blanco-sector-nupcial",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Informe sector nupcial- Bodas.net.pdf"
+    "nombre": "Guia_Informe sector nupcial- Productora EAR.pdf"
   },
   {
     "id": "doc-04",
-    "nombreOriginal": "Documentos_Tendencias de bodas 2022-Bodas.net Pro.pdf",
+    "nombreOriginal": "Guia_Tendencias de bodas 2022 - Edicion Productora EAR.pdf",
     "titulo": "Guía de Estilos Nupciales y Experiencias de Boda Memorables",
     "sizeMB": "18.95",
     "categoria": "Informes & Libros Blancos",
@@ -81,11 +81,11 @@
     "estimatedMinutes": 9,
     "slug": "guia-estilos-nupciales-experiencias",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Tendencias de bodas 2022-Bodas.net Pro.pdf"
+    "nombre": "Guia_Tendencias de bodas 2022 - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-05",
-    "nombreOriginal": "Documentos_Libro Imprescindible de las bodas.pdf",
+    "nombreOriginal": "Guia_Libro Imprescindible de las bodas.pdf",
     "titulo": "El Libro Imprescindible de la Boda: Hoja de Ruta Paso a Paso para Novios",
     "sizeMB": "13.45",
     "categoria": "Informes & Libros Blancos",
@@ -102,11 +102,11 @@
     "estimatedMinutes": 15,
     "slug": "libro-imprescindible-boda-novios",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Libro Imprescindible de las bodas.pdf"
+    "nombre": "Guia_Libro Imprescindible de las bodas.pdf"
   },
   {
     "id": "doc-06",
-    "nombreOriginal": "Documentos_2 - Bodas.net Leads.pdf",
+    "nombreOriginal": "Guia_2 - Productora EAR Leads.pdf",
     "titulo": "Protocolo de Conversión Ultrarrápida de Leads (< 15 Minutos)",
     "sizeMB": "10.93",
     "categoria": "Ventas & Cierre",
@@ -123,11 +123,11 @@
     "estimatedMinutes": 7,
     "slug": "conversion-ultrarrapida-leads",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_2 - Bodas.net Leads.pdf"
+    "nombre": "Guia_2 - Productora EAR Leads.pdf"
   },
   {
     "id": "doc-07",
-    "nombreOriginal": "Documentos_Potencia tu negocio de bodas con IA - Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Potencia tu negocio de bodas con IA - Edicion Productora EAR.pdf",
     "titulo": "Automatización e Inteligencia Artificial para Empresas Nupciales",
     "sizeMB": "10.77",
     "categoria": "Ventas & Cierre",
@@ -144,11 +144,11 @@
     "estimatedMinutes": 11,
     "slug": "automatizacion-ia-empresas-nupciales",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Potencia tu negocio de bodas con IA - Bodas.net PRO.pdf"
+    "nombre": "Guia_Potencia tu negocio de bodas con IA - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-08",
-    "nombreOriginal": "Documentos_El boom de las bodas 2022-23-Bodas.net Pro.pdf",
+    "nombreOriginal": "Guia_El boom de las bodas 2022-23 - Edicion Productora EAR.pdf",
     "titulo": "Gestión de Capacidad y Calendario en Temporadas de Alta Demanda",
     "sizeMB": "9.20",
     "categoria": "Informes & Libros Blancos",
@@ -165,11 +165,11 @@
     "estimatedMinutes": 8,
     "slug": "gestion-capacidad-calendario-alta-demanda",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_El boom de las bodas 2022-23-Bodas.net Pro.pdf"
+    "nombre": "Guia_El boom de las bodas 2022-23 - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-09",
-    "nombreOriginal": "Documentos_Pasos para convertir un contacto en contrato_Bodas.net PRO (1).pdf",
+    "nombreOriginal": "Guia_Pasos para convertir un contacto en contrato - Edicion Productora EAR (1).pdf",
     "titulo": "De la Solicitud Inicial al Contrato Firmado: Blindaje Jurídico y Fianza",
     "sizeMB": "8.57",
     "categoria": "Legal & Blindaje",
@@ -186,11 +186,11 @@
     "estimatedMinutes": 10,
     "slug": "contacto-a-contrato-blindaje-juridico",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Pasos para convertir un contacto en contrato_Bodas.net PRO (1).pdf"
+    "nombre": "Guia_Pasos para convertir un contacto en contrato - Edicion Productora EAR (1).pdf"
   },
   {
     "id": "doc-10",
-    "nombreOriginal": "Cómo preparar tu negocio para tener un año exitoso_Bodas.net PRO (2).pdf",
+    "nombreOriginal": "Cómo preparar tu negocio para tener un año exitoso - Edicion Productora EAR (2).pdf",
     "titulo": "Plan Estratégico Anual: Fijación de Metas de Facturación y Rentabilidad",
     "sizeMB": "6.61",
     "categoria": "Ventas & Cierre",
@@ -207,11 +207,11 @@
     "estimatedMinutes": 9,
     "slug": "plan-estrategico-anual-facturacion",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Cómo preparar tu negocio para tener un año exitoso_Bodas.net PRO (2).pdf"
+    "nombre": "Cómo preparar tu negocio para tener un año exitoso - Edicion Productora EAR (2).pdf"
   },
   {
     "id": "doc-11",
-    "nombreOriginal": "Documentos_Bodas.net_Guía escaparate.pdf",
+    "nombreOriginal": "Guia_Productora EAR_Guía escaparate.pdf",
     "titulo": "Optimización de Ficha de Proveedor y Posicionamiento en Directorios",
     "sizeMB": "6.29",
     "categoria": "SEO & Adquisición",
@@ -228,11 +228,11 @@
     "estimatedMinutes": 8,
     "slug": "optimizacion-ficha-escaparate-digital",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Bodas.net_Guía escaparate.pdf"
+    "nombre": "Guia_Productora EAR_Guía escaparate.pdf"
   },
   {
     "id": "doc-12",
-    "nombreOriginal": "Documentos_libro_imprescindible_de_las_bodas.pdf",
+    "nombreOriginal": "Guia_libro_imprescindible_de_las_bodas.pdf",
     "titulo": "Guía Maestra para Evitar los 10 Errores Más Costosos al Organizar tu Boda",
     "sizeMB": "5.12",
     "categoria": "Informes & Libros Blancos",
@@ -249,11 +249,11 @@
     "estimatedMinutes": 10,
     "slug": "guia-evitar-errores-costosos-boda",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_libro_imprescindible_de_las_bodas.pdf"
+    "nombre": "Guia_libro_imprescindible_de_las_bodas.pdf"
   },
   {
     "id": "doc-13",
-    "nombreOriginal": "Documentos_Cómo transmitir tu valor a las parejas - Bodas.net Pro.pdf",
+    "nombreOriginal": "Guia_Cómo transmitir tu valor a las parejas - Edicion Productora EAR.pdf",
     "titulo": "Comunicación de Alto Valor: Cómo Justificar Honorarios Premium",
     "sizeMB": "4.85",
     "categoria": "Ventas & Cierre",
@@ -270,11 +270,11 @@
     "estimatedMinutes": 7,
     "slug": "comunicacion-alto-valor-honorarios-premium",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Cómo transmitir tu valor a las parejas - Bodas.net Pro.pdf"
+    "nombre": "Guia_Cómo transmitir tu valor a las parejas - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-14",
-    "nombreOriginal": "Documentos_Los 6 secretos para que más parejas te contraten-Bodas.net Pro.pdf",
+    "nombreOriginal": "Guia_Los 6 secretos para que más parejas te contraten - Edicion Productora EAR.pdf",
     "titulo": "Los 6 Pilares de Conversión para Multiplicar las Contrataciones de Bodas",
     "sizeMB": "4.45",
     "categoria": "Ventas & Cierre",
@@ -291,11 +291,11 @@
     "estimatedMinutes": 8,
     "slug": "seis-secretos-conversion-parejas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Los 6 secretos para que más parejas te contraten-Bodas.net Pro.pdf"
+    "nombre": "Guia_Los 6 secretos para que más parejas te contraten - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-15",
-    "nombreOriginal": "Documentos_Wedding Trends 2023-Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Wedding Trends 2023 - Edicion Productora EAR.pdf",
     "titulo": "Tendencias Musicales y Ambientación Sonora para Bodas Actuales",
     "sizeMB": "4.41",
     "categoria": "Ventas & Cierre",
@@ -312,11 +312,11 @@
     "estimatedMinutes": 9,
     "slug": "tendencias-musicales-ambientacion-sonora",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Wedding Trends 2023-Bodas.net PRO.pdf"
+    "nombre": "Guia_Wedding Trends 2023 - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-16",
-    "nombreOriginal": "5 errores que pueden hacerte perder a un cliente -Bodas.net Pro (2).pdf",
+    "nombreOriginal": "5 errores que pueden hacerte perder a un cliente - Edicion Productora EAR (2).pdf",
     "titulo": "Los 5 Fallos Fatales en la Atención a Novios que Arruinan tus Ventas",
     "sizeMB": "4.11",
     "categoria": "Ventas & Cierre",
@@ -333,11 +333,11 @@
     "estimatedMinutes": 6,
     "slug": "fallos-fatales-atencion-novios",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "5 errores que pueden hacerte perder a un cliente -Bodas.net Pro (2).pdf"
+    "nombre": "5 errores que pueden hacerte perder a un cliente - Edicion Productora EAR (2).pdf"
   },
   {
     "id": "doc-17",
-    "nombreOriginal": "Documentos_Informe Global de Bodas - Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Informe Global de Bodas - Edicion Productora EAR.pdf",
     "titulo": "Informe Internacional del Sector Nupcial: Benchmarking y Tendencias",
     "sizeMB": "3.97",
     "categoria": "Informes & Libros Blancos",
@@ -354,11 +354,11 @@
     "estimatedMinutes": 11,
     "slug": "informe-internacional-sector-nupcial",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Informe Global de Bodas - Bodas.net PRO.pdf"
+    "nombre": "Guia_Informe Global de Bodas - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-18",
-    "nombreOriginal": "Documentos_Descripción detallada de la web bodas.net.docx",
+    "nombreOriginal": "Guia_Descripción detallada de la web Productora EAR.docx",
     "titulo": "Auditoría de Presencia Digital y Ecosistemas Nupciales para Proveedores",
     "sizeMB": "3.60",
     "categoria": "Ventas & Cierre",
@@ -375,11 +375,11 @@
     "estimatedMinutes": 7,
     "slug": "auditoria-presencia-digital-proveedores",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Descripción detallada de la web bodas.net.docx"
+    "nombre": "Guia_Descripción detallada de la web Productora EAR.docx"
   },
   {
     "id": "doc-19",
-    "nombreOriginal": "Documentos_Checklist para empezar bien el 2022-Bodas.net Pro.pdf",
+    "nombreOriginal": "Guia_Checklist para empezar bien el 2022 - Edicion Productora EAR.pdf",
     "titulo": "Checklist Anual de Planificación y Cronograma de Contratación",
     "sizeMB": "3.27",
     "categoria": "Herramientas & Checklists",
@@ -396,11 +396,11 @@
     "estimatedMinutes": 10,
     "slug": "checklist-anual-planificacion-contratacion",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Checklist para empezar bien el 2022-Bodas.net Pro.pdf"
+    "nombre": "Guia_Checklist para empezar bien el 2022 - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-20",
-    "nombreOriginal": "Documentos_Bodas.net SPAIN SEO Guide.pdf",
+    "nombreOriginal": "Guia_Productora EAR SPAIN SEO Guide.pdf",
     "titulo": "Guía de Posicionamiento SEO Local para Negocios y Fincas de Bodas",
     "sizeMB": "3.11",
     "categoria": "SEO & Adquisición",
@@ -417,11 +417,11 @@
     "estimatedMinutes": 9,
     "slug": "seo-local-negocios-fincas-bodas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Bodas.net SPAIN SEO Guide.pdf"
+    "nombre": "Guia_Productora EAR SPAIN SEO Guide.pdf"
   },
   {
     "id": "doc-21",
-    "nombreOriginal": "Documentos_Cómo hacer para que tu negocio destaque en 2023-Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Cómo hacer para que tu negocio destaque en 2023 - Edicion Productora EAR.pdf",
     "titulo": "Estrategias de Diferenciación Radical en el Mercado Nupcial",
     "sizeMB": "3.05",
     "categoria": "Ventas & Cierre",
@@ -438,11 +438,11 @@
     "estimatedMinutes": 8,
     "slug": "estrategias-diferenciacion-mercado-nupcial",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Cómo hacer para que tu negocio destaque en 2023-Bodas.net PRO.pdf"
+    "nombre": "Guia_Cómo hacer para que tu negocio destaque en 2023 - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-22",
-    "nombreOriginal": "1904272019_VA bodas.net.pdf",
+    "nombreOriginal": "1904272019_VA Productora EAR.pdf",
     "titulo": "Manual de Cualificación y Argumentario de Ventas de Alto Rendimiento",
     "sizeMB": "3.00",
     "categoria": "Ventas & Cierre",
@@ -459,11 +459,11 @@
     "estimatedMinutes": 7,
     "slug": "cualificacion-argumentario-ventas-nupciales",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "1904272019_VA bodas.net.pdf"
+    "nombre": "1904272019_VA Productora EAR.pdf"
   },
   {
     "id": "doc-23",
-    "nombreOriginal": "Documentos_Optimiza tu Funnel de Ventas-Bodas.net.pdf",
+    "nombreOriginal": "Guia_Optimiza tu Funnel de Ventas-Productora EAR.pdf",
     "titulo": "Arquitectura y Optimización del Embudo de Ventas (Funnel) para Bodas",
     "sizeMB": "2.83",
     "categoria": "SEO & Adquisición",
@@ -480,11 +480,11 @@
     "estimatedMinutes": 10,
     "slug": "optimizacion-funnel-ventas-bodas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Optimiza tu Funnel de Ventas-Bodas.net.pdf"
+    "nombre": "Guia_Optimiza tu Funnel de Ventas-Productora EAR.pdf"
   },
   {
     "id": "doc-24",
-    "nombreOriginal": "Documentos_Cómo hacer crecer tu negocio en 2022-Bodas.net Pro.pdf",
+    "nombreOriginal": "Guia_Cómo hacer crecer tu negocio en 2022 - Edicion Productora EAR.pdf",
     "titulo": "Escalado Operativo y Alianzas Estratégicas entre Proveedores y Fincas",
     "sizeMB": "2.77",
     "categoria": "Ventas & Cierre",
@@ -501,11 +501,11 @@
     "estimatedMinutes": 8,
     "slug": "escalado-operativo-alianzas-fincas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Cómo hacer crecer tu negocio en 2022-Bodas.net Pro.pdf"
+    "nombre": "Guia_Cómo hacer crecer tu negocio en 2022 - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-25",
-    "nombreOriginal": "bodas.net textos campus Marketing_v1.docx",
+    "nombreOriginal": "Productora EAR textos campus Marketing_v1.docx",
     "titulo": "Manual de Copywriting Persuasivo y Mensajes Clave para Parejas",
     "sizeMB": "2.63",
     "categoria": "SEO & Adquisición",
@@ -522,11 +522,11 @@
     "estimatedMinutes": 7,
     "slug": "manual-copywriting-mensajes-parejas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "bodas.net textos campus Marketing_v1.docx"
+    "nombre": "Productora EAR textos campus Marketing_v1.docx"
   },
   {
     "id": "doc-26",
-    "nombreOriginal": "Documentos_Bodas.net-Top Wedding Trends.pdf",
+    "nombreOriginal": "Guia_Productora EAR-Top Wedding Trends.pdf",
     "titulo": "Top Tendencias Nupciales: Música en Directo, Estética y Experiencias",
     "sizeMB": "2.33",
     "categoria": "Ventas & Cierre",
@@ -543,11 +543,11 @@
     "estimatedMinutes": 6,
     "slug": "top-tendencias-musica-directo",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Bodas.net-Top Wedding Trends.pdf"
+    "nombre": "Guia_Productora EAR-Top Wedding Trends.pdf"
   },
   {
     "id": "doc-27",
-    "nombreOriginal": "Documentos_Libro Imprescindible de las las Bodas - Avance en exclusiva.pdf",
+    "nombreOriginal": "Guia_Libro Imprescindible de las las Bodas - Avance en exclusiva.pdf",
     "titulo": "Guía Resumida de Planificación Rápida para Bodas Express",
     "sizeMB": "2.17",
     "categoria": "Informes & Libros Blancos",
@@ -564,11 +564,11 @@
     "estimatedMinutes": 8,
     "slug": "guia-planificacion-bodas-express",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Libro Imprescindible de las las Bodas - Avance en exclusiva.pdf"
+    "nombre": "Guia_Libro Imprescindible de las las Bodas - Avance en exclusiva.pdf"
   },
   {
     "id": "doc-28",
-    "nombreOriginal": "Documentos_¿Tu estrategia de precios funciona_-Bodas.net.pdf",
+    "nombreOriginal": "Guia_¿Tu estrategia de precios funciona_-Productora EAR.pdf",
     "titulo": "Fijación Estratégica de Precios y Eliminación Definitiva de Rebajas",
     "sizeMB": "1.94",
     "categoria": "Ventas & Cierre",
@@ -585,11 +585,11 @@
     "estimatedMinutes": 9,
     "slug": "estrategia-precios-eliminacion-rebajas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_¿Tu estrategia de precios funciona_-Bodas.net.pdf"
+    "nombre": "Guia_¿Tu estrategia de precios funciona_-Productora EAR.pdf"
   },
   {
     "id": "doc-29",
-    "nombreOriginal": "Documentos_¿Cómo definir a tu cliente ideal__Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_¿Cómo definir a tu cliente ideal_ - Edicion Productora EAR.pdf",
     "titulo": "Definición del Perfil de Cliente Ideal (ICP) para Servicios Nupciales",
     "sizeMB": "1.91",
     "categoria": "Ventas & Cierre",
@@ -606,11 +606,11 @@
     "estimatedMinutes": 8,
     "slug": "definicion-cliente-ideal-servicios-nupciales",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_¿Cómo definir a tu cliente ideal__Bodas.net PRO.pdf"
+    "nombre": "Guia_¿Cómo definir a tu cliente ideal_ - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-30",
-    "nombreOriginal": "bodas.net textos campus Ventas_v1.docx",
+    "nombreOriginal": "Productora EAR textos campus Ventas_v1.docx",
     "titulo": "Guiones Canónicos de Cierre Telefónico y WhatsApp para Músicos y Fincas",
     "sizeMB": "1.73",
     "categoria": "Ventas & Cierre",
@@ -627,11 +627,11 @@
     "estimatedMinutes": 7,
     "slug": "guiones-cierre-telefonico-whatsapp",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "bodas.net textos campus Ventas_v1.docx"
+    "nombre": "Productora EAR textos campus Ventas_v1.docx"
   },
   {
     "id": "doc-31",
-    "nombreOriginal": "Documentos_Glosario de términos de marketing -Bodas.net Pro .pdf",
+    "nombreOriginal": "Guia_Glosario de términos de marketing - Edicion Productora EAR .pdf",
     "titulo": "Glosario Operativo de Marketing Digital Nupcial y Métricas de Rendimiento",
     "sizeMB": "1.55",
     "categoria": "SEO & Adquisición",
@@ -648,11 +648,11 @@
     "estimatedMinutes": 6,
     "slug": "glosario-marketing-digital-nupcial",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Glosario de términos de marketing -Bodas.net Pro .pdf"
+    "nombre": "Guia_Glosario de términos de marketing - Edicion Productora EAR .pdf"
   },
   {
     "id": "doc-32",
-    "nombreOriginal": "Documentos_instrucciones para crear el sitio de bodas inspirado en bodas.net.docx",
+    "nombreOriginal": "Guia_instrucciones para crear el sitio de bodas inspirado en Productora EAR.docx",
     "titulo": "Arquitectura Web de Alta Conversión para Profesionales de Eventos",
     "sizeMB": "0.53",
     "categoria": "Ventas & Cierre",
@@ -669,11 +669,11 @@
     "estimatedMinutes": 8,
     "slug": "arquitectura-web-alta-conversion-eventos",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_instrucciones para crear el sitio de bodas inspirado en bodas.net.docx"
+    "nombre": "Guia_instrucciones para crear el sitio de bodas inspirado en Productora EAR.docx"
   },
   {
     "id": "doc-33",
-    "nombreOriginal": "Documentos_Bridal Journey, Bodas.net.pdf",
+    "nombreOriginal": "Guia_Bridal Journey, Productora EAR.pdf",
     "titulo": "Mapeo del Viaje de la Novia (Bridal Journey): Puntos de Contacto Críticos",
     "sizeMB": "0.48",
     "categoria": "SEO & Adquisición",
@@ -690,11 +690,11 @@
     "estimatedMinutes": 9,
     "slug": "viaje-de-la-novia-puntos-contacto",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Bridal Journey, Bodas.net.pdf"
+    "nombre": "Guia_Bridal Journey, Productora EAR.pdf"
   },
   {
     "id": "doc-34",
-    "nombreOriginal": "Documentos_Los contratos con las parejas- Edición banquetes-Bodas.net Pro.docx.pdf",
+    "nombreOriginal": "Guia_Los contratos con las parejas- Edición banquetes - Edicion Productora EAR.docx.pdf",
     "titulo": "Guía de Revisión de Contratos de Fincas y Banquetes para Novios",
     "sizeMB": "0.46",
     "categoria": "Legal & Blindaje",
@@ -711,11 +711,11 @@
     "estimatedMinutes": 10,
     "slug": "guia-revision-contratos-fincas-banquetes",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Los contratos con las parejas- Edición banquetes-Bodas.net Pro.docx.pdf"
+    "nombre": "Guia_Los contratos con las parejas- Edición banquetes - Edicion Productora EAR.docx.pdf"
   },
   {
     "id": "doc-35",
-    "nombreOriginal": "Documentos_Planificador semanal-Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Planificador semanal - Edicion Productora EAR.pdf",
     "titulo": "Planificador de Gestión Semanal de Tareas y Contacto con Clientes",
     "sizeMB": "0.39",
     "categoria": "Ventas & Cierre",
@@ -732,11 +732,11 @@
     "estimatedMinutes": 6,
     "slug": "planificador-gestion-semanal-proveedores",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Planificador semanal-Bodas.net PRO.pdf"
+    "nombre": "Guia_Planificador semanal - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-36",
-    "nombreOriginal": "Documentos_Modelo_Cláusula fuerza mayor-Campus Bodas.net.pdf",
+    "nombreOriginal": "Guia_Modelo_Cláusula fuerza mayor-Campus Productora EAR.pdf",
     "titulo": "Cláusula Estándar de Fuerza Mayor y Protección de Reservas Nupciales",
     "sizeMB": "0.37",
     "categoria": "Legal & Blindaje",
@@ -753,11 +753,11 @@
     "estimatedMinutes": 8,
     "slug": "clausula-fuerza-mayor-proteccion-reservas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Modelo_Cláusula fuerza mayor-Campus Bodas.net.pdf"
+    "nombre": "Guia_Modelo_Cláusula fuerza mayor-Campus Productora EAR.pdf"
   },
   {
     "id": "doc-37",
-    "nombreOriginal": "Documentos_Los contratos con las parejas- Edición fotógrafos-Bodas.net Pro.docx.pdf",
+    "nombreOriginal": "Guia_Los contratos con las parejas- Edición fotógrafos - Edicion Productora EAR.docx.pdf",
     "titulo": "Marco Contractual Blindado para Fotografía y Videografía de Bodas",
     "sizeMB": "0.34",
     "categoria": "Legal & Blindaje",
@@ -774,11 +774,11 @@
     "estimatedMinutes": 9,
     "slug": "contrato-blindado-fotografia-videografia",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Los contratos con las parejas- Edición fotógrafos-Bodas.net Pro.docx.pdf"
+    "nombre": "Guia_Los contratos con las parejas- Edición fotógrafos - Edicion Productora EAR.docx.pdf"
   },
   {
     "id": "doc-38",
-    "nombreOriginal": "Documentos_Los contratos con las parejas- Bodas.net Pro.docx.pdf",
+    "nombreOriginal": "Guia_Los contratos con las parejas - Edicion Productora EAR.docx.pdf",
     "titulo": "Contrato General de Prestación de Servicios Artísticos y Musicales en Bodas",
     "sizeMB": "0.28",
     "categoria": "Legal & Blindaje",
@@ -795,11 +795,11 @@
     "estimatedMinutes": 10,
     "slug": "contrato-general-servicios-musicales",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Los contratos con las parejas- Bodas.net Pro.docx.pdf"
+    "nombre": "Guia_Los contratos con las parejas - Edicion Productora EAR.docx.pdf"
   },
   {
     "id": "doc-39",
-    "nombreOriginal": "Misión de Auditoría de Proveedor (Bodas.net)__Usa.pdf",
+    "nombreOriginal": "Misión de Auditoría de Proveedor (Productora EAR)__Usa.pdf",
     "titulo": "Plantilla de Auto-Auditoría de Calidad y Solvencia para Proveedores",
     "sizeMB": "0.23",
     "categoria": "Ventas & Cierre",
@@ -816,11 +816,11 @@
     "estimatedMinutes": 7,
     "slug": "auditoria-calidad-solvencia-proveedores",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Misión de Auditoría de Proveedor (Bodas.net)__Usa.pdf"
+    "nombre": "Misión de Auditoría de Proveedor (Productora EAR)__Usa.pdf"
   },
   {
     "id": "doc-40",
-    "nombreOriginal": "Bodas.net-La escucha activa para comunicar (de verdad) con tus parejas (2).pdf",
+    "nombreOriginal": "Productora EAR-La escucha activa para comunicar (de verdad) con tus parejas (2).pdf",
     "titulo": "Técnicas de Escucha Activa y Psicología del Cierre con Parejas",
     "sizeMB": "0.23",
     "categoria": "Ventas & Cierre",
@@ -837,11 +837,11 @@
     "estimatedMinutes": 6,
     "slug": "escucha-activa-psicologia-cierre",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Bodas.net-La escucha activa para comunicar (de verdad) con tus parejas (2).pdf"
+    "nombre": "Productora EAR-La escucha activa para comunicar (de verdad) con tus parejas (2).pdf"
   },
   {
     "id": "doc-41",
-    "nombreOriginal": "Bodas.net Ficha cliente (2).pdf",
+    "nombreOriginal": "Productora EAR Ficha cliente (2).pdf",
     "titulo": "Ficha Canónica de Seguimiento y Datos del Evento Nupcial",
     "sizeMB": "0.19",
     "categoria": "Herramientas & Checklists",
@@ -858,11 +858,11 @@
     "estimatedMinutes": 5,
     "slug": "ficha-seguimiento-datos-evento",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Bodas.net Ficha cliente (2).pdf"
+    "nombre": "Productora EAR Ficha cliente (2).pdf"
   },
   {
     "id": "doc-42",
-    "nombreOriginal": "Documentos_Links bodas.net web total scraper.docx",
+    "nombreOriginal": "Guia_Links Productora EAR web total scraper.docx",
     "titulo": "Directorio de Fincas y Referencias de Mercado por Provincias",
     "sizeMB": "0.16",
     "categoria": "Ventas & Cierre",
@@ -879,11 +879,11 @@
     "estimatedMinutes": 6,
     "slug": "directorio-fincas-referencias-mercado",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Links bodas.net web total scraper.docx"
+    "nombre": "Guia_Links Productora EAR web total scraper.docx"
   },
   {
     "id": "doc-43",
-    "nombreOriginal": "Documentos_Pasos clave para preparar tu próxima campaña de marketing_Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Pasos clave para preparar tu próxima campaña de marketing - Edicion Productora EAR.pdf",
     "titulo": "Plan de Campañas Estacionales de Captación para Temporada Nupcial",
     "sizeMB": "0.15",
     "categoria": "SEO & Adquisición",
@@ -900,11 +900,11 @@
     "estimatedMinutes": 7,
     "slug": "campanas-estacionales-captacion-bodas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Pasos clave para preparar tu próxima campaña de marketing_Bodas.net PRO.pdf"
+    "nombre": "Guia_Pasos clave para preparar tu próxima campaña de marketing - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-44",
-    "nombreOriginal": "Documentos_Planificador semanal_Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Planificador semanal - Edicion Productora EAR.pdf",
     "titulo": "Hoja de Ruta Semanal de Logística y Rutas de Desplazamiento",
     "sizeMB": "0.15",
     "categoria": "Ventas & Cierre",
@@ -921,11 +921,11 @@
     "estimatedMinutes": 6,
     "slug": "hoja-ruta-semanal-logistica-desplazamientos",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Planificador semanal_Bodas.net PRO.pdf"
+    "nombre": "Guia_Planificador semanal - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-45",
-    "nombreOriginal": "Documentos_Checklist Onboarding - Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Checklist Onboarding - Edicion Productora EAR.pdf",
     "titulo": "Checklist de Onboarding y Coordinación de Nueva Boda Confirmada",
     "sizeMB": "0.12",
     "categoria": "Herramientas & Checklists",
@@ -942,11 +942,11 @@
     "estimatedMinutes": 5,
     "slug": "checklist-onboarding-coordinacion-boda",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Checklist Onboarding - Bodas.net PRO.pdf"
+    "nombre": "Guia_Checklist Onboarding - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-46",
-    "nombreOriginal": "Documentos_Checklist Offboarding- Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_Checklist Offboarding - Edicion Productora EAR.pdf",
     "titulo": "Checklist de Cierre de Evento (Offboarding), Reseñas y Fidelización",
     "sizeMB": "0.10",
     "categoria": "Herramientas & Checklists",
@@ -963,11 +963,11 @@
     "estimatedMinutes": 5,
     "slug": "checklist-offboarding-resenas-fidelizacion",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Checklist Offboarding- Bodas.net PRO.pdf"
+    "nombre": "Guia_Checklist Offboarding - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-47",
-    "nombreOriginal": "Contacto con las parejas_Bodas.net PRO (1).pdf",
+    "nombreOriginal": "Contacto con las parejas - Edicion Productora EAR (1).pdf",
     "titulo": "Protocolo de Primer Mensaje y Rompehielos por WhatsApp",
     "sizeMB": "0.08",
     "categoria": "Ventas & Cierre",
@@ -984,11 +984,11 @@
     "estimatedMinutes": 5,
     "slug": "protocolo-primer-mensaje-rompehielos",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Contacto con las parejas_Bodas.net PRO (1).pdf"
+    "nombre": "Contacto con las parejas - Edicion Productora EAR (1).pdf"
   },
   {
     "id": "doc-48",
-    "nombreOriginal": "Documentos_Bodas.net-Planner.pdf",
+    "nombreOriginal": "Guia_Productora EAR-Planner.pdf",
     "titulo": "Minutaje y Cronograma Oficial del Día B para Novios y Coordinadores",
     "sizeMB": "0.07",
     "categoria": "Herramientas & Checklists",
@@ -1005,11 +1005,11 @@
     "estimatedMinutes": 8,
     "slug": "minutaje-cronograma-dia-b-novios",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Bodas.net-Planner.pdf"
+    "nombre": "Guia_Productora EAR-Planner.pdf"
   },
   {
     "id": "doc-49",
-    "nombreOriginal": "Documentos_Plantilla cliente ideal-Bodas.net PRO (1).pdf",
+    "nombreOriginal": "Guia_Plantilla cliente ideal - Edicion Productora EAR (1).pdf",
     "titulo": "Lienzo de Segmentación de Parejas VIP y Bodas Exclusivas",
     "sizeMB": "0.06",
     "categoria": "Ventas & Cierre",
@@ -1026,11 +1026,11 @@
     "estimatedMinutes": 6,
     "slug": "lienzo-segmentacion-parejas-vip",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Plantilla cliente ideal-Bodas.net PRO (1).pdf"
+    "nombre": "Guia_Plantilla cliente ideal - Edicion Productora EAR (1).pdf"
   },
   {
     "id": "doc-50",
-    "nombreOriginal": "Como pedir opiniones a las parejas - Bodas.net PRO (2).pdf",
+    "nombreOriginal": "Como pedir opiniones a las parejas - Edicion Productora EAR (2).pdf",
     "titulo": "Guía para Conseguir Reseñas 5 Estrellas Detalladas y Espontáneas",
     "sizeMB": "0.05",
     "categoria": "Ventas & Cierre",
@@ -1047,11 +1047,11 @@
     "estimatedMinutes": 5,
     "slug": "conseguir-resenas-5-estrellas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Como pedir opiniones a las parejas - Bodas.net PRO (2).pdf"
+    "nombre": "Como pedir opiniones a las parejas - Edicion Productora EAR (2).pdf"
   },
   {
     "id": "doc-51",
-    "nombreOriginal": "Documentos_Bodas.net sitio inspirado en esta excelente web de bodas.docx",
+    "nombreOriginal": "Guia_Productora EAR sitio inspirado en esta excelente web de bodas.docx",
     "titulo": "Diseño Visual y Experiencia de Usuario (UX) para Sitios de Bodas",
     "sizeMB": "0.05",
     "categoria": "Ventas & Cierre",
@@ -1068,11 +1068,11 @@
     "estimatedMinutes": 7,
     "slug": "diseno-visual-ux-sitios-bodas",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Bodas.net sitio inspirado en esta excelente web de bodas.docx"
+    "nombre": "Guia_Productora EAR sitio inspirado en esta excelente web de bodas.docx"
   },
   {
     "id": "doc-52",
-    "nombreOriginal": "D_OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_D_OS AZUL_0_INBOX_Documentos_Bodas.net sitio inspirado en esta excelente web de bodas_v4.docx",
+    "nombreOriginal": "D_OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_D_OS AZUL_0_INBOX_Guia_Productora EAR sitio inspirado en esta excelente web de bodas_v4.docx",
     "titulo": "Manifiesto de Voz de Marca y Propuesta de Autoridad en Directo",
     "sizeMB": "0.05",
     "categoria": "Ventas & Cierre",
@@ -1089,11 +1089,11 @@
     "estimatedMinutes": 6,
     "slug": "manifiesto-voz-marca-autoridad-directo",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "D_OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_D_OS AZUL_0_INBOX_Documentos_Bodas.net sitio inspirado en esta excelente web de bodas_v4.docx"
+    "nombre": "D_OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_D_OS AZUL_0_INBOX_Guia_Productora EAR sitio inspirado en esta excelente web de bodas_v4.docx"
   },
   {
     "id": "doc-53",
-    "nombreOriginal": "Documentos_Textos desde bodas.net para crear una comunicacion que atrape y atraiga a las parejas weddings.docx",
+    "nombreOriginal": "Guia_Textos desde Productora EAR para crear una comunicacion que atrape y atraiga a las parejas weddings.docx",
     "titulo": "Plantillas de Textos Magnéticos para Descripciones de Servicios",
     "sizeMB": "0.04",
     "categoria": "Ventas & Cierre",
@@ -1110,11 +1110,11 @@
     "estimatedMinutes": 6,
     "slug": "plantillas-textos-magneticos-servicios",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Textos desde bodas.net para crear una comunicacion que atrape y atraiga a las parejas weddings.docx"
+    "nombre": "Guia_Textos desde Productora EAR para crear una comunicacion que atrape y atraiga a las parejas weddings.docx"
   },
   {
     "id": "doc-54",
-    "nombreOriginal": "Documentos_Texto  a organizar para  escaparate de bodas.net.docx",
+    "nombreOriginal": "Guia_Texto  a organizar para  escaparate de Productora EAR.docx",
     "titulo": "Estructura Textual Canónica para Perfiles de Directorios",
     "sizeMB": "0.04",
     "categoria": "SEO & Adquisición",
@@ -1131,11 +1131,11 @@
     "estimatedMinutes": 5,
     "slug": "estructura-textual-perfiles-directorios",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Texto  a organizar para  escaparate de bodas.net.docx"
+    "nombre": "Guia_Texto  a organizar para  escaparate de Productora EAR.docx"
   },
   {
     "id": "doc-55",
-    "nombreOriginal": "Documentos_¿Cómo contestar a las opiniones de tus parejas_-Bodas.net PRO.pdf",
+    "nombreOriginal": "Guia_¿Cómo contestar a las opiniones de tus parejas_ - Edicion Productora EAR.pdf",
     "titulo": "Protocolo de Respuesta a Opiniones Públicas y Gestión Reputacional",
     "sizeMB": "0.02",
     "categoria": "Ventas & Cierre",
@@ -1152,11 +1152,11 @@
     "estimatedMinutes": 5,
     "slug": "protocolo-respuesta-opiniones-reputacion",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_¿Cómo contestar a las opiniones de tus parejas_-Bodas.net PRO.pdf"
+    "nombre": "Guia_¿Cómo contestar a las opiniones de tus parejas_ - Edicion Productora EAR.pdf"
   },
   {
     "id": "doc-56",
-    "nombreOriginal": "Documentos_LINKS BODAS.NET A PRODUCTORAEAR.COM   CATEGORIAS.docx",
+    "nombreOriginal": "Guia_LINKS Productora EAR A PRODUCTORAEAR.COM   CATEGORIAS.docx",
     "titulo": "Estrategia de Enlazado Externo y Derivación de Tráfico a EAR OS",
     "sizeMB": "0.02",
     "categoria": "Ventas & Cierre",
@@ -1173,11 +1173,11 @@
     "estimatedMinutes": 5,
     "slug": "enlazado-externo-derivacion-trafico",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_LINKS BODAS.NET A PRODUCTORAEAR.COM   CATEGORIAS.docx"
+    "nombre": "Guia_LINKS Productora EAR A PRODUCTORAEAR.COM   CATEGORIAS.docx"
   },
   {
     "id": "doc-57",
-    "nombreOriginal": "Documentos_Texto para bodas.net.docx",
+    "nombreOriginal": "Guia_Texto para Productora EAR.docx",
     "titulo": "Plantillas de Preguntas Frecuentes (FAQ) que Despejan Objeciones",
     "sizeMB": "0.02",
     "categoria": "Ventas & Cierre",
@@ -1194,11 +1194,11 @@
     "estimatedMinutes": 5,
     "slug": "preguntas-frecuentes-despeje-objeciones",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_Texto para bodas.net.docx"
+    "nombre": "Guia_Texto para Productora EAR.docx"
   },
   {
     "id": "doc-58",
-    "nombreOriginal": "Documentos_bodas.net copia del texto escaparate.docx",
+    "nombreOriginal": "Guia_Productora EAR copia del texto escaparate.docx",
     "titulo": "Auditoría de Copys y Reescritura Anti-Slop de Escaparates",
     "sizeMB": "0.02",
     "categoria": "SEO & Adquisición",
@@ -1215,11 +1215,11 @@
     "estimatedMinutes": 5,
     "slug": "auditoria-copys-reescritura-anti-slop",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Documentos_bodas.net copia del texto escaparate.docx"
+    "nombre": "Guia_Productora EAR copia del texto escaparate.docx"
   },
   {
     "id": "doc-59",
-    "nombreOriginal": "Descripción detallada página web  Bodas.net_v1.docx",
+    "nombreOriginal": "Descripción detallada página web  Productora EAR_v1.docx",
     "titulo": "Matriz de Secciones Esenciales para un Catálogo de Servicios Nupciales",
     "sizeMB": "0.02",
     "categoria": "Ventas & Cierre",
@@ -1236,7 +1236,7 @@
     "estimatedMinutes": 5,
     "slug": "matriz-secciones-catalogo-servicios",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "Descripción detallada página web  Bodas.net_v1.docx"
+    "nombre": "Descripción detallada página web  Productora EAR_v1.docx"
   },
   {
     "id": "doc-60",
@@ -1261,14 +1261,14 @@
   },
   {
     "id": "doc-61",
-    "nombreOriginal": "~$OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_Bodas.net sitio inspirado en esta excelente web de bodas_v1.docx",
+    "nombreOriginal": "~$OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Guia_Productora EAR sitio inspirado en esta excelente web de bodas_v1.docx",
     "titulo": "Guía de Recuperación y Depuración de Activos Digitales de la Bóveda",
     "sizeMB": "0.00",
     "categoria": "Ventas & Cierre",
     "targetAudience": "proveedores",
     "destinoSugerido": "Lead Magnet Descargable",
     "seoAngle": "Conversión de clientes y objeciones de precio",
-    "resumenEjecutivo": "Protocolo de saneamiento documental: depuración de archivos residuales, desduplicación de fuentes y compilación de inteligencia en la Bóveda S-Class.",
+    "resumenEjecutivo": "Protocolo de saneamiento documental: depuración de archivos residuales, desduplicación de fuentes y compilación de inteligencia en la Bóveda Alto Nivel.",
     "checklist": [
       "Identificar y sustituir nombres corruptos o rutas temporales de sistema",
       "Asignar un identificador canónico permanente y metadatos limpios a cada activo",
@@ -1278,6 +1278,6 @@
     "estimatedMinutes": 5,
     "slug": "guia-depuracion-activos-digitales-boveda",
     "deliveryMode": "whatsapp_concierge_and_n8n",
-    "nombre": "~$OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Documentos_Bodas.net sitio inspirado en esta excelente web de bodas_v1.docx"
+    "nombre": "~$OS AZUL_1_EAR_00_CEREBRO_DIGITAL_10_MI_VOZ_01_CAOS_ORIGINAL_TEXTOS_Guia_Productora EAR sitio inspirado en esta excelente web de bodas_v1.docx"
   }
 ]

@@ -33,6 +33,7 @@ import {
   type RsvpMenuChoice,
 } from '@/lib/mi-evento/mi-evento-shared';
 import { DIETARY_INFO, DIETARY_TAGS, type DietaryTag } from '@/lib/seating/seating-plan';
+import { buildPlacspFourBlocks } from '@/lib/b2g/placsp-dossier-shared';
 
 const LOCAL_STORAGE_KEY = 'ear:mi-evento:v1';
 
@@ -87,6 +88,28 @@ export function MiEventoSuiteClient({
   const [newGuestMenu, setNewGuestMenu] = useState<RsvpMenuChoice>('Carne');
   const [newGuestAllergens, setNewGuestAllergens] = useState<DietaryTag[]>([]);
   const [newGuestBus, setNewGuestBus] = useState(false);
+
+  // Modo Ayuntamiento B2G: DIR3, Concejalía, importe base y 4 bloques PLACSP
+  const [b2gDir3Code, setB2gDir3Code] = useState('L01280796');
+  const [b2gConcejalia, setB2gConcejalia] = useState('Concejalía de Cultura y Festejos');
+  const [b2gBaseEur, setB2gBaseEur] = useState(11500);
+  const [b2gCpvCode, setB2gCpvCode] = useState('92312100-2');
+
+  // Modo Empresa B2B: Briefing Corporativo Ágil (DCPRO + EVEN + MICE)
+  const [b2bActType, setB2bActType] = useState<
+    | 'Conferencia / Rueda de prensa'
+    | 'Convención / Feria'
+    | 'Cena de gala'
+    | 'Evento exterior / Festival'
+  >('Conferencia / Rueda de prensa');
+  const [b2bCif, setB2bCif] = useState('');
+  const [b2bPurchaseOrder, setB2bPurchaseOrder] = useState('');
+  const [b2bEscaleta, setB2bEscaleta] = useState(
+    '09:00 Pruebas microfonía · 10:00 Apertura · 13:30 Cierre y desmontaje',
+  );
+  const [b2bRiderAv, setB2bRiderAv] = useState(
+    'PA lineal adaptada a aforo + 4 micros inalámbricos + pantalla LED + técnico en sala',
+  );
 
   // Budget expense quick-entry (/api/budget/expenses)
   const [expenseDesc, setExpenseDesc] = useState('');
@@ -878,6 +901,235 @@ export function MiEventoSuiteClient({
           </section>
         </div>
       )}
+
+      {/* MODO EMPRESA B2B: BRIEFING CORPORATIVO ÁGIL (MICE + PRODUCCIÓN AV) */}
+      {state.mode === 'EMPRESA_B2B' && (
+        <section
+          aria-label="Briefing Corporativo Ágil B2B"
+          className="mt-8 rounded-[2px] border border-[#ecb613]/40 bg-[#0d0d0b] p-6 space-y-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+                Briefing Corporativo Ágil · MICE &amp; Producción AV
+              </p>
+              <h3 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
+                {b2bActType}
+              </h3>
+            </div>
+            <span className="rounded-[2px] border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-[#FFEEC8]">
+              {b2bActType === 'Conferencia / Rueda de prensa'
+                ? 'Límite montaje incluido: 2 h conferencia (+ suplemento hora extra)'
+                : 'Límite montaje incluido: 3 h evento (+ suplemento hora extra)'}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                'Conferencia / Rueda de prensa',
+                'Convención / Feria',
+                'Cena de gala',
+                'Evento exterior / Festival',
+              ] as const
+            ).map((act) => (
+              <button
+                key={act}
+                type="button"
+                onClick={() => setB2bActType(act)}
+                className={`rounded-[2px] border px-3 py-1.5 font-mono text-xs transition-colors ${
+                  b2bActType === act
+                    ? 'border-[#ecb613] bg-[#ecb613] text-[#080807] font-bold'
+                    : 'border-white/15 text-[#BDBAB3] hover:text-[#FFFBF2]'
+                }`}
+              >
+                {act}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="text-xs space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">
+                CIF / Datos Fiscales Facturación
+              </span>
+              <input
+                type="text"
+                value={b2bCif}
+                onChange={(e) => setB2bCif(e.target.value)}
+                placeholder="Ej. B12345678 · Razón social"
+                className="w-full rounded-[2px] border border-white/15 bg-[#121210] px-3 py-2 font-mono text-xs text-[#FFFBF2]"
+              />
+            </label>
+            <label className="text-xs space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">
+                Orden de Compra (PO / Referencia Interna)
+              </span>
+              <input
+                type="text"
+                value={b2bPurchaseOrder}
+                onChange={(e) => setB2bPurchaseOrder(e.target.value)}
+                placeholder="Ej. PO-2026-0412"
+                className="w-full rounded-[2px] border border-white/15 bg-[#121210] px-3 py-2 font-mono text-xs text-[#FFFBF2]"
+              />
+            </label>
+            <label className="text-xs space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">
+                Escaleta Técnica
+              </span>
+              <textarea
+                rows={3}
+                value={b2bEscaleta}
+                onChange={(e) => setB2bEscaleta(e.target.value)}
+                className="w-full rounded-[2px] border border-white/15 bg-[#121210] px-3 py-2 text-xs text-[#FFFBF2]"
+              />
+            </label>
+            <label className="text-xs space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">
+                Rider AV &amp; Requisitos Técnicos
+              </span>
+              <textarea
+                rows={3}
+                value={b2bRiderAv}
+                onChange={(e) => setB2bRiderAv(e.target.value)}
+                className="w-full rounded-[2px] border border-white/15 bg-[#121210] px-3 py-2 text-xs text-[#FFFBF2]"
+              />
+            </label>
+          </div>
+        </section>
+      )}
+
+      {/* MODO AYUNTAMIENTO B2G: 4 BLOQUES DOCUMENTALES PLACSP + DIR3 / FACe */}
+      {state.mode === 'AYUNTAMIENTO_B2G' && (() => {
+        const blocks = buildPlacspFourBlocks({
+          expedienteNumber: `EXP-${state.eventSlug.toUpperCase()}`,
+          ayuntamientoName: state.title || 'Ayuntamiento / Entidad Pública',
+          concejalia: b2gConcejalia,
+          dir3Code: b2gDir3Code,
+          eventName: state.title || 'Programación Cultural Municipal',
+          eventDate: state.eventDate || 'Por confirmar',
+          serviceDescription: `Contratación de evento y producción audiovisual en ${state.province || 'España'}`,
+          baseAmountEur: b2gBaseEur,
+          cpvSummary: b2gCpvCode,
+        });
+
+        const docEntries: ReadonlyArray<{ title: string; body: string }> = [
+          { title: '1. Memoria justificativa', body: blocks.memoriaJustificativa },
+          {
+            title: '2. Informe de necesidad / insuficiencia de medios',
+            body: blocks.informeNecesidadInsuficiencia,
+          },
+          { title: '3. Acuerdo de iniciación', body: blocks.acuerdoIniciacion },
+          {
+            title: '4. Borrador de Decreto/Aprobación + DIR3/FACe',
+            body: blocks.borradorDecretoAprobacion,
+          },
+        ];
+
+        return (
+          <section
+            aria-label="Expediente PLACSP de 4 bloques LCSP"
+            className="mt-8 rounded-[2px] border border-[#ecb613]/40 bg-[#0d0d0b] p-6 space-y-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+                  Dossier Institucional PLACSP · {blocks.faceRoutingChannel}
+                </p>
+                <h3 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
+                  {blocks.classificationLabel}
+                </h3>
+              </div>
+              <span className="rounded-[2px] border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-[#FFEEC8] tabular-nums">
+                Base: {(blocks.baseAmountCents / 100).toFixed(2)} € · Total IVA incl.: {(blocks.totalContractCents / 100).toFixed(2)} €
+              </span>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-4">
+              <label className="text-xs space-y-1">
+                <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">Código DIR3 (FACe)</span>
+                <input
+                  type="text"
+                  value={b2gDir3Code}
+                  onChange={(e) => setB2gDir3Code(e.target.value)}
+                  className="w-full rounded-[2px] border border-white/15 bg-[#121210] px-3 py-1.5 font-mono text-xs text-[#FFFBF2]"
+                />
+              </label>
+              <label className="text-xs space-y-1 sm:col-span-2">
+                <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">Concejalía / Área</span>
+                <input
+                  type="text"
+                  value={b2gConcejalia}
+                  onChange={(e) => setB2gConcejalia(e.target.value)}
+                  className="w-full rounded-[2px] border border-white/15 bg-[#121210] px-3 py-1.5 text-xs text-[#FFFBF2]"
+                />
+              </label>
+              <label className="text-xs space-y-1">
+                <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">Importe Base (€)</span>
+                <input
+                  type="number"
+                  min={350}
+                  max={60000}
+                  value={b2gBaseEur}
+                  onChange={(e) => setB2gBaseEur(Number(e.target.value) || 0)}
+                  className="w-full rounded-[2px] border border-white/15 bg-[#121210] px-3 py-1.5 font-mono text-xs text-[#FFFBF2] tabular-nums"
+                />
+              </label>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[10px] uppercase text-[#BDBAB3]">CPV activo:</span>
+              {[
+                '92312100-2',
+                '92312140-4',
+                '92300000-4',
+                '79952000-2',
+                '85311100-3',
+                '32342410-9',
+              ].map((cpv) => (
+                <button
+                  key={cpv}
+                  type="button"
+                  onClick={() => setB2gCpvCode(cpv)}
+                  className={`rounded-[2px] border px-2.5 py-1 font-mono text-[11px] ${
+                    b2gCpvCode === cpv
+                      ? 'border-[#ecb613] bg-[#ecb613] text-[#080807] font-bold'
+                      : 'border-white/15 text-[#BDBAB3] hover:text-[#FFFBF2]'
+                  }`}
+                >
+                  {cpv}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {docEntries.map((doc) => (
+                <article
+                  key={doc.title}
+                  className="rounded-[2px] border border-white/10 bg-[#121210] p-4 space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-mono text-xs font-bold text-[#FFEEC8]">{doc.title}</h4>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(doc.body);
+                        setBanner(`Copiado: ${doc.title}`);
+                      }}
+                      className="inline-flex items-center gap-1 font-mono text-[10px] text-[#ecb613] hover:text-[#FFEEC8]"
+                    >
+                      <Copy size={11} /> Copiar
+                    </button>
+                  </div>
+                  <pre className="whitespace-pre-wrap text-[11px] leading-relaxed text-[#C9C4B8] font-sans">
+                    {doc.body}
+                  </pre>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }

@@ -85,7 +85,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${p.name} · Solista & Tenor de Gala | Productora EAR`,
       description: p.weddingPackSummary,
       alternates: {
-        canonical: `https://productoraear.com/artistas/${slug}`,
+        canonical: `https://www.productoraear.com/artistas/${slug}`,
+        languages: {
+          'es-ES': `https://www.productoraear.com/artistas/${slug}`,
+          en: 'https://www.productoraear.com/en#artists',
+          'x-default': `https://www.productoraear.com/artistas/${slug}`,
+        },
       },
       other: {
         'ear:asin': asin,
@@ -103,7 +108,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: variant.title,
       description: variant.metaDescription,
       alternates: {
-        canonical: `https://productoraear.com/artistas/${slug}`,
+        canonical: `https://www.productoraear.com/artistas/${slug}`,
+        languages: {
+          'es-ES': `https://www.productoraear.com/artistas/${slug}`,
+          en: 'https://www.productoraear.com/en#artists',
+          'x-default': `https://www.productoraear.com/artistas/${slug}`,
+        },
       },
       other: {
         'ear:asin': asin,
@@ -163,7 +173,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${entityName} | Productora EAR`,
       description: String(dataLakeArtist.description || 'Artista musical auditado con sonorización Bose F1 y garantía de actuación S-Class.'),
       alternates: {
-        canonical: `https://productoraear.com/artistas/${slug}`,
+        canonical: `https://www.productoraear.com/artistas/${slug}`,
+        languages: {
+          'es-ES': `https://www.productoraear.com/artistas/${slug}`,
+          en: 'https://www.productoraear.com/en#artists',
+          'x-default': `https://www.productoraear.com/artistas/${slug}`,
+        },
       },
       other: {
         'ear:asin': asin,
