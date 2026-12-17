@@ -163,6 +163,7 @@ function WhatsAppDispatchContent(): ReactNode {
       };
       const res = await fetch('/api/webhooks/whatsapp-concierge', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(8000),

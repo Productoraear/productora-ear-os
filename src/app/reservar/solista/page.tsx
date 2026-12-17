@@ -88,9 +88,17 @@ export default function SolistaReservationPage() {
   const [distance, setDistance] = useState<number>(0);
   const [endTime, setEndTime] = useState<string>('23:00');
 
-  // Advanced Calendar State (Noviembre 2026 en adelante)
-  const [selectedMonth, setSelectedMonth] = useState<number>(11); // 11 = Noviembre 2026
-  const [selectedDate, setSelectedDate] = useState<string>('2026-11-28');
+  const initialFutureDate = useMemo(() => {
+    const d = new Date(Date.now() + 7 * 86_400_000);
+    return {
+      month: d.getFullYear() === 2026 ? d.getMonth() + 1 : 12,
+      iso: d.toISOString().slice(0, 10),
+    };
+  }, []);
+
+  // Advanced Calendar State (fechas futuras vigentes)
+  const [selectedMonth, setSelectedMonth] = useState<number>(initialFutureDate.month);
+  const [selectedDate, setSelectedDate] = useState<string>(initialFutureDate.iso);
   const [dayTypeFilter, setDayTypeFilter] = useState<'all' | 'weekends' | 'high_demand'>('all');
 
   // S-Class Multi-Artist Selection State
@@ -322,9 +330,13 @@ export default function SolistaReservationPage() {
       let reason: string | undefined;
 
       const dateStr = `2026-${String(selectedMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const todayIso = new Date().toISOString().slice(0, 10);
       const avail = availabilityMap[dateStr];
 
-      if (avail && !avail.available) {
+      if (dateStr < todayIso) {
+        status = 'past';
+        reason = 'Fecha pasada';
+      } else if (avail && !avail.available) {
         if (avail.reason === 'MAX_DAILY_CAP_REACHED') {
           status = 'high_demand';
           reason = 'Alta Demanda — Último Cupo';
@@ -347,9 +359,11 @@ export default function SolistaReservationPage() {
     return list;
   }, [selectedMonth, availabilityMap]);
 
-  // Filtered calendar days based on dynamic filters
+  // Filtered calendar days based on dynamic filters (nunca mostrar fechas pasadas)
   const filteredDays = useMemo(() => {
-    return calendarDays.filter(item => {
+    return calendarDays
+      .filter((item) => item.status !== 'past')
+      .filter((item) => {
       if (dayTypeFilter === 'weekends') {
         return item.dayOfWeek === 5 || item.dayOfWeek === 6 || item.dayOfWeek === 0; // Vie, Sab, Dom
       }

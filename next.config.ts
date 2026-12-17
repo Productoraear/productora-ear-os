@@ -511,8 +511,10 @@ const nextConfig: NextConfig = {
       { source: "/sourcing", destination: "/admin/sourcing", permanent: true },
       { source: "/voice-studio", destination: "/admin/voice-studio", permanent: true },
       // Canonicalización mariachi con tilde: slugs ASCII legacy -> slug español canónico.
-      { source: "/mariachis/cumpleanos", destination: "/mariachis/cumpleaños", permanent: true },
-      { source: "/mariachis/quinceanera", destination: "/mariachis/quinceañera", permanent: true },
+      { source: "/mariachis/cumplea%C3%B1os", destination: "/mariachis/cumpleanos", permanent: true },
+      { source: "/mariachis/cumplea\u00F1os", destination: "/mariachis/cumpleanos", permanent: true },
+      { source: "/mariachis/quincea%C3%B1era", destination: "/mariachis/quinceanera", permanent: true },
+      { source: "/mariachis/quincea\u00F1era", destination: "/mariachis/quinceanera", permanent: true },
     ];
   },
 };
