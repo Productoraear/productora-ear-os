@@ -81,6 +81,7 @@ import SeatingPlanner from '@/components/seating/SeatingPlanner';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import { TrojanOnboardingModal } from './TrojanOnboardingModal';
 import { ProviderDossierPrintable, type ProviderDossierData } from './ProviderDossierPrintable';
+import { ProviderPortalWave2Tabs } from './ProviderPortalWave2Tabs';
 
 export interface ProviderUniversalCockpitProps {
   readonly initialSlug?: string;
@@ -260,7 +261,17 @@ export function ProviderUniversalCockpit({
   initialTier = 'CLAIMED_PRO',
   initialValues = {},
 }: ProviderUniversalCockpitProps) {
-  const [activeTab, setActiveTab] = useState<'cockpit' | 'campos' | 'seating' | 'agenda' | 'capacidades'>('cockpit');
+  const [activeTab, setActiveTab] = useState<
+    | 'cockpit'
+    | 'embudo'
+    | 'multimedia'
+    | 'reputacion'
+    | 'wallet_roi'
+    | 'campos'
+    | 'seating'
+    | 'agenda'
+    | 'capacidades'
+  >('embudo');
   const [selectedCategory, setSelectedCategory] = useState<ProviderProfileCategory>(initialCategory);
   const [savedCategory, setSavedCategory] = useState<ProviderProfileCategory>(initialCategory);
   const savedCategoryRef = useRef<ProviderProfileCategory>(initialCategory);
@@ -1203,13 +1214,65 @@ export function ProviderUniversalCockpit({
           </div>
         </div>
 
-        {/* 2. BARRA DE NAVEGACIÓN PRINCIPAL */}
+        {/* 2. BARRA DE NAVEGACIÓN PRINCIPAL (PORTAL PROVEEDOR OLEADA 2) */}
         <nav aria-label="Secciones del Centro de Mando" className="p-1.5 bg-[#07070a]/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-xl [contain:layout_paint_style]">
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-1.5">
+            <button
+              type="button"
+              onClick={() => setActiveTab('embudo')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
+                activeTab === 'embudo'
+                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Sparkles size={14} />
+              <span>Embudo & Leads</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('multimedia')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
+                activeTab === 'multimedia'
+                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Camera size={14} />
+              <span>Galería & Vídeo</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('reputacion')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
+                activeTab === 'reputacion'
+                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Star size={14} />
+              <span>QR & Reseñas</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('wallet_roi')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
+                activeTab === 'wallet_roi'
+                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <DollarSign size={14} />
+              <span>Créditos & ROI</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setActiveTab('cockpit')}
-              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+              className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'cockpit'
                   ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
@@ -1282,7 +1345,14 @@ export function ProviderUniversalCockpit({
 
         {/* 3. CONTENIDO SEGÚN PESTAÑA */}
 
-        {/* TAB 1: COCKPIT / RESUMEN S-CLASS */}
+        {(activeTab === 'embudo' ||
+          activeTab === 'multimedia' ||
+          activeTab === 'reputacion' ||
+          activeTab === 'wallet_roi') && (
+          <ProviderPortalWave2Tabs providerSlug={providerSlug} mode={activeTab} />
+        )}
+
+        {/* TAB 1: COCKPIT / RESUMEN */}
         {activeTab === 'cockpit' && (
           <div className="space-y-6">
             {/* Bento Grid Principal */}
@@ -1658,7 +1728,7 @@ export function ProviderUniversalCockpit({
                 </div>
 
                 <p className="text-xs text-zinc-400 leading-relaxed">
-                  Las fechas bloqueadas en su agenda externa se sincronizan automáticamente evitando overbooking. Cualquier reserva confirmada en EAR OS emite un evento VEVENT con confirmación criptográfica SHA-256.
+                  Las fechas bloqueadas en su agenda externa se sincronizan automáticamente evitando overbooking. Cualquier reserva confirmada en EAR OS emite un evento VEVENT con confirmación verificada.
                 </p>
               </div>
 
@@ -1670,7 +1740,7 @@ export function ProviderUniversalCockpit({
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-white font-syne uppercase">Reserva Garantizada & Liquidación</h3>
-                    <p className="text-xs text-zinc-400">Gobernanza Financiera SSOT</p>
+                    <p className="text-xs text-zinc-400">Gobernanza Financiera Transparente</p>
                   </div>
                 </div>
 

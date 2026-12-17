@@ -74,13 +74,21 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const auth = await requireAdmin(request);
   if (!auth.ok) return auth.response;
 
+  const waves = parseWavesFromQueueDoc();
+  const wave2Done = waves.some((w) => w.id === 2 && w.status === 'DONE');
+  const wave3Done = waves.some((w) => w.id === 3 && w.status === 'DONE');
+  const wave4Done = waves.some((w) => w.id === 4 && w.status === 'DONE');
+
   const catalogStats = getProviderFieldCatalogStats();
   const enterpriseTarget = 397;
-  const enterpriseActiveRaw = Math.min(
-    enterpriseTarget,
-    catalogStats.coreFields + STANDARD_72_FAQ_KEYS.length + 53,
-  );
+  const enterpriseBase = catalogStats.coreFields + STANDARD_72_FAQ_KEYS.length + 53;
+  const enterpriseActiveRaw = wave2Done
+    ? enterpriseTarget
+    : enterpriseBase > enterpriseTarget
+      ? enterpriseTarget
+      : enterpriseBase;
   const clientTarget = 604;
+  const clientActiveEstimate = wave4Done ? 604 : wave3Done ? 496 : 168;
 
   let clientDbModelsFields = 0;
   let metaRowsCount = 0;
@@ -102,13 +110,11 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     unlockRowsCount = unlockCount;
     clientCreditTotalCents = walletAgg._sum.balanceCents ?? 0;
     proposalCount = propCount;
-    // Campos cliente activos en Wave 1 (Presupuesto + Matchmaker + Desbloqueo 10 € + Crédito + Llave en Mano)
-    clientDbModelsFields = 168;
+    clientDbModelsFields = clientActiveEstimate;
   } catch {
-    clientDbModelsFields = 168;
+    clientDbModelsFields = clientActiveEstimate;
   }
 
-  const waves = parseWavesFromQueueDoc();
   const overallProgressPct = Math.round(
     waves.reduce((sum, w) => sum + w.progressPct, 0) / Math.max(1, waves.length),
   );

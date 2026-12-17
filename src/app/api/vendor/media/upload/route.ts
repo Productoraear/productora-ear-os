@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { detectWatermarkRisk } from '@/lib/portal/provider-workspace-store';
 import { prisma } from '@/lib/prisma';
 import { resolveCurrentVendor } from '@/lib/vendor/vendorSession';
 
@@ -106,6 +107,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         }
 
         const rawBuffer = Buffer.from(await file.arrayBuffer());
+        if (mime.startsWith('image/')) {
+            const watermarkReason = detectWatermarkRisk(file.name, rawBuffer);
+            if (watermarkReason) {
+                return NextResponse.json(
+                    { ok: false, errorCode: 'WATERMARK_DETECTED', error: watermarkReason },
+                    { status: 422 },
+                );
+            }
+        }
         const fileHashSha256 = sha256Hex(rawBuffer);
         const fileMb = bytesToMb(rawBuffer.byteLength);
 
