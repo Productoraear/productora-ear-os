@@ -33,7 +33,7 @@ import {
   type ProviderWorkspacePayload,
   type SlaStage,
   type WorkspaceLeadItem,
-} from '@/lib/portal/provider-workspace-store';
+} from '@/lib/portal/provider-workspace-shared';
 
 export type Wave2PanelMode = 'embudo' | 'multimedia' | 'reputacion' | 'wallet_roi';
 
