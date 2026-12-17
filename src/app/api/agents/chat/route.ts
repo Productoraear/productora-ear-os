@@ -3,9 +3,8 @@ import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
 import {
-  buildRomuDeterministicReply,
-  buildRomuSystemPromptBlock,
-} from '@/lib/concierge/romu-sales-framework';
+  runUnifiedConciergeTurn,
+} from '@/lib/concierge/unified-concierge-turn';
 import {
   buildCeoAssistantReply,
   canSendConciergeEmailSummary,
@@ -1629,14 +1628,19 @@ export async function POST(req: Request): Promise<NextResponse> {
       pageContext.kind === 'venue' || (typeof pathname === 'string' && pathname.includes('ezkertza'))
         ? assembleMultiVaultRAGContext(message, typeof pathname === 'string' ? pathname : '/ezkertza-berria')
         : '';
-    const romuState = buildRomuDeterministicReply({
+    const unifiedTurn = runUnifiedConciergeTurn({
       message,
       history,
       pathname: pathname ?? '/',
+      isEzkertzaFicha:
+        pageContext.kind === 'venue' ||
+        (typeof pathname === 'string' && pathname.includes('ezkertza')),
     });
-    const romuPromptBlock = buildRomuSystemPromptBlock({
-      analysis: romuState.analysis,
-    });
+    const romuState = {
+      analysis: unifiedTurn.analysis,
+      output: unifiedTurn.deterministicOutput,
+    };
+    const romuPromptBlock = unifiedTurn.systemPromptBlock;
     const systemPrompt: string = `${buildHardenedSystemPrompt({
       pathname: pathname ?? '',
       activeFincaName,

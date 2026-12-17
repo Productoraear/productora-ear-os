@@ -11,7 +11,15 @@
  */
 
 import { NextResponse } from 'next/server';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import { requireAdmin } from '@/lib/security/adminGuard';
+import {
+  appendWhatsAppThreadTurn,
+  clearWhatsAppThread,
+  getWhatsAppThreadHistory,
+  runUnifiedConciergeTurn,
+} from '@/lib/concierge/unified-concierge-turn';
 
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import {
@@ -98,6 +106,16 @@ export function resolvePublicOrigin(request: Request): string {
  */
 export function GET(request: Request): NextResponse {
   const url: URL = new URL(request.url);
+  if (!url.searchParams.has('hub.mode') && !url.searchParams.has('hub.verify_token')) {
+    return json(
+      {
+        ok: true,
+        endpoint: 'whatsapp-concierge',
+        configured: Boolean(process.env.WHATSAPP_VERIFY_TOKEN),
+      },
+      200,
+    );
+  }
   const verdict = verifyWebhookSubscription(url.searchParams, process.env);
 
   if (!verdict.ok) {
@@ -140,20 +158,32 @@ async function deliverToN8n(payload: Record<string, unknown>): Promise<DispatchO
  *   B) n8n (lanzador)→ `Authorization: Bearer <WHATSAPP_WEBHOOK_TOKEN>`.
  * Sin ninguna de las dos credenciales la ruta responde 401/403 y no procesa.
  */
+const DirectWhatsAppPayloadSchema = z.object({
+  message: z.string().trim().min(1).max(2000).optional(),
+  text: z.string().trim().min(1).max(2000).optional(),
+  from: z.string().trim().min(3).max(64),
+  artistSlug: z.string().trim().max(120).optional(),
+  fichaSlug: z.string().trim().max(120).optional(),
+  resetThread: z.boolean().optional(),
+  pathname: z.string().trim().max(240).optional(),
+});
+
 export async function POST(request: Request): Promise<NextResponse> {
+  const traceId = randomUUID();
   const rawBody: string = await request.text().catch((): string => '');
 
   if (rawBody.length === 0) {
-    return result(400, false, 'cuerpo vacío.', { endpoint: 'whatsapp-concierge' });
+    return result(400, false, 'cuerpo vacío.', { endpoint: 'whatsapp-concierge', traceId });
   }
   if (Buffer.byteLength(rawBody, 'utf8') > MAX_BODY_BYTES) {
-    return result(413, false, 'cuerpo por encima del techo de 64 KB.', { endpoint: 'whatsapp-concierge' });
+    return result(413, false, 'cuerpo por encima del techo de 64 KB.', { endpoint: 'whatsapp-concierge', traceId });
   }
 
   const contentType: string | null = request.headers.get('content-type');
   if (contentType === null || !contentType.toLowerCase().includes('application/json')) {
     return result(415, false, 'Content-Type distinto de application/json.', {
       endpoint: 'whatsapp-concierge',
+      traceId,
     });
   }
 
@@ -161,7 +191,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const bearer: string | null = request.headers.get('authorization');
   const launcherToken: string | undefined = process.env.WHATSAPP_WEBHOOK_TOKEN;
 
-  let authenticatedBy: 'meta-signature' | 'n8n-bearer' | null = null;
+  let authenticatedBy: 'meta-signature' | 'n8n-bearer' | 'admin-session' | null = null;
 
   if (signature !== null) {
     const verdict = verifyWebhookSignature(rawBody, signature, process.env);
@@ -169,6 +199,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       return result(verdict.status, false, verdict.reason, {
         endpoint: 'whatsapp-concierge',
         gate: 'signature',
+        traceId,
       });
     }
     authenticatedBy = 'meta-signature';
@@ -181,23 +212,41 @@ export async function POST(request: Request): Promise<NextResponse> {
   ) {
     authenticatedBy = 'n8n-bearer';
   } else {
-    return result(
-      401,
-      false,
-      'sin firma X-Hub-Signature-256 ni token de lanzador válido: evento no autenticado.',
-      { endpoint: 'whatsapp-concierge', gate: 'origin' },
-    );
+    const adminCheck = await requireAdmin(request);
+    if (adminCheck.ok) {
+      authenticatedBy = 'admin-session';
+    } else {
+      return result(
+        401,
+        false,
+        'sin firma X-Hub-Signature-256, token de lanzador ni sesión administrativa válida.',
+        { endpoint: 'whatsapp-concierge', gate: 'origin', traceId },
+      );
+    }
   }
 
   let payload: unknown;
   try {
     payload = JSON.parse(rawBody) as unknown;
   } catch {
-    return result(400, false, 'JSON ilegible.', { endpoint: 'whatsapp-concierge' });
+    return result(400, false, 'JSON ilegible.', { endpoint: 'whatsapp-concierge', traceId });
   }
 
-  const parsed = parseInboundEvent(payload, process.env.WHATSAPP_WA_REF_SECRET);
-  if (!parsed.ok) {
+  const directParsed = DirectWhatsAppPayloadSchema.safeParse(payload);
+  const directText = directParsed.success
+    ? (directParsed.data.message ?? directParsed.data.text ?? '').trim()
+    : '';
+  const isDirectSimulator = directParsed.success && directText.length > 0;
+
+  if (isDirectSimulator && directParsed.data.resetThread) {
+    clearWhatsAppThread(directParsed.data.from);
+  }
+
+  const parsed = isDirectSimulator
+    ? null
+    : parseInboundEvent(payload, process.env.WHATSAPP_WA_REF_SECRET);
+
+  if (!isDirectSimulator && parsed && !parsed.ok) {
     // 200 para que Meta no reintente un evento que jamás vamos a entender.
     return result(200, true, `evento ignorado: ${parsed.reason}`, {
       endpoint: 'whatsapp-concierge',
@@ -205,16 +254,73 @@ export async function POST(request: Request): Promise<NextResponse> {
       delivered: false,
       deadLettered: false,
       authenticatedBy,
+      traceId,
     });
   }
 
   const now: number = Date.now();
-  const ackCmd = parseProviderAckCommand(parsed.event.text);
+  const inboundEvent = parsed && parsed.ok ? parsed.event : null;
+
+  if (isDirectSimulator && directParsed.success) {
+    const fromPhone = directParsed.data.from;
+    const artistSlug = (directParsed.data.artistSlug || 'edwin-agudelo').toLowerCase();
+    const targetPathname =
+      directParsed.data.pathname ||
+      (artistSlug === 'edwin-agudelo' ? '/artistas/edwin-agudelo' : `/proveedores/${artistSlug}`);
+    const threadHistory = getWhatsAppThreadHistory(fromPhone);
+    const unified = runUnifiedConciergeTurn({
+      message: directText,
+      history: threadHistory,
+      pathname: targetPathname,
+    });
+
+    if (unified.dateValidationError) {
+      return result(400, false, unified.dateValidationError, {
+        endpoint: 'whatsapp-concierge',
+        errorCode: 'INVALID_EVENT_DATE',
+        replyText: unified.dateValidationError,
+        stage: unified.stage,
+        handoffToHuman: false,
+        authenticatedBy,
+        traceId,
+      });
+    }
+
+    const replyText =
+      unified.deterministicOutput?.reply ??
+      unified.sanitizePublicText(
+        `Perfecto, tomo nota de tu consulta sobre ${artistSlug}. Dinos provincia, fecha y número de invitados para concretar disponibilidad.`,
+      );
+    const updatedTurns = appendWhatsAppThreadTurn(fromPhone, directText, replyText);
+
+    return result(200, true, 'turno conversacional unificado procesado.', {
+      endpoint: 'whatsapp-concierge',
+      authenticatedBy,
+      traceId,
+      stage: unified.stage,
+      replyText,
+      prefillUrl: unified.deterministicOutput?.prefillUrl ?? '/presupuesto?artista=edwin-agudelo',
+      handoffToHuman: unified.handoffToHuman,
+      historyTurns: updatedTurns.length,
+      delivered: false,
+      deadLettered: false,
+    });
+  }
+
+  if (!inboundEvent) {
+    return result(400, false, 'payload de WhatsApp sin mensaje utilizable.', {
+      endpoint: 'whatsapp-concierge',
+      errorCode: 'INVALID_PAYLOAD',
+      traceId,
+    });
+  }
+
+  const ackCmd = parseProviderAckCommand(inboundEvent.text);
 
   if (ackCmd !== null) {
-    const matched = await findB2bLineByAckCodeOrOrder({
+      const matched = await findB2bLineByAckCodeOrOrder({
       ackCode: ackCmd.ackCode,
-      waRef: parsed.event.waRef,
+      waRef: inboundEvent.waRef,
       action: ackCmd.action,
     });
 
@@ -229,7 +335,7 @@ export async function POST(request: Request): Promise<NextResponse> {
             orderId,
             lineId,
             channel: 'WHATSAPP',
-            command: parsed.event.text,
+            command: inboundEvent.text,
           });
         } catch (ackErr) {
           const errMsg = ackErr instanceof Error ? ackErr.message : 'ACK_REJECTED';
@@ -242,13 +348,13 @@ export async function POST(request: Request): Promise<NextResponse> {
 
           const dispatch: DispatchOutcome = await deliverToN8n({
             channel: 'whatsapp',
-            leadId: parsed.event.waRef,
+            leadId: inboundEvent.waRef,
             intent: 'b2b_provider_ack_rejected',
             orderId,
             lineId,
             reason,
             replyText: rejectReplyText,
-            messageId: parsed.event.messageId,
+            messageId: inboundEvent.messageId,
             createsStripeSession: false,
             timestamp: new Date(now).toISOString(),
           });
@@ -266,8 +372,8 @@ export async function POST(request: Request): Promise<NextResponse> {
             delivered: dispatch.delivered,
             deadLettered: !dispatch.delivered,
             lastError: dispatch.lastError,
-            waRef: parsed.event.waRef,
-            messageId: parsed.event.messageId,
+            waRef: inboundEvent.waRef,
+            messageId: inboundEvent.messageId,
             createsStripeSession: false,
             replyText: rejectReplyText,
             evidenceSha256: rejectSha,
@@ -289,13 +395,13 @@ export async function POST(request: Request): Promise<NextResponse> {
 
         const dispatch: DispatchOutcome = await deliverToN8n({
           channel: 'whatsapp',
-          leadId: parsed.event.waRef,
+          leadId: inboundEvent.waRef,
           intent: 'b2b_provider_ack_ok',
           orderId,
           lineId,
           allConfirmed,
           replyText,
-          messageId: parsed.event.messageId,
+          messageId: inboundEvent.messageId,
           createsStripeSession: false,
           timestamp: new Date(now).toISOString(),
         });
@@ -312,8 +418,8 @@ export async function POST(request: Request): Promise<NextResponse> {
           delivered: dispatch.delivered,
           deadLettered: !dispatch.delivered,
           lastError: dispatch.lastError,
-          waRef: parsed.event.waRef,
-          messageId: parsed.event.messageId,
+          waRef: inboundEvent.waRef,
+          messageId: inboundEvent.messageId,
           createsStripeSession: false,
           replyText,
           evidenceSha256,
@@ -334,14 +440,14 @@ export async function POST(request: Request): Promise<NextResponse> {
 
       const dispatch: DispatchOutcome = await deliverToN8n({
         channel: 'whatsapp',
-        leadId: parsed.event.waRef,
+        leadId: inboundEvent.waRef,
         intent: 'b2b_provider_rechazo_buybox',
         orderId,
         lineId,
         previousProviderId: failover.previousProviderId,
         switchedProviderId: failover.newProviderId,
         replyText,
-        messageId: parsed.event.messageId,
+        messageId: inboundEvent.messageId,
         createsStripeSession: false,
         timestamp: new Date(now).toISOString(),
       });
@@ -359,8 +465,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         delivered: dispatch.delivered,
         deadLettered: !dispatch.delivered,
         lastError: dispatch.lastError,
-        waRef: parsed.event.waRef,
-        messageId: parsed.event.messageId,
+        waRef: inboundEvent.waRef,
+        messageId: inboundEvent.messageId,
         createsStripeSession: false,
         replyText,
         evidenceSha256,
@@ -376,11 +482,11 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     const dispatch: DispatchOutcome = await deliverToN8n({
       channel: 'whatsapp',
-      leadId: parsed.event.waRef,
+      leadId: inboundEvent.waRef,
       intent: ackCmd.action === 'ACCEPT' ? 'b2b_provider_ack_unmatched' : 'b2b_provider_reject_unmatched',
       reason: failureReason,
       replyText: ackReplyText,
-      messageId: parsed.event.messageId,
+      messageId: inboundEvent.messageId,
       createsStripeSession: false,
       timestamp: new Date(now).toISOString(),
     });
@@ -404,8 +510,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         delivered: dispatch.delivered,
         deadLettered: !dispatch.delivered,
         lastError: dispatch.lastError,
-        waRef: parsed.event.waRef,
-        messageId: parsed.event.messageId,
+        waRef: inboundEvent.waRef,
+        messageId: inboundEvent.messageId,
         createsStripeSession: false,
         replyText: ackReplyText,
         evidenceSha256: ackSha,
@@ -421,15 +527,34 @@ export async function POST(request: Request): Promise<NextResponse> {
     readonly contract: AssistantCapabilityContract;
     readonly resolution: ResolvedAssistantTier;
   } = await resolveAssistantCapabilitiesForRequest({
-    providerSlug: parsed.event.fichaSlug,
+    providerSlug: inboundEvent.fichaSlug,
     clientBody: null,
   });
 
-  const plan: ConciergePlan = planConciergeReply(parsed.event, {
+  const plan: ConciergePlan = planConciergeReply(inboundEvent, {
     entries: loadDefaultFichas(),
     now,
     membershipTier: capabilities.contract.tier,
   });
+
+  const useUnifiedEdwinBrain =
+    capabilities.contract.canTriggerProactiveAutomation && inboundEvent.kind === 'TEXT';
+  const unifiedMetaTurn = useUnifiedEdwinBrain
+    ? runUnifiedConciergeTurn({
+        message: inboundEvent.text,
+        history: getWhatsAppThreadHistory(inboundEvent.waRef),
+        pathname: '/artistas/edwin-agudelo',
+      })
+    : null;
+
+  const finalReplyText =
+    unifiedMetaTurn?.dateValidationError ??
+    unifiedMetaTurn?.deterministicOutput?.reply ??
+    plan.replyText;
+
+  if (useUnifiedEdwinBrain && !unifiedMetaTurn?.dateValidationError) {
+    appendWhatsAppThreadTurn(inboundEvent.waRef, inboundEvent.text, finalReplyText);
+  }
 
   const origin: string = resolvePublicOrigin(request);
   const mcpEndpoint: string = resolveMcpEndpointUrl(origin);
@@ -447,13 +572,13 @@ export async function POST(request: Request): Promise<NextResponse> {
         surface: 'inline',
         origin: '/api/webhooks/whatsapp-concierge',
         timestamp: new Date(now).toISOString(),
-        replyText: plan.replyText,
+        replyText: finalReplyText,
         messageId: plan.messageId,
         priceLockUrl,
         toolCalls: plan.toolCalls,
         mcpEndpoint,
         createsStripeSession: false,
-        requiresHuman: plan.requiresHuman,
+        requiresHuman: unifiedMetaTurn ? unifiedMetaTurn.handoffToHuman : plan.requiresHuman,
       })
     : { delivered: false, lastError: 'PROACTIVE_AUTOMATION_NOT_INCLUDED_IN_CURRENT_PLAN' };
 
@@ -468,6 +593,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     {
       endpoint: 'whatsapp-concierge',
       authenticatedBy,
+      traceId,
+      stage: unifiedMetaTurn?.stage,
+      prefillUrl: unifiedMetaTurn?.deterministicOutput?.prefillUrl,
+      handoffToHuman: unifiedMetaTurn?.handoffToHuman,
       delivered: dispatch.delivered,
       deadLettered: capabilities.contract.canTriggerProactiveAutomation && !dispatch.delivered,
       lastError: dispatch.lastError,
@@ -476,8 +605,8 @@ export async function POST(request: Request): Promise<NextResponse> {
       toolCalls: plan.toolCalls,
       mcpEndpoint,
       createsStripeSession: false,
-      requiresHuman: plan.requiresHuman,
-      replyText: plan.replyText,
+      requiresHuman: unifiedMetaTurn ? unifiedMetaTurn.handoffToHuman : plan.requiresHuman,
+      replyText: finalReplyText,
       evidenceSha256: plan.evidenceSha256,
       splitSumsToTotal: plan.splitReport === null ? null : plan.splitReport.splitSumsToTotal,
       capabilityMode: capabilities.contract.mode,

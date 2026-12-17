@@ -134,6 +134,84 @@ function WhatsAppDispatchContent(): ReactNode {
   const [customPrice, setCustomPrice] = useState<number>(TARIFA_BASE_SOLISTA_EUR);
   const [copied, setCopied] = useState<boolean>(false);
 
+  const [simPhone, setSimPhone] = useState<string>('+34600111222');
+  const [simMessage, setSimMessage] = useState<string>('Hola, quiero música para boda');
+  const [simLoading, setSimLoading] = useState<boolean>(false);
+  const [simTurns, setSimTurns] = useState<
+    Array<{
+      id: string;
+      role: 'user' | 'assistant';
+      text: string;
+      stage?: string;
+      prefillUrl?: string;
+      handoffToHuman?: boolean;
+    }>
+  >([]);
+  const [simError, setSimError] = useState<string | null>(null);
+
+  const runWhatsAppSimulation = async (resetThread = false): Promise<void> => {
+    const trimmed = simMessage.trim();
+    if (!resetThread && !trimmed) return;
+    setSimLoading(true);
+    setSimError(null);
+    try {
+      const payload = {
+        from: simPhone.trim() || '+34600111222',
+        message: resetThread ? 'Hola, empiezo una nueva consulta' : trimmed,
+        artistSlug: 'edwin-agudelo',
+        resetThread,
+      };
+      const res = await fetch('/api/webhooks/whatsapp-concierge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(8000),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        replyText?: string;
+        stage?: string;
+        prefillUrl?: string;
+        handoffToHuman?: boolean;
+        detail?: string;
+      };
+      if (!res.ok && !data.replyText) {
+        setSimError(data.detail || `Error HTTP ${res.status}`);
+        return;
+      }
+      if (resetThread) {
+        setSimTurns([
+          {
+            id: `wa-a-${Date.now()}`,
+            role: 'assistant',
+            text: data.replyText || 'Hilo reiniciado.',
+            stage: data.stage,
+            prefillUrl: data.prefillUrl,
+            handoffToHuman: data.handoffToHuman,
+          },
+        ]);
+      } else {
+        setSimTurns((prev) => [
+          ...prev,
+          { id: `wa-u-${Date.now()}`, role: 'user', text: trimmed },
+          {
+            id: `wa-a-${Date.now() + 1}`,
+            role: 'assistant',
+            text: data.replyText || data.detail || 'Sin respuesta.',
+            stage: data.stage,
+            prefillUrl: data.prefillUrl,
+            handoffToHuman: data.handoffToHuman,
+          },
+        ]);
+        setSimMessage('');
+      }
+    } catch (err: unknown) {
+      setSimError(err instanceof Error ? err.message : 'Error de red en simulador');
+    } finally {
+      setSimLoading(false);
+    }
+  };
+
   const dispatchData = generateWhatsAppDispatchLink({
     type: templateType,
     clientName: clientName || undefined,
@@ -157,7 +235,7 @@ function WhatsAppDispatchContent(): ReactNode {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-wider mb-2">
             <Sparkles size={12} />
-            Centralita SSOT WhatsApp
+            Centralita Oficial WhatsApp
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold font-syne text-white">
             Despacho Central WhatsApp ({DISPLAY_PHONE})
@@ -293,7 +371,7 @@ function WhatsAppDispatchContent(): ReactNode {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613] flex items-center gap-1.5">
-                <ShieldCheck size={14} /> Vista Previa del Mensaje SSOT
+                <ShieldCheck size={14} /> Vista Previa del Mensaje
               </span>
               <button
                 type="button"
@@ -322,11 +400,123 @@ function WhatsAppDispatchContent(): ReactNode {
               <ExternalLink size={14} />
             </a>
             <p className="text-[10px] text-center font-mono text-zinc-500">
-              Garantía Price-Lock 100 € Stripe · Split Soberano 80/10/10 · Telemetría Auditoría EAR OS
+              Garantía Price-Lock 100 € Stripe · Liquidación 80/10/10 · Telemetría Auditoría EAR OS
             </p>
           </div>
         </div>
       </div>
+
+      {/* Simulador en Vivo · Agente WhatsApp Edwin Agudelo */}
+      <section className="p-6 rounded-3xl bg-[#09090d]/85 border border-[#ecb613]/30 backdrop-blur-md space-y-4 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#ecb613]">
+              Prueba en Vivo · Agente WhatsApp Edwin Agudelo
+            </span>
+            <h2 className="text-lg font-bold font-syne text-white mt-0.5">
+              Simulador Multi-Turno contra /api/webhooks/whatsapp-concierge
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              void runWhatsAppSimulation(true);
+            }}
+            disabled={simLoading}
+            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-zinc-200 transition-all disabled:opacity-50"
+          >
+            Reiniciar hilo
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div>
+            <label className="text-[11px] font-mono text-zinc-400 block mb-1">Teléfono simulado</label>
+            <input
+              type="text"
+              value={simPhone}
+              onChange={(e) => setSimPhone(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white font-mono focus:border-[#ecb613] focus:outline-none"
+            />
+          </div>
+          <div className="md:col-span-3 flex gap-2 items-end">
+            <div className="flex-1">
+              <label className="text-[11px] font-mono text-zinc-400 block mb-1">Mensaje del cliente por WhatsApp</label>
+              <input
+                type="text"
+                value={simMessage}
+                onChange={(e) => setSimMessage(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    void runWhatsAppSimulation(false);
+                  }
+                }}
+                placeholder="Ej: 18 de octubre en Toledo para 120 personas, quiero emocionar a mi madre"
+                className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white font-mono focus:border-[#ecb613] focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                void runWhatsAppSimulation(false);
+              }}
+              disabled={simLoading}
+              className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#f7cb45] text-black font-bold font-mono text-xs transition-all disabled:opacity-50"
+            >
+              {simLoading ? 'Enviando...' : 'Enviar turno'}
+            </button>
+          </div>
+        </div>
+
+        {simError && (
+          <p className="text-xs font-mono text-red-400">
+            {simError}
+          </p>
+        )}
+
+        <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+          {simTurns.length === 0 ? (
+            <p className="text-xs font-mono text-zinc-500">
+              Pulsa &quot;Enviar turno&quot; para probar Discovery → Pitch 3 Pilares → Objeciones → Handoff con memoria por teléfono.
+            </p>
+          ) : (
+            simTurns.map((turn) => (
+              <div
+                key={turn.id}
+                className={`p-4 rounded-2xl border text-xs font-mono whitespace-pre-wrap ${
+                  turn.role === 'user'
+                    ? 'bg-white/5 border-white/10 text-zinc-200 ml-8'
+                    : 'bg-[#0c0c10] border-[#ecb613]/30 text-zinc-100 mr-8'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-[10px] uppercase tracking-wider">
+                  <span className="text-[#ecb613] font-bold">
+                    {turn.role === 'user' ? `Cliente (${simPhone})` : 'Agente WhatsApp · Edwin Agudelo'}
+                  </span>
+                  {turn.stage && (
+                    <span className="px-2 py-0.5 rounded bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/30">
+                      {turn.stage}
+                      {turn.handoffToHuman ? ' · HANDOFF' : ''}
+                    </span>
+                  )}
+                </div>
+                <p className="leading-relaxed">{turn.text}</p>
+                {turn.prefillUrl && (
+                  <a
+                    href={turn.prefillUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 mt-2 text-[11px] text-emerald-400 underline"
+                  >
+                    Abrir enlace de presupuesto: {turn.prefillUrl}
+                  </a>
+                )}
+              </div>
+            ))
+          )}
+        </div>
+      </section>
     </div>
   );
 }

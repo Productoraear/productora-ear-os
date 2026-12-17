@@ -8,9 +8,8 @@ import { resolvePageContext } from '@/lib/agents/pageContext';
 import { resolveTaxonomyMatch, TAXONOMY_QUOTE_HREF, type TaxonomyMatch } from '@/lib/search/taxonomy-index';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
 import {
-  buildRomuDeterministicReply,
-  buildRomuSystemPromptBlock,
-} from '@/lib/concierge/romu-sales-framework';
+  runUnifiedConciergeTurn,
+} from '@/lib/concierge/unified-concierge-turn';
 import {
   buildCeoAssistantReply,
   buildNeighborProvinceSuggestions,
@@ -464,14 +463,17 @@ export async function POST(request: Request) {
       ? `\n6. PROTOCOLO B2G INSTITUCIONAL ACTIVO:\n   - Contratos menores Art. 118 LCSP hasta ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € preventivos (límite ${LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € + IVA), Facturae DIR3 vía FACe.`
       : '';
 
-    const romuState = buildRomuDeterministicReply({
+    const unifiedTurn = runUnifiedConciergeTurn({
       message,
       history,
       pathname: safePathname || '/',
+      isEzkertzaFicha: isOtzarreta,
     });
-    const romuPromptBlock = buildRomuSystemPromptBlock({
-      analysis: romuState.analysis,
-    });
+    const romuState = {
+      analysis: unifiedTurn.analysis,
+      output: unifiedTurn.deterministicOutput,
+    };
+    const romuPromptBlock = unifiedTurn.systemPromptBlock;
 
     const systemPrompt = `Eres el Maître de Sala de Productora EAR para la Red de Fincas, Artistas y Proveedores de Gala.${otzarretaRoleBlock}
 ${romuPromptBlock}
