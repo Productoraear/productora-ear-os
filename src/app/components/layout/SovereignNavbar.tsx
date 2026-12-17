@@ -120,6 +120,47 @@ const SovereignNavbar = () => {
     }, 180);
   };
 
+  if (pathname === '/') {
+    return (
+      <header
+        aria-label="Navegación principal"
+        className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#080807]/85 backdrop-blur-md"
+      >
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+          <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-[#FFFBF2]">
+            <span className="h-2 w-2 rounded-full bg-[#FFEEC8]" aria-hidden="true" />
+            <span>Productora EAR</span>
+          </div>
+
+          <nav aria-label="Menú principal" className="hidden md:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#C9C4B8]">
+            <Link href="/proveedores" className="hover:text-[#FFEEC8] transition-colors">
+              01 Catálogo
+            </Link>
+            <Link href="/artistas/edwin-agudelo" className="hover:text-[#FFEEC8] transition-colors">
+              02 Artistas
+            </Link>
+            <Link href="/servicios" className="hover:text-[#FFEEC8] transition-colors">
+              03 Servicios
+            </Link>
+            <Link href="/blog" className="hover:text-[#FFEEC8] transition-colors">
+              04 Blog
+            </Link>
+            <Link href="/vimume" className="hover:text-[#FFEEC8] transition-colors">
+              VIMUME
+            </Link>
+          </nav>
+
+          <Link
+            href="/presupuesto"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
+          >
+            Iniciar Proyecto →
+          </Link>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <motion.header
       style={{ y: navY }}

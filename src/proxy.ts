@@ -137,6 +137,10 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/confianza',
   '/eventos',
   '/about',
+  '/productora-ear',
+  '/servicios',
+  '/empresarios',
+  '/reclamar-perfil',
   '/afiliados',
   '/directorio',
   '/academia',
@@ -583,6 +587,12 @@ export function proxy(request: NextRequest) {
   response.headers.set('x-ear-vertical', vertical.id);
   response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   response.headers.set('X-Content-Type-Options', 'nosniff');
+  if (
+    url.pathname.startsWith('/checkout') ||
+    (url.pathname === '/presupuesto' && url.search.length > 0)
+  ) {
+    response.headers.set('X-Robots-Tag', 'noindex, follow');
+  }
   return response;
 }
 

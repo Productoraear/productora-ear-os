@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { resolveSitemapOrigin } from '@/lib/seo/canonicalSite';
+import { isCleanIndexableSitemapUrl } from '@/lib/seo/sitemapRegistry';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { MARIACHI_LANDINGS } from '@/lib/mariachi/mariachiLandingCatalog';
 import { ARTIST_OCCASIONS } from '@/lib/artists/artist-occasions';
@@ -74,7 +75,6 @@ const STATIC_ROUTES: StaticRoute[] = [
     { path: '/vimume', priority: 0.95, changeFrequency: 'daily' },
     { path: '/mariachis', priority: 0.95, changeFrequency: 'daily' },
     { path: '/mariachis/unirse', priority: 0.8, changeFrequency: 'weekly' },
-    { path: '/centralita-mariachis', priority: 0.95, changeFrequency: 'daily' },
     { path: '/productora-ear', priority: 0.95, changeFrequency: 'daily' },
     { path: '/dj-para-bodas', priority: 0.9, changeFrequency: 'daily' },
     { path: '/catering-de-brasas', priority: 0.85, changeFrequency: 'weekly' },
@@ -235,5 +235,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }
     }
 
-    return entries;
+    const finalSeen = new Set<string>();
+    return entries.filter((entry) => {
+        if (!isCleanIndexableSitemapUrl(entry.url) || finalSeen.has(entry.url)) {
+            return false;
+        }
+        finalSeen.add(entry.url);
+        return true;
+    });
 }

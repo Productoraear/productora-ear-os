@@ -72,7 +72,7 @@ export default function SovereignFooter() {
           {/* Columna 1 */}
           <div className="space-y-3 text-xs">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ecb613]">
-              Catálogo
+              Explorar
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">
               <li>
@@ -95,6 +95,11 @@ export default function SovereignFooter() {
                   Restaurante Ezkertza Berria
                 </Link>
               </li>
+              <li>
+                <Link href="/servicios" className="hover:text-[#F4F1EA] transition-colors">
+                  Servicios
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -110,13 +115,18 @@ export default function SovereignFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/fincas" className="hover:text-[#F4F1EA] transition-colors">
-                  Fincas y Espacios
+                <Link href="/mariachis" className="hover:text-[#F4F1EA] transition-colors">
+                  Mariachis y Música
                 </Link>
               </li>
               <li>
-                <Link href="/ayuntamientos" className="hover:text-[#F4F1EA] transition-colors">
-                  Ayuntamientos
+                <Link href="/empresarios" className="hover:text-[#F4F1EA] transition-colors">
+                  Empresas B2B
+                </Link>
+              </li>
+              <li>
+                <Link href="/b2g" className="hover:text-[#F4F1EA] transition-colors">
+                  Ayuntamientos B2G
                 </Link>
               </li>
               <li>
@@ -130,9 +140,19 @@ export default function SovereignFooter() {
           {/* Columna 3 */}
           <div className="space-y-3 text-xs">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ecb613]">
-              Legal y Transparencia
+              Acceso Profesionales
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">
+              <li>
+                <Link href="/reclamar-perfil" className="hover:text-[#F4F1EA] transition-colors">
+                  Reclamar Perfil
+                </Link>
+              </li>
+              <li>
+                <Link href="/login" className="hover:text-[#F4F1EA] transition-colors">
+                  Acceso Profesionales
+                </Link>
+              </li>
               <li>
                 <Link href="/confianza" className="hover:text-[#F4F1EA] transition-colors">
                   Registro de Pruebas

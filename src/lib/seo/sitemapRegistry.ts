@@ -29,6 +29,26 @@ export const SITEMAP_PARTITION_IDS = ['0', '1', '2', '3', '4', '5'] as const;
 
 export type SitemapPartitionId = (typeof SITEMAP_PARTITION_IDS)[number];
 
+/** Sitemaps modulares por vertical (R2 · Prioridad 3). */
+export const SITEMAP_VERTICAL_IDS = ['core', 'mariachis', 'proveedores', 'geo'] as const;
+
+export type SitemapVerticalId = (typeof SITEMAP_VERTICAL_IDS)[number];
+
+export function isSitemapVerticalId(value: string): value is SitemapVerticalId {
+  return (SITEMAP_VERTICAL_IDS as readonly string[]).includes(value);
+}
+
+export function normalizeVerticalParam(value: string): SitemapVerticalId | null {
+  const clean = value.replace(/\.xml$/i, '').trim().toLowerCase();
+  return isSitemapVerticalId(clean) ? clean : null;
+}
+
+const DISALLOWED_SITEMAP_URL_RE = /(\?|ñ|%c3%b1|otzarreta|\/admin|\/portal|\/login|\/checkout|\/centralita-mariachis)/i;
+
+export function isCleanIndexableSitemapUrl(url: string): boolean {
+  return !DISALLOWED_SITEMAP_URL_RE.test(url);
+}
+
 /** Prefijo público de las particiones: NO bajo /api/ (robots.txt bloquea /api/). */
 export const PUBLIC_PARTITION_BASE_PATH = '/sitemaps';
 
@@ -76,6 +96,10 @@ export function buildSitemapIndexEntries(
     entries.push({ loc: `${origin}${path}`, lastmod });
   }
 
+  for (const vertical of SITEMAP_VERTICAL_IDS) {
+    entries.push({ loc: `${origin}${PUBLIC_PARTITION_BASE_PATH}/${vertical}.xml`, lastmod });
+  }
+
   for (const id of SITEMAP_PARTITION_IDS) {
     entries.push({ loc: `${origin}${PUBLIC_PARTITION_BASE_PATH}/${id}.xml`, lastmod });
   }
@@ -116,9 +140,14 @@ export function renderUrlsetXml(
   entries: MetadataRoute.Sitemap,
   origin: string = resolveSitemapOrigin()
 ): string {
+  const seenLocs = new Set<string>();
   const body = entries
     .map((entry) => {
       const loc = toCanonicalLoc(entry.url, origin);
+      if (!isCleanIndexableSitemapUrl(loc) || seenLocs.has(loc)) {
+        return null;
+      }
+      seenLocs.add(loc);
       const lines: string[] = [`    <loc>${escapeXml(loc)}</loc>`];
 
       const lastmod =
@@ -137,6 +166,7 @@ export function renderUrlsetXml(
 
       return `  <url>\n${lines.join('\n')}\n  </url>`;
     })
+    .filter((item): item is string => item !== null)
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
