@@ -152,7 +152,8 @@ const DEFAULT_SECTIONS = [
  */
 export function ScrollTelemetryRuler({
   sectionIds = DEFAULT_SECTIONS,
-}: ScrollTelemetryRulerProps): React.JSX.Element {
+}: ScrollTelemetryRulerProps): React.JSX.Element | null {
+  const pathname = usePathname();
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -257,6 +258,7 @@ export function ScrollTelemetryRuler({
   }, [sectionIds, playSubtleShutterTick]);
 
   const sceneCtx = useOptionalSceneDirector();
+  if (pathname !== '/') return null;
   const total = sceneCtx ? sceneCtx.totalScenes : sectionIds.length;
   const currentLabel = String(sceneCtx ? sceneCtx.activeSceneIndex : activeIndex + 1).padStart(2, '0');
   const totalLabel = String(total).padStart(3, '0');
@@ -274,7 +276,7 @@ export function ScrollTelemetryRuler({
       {/* Barra Lateral Izquierda (Camera HUD 0..220 · Counter-Scroll hacia arriba) */}
       <aside
         aria-hidden="true"
-        className="pointer-events-none fixed left-[18px] top-1/2 z-30 hidden h-[382px] w-[30px] -translate-y-1/2 overflow-hidden opacity-55 xl:block"
+        className="pointer-events-none fixed left-3 top-1/2 z-30 hidden h-[382px] w-[30px] -translate-y-1/2 overflow-hidden opacity-55 lg:block xl:left-[18px]"
       >
         <div
           className="flex h-[2208px] w-[30px] flex-col justify-between py-2 motion-reduce:transform-none"
@@ -299,7 +301,7 @@ export function ScrollTelemetryRuler({
       {/* Barra Lateral Derecha (Camera HUD 0..220 · Counter-Scroll hacia abajo) */}
       <aside
         aria-hidden="true"
-        className="pointer-events-none fixed right-[18px] top-1/2 z-30 hidden h-[382px] w-[30px] -translate-y-1/2 overflow-hidden opacity-55 xl:block"
+        className="pointer-events-none fixed right-3 top-1/2 z-30 hidden h-[382px] w-[30px] -translate-y-1/2 overflow-hidden opacity-55 lg:block xl:right-[18px]"
       >
         <div
           className="flex h-[2208px] w-[30px] flex-col justify-between py-2 motion-reduce:transform-none"
@@ -322,7 +324,7 @@ export function ScrollTelemetryRuler({
       </aside>
 
       {/* Control discreto de micro-sonido de cámara + Timecode Scrubber + CTA Contextual */}
-      <div className="fixed bottom-6 left-5 z-30 hidden items-center gap-2 xl:flex">
+      <div className="fixed bottom-6 left-5 z-30 hidden items-center gap-2 lg:flex">
         <button
           type="button"
           onClick={() => sceneCtx?.toggleScrubber()}
@@ -389,25 +391,39 @@ export function FocusPullFrame({
     }
     const el = frameRef.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       setFocused(true);
       setInView(true);
       return;
     }
 
-    // Autofoco Vareno al hacer scroll (desktop y móvil): banda central del viewport.
+    const safetyTimer = window.setTimeout(() => {
+      setFocused(true);
+      setInView(true);
+    }, 600);
+
+    // Autofoco Vareno al hacer scroll: transición a blur(0px) garantizada.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const visible = entry.isIntersecting && entry.intersectionRatio >= AF_INVIEW_THRESHOLD;
-          setInView(visible);
-          if (visible) setFocused(true);
+          if (entry.isIntersecting) {
+            setInView(true);
+            setFocused(true);
+            observer.disconnect();
+          }
         }
       },
-      { rootMargin: AF_INVIEW_ROOT_MARGIN, threshold: [0, AF_INVIEW_THRESHOLD] }
+      { rootMargin: '300px 0px', threshold: 0.01 }
     );
 
     observer.observe(el);
+    return () => {
+      window.clearTimeout(safetyTimer);
+      observer.disconnect();
+    };
     return () => observer.disconnect();
   }, [isHeroLcp]);
 

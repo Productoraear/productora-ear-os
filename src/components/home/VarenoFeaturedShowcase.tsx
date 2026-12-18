@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Play, Search, X } from 'lucide-react';
 import { FocusPullFrame } from '@/components/ui/ViewfinderPrimitives';
 import {
-  SceneDirectorProvider,
   SceneRule,
 } from '@/components/home/SceneDirectorProvider';
 import {
@@ -239,7 +238,6 @@ export function VarenoFeaturedShowcase({
   };
 
   return (
-    <SceneDirectorProvider>
     <div className="bg-[#080807] text-[#FFFBF2]">
       <div className="px-[20px] pt-4 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
         <SceneRule
@@ -381,6 +379,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 03 · FEATURED WORK (6 imgs · 6 H2 · 7 CTAs) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-02', slug: 'sc-02-seleccion-destacada', label: 'SELECCIÓN · DESTACADA', ctaLabel: 'Ver catálogo', ctaHref: '/proveedores' }} />
+      </div>
       <section
         id="seleccion-destacada"
         aria-label="Selección destacada"
@@ -428,6 +429,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 04 · STUDIO INTRODUCTION (2 imgs · 2 H2 · 1 CTA) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-03', slug: 'sc-03-direccion-criterio', label: 'DIRECCIÓN · Y CRITERIO', ctaLabel: 'Conocer método', ctaHref: '/confianza' }} />
+      </div>
       <section
         id="introduccion-estudio"
         aria-label="Dirección de producción"
@@ -481,6 +485,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 05 · SERVICES 01..06 (0 imgs · 6 H2 · 6 CTAs) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-04', slug: 'sc-04-seis-verticales', label: 'SEIS · VERTICALES', ctaLabel: 'Explorar servicios', ctaHref: '/servicios' }} />
+      </div>
       <section
         id="servicios-verticales"
         aria-label="Servicios por vertical"
@@ -510,6 +517,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 06 · FEATURED FILM (1 img · 1 H2 · 2 CTAs) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-05', slug: 'sc-05-escena-directo', label: 'ESCENA · EN DIRECTO', ctaLabel: 'Ver artista', ctaHref: '/artistas/edwin-agudelo' }} />
+      </div>
       <section
         id="pelicula-destacada"
         aria-label="Producción audiovisual en directo"
@@ -581,6 +591,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 07 · OUR APPROACH (0 imgs · 3 H2 · 1 CTA) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-06', slug: 'sc-06-nuestro-metodo', label: 'NUESTRO · MÉTODO', ctaLabel: 'Configurar evento', ctaHref: '/presupuesto' }} />
+      </div>
       <section
         id="nuestro-metodo"
         aria-label="Nuestro método en tres actos"
@@ -611,6 +624,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 08 · STUDIO NUMBERS (0 imgs · 1 H2 · 0 CTAs) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-07', slug: 'sc-07-cifras-auditables', label: 'CIFRAS · AUDITABLES', ctaLabel: 'Ver directorio', ctaHref: '/proveedores' }} />
+      </div>
       <section
         id="indicadores-ear"
         aria-label="Cifras reales del catálogo"
@@ -646,6 +662,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 09 · PHOTOGRAPHY SHOWCASE / FILMSTRIP (12 imgs · 1 H2 · 1 CTA) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-08', slug: 'sc-08-archivo-visual', label: 'ARCHIVO · VISUAL', ctaLabel: 'Abrir Mi Evento', ctaHref: '/mi-evento' }} />
+      </div>
       <section
         id="galeria-filmstrip"
         aria-label="Galería de producciones"
@@ -685,6 +704,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 10 · TESTIMONIAL (0 imgs · 1 H2 · 1 CTA) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-09', slug: 'sc-09-testimonios-voces', label: 'TESTIMONIOS · VOCES', ctaLabel: 'Impacto VIMUME', ctaHref: '/vimume' }} />
+      </div>
       <section
         id="testimonios-verificados"
         aria-label="Reseñas verificadas"
@@ -717,6 +739,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 11 · MOSAICO DE ESCENAS / RED NACIONAL (14 imgs · 1 H2 · 4 CTAs) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-10', slug: 'sc-10-journal-cronicas', label: 'JOURNAL · CRÓNICAS', ctaLabel: 'Leer Campus', ctaHref: '/blog' }} />
+      </div>
       <section
         id="red-nacional-mosaico"
         aria-label="Mosaico de escenas y red nacional"
@@ -765,6 +790,9 @@ export function VarenoFeaturedShowcase({
       </section>
 
       {/* 12 · CTA IMAGE FINAL (1 img · 1 H2 · 2 CTAs) */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-11', slug: 'sc-11-cierre-reserva', label: 'CIERRE · RESERVA', ctaLabel: 'Reservar fecha', ctaHref: '/presupuesto?rol=boda' }} />
+      </div>
       <section
         id="cierre-cta"
         aria-label="Reserva y contacto directo"
@@ -803,6 +831,5 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
     </div>
-    </SceneDirectorProvider>
   );
 }

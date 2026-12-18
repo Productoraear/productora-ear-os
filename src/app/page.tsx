@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import { VarenoFeaturedShowcase } from '@/components/home/VarenoFeaturedShowcase';
+import { SceneDirectorProvider } from '@/components/home/SceneDirectorProvider';
 import { ScrollTelemetryRuler } from '@/components/ui/ViewfinderPrimitives';
 import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
 import {
@@ -44,26 +45,28 @@ export default async function Home(): Promise<React.JSX.Element> {
   );
 
   return (
-    <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#080807] font-sans text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807]">
-      <ScrollTelemetryRuler
-        sectionIds={[
-          'hero-principal',
-          'seleccion-destacada',
-          'introduccion-estudio',
-          'servicios-verticales',
-          'cierre-cta',
-        ]}
-      />
-      <VarenoFeaturedShowcase
-        config={varenoConfig}
-        heroVideoSrc={heroVideoExists ? '/videos/hero-vareno.mp4' : null}
-        studioNumbers={{
-          totalProviders: PROVIDERS_GRAND_TOTAL,
-          verifiedGeoCount: PROVIDERS_WITH_VERIFIED_GEO,
-          totalProvinces,
-          averageRating: '4.7 / 5',
-        }}
-      />
-    </main>
+    <SceneDirectorProvider>
+      <main className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#080807] font-sans text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807]">
+        <ScrollTelemetryRuler
+          sectionIds={[
+            'hero-principal',
+            'seleccion-destacada',
+            'introduccion-estudio',
+            'servicios-verticales',
+            'cierre-cta',
+          ]}
+        />
+        <VarenoFeaturedShowcase
+          config={varenoConfig}
+          heroVideoSrc={heroVideoExists ? '/videos/hero-vareno.mp4' : null}
+          studioNumbers={{
+            totalProviders: PROVIDERS_GRAND_TOTAL,
+            verifiedGeoCount: PROVIDERS_WITH_VERIFIED_GEO,
+            totalProvinces,
+            averageRating: '4.7 / 5',
+          }}
+        />
+      </main>
+    </SceneDirectorProvider>
   );
 }
