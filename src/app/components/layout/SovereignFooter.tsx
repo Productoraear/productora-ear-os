@@ -177,7 +177,7 @@ export default function SovereignFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#8E8A80]">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#A6A299]">
           <p className="text-[#BDBAB3]">
             Productora EAR · Creemos en los eventos bien hechos: personas reales, cifras claras y memoria que perdura.
           </p>

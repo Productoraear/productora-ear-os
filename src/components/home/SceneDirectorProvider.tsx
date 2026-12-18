@@ -241,7 +241,7 @@ export function SceneDirectorProvider({
                       <span className="flex items-center gap-2">
                         <span
                           className="h-1.5 w-1.5 rounded-full"
-                          style={{ backgroundColor: isCurrent ? '#FFEEC8' : '#6F6C66' }}
+                          style={{ backgroundColor: isCurrent ? '#FFEEC8' : '#A6A299' }}
                         />
                         <span className="tabular-nums">{code}</span>
                       </span>
@@ -316,12 +316,12 @@ export function SceneRule({ scene }: SceneRuleProps): React.JSX.Element {
         >
           <span
             className="h-1.5 w-1.5 rounded-full transition-colors"
-            style={{ backgroundColor: isActive ? '#FFEEC8' : '#6F6C66' }}
+            style={{ backgroundColor: isActive ? '#FFEEC8' : '#A6A299' }}
           />
           <span className="tabular-nums">{code}</span>
         </button>
 
-        <span className="text-[#BDBAB3]">{scene.label}</span>
+        <span className="text-[#D6D3CC]">{scene.label}</span>
 
         <Link
           href={scene.ctaHref}

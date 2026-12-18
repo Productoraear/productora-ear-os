@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Crosshair, Volume2, VolumeX } from 'lucide-react';
 import { useOptionalSceneDirector } from '@/components/home/SceneDirectorProvider';
+import { PublicCommandPalette } from '@/components/search/PublicCommandPalette';
 
 /**
  * Mira de enfoque GPU (translate3d) en dispositivos con puntero fino (@media (pointer: fine)):
@@ -405,31 +406,56 @@ export function FocusPullFrame({
       return;
     }
 
-    const safetyTimer = window.setTimeout(() => {
-      setFocused(true);
-      setInView(true);
-    }, 600);
+    let revealed = false;
+    let scrollFallbackTimer: number | null = null;
 
-    // Autofoco Vareno al hacer scroll: transición a blur(0px) garantizada.
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      setInView(true);
+      setFocused(true);
+      observer.disconnect();
+      window.removeEventListener('scroll', onScrollFallback);
+      if (scrollFallbackTimer !== null) {
+        window.clearTimeout(scrollFallbackTimer);
+        scrollFallbackTimer = null;
+      }
+    };
+
+    // Autofoco cinematográfico Vareno: solo revela al entrar en viewport.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setInView(true);
-            setFocused(true);
-            observer.disconnect();
+            reveal();
+            break;
           }
         }
       },
-      { rootMargin: '300px 0px', threshold: 0.01 }
+      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
     );
 
-    observer.observe(el);
-    return () => {
-      window.clearTimeout(safetyTimer);
-      observer.disconnect();
+    const onScrollFallback = () => {
+      if (revealed || scrollFallbackTimer !== null) return;
+      scrollFallbackTimer = window.setTimeout(() => {
+        scrollFallbackTimer = null;
+        if (revealed) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 80 && rect.bottom > -80) {
+          reveal();
+        }
+      }, 350);
     };
-    return () => observer.disconnect();
+
+    observer.observe(el);
+    window.addEventListener('scroll', onScrollFallback, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScrollFallback);
+      if (scrollFallbackTimer !== null) {
+        window.clearTimeout(scrollFallbackTimer);
+      }
+    };
   }, [isHeroLcp]);
 
   const badgeText = categoryCode || label || 'AF Lock';
@@ -450,7 +476,7 @@ export function FocusPullFrame({
 
       <div
         aria-hidden="true"
-        className="ear-focus-veil pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807]/65 via-transparent to-[#080807]/20"
+        className="ear-focus-veil pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807]/82 via-[#080807]/20 to-[#080807]/25"
       />
 
       <div
@@ -557,6 +583,7 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
     <>
       <ViewfinderCursor />
       <ScrollTelemetryRuler />
+      <PublicCommandPalette />
     </>
   );
 }

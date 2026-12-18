@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Play, Search, X } from 'lucide-react';
@@ -9,10 +9,13 @@ import {
   SceneRule,
 } from '@/components/home/SceneDirectorProvider';
 import {
+  CORE_SEARCH_CATEGORIES,
+  OPEN_COMMAND_PALETTE_EVENT,
+} from '@/components/search/PublicCommandPalette';
+import {
   HERO_VARIANTS,
   type VarenoEditorialConfig,
 } from '@/lib/config/vareno-editorial-constants';
-import { getXmindServicesCatalog } from '@/lib/catalog/xmind-services-index';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 
 interface StudioNumbersProp {
@@ -207,7 +210,6 @@ export function VarenoFeaturedShowcase({
   studioNumbers,
 }: VarenoFeaturedShowcaseProps): React.JSX.Element {
   const router = useRouter();
-  const xmindCatalog = useMemo(() => getXmindServicesCatalog(), []);
   const allProvinces = useMemo(
     () =>
       Object.values(PROVINCIAS_52_GRAPH)
@@ -219,6 +221,8 @@ export function VarenoFeaturedShowcase({
   const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const [selectedServiceSlug, setSelectedServiceSlug] = useState<string>('');
   const [quickQuery, setQuickQuery] = useState<string>('');
+  const [popoverOpen, setPopoverOpen] = useState<boolean>(false);
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
   const [selectedProvince, setSelectedProvince] = useState<string>('Madrid');
   const [quickDate, setQuickDate] = useState<string>(() => {
     const d = new Date(Date.now() + 14 * 86_400_000);
@@ -227,8 +231,52 @@ export function VarenoFeaturedShowcase({
   const heroCopy = HERO_VARIANTS[config.heroVariant].es;
   const [filmOpen, setFilmOpen] = useState<boolean>(false);
 
+  const filteredQuickCategories = useMemo(() => {
+    const q = quickQuery.trim().toLowerCase();
+    if (!q) return CORE_SEARCH_CATEGORIES;
+    return CORE_SEARCH_CATEGORIES.filter(
+      (cat) =>
+        cat.label.toLowerCase().includes(q) ||
+        cat.subtitle.toLowerCase().includes(q),
+    );
+  }, [quickQuery]);
+
+  useEffect(() => {
+    if (!popoverOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        searchBoxRef.current &&
+        e.target instanceof Node &&
+        !searchBoxRef.current.contains(e.target)
+      ) {
+        setPopoverOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPopoverOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [popoverOpen]);
+
+  useEffect(() => {
+    if (!filmOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFilmOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [filmOpen]);
+
   const handleQuickSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setPopoverOpen(false);
     const params = new URLSearchParams();
     if (selectedServiceSlug) params.set('categoria', selectedServiceSlug);
     if (quickQuery.trim()) params.set('q', quickQuery.trim());
@@ -372,33 +420,89 @@ export function VarenoFeaturedShowcase({
           {config.showQuickSearch && (
             <form
               onSubmit={handleQuickSearchSubmit}
-              className="grid gap-3 rounded-none border border-[#2B2A26] bg-[#080807] p-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_1fr_1fr_auto]"
+              className="grid gap-3 rounded-none border border-[#4A473F] bg-[#080807] p-3 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_auto]"
             >
-              <select
-                aria-label="Categoría de servicio"
-                value={selectedServiceSlug}
-                onChange={(e) => setSelectedServiceSlug(e.target.value)}
-                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
-              >
-                <option value="">Qué buscas (Todas las verticales)</option>
-                {xmindCatalog.divisions.map((div) => (
-                  <option key={div.id} value={div.directoryCategory}>
-                    {div.label}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="text"
-                value={quickQuery}
-                onChange={(e) => setQuickQuery(e.target.value)}
-                placeholder="Detalle (ej. mariachi, finca, sonido...)"
-                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
-              />
+              <div ref={searchBoxRef} className="relative">
+                <div className="flex items-center gap-2 rounded-[2px] border border-[#4A473F] bg-[#151512] px-3 py-2 focus-within:border-[#FFEEC8] focus-within:ring-1 focus-within:ring-[#FFEEC8]">
+                  <Search strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
+                  <input
+                    type="text"
+                    aria-label="Buscar servicio, artista o categoría"
+                    aria-expanded={popoverOpen}
+                    aria-controls="home-search-categories-popover"
+                    value={quickQuery}
+                    onFocus={() => setPopoverOpen(true)}
+                    onClick={() => setPopoverOpen(true)}
+                    onChange={(e) => {
+                      setQuickQuery(e.target.value);
+                      setSelectedServiceSlug('');
+                      setPopoverOpen(true);
+                    }}
+                    placeholder="Detalle (ej. mariachi, finca, sonido...)"
+                    className="w-full bg-transparent text-xs text-[#FFFBF2] placeholder:text-[#A39F96] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))}
+                    aria-label="Abrir buscador inteligente Ctrl+K"
+                    className="shrink-0 rounded-[2px] border border-[#4A473F] bg-[#080807] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#FFEEC8] transition-colors hover:border-[#FFEEC8]"
+                  >
+                    Ctrl+K / ⌘K
+                  </button>
+                </div>
+
+                {popoverOpen && (
+                  <div
+                    id="home-search-categories-popover"
+                    role="listbox"
+                    aria-label="Categorías y accesos rápidos"
+                    className="absolute left-0 right-0 top-full z-40 mt-1.5 rounded-[2px] border border-[#4A473F] bg-[#11110F] shadow-2xl"
+                  >
+                    <div className="border-b border-[#2B2A26] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A6A299]">
+                      Categorías y accesos rápidos
+                    </div>
+                    <ul className="max-h-72 overflow-y-auto divide-y divide-[#2B2A26]/70">
+                      {filteredQuickCategories.map((cat) => (
+                        <li key={cat.id}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPopoverOpen(false);
+                              const params = new URLSearchParams();
+                              if (selectedProvince) params.set('provincia', selectedProvince);
+                              if (quickDate) params.set('fecha', quickDate);
+                              const targetUrl = new URL(cat.href, 'https://www.productoraear.com');
+                              params.forEach((v, k) => {
+                                if (!targetUrl.searchParams.has(k)) {
+                                  targetUrl.searchParams.set(k, v);
+                                }
+                              });
+                              router.push(`${targetUrl.pathname}${targetUrl.search}`);
+                            }}
+                            className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[#1A1A17]"
+                          >
+                            <div className="min-w-0">
+                              <p className="text-xs font-medium text-[#FFFBF2]">{cat.label}</p>
+                              <p className="truncate text-[11px] text-[#A6A299]">{cat.subtitle}</p>
+                            </div>
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
+                          </button>
+                        </li>
+                      ))}
+                      {filteredQuickCategories.length === 0 && (
+                        <li className="px-3 py-3 text-xs text-[#A6A299]">
+                          Sin categoría exacta. Pulsa <span className="font-mono text-[#FFEEC8]">Buscar</span> para filtrar todo el catálogo.
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                )}
+              </div>
               <select
                 aria-label="Provincia"
                 value={selectedProvince}
                 onChange={(e) => setSelectedProvince(e.target.value)}
-                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="rounded-[2px] border border-[#4A473F] bg-[#151512] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus-visible:border-[#FFEEC8] focus-visible:ring-1 focus-visible:ring-[#FFEEC8] focus-visible:outline-none"
               >
                 {allProvinces.map((prov) => (
                   <option key={prov} value={prov}>
@@ -412,11 +516,11 @@ export function VarenoFeaturedShowcase({
                 aria-label="Fecha del evento"
                 value={quickDate}
                 onChange={(e) => setQuickDate(e.target.value)}
-                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="rounded-[2px] border border-[#4A473F] bg-[#151512] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus-visible:border-[#FFEEC8] focus-visible:ring-1 focus-visible:ring-[#FFEEC8] focus-visible:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#080807] transition-colors hover:bg-[#ecb613] hover:border-[#ecb613]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#080807] transition-colors hover:bg-[#ecb613] hover:border-[#ecb613] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
               >
                 <Search strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
                 Buscar
@@ -470,7 +574,7 @@ export function VarenoFeaturedShowcase({
               <h2 className="mt-3 font-serif text-2xl text-[#FFFBF2] transition-colors group-hover:text-[#ecb613]">
                 {item.title}
               </h2>
-              <span className="font-mono text-xs text-[#8E8A80]">{item.category}</span>
+              <span className="font-mono text-xs text-[#A6A299]">{item.category}</span>
             </Link>
           ))}
         </div>
@@ -556,7 +660,7 @@ export function VarenoFeaturedShowcase({
                 <h2 className="font-serif uppercase text-[clamp(24px,2.2vw,32px)] leading-[0.96] tracking-[-0.025em] text-[#FFFBF2] group-hover:text-[#ecb613] transition-colors">
                   {srv.title}
                 </h2>
-                <p className="text-xs text-[#C9C4B8]">{srv.subtitle}</p>
+                <p className="text-xs text-[#D6D3CC]">{srv.subtitle}</p>
                 <ArrowRight className="h-4 w-4 text-[#FFEEC8] transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             ))}
@@ -948,8 +1052,8 @@ export function VarenoFeaturedShowcase({
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
                   {t.category}
                 </span>
-                <p className="text-xs leading-relaxed text-[#C9C4B8]">&ldquo;{t.quote}&rdquo;</p>
-                <footer className="font-mono text-[11px] text-[#8E8A80]">{t.author}</footer>
+                <p className="text-xs leading-relaxed text-[#D6D3CC]">&ldquo;{t.quote}&rdquo;</p>
+                <footer className="font-mono text-[11px] text-[#A6A299]">{t.author}</footer>
               </blockquote>
             ))}
           </div>

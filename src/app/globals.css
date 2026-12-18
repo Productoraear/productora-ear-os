@@ -1691,9 +1691,19 @@ input[type='range'].ear-oled-slider:disabled::-moz-range-thumb {
    ========================================================================== */
 :root {
   --vareno-ivory: #FFFBF2;
-  --vareno-muted: #BDBAB3;
+  --vareno-muted: #A6A299;
+  --vareno-support: #D6D3CC;
   --vareno-cream: #FFEEC8;
   --vareno-ink: #080807;
+  --vareno-input-bg: #151512;
+  --vareno-input-border: #4A473F;
+  --vareno-placeholder: #A39F96;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #A39F96;
+  opacity: 1;
 }
 
 .vareno-container {
