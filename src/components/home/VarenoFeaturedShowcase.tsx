@@ -6,6 +6,10 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Play, Search, X } from 'lucide-react';
 import { FocusPullFrame } from '@/components/ui/ViewfinderPrimitives';
 import {
+  SceneDirectorProvider,
+  SceneRule,
+} from '@/components/home/SceneDirectorProvider';
+import {
   HERO_VARIANTS,
   type VarenoEditorialConfig,
 } from '@/lib/config/vareno-editorial-constants';
@@ -235,7 +239,19 @@ export function VarenoFeaturedShowcase({
   };
 
   return (
+    <SceneDirectorProvider>
     <div className="bg-[#080807] text-[#FFFBF2]">
+      <div className="px-[20px] pt-4 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule
+          scene={{
+            id: 'sc-01',
+            slug: 'sc-01-opening-hero',
+            label: 'OPENING · HERO',
+            ctaLabel: 'Diseñar presupuesto',
+            ctaHref: '/presupuesto?rol=boda',
+          }}
+        />
+      </div>
       {/* 02 · HERO FULL-BLEED (1 img · 1 H1 · 1 H2 · 3 CTAs) */}
       <section
         id="hero-principal"
@@ -279,7 +295,7 @@ export function VarenoFeaturedShowcase({
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-            <h1 className="font-serif text-4xl leading-[0.98] tracking-tight text-[#FFFBF2] sm:text-6xl lg:text-7xl">
+            <h1 className="font-serif uppercase text-[clamp(36px,3.5vw,50px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
               {heroCopy.h1}
             </h1>
 
@@ -386,7 +402,7 @@ export function VarenoFeaturedShowcase({
           {FEATURED_WORKS.map((item) => (
             <Link key={item.index} href={item.href} className="group block">
               <FocusPullFrame
-                className="aspect-[16/10] w-full rounded-[2px] border border-white/10"
+                className="aspect-[6/7] w-full rounded-none border border-[#2B2A26] bg-[#1A1A17]"
                 categoryCode={item.categoryCode}
               >
                 <img
@@ -500,7 +516,7 @@ export function VarenoFeaturedShowcase({
         className="border-t border-white/10 py-16"
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] grid gap-8 md:grid-cols-[1.3fr_1fr] items-center">
-          <FocusPullFrame className="aspect-video rounded-[2px] border border-white/10" categoryCode="FILM">
+          <FocusPullFrame className="aspect-[2/3] rounded-none border border-[#2B2A26] bg-[#1A1A17]" categoryCode="FILM">
             <img
               src="/images/edwin-agudelo/edwin-agudelo-mariachis-madrid-24.webp"
               alt="Fotograma de producción audiovisual Productora EAR"
@@ -651,7 +667,7 @@ export function VarenoFeaturedShowcase({
             {FILMSTRIP_12_IMAGES.map((photo, idx) => (
               <FocusPullFrame
                 key={photo.src}
-                className="w-64 shrink-0 snap-start aspect-[4/5] rounded-[2px] border border-white/10"
+                className="w-64 shrink-0 snap-start aspect-[3/4] rounded-none border border-[#2B2A26] bg-[#1A1A17]"
                 categoryCode={`0${idx + 1}`.slice(-2)}
               >
                 <img
@@ -731,7 +747,7 @@ export function VarenoFeaturedShowcase({
             {MOSAIC_14_IMAGES.map((img, i) => (
               <FocusPullFrame
                 key={img.src}
-                className="aspect-square rounded-[2px] border border-white/10"
+                className="aspect-[6/5] rounded-none border border-[#2B2A26] bg-[#1A1A17]"
                 categoryCode={`ESC ${i + 1}`}
               >
                 <img
@@ -787,5 +803,6 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
     </div>
+    </SceneDirectorProvider>
   );
 }

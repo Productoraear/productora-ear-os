@@ -2,7 +2,9 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { Crosshair, Volume2, VolumeX } from 'lucide-react';
+import { useOptionalSceneDirector } from '@/components/home/SceneDirectorProvider';
 
 /**
  * Mira de enfoque GPU (translate3d) en dispositivos con puntero fino (@media (pointer: fine)):
@@ -153,7 +155,7 @@ export function ScrollTelemetryRuler({
 }: ScrollTelemetryRulerProps): React.JSX.Element {
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(false);
-  const [scrollOffsetPx, setScrollOffsetPx] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const userInteractedRef = useRef(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const lastSoundIndexRef = useRef(0);
@@ -211,7 +213,7 @@ export function ScrollTelemetryRuler({
           document.documentElement.scrollHeight - window.innerHeight
         );
         const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-        setScrollOffsetPx(Math.round((pct - 0.5) * 44));
+        setScrollProgress(pct);
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -254,75 +256,95 @@ export function ScrollTelemetryRuler({
     return () => observer.disconnect();
   }, [sectionIds, playSubtleShutterTick]);
 
-  const total = sectionIds.length;
-  const currentLabel = String(activeIndex + 1).padStart(2, '0');
-  const totalLabel = String(total).padStart(2, '0');
+  const sceneCtx = useOptionalSceneDirector();
+  const total = sceneCtx ? sceneCtx.totalScenes : sectionIds.length;
+  const currentLabel = String(sceneCtx ? sceneCtx.activeSceneIndex : activeIndex + 1).padStart(2, '0');
+  const totalLabel = String(total).padStart(3, '0');
+
+  const leftTranslateY = Math.round(-scrollProgress * 514);
+  const rightTranslateY = Math.round(-1100 + scrollProgress * 514);
+  const hudMarks = Array.from({ length: 48 }, (_, idx) => {
+    const val = idx * 5;
+    const isMajor = val % 10 === 0 && val <= 220;
+    return { idx, val, isMajor };
+  });
 
   return (
     <>
-      {/* Lateral izquierdo: movimiento opuesto (+scrollOffsetPx) */}
+      {/* Barra Lateral Izquierda (Camera HUD 0..220 · Counter-Scroll hacia arriba) */}
       <aside
         aria-hidden="true"
-        className="pointer-events-none fixed left-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-start gap-3 xl:flex"
+        className="pointer-events-none fixed left-[18px] top-1/2 z-30 hidden h-[382px] w-[30px] -translate-y-1/2 overflow-hidden opacity-55 xl:block"
       >
         <div
-          className="flex flex-col items-start gap-2 motion-reduce:transform-none"
-          style={{ transform: `translate3d(0, ${scrollOffsetPx}px, 0)` }}
+          className="flex h-[2208px] w-[30px] flex-col justify-between py-2 motion-reduce:transform-none"
+          style={{ transform: `translate3d(0, ${leftTranslateY}px, 0)` }}
         >
-          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8]/80 tabular-nums">
-            SC {currentLabel} / {totalLabel}
-          </span>
-          <div className="flex flex-col items-start gap-1.5">
-            {sectionIds.map((id, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <span
-                  key={`left-${id}`}
-                  className="h-[1px] transition-all duration-300"
-                  style={{
-                    width: active ? '22px' : '10px',
-                    backgroundColor: active ? '#FFEEC8' : 'rgba(255, 251, 242, 0.24)',
-                  }}
-                />
-              );
-            })}
-          </div>
+          {hudMarks.map((mark) => (
+            <div key={`hud-l-${mark.idx}`} className="flex items-center gap-1">
+              <span
+                className="h-[1px] bg-[#FFFBF2]/70"
+                style={{ width: mark.isMajor ? '10px' : '5px' }}
+              />
+              {mark.isMajor && (
+                <span className="font-mono text-[10px] leading-[1.2] tracking-[0.08em] text-[#BDBAB3] tabular-nums">
+                  {mark.val}
+                </span>
+              )}
+            </div>
+          ))}
         </div>
       </aside>
 
-      {/* Lateral derecho: movimiento inverso (-scrollOffsetPx) */}
+      {/* Barra Lateral Derecha (Camera HUD 0..220 · Counter-Scroll hacia abajo) */}
       <aside
-        aria-label="Progreso editorial"
-        className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
+        aria-hidden="true"
+        className="pointer-events-none fixed right-[18px] top-1/2 z-30 hidden h-[382px] w-[30px] -translate-y-1/2 overflow-hidden opacity-55 xl:block"
       >
         <div
-          className="flex flex-col items-end gap-2.5 motion-reduce:transform-none"
-          style={{ transform: `translate3d(0, ${-scrollOffsetPx}px, 0)` }}
+          className="flex h-[2208px] w-[30px] flex-col justify-between py-2 motion-reduce:transform-none"
+          style={{ transform: `translate3d(0, ${rightTranslateY}px, 0)` }}
         >
-          <span className="pointer-events-none font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8] tabular-nums">
-            SC {currentLabel} / {totalLabel}
-          </span>
-          <div className="pointer-events-none flex flex-col items-end gap-1.5" aria-hidden="true">
-            {sectionIds.map((id, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <span
-                  key={`right-${id}`}
-                  className="h-[1px] transition-all duration-300"
-                  style={{
-                    width: active ? '22px' : '10px',
-                    backgroundColor: active ? '#FFEEC8' : 'rgba(255, 251, 242, 0.28)',
-                  }}
-                />
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            onClick={() => setMuted((prev) => !prev)}
-            aria-label={muted ? 'Activar micro-sonido de cámara' : 'Silenciar micro-sonido de cámara'}
-            className="mt-1 inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-white/15 bg-[#080807]/85 text-[#FFFBF2]/70 transition-colors hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
+          {hudMarks.map((mark) => (
+            <div key={`hud-r-${mark.idx}`} className="flex items-center justify-end gap-1">
+              {mark.isMajor && (
+                <span className="font-mono text-[10px] leading-[1.2] tracking-[0.08em] text-[#BDBAB3] tabular-nums">
+                  {mark.val}
+                </span>
+              )}
+              <span
+                className="h-[1px] bg-[#FFFBF2]/70"
+                style={{ width: mark.isMajor ? '10px' : '5px' }}
+              />
+            </div>
+          ))}
+        </div>
+      </aside>
+
+      {/* Control discreto de micro-sonido de cámara + Timecode Scrubber + CTA Contextual */}
+      <div className="fixed bottom-6 left-5 z-30 hidden items-center gap-2 xl:flex">
+        <button
+          type="button"
+          onClick={() => sceneCtx?.toggleScrubber()}
+          className="inline-flex h-7 items-center gap-1.5 rounded-[2px] border border-[#2B2A26] bg-[#080807]/90 px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8] hover:border-[#FFEEC8]/60"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FFEEC8]" />
+          <span className="tabular-nums">SC {currentLabel} / {totalLabel}</span>
+        </button>
+        {sceneCtx?.activeScene && (
+          <Link
+            href={sceneCtx.activeScene.ctaHref}
+            className="inline-flex h-7 items-center rounded-[2px] border border-[#2B2A26] bg-[#11110F]/90 px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFFBF2] hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
           >
+            {sceneCtx.activeScene.ctaLabel}
+          </Link>
+        )}
+        <button
+          type="button"
+          onClick={() => setMuted((prev) => !prev)}
+          aria-label={muted ? 'Activar micro-sonido de cámara' : 'Silenciar micro-sonido de cámara'}
+          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-white/15 bg-[#080807]/85 text-[#FFFBF2]/70 transition-colors hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
+        >
             {muted ? (
               <VolumeX strokeWidth={1.5} className="h-3.5 w-3.5" />
             ) : (
@@ -330,7 +352,6 @@ export function ScrollTelemetryRuler({
             )}
           </button>
         </div>
-      </aside>
     </>
   );
 }

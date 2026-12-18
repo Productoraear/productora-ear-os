@@ -239,12 +239,12 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
   return (
     <article
       onClick={() => onSelect(provider)}
-      className="group relative bg-[#050505] border border-[#1a1a1a] hover:border-[#258DCD] rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5"
+      className="group relative bg-[#11110F] border border-[#2B2A26] hover:border-[#FFEEC8]/60 rounded-none overflow-hidden transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-0.5"
     >
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           1. MEDIA HEADER CON ASPECT-RATIO CONTROLADO (ZERO CLS)
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0a0f]">
+      <div className="relative aspect-[6/7] w-full overflow-hidden bg-[#1A1A17]">
         <Image
           src={currentImg}
           alt={provider.name}

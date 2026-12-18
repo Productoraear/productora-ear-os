@@ -1796,7 +1796,7 @@ input[type='range'].ear-oled-slider:disabled::-moz-range-thumb {
     transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .ear-public-media-item[data-af-inview='false'] {
-  filter: saturate(0.82) brightness(0.9);
+  filter: none;
 }
 .ear-public-media-item[data-af-inview='true'],
 .ear-public-media-item:hover {

@@ -1046,9 +1046,9 @@ export function ProveedoresDirectoryClient({
                   <Sparkles size={13} className="text-[#FF385C]" /> Directorio nacional ·{' '}
                   {PROVIDERS_B2C_TOTAL.toLocaleString()} fichas
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#222222] tracking-tight">
+                <h2 className="font-serif text-2xl sm:text-3xl uppercase tracking-[-0.03em] text-[#222222]">
                   Encuentra proveedor o espacio para tu evento
-                </h1>
+                </h2>
                 <p className="text-[#717171] text-sm max-w-2xl mt-1">
                   El seguro de RC y el rider acústico se acreditan ficha a ficha. La reserva
                   protegida de 100 € se formaliza en Stripe (reserva segura).
@@ -1081,17 +1081,15 @@ export function ProveedoresDirectoryClient({
             </div>
           </div>
         ) : (
-          <div className="bg-[#08080c] border border-neutral-800 hover:border-[#258DCD]/40 rounded-2xl p-5 sm:p-6 relative overflow-hidden shadow-xl transition-colors">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-b from-[#258DCD]/10 to-transparent blur-3xl pointer-events-none" />
-
+          <div className="bg-[#11110F] border border-[#2B2A26] rounded-none p-5 sm:p-6 relative overflow-hidden transition-colors">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border border-[#258DCD]/30 bg-[#258DCD]/5 text-[#AAD6CD] text-[10px] font-mono font-bold uppercase tracking-widest">
-                  <Sparkles size={12} className="text-[#258DCD]" /> Productora EAR · Directorio Nacional
+                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-[2px] border border-[#2B2A26] bg-[#1A1A17] text-[#FFEEC8] text-[10px] font-mono font-bold uppercase tracking-[0.08em]">
+                  <Sparkles size={12} className="text-[#FFEEC8]" /> Productora EAR · Directorio Nacional
                 </div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight font-syne">
+                <h2 className="font-serif text-[clamp(36px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] uppercase text-[#FFFBF2]">
                   Directorio de Proveedores con Sello Verificado
-                </h1>
+                </h2>
                 <p className="text-neutral-400 text-xs sm:text-sm max-w-3xl font-light leading-relaxed">
                   Selección de profesionales de España. El seguro de RC de 1.000.000 €, la cobertura acústica y la reserva protegida de 100,00 € se acreditan ficha a ficha: solo las fichas con acreditación completada muestran el distintivo de proveedor verificado.
                 </p>

@@ -116,13 +116,13 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
           }),
         }}
       />
-      <section className="mx-auto max-w-7xl px-4 pt-28 pb-4 sm:px-8">
-        <div className="border-b border-white/10 pb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <section className="mx-auto max-w-[1440px] px-4 pt-28 pb-4 sm:px-8">
+        <div className="border-b border-[#2B2A26] pb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFEEC8]">
               Catálogo Verificado · 52 Provincias
             </p>
-            <h1 className="mt-1 font-serif text-3xl sm:text-4xl text-[#FFFBF2]">
+            <h1 className="mt-2 font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
               Fincas, artistas y <span className="italic text-[#FFEEC8]">proveedores</span>
             </h1>
           </div>
