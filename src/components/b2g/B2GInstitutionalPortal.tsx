@@ -38,6 +38,7 @@ import {
   LCSPMinorContractProposal
 } from '@/lib/b2g-tender-engine';
 import { CENTRALITA } from '@/lib/phone-constants';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 type B2GTabKey = 'SERVICIOS_360' | 'SIMULADOR_LCSP' | 'MARCO_LEGAL_ODS';
 
@@ -173,21 +174,30 @@ export default function B2GInstitutionalPortal() {
       </aside>
 
       {/* ── HERO ARISTOCRÁTICO B2G ── */}
-      <section className="relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-16 px-4 sm:px-6 lg:px-10 border-b border-white/10">
+      <section className="relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-16 px-4 sm:px-6 lg:px-10 border-b border-[#2B2A26]">
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[850px] max-w-full bg-gradient-radial from-[#258DCD]/10 via-[#ecb613]/5 to-transparent blur-[130px]" />
 
         <div className="relative mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#AAD6CD]">
+          <SceneRule
+            scene={{
+              id: 'b2g-01',
+              slug: 'b2g-01-licitaciones',
+              label: 'B2G · CONTRATACIÓN PÚBLICA',
+              ctaLabel: 'Calcular presupuesto',
+              ctaHref: '/presupuesto',
+            }}
+          />
+          <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#AAD6CD]">
             <Landmark size={12} className="shrink-0" aria-hidden="true" />
             <span>Contratación Pública Institucional · Art. 118 LCSP</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-4">
-              <h1 className="font-syne text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-white tracking-tight leading-[0.98] break-words">
-                Bypass Burocrático para <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#AAD6CD] via-sky-200 to-white">
-                  Ayuntamientos y Diputaciones.
+              <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2] break-words">
+                Contratación Directa <br />
+                <span className="italic text-[#FFEEC8]">
+                  Ayuntamientos y B2G
                 </span>
               </h1>
               <p className="text-white/70 text-sm sm:text-base max-w-3xl leading-relaxed">
@@ -196,7 +206,7 @@ export default function B2GInstitutionalPortal() {
             </div>
 
             {/* BADGE DE SEGURIDAD JURÍDICA */}
-            <div className="lg:col-span-4 rounded-3xl border border-white/10 bg-[#09090d] p-6 space-y-4">
+            <div className="lg:col-span-4 rounded-none border border-[#2B2A26] bg-[#11110F] p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs">
                 <span className="text-white/60">Garantía Antifraude</span>
                 <span className="rounded-full bg-[#AAD6CD] px-2 py-0.5 text-[9px] font-black text-black uppercase">Art. 118.3</span>

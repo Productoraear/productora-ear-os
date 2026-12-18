@@ -18,6 +18,7 @@ import {
   getSanitizedCampusAssets,
   getTopCampusLeadMagnets,
 } from '@/lib/campus/campus-catalog';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 const CAMPUS_LEAD_MAGNETS = getTopCampusLeadMagnets(10);
 const TOTAL_CAMPUS_ASSETS = getSanitizedCampusAssets().length;
@@ -53,6 +54,17 @@ export default function BlogPensamientoPage() {
   return (
     <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
       <div className="max-w-[1440px] mx-auto">
+        <div className="mb-6 pt-4">
+          <SceneRule
+            scene={{
+              id: 'blog-01',
+              slug: 'blog-01-journal-ensayos',
+              label: 'JOURNAL · PENSAMIENTO',
+              ctaLabel: 'Reservar solista',
+              ctaHref: '/reservar/solista',
+            }}
+          />
+        </div>
         {/* CABECERA EDITORIAL */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#FFEEC8]">
@@ -60,10 +72,10 @@ export default function BlogPensamientoPage() {
             <span>PENSAMIENTO Y VISIÓN DEL FUNDADOR · EDWIN AGUDELO</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl tracking-tight font-serif mb-4 leading-tight text-[#FFFBF2]">
-            Ensayos de Liderazgo, Arte y Soberanía.{' '}
+          <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2] mb-4">
+            Ensayos y{' '}
             <span className="italic text-[#FFEEC8]">
-              La Filosofía detrás de Productora EAR.
+              Criterio Editorial
             </span>
           </h1>
 
@@ -77,7 +89,7 @@ export default function BlogPensamientoPage() {
           {ESSAYS.map((essay, idx) => (
             <article
               key={essay.id}
-              className="p-6 sm:p-10 rounded-[2px] bg-[#0d0d0b] border border-white/10 space-y-6"
+              className="p-6 sm:p-10 rounded-none bg-[#11110F] border border-[#2B2A26] space-y-6"
             >
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-[#ecb613] font-bold uppercase tracking-wider">
@@ -106,7 +118,7 @@ export default function BlogPensamientoPage() {
               </div>
 
               {/* TARJETA DESTACADA AL PIE DE CADA ENSAYO */}
-              <div className="p-6 rounded-2xl bg-zinc-900/60 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-6 rounded-none bg-[#1A1A17] border border-[#2B2A26] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono text-amber-500 font-bold uppercase block">
                     ¿Celebras una boda o evento próximamente?

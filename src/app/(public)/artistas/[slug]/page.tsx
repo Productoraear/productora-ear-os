@@ -29,6 +29,7 @@ import { PRODUCTORA_EAR_E78903_PROFILE } from '@/data/artists/productora-ear-e78
 import { buildDynamicArtistSchema } from '@/lib/seo/schemaOrgGenerator';
 import { inferVerticalFromPathOrQuery } from '@/lib/taxonomy/universal-taxonomy-router';
 import { PRICING_CATALOG } from '@/lib/constants/pricing-catalog';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 export const dynamic = 'force-dynamic';
 
@@ -240,9 +241,18 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(artistJsonLd) }}
         />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-12">
+          <SceneRule
+            scene={{
+              id: 'art-01-e78903',
+              slug: 'art-01-edwin-agudelo',
+              label: 'ARTISTA · ESCAPARATE',
+              ctaLabel: 'Calcular presupuesto',
+              ctaHref: '/presupuesto?artista=edwin-agudelo',
+            }}
+          />
           {/* CABECERA OFICIAL E78903 (100% DESBLOQUEADA · CERO COMPETIDORES INYECTADOS) */}
-          <header className="p-6 sm:p-8 rounded-3xl bg-[#050507] border border-[#ecb613]/40 space-y-4">
+          <header className="p-6 sm:p-8 rounded-none bg-[#11110F] border border-[#2B2A26] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                 <span className="px-3 py-1 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] font-bold">
@@ -260,7 +270,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white font-syne">
+            <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
               {p.name}
             </h1>
             <p className="text-sm sm:text-base text-zinc-300 max-w-4xl leading-relaxed">
@@ -281,15 +291,15 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
           {/* SECCIÓN 1: LOS 5 FORMATOS OFICIALES DE SHOW */}
           <section id="formatos" className="space-y-4">
-            <h2 className="text-2xl font-black uppercase text-white font-syne">
+            <h2 className="font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
               5 Formatos Oficiales de Actuación (Desde {p.priceRange.minEur} € hasta {p.priceRange.maxEur} €)
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {p.formats.map((fmt) => (
-                <div key={fmt.id} className="p-6 rounded-3xl bg-[#050507] border border-white/10 hover:border-[#ecb613]/40 transition-colors space-y-3 flex flex-col justify-between">
+                <div key={fmt.id} className="p-6 rounded-none bg-[#11110F] border border-[#2B2A26] hover:border-[#FFEEC8]/40 transition-colors space-y-3 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-lg font-bold text-white font-syne">{fmt.name}</h3>
+                      <h3 className="font-serif uppercase text-[30px] leading-[1] tracking-[-0.025em] text-[#FFFBF2]">{fmt.name}</h3>
                       <span className="px-3 py-1 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] font-mono text-sm font-bold shrink-0">
                         Desde {fmt.basePriceEur} €
                       </span>
@@ -503,6 +513,15 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-32 pb-24 font-sans selection:bg-[#ecb613]/30"
       >
         <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-16">
+          <SceneRule
+            scene={{
+              id: 'art-01-var',
+              slug: `art-01-${slug}`,
+              label: 'ARTISTA · FORMATO',
+              ctaLabel: 'Reservar formato',
+              ctaHref: `/presupuesto?artista=${encodeURIComponent(slug)}`,
+            }}
+          />
 
           {/* HEADER / HERO DE ARTISTA (EXACTAMENTE UN H1) */}
           <header className="space-y-6 text-center max-w-4xl mx-auto">
@@ -510,16 +529,16 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#FFEEC8] border border-[#ecb613]/30 font-mono flex items-center gap-1.5">
                 <Sparkles size={12} /> Artista verificado
               </span>
-              <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-zinc-400 bg-white/5 border border-white/10 uppercase">
+              <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-mono text-zinc-400 bg-white/5 border border-white/10 uppercase">
                 <MapPin size={12} className="inline mr-1 text-[#ecb613]" />
                 {variant.city}
               </span>
-              <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
+              <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
                 {variant.eventType.toUpperCase()}
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl tracking-tight leading-tight text-[#FFFBF2] font-serif">
+            <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
               {variant.title}
             </h1>
 
@@ -700,7 +719,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/30 uppercase">
               Artista Homologado EAR
             </span>
-            <h1 className="text-4xl sm:text-6xl font-black uppercase italic tracking-tight text-white font-syne">
+            <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
               {artistName}
             </h1>
             <p className="text-zinc-400 text-lg leading-relaxed">
@@ -708,14 +727,14 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             </p>
           </header>
 
-          <div className="p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6">
+          <div className="p-8 rounded-none bg-[#11110F] border border-[#2B2A26] flex flex-col sm:flex-row justify-between items-center gap-6">
             <div>
-              <h2 className="text-lg font-bold text-white">Contratación Directa S-Class</h2>
+              <h2 className="font-serif uppercase text-2xl text-[#FFFBF2]">Contratación Directa Garantizada</h2>
               <p className="text-xs text-zinc-400">Reserva con seguro de actuación y rider técnico garantizado.</p>
             </div>
             <Link
               href={`/checkout/presupuesto?artista=${slug}`}
-              className="px-8 py-4 bg-[#ecb613] text-black font-black uppercase text-xs rounded-xl hover:bg-white transition-all"
+              className="px-8 py-4 bg-[#FFEEC8] text-[#080807] font-mono font-bold uppercase text-xs rounded-[2px] hover:bg-[#ecb613] transition-all"
             >
               Pedir Presupuesto
             </Link>
@@ -792,20 +811,29 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         data-ear-category={category}
         className="min-h-screen bg-[#050505] text-white pt-20 pb-12 font-sans selection:bg-[#ecb613]/30"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-6 pt-8">
+          <SceneRule
+            scene={{
+              id: 'art-01-dl',
+              slug: `art-01-${slug}`,
+              label: 'ARTISTA · FICHA',
+              ctaLabel: 'Solicitar disponibilidad',
+              ctaHref: `/presupuesto?artista=${encodeURIComponent(slug)}`,
+            }}
+          />
 
           {/* VISTA COMPACTA "DE UN VISTAZO" (ABOVE THE FOLD) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* IZQUIERDA: FOTO HD PRINCIPAL Y MINIATURAS */}
             <div className="lg:col-span-5 flex flex-col gap-3">
-              <div className="h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-white/10 relative bg-black/60 shadow-2xl">
+              <div className="aspect-[6/7] w-full rounded-none overflow-hidden border border-[#2B2A26] relative bg-[#1A1A17]">
                 <img
                   src={photos[0]}
                   alt={title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono text-[#ecb613] border border-[#ecb613]/30 uppercase font-bold flex items-center gap-1">
-                  <Sparkles size={11} /> Artista Verificado S-Class
+                <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-[2px] text-[10px] font-mono text-[#FFEEC8] border border-[#FFEEC8]/30 uppercase font-bold flex items-center gap-1">
+                  <Sparkles size={11} /> Artista Verificado
                 </div>
               </div>
 
@@ -819,7 +847,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             </div>
 
             {/* DERECHA: TÍTULO, ESPECIFICACIONES, TARIFA Y BOTONES DE ACCIÓN */}
-            <div className="lg:col-span-7 bg-[#09090d] border border-white/10 p-6 rounded-3xl flex flex-col justify-between shadow-2xl space-y-4">
+            <div className="lg:col-span-7 bg-[#11110F] border border-[#2B2A26] p-6 rounded-none flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
                   <span className="px-2.5 py-0.5 rounded-full text-zinc-300 bg-white/5 border border-white/10 uppercase">
@@ -836,7 +864,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   )}
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl font-black uppercase italic tracking-tight text-white font-syne leading-tight">
+                <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
                   {title}
                 </h1>
 
@@ -929,7 +957,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/30 uppercase">
           Bóveda de Artistas EAR
         </span>
-        <h1 className="text-4xl font-black uppercase tracking-tight text-white font-syne">
+        <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
           Artista: {slug}
         </h1>
         <p className="text-zinc-400 text-sm">

@@ -10,6 +10,7 @@ import React, {
   useState,
 } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowUpRight, X } from 'lucide-react';
 
 export interface SceneDescriptor {
@@ -255,6 +256,25 @@ export function SceneDirectorProvider({
       )}
     </SceneDirectorContext.Provider>
   );
+}
+
+export function PublicSceneDirectorShell({
+  children,
+}: {
+  readonly children: React.ReactNode;
+}): React.JSX.Element {
+  const pathname = usePathname() || '/';
+  const isAdminOrPrivate =
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/portal') ||
+    pathname.startsWith('/panel') ||
+    pathname.startsWith('/login');
+
+  if (isAdminOrPrivate) {
+    return <>{children}</>;
+  }
+
+  return <SceneDirectorProvider key={pathname}>{children}</SceneDirectorProvider>;
 }
 
 interface SceneRuleProps {

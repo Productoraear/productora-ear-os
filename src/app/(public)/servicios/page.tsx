@@ -15,6 +15,7 @@ import { NeuralJourneyApex } from '@/app/components/SClassScreens/NeuralJourneyA
 import { AcousticSpatialMatcher } from '@/app/components/SClassScreens/AcousticSpatialMatcher';
 import { EventEngineProvider } from '@/contexts/EventEngineContext';
 import type { WeddingPreferences } from '@/lib/engines/weddingMatchEngine';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 // Activos de Infraestructura Propia (Tier 0 - Margen >75% / S-Class Certified)
 const TIER_ZERO_ARSENAL: CartItem[] = [
@@ -139,9 +140,20 @@ function UnifiedMatchmakerContent() {
       </div>
 
       <main className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 pt-28 text-[#FFFBF2]">
+        <div className="mb-6">
+          <SceneRule
+            scene={{
+              id: 'serv-01',
+              slug: 'serv-01-atmosfera',
+              label: 'SERVICIOS · ATMÓSFERA',
+              ctaLabel: 'Calcular presupuesto',
+              ctaHref: '/presupuesto',
+            }}
+          />
+        </div>
 
         {/* 🏢 BANNER PERSISTENTE: RECLAMACIÓN DE PERFIL B2B */}
-        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-[#0a0a0a] to-[#0a0a0a] border border-[#ecb613]/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="mb-6 p-4 rounded-none bg-[#11110F] border border-[#2B2A26] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-[#ecb613] animate-ping" />
             <p className="text-xs text-white/80 font-mono">
@@ -150,25 +162,25 @@ function UnifiedMatchmakerContent() {
           </div>
           <Link
             href="/reclamar-perfil"
-            className="px-4 py-2 rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613] border border-[#ecb613]/30 text-[#ecb613] hover:text-black text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap"
+            className="px-4 py-2 rounded-[2px] bg-[#ecb613]/10 hover:bg-[#ecb613] border border-[#ecb613]/30 text-[#ecb613] hover:text-black text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap"
           >
             Reclama tu Ficha en 1 Clic →
           </Link>
         </div>
 
-        {/* HEADER S-CLASS HERO */}
-        <div className="border-b border-white/10 pb-8 mb-10">
+        {/* HEADER VARENO */}
+        <div className="border-b border-[#2B2A26] pb-8 mb-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono tracking-widest uppercase mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono tracking-widest uppercase mb-4">
                 <Sparkles size={13} className="animate-pulse" />
                 <span>SERVICIOS Y ATMÓSFERA PARA TU EVENTO</span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-serif tracking-tight text-[#FFFBF2]">
-                Diseño de <span className="italic text-[#FFEEC8]">atmósfera e ingeniería</span>
+              <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
+                Diseño de <span className="italic text-[#FFEEC8]">atmósfera</span>
               </h1>
-              <p className="text-sm md:text-base text-[#BDBAB3] max-w-2xl mt-2">
-                Simulador de Presión Sonora, Balance Acústico y Contratación Directa sin intermediarios con reserva garantizada garantizado.
+              <p className="text-sm md:text-base text-[#BDBAB3] max-w-2xl mt-3">
+                Simulador de Presión Sonora, Balance Acústico y Contratación Directa sin intermediarios con reserva garantizada.
               </p>
             </div>
 
@@ -177,30 +189,52 @@ function UnifiedMatchmakerContent() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setPriceLockActive(!priceLockActive)}
-              className={`px-5 py-3 rounded-2xl text-xs font-mono font-bold flex items-center gap-3 transition-all duration-500 border ${priceLockActive
+              className={`px-5 py-3 rounded-[2px] text-xs font-mono font-bold flex items-center gap-3 transition-all duration-500 border ${priceLockActive
                   ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 shadow-[0_0_30px_rgba(16,185,129,0.2)] backdrop-blur-xl'
-                  : 'bg-white/5 border-white/10 text-white/60 hover:border-[#ecb613]/40'
+                  : 'bg-[#11110F] border-[#2B2A26] text-white/70 hover:border-[#FFEEC8]/40'
                 }`}
             >
               {priceLockActive ? <Lock size={16} className="text-emerald-400" /> : <Unlock size={16} />}
               <div className="text-left">
                 <div className="text-[10px] tracking-wider uppercase opacity-75">Garantía Soberana</div>
-                <div>{priceLockActive ? 'reserva garantizada Activo' : 'Activar Bloqueo 72h'}</div>
+                <div>{priceLockActive ? 'Reserva Garantizada Activa' : 'Activar Bloqueo 72h'}</div>
               </div>
             </motion.button>
           </div>
         </div>
 
         {/* RECOMENDADOR ACÚSTICO SPATIAL MATCHMAKER */}
+        <div className="mb-4">
+          <SceneRule
+            scene={{
+              id: 'serv-02',
+              slug: 'serv-02-simulador-acustico',
+              label: 'EQUIPAMIENTO · Y RIDER',
+              ctaLabel: 'Ver catálogo',
+              ctaHref: '/proveedores',
+            }}
+          />
+        </div>
         <div className="mb-14">
           <AcousticSpatialMatcher />
         </div>
 
         {/* BENTO GRID: ATMÓSFERAS Y AFORO */}
+        <div className="mb-4">
+          <SceneRule
+            scene={{
+              id: 'serv-03',
+              slug: 'serv-03-curaduria-aforo',
+              label: 'CURADURÍA · AFORO',
+              ctaLabel: 'Seating Planner',
+              ctaHref: '/seating-planner',
+            }}
+          />
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
 
           {/* SELECTOR DE ATMÓSFERAS (7 COLS) */}
-          <div className="lg:col-span-7 bg-[#0a0a0a]/80 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-2xl relative overflow-hidden">
+          <div className="lg:col-span-7 bg-[#11110F] border border-[#2B2A26] rounded-none p-6 md:p-8 relative overflow-hidden">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">

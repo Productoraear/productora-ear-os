@@ -16,6 +16,7 @@ import {
 } from '@/lib/providers/directory-search-server';
 import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
 import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 export const dynamic = 'force-dynamic';
 
@@ -117,6 +118,17 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         }}
       />
       <section className="mx-auto max-w-[1440px] px-4 pt-28 pb-4 sm:px-8">
+        <div className="mb-4">
+          <SceneRule
+            scene={{
+              id: 'prov-01',
+              slug: 'prov-01-catalogo',
+              label: 'CATÁLOGO · DIRECTORIO',
+              ctaLabel: 'Calcular presupuesto',
+              ctaHref: '/presupuesto',
+            }}
+          />
+        </div>
         <div className="border-b border-[#2B2A26] pb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFEEC8]">
@@ -141,6 +153,17 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         initialProviders={initialProviders}
         initialTotal={searchResult.total}
       />
+      <div className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-8">
+        <SceneRule
+          scene={{
+            id: 'prov-02',
+            slug: 'prov-02-metricas-locales',
+            label: 'MÉTRICAS · TERRITORIO',
+            ctaLabel: 'Abrir Mi Evento',
+            ctaHref: '/mi-evento',
+          }}
+        />
+      </div>
       <LocalConversionInsightsBlock stats={localStats} />
     </>
   );

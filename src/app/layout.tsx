@@ -77,6 +77,7 @@ import { CartProvider } from "@/components/checkout/CartContext";
 import { SovereignCartDrawer } from "@/components/checkout/SovereignCartDrawer";
 import { GlobalLiveVisualEditor } from "@/components/editor/GlobalLiveVisualEditor";
 import { ViewfinderGlobalMount } from "@/components/ui/ViewfinderPrimitives";
+import { PublicSceneDirectorShell } from "@/components/home/SceneDirectorProvider";
 import * as React from "react";
 
 export const metadata: Metadata = {
@@ -209,11 +210,13 @@ export default function RootLayout({
                                 alcanza cuando el ancestro posicionado recorta. */}
                             <div id="app-shell" className="min-h-screen relative flex flex-col">
                               <GeoStructuredData />
-                              <ViewfinderGlobalMount />
                               <SovereignNavbar />
-                              <main className="flex-grow">
-                                {children}
-                              </main>
+                              <PublicSceneDirectorShell>
+                                <ViewfinderGlobalMount />
+                                <main className="flex-grow">
+                                  {children}
+                                </main>
+                              </PublicSceneDirectorShell>
                               <SovereignFooter />
                               <SovereignMobileHUD />
                               <SmartSovereignDock />

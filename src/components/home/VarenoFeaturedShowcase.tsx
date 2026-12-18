@@ -322,15 +322,63 @@ export function VarenoFeaturedShowcase({
           </div>
 
           {config.showQuickSearch && (
+            <div className="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#BDBAB3]">
+              <span>Escena 01 · Apertura</span>
+              <a
+                href="#concierge-radar"
+                className="text-[#FFEEC8] transition-colors hover:text-[#ecb613]"
+              >
+                Ir al radar de disponibilidad ↓
+              </a>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 02 · CONCIERGE & RADAR DE DISPONIBILIDAD */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule
+          scene={{
+            id: 'sc-02',
+            slug: 'sc-02-concierge-radar',
+            label: 'CONCIERGE · RADAR',
+            ctaLabel: 'Abrir catálogo',
+            ctaHref: '/proveedores',
+          }}
+        />
+      </div>
+      <section
+        id="concierge-radar"
+        aria-label="Buscador rápido y radar de disponibilidad"
+        className="mx-auto max-w-[1440px] px-[20px] py-12 min-[810px]:px-[48px] min-[1200px]:px-[64px]"
+      >
+        <div className="border border-[#2B2A26] bg-[#11110F] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#2B2A26] pb-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+                02 · Concierge &amp; Radar de Disponibilidad
+              </p>
+              <h2 className="mt-2 font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+                Consulta cobertura real por provincia y fecha
+              </h2>
+            </div>
+            <Link
+              href="/presupuesto"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/40 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
+            >
+              Asistente guiado →
+            </Link>
+          </div>
+          {config.showQuickSearch && (
             <form
               onSubmit={handleQuickSearchSubmit}
-              className="grid gap-3 rounded-[2px] border border-white/15 bg-[#080807]/85 p-3 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_1fr_1fr_auto]"
+              className="grid gap-3 rounded-none border border-[#2B2A26] bg-[#080807] p-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_1fr_1fr_auto]"
             >
               <select
                 aria-label="Categoría de servicio"
                 value={selectedServiceSlug}
                 onChange={(e) => setSelectedServiceSlug(e.target.value)}
-                className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
               >
                 <option value="">Qué buscas (Todas las verticales)</option>
                 {xmindCatalog.divisions.map((div) => (
@@ -344,13 +392,13 @@ export function VarenoFeaturedShowcase({
                 value={quickQuery}
                 onChange={(e) => setQuickQuery(e.target.value)}
                 placeholder="Detalle (ej. mariachi, finca, sonido...)"
-                className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2 text-xs text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
+                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
               />
               <select
                 aria-label="Provincia"
                 value={selectedProvince}
                 onChange={(e) => setSelectedProvince(e.target.value)}
-                className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
               >
                 {allProvinces.map((prov) => (
                   <option key={prov} value={prov}>
@@ -364,11 +412,11 @@ export function VarenoFeaturedShowcase({
                 aria-label="Fecha del evento"
                 value={quickDate}
                 onChange={(e) => setQuickDate(e.target.value)}
-                className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="rounded-[2px] border border-[#2B2A26] bg-[#11110F] px-3 py-2 text-xs text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#080807] transition-colors hover:bg-[#ecb613] hover:border-[#ecb613]"
               >
                 <Search strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
                 Buscar
@@ -378,9 +426,9 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 03 · FEATURED WORK (6 imgs · 6 H2 · 7 CTAs) */}
+      {/* 03 · FEATURED WORK */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-02', slug: 'sc-02-seleccion-destacada', label: 'SELECCIÓN · DESTACADA', ctaLabel: 'Ver catálogo', ctaHref: '/proveedores' }} />
+        <SceneRule scene={{ id: 'sc-03', slug: 'sc-03-featured-roster', label: 'FEATURED · ROSTER', ctaLabel: 'Ver catálogo', ctaHref: '/proveedores' }} />
       </div>
       <section
         id="seleccion-destacada"
@@ -428,9 +476,9 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 04 · STUDIO INTRODUCTION (2 imgs · 2 H2 · 1 CTA) */}
+      {/* 04 · STUDIO INTRODUCTION */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-03', slug: 'sc-03-direccion-criterio', label: 'DIRECCIÓN · Y CRITERIO', ctaLabel: 'Conocer método', ctaHref: '/confianza' }} />
+        <SceneRule scene={{ id: 'sc-04', slug: 'sc-04-manifiesto-estudio', label: 'MANIFIESTO · ESTUDIO', ctaLabel: 'Conocer método', ctaHref: '/confianza' }} />
       </div>
       <section
         id="introduccion-estudio"
@@ -442,16 +490,16 @@ export function VarenoFeaturedShowcase({
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
               04 · Dirección y Criterio
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#FFFBF2]">
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
               Cada evento tratado como una obra única en escena
             </h2>
             <p className="text-sm leading-relaxed text-[#C9C4B8]">
               Unimos la dirección musical de Edwin Agudelo con una red nacional de fincas,
               catering, iluminación y producción técnica con tarifas claras desde el primer contacto.
             </p>
-            <h2 className="font-serif text-xl text-[#FFEEC8]">
+            <h3 className="font-serif uppercase text-[30px] leading-[1] tracking-[-0.025em] text-[#FFEEC8]">
               Cero improvisación, cero intermediarios opacos
-            </h2>
+            </h3>
             <Link
               href="/productora-ear"
               className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/60 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
@@ -460,7 +508,7 @@ export function VarenoFeaturedShowcase({
             </Link>
           </div>
           <div className="grid grid-cols-[1.4fr_1fr] gap-4 items-end">
-            <FocusPullFrame className="aspect-[4/5] rounded-[2px] border border-white/10" categoryCode="DIRECCIÓN">
+            <FocusPullFrame className="aspect-[4/5] rounded-none border border-[#2B2A26] bg-[#1A1A17]" categoryCode="DIRECCIÓN">
               <img
                 src="/images/edwin-agudelo/edwin-agudelo-cantante-compositor-22.webp"
                 alt="Dirección artística y vocal de Edwin Agudelo"
@@ -470,7 +518,7 @@ export function VarenoFeaturedShowcase({
                 className="h-full w-full object-cover"
               />
             </FocusPullFrame>
-            <FocusPullFrame className="aspect-square rounded-[2px] border border-white/10" categoryCode="DETALLE">
+            <FocusPullFrame className="aspect-square rounded-none border border-[#2B2A26] bg-[#1A1A17]" categoryCode="DETALLE">
               <img
                 src="/images/edwin-agudelo/edwin-agudelo-mariachis-madrid-23.webp"
                 alt="Preparación de escenario antes de la gala"
@@ -484,9 +532,9 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 05 · SERVICES 01..06 (0 imgs · 6 H2 · 6 CTAs) */}
+      {/* 05 · SERVICES 01..06 */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-04', slug: 'sc-04-seis-verticales', label: 'SEIS · VERTICALES', ctaLabel: 'Explorar servicios', ctaHref: '/servicios' }} />
+        <SceneRule scene={{ id: 'sc-05', slug: 'sc-05-servicios-verticales', label: 'SERVICIOS · VERTICALES', ctaLabel: 'Explorar servicios', ctaHref: '/servicios' }} />
       </div>
       <section
         id="servicios-verticales"
@@ -505,7 +553,7 @@ export function VarenoFeaturedShowcase({
                 className="group grid gap-3 py-5 sm:grid-cols-[80px_1.2fr_1.5fr_auto] sm:items-center transition-colors hover:bg-white/[0.02] px-2"
               >
                 <span className="font-mono text-xs text-[#ecb613]">{srv.code}</span>
-                <h2 className="font-serif text-2xl text-[#FFFBF2] group-hover:text-[#ecb613] transition-colors">
+                <h2 className="font-serif uppercase text-[clamp(24px,2.2vw,32px)] leading-[0.96] tracking-[-0.025em] text-[#FFFBF2] group-hover:text-[#ecb613] transition-colors">
                   {srv.title}
                 </h2>
                 <p className="text-xs text-[#C9C4B8]">{srv.subtitle}</p>
@@ -516,9 +564,9 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 06 · FEATURED FILM (1 img · 1 H2 · 2 CTAs) */}
+      {/* 06 · FEATURED FILM */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-05', slug: 'sc-05-escena-directo', label: 'ESCENA · EN DIRECTO', ctaLabel: 'Ver artista', ctaHref: '/artistas/edwin-agudelo' }} />
+        <SceneRule scene={{ id: 'sc-06', slug: 'sc-06-film-showreel', label: 'FILM · SHOWREEL', ctaLabel: 'Ver artista', ctaHref: '/artistas/edwin-agudelo' }} />
       </div>
       <section
         id="pelicula-destacada"
@@ -590,9 +638,9 @@ export function VarenoFeaturedShowcase({
         )}
       </section>
 
-      {/* 07 · OUR APPROACH (0 imgs · 3 H2 · 1 CTA) */}
+      {/* 07 · OUR APPROACH */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-06', slug: 'sc-06-nuestro-metodo', label: 'NUESTRO · MÉTODO', ctaLabel: 'Configurar evento', ctaHref: '/presupuesto' }} />
+        <SceneRule scene={{ id: 'sc-07', slug: 'sc-07-metodo-3-pasos', label: 'MÉTODO · 3 PASOS', ctaLabel: 'Configurar evento', ctaHref: '/presupuesto' }} />
       </div>
       <section
         id="nuestro-metodo"
@@ -613,9 +661,9 @@ export function VarenoFeaturedShowcase({
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {config.methodSteps.slice(0, 3).map((st) => (
-              <div key={st.step} className="rounded-[2px] border border-white/10 bg-[#0d0d10] p-6 space-y-2">
+              <div key={st.step} className="rounded-none border border-[#2B2A26] bg-[#11110F] p-6 space-y-2">
                 <span className="font-mono text-xs text-[#ecb613]">{st.step}</span>
-                <h2 className="font-serif text-2xl text-[#FFFBF2]">{st.title}</h2>
+                <h2 className="font-serif uppercase text-[30px] leading-[1] tracking-[-0.025em] text-[#FFFBF2]">{st.title}</h2>
                 <p className="text-xs text-[#C9C4B8] leading-relaxed">{st.detail}</p>
               </div>
             ))}
@@ -623,9 +671,9 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 08 · STUDIO NUMBERS (0 imgs · 1 H2 · 0 CTAs) */}
+      {/* 08 · STUDIO NUMBERS */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-07', slug: 'sc-07-cifras-auditables', label: 'CIFRAS · AUDITABLES', ctaLabel: 'Ver directorio', ctaHref: '/proveedores' }} />
+        <SceneRule scene={{ id: 'sc-08', slug: 'sc-08-metricas-campo', label: 'MÉTRICAS · CAMPO', ctaLabel: 'Ver directorio', ctaHref: '/proveedores' }} />
       </div>
       <section
         id="indicadores-ear"
@@ -633,27 +681,27 @@ export function VarenoFeaturedShowcase({
         className="border-t border-white/10 py-14"
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] space-y-6">
-          <h2 className="font-serif text-3xl text-[#FFFBF2]">
+          <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
             Cifras auditables de nuestra red nacional
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
-            <div className="rounded-[2px] border border-white/10 bg-[#0d0d10] p-5">
+            <div className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5">
               <p className="font-serif text-3xl text-[#ecb613]">
                 {studioNumbers.totalProviders.toLocaleString('es-ES')}
               </p>
               <p className="mt-1 text-xs text-[#C9C4B8]">Proveedores indexados en catálogo</p>
             </div>
-            <div className="rounded-[2px] border border-white/10 bg-[#0d0d10] p-5">
+            <div className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5">
               <p className="font-serif text-3xl text-[#FFFBF2]">{studioNumbers.totalProvinces}</p>
               <p className="mt-1 text-xs text-[#C9C4B8]">Provincias españolas cubiertas</p>
             </div>
-            <div className="rounded-[2px] border border-white/10 bg-[#0d0d10] p-5">
+            <div className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5">
               <p className="font-serif text-3xl text-[#FFFBF2]">
                 {studioNumbers.verifiedGeoCount.toLocaleString('es-ES')}
               </p>
               <p className="mt-1 text-xs text-[#C9C4B8]">Fichas con geolocalización verificada</p>
             </div>
-            <div className="rounded-[2px] border border-white/10 bg-[#0d0d10] p-5">
+            <div className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5">
               <p className="font-serif text-3xl text-[#ecb613]">{studioNumbers.averageRating}</p>
               <p className="mt-1 text-xs text-[#C9C4B8]">Media real en reseñas de proveedores</p>
             </div>
@@ -661,9 +709,112 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 09 · PHOTOGRAPHY SHOWCASE / FILMSTRIP (12 imgs · 1 H2 · 1 CTA) */}
+      {/* 09 · SEATING PLANNER */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-08', slug: 'sc-08-archivo-visual', label: 'ARCHIVO · VISUAL', ctaLabel: 'Abrir Mi Evento', ctaHref: '/mi-evento' }} />
+        <SceneRule scene={{ id: 'sc-09', slug: 'sc-09-seating-planner', label: 'SEATING · PLANNER', ctaLabel: 'Diseñar mesas', ctaHref: '/seating-planner' }} />
+      </div>
+      <section
+        id="seating-planner-home"
+        aria-label="Planificador de mesas e invitados"
+        className="border-t border-white/10 py-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] grid gap-8 md:grid-cols-[1.2fr_1fr] items-center">
+          <div className="space-y-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              09 · Seating Planner Profesional
+            </span>
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+              Mesas de 2 a 12 comensales y control de alérgenos en vivo
+            </h2>
+            <p className="text-sm leading-relaxed text-[#C9C4B8]">
+              Organiza el plano de sala antes del montaje, registra alergias e intolerancias de tus invitados
+              y exporta la hoja operativa directamente a tu presupuesto.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 border border-[#2B2A26] bg-[#11110F] p-6">
+            <div className="space-y-1 font-mono text-xs text-[#BDBAB3]">
+              <p className="text-[#FFFBF2]">EXPORTACIÓN A4 Y SVG</p>
+              <p>9 ALÉRGENOS + VISOR DE SALA</p>
+            </div>
+            <Link
+              href="/seating-planner"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#ecb613]"
+            >
+              Abrir Seating Planner →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 10 · ARQUITECTURA SONORA */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-10', slug: 'sc-10-arquitectura-sonora', label: 'ARQUITECTURA · SONORA', ctaLabel: 'Ver producción AV', ctaHref: '/servicios' }} />
+      </div>
+      <section
+        id="arquitectura-sonora"
+        aria-label="Ingeniería de sonido e iluminación"
+        className="border-t border-white/10 py-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] grid gap-6 md:grid-cols-3">
+          <div className="md:col-span-2 space-y-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              10 · Arquitectura Sonora e Iluminación
+            </span>
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+              Sonido cristalino calibrado para fincas y recintos exigentes
+            </h2>
+            <p className="text-sm leading-relaxed text-[#C9C4B8]">
+              Sistemas Bose L1 Pro, microfonía Shure y técnicos de sala presentes durante todo el servicio,
+              ajustando la cobertura acústica para garantizar nitidez sin saturar las conversaciones de mesa.
+            </p>
+          </div>
+          <div className="flex flex-col justify-between border border-[#2B2A26] bg-[#11110F] p-6 space-y-4">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BDBAB3]">
+              DESGLOSE EN 4 PARTIDAS CLARAS · SIN SOBRECOSTES
+            </p>
+            <Link
+              href="/servicios"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8]/60 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
+            >
+              Configurar equipo técnico →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 11 · ALIANZAS VENUES */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-11', slug: 'sc-11-alianzas-venues', label: 'ALIANZAS · VENUES', ctaLabel: 'Explorar espacios', ctaHref: '/proveedores?categoria=Espacios' }} />
+      </div>
+      <section
+        id="alianzas-venues"
+        aria-label="Fincas, masías y espacios verificados"
+        className="border-t border-white/10 py-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              11 · Alianzas con Fincas y Salones
+            </span>
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+              Espacios singulares en las 52 provincias con aforo real verificado
+            </h2>
+            <p className="text-sm text-[#C9C4B8]">
+              Consulta disponibilidad, accesos de carga, horarios de música en vivo y planos en escuela, teatro, cóctel o banquete.
+            </p>
+          </div>
+          <Link
+            href="/proveedores?categoria=Espacios"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#ecb613]"
+          >
+            Ver fincas y espacios →
+          </Link>
+        </div>
+      </section>
+
+      {/* 12 · FILMSTRIP DIRECTO */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-12', slug: 'sc-12-filmstrip-directo', label: 'FILMSTRIP · DIRECTO', ctaLabel: 'Abrir Mi Evento', ctaHref: '/mi-evento' }} />
       </div>
       <section
         id="galeria-filmstrip"
@@ -703,9 +854,76 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 10 · TESTIMONIAL (0 imgs · 1 H2 · 1 CTA) */}
+      {/* 13 · VIMUME IMPACTO SOCIAL */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-09', slug: 'sc-09-testimonios-voces', label: 'TESTIMONIOS · VOCES', ctaLabel: 'Impacto VIMUME', ctaHref: '/vimume' }} />
+        <SceneRule scene={{ id: 'sc-13', slug: 'sc-13-vimume-impacto', label: 'VIMUME · IMPACTO', ctaLabel: 'Programa VIMUME', ctaHref: '/vimume' }} />
+      </div>
+      <section
+        id="vimume-impacto"
+        aria-label="Programa social de música en vivo en residencias"
+        className="border-t border-white/10 py-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] grid gap-6 md:grid-cols-[1.3fr_1fr] items-center">
+          <div className="space-y-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              13 · Programa Social VIMUME
+            </span>
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+              Música en vivo para el bienestar de nuestros mayores
+            </h2>
+            <p className="text-sm text-[#C9C4B8] leading-relaxed">
+              Cada actuación financia conciertos participativos e informes de bienestar en residencias de mayores
+              y centros sanitarios de España con seguimiento verificado.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 border border-[#2B2A26] bg-[#11110F] p-6">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#BDBAB3]">
+              RESIDENCIAS Y AYUNTAMIENTOS
+            </span>
+            <Link
+              href="/vimume"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/60 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807] transition-colors"
+            >
+              Explorar VIMUME →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 14 · B2G INSTITUCIONES */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-14', slug: 'sc-14-b2g-instituciones', label: 'B2G · INSTITUCIONES', ctaLabel: 'Portal LCSP / B2G', ctaHref: '/b2g' }} />
+      </div>
+      <section
+        id="b2g-instituciones"
+        aria-label="Contratación pública y ayuntamientos"
+        className="border-t border-white/10 py-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              14 · Contratación Pública B2G
+            </span>
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+              Expedientes listos para ayuntamientos y facturación FACe
+            </h2>
+            <p className="text-sm text-[#C9C4B8]">
+              Contratos menores (Art. 118 LCSP), memoria justificativa, códigos CPV culturales,
+              validación DIR3 y facturación electrónica lista para intervención municipal.
+            </p>
+          </div>
+          <Link
+            href="/b2g"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#ecb613]"
+          >
+            Preparar expediente B2G →
+          </Link>
+        </div>
+      </section>
+
+      {/* 15 · TESTIMONIAL */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-15', slug: 'sc-15-testimonial-voces', label: 'TESTIMONIAL · VOCES', ctaLabel: 'Ver garantías', ctaHref: '/confianza' }} />
       </div>
       <section
         id="testimonios-verificados"
@@ -714,7 +932,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-serif text-3xl text-[#FFFBF2]">
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
               Lo que confirman nuestros clientes tras el evento
             </h2>
             <Link
@@ -726,7 +944,7 @@ export function VarenoFeaturedShowcase({
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {HARVESTED_TEXT_TESTIMONIALS.map((t) => (
-              <blockquote key={t.id} className="rounded-[2px] border border-white/10 bg-[#0d0d10] p-5 space-y-3">
+              <blockquote key={t.id} className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5 space-y-3">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
                   {t.category}
                 </span>
@@ -738,9 +956,54 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 11 · MOSAICO DE ESCENAS / RED NACIONAL (14 imgs · 1 H2 · 4 CTAs) */}
+      {/* 16 · JOURNAL / CRÓNICAS EDITORIALES */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-10', slug: 'sc-10-journal-cronicas', label: 'JOURNAL · CRÓNICAS', ctaLabel: 'Leer Campus', ctaHref: '/blog' }} />
+        <SceneRule scene={{ id: 'sc-16', slug: 'sc-16-journal-cronicas', label: 'JOURNAL · CRÓNICAS', ctaLabel: 'Leer Campus', ctaHref: '/blog' }} />
+      </div>
+      <section
+        id="journal-cronicas"
+        aria-label="Campus y crónicas de producción"
+        className="border-t border-white/10 py-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+              Guías técnicas y crónicas del Campus EAR
+            </h2>
+            <Link
+              href="/blog"
+              className="rounded-[2px] border border-[#FFEEC8]/60 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807] transition-colors"
+            >
+              Visitar Journal / Blog →
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: '/blog', title: 'Guías de producción y contratación segura', tag: 'CAMPUS' },
+              { href: '/bodas', title: 'Música en vivo y protocolo para ceremonias', tag: 'BODAS' },
+              { href: '/mariachis', title: 'Centralita de mariachis en toda España', tag: 'CENTRALITA' },
+              { href: '/empresarios', title: 'Eventos corporativos y convenciones MICE', tag: 'EMPRESAS' },
+            ].map((post) => (
+              <Link
+                key={post.href}
+                href={post.href}
+                className="group block border border-[#2B2A26] bg-[#11110F] p-5 transition-colors hover:border-[#FFEEC8]/60"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#ecb613]">
+                  {post.tag}
+                </span>
+                <h3 className="mt-2 font-serif uppercase text-[24px] leading-[1.05] text-[#FFFBF2] group-hover:text-[#ecb613]">
+                  {post.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 17 · GALERÍA EN VIVO / MOSAICO */}
+      <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <SceneRule scene={{ id: 'sc-17', slug: 'sc-17-galeria-en-vivo', label: 'GALERÍA · EN VIVO', ctaLabel: 'Ver Edwin Agudelo', ctaHref: '/artistas/edwin-agudelo' }} />
       </div>
       <section
         id="red-nacional-mosaico"
@@ -789,9 +1052,9 @@ export function VarenoFeaturedShowcase({
         </div>
       </section>
 
-      {/* 12 · CTA IMAGE FINAL (1 img · 1 H2 · 2 CTAs) */}
+      {/* 18 · CTA IMAGE FINAL */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule scene={{ id: 'sc-11', slug: 'sc-11-cierre-reserva', label: 'CIERRE · RESERVA', ctaLabel: 'Reservar fecha', ctaHref: '/presupuesto?rol=boda' }} />
+        <SceneRule scene={{ id: 'sc-18', slug: 'sc-18-cierre-reserva', label: 'CIERRE · RESERVA', ctaLabel: 'Reservar fecha', ctaHref: '/presupuesto?rol=boda' }} />
       </div>
       <section
         id="cierre-cta"

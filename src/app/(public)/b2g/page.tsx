@@ -6,6 +6,7 @@ import {
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 export const metadata: Metadata = {
   title: 'Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS',
@@ -123,12 +124,21 @@ export default function B2GPage() {
       />
       <B2GInstitutionalPortal />
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 sm:p-12 transition-all duration-500 hover:border-white/20 hover:bg-[#09090d]/90">
-          <p className="text-xs uppercase tracking-[0.3em] text-white/50">
+      <section className="mx-auto w-full max-w-[1440px] px-5 py-16 md:px-12 lg:px-16 space-y-6">
+        <SceneRule
+          scene={{
+            id: 'b2g-02',
+            slug: 'b2g-02-tarifas-face',
+            label: 'TARIFAS · DIR3 / FACE',
+            ctaLabel: 'Solicitar expediente',
+            ctaHref: '/presupuesto',
+          }}
+        />
+        <div className="rounded-none bg-[#11110F] border border-[#2B2A26] p-8 sm:p-12 transition-all duration-500 hover:border-[#FFEEC8]/40">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#BDBAB3]">
             Tarifa Oficial Garantizada
           </p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-white">
+          <h2 className="mt-3 font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
             Contratación directa desde {TARIFA_BASE_SOLISTA_EUR} €
           </h2>
           <p className="mt-4 max-w-2xl text-sm sm:text-base text-white/70">
@@ -139,19 +149,19 @@ export default function B2GPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="/reservar/solista"
-              className="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-[#09090d] transition-all duration-300 hover:bg-white/90 hover:scale-[1.02]"
+              className="inline-flex items-center justify-center rounded-[2px] bg-[#FFEEC8] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-all duration-300 hover:bg-[#ecb613]"
             >
               Reservar Tarifa Solista — {TARIFA_BASE_SOLISTA_EUR} €
             </a>
             <a
               href="/alquiler"
-              className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:scale-[1.02]"
+              className="inline-flex items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-[#FFEEC8]/60 hover:bg-white/10"
             >
               Ver Packs de Inventario
             </a>
             <a
               href="/checkout"
-              className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-white/30 hover:bg-white/10 hover:scale-[1.02]"
+              className="inline-flex items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-[#FFEEC8]/60 hover:bg-white/10"
             >
               Checkout Seguro
             </a>
@@ -159,7 +169,7 @@ export default function B2GPage() {
               href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-400/10 px-6 py-3 text-sm font-semibold text-emerald-200 transition-all duration-300 hover:border-emerald-400/60 hover:bg-emerald-400/20 hover:scale-[1.02]"
+              className="inline-flex items-center justify-center rounded-[2px] border border-emerald-400/30 bg-emerald-400/10 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200 transition-all duration-300 hover:border-emerald-400/60 hover:bg-emerald-400/20"
             >
               WhatsApp Directo {CENTRALITA_EAR_OS}
             </a>

@@ -12,6 +12,7 @@ import {
 import { isTableShapeValue, readPaxFromQuery } from '@/lib/seating/seating-codec';
 import type { TableShape } from '@/lib/seating/seating-plan';
 import { OTZARRETA_SEATING_PRESET } from '@/lib/constants/otzarreta-entity';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 export const metadata: Metadata = {
   title: 'Planificador de Mesas Pro | Productora EAR',
@@ -70,11 +71,20 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
   const shape: TableShape = shapeParam !== null && isTableShapeValue(shapeParam) ? shapeParam : 'round';
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#030305] px-4 pb-24 pt-32 text-[#D6D2C7] md:px-8">
-      <div className="mx-auto max-w-[1520px] space-y-10">
+    <main className="min-h-screen overflow-x-clip bg-[#080807] px-4 pb-24 pt-32 text-[#D6D2C7] md:px-8">
+      <div className="mx-auto max-w-[1440px] space-y-10">
+        <SceneRule
+          scene={{
+            id: 'seat-01',
+            slug: 'seat-01-seating-planner',
+            label: 'SEATING · PLANNER',
+            ctaLabel: 'Abrir presupuesto',
+            ctaHref: '/presupuesto',
+          }}
+        />
         <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <h1 className="font-syne text-[clamp(2rem,4.6vw,3.5rem)] font-black leading-[1.04] tracking-display-tight text-[#F4F1EA] [overflow-wrap:break-word] [min-width:0]">
+            <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2] [overflow-wrap:break-word] [min-width:0]">
               Planifica las mesas sobre tu presupuesto sellado
             </h1>
             <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-[#C9C4B8] sm:text-base">
@@ -102,15 +112,15 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
           <dl className="grid grid-cols-3 gap-4 border-t border-white/[0.08] pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
             <div>
               <dt className="hallmark-label text-xs">Rejilla</dt>
-              <dd className="mt-1 font-syne text-lg font-bold tabular-nums tracking-display text-[#F4F1EA]">1 m</dd>
+              <dd className="mt-1 font-serif uppercase text-2xl tabular-nums text-[#FFFBF2]">1 m</dd>
             </div>
             <div>
               <dt className="hallmark-label text-xs">Plazas</dt>
-              <dd className="mt-1 font-syne text-lg font-bold tabular-nums tracking-display text-[#F4F1EA]">2 a 12</dd>
+              <dd className="mt-1 font-serif uppercase text-2xl tabular-nums text-[#FFFBF2]">2 a 12</dd>
             </div>
             <div>
               <dt className="hallmark-label text-xs">Salida</dt>
-              <dd className="mt-1 font-syne text-lg font-bold tracking-display text-[#F4F1EA]">A4 y SVG</dd>
+              <dd className="mt-1 font-serif uppercase text-2xl text-[#FFFBF2]">A4 y SVG</dd>
             </div>
           </dl>
         </header>

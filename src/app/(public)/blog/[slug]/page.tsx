@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getPostBySlug } from '@/lib/mdx';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -35,9 +36,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await getPostBySlug(slug);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] font-sans selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] font-sans selection:bg-[#ecb613] selection:text-black">
       <article className="max-w-4xl mx-auto px-4 md:px-8 pt-32 pb-24">
-        <header className="mb-12 border-b border-white/10 pb-12">
+        <div className="mb-6">
+          <SceneRule
+            scene={{
+              id: 'blog-post-01',
+              slug: `blog-post-${slug}`,
+              label: 'CRÓNICA · EDITORIAL',
+              ctaLabel: 'Todos los ensayos',
+              ctaHref: '/blog',
+            }}
+          />
+        </div>
+        <header className="mb-12 border-b border-[#2B2A26] pb-12">
           <div className="flex items-center gap-3 mb-6">
             <span className="text-xs font-mono uppercase px-3 py-1 bg-white/5 text-gray-300 rounded-md border border-white/10">
               {post ? post.meta.cluster.toUpperCase() : 'DICTAMEN TÉCNICO'}
@@ -51,7 +63,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </span>
             )}
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white font-serif mb-6 leading-tight">
+          <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2] mb-6">
             {post ? post.meta.title : `Artículo Editorial: ${slug}`}
           </h1>
           {post?.meta.description && (
@@ -89,7 +101,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </>
           )}
 
-          <div className="my-12 p-6 rounded-2xl bg-[#09090d] border border-[#ecb613]/20 border-l-4 border-l-[#ecb613]">
+          <div className="my-12 p-6 rounded-none bg-[#11110F] border border-[#2B2A26] border-l-4 border-l-[#ecb613]">
             <h4 className="text-[#ecb613] font-mono text-sm uppercase tracking-wider mb-2">Directiva Soberana</h4>
             <p className="text-sm text-gray-300 m-0 font-sans">
               &quot;La calidad es una métrica; la soberanía es un estado. No vendemos servicios, homologamos 

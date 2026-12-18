@@ -8,6 +8,7 @@ import {
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
 } from "@/lib/constants/ear-os-ssot";
+import { SceneRule } from "@/components/home/SceneDirectorProvider";
 
 export const metadata: Metadata = {
   title: "Directorio Nacional de Artistas & Shows Auditados | EAR OS",
@@ -213,6 +214,17 @@ export default function ArtistasCinematicPage(): React.JSX.Element {
       />
 
       {/* Contenedor del catálogo con micro-animaciones de entrada */}
+      <div className="mx-auto max-w-[1440px] px-5 pt-28 md:px-12 lg:px-16">
+        <SceneRule
+          scene={{
+            id: "art-index-01",
+            slug: "art-index-01-catalogo",
+            label: "ARTISTAS · CATÁLOGO",
+            ctaLabel: "Calcular presupuesto",
+            ctaHref: "/presupuesto",
+          }}
+        />
+      </div>
       <div className="relative z-10 animate-[fadeIn_600ms_ease-out_both] motion-reduce:animate-none">
         <ArtistasNationalCatalogClient />
       </div>
@@ -220,13 +232,24 @@ export default function ArtistasCinematicPage(): React.JSX.Element {
       {/* Constelación Roster Oficial ArtistasEuropa.com — Diamante Rojo */}
       <section
         aria-label="Roster Oficial ArtistasEuropa.com — Diamante Rojo"
-        className="relative z-10 mx-auto w-full max-w-6xl px-4 py-12 sm:px-6"
+        className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-12 md:px-12 lg:px-16"
       >
+        <div className="mb-8">
+          <SceneRule
+            scene={{
+              id: "art-index-02",
+              slug: "art-index-02-roster",
+              label: "ROSTER · DIAMANTE ROJO",
+              ctaLabel: "Edwin Agudelo",
+              ctaHref: "/artistas/edwin-agudelo",
+            }}
+          />
+        </div>
         <div className="mb-8 text-center">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D94F4F]">
             Océano Azul · Constelación Europeo
           </span>
-          <h2 className="mt-2 font-syne text-3xl font-black uppercase text-white sm:text-4xl">
+          <h2 className="mt-2 font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
             Roster Oficial ArtistasEuropa.com
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-white/60">

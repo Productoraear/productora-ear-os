@@ -153,7 +153,12 @@ const DEFAULT_SECTIONS = [
 export function ScrollTelemetryRuler({
   sectionIds = DEFAULT_SECTIONS,
 }: ScrollTelemetryRulerProps): React.JSX.Element | null {
-  const pathname = usePathname();
+  const pathname = usePathname() || '/';
+  const isExcluded =
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/portal') ||
+    pathname.startsWith('/panel') ||
+    pathname.startsWith('/login');
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -258,7 +263,7 @@ export function ScrollTelemetryRuler({
   }, [sectionIds, playSubtleShutterTick]);
 
   const sceneCtx = useOptionalSceneDirector();
-  if (pathname !== '/') return null;
+  if (isExcluded) return null;
   const total = sceneCtx ? sceneCtx.totalScenes : sectionIds.length;
   const currentLabel = String(sceneCtx ? sceneCtx.activeSceneIndex : activeIndex + 1).padStart(2, '0');
   const totalLabel = String(total).padStart(3, '0');
@@ -548,5 +553,10 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
   }, [isPrivate, pathname]);
 
   if (isPrivate) return null;
-  return <ViewfinderCursor />;
+  return (
+    <>
+      <ViewfinderCursor />
+      <ScrollTelemetryRuler />
+    </>
+  );
 }

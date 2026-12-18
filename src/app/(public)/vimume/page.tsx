@@ -21,6 +21,7 @@ import {
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import { VimumeBovedaEvidencia } from '@/components/vimume/VimumeBovedaEvidencia';
+import { SceneRule } from '@/components/home/SceneDirectorProvider';
 import type {
   DonorType,
   RscChannel,
@@ -241,6 +242,17 @@ export default function VimumePortalPage() {
   return (
     <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
       <div className="max-w-[1440px] mx-auto">
+        <div className="mb-6 pt-4">
+          <SceneRule
+            scene={{
+              id: 'vimume-01',
+              slug: 'vimume-01-neuroacustica',
+              label: 'VIMUME · IMPACTO',
+              ctaLabel: 'Calcular presupuesto',
+              ctaHref: '/presupuesto',
+            }}
+          />
+        </div>
         {/* CABECERA VIMUME CON IDENTIDAD SOCIAL */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#FFEEC8]">
@@ -248,10 +260,10 @@ export default function VimumePortalPage() {
             <span>VIAJE MUSICAL POR LA MEMORIA · NEUROACÚSTICA NO FARMACOLÓGICA</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif tracking-tight mb-4 leading-tight text-[#FFFBF2]">
-            Música con Propósito Clínico y Social.{' '}
+          <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] mb-4 text-[#FFFBF2]">
+            Música con Propósito{' '}
             <span className="italic text-[#FFEEC8]">
-              Estimulación 40 Hz y Serenidad para Mayores.
+              Clínico y Social
             </span>
           </h1>
 
@@ -283,6 +295,17 @@ export default function VimumePortalPage() {
         </div>
 
         {/* 🔬 BÓVEDA DE EVIDENCIA CLÍNICA, MOTOR 40 HZ Y LABORATORIO ACÚSTICO */}
+        <div className="mb-4">
+          <SceneRule
+            scene={{
+              id: 'vimume-02',
+              slug: 'vimume-02-evidencia',
+              label: 'EVIDENCIA · CLÍNICA',
+              ctaLabel: 'Portal B2G',
+              ctaHref: '/b2g',
+            }}
+          />
+        </div>
         <section className="mb-20">
           <VimumeBovedaEvidencia />
         </section>
