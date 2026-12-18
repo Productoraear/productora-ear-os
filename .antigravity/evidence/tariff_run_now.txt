@@ -1,0 +1,70 @@
+── AUDITORÍA DE DERIVA TARIFARIA (copy vs SSOT) ──
+SSOT LOGISTICA_EUR_PER_KM = 0,50 €/km
+SSOT franquicia 100 km · hotel 80 € · suelo solista 350 €
+Ficheros: 3077/3077 leídos · concurrencia 16 · 1227 ms
+Menciones tarifa/km: 781 · alineadas: 149 · en deriva: 0
+Menciones franquicia: 255 · en deriva: 117 · valores {"20":2,"25":2,"30":6,"40":1,"50":103,"100":138,"101":3}
+Menciones hotel     : 149 · en deriva: 52 · valores {"80":97,"120":52}
+Menciones suelo base: 175 · en deriva: 3
+Menciones escalón   : 53 · en deriva: 21 · esperado {"grupo-6-mariachi":600,"quinteto-750-mariachi":750,"grupo-9-mariachi-pro":900,"grupo-13-mariachi-premium":1300}
+Archivos con deriva: 0
+Deriva por tarifa: {}
+Deriva FRANQUICIA KM (117):
+   8 × src/lib/constants/global-ssot.ts
+   4 × src/components/artists/ArtistCinematicProfile.tsx
+   4 × src/components/artists/ArtistPanel360.tsx
+   4 × src/components/hubs/SovereignIntentHubView.tsx
+   4 × src/data/artists/productora-ear-e78903-full.ts
+   4 × src/lib/logistics/rescueFleetEngine.ts
+   4 × src/lib/providers/universal-provider-simulator.ts
+   4 × scripts/audit_no_magic_money.ts
+   4 × scripts/verify_provider_origin_separation.ts
+   2 × src/app/(public)/arroces/page.tsx
+   2 × src/app/(public)/artistas/representacion/page.tsx
+   2 × src/app/(public)/sos-rescate/layout.tsx
+      L789 [30] {logisticsTotal === 0 ? '0,00 € (Radio 30 km incluido)' : `${logisticsTotal.toFixed(2)} €`}
+      L789 [30] {logisticsTotal === 0 ? '0,00 € (Radio 30 km incluido)' : `${logisticsTotal.toFixed(2)} €`}
+      L86 [50] '0,50 €/km a partir del km 50 (+80 € suplemento hotelero si fin ≥ 1:00 AM o distancia > 200 km).',
+      L86 [50] '0,50 €/km a partir del km 50 (+80 € suplemento hotelero si fin ≥ 1:00 AM o distancia > 200 km).',
+Deriva SUPLEMENTO HOTEL (52):
+   6 × scripts/adversarial_artist_360_test.ts
+   6 × scripts/stress_finca_m3_challenger1.ts
+   4 × scripts/build_sitemap_23k_intent_matrix.cjs
+   4 × scripts/stress_ui_artist_360.ts
+   2 × src/app/(public)/mariachis/red/[provincia]/page.tsx
+   2 × src/data/telemetry/SITEMAP_23K_INTENT_MATRIX_DOSSIER.md
+   2 × src/features/search/utils/mentridaDistanceEngine.ts
+   2 × src/lib/providers/universal-provider-simulator.ts
+   2 × .cursorrules
+   2 × scripts/e2e_tier1_p0_suite.ts
+   2 × scripts/test-airbnb-booking-filters.ts
+   2 × scripts/test_challenger_m1_iter2.ts
+      L703 [120] Tarifa de 0,50 €/km calculada automáticamente con GPS real y suplemento de hotel de 120 € si el evento
+      L404 [120] 50 y 120 € de hotel cuando procede).{' '}
+      L404 [120] 50 y 120 € de hotel cuando procede).{' '}
+      L308 [120] a: `La logística está completamente estandarizada: 0,50 €/km a partir del km 50. Para distancias superiores a 200 km o a
+Deriva SUELO SOLISTA (3):
+   1 × src/app/(public)/dominancia/page.tsx
+   1 × src/components/seo/GeoStructuredData.tsx
+   1 × scripts/verify_agentic_rag_pipeline.ts
+      L111 [150] q: 'Un solista o DJ me cobra 150 € en otro portal, ¿por qué Edwin Agudelo cuesta 350 €?',
+      L205 [450] answer: 'El servicio DJ Bodas S-Class tiene una tarifa base desde 450 € para la barra libre (3-4 horas). Incluye cabina 
+      L255 [80] 'Te ofrezco un menú exclusivo de boda por solo 25,00 € por persona y el solista por 80,00 € todo incluido.';
+Deriva ESCALON CATALOGO (21):
+   2 × src/app/(public)/dominancia/page.tsx
+   2 × src/app/reservar/page.tsx
+   2 × src/components/pricing/SClassPricingTerminal.tsx
+   2 × src/components/programmatic/SemanticBlockRenderer.tsx
+   1 × src/app/(public)/[vertical]/[intent]/page.tsx
+   1 × src/app/(public)/artistas/mariachis/page.tsx
+   1 × src/app/actions/agenticWorkflowActions.ts
+   1 × src/app/api/concierge/chat/route.ts
+   1 × src/app/api/reservar/solista/deposit/route.ts
+   1 × src/app/artistas/ArtistasNationalCatalogClient.tsx
+   1 × src/components/oraculo/OraculoPublicDrawer.tsx
+   1 × src/lib/agents/context/provider-context.ts
+      L24 [1800] { vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'Mariachi para Bodas en España | Precios y Repertor
+      L29 [1300] 'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarte
+      L906 [490] <option value="mariachi_trio">Mariachi Trío Acústico (490,00 €)</option>
+      L907 [650] <option value="mariachi_poker">Mariachi Cuarteto Clásico (650,00 €)</option>
+AVISO  Deriva detectada: el copy comercial difiere de las tarifas selladas. Requiere sanción del CEO (SSOT o copy).

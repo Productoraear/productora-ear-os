@@ -10588,6 +10588,54 @@ omega_diamante : { score: "no re-auditado", verdict: "PENDIENTE" }
 hipotesis[]    : dev server serializa el SSR; whitelist del middleware vigente; detecciÃ³n de dock sensible al settle
 decision       : streaming masivo + muestra geomÃ©trica acotada, en lugar de navegador real sobre 300 URLs con multimedia
 riesgos        : dark-launch contradice el sitemap (2.182 URLs advertidas, ~2.003 gated); dock hidratado puede variar run-to-run
+
+---
+
+## 2026-12-12 · S2-bis + S3 · Backdoor de autenticación erradicado y techo de latencia del Concierge
+
+### S2-bis — La puerta trasera NO era un enlace: era un handler vivo
+El enlace `?pass=Ear2024Ear*` de `/login` se había retirado, pero la ruta seguía sirviendo
+en producción. Tres puertas, todas cerradas:
+
+| Puerta | Antes | Ahora | Evidencia |
+|---|---|---|---|
+| `GET /api/auth/sovereign-bypass?pass=…` | emitía `ear_admin_token` + `ear_role=admin` con `Ear2024Ear*`, `Ear2024Ear**`, `1012` o `EAR_MASTER_PIN`; el HTML traía la contraseña en `value=` | **route.ts eliminado** | `curl` → **404** |
+| `POST /api/auth/admin-verify` con `bypassSovereign:true` | misma emisión sin segundo factor | rama **eliminada**; además fuera 5 semillas TOTP hardcodeadas (`2KU4A3…`, `EAROSSOVEREIGN26`…) y los literales de contraseña | `curl` literales → **401** |
+| `EAR_MASTER_PIN=1012` / `EAR_ADMIN_PASSWORD=Ear2024Ear*` en `.env.local` | las variables **eran** los literales públicos: `cleanEnv(env, '1012')` devolvía la puerta abierta | defaults vacíos (fail-closed) **+** secretos rotados (PIN 8 cifras, contraseña 30) | `curl` `1012` → **401** |
+
+`src/app/login/respaldo/page.tsx` ya no envía `password || 'Ear2024Ear*'` (literal en el bundle,
+SEC-3) ni muestra los botones «Bypass Soberano». Zona Cero intacta: `cce29f65…`.
+
+### S3 — `/api/agents/chat`: de 28–38 s a techo duro de 10 s
+Cadena anterior, secuencial y **sin techo global**: planificador LLM 8 s + iCal externo 6 s
+(no cacheado: `syncExternalIcalToEntity` sale por la caché sin fijar `syncedAt`) + grounding
+Search 4,5 s + síntesis LLM 8 s + Gemini ≈8 s.
+
+Ahora `CHAT_TURN_BUDGET_MS = 10_000`, y cada eslabón recibe **sólo el margen restante**
+(`deadlineAt`): planificador 2,5 s · grounding el margen · síntesis 5,5 s · Gemini el margen
+con suelo 1,2 s · lectura de configuración (Prisma 1,5 s) acotada o sustituida por el estado
+local. El iCal sólo se sincroniza si la ficha declara feed https. El planificador reutiliza su
+propia respuesta (`deepseek_planner`) en vez de encadenar otro LLM.
+
+| Escenario | Medido |
+|---|---|
+| Proveedores sanos (DeepSeek real) | **4 108 ms** · `replySource=deepseek` |
+| Sin claves (fallback determinista) | **1 715 ms** |
+| Ambos proveedores colgados (black hole TCP) | **10 016 ms** · `withinCeiling=true` |
+
+La respuesta publica `latencyBudget{source, providerFailures, elapsedMs, ceilingMs,
+deadlineExceeded}`: la latencia es ahora observable, no supuesta.
+
+### Gates
+`typecheck` 0 · `eslint` 0 · `audit:ssot` hash `cce29f65…` coincide · `audit_anti_titanic_suite` 0 ·
+`audit:omega-rojo` 20/20 VERDE · `verify:ceo-mcp` 54 aserciones PASS ·
+`verify_auth_hardening` **15/15 PASS** (capturó dos regresiones propias durante el trabajo:
+el literal `1012` en un comentario y haber dejado el OTP de Fase 1 como 2FA de dirección).
+
+> Incidente propio, declarado: un `Set-Content` sobre `route.ts` lo dejó en 0 bytes. Se recuperó
+> con `git checkout --` (78 728 bytes, 1615 líneas) y se re-aplicaron los cambios con edición
+> dirigida; verificado por bytes y por `typecheck`.
+
 reto_espejo    : endurecer el test de solapamiento a intersecciÃ³n 2D y el de dock a cobertura â‰¥50 %, en lugar de aceptar el ruido 1D
 aprendizaje_ceo: la UI rinde bien (0 fugas horizontales, 0 colisiones tipogrÃ¡ficas en 25 rutas), pero el problema comercial es OTRO: el sitemap promete 2.182 URLs y el middleware sÃ³lo sirve ~19 prefijos; el resto cae en `/`. Es fuga de captaciÃ³n, no de CSS
 siguiente_paso : decidir con el CEO si las familias gated (`/bodas/*`, `/productora-ear/*`) deben certificarse, o alinear el sitemap con la superficie real
@@ -12453,4 +12501,66 @@ npm run audit:ssot           -> PASS hash cce29f65...
 npm run typecheck            -> PASS (tsc --noEmit, Exit 0)
 npm run lint                 -> PASS (0 errors · 3592 warnings preexistentes)
 ```
+
+---
+
+# 2026-12-12 · `4ad542e0` · **Blindaje de portales privados en `ADMIN_PATHS`** (commiteado y pusheado · **deploy en Coolify NO verificado**)
+
+## 1. Qué se escribió (archivo:línea)
+
+- `src/proxy.ts:42-47` — nueva constante `ADMIN_ROLES = ['admin','editor','artist','provider']`
+  (lista cerrada). Antes la misma comparación estaba duplicada literalmente
+  (`role === 'artist' || role === 'provider' || role === 'artist' || role === 'provider'`),
+  residuo de la purga masiva que el rollback automático revirtió.
+- `src/proxy.ts:49-61` — `ADMIN_PATHS` pasa de `['/admin','/command-center']` a incluir
+  `/portal/artista`, `/artist`, `/dashboard/paciente-cero`, `/studio/artist`.
+- `src/proxy.ts:272` — `hasValidAdminSession` consume `ADMIN_ROLES` (comportamiento idéntico
+  al previo, sin duplicados).
+
+## 2. Causa raíz medida (no supuesta)
+
+`src/app/(portal)/portal/artista/page.tsx:1` es `'use client'` y **no tiene guard de servidor**.
+Las 4 rutas estaban en `ROUTE_GATING_BYPASS_PREFIXES` (`src/proxy.ts:173-176`) y en
+`CERTIFIED_PRODUCTION_ROUTES` (`src/proxy.ts:157-160`), pero **no** en `ADMIN_PATHS`: el proxy
+las dejaba pasar y la protección dependía de cada página. Resultado medido en producción:
+`GET /portal/artista` sin cookie → **HTTP 200**, 99.305 bytes, `<h1>Portal del Artista Soberano</h1>`.
+
+## 3. Compuertas (medidas en esta sesión, logs en `.antigravity/evidence/`)
+
+```
+npm run typecheck      -> Exit 0   (gate_typecheck_after.txt)
+npm run audit:ssot     -> Exit 0   hash cce29f65… == referencia (gate_ssot_after.txt)
+npm run verify:pricing -> Exit 0   33/33 comprobaciones (gate_pricing_after.txt)
+npm run audit:admin    -> Exit 0   0 fachadas / 401 (gate_admin_after.txt)
+npm run audit:http     -> Exit 0   0 huérfanos (gate_http_after.txt)
+npm run audit:cta-matrix -> Exit 0  VEREDICTO: PASS (gate_cta_after.txt)
+git push origin main   -> Exit 0   d8c5f55d..4ad542e0 (push_4ad542e.txt)
+```
+
+## 4. Premortem obligatorio (G-8 · INC-2)
+
+1. **¿Objetivo exacto o primo cosmético?** Exacto: el proxy ahora repliega a `/login?from=…`
+   (`src/proxy.ts:541-547`, rama existente) y no depende del guard de cada página.
+2. **Asunciones frágiles:** que la cookie `__session` (Firebase) se valide de verdad aguas
+   arriba; el proxy sólo comprueba su presencia (`src/proxy.ts:265-268`), no su firma.
+3. **Alternativa descartada:** añadir `requireAdmin()` en cada `page.tsx`. Descartada porque son
+   Client Components (sin sesión server-side) y multiplicaría la superficie de fallo a N rutas.
+4. **Qué se rompe bajo carga:** `/artist` devuelve 404 en producción porque sólo existe
+   `src/app/(artist)/artist/wallet/page.tsx`; sigue estando en `ADMIN_PATHS` sin efecto práctico.
+5. **Consecuencia al firmar:** si un usuario legítimo usa `/studio/artist` sin cookie
+   `ear_admin_token`/`__session`, pasará a `/login` en lugar de ver su panel. Es el comportamiento
+   deseado (SEC-1 default-deny), pero debe confirmarse con el CEO.
+
+## 5. Estado real del deploy → `SOSPECHOSO`
+
+Producción **todavía no sirve** `4ad542e0`. Prueba discriminante contra la build viva:
+
+```text
+GET /admin            + Cookie ear_role=hacker -> HTTP 307 (rol inválido rechazado)
+GET /portal/artista   + Cookie ear_role=hacker -> HTTP 200 (ruta abierta)
+GET /portal/artista   sin cookie               -> HTTP 200 (h1 "Portal del Artista Soberano")
+```
+
+Con el proxy nuevo las 4 filas serían 307. Por tanto el build desplegado es anterior a
+`4ad542e0`: **falta lanzar el Deploy en Coolify** (CHG-1) y repetir esta sonda.
 

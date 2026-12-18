@@ -1,0 +1,22 @@
+PASS DOCKERFILE_COPY=prisma
+PASS DOCKERFILE_COPY=@prisma/config
+PASS DOCKERFILE_COPY=@prisma/debug
+PASS DOCKERFILE_COPY=@prisma/engines
+PASS DOCKERFILE_COPY=@prisma/engines-version
+PASS DOCKERFILE_COPY=@prisma/fetch-engine
+PASS DOCKERFILE_COPY=@prisma/get-platform
+PASS DOCKERFILE_COPY=jiti
+PASS LOCKFILE_CLOSURE=nodes=8 cubiertos_por_runner=100%
+PASS RESOLVE_OK=jiti -> node_modules\jiti\lib\jiti.cjs
+PASS RESOLVE_OK=@prisma/config -> node_modules\@prisma\config\dist\index.js
+PASS RESOLVE_OK=@prisma/debug -> node_modules\@prisma\debug\dist\index.js
+PASS RESOLVE_OK=@prisma/engines/package.json -> node_modules\@prisma\engines\package.json
+PASS RESOLVE_OK=@prisma/engines-version -> node_modules\@prisma\engines-version\index.js
+PASS RESOLVE_OK=@prisma/fetch-engine -> node_modules\@prisma\fetch-engine\dist\index.js
+PASS RESOLVE_OK=@prisma/get-platform -> node_modules\@prisma\get-platform\dist\index.js
+PASS RESOLVE_OK=prisma/package.json -> node_modules\prisma\package.json
+PASS SIM_RUNNER=CLI_CARGA (llega a hablar con la base; P1001 esperado, sin MODULE_NOT_FOUND)
+PASS SIM_MUTANTE=MODULE_NOT_FOUND jiti reproducido (el arnes si mide)
+[OK] 19 comprobaciones
+PRISMA_CLI_RUNNER_TREE=PASS
+EXIT=0

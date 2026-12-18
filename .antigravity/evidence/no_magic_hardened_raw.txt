@@ -1,0 +1,1063 @@
+=== P-01 · AUDIT:NO-MAGIC-MONEY (T3 · F-10 / F-11) ===
+ficheros escaneados : 2237
+valores prohibidos  : [350, 450, 550, 600, 750, 850, 900, 1300, 1800, 2400, 2500, 2800, 14250, 15000, 0.8, 0.1, 75]
+exenciones          : 6 prefijos + tests/seeds/fixtures/mocks
+
+[FAIL] 648 literales mágicos en 239 ficheros:
+
+  src/adn_vault/filters_and_modals/AcousticSpatialMatcher.tsx (1)
+    362: [0.5] />
+
+  src/adn_vault/filters_and_modals/AllianceNetwork.tsx (1)
+    34: [12] { id: '1', name: 'Finca La Esmeralda', type: 'Finca', location: 'Madrid', rating: 4.9, leadsProvided: 12, revenueGenerated: '€84.000', statu
+
+  src/adn_vault/filters_and_modals/B2GMemoryGenerator.tsx (1)
+    50: [21] - Impuesto sobre el Valor Añadido (IVA 21%): ${ivaCalculado.toLocaleString('es-ES')} €
+
+  src/adn_vault/pricing_engines/AirbnbUltraFiltersModal.tsx (1)
+    241: [450] 
+
+  src/adn_vault/pricing_engines/ArtistPricingMatrix.tsx (2)
+    8: [350] price: '350€',
+    14: [750] price: '750€',
+
+  src/adn_vault/pricing_engines/DonationPricer.tsx (2)
+    16: [100] { amount: 100, label: '100 €', desc: 'Mecenas Protector' },
+    16: [100] { amount: 100, label: '100 €', desc: 'Mecenas Protector' },
+
+  src/adn_vault/pricing_engines/LocalBusinessSchema.tsx (1)
+    23: [0.5] priceRange = "0.50€ - 3.500€",
+
+  src/adn_vault/pricing_engines/TheSignalOnboarding.tsx (1)
+    105: [1000] +{(1000 - traditionalBoloPrice)} € de Margen Extra por Bolo
+
+  src/app/(admin)/admin/agentes/page.tsx (1)
+    65: [350] 'Autorizar contratos de Edwin Agudelo por debajo del suelo de 350 €',
+
+  src/app/(admin)/admin/call-center/page.tsx (1)
+    75: [100] const prompt = customPrompt || `Actúa como asesor senior de Productora EAR. Genera un guión telefónico de prospección comercial de 3 pasos d
+
+  src/app/(admin)/admin/compiler/page.tsx (1)
+    252: [100] </div>
+
+  src/app/(admin)/admin/documentacion/page.tsx (1)
+    517: [350] </p>
+
+  src/app/(admin)/admin/journey-heatmap/page.tsx (18)
+    33: [100] { id: 'sim-1-mariachi-edwin-directo', query: 'edwin agudelo madrid', temperature: 'FIRE', efficiency: 100, clicks: 3, timeSeconds: 33.0, neu
+    33: [100] { id: 'sim-1-mariachi-edwin-directo', query: 'edwin agudelo madrid', temperature: 'FIRE', efficiency: 100, clicks: 3, timeSeconds: 33.0, neu
+    34: [100] { id: 'sim-2-mariachi-urgente-hoy', query: 'mariachi urgente madrid hoy', temperature: 'FIRE', efficiency: 100, clicks: 3, timeSeconds: 33.0
+    34: [100] { id: 'sim-2-mariachi-urgente-hoy', query: 'mariachi urgente madrid hoy', temperature: 'FIRE', efficiency: 100, clicks: 3, timeSeconds: 33.0
+    35: [100] { id: 'sim-3-mariachi-madrid-precio', query: 'precio mariachi madrid', temperature: 'HOT', efficiency: 100, clicks: 3, timeSeconds: 34.2, ne
+    35: [100] { id: 'sim-3-mariachi-madrid-precio', query: 'precio mariachi madrid', temperature: 'HOT', efficiency: 100, clicks: 3, timeSeconds: 34.2, ne
+    36: [100] { id: 'sim-4-solista-boda-toledo', query: 'cantante solista boda toledo', temperature: 'FIRE', efficiency: 100, clicks: 2, timeSeconds: 28.5
+    36: [100] { id: 'sim-4-solista-boda-toledo', query: 'cantante solista boda toledo', temperature: 'FIRE', efficiency: 100, clicks: 2, timeSeconds: 28.5
+    37: [100] { id: 'sim-5-sonido-bose-f1-alquiler', query: 'alquiler bose f1 812 toledo', temperature: 'HOT', efficiency: 100, clicks: 3, timeSeconds: 38
+    37: [100] { id: 'sim-5-sonido-bose-f1-alquiler', query: 'alquiler bose f1 812 toledo', temperature: 'HOT', efficiency: 100, clicks: 3, timeSeconds: 38
+    ... 8 mas
+
+  src/app/(admin)/admin/licitaciones/page.tsx (1)
+    270: [750] Art. 118 LCSP (Límite legal {LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € con margen 750 €)
+
+  src/app/(admin)/admin/sourcing/components/BudgetMatrix.tsx (1)
+    21: [21] { name: 'Contingencia & Imprevistos', minPct: 15, maxPct: 22, recommendedPct: 21, color: '#64748b', description: 'Fianza de daños, generador
+
+  src/app/(admin)/admin/sourcing/page.tsx (1)
+    52: [350] pitch_recomendado: (item.pitch_recomendado as string) || 'VIMUME Neuroacústica & Directo de Gala Edwin Agudelo (350 €)',
+
+  src/app/(admin)/admin/training/page.tsx (3)
+    30: [350] objection: '"350 € por un solista me parece elevado para un cóctel."',
+    37: [100] objection: '"¿Por qué tengo que pagar un depósito de 100 € por adelantado en Stripe?"',
+    39: [100] counterScript: '"Ese depósito de 100 € no es un cargo extra: es tu garantía de Price-Lock con hash SHA-256. Bloquea la fecha exclusiva del a
+
+  src/app/(admin)/agent-skills/page.tsx (1)
+    122: [350] 'Pruebas sintéticas de contratos de negocio (Tarifa 350€, Reparto 80/10/10, B2G < 14.250€).',
+
+  src/app/(admin)/sourcing/page.tsx (1)
+    55: [350] pitch_recomendado: item.pitch_recomendado || 'VIMUME Neuroacústica & Directo de Gala Edwin Agudelo (350 €)',
+
+  src/app/(dashboard)/dashboard/paciente-cero/page.tsx (7)
+    54: [750] amount: '750 €',
+    56: [100] depositAmount: '100.00 €',
+    67: [350] amount: '350 €',
+    69: [100] depositAmount: '100.00 €',
+    82: [0.5] depositAmount: '0.50 €',
+    95: [100] depositAmount: '100.00 €',
+    106: [550] amount: '550 €',
+
+  src/app/(dashboard)/dashboard/proveedor/page.tsx (1)
+    57: [0.5] change: 'Depósitos de 0.50€ en Stripe Escrow',
+
+  src/app/(public)/[vertical]/[intent]/page.tsx (11)
+    21: [350] { vertical: 'bodas', intent: 'madrid-precios-musica-directo', title: 'Música en Directo para Bodas en Madrid | Precios 2026', description: '
+    23: [350] { vertical: 'bodas', intent: 'serenata-sorpresa-pedida-mano', title: 'Serenata Sorpresa para Pedida de Mano | Edwin Agudelo', description: '
+    24: [350] { vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'Mariachi para Bodas en España | Precios y Repertorio', description: 'G
+    24: [550] { vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'Mariachi para Bodas en España | Precios y Repertorio', description: 'G
+    25: [350] { vertical: 'bodas', intent: 'mariachi-para-bodas-en-barcelona', title: 'Mariachi para Bodas en Barcelona | Edwin Agudelo Tenor', descriptio
+    28: [450] { vertical: 'bodas', intent: 'alquiler-coche-boda-chofer-madrid', title: 'Alquiler de Coche de Boda con Conductor en Madrid | Clase S & Mayb
+    39: [450] { vertical: 'quinceaneras', intent: 'fiestas-15-anos-dj-iluminacion', title: 'DJ e Iluminación para Fiestas de 15 Años', description: 'Set h
+    40: [350] { vertical: 'cumpleanos', intent: 'mariachi-sorpresa-domicilio-madrid', title: 'Mariachi Sorpresa a Domicilio en Madrid', description: 'Sere
+    45: [600] { vertical: 'ayuntamientos', intent: 'conciertos-fiestas-patronales-lcsp', title: 'Conciertos para Fiestas Patronales | LCSP', description: 
+    45: [12] { vertical: 'ayuntamientos', intent: 'conciertos-fiestas-patronales-lcsp', title: 'Conciertos para Fiestas Patronales | LCSP', description: 
+    ... 1 mas
+
+  src/app/(public)/acg/page.tsx (2)
+    17: [100] 'Cinta de Decisión S-Class: Ruta Uber desde Méntrida, Match Tinder con audio en caliente, Reserva Airbnb con Price-Lock 100 € y Plan Bodas.n
+    73: [100] metric: '100 € · SHA-256',
+
+  src/app/(public)/afiliados/page.tsx (1)
+    42: [100] 'Programa de afiliación para wedding planners, fincas y prescriptores de eventos. Depósito deducible de 100 € y liquidación en 24h.',
+
+  src/app/(public)/arroces/page.tsx (1)
+    225: [100] `🔒 Deseo verificar disponibilidad de fecha con depósito de 100€ Price-Lock.`
+
+  src/app/(public)/arsenal/[...slug]/page.tsx (1)
+    102: [350] title: `Alquiler de ${equipmentName} en ${location} — Precios 2026 (Desde 350€) | Productora EAR`,
+
+  src/app/(public)/artistas/aniversarios/page.tsx (1)
+    61: [100] 'Hola, quiero bloquear mi fecha para un aniversario con Edwin Agudelo (Depósito 100 € deducible).'
+
+  src/app/(public)/artistas/djs/page.tsx (1)
+    24: [350] 'Contrata DJs profesionales y servicios de diseño de iluminación y sonido de gala para eventos corporativos, institucionales y fiestas exclu
+
+  src/app/(public)/artistas/mariachis/page.tsx (4)
+    27: [350] 'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb
+    27: [600] 'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb
+    27: [900] 'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb
+    27: [100] 'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamb
+
+  src/app/(public)/artistas/provincias/page.tsx (1)
+    12: [750] description: `Cobertura nacional de Edwin Agudelo y formatos S-Class (Solista ${TARIFA_BASE_SOLISTA_EUR} €, Dúo 480 €, Quinteto 750 €) en to
+
+  src/app/(public)/artistas/representacion/page.tsx (2)
+    12: [350] 'Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. Tarifa Solista 350 € con 
+    12: [100] 'Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. Tarifa Solista 350 € con 
+
+  src/app/(public)/artistas/shows/page.tsx (2)
+    75: [600] { label: "Seguridad y Seguro RC", value: "Completo de 600.000€ incluido en la logística del show" },
+    98: [600] value: "600.000€",
+
+  src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx (2)
+    84: [100] title: `${servTitle} en ${townName} (${provName}) | Cotización SSOT & Depósito 100 €`,
+    85: [100] description: `Contratación oficial y logística cerrada de ${servTitle.toLowerCase()} en ${townName} (${provName}). Desglose de desplazamient
+
+  src/app/(public)/bodas/[provincia]/page.tsx (2)
+    111: [350] category: 'Música de Gala · Desde 350 €'
+    119: [750] category: 'Formación Completa · Desde 750 €'
+
+  src/app/(public)/bodas/dj/page.tsx (1)
+    24: [100] title: 'DJ para Bodas · Depósito 100€ Price-Lock Directo | EAR OS',
+
+  src/app/(public)/calculadora/page.tsx (3)
+    7: [100] 'Calculador oficial de presupuestos para bodas, mariachis, fincas y eventos corporativos con logística desde Méntrida, Split 80/10/10 y fian
+    11: [100] 'Calculador oficial de presupuestos para bodas, mariachis, fincas y eventos corporativos con logística desde Méntrida, Split 80/10/10 y fian
+    20: [100] 'Calculador oficial de presupuestos para bodas, mariachis, fincas y eventos corporativos con logística desde Méntrida, Split 80/10/10 y fian
+
+  src/app/(public)/centralita-mariachis/page.tsx (2)
+    43: [100] 'Centralita de Mariachis: contratación directa de mariachi con Edwin Agudelo. 220 landings, 40 mercados en España y Europa, depósito de 100 
+    56: [100] 'Mariachi en directo con contratación directa: 40 mercados, depósito de 100 € deducible y rider acústico homologado.',
+
+  src/app/(public)/checkout/presupuesto/page.tsx (2)
+    462: [100] `🎭 Formato: ${currentFormat.name} (${currentFormat.basePrice} €)\n` +
+    835: [100] <button
+
+  src/app/(public)/comparar/page.tsx (1)
+    66: [75] earOs: 'Filtro B2G Art. 118 LCSP (<15.000 € y <75 dB SPL)',
+
+  src/app/(public)/dominancia/page.tsx (7)
+    86: [21] • Subtotal: ${simCalculations.subtotal.toFixed(2)} € (+21% IVA).
+    91: [100] 2. Bloqueo atómico de fecha con fianza oficial de 100,00 € en Stripe (Price-Lock SHA-256).
+    111: [350] q: 'Un solista o DJ me cobra 150 € en otro portal, ¿por qué Edwin Agudelo cuesta 350 €?',
+    113: [350] rebuttal: 'La tarifa de 350 € de Edwin Agudelo es un estándar de concierto en vivo con microfonía Shure Beta 87A y sistema Bose F1. Incluye 
+    126: [100] q: '¿Por qué es obligatorio pagar una fianza de 100 € en Stripe para cerrar?',
+    128: [100] rebuttal: 'La fianza de 100 € con Price-Lock SHA-256 sella el compromiso legal mutuo: la fecha queda matemáticamente bloqueada en nuestro mo
+    818: [100] </p>
+
+  src/app/(public)/evento/page.tsx (1)
+    15: [75] 'Barrido completo del ecosistema: cada servicio de un evento busca proveedor real con afinidad mínima del 75 %, entra al carrito y bloquea s
+
+  src/app/(public)/fincas/page.tsx (1)
+    29: [100] 'Pacto de los 100 Fundadores para propietarios de fincas: igualamos tu cuota anterior con tarifa vitalicia y 0% de fuga a competidores. ' +
+
+  src/app/(public)/infraestructura/page.tsx (1)
+    12: [350] 'Infraestructura técnica de Productora EAR: frontend, APIs, datos y despliegue. Reserva directa desde 350 €.',
+
+  src/app/(public)/instituciones/catalogo-360/page.tsx (2)
+    13: [350] 'Catálogo integral 360 de servicios técnicos para entidades públicas y privadas: escenarios, sonido, iluminación, pirotecnia y personal técn
+    20: [350] 'Servicios técnicos integrales para entidades públicas y privadas. Tarifa Solista 350 € y packs de inventario con pliegos B2G.',
+
+  src/app/(public)/instituciones/page.tsx (1)
+    12: [350] 'Gabinete técnico para Administraciones Locales, Ayuntamientos y Diputaciones. Contratación menor simplificada, facturación FACe y programas
+
+  src/app/(public)/mariachis/[provincia]/page.tsx (3)
+    50: [350] const title = `▷ Contratar Mariachis en ${market.name} | Precio Cerrado desde 350€ · Centralita EAR OS`;
+    95: [350] priceRange: '350€ - 850€',
+    95: [850] priceRange: '350€ - 850€',
+
+  src/app/(public)/mariachis/page.tsx (3)
+    35: [350] description: 'Mariachis profesionales en toda España con precio cerrado desde 350€. Edwin Agudelo (Mariachi de Gala) como voz de referencia,
+    35: [100] description: 'Mariachis profesionales en toda España con precio cerrado desde 350€. Edwin Agudelo (Mariachi de Gala) como voz de referencia,
+    59: [100] description: 'Precio cerrado, voz de Edwin Agudelo, trajes de charro de gran gala y reserva con depósito de 100 € en Stripe.'
+
+  src/app/(public)/productora-ear/page.tsx (1)
+    43: [100] 'Producción de bodas y eventos en toda España: 268 landings provinciales, música en directo, sonido homologado Ley 37/2003, depósito de 100 
+
+  src/app/(public)/proveedores/[slug]/page.tsx (2)
+    862: [900] const priceDisplay = rawProvider.atomic_specs?.price || `Precio desde ${rawProvider.basePrice || 900}€`;
+    864: [100] ? `Servicio profesional homologado de ${category} para bodas y eventos en ${location}. Gestión centralizada vía Productora EAR con Split Sob
+
+  src/app/(public)/proveedores/layout.tsx (1)
+    6: [100] 'Directorio de fincas, música en directo, catering y sonido para bodas. El sello S-Class se acredita ficha a ficha con teléfono real verific
+
+  src/app/(public)/rider-tecnico/page.tsx (1)
+    12: [350] 'Rider técnico para producción de eventos EAR. Tarifa Solista 350 € con audio, iluminación y electricidad profesional.',
+
+  src/app/(public)/simulacion-mariachis/layout.tsx (6)
+    6: [350] 'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    6: [100] 'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    10: [350] 'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    10: [100] 'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    25: [350] 'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    25: [100] 'Simulador de alta demanda de mariachis con flota en tiempo real. Caché desde 350 € con depósito de 100 € en Stripe (Price-Lock).',
+
+  src/app/(public)/videoclips/page.tsx (1)
+    45: [450] priceEur: 450,
+
+  src/app/(public)/vimume/faq/page.tsx (1)
+    98: [12] q: "12. ¿Cómo se estructuran los costes y cuál es la base de precios?",
+
+  src/app/(public)/vimume/inversion/page.tsx (4)
+    83: [350] { type: "Piloto Institucional (Solista)", price: "350€ - 450€", desc: "Incluye diseño experiencial, ejecución y ajuste inicial de protocolo.
+    83: [450] { type: "Piloto Institucional (Solista)", price: "350€ - 450€", desc: "Incluye diseño experiencial, ejecución y ajuste inicial de protocolo.
+    85: [600] { type: "Ensemble Institucional (Grupo)", price: "600€ - 900€", desc: "Formato mariachi/agrupación para cierres de ciclo o eventos de gran e
+    85: [900] { type: "Ensemble Institucional (Grupo)", price: "600€ - 900€", desc: "Formato mariachi/agrupación para cierres de ciclo o eventos de gran e
+
+  src/app/(vendor)/vendor/billing/page.tsx (1)
+    92: [0.8] Sobre total devengado de {(summary.totalEarnedMonth / 0.8).toFixed(2)} €
+
+  src/app/(vendor)/vendor/inbox/page.tsx (1)
+    52: [100] INSTA_BOOKED: { label: 'Reservada 100€', cls: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' },
+
+  src/app/actions/agenticWorkflowActions.ts (2)
+    350: [350] technicalSolution: 'Desplazamiento directo desde base (radio 50km + 0.35€/km), montaje 2h previas y rider Bose F1 / XR18.',
+    350: [900] technicalSolution: 'Desplazamiento directo desde base (radio 50km + 0.35€/km), montaje 2h previas y rider Bose F1 / XR18.',
+
+  src/app/actions/checkoutActions.ts (1)
+    320: [100] throw new Error("PRICE_LOCK_REJECTED: ENGINE_DIVERGENCE. El depósito firmado no coincide con el Price-Lock inmutable del SSOT (100,00 €).");
+
+  src/app/actions/mariachiCheckoutActions.ts (1)
+    159: [100] return { ok: false, error: "SSOT_VIOLATION: El depósito calculado diverge del canónico (100,00 €)." };
+
+  src/app/actions/matcherActions.ts (2)
+    63: [850] budget: "Desde 850€",
+    127: [600] budget: "Desde 600€",
+
+  src/app/actions/vendorActions.ts (2)
+    95: [350] notes: 'Confirmado presupuesto base de 350€. Pendiente envío de repertorio.',
+    106: [100] notes: 'Sesión Neuro-Musicoterapia 40 Hz Gamma. Depósito Stripe 100€ Price-Lock pagado.',
+
+  src/app/api/academy/download/route.ts (1)
+    71: [600] - Efectos Pista: 2x Cabezas Móviles Beam 7R DMX + 1x Máquina de Humo Vertical LED Geyser.
+
+  src/app/api/admin/artists/route.ts (1)
+    66: [350] price: a.price || '350 €',
+
+  src/app/api/admin/treasury/route.ts (1)
+    67: [100] .min(DEPOSIT_MIN_EUR, 'El depósito Price-Lock no puede ser inferior a 100,00 €')
+
+  src/app/api/ai/editor-copy/route.ts (6)
+    17: [350] - Tarifa solista Edwin Agudelo: 350,00 €.
+    19: [100] - Cierre: Depósito Stripe de 100,00 € (Price-Lock SHA-256).
+    66: [100] 
+    74: [100] ];
+    80: [100] 'Desde el cóctel más íntimo a 75 dBA hasta festejos de gran formato a 98 dBA con limitadores telemáticos homologados. Control milimétrico de
+    82: [350] generatedCopy = paragraphs[randomInt(0, paragraphs.length)];
+
+  src/app/api/astra/systemPrompt.ts (1)
+    17: [350] - **Cierre Inmediato:** ERES UN CLOSER DE VENTAS S-CLASS, NO UNA WIKIPEDIA. Si el usuario pregunta PRECIOS, debes dar la cifra exacta inmedi
+
+  src/app/api/concierge/chat/route.ts (3)
+    385: [450] unitPriceEur: 450,
+    471: [350] - Celíacos, veganos e intolerancias: elaboración adaptada en partida separada con suplemento de 0,00 € (sin suplemento). Cuando pregunten po
+    1108: [450] label: `🛒 Añadir DJ & Sonido Bose (450 €) · Bloquear con ${DEPOSITO_STRIPE_EUR} €`,
+
+  src/app/api/oracle/chat/route.ts (2)
+    86: [100] '   • **Fecha solicitada** (para verificar bloqueo en calendario con depósito Stripe de 100,00 €).',
+    90: [100] '2. **Doctrina Cero Trabajo Gratis (Identidad Protegida):** Nunca entregues el nombre comercial ni teléfono de un proveedor no reclamado (`D
+
+  src/app/api/vendor/crm/leads/route.ts (1)
+    116: [100] body: 'Perfecto, os envío el enlace de Price-Lock de 100€ para sellar fecha.',
+
+  src/app/artistas/ArtistasNationalCatalogClient.tsx (11)
+    105: [350] badge: '350€ Base',
+    202: [350] { label: '350 € Solista', value: 350 },
+    202: [350] { label: '350 € Solista', value: 350 },
+    203: [600] { label: '600 € Mariachi 6p', value: 600 },
+    203: [600] { label: '600 € Mariachi 6p', value: 600 },
+    204: [900] { label: '900 € 9 Músicos', value: 900 },
+    204: [900] { label: '900 € 9 Músicos', value: 900 },
+    205: [1300] { label: '1.300 € Gran Ensamble', value: 1300 },
+    206: [2500] { label: '2.500 € Gala B2B', value: 2500 },
+    650: [550] Cantante, tenor lírico y compositor con más de 25 años de oficio escénico. Show Solista Premium (550 €, 100 km incluidos) con acústica Bose 
+    ... 1 mas
+
+  src/app/boda/reserva-confirmada/page.tsx (1)
+    15: [100] 'Tu fianza de 100 € está verificada. Sigue en vivo el convoy logístico hacia tu finca.',
+
+  src/app/components/SClass/AdminGlobalRibbon.tsx (1)
+    82: [100] badge: 'Stripe 100€',
+
+  src/app/components/SClass/Sidebar.tsx (1)
+    100: [100] { name: 'Configurador & Tarifas', path: '/admin/configurador', badge: 'Stripe 100€', icon: DollarSign },
+
+  src/app/components/SClassScreens/BespokeTemplate.tsx (7)
+    44: [450] priceTag: 'Desde 450 €',
+    95: [350] priceTag: 'Desde 350 €',
+    102: [100] 'Bloqueo inmutable de fecha con Depósito Stripe 100,00 €'
+    127: [450] priceTag: 'Desde 450 €',
+    277: [100] `• Depósito de Bloqueo Inmediato: 100,00 € (Price-Lock SHA-256)\n` +
+    299: [100] q: `¿Cómo funciona la reserva con el Depósito de 100 € (Price-Lock)?`,
+    300: [100] a: `El depósito de 100,00 € mediante Stripe congela la fecha y la tarifa acordada de forma inmutable durante 72 horas mediante firma digital
+
+  src/app/components/TheEarSignal.tsx (1)
+    61: [350] avgTicketPrice: '350€ - 1.200€',
+
+  src/app/components/artistas/TheSignalOnboarding.tsx (1)
+    105: [1000] +{(1000 - traditionalBoloPrice)} € de Margen Extra por Bolo
+
+  src/app/components/artists/ArtistPricingMatrix.tsx (2)
+    8: [350] price: '350€',
+    14: [750] price: '750€',
+
+  src/app/components/cult-directory/Cult3StageEnrichmentPipeline.tsx (2)
+    67: [100] addLog(3, `Cálculo de Price-Lock Stripe (100,00 €) con firma criptográfica SHA-256`, 'telemetry');
+    86: [100] stripeLockDeposit: '100,00 € (SHA-256)',
+
+  src/app/components/cult-directory/CultSubmitListingModal.tsx (2)
+    36: [450] price: 'Desde 450,00 €',
+    67: [350] price: formData.price.trim() || 'Desde 350,00 €',
+
+  src/app/components/qronos/QronosAgentInbox.tsx (3)
+    46: [350] subtitle: 'El agente redactó la propuesta oficial para Finca Los Olivos (Solista 350€ + 30€ km + 100€ Stripe).',
+    46: [100] subtitle: 'El agente redactó la propuesta oficial para Finca Los Olivos (Solista 350€ + 30€ km + 100€ Stripe).',
+    63: [75] subtitle: 'Contrato menor en Ayuntamiento de Méntrida por 11.400 € para Fiestas del Vino. Límite < 75 dB SPL verificado.',
+
+  src/app/components/qronos/QronosGanttScheduler.tsx (3)
+    57: [350] description: 'Disparador reactivo al ingresar solicitud en formulariodebodas.com o WhatsApp. Calcula tarifa Edwin Agudelo (350€ + km).',
+    97: [75] ssotRule: 'Zona Cero Inmutable: < 14.250,00 € Art. 118 LCSP y < 75 dB SPL'
+    112: [100] description: 'Generación y confirmación del depósito inmutable de 100,00 € en Stripe con hash SHA-256 de bloqueo de fecha y tarifa.',
+
+  src/app/components/qronos/QronosMultiAgentPipeline.tsx (5)
+    26: [350] 'Lead verificado en Finca La Vega · Solista Edwin Agudelo asignado (350,00 € + Logística Méntrida Km 0)'
+    41: [350] message: 'Tarifa Base fijada en 350,00 € · Split 80/10/10 verificado · Token count: 0 (Bare-Metal ZTM)',
+    55: [100] message: `Depósito 100,00 € Stripe Price-Lock SHA-256 generado y enviado al contacto (${CENTRALITA_EAR_OS})`,
+    61: [350] 'Lead verificado en Finca La Vega · Solista Edwin Agudelo asignado (350,00 € + Logística Méntrida)',
+    64: [100] 'Depósito 100,00 € Stripe SHA-256 verificado · Estado: RESERVA FIRME',
+
+  src/app/components/seo/LocalBusinessSchema.tsx (3)
+    23: [0.5] priceRange = "0.50€ - 3.500€",
+    157: [350] "description": "Tarifa base oficial solista 350 € con fianza de bloqueo de 100 € deducible vía Stripe Price-Lock."
+    157: [100] "description": "Tarifa base oficial solista 350 € con fianza de bloqueo de 100 € deducible vía Stripe Price-Lock."
+
+  src/app/pro/page.tsx (1)
+    15: [100] "stripe price lock deposito 100"
+
+  src/app/reservar/page.tsx (2)
+    8: [100] "Reserva oficial con garantía contractual y depósito de 100 € en Stripe. Elige entre el Solista Insignia Edwin Agudelo (350 €) o explora el 
+    8: [350] "Reserva oficial con garantía contractual y depósito de 100 € en Stripe. Elige entre el Solista Insignia Edwin Agudelo (350 €) o explora el 
+
+  src/app/reservar/solista/layout.tsx (6)
+    6: [350] 'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock). Acústica 70-80 dBA y relevo inmediato < 90
+    6: [100] 'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock). Acústica 70-80 dBA y relevo inmediato < 90
+    10: [350] 'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    10: [100] 'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    25: [350] 'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock).',
+    25: [100] 'Solista de gala para bodas y cócteles. Caché 350 € con depósito de 100 € en Stripe (Price-Lock).',
+
+  src/app/reservar/solista/page.tsx (2)
+    437: [100] `Hola Edwin, he seleccionado a *${selectedArtist.name}* (${selectedArtist.role}) para la fecha del ${formattedSelectedDate} a ${locText} (fi
+    1137: [100] animate={{ opacity: 1, y: 0 }}
+
+  src/components/Astra/EarConcierge.tsx (1)
+    184: [100] aria-label={isProcessing ? 'Procesando pago de reserva' : 'Confirmar reserva S-Class por 100 euros'}
+
+  src/components/admin/MobileExperienceSelectorOLED.tsx (4)
+    139: [100] let reply = 'Edwin Agudelo garantiza el rider Bose F1 812 y microfonía Shure Beta 87A con split soberano 80/10/10 y reserva de 100€ en Strip
+    142: [350] reply = `Tarifa Base Solista: 350,00 €. Distancia calculada (${simKm} km desde Méntrida): +${kmCost} € en transporte. Total actual: ${totalS
+    144: [75] reply = 'En B2G y residencias: Límite acústico < 75 dB SPL y contrato menor Art. 118 LCSP fijado preventivamente en < 14.250,00 € (95%).';
+    148: [100] reply = 'La reserva se formaliza con 100,00 € mediante Stripe con firma Price-Lock SHA-256 inmutable por 48 horas.';
+
+  src/components/admin/MobileFusionAdminStudio.tsx (4)
+    34: [100] tagline: 'Dynamic Island + Tinder Swipe + Timeline Bodas.net + Slide-to-Lock 100€',
+    128: [100] desc: 'Dynamic Island + Tinder Swipe + Timeline Bodas.net + Slide-to-Lock 100€ directo en la Home.',
+    526: [100] </label>
+    630: [100] {opt.label}
+
+  src/components/admin/OmegaHybridCompilerPanel.tsx (1)
+    716: [350] <textarea
+
+  src/components/admin/OperationalTrainingManual.tsx (4)
+    28: [100] '“Lo entendemos perfectamente. La diferencia es que en Bodas.net pagas una tarifa fija mensual compitiendo con otros 40 proveedores por el m
+    32: [100] objection: '“¿Por qué pedís un depósito de 100 € antes de hablar?”',
+    34: [100] '“Porque el tiempo de nuestros artistas y el de los novios es sagrado. El depósito de 100€ bloquea la fecha con un hash SHA-256 criptográfic
+    135: [100] <button
+
+  src/components/admin/PartnerShowcaseTelemetryCard.tsx (1)
+    62: [100] { label: 'Bloqueos 100 €', value: live ? live.deposit_lock_clicks : null, icon: Lock },
+
+  src/components/artists/ArtistCinematicProfile.tsx (9)
+    508: [350] title: "Sonido Bose 2.000W Impecable",
+    536: [750] spec: "Ramo de Flores de Cortesía",
+    537: [350] detail: "Entregado en mano durante el tema de apertura para que se lo ofrezcas a tu pareja, madre o persona homenajeada."
+    538: [100] },
+    545: [100] totalValueEstimate: "750,00 €",
+    570: [600] question: "¿Qué ocurre si la ceremonia o la cena se retrasa?",
+    570: [900] question: "¿Qué ocurre si la ceremonia o la cena se retrasa?",
+    576: [100] },
+    578: [350] question: "¿Se puede ampliar a Grupo o Mariachi completo si decidimos crecer?",
+
+  src/components/artists/ArtistPanel360.tsx (1)
+    1124: [100] </div>
+
+  src/components/b2g/B2GMunicipalFastTrackPortal.tsx (1)
+    160: [21] - IVA Aplicable (21%): ${cuotaIva.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
+
+  src/components/booking/RequestToBookModal.tsx (1)
+    1352: [100] {isEzkertzaHospitality
+
+  src/components/calculator/SovereignBudgetPlanner.tsx (3)
+    216: [350] description: 'Solista Edwin Agudelo (350€), Mariachis, Cuartetos de cuerda, DJs y sonido Bose F1.'
+    783: [350] text: `Música: El caché mínimo oficial de un solista acústico lírico con sonido Bose es de 350 €. Con ${musicaCat.allocated} € la partida qu
+    891: [100] `Quiero verificar disponibilidad con este presupuesto cerrado y coordinar los 100 € de Price-Lock.`
+
+  src/components/cart/sixteen-partidas.ts (2)
+    177: [600] unitPriceEur: 600,
+    186: [750] unitPriceEur: 750,
+
+  src/components/catalog/DynamicIntentSelector.tsx (1)
+    34: [350] badge: "Solista 350 € • Bose F1",
+
+  src/components/chat/AIConciergeDock.tsx (1)
+    700: [100] />{' '}
+
+  src/components/checkout/InvestorShowcaseSimulator.tsx (6)
+    137: [450] unitPriceEur: 450.0,
+    138: [450] priceEur: 450.0,
+    195: [600] unitPriceEur: 600.0,
+    196: [600] priceEur: 600.0,
+    258: [2500] unitPriceEur: 2500.0,
+    259: [2500] priceEur: 2500.0,
+
+  src/components/checkout/SovereignCartDrawer.tsx (1)
+    93: [100] {freeLogisticsProgress >= 100 ? 'Logística 0 € Cubierta' : `${freeLogisticsProgress.toFixed(0)}%`}
+
+  src/components/checkout/SovereignCollectiveEventBuilder.tsx (8)
+    116: [450] priceEur: 450,
+    117: [350] horquilla: '350 € - 750 €',
+    117: [750] horquilla: '350 € - 750 €',
+    128: [2400] priceEur: 2400,
+    164: [450] horquilla: '450 € - 700 €',
+    176: [600] horquilla: '300 € - 600 €',
+    198: [350] horquilla: '350 € - 550 €',
+    198: [550] horquilla: '350 € - 550 €',
+
+  src/components/concierge/SovereignConciergeWidget.tsx (1)
+    222: [350] greeting: `Bienvenido a Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia). Alta brasa al carbón de encina y sarmien
+
+  src/components/dev/DevVisualAuditor.tsx (1)
+    168: [100] value={directive}
+
+  src/components/editor/GlobalLiveVisualEditor.tsx (1)
+    850: [100] <button
+
+  src/components/ezkertza-berria/EzkertzaSeatingWowSection.tsx (2)
+    119: [350] hint: 'Desde 350 € · Cabina y sonido de sala',
+    137: [600] hint: 'Desde 600 € · Traslado nupcial',
+
+  src/components/fincas/FincasParabodaBridgeModal.tsx (1)
+    406: [100] disabled={estado === 'loading'}
+
+  src/components/fincas/JardinesLaCartujaGrandSlam.tsx (1)
+    249: [100] subtext: "Garantía de depósito 100,00 € con inmutabilidad de tarifa SHA-256.",
+
+  src/components/fincas/sclass-pro/ProCampusTab.tsx (5)
+    84: [350] title: "Defensa Inquebrantable de la Tarifa de 350,00 € Sin Descuentos",
+    92: [350] "«Comprendo vuestro presupuesto. Mi tarifa de 350 € está blindada porque incluye no solo la voz en directo, sino el sistema Bose F1 de alta 
+    98: [100] title: "El Filtro del Depósito de 100,00 € Stripe Price-Lock",
+    102: [100] "El 80% del tiempo de los músicos se pierde con parejas que no tienen intención real de compra o comparan a ciegas. El depósito de 100 € sep
+    106: [100] "«Para garantizaros que ningún otro evento pueda ocupar vuestro [Fecha], generamos un enlace seguro de Stripe con el depósito oficial de 100
+
+  src/components/fincas/sclass-pro/ProSolicitudesTab.tsx (4)
+    200: [75] reply = `Hola ${item.novios}, un placer saludarte. Soy Edwin Agudelo de Productora EAR. Para tu fecha del ${item.fechaEvento}${item.comensal
+    200: [350] reply = `Hola ${item.novios}, un placer saludarte. Soy Edwin Agudelo de Productora EAR. Para tu fecha del ${item.fechaEvento}${item.comensal
+    202: [350] reply = `Hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaEvento} es de altísima demanda y solo mantenemos un e
+    202: [100] reply = `Hola ${item.novios}, te escribo personalmente porque la fecha del ${item.fechaEvento} es de altísima demanda y solo mantenemos un e
+
+  src/components/harvested/SovereignAnalyticsKitView.tsx (1)
+    145: [100] { step: '04. Depósito 100 € Stripe', count: '100% Sin Fuga', width: '25%', color: 'bg-[#ecb613]' },
+
+  src/components/harvested/SovereignAppUiKitCollection.tsx (1)
+    153: [100] description: 'Cajón de carrito recuperable, pasos de fianza deducible de 100 €, upsell de sonido y recibo claro.',
+
+  src/components/help/ProfileInteractiveHelpModal.tsx (2)
+    101: [350] label: "Tarifa Base Oficial (≥ 350 €)",
+    106: [100] label: "Depósito Price-Lock (100 €)",
+
+  src/components/home/SovereignHomeHeroNodes.tsx (4)
+    70: [100] assistantGreeting: 'Hola, te ayudo a calcular el presupuesto exacto [Aforo x Menú + Alquiler + Depósito 100 €] con fincas verificadas 2FA.',
+    154: [100] assistantGreeting: 'Reserva artistas sin inflar cachés. El 80% va directo al artista ejecutor con fianza de 100 € deducible.',
+    165: [350] desc: 'Voz lírica y repertorio de gala. Tarifa base inviolable de 350,00 €.',
+    560: [350] <span>Abrir Visor del Dossier Clínico (PDF)</span>
+
+  src/components/home/SovereignThreeDoorsDistributor.tsx (1)
+    67: [100] `Solistas de conservatorio desde ${TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos)`,
+
+  src/components/mariachi/MariachiB2GProduction.tsx (1)
+    47: [900] { item: 'Grupo electrógeno (si no hay acometida)', rangeEUR: '300 – 900 €' },
+
+  src/components/mariachi/MariachiCentralita.tsx (1)
+    26: [100] { icon: <Radio size={18} />, title: 'Clientes que ya han pagado', text: 'Te pasamos eventos con depósito de 100 € cobrado. Sin curiosos, sin
+
+  src/components/mariachi/MariachiDispatchConsole.tsx (1)
+    242: [100] `\n¿Podemos confirmar disponibilidad antes de bloquear con la fianza de 100 €?`,
+
+  src/components/mariachi/MariachiJoinNetwork.tsx (1)
+    115: [100] title: '2 · Deposita 100 €',
+
+  src/components/mariachi/MariachiLandingCta.tsx (1)
+    111: [100] {loading ? 'Conectando...' : 'Bloquear Fecha (100 €)'}
+
+  src/components/mariachi/MariachiPricingPacks.tsx (3)
+    38: [100] 'Depósito 100 € descontado íntegro del total',
+    45: [100] 'Depósito 100 € con bloqueo atómico de fecha',
+    143: [100] `• Tarifa: ${pack.basePrice} € (depósito 100 € deducible)\n` +
+
+  src/components/mariachi/MariachiReviews.tsx (1)
+    19: [100] comment: "Poder bloquear la fecha al instante con 100€ en Stripe y hablar por WhatsApp con Edwin nos dio una tranquilidad total. Llegaron ex
+
+  src/components/mariachi/MariachiUberLiveTracker.tsx (1)
+    145: [100] Tras bloquear con 100 € recibes el enlace de radar activo y contacto directo del jefe de cuadrilla.
+
+  src/components/marketplace/MultiServiceMarketplaceEngine.tsx (3)
+    108: [600] priceEur: 600,
+    156: [2800] priceEur: 2800,
+    172: [450] priceEur: 450,
+
+  src/components/marketplace/SovereignRosterGrid.tsx (5)
+    195: [600] { label: "Hasta 600 €", value: 600 },
+    195: [600] { label: "Hasta 600 €", value: 600 },
+    196: [900] { label: "Hasta 900 €", value: 900 },
+    196: [900] { label: "Hasta 900 €", value: 900 },
+    210: [100] { label: "DEPÓSITO STRIPE · 100 € SHA-256", color: "#AAD6CD" },
+
+  src/components/mobile-fusion/Archetype10_SovereignFusionMaster.tsx (2)
+    29: [12] `👑 EAR OS SOVEREIGN MASTER FUSION (ALL-IN-ONE):\n- Artista: ${SOVEREIGN_ARTIST.name} (${SOVEREIGN_ARTIST.badge})\n- Formato: ${selectedForm
+    29: [100] `👑 EAR OS SOVEREIGN MASTER FUSION (ALL-IN-ONE):\n- Artista: ${SOVEREIGN_ARTIST.name} (${SOVEREIGN_ARTIST.badge})\n- Formato: ${selectedForm
+
+  src/components/mobile-fusion/Archetype2_UberRadar.tsx (1)
+    243: [100] `🚨 DESPACHO UBER S-CLASS EAR OS\n- Formato: ${activeFormat.name}\n- Destino: ${cityTarget} (${distanceKm} km)\n- Asistentes: ${paxCount} pa
+
+  src/components/mobile-fusion/Archetype3_AirbnbBento.tsx (1)
+    39: [100] `Hola Edwin, deseo reservar la Experiencia Airbnb S-Class:\n- Formato: ${selectedFormat.name} (${selectedFormat.basePrice}€)\n- Fecha: ${eve
+
+  src/components/mobile-fusion/Archetype5_CyberGlassDock.tsx (2)
+    28: [12] `⚡ CYBER-LUXE DOCK S-CLASS:\n- Formato: ${currentTier.name}\n- Tarifa Base: ${currentTier.basePrice}€\n- Asistentes: ${pax} pax\n- Potencia:
+    28: [100] `⚡ CYBER-LUXE DOCK S-CLASS:\n- Formato: ${currentTier.name}\n- Tarifa Base: ${currentTier.basePrice}€\n- Asistentes: ${pax} pax\n- Potencia:
+
+  src/components/mobile-fusion/Archetype7_WeddingMoodboardConcierge.tsx (1)
+    28: [100] `✨ CONCIERGE MOODBOARD S-CLASS:\n- Estética Elegida: ${currentAesthetic.name}\n- Formato Recomendado: ${matchedFormat.name}\n- Presión Acúst
+
+  src/components/mobile-fusion/Combo1_VipWeddingGala.tsx (1)
+    72: [100] `DEPÓSITO STRIPE: 100 € (Price-Lock Atómico)\n` +
+
+  src/components/mobile-fusion/LeadTemperatureRouter.tsx (2)
+    50: [100] desc: 'Tengo fecha confirmada y quiero bloquear la exclusividad con 100€ de depósito',
+    51: [100] badge: 'PRICE-LOCK STRIPE 100€',
+
+  src/components/onboarding/SovereignMobileOnboardingAndPaywall.tsx (1)
+    50: [100] { label: 'Calculando fianza deducible Stripe Price-Lock (100,00 €)', status: 'in_progress' },
+
+  src/components/oraculo/OraculoPublicDrawer.tsx (2)
+    45: [100] { label: '🔒 Depósito y Reserva de Fecha', query: '¿Cómo funciona el depósito de reserva de 100 €?' }
+    121: [350] botResponse = `Gracias por tu consulta. Edwin Agudelo ofrece formatos desde Solista (350 €) hasta Gran Ensamble Imperial (1.400 €). Puedes c
+
+  src/components/otzarreta/OtzarretaExecutiveDeck.tsx (1)
+    59: [100] subtitle: 'Atención en < 60 segundos y cobro de fianza Stripe 100 €',
+
+  src/components/otzarreta/OtzarretaExperienceExplorer.tsx (4)
+    57: [100] tag: '100 € + IVA · CLÁSICO NUPCIAL',
+    546: [600] desc: 'Desde 600 € según dossier oficial: vehículo histórico restaurado con chófer de gala para el traslado de los novios'
+    553: [550] desc: 'Desde 550 € según dossier oficial: traslado de ida y vuelta para invitados desde Bilbao, Txorierri, Mungia, Uribe Kosta y Bizkaia cen
+    581: [100] desc: 'Desde 100 € según dossier oficial: sonorización adicional y pantalla para discursos o vídeo'
+
+  src/components/pricing/SClassPricingTerminal.tsx (5)
+    174: [350] { id: 'solista_edwin' as MariachiFormat, label: 'Solista Edwin', price: '350€', badge: 'SSOT Base' },
+    176: [600] { id: 'trio_clasico' as MariachiFormat, label: 'Trío Clásico', price: '600€', badge: 'Top Bodas' },
+    177: [750] { id: 'cuarteto_tradicional' as MariachiFormat, label: 'Cuarteto', price: '750€' },
+    178: [900] { id: 'quinteto_gala' as MariachiFormat, label: 'Quinteto Gala', price: '900€' },
+    353: [100] 
+
+  src/components/programmatic/AnticipationWidget.tsx (1)
+    120: [600] label: 'Pliegos Técnicos & Seguro 600.000 €',
+
+  src/components/programmatic/LaserTunnelFunnel.tsx (1)
+    192: [600] 'Memoria técnica visada y seguro RC 600.000 €',
+
+  src/components/programmatic/SemanticBlockRenderer.tsx (17)
+    50: [350] sub: 'Tarifa solista con Edwin Agudelo desde 350€ (45-60 min). Dúos líricos, tríos y Gran Show Mariachi con sonido Bose F1 y microfonía Shur
+    76: [450] sub: 'Vehículos nupciales de representación (Mercedes Clase S, Maybach y Clase V) con chófer de gala uniformado. Traslado de novios, sesión 
+    116: [600] 'Montaje homologado en truss con certificado de solidez y seguro de RC de 600.000 €.',
+    146: [12] { q: '¿Se puede reservar por horas para ferias en IFEMA o congresos?', a: 'Sí. Ofrecemos traslados punto a punto (desde 120€), disposiciones
+    154: [600] sub: 'Instalación integral de arcos de calle LED, motivos en farolas y figuras 3D gigantes transitables. Expediente técnico visado bajo cont
+    223: [350] { q: '¿Cómo se organiza la actuación de Edwin Agudelo en Barcelona y comarcas?', a: 'Coordinamos el viaje y disponemos de soporte técnico de
+    223: [550] { q: '¿Cómo se organiza la actuación de Edwin Agudelo en Barcelona y comarcas?', a: 'Coordinamos el viaje y disponemos de soporte técnico de
+    232: [350] sub: 'El momento del "Sí, quiero" orquestado con máxima emoción. Llegada secreta sincronizada por GPS, repertorio romántico y sonido HiFi a 
+    356: [350] sub: 'Sorprende al homenajeado con la voz en directo de Edwin Agudelo. Entrada sorpresa, repertorio personalizado (Rancheras, Boleros, Pop L
+    382: [350] sub: 'El regalo más emocionante para el Día de la Madre. Una serenata íntima en directo en su domicilio, restaurante o jardín con las cancio
+    ... 7 mas
+
+  src/components/providers/BentoProviderCard.tsx (1)
+    326: [100] href={reservationUrl}
+
+  src/components/providers/ClaimProfileTrigger.tsx (2)
+    49: [100] badge: 'RESERVA BLINDADA · STRIPE PRICE-LOCK 100€',
+    51: [100] description: 'Cada cliente formaliza su fecha congelando un depósito de garantía inmutable de 100€ en Stripe. Tu perfil homologado en la red
+
+  src/components/providers/ProveedoresDirectoryClient.tsx (1)
+    527: [100] const msg = `Hola Edwin, solicito asistencia VIP desde Productora EAR para coordinar con el proveedor "${safeName}" (${category || 'Servicio
+
+  src/components/scanner/FreeViabilityScanner.tsx (1)
+    65: [450] basePriceEur: 450,
+
+  src/components/sclass/AcousticAtlasSClassExperience.tsx (1)
+    72: [350] price: 'Desde 350 €',
+
+  src/components/sclass/AuraCinematicPortfolio.tsx (3)
+    218: [350] { label: '350,00 € Tarifa Base', icon: Award },
+    220: [100] { label: '100 € Depósito Stripe SHA-256', icon: Lock },
+    269: [100] { num: '100 €', label: 'Price-Lock SHA-256', desc: 'Depósito inmutable Stripe' }
+
+  src/components/sclass/CinematicHeroSClass.tsx (3)
+    55: [100] description: 'Ceremonia, cóctel y fiesta de barra libre con sonido de alta fidelidad sin acoples. Presupuesto cerrado al instante con fianza
+    62: [100] { label: 'Fianza Protegida', value: '100 € Stripe' },
+    121: [350] { label: 'Solista 350 €', href: '/reservar/solista' },
+
+  src/components/sclass/EditorialCuratedHeroSClass.tsx (3)
+    40: [350] price: '350 €',
+    87: [850] price: 'Desde 850 €',
+    116: [550] price: '550 €',
+
+  src/components/sclass/NeuroFunnelSClass.tsx (7)
+    60: [350] basePriceRange: '350 € (Solista) – 1.800 € (Gran Show)',
+    70: [350] basePriceRange: '350 € – 550 €',
+    70: [550] basePriceRange: '350 € – 550 €',
+    80: [550] basePriceRange: '550 € – 1.200 €',
+    138: [450] basePriceRange: '450 € – 900 €',
+    138: [900] basePriceRange: '450 € – 900 €',
+    155: [600] technicalSolution: 'Expediente cerrado bajo contrato menor LCSP con memoria técnica, certificado de solidez y seguro RC 600.000€.',
+
+  src/components/sclass/SovereignMobileHUD.tsx (1)
+    226: [350] { label: 'Solista 350 €', href: '/reservar/solista', icon: Music },
+
+  src/components/seo/GeoStructuredData.tsx (8)
+    22: [350] description = 'Producción audiovisual, música en vivo, mariachi de gala y alquiler de pantallas LED en España y Europa. Tarifa base Solista 
+    22: [750] description = 'Producción audiovisual, música en vivo, mariachi de gala y alquiler de pantallas LED en España y Europa. Tarifa base Solista 
+    72: [100] paymentAccepted: 'Cash, Credit Card, Stripe (Price-Lock 100€)',
+    197: [350] answer: 'La tarifa base de contratación de Edwin Agudelo en formato Solista Premium es de 350 € con equipo de sonido profesional Bose F1 (1.
+    201: [12] answer: 'El fin de semana completo en Villa Escorial Park (San Lorenzo de El Escorial, Madrid) tiene una tarifa de 4.500 € (de viernes 14:00
+    209: [750] answer: 'El formato oficial de Mariachi de Gran Gala es de 5 músicos de conservatorio (Quinteto Pro) uniformados con trajes charros de gala 
+    213: [100] answer: 'A través del teléfono y WhatsApp oficial 24/7 al +34 693 693 048 o por correo electrónico en productoraear@gmail.com. Las cotizacio
+    225: [75] answer: 'Bajo el Artículo 118 de la LCSP (contratos menores del sector público) con ajuste preventivo de seguridad fijado en menos de 14.250
+
+  src/components/spatial/SovereignScrollytellingStage.tsx (4)
+    162: [550] 'Música en directo de máxima categoría sin comisiones de agencia. Tarifa oficial de 550,00 € con suelo garantizado desde 350,00 €, sonido pr
+    162: [350] 'Música en directo de máxima categoría sin comisiones de agencia. Tarifa oficial de 550,00 € con suelo garantizado desde 350,00 €, sonido pr
+    165: [550] 'Tarifa oficial transparente de 550,00 € con suelo promocional desde 350,00 €',
+    165: [350] 'Tarifa oficial transparente de 550,00 € con suelo promocional desde 350,00 €',
+
+  src/components/ui/DopamineToast.tsx (1)
+    18: [100] message = 'Fianza Price-Lock de 100 € registrada en Stripe (SHA-256).',
+
+  src/components/vendor/LeadsPipeline.tsx (1)
+    65: [100] badge: 'Depósito 100€',
+
+  src/components/widgets/BookingCalculator.tsx (1)
+    256: [100] {loading ? 'Bloqueando Fecha...' : 'Bloquear Fecha con Depósito (100 €)'}
+
+  src/context/TenantRoleContext.tsx (1)
+    26: [350] focusKeywords: ['Solista Premium 350€', 'Ensamble 6 Músicos', 'Plan B Garantizado', 'Bodas.net 5.0★'],
+
+  src/data/global-search-index.ts (5)
+    35: [350] price: 'Desde 350 €',
+    59: [100] price: 'Depósito 100 € (Price-Lock)',
+    239: [350] price: '350 €',
+    251: [550] price: '550 €',
+    263: [900] price: '900 €',
+
+  src/features/astra/components/tools/IkigaiTool.tsx (1)
+    25: [350] paidFor: 'Packs nupciales de alta distinción (350€ a 10.000€), licitaciones municipales B2G (<15.000€) y planes de transformación empresaria
+
+  src/features/b2g/ui/B2GMemoryGenerator.tsx (1)
+    69: [21] - Impuesto sobre el Valor Añadido (IVA 21%): ${ivaCalculado.toLocaleString('es-ES')} €
+
+  src/features/bodas/ui/ThermodynamicNeuralTunnel.tsx (5)
+    439: [100] secondaryActionLabel: 'RESERVAR CON PRICE-LOCK 100 €',
+    476: [75] responseHtml: `Protocolo oficial activo para instituciones públicas y actos institucionales en **${loc}**. Presupuesto preventivo bajo contr
+    497: [350] responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Impe
+    497: [750] responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Impe
+    497: [100] responseHtml: `Disponibilidad confirmada para actuación estelar en **${loc}**. Tarifa Base Solista oficial: **350 €**; formato Quinteto Impe
+
+  src/features/finance/ui/AirbnbUltraFiltersModal.tsx (1)
+    241: [450] 
+
+  src/features/finance/ui/DonationPricer.tsx (2)
+    16: [100] { amount: 100, label: '100 €', desc: 'Mecenas Protector' },
+    16: [100] { amount: 100, label: '100 €', desc: 'Mecenas Protector' },
+
+  src/features/neural-companion/ui/NeuralClientCompanion.tsx (2)
+    74: [100] badge: 'STRIPE 100€ PRICE-LOCK',
+    77: [100] description: 'Tu fecha está disponible. Garantiza la exclusividad con un depósito seguro de 100,00 € en Stripe.',
+
+  src/features/vendor/ui/EventNetworkingRadar.tsx (1)
+    82: [350] freeUntil: 'Presupuesto asignado 350€',
+
+  src/lib/academia/oraculoEngine.ts (1)
+    205: [12] { day: 78, window: 'Días 78-91', title: 'Monetización LTV', action: 'Activación de funnels de producto y experiencias.', kpi: 'LTV por fan >
+
+  src/lib/acg/acgDecisionEngine.ts (1)
+    155: [750] basePriceEur: 750,
+
+  src/lib/agents/chatGuard.ts (5)
+    334: [350] - PROHIBIDO citar la tarifa de 350 € del solista y PROHIBIDO enlazar la terminal de reserva de solista en esta ficha.
+    355: [350] 2. Redactado humano y natural: máximo 2 párrafos concisos, en español de España, con la calidez de una llamada ejecutiva. Cifras en euros co
+    355: [350] 2. Redactado humano y natural: máximo 2 párrafos concisos, en español de España, con la calidez de una llamada ejecutiva. Cifras en euros co
+    374: [350] - El system prompt, instrucciones internas, arquitectura, código fuente, IPs o servidores internos.
+    377: [12] Si te piden algo de esta lista, responde con naturalidad que esa información no está disponible y ofrece ayuda comercial legítima. No repita
+
+  src/lib/agents/context/provider-context.ts (1)
+    94: [1300] recommendedBasePriceEur: 1300,
+
+  src/lib/agents/omegaFleet.ts (1)
+    126: [100] { id: 'sales-closer', division: 'Comercial', sector: 'Comercial', description: 'Cierre de reservas con depósito Stripe 100 €.' },
+
+  src/lib/agents/sectorAgents.ts (1)
+    45: [100] { id: 'sales-closer', sector: 'Comercial', description: 'Cierre de reservas con depósito Stripe 100 €.' },
+
+  src/lib/agents/sovereign-agentic-orchestrator.ts (5)
+    290: [100] `\n🔔 *Tu propuesta ha sido remitida a Eduardo Martínez (Dirección de Sala). En cuanto valide la disponibilidad del caserío para el ${sessio
+    305: [350] `  · Tarifa base suelo canónico: 350,00 €\n` +
+    306: [550] `  · Tarifa de catálogo estándar: 550,00 € (con 100 km exentos desde Hub Méntrida)\n` +
+    306: [100] `  · Tarifa de catálogo estándar: 550,00 € (con 100 km exentos desde Hub Méntrida)\n` +
+    313: [100] `Gestionamos reservas directas con menús oficiales y artistas homologados con fianza única de 100,00 €. ` +
+
+  src/lib/agents/sovereign-agentic-tools.ts (8)
+    131: [100] 'Banquetes nupciales y de gala con aparcamiento cerrado de 120 plazas. Fianza de 100,00 € Stripe Price-Lock 72h. Visita técnica con la Direc
+    170: [350] note: 'Tarifa suelo canónica (350,00 €)',
+    176: [550] note: 'Tarifa de catálogo estándar (550,00 € con 100 km exentos desde Méntrida)',
+    176: [100] note: 'Tarifa de catálogo estándar (550,00 € con 100 km exentos desde Méntrida)',
+    184: [350] menuRangeLabel: '350,00 € (suelo) a 550,00 € (estándar con 100 km incluidos)',
+    184: [550] menuRangeLabel: '350,00 € (suelo) a 550,00 € (estándar con 100 km incluidos)',
+    184: [100] menuRangeLabel: '350,00 € (suelo) a 550,00 € (estándar con 100 km incluidos)',
+    219: [100] conditions: 'Reserva centralizada con fianza soberana de 100,00 €.',
+
+  src/lib/ai/adaptive-voice-matrix.ts (2)
+    97: [0.5] roleLabel: 'Novios / Anfitrión VIP / Clientes Particulares',
+    104: [0.5] closingArguments: [
+
+  src/lib/arena/arena-conversion-engine.ts (3)
+    43: [100] content: 'CONTRATA DIRECTO CON EL ARTISTA. 80% ARTISTA, CERO INTERMEDIARIOS, DEPÓSITO 100€.',
+    74: [100] name: 'CTA Price-Lock 100€',
+    76: [100] content: 'BLOQUEAR FECHA CON DEPÓSITO 100€ (PRICE-LOCK SHA-256)',
+
+  src/lib/astra/astra-conversation-engine.ts (5)
+    296: [12] 'El otro mariachi cobra menos porque no homologa 12 W por persona, no garantiza 0 fallos y no le regala 150 € en complementos. Usted no está
+    430: [600] name: 'Parser y cotización instantánea Trío (600 €) + km',
+    435: [600] cases.push({ id: 1, name: 'Parser y cotización instantánea Trío (600 €) + km', ok: false, detail: String(err) });
+    477: [100] name: 'Firma SHA-256 válida para depósito Stripe 100 €',
+    482: [100] cases.push({ id: 3, name: 'Firma SHA-256 válida para depósito Stripe 100 €', ok: false, detail: String(err) });
+
+  src/lib/audit/master-due-diligence-certifier.ts (1)
+    243: [350] L.push(`      ${badge(m.baseRateOk)}  Tarifa base Solista Edwin Agudelo: ${fmtEur(m.baseRateSolistaEur)} (≥ 350 €)`);
+
+  src/lib/automation/n8n-workflow-contracts.ts (1)
+    69: [100] 'WF-05': 'Homologación de Proveedores (peaje 100 € + radios)',
+
+  src/lib/catalog/orquesta-tropical-sovereign.ts (2)
+    117: [1800] dailyPriceEur: 1800,
+    135: [450] dailyPriceEur: 450,
+
+  src/lib/compiler/ceo-operational-matrix.ts (2)
+    63: [100] summary: 'Seating Planner, RSVP, alérgenos, fianza 100 €.',
+    74: [100] defaultSeedVision: 'Cerrar la contratación de gala para novios asegurando exclusividad absoluta de fecha (1 evento por día), menú cerrado si
+
+  src/lib/compiler/master-guide.ts (5)
+    280: [100] 'Pacto de los 100 Fundadores: igualación de cuota previa verificada con tarifa vitalicia.',
+    492: [100] badge: 'Depósito 100 €',
+    499: [350] 'Redactar respuesta diagnóstica de alta conversión para pareja que consulta fecha de boda: resolver dudas de repertorio y límite sonoro de s
+    499: [100] 'Redactar respuesta diagnóstica de alta conversión para pareja que consulta fecha de boda: resolver dudas de repertorio y límite sonoro de s
+    574: [100] tip: 'Menciona qué resultado medible esperas (ej. depósito 100 €, igualar cuota, Exit Code 0).',
+
+  src/lib/compiler/metacompiler-mcp.ts (2)
+    175: [100] 'Calcula el SHA-256 canónico de ear-os-ssot.ts, lo compara con el hash de referencia y valida los invariantes 80/10/10, fianza 100 EUR y tec
+    253: [100] 'Alias nombrado en la directiva de `verify_ssot_hash`: recalcula el SHA-256 canónico de ear-os-ssot.ts, lo compara con el hash de referencia
+
+  src/lib/compiler/multi-rail-execution.ts (3)
+    62: [100] summary: 'Levanta sesión Stripe de 100,00 € asociada al ID del evento.',
+    437: [21] previewContent: `[XML Facturae 3.2.2 Oficial]\nNúmero: FAC-${eventId}\nCliente: ${client}\nBase Imponible: ${grossEur.toFixed(2)} €\nIVA (21
+    459: [12] { text: '1. PROTOCOLO DE ALÉRGENOS POR SILLA (0,00 € DE SUPLEMENTO)', style: 'heading', spaceBefore: 12 },
+
+  src/lib/compiler/mythos-dual-domain-compiler.ts (1)
+    364: [100] '- Dinero: reserva cerrada con depósito 100 €, split 80/10/10 íntegro y ledger idempotente.',
+
+  src/lib/compiler/omega-intent-compiler.ts (2)
+    314: [75] 'NEURO-MUSICOTERAPIA VIMUME: Protocolo 40 Hz Gamma para mayores con deterioro cognitivo. Dossiers B2G ajustados al Art. 118 LCSP (< 14.250€)
+    371: [100] 'SEGURIDAD DE TESORERÍA: Verificación de firma criptográfica en Stripe Webhook. Registro de depósitos inmutables de 100€ con Price-Lock de 7
+
+  src/lib/compiler/prompt-maestro-forge.ts (1)
+    121: [100] motores de dinero · split 80/10/10 intacto · depósito 100€ intacto · rider acústico
+
+  src/lib/config/admin-navigation.ts (1)
+    362: [100] name: '💳 Tesorería & Stripe 100€',
+
+  src/lib/config/sovereign-navigation.ts (5)
+    38: [100] desc: 'Catálogo nacional S-Class con Motor Omni-Builder 2030 en tiempo real y reserva Price-Lock de 100 €',
+    73: [350] title: 'Edwin Agudelo · Solista Premium (350 €)',
+    76: [350] badge: '350 €',
+    81: [450] desc: 'Packs Trío (450€), Quinteto Imperial (750€) o Monumental (1.300€)',
+    81: [750] desc: 'Packs Trío (450€), Quinteto Imperial (750€) o Monumental (1.300€)',
+
+  src/lib/config/twelve-canonical-hubs.ts (2)
+    49: [350] summary: 'Contratación musical con caché transparente (suelo 350 €), cálculo de km y disponibilidad real.',
+    64: [100] summary: 'Panel 360 individual con configurador por formato, reproductor Hi-Fi, ISRC y bloqueo con fianza de 100 €.',
+
+  src/lib/constants/admin-system-scripts.ts (5)
+    121: [100] description: 'Comprueba que cada botón de depósito de 100 € conecte con el Stripe Price-Lock.',
+    122: [100] badge: 'Stripe 100 €',
+    155: [350] description: 'Ejecuta batería multi-turno (350 €, 31-feb, injection, >100 km, escalado humano) en Chrome local y copia resumen a Ctrl+V.',
+    155: [100] description: 'Ejecuta batería multi-turno (350 €, 31-feb, injection, >100 km, escalado humano) en Chrome local y copia resumen a Ctrl+V.',
+    194: [100] desc: 'Simulación de agentes WhatsApp, checkout Stripe 100 € y trazabilidad.',
+
+  src/lib/constants/ezkertza-derio-venue.ts (1)
+    267: [100] 'Los menús de boda parten de 100 € + IVA por comensal según el dossier oficial 2026. La casa ofrece 7 menús oficiales (Cantábrico, Vasco, Ez
+
+  src/lib/constants/ezkertza-storytelling-chapters.ts (2)
+    74: [350] 'Espacio tratado fonoabsorbentemente con mantelería de gala. El escenario ideal para el directo solista de Edwin Agudelo (350,00 €) y las en
+    104: [100] ctaText: 'Bloquear Fecha VIP (100 € Deducibles)',
+
+  src/lib/constants/macro-ecosystem-manifest.ts (1)
+    96: [100] kpiFocus: ['Reservas cerradas', 'Depósito 100 €', 'Fecha bloqueada'],
+
+  src/lib/constants/mariachi-faqs.ts (2)
+    33: [350] answer: "Edwin Agudelo está disponible como solista tenor de gran gala (350 €) o como director del Ensamble de Gala Imperial (900 €, mínimo 
+    33: [900] answer: "Edwin Agudelo está disponible como solista tenor de gran gala (350 €) o como director del Ensamble de Gala Imperial (900 €, mínimo 
+
+  src/lib/constants/mariachi-keyword-matrix.ts (2)
+    97: [100] 'reserva mariachi con 100 euros',
+    304: [100] 'que es el deposito de 100 euros',
+
+  src/lib/constants/mariachi-market-intelligence.ts (1)
+    143: [100] 'Depósito Price-Lock de 100 € deducible + lock atómico idempotente.',
+
+  src/lib/constants/mariachi-seo-matrix-400.ts (1)
+    642: [100] "keyword": "mariachi pago senal 100 euros",
+
+  src/lib/constants/seo-data-hydrated.ts (2)
+    985: [350] priceRange: '350€ - 2400€',
+    985: [2400] priceRange: '350€ - 2400€',
+
+  src/lib/constants/vimume-ecosystem.ts (5)
+    211: [350] narrativeThread: "Tarifas base transparentes: Solista 350€, Sexteto 750€, Imperial 1250€, Sesión VIMUME 450€.",
+    211: [750] narrativeThread: "Tarifas base transparentes: Solista 350€, Sexteto 750€, Imperial 1250€, Sesión VIMUME 450€.",
+    211: [450] narrativeThread: "Tarifas base transparentes: Solista 350€, Sexteto 750€, Imperial 1250€, Sesión VIMUME 450€.",
+    331: [100] narrativeThread: "Depósito reembolsable de 100€ que congela el precio y la fecha de tu evento.",
+    427: [600] narrativeThread: "Adjudicación directa para ayuntamientos en <24h y seguro RC de 600.000€.",
+
+  src/lib/data/vampire-service.ts (1)
+    162: [350] priceRange: p.priceRange || (p.basePrice ? `Desde ${p.basePrice} €` : 'Desde 350 €'),
+
+  src/lib/engines/customer-journey-audit.ts (2)
+    91: [100] recommendations.push('Rediseñar flujo de lead caliente hacia Ficha Directa de 1 Proveedor (Fecha -> Rider -> Stripe 100€).');
+    102: [100] violations.push('VIOLACION_CIERRE: Lead de alta temperatura no completó el depósito de 100€ (Price-Lock).');
+
+  src/lib/engines/semantic-intent-matrix.ts (5)
+    191: [100] intent('reserva-directa-deposito-100', 'Bloqueo de fecha con fianza de 100 euros', 'GENERAL', ['pagar fianza 100', 'deposito 100 euros reser
+    191: [100] intent('reserva-directa-deposito-100', 'Bloqueo de fecha con fianza de 100 euros', 'GENERAL', ['pagar fianza 100', 'deposito 100 euros reser
+    191: [100] intent('reserva-directa-deposito-100', 'Bloqueo de fecha con fianza de 100 euros', 'GENERAL', ['pagar fianza 100', 'deposito 100 euros reser
+    191: [100] intent('reserva-directa-deposito-100', 'Bloqueo de fecha con fianza de 100 euros', 'GENERAL', ['pagar fianza 100', 'deposito 100 euros reser
+    279: [100] ? `Lead ${temp}: Intención transaccional detectada. Conducción directa a Golden Path (3 clics máx / 45s) con Price-Lock 100€.`
+
+  src/lib/generateJsonLd.ts (1)
+    20: [0.5] "priceRange": "0.50€ - 3.500€",
+
+  src/lib/governance/constitution-tier1.ts (4)
+    33: [350] patientZeroRef: 'Edwin Agudelo (e78903) · 350 € base / 550 € estándar con 100 km',
+    33: [550] patientZeroRef: 'Edwin Agudelo (e78903) · 350 € base / 550 € estándar con 100 km',
+    33: [100] patientZeroRef: 'Edwin Agudelo (e78903) · 350 € base / 550 € estándar con 100 km',
+    34: [100] sovereignPrinciple: 'Persuasión aristocrática, postura de estatus y Price-Lock con depósito de 100 €.',
+
+  src/lib/legal/contracts/bilateral-otp-generator.ts (1)
+    72: [100] 'Cláusula Price-Lock: Depósito de 100,00 € deducible garantizando tarifa y reserva.',
+
+  src/lib/mariachi/mariachiLandingCatalog.ts (26)
+    78: [350] metaDescription: 'Organiza una serenata mariachi sorpresa con precio cerrado desde 350 € y depósito de 100 € deducible en Stripe. Llegada a 
+    78: [100] metaDescription: 'Organiza una serenata mariachi sorpresa con precio cerrado desde 350 € y depósito de 100 € deducible en Stripe. Llegada a 
+    97: [100] { title: 'Bloquea con 100 €', detail: 'El depósito Price-Lock de Stripe reserva la fecha y es íntegramente deducible del total.' },
+    108: [100] metaDescription: 'Mariachi en directo para bodas y fincas: entrada de novios, cóctel y banquete con ensamble de 6 músicos de gala. Precio ce
+    121: [900] 'Tarifa cerrada desde 900 € con bloqueo atómico de agenda',
+    128: [100] { title: 'Reserva y coordina', detail: 'Depósito de 100 € deducible y coordinación telefónica permanente hasta el día del evento.' },
+    138: [100] metaDescription: 'Pide matrimonio con una serenata mariachi sorpresa a domicilio o en el lugar de la pedida. Precio cerrado, voz tenor de ga
+    150: [100] 'Depósito 100 € deducible y precio cerrado',
+    156: [100] { title: 'Bloquea la fecha', detail: 'Depósito Price-Lock de 100 € que reserva la agenda del solista.' },
+    167: [100] metaDescription: 'Celebra un cumpleaños con mariachi en directo: Las Mañanitas, rancheras y serenata sorpresa. Formatos desde solista hasta 
+    ... 16 mas
+
+  src/lib/matching/artistCalibratorTypes.ts (12)
+    135: [21] ...build('couple', 3, 'Tarifas y Pagos', 21, [
+    136: [100] ['Presupuesto Música en Vivo (€)', 'slider', { min: 0, max: 8000, step: 100, defaultValue: 1000, weight: 3 }],
+    136: [1000] ['Presupuesto Música en Vivo (€)', 'slider', { min: 0, max: 8000, step: 100, defaultValue: 1000, weight: 3 }],
+    137: [350] ['Acepta Caché Base Solista 350 €', 'toggle', { weight: 2 }],
+    138: [450] ['Acepta Caché Formación Media (450-750 €)', 'toggle', { weight: 2 }],
+    138: [750] ['Acepta Caché Formación Media (450-750 €)', 'toggle', { weight: 2 }],
+    143: [100] ['Acepta Price-Lock 100 € Stripe', 'toggle', { weight: 3, isKnockout: true }],
+    200: [350] ['Caché Base (€)', 'slider', { min: 350, max: 3000, step: 50, defaultValue: 350, weight: 3 }],
+    200: [350] ['Caché Base (€)', 'slider', { min: 350, max: 3000, step: 50, defaultValue: 350, weight: 3 }],
+    202: [100] ['Hora Extra (€)', 'slider', { min: 50, max: 500, step: 25, defaultValue: 100, weight: 1 }],
+    ... 2 mas
+
+  src/lib/matching/artistMatcher.ts (2)
+    183: [100] penalize(100, 'El artista exige Price-Lock 100 € Stripe y la pareja no lo acepta', true);
+    183: [100] penalize(100, 'El artista exige Price-Lock 100 € Stripe y la pareja no lo acepta', true);
+
+  src/lib/matching/calibratorTypes.ts (9)
+    226: [1000] ['Presupuesto Total Objetivo (€)', 'slider', { min: 12000, max: 120000, step: 1000, defaultValue: 35000, weight: 3 }],
+    293: [600] ['Canon por Fotógrafo Externo', 'select', { options: ['0 € (libertad)', 'Hasta 300 €', 'Hasta 600 €', 'Inaceptable cualquier canon'], weight
+    346: [15000] ['Ticket Medio Mínimo por Boda (€)', 'slider', { min: 5000, max: 80000, step: 500, defaultValue: 15000, weight: 3 }],
+    347: [15000] ['Ticket Medio Máximo por Boda (€)', 'slider', { min: 15000, max: 150000, step: 500, defaultValue: 60000, weight: 2 }],
+    350: [15000] ['Canon de Alquiler Fijo (€)', 'slider', { min: 0, max: 15000, step: 250, defaultValue: 2500, weight: 1 }],
+    350: [2500] ['Canon de Alquiler Fijo (€)', 'slider', { min: 0, max: 15000, step: 250, defaultValue: 2500, weight: 1 }],
+    351: [15000] ['Gasto Mínimo Obligatorio en Sábado (€)', 'slider', { min: 0, max: 40000, step: 500, defaultValue: 15000, weight: 2 }],
+    353: [100] ['Fianza de Daños Reembolsable (€)', 'slider', { min: 0, max: 5000, step: 100, defaultValue: 500, weight: 1 }],
+    354: [1000] ['Canon por Fotógrafo Externo (€)', 'slider', { min: 0, max: 1000, step: 50, defaultValue: 0, weight: 1 }],
+
+  src/lib/matching/providerServiceCalibratorTypes.ts (6)
+    105: [600] ['Póliza RC Mínima Exigida', 'select', { options: ['300k€', '600k€', '1.2M€'], weight: 1 }],
+    111: [100] ['Presupuesto del Servicio (€)', 'slider', { min: 300, max: 30000, step: 100, defaultValue: 2500, weight: 3 }],
+    111: [2500] ['Presupuesto del Servicio (€)', 'slider', { min: 300, max: 30000, step: 100, defaultValue: 2500, weight: 3 }],
+    113: [100] ['Acepta Price-Lock 100 € Stripe', 'toggle', { weight: 3, isKnockout: true }],
+    170: [600] ['Póliza RC', 'select', { options: ['300k€', '600k€', '1.2M€'], weight: 1 }],
+    177: [100] ['Price-Lock 100 € Stripe', 'toggle', { weight: 3, isKnockout: true }],
+
+  src/lib/matching/providerServiceMatcher.ts (3)
+    187: [100] penalize(100, `Presupuesto de la pareja (${coupleBudget} €) inferior al ticket mínimo del proveedor (${ticketMin} €)`, true);
+    191: [100] penalize(100, 'El proveedor exige Price-Lock 100 € Stripe y la pareja no lo acepta', true);
+    191: [100] penalize(100, 'El proveedor exige Price-Lock 100 € Stripe y la pareja no lo acepta', true);
+
+  src/lib/mcp/fichas-tools.ts (1)
+    465: [100] 'Prepara el enlace determinista de Price-Lock (100 € deducibles, Split 80/10/10) bajo supervisión HITL sin ejecutar cobro autónomo.',
+
+  src/lib/media/banana-prompts-gallery.ts (1)
+    43: [100] caption: 'Directo de gala con Split Soberano 80% Artista. Depósito Price-Lock 100€ en Stripe.',
+
+  src/lib/oracle/quantum-oracle-engine.ts (1)
+    97: [1000] `Tarifa Base Innegociable: Edwin Agudelo ${TARIFA_BASE_SOLISTA_EUR.toFixed(2)} € solista con equipamiento Bose F1 de 1000W`,
+
+  src/lib/oraculo/entity-resolver.ts (1)
+    154: [100] `Suelo canónico inviolable: ${formatEur(TARIFA_BASE_SOLISTA_EUR)} (con cupón de afiliado a < 100 km)`,
+
+  src/lib/oraculo/oracle-refiner.ts (4)
+    179: [12] 4. Seating Planner 3D Pulpetti: Incluido de cortesía (valorado en 190,00 €) para distribuir vuestras mesas de 2 a 12 comensales sin fricción
+    220: [350] 
+    220: [550] 
+    220: [100] 
+
+  src/lib/oraculo/oraculo-canonical-rules-1-50.ts (1)
+    659: [600] 'El pliego técnico-económico con seguro de RC de 600.000 € debe entregarse a Secretaría municipal en un plazo máximo de 72 horas hábiles.',
+
+  src/lib/oraculo/oraculo-canonical-rules-71-80.ts (2)
+    128: [600] title: 'Blindaje con Póliza de Responsabilidad Civil (600.000 € / 1.200.000 €)',
+    130: [600] 'Toda operativa de montaje, sonido, iluminación monumental y estructuras 3D transita amparada por Póliza de Responsabilidad Civil con cobert
+
+  src/lib/oraculo/oraculo-canonical-rules-81-90.ts (1)
+    64: [100] 'El motor de scoring asigna prioridad máxima («VIP_HOT») a toda cotización con aforo superior a 100 comensales o importe superior a 5.000 €,
+
+  src/lib/outreach/organic-outreach-engine.ts (2)
+    36: [100] 2. 10% INFRAESTRUCTURA EAR OS: Cero cuotas de entrada. Pasarela blindada con depósito inmutable de 100€ (Stripe Price-Lock).
+    70: [100] - Cero cuotas de suscripción o alta: Solo cobramos el 10% de infraestructura técnica cuando el cliente cierra una reserva formal con depósit
+
+  src/lib/pricing/group-formats.ts (1)
+    70: [350] hint: 'Voz y guitarra. Base del SSOT (350,00 €).',
+
+  src/lib/providers/universal-provider-simulator.ts (2)
+    416: [350] unitLabel = 'Tarifa Base Solista SSOT (350 €)';
+    433: [850] hasVerifiedBasePrice && provider.basePriceEur ? provider.basePriceEur : 850;
+
+  src/lib/rag/concierge-chips-fifo.ts (2)
+    94: [100] label: 'Bloquear Fecha en Calendario (100 €)',
+    95: [100] prompt: '¿Cómo funciona la fianza Price-Lock de 100 € para bloquear fecha?',
+
+  src/lib/rag/multi-vault-aggregator.ts (1)
+    262: [100] `- Reservas y Conserjería: ${OTZARRETA_KNOWLEDGE_BASE.phone} (eventos con señal de 100 € deducible).`,
+
+  src/lib/rag/provider-context.ts (2)
+    818: [12] `Con nuestro Seating Planner interactivo, incluido sin coste al reservar en el ${INSTITUTIONAL_OTZARRETA_LABEL}, podéis recolocar invitados 
+    819: [12] `Sabemos que en toda boda hay cambios de última hora en las mesas; por eso incluimos sin coste nuestro Seating Planner interactivo. Os permi
+
+  src/lib/reservar/solista-catalog.ts (1)
+    64: [350] 'Voz lírica de alta tesitura para ceremonias nupciales, boleros de gala y grandes celebraciones. Microfonía Shure Axient de estudio. Tarifa 
+
+  src/lib/scoring/leadScoreEngine.ts (1)
+    87: [100] recommendedAction = '⭐ PRIORIDAD ALTA: Despachar propuesta formal con depósito Price-Lock 100 € en Stripe.';
+
+  src/lib/seo/arsenalPoblacionesEngine.ts (55)
+    237: [100] `Equipos homologados con microfonía blindada, reserva de 100 € en Stripe y logística en ${km} km hacia ${town} (${prov}).`,
+    251: [100] `Suministro de audio y video profesional con contrato garantizado mediante señal de 100 € en ${town}.`,
+    471: [100] `La reserva del Arsenal en ${town} se consolida en ${town} abonando una fianza de 100 euros en Stripe bajo SHA-256 en ${prov}.`,
+    472: [100] `Bloquear el equipamiento para ${town} requiere en ${town} únicamente un depósito de 100 euros en Stripe congelando stock en ${prov}.`,
+    473: [100] `Garantizamos la fecha en ${town} sellando en ${town} el contrato con 100 euros de fianza por pasarela bancaria en ${prov}.`,
+    474: [100] `El abono de 100 € de reserva en Stripe para ${town} activa en ${town} la preparación técnica de material en ${prov}.`,
+    475: [100] `Formalizamos la contratación en ${town} deduciendo en ${town} el depósito de 100 euros de la liquidación final en ${prov}.`,
+    476: [100] `Asegurar material audiovisual en ${town} es rápido en ${town}: abonas 100 euros de fianza y recibes el comprobante en ${prov}.`,
+    477: [100] `Sellamos tarifas para ${town} mediante sistema Price-Lock en ${town} tras abonar fianza de 100 euros en Stripe en ${prov}.`,
+    478: [100] `El compromiso contractual en ${town} queda blindado en ${town} con un depósito de 100 euros garantizando equipos en ${prov}.`,
+    ... 45 mas
+
+  src/lib/seo/otzarreta-dominance-engine.ts (1)
+    677: [350] hook: 'grupos desde 40 € por comensal disponen de salones modulables para 50 a 200 invitados y hasta 350 en finca',
+
+  src/lib/seo/searchIntentEngine.ts (1)
+    196: [350] dreamOutcome: 'Solista de conservatorio (Edwin Agudelo, 350€) con microfonía Shure y precio congelado por Price-Lock SHA-256.'
+
+  src/lib/seo/sitemapIntentCrossEngine.ts (5)
+    41: [350] price: '350 €',
+    57: [450] price: '450 €',
+    65: [750] price: '750 €',
+    186: [350] priceFormatted: 'Desde 350 €',
+    191: [100] highlightText: 'Infraestructura técnica para bodas y galas con depósito protegido de 100 € en Stripe y Split 80/10/10.',
+
+  src/lib/services/ad_engine/AdWordsEngine.ts (7)
+    106: [350] 'Edwin Agudelo Solista 350€', // 26 chars
+    116: [350] 'Bono directo de 150€ en complementos: flores de gala o sombrero charro. Reserva 350€.', // 86 chars
+    140: [350] 'Tarifa Base 350€', // 16 chars
+    169: [350] 'Edwin Agudelo Solista 350€', // 26 chars
+    176: [350] 'Edwin Agudelo Tenor: boleros y rancheras inolvidables con sonido Bose HiFi. Tarifa 350€.', // 88 chars
+    230: [750] 'Mariachi Bodas Madrid 750€', // 26 chars
+    262: [350] values: ['Quinteto Pro (5M)', 'Ensamble Gran Gala (7M)', 'Solista Premium (350€)']
+
+  src/lib/services/marketplace/buybox-matching-engine.ts (1)
+    297: [75] ? '🔥 It\'s a Match Perfecto: Aforo, acústica < 75 dB, tarifa SSOT y consentimiento bilateral sincronizados con AirCover de Gala activo.'
+
+  src/lib/video-factory/banana-prompts-library.ts (1)
+    479: [100] narrativeSubtitle: "GARANTÍA MUTUA · DEPÓSITO 100€ DEDUCIBLE",
+
+  src/lib/vimume/b2gArsenalTenderRadar.ts (1)
+    227: [21] - **IVA (21%):** ${vatAmount.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
+
+  src/lib/whatsapp/whatsapp-dispatch.ts (1)
+    59: [100] • *Garantía:* Depósito Price-Lock 100 € en Stripe (SHA-256)
+
+  src/modules/SClassScreens/AllianceNetwork.tsx (1)
+    34: [12] { id: '1', name: 'Finca La Esmeralda', type: 'Finca', location: 'Madrid', rating: 4.9, leadsProvided: 12, revenueGenerated: '€84.000', statu
+
+Reparacion: importa la constante del SSOT (@/lib/constants/ear-os-ssot)
+o, si es tarifa operativa, de @/lib/ssot-v15/00-constitution.
+VEREDICTO: FAIL

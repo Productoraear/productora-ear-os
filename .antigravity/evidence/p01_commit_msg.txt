@@ -1,0 +1,38 @@
+fix(p01): separar codigo/copy y congelar deuda historica en baseline
+
+El gate audit:no-magic-money bloqueaba el repo por 663 literales en 247
+ficheros, mezclando dos problemas distintos: dinero escrito en CODIGO
+ejecutable (fuente de verdad paralela, INV-10) y copy monetario heredado
+dentro de strings (deuda de redaccion).
+
+Motor (scripts/audit_no_magic_money.ts)
+- Anade un mapa de procedencia que anota, caracter a caracter, si el numero
+  venia de codigo o de un string/JSX. La clasificacion deja de depender del
+  numero de linea.
+- Familia `code`  -> exit 1 SIEMPRE (no se congela).
+- Familia `copy`  -> exit 1 solo si la huella no esta en el baseline.
+- Nuevo `--update-baseline` (sellado manual, jamas en CI) y `--json`.
+- Cierra 6 clases de falso positivo documentadas: umbral de progreso `>= 100`,
+  alcance `?? N`, `size={12}`, `spaceBefore`, sufijos `*Pct` y el peso de
+  `penalize(100, ...)`.
+
+Baseline (scripts/audit_no_magic_money.baseline.json)
+- 484 huellas (fichero|valor|fragmento normalizado, sin linea) que congelan la
+  deuda de copy heredada. Sonda real ejecutada y borrada: un `'Desde 600 EUR'`
+  nuevo o un `priceCents: 14250` rompen el CI (VEREDICTO: FAIL).
+
+Codigo depurado (35 ficheros)
+- 89 literales de codigo migrados a ear-os-ssot.ts / pricing-catalog.ts.
+  Criticos: artist-360-contract.ts:194 (LIMITE_SPL_DB), chatGuard.ts:355
+  (TARIFA_BASE_SOLISTA_EUR), LuxuryMarketplaceExperience.tsx:239-241
+  (DEPOSITO_STRIPE_EUR / WATTS_PER_PAX), mas Mariachi, WhatsApp y Checkout.
+- FreeViabilityScanner.tsx publicaba logistica FUERA del SSOT (50 km / 1,50
+  EUR/km / 120 EUR hotel): ahora consume SSOT y audit:tariff-copy pasa de
+  `en deriva: 1` a `en deriva: 0` (JUR-1).
+
+Compuertas: audit:no-magic-money PASS (0 codigo, 0 copy nueva, 484
+congeladas) · audit:tariff-copy PASS informativo · verify:pricing 33/33 ·
+audit:ssot hash cce29f65 intacto · typecheck Exit 0 · lint 0 errors.
+
+Sin push. Zona Cero, prisma/schema.prisma, .env.local y 2FA_ENROLL.txt
+intactos.

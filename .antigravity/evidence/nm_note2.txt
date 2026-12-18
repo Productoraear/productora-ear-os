@@ -1,0 +1,1 @@
+/** Fragmentos de ruta exentos (tests, seeds, fixtures, mocks). */

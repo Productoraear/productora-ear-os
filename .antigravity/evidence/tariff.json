@@ -1,0 +1,338 @@
+{
+  "engine": "audit_tariff_copy_drift.cjs",
+  "generatedAt": "2026-12-11T20:02:48.785Z",
+  "concurrency": 16,
+  "fileTimeoutMs": 15000,
+  "scanBudgetMs": 180000,
+  "elapsedMs": 1456,
+  "budgetExhausted": false,
+  "filesDiscovered": 3073,
+  "filesScanned": 3073,
+  "unreadableFiles": [],
+  "canonicalRateEurPerKm": 0.5,
+  "canonicalLabel": "0,50 €/km",
+  "mentionsTotal": 505,
+  "mentionsAligned": 153,
+  "mentionsDrifted": 0,
+  "filesWithDrift": 0,
+  "driftByRate": {},
+  "topDriftFiles": [],
+  "canonicalFranchiseKm": 100,
+  "canonicalHotelEur": 80,
+  "canonicalBaseEur": 350,
+  "canonicalHotelThresholdKm": 200,
+  "franchise": {
+    "mentions": 154,
+    "drifted": 75,
+    "values": {
+      "20": 1,
+      "25": 1,
+      "30": 3,
+      "40": 1,
+      "50": 67,
+      "100": 79,
+      "101": 2
+    },
+    "topFiles": [
+      {
+        "file": "src/lib/constants/global-ssot.ts",
+        "count": 4
+      },
+      {
+        "file": "src/components/artists/ArtistCinematicProfile.tsx",
+        "count": 2
+      },
+      {
+        "file": "src/components/artists/ArtistPanel360.tsx",
+        "count": 2
+      },
+      {
+        "file": "src/components/hubs/SovereignIntentHubView.tsx",
+        "count": 2
+      },
+      {
+        "file": "src/data/artists/productora-ear-e78903-full.ts",
+        "count": 2
+      },
+      {
+        "file": "src/lib/constants/mariachi-faqs.ts",
+        "count": 2
+      },
+      {
+        "file": "src/lib/logistics/rescueFleetEngine.ts",
+        "count": 2
+      },
+      {
+        "file": "src/lib/providers/universal-provider-simulator.ts",
+        "count": 2
+      },
+      {
+        "file": "scripts/audit_no_magic_money.ts",
+        "count": 2
+      },
+      {
+        "file": "scripts/omega_register_wave_38.cjs",
+        "count": 2
+      },
+      {
+        "file": "scripts/verify_pricing_ssot_unification.ts",
+        "count": 2
+      },
+      {
+        "file": "scripts/verify_provider_origin_separation.ts",
+        "count": 2
+      }
+    ],
+    "samples": [
+      {
+        "file": "src/app/(public)/alquiler/page.tsx",
+        "line": 205,
+        "value": 50,
+        "text": "<span className=\"text-[#00e5ff]\">▸</span> Logística S-Class 0,50 €/km desde km 50"
+      },
+      {
+        "file": "src/app/(public)/arroces/page.tsx",
+        "line": 789,
+        "value": 30,
+        "text": "{logisticsTotal === 0 ? '0,00 € (Radio 30 km incluido)' : `${logisticsTotal.toFixed(2)} €`}"
+      },
+      {
+        "file": "src/app/(public)/artistas/edwin-agudelo/page.tsx",
+        "line": 296,
+        "value": 50,
+        "text": "Caché oficial multiformato, cálculo automático de desplazamiento (0,50 €/km desde km 50), reproductor multimedia de alta fidelidad, registro ISRC y Split Sobera"
+      },
+      {
+        "file": "src/app/(public)/artistas/mariachis/page.tsx",
+        "line": 293,
+        "value": 50,
+        "text": "Calculamos el kilometraje real desde el punto de partida hasta tu evento: 0,50 €/km a partir del km 50."
+      },
+      {
+        "file": "src/app/(public)/artistas/provincias/ArtistasProvinciasClient.tsx",
+        "line": 327,
+        "value": 50,
+        "text": "0,50 €/km desde Méntrida a partir del km 50. Suplemento +80 € solo"
+      },
+      {
+        "file": "src/app/(public)/artistas/representacion/page.tsx",
+        "line": 86,
+        "value": 50,
+        "text": "'0,50 €/km a partir del km 50 (+80 € suplemento hotelero si fin ≥ 1:00 AM o distancia > 200 km).',"
+      },
+      {
+        "file": "src/app/(public)/checkout/presupuesto/page.tsx",
+        "line": 417,
+        "value": 50,
+        "text": "// Logística canónica SSOT: franquicia de 50 km + hotel por >200 km o madrugada."
+      },
+      {
+        "file": "src/app/(public)/comparar/page.tsx",
+        "line": 48,
+        "value": 50,
+        "text": "'0,50 €/km exactos desde Méntrida a partir del km 50 (+80 € hotel si fin >= 1:00 AM o > 200 km)',"
+      },
+      {
+        "file": "src/app/(public)/sos-rescate/layout.tsx",
+        "line": 6,
+        "value": 50,
+        "text": "'Refuerzo inmediato de sonido, iluminación y escenario ante caídas de etapa o crecimiento inesperado de PAX. Cubicaje calibrado, ETA por distancia haversine y c"
+      },
+      {
+        "file": "src/app/(public)/sos-rescate/page.tsx",
+        "line": 115,
+        "value": 50,
+        "text": "Logística desde Méntrida a partir del km 50 con tarifa por"
+      }
+    ]
+  },
+  "hotel": {
+    "mentions": 83,
+    "drifted": 26,
+    "values": {
+      "80": 57,
+      "120": 26
+    },
+    "topFiles": [
+      {
+        "file": "scripts/stress_finca_m3_challenger1.ts",
+        "count": 4
+      },
+      {
+        "file": "scripts/adversarial_artist_360_test.ts",
+        "count": 3
+      },
+      {
+        "file": "scripts/build_sitemap_23k_intent_matrix.cjs",
+        "count": 2
+      },
+      {
+        "file": "scripts/stress_ui_artist_360.ts",
+        "count": 2
+      },
+      {
+        "file": "src/app/(public)/dominancia/page.tsx",
+        "count": 1
+      },
+      {
+        "file": "src/app/(public)/mariachis/red/[provincia]/page.tsx",
+        "count": 1
+      },
+      {
+        "file": "src/app/components/SClassScreens/BespokeTemplate.tsx",
+        "count": 1
+      },
+      {
+        "file": "src/data/neural-providers.ts",
+        "count": 1
+      },
+      {
+        "file": "src/data/telemetry/SITEMAP_23K_INTENT_MATRIX_DOSSIER.md",
+        "count": 1
+      },
+      {
+        "file": "src/features/search/utils/mentridaDistanceEngine.ts",
+        "count": 1
+      },
+      {
+        "file": "src/lib/providers/universal-provider-simulator.ts",
+        "count": 1
+      },
+      {
+        "file": ".cursorrules",
+        "count": 1
+      }
+    ],
+    "samples": [
+      {
+        "file": "src/app/(public)/dominancia/page.tsx",
+        "line": 703,
+        "value": 120,
+        "text": "Tarifa de 0,50 €/km calculada automáticamente con GPS real y suplemento de hotel de 120 € si el evento"
+      },
+      {
+        "file": "src/app/(public)/mariachis/red/[provincia]/page.tsx",
+        "line": 404,
+        "value": 120,
+        "text": "50 y 120 € de hotel cuando procede).{' '}"
+      },
+      {
+        "file": "src/app/components/SClassScreens/BespokeTemplate.tsx",
+        "line": 308,
+        "value": 120,
+        "text": "a: `La logística está completamente estandarizada: 0,50 €/km a partir del km 50. Para distancias superiores a 200 km o actuaciones que finalizan después de las "
+      },
+      {
+        "file": "src/data/neural-providers.ts",
+        "line": 19,
+        "value": 120,
+        "text": "{\"id\": \"ssot-logistica-hotel\", \"name\": \"Ruta Larga S-Class (>200km) + Hotel\", \"category\": \"Logística\", \"subcategory\": \"Desplazamiento Peninsular\", \"price\": 270,"
+      },
+      {
+        "file": "src/data/telemetry/SITEMAP_23K_INTENT_MATRIX_DOSSIER.md",
+        "line": 26,
+        "value": 120,
+        "text": "1. **Hub Méntrida**: Aplica **exclusivamente** a **Edwin Agudelo** y empresas con base operativa en Méntrida. Tarifa: 0,50 €/km a partir del km 50 (+120 € hotel"
+      },
+      {
+        "file": "src/features/search/utils/mentridaDistanceEngine.ts",
+        "line": 190,
+        "value": 120,
+        "text": "* - +120,00 € hotel si fin >= 1:00 AM o km > 200"
+      },
+      {
+        "file": "src/lib/providers/universal-provider-simulator.ts",
+        "line": 11,
+        "value": 120,
+        "text": "*     (0,50 €/km > 50 km, hotel 120 € > 200 km o cierre >= 03:00) y rider"
+      },
+      {
+        "file": ".cursorrules",
+        "line": 16,
+        "value": 120,
+        "text": "- Negocio SSOT: Edwin Agudelo Solista 350€, Split 80/10/10, Depósito Stripe 100€ (Price-Lock SHA-256), Logística 0.50€/km a partir de km 50 (+120€ hotel si >200"
+      },
+      {
+        "file": "scripts/adversarial_artist_360_test.ts",
+        "line": 136,
+        "value": 120,
+        "text": "assert(qH200Plus.hotelSupplementEur === 120, '200.01 km triggers 120 € hotel supplement regardless of hour');"
+      },
+      {
+        "file": "scripts/adversarial_artist_360_test.ts",
+        "line": 140,
+        "value": 120,
+        "text": "assert(qH3am.hotelSupplementEur === 120, 'Finishing at 3:00 AM triggers 120 € hotel supplement regardless of distance');"
+      }
+    ]
+  },
+  "baseLadder": {
+    "mentions": 115,
+    "drifted": 6,
+    "topFiles": [
+      {
+        "file": "src/app/(public)/dominancia/page.tsx",
+        "count": 1
+      },
+      {
+        "file": "src/app/artistas/ArtistasNationalCatalogClient.tsx",
+        "count": 1
+      },
+      {
+        "file": "src/components/seo/GeoStructuredData.tsx",
+        "count": 1
+      },
+      {
+        "file": "src/lib/mariachi/centralita-call-to-cash.ts",
+        "count": 1
+      },
+      {
+        "file": "scripts/e2e_tier1_p0_suite.ts",
+        "count": 1
+      },
+      {
+        "file": "scripts/verify_agentic_rag_pipeline.ts",
+        "count": 1
+      }
+    ],
+    "samples": [
+      {
+        "file": "src/app/(public)/dominancia/page.tsx",
+        "line": 111,
+        "value": 150,
+        "text": "q: 'Un solista o DJ me cobra 150 € en otro portal, ¿por qué Edwin Agudelo cuesta 350 €?',"
+      },
+      {
+        "file": "src/app/artistas/ArtistasNationalCatalogClient.tsx",
+        "line": 650,
+        "value": 550,
+        "text": "Cantante, tenor lírico y compositor con más de 25 años de oficio escénico. Show Solista Premium (550 €, 100 km incluidos) con acústica Bose de alta fidelidad, r"
+      },
+      {
+        "file": "src/components/seo/GeoStructuredData.tsx",
+        "line": 205,
+        "value": 450,
+        "text": "answer: 'El servicio DJ Bodas S-Class tiene una tarifa base desde 450 € para la barra libre (3-4 horas). Incluye cabina Pioneer DJ Opus Quad/Nexus, sonido Bose "
+      },
+      {
+        "file": "src/lib/mariachi/centralita-call-to-cash.ts",
+        "line": 372,
+        "value": 550,
+        "text": "// Jamás se aplica la tarifa de solista (550 € / 350 €) ni los 100 km de Edwin."
+      },
+      {
+        "file": "scripts/e2e_tier1_p0_suite.ts",
+        "line": 515,
+        "value": 550,
+        "text": "await runCase('T1_F4_06', 'T1', 'F4', 'calculateSolistaQuote applies 550 € standard vs 350 € affiliate coupon with 100 km included', () => {"
+      },
+      {
+        "file": "scripts/verify_agentic_rag_pipeline.ts",
+        "line": 8,
+        "value": 550,
+        "text": "*   · Test 2 (Edwin Agudelo): Solista -> Cotiza 550 € catálogo / 350 € suelo"
+      }
+    ]
+  },
+  "totalDrift": 107
+}

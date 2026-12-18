@@ -1,0 +1,46 @@
+﻿P1 /api/mcp GET anonimo
+  STATUS=401
+  BODY={"error":"Unauthorized: Missing or invalid token"}
+P2 /api/mcp GET cookie forjada
+  STATUS=503
+  BODY={"error":"System Error: Admin service not configured"}
+P3 /api/mcp POST anonimo
+  STATUS=401
+  BODY={"error":"Unauthorized: Missing or invalid token"}
+P4 /api/admin/cockpit anonimo
+  STATUS=401
+  BODY={"error":"Unauthorized: Missing or invalid token"}
+P5 /api/admin/treasury anonimo
+  STATUS=401
+  BODY={"error":"Unauthorized: Missing or invalid token"}
+P6 /api/admin/session anonimo
+  STATUS=401
+  BODY={"error":"Unauthorized: Missing or invalid token"}
+P7 /api/admin/cockpit cookie forjada
+  STATUS=503
+  BODY={"error":"System Error: Admin service not configured"}
+P8 B2G ceiling 99999
+  STATUS=400
+  BODY={"error":"El monto (amount) debe ser un n├║mero estricto menor a 14.250 Ôé¼ (Art. 118 LCSP)"}
+P9 B2G ceiling 14251
+  STATUS=400
+  BODY={"error":"El monto (amount) debe ser un n├║mero estricto menor a 14.250 Ôé¼ (Art. 118 LCSP)"}
+P10 B2G ceiling 14250 (limite exacto)
+  STATUS=400
+  BODY={"error":"El monto (amount) debe ser un n├║mero estricto menor a 14.250 Ôé¼ (Art. 118 LCSP)"}
+P11 home /
+  STATUS=200
+  BODY=<!DOCTYPE html><html lang="es" class="dark scroll-smooth syne_ee95831e-module__ws21YG__variable montserrat_b134d90f-module__tekKUG__variable inter_4ab334ca-module__OPx7bG__variable jetbrains_mono_7ea1d0f9-module__6GV5LG__variable"><head><meta charSet="utf-8"/><meta name="viewport" content="width=dev
+
+--- RESUMEN ---
+ 401  P1 /api/mcp GET anonimo
+ 503  P2 /api/mcp GET cookie forjada
+ 401  P3 /api/mcp POST anonimo
+ 401  P4 /api/admin/cockpit anonimo
+ 401  P5 /api/admin/treasury anonimo
+ 401  P6 /api/admin/session anonimo
+ 503  P7 /api/admin/cockpit cookie forjada
+ 400  P8 B2G ceiling 99999
+ 400  P9 B2G ceiling 14251
+ 400  P10 B2G ceiling 14250 (limite exacto)
+ 200  P11 home /

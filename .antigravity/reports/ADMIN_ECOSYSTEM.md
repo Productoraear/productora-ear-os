@@ -4,7 +4,7 @@
 > Fuente única de verdad: `src/lib/config/admin-navigation.ts`.
 
 - Módulos registrados en el SSOT: **32**
-- Páginas reales bajo (admin)/admin: **36**
+- Páginas reales bajo (admin)/admin: **37**
 - Violaciones: **0**
 
 ## Módulos registrados
@@ -48,6 +48,7 @@
 - `/admin/afiliados`
 - `/admin/agentes`
 - `/admin/arena`
+- `/admin/artistas`
 - `/admin/calibrador-proveedores`
 - `/admin/call-center`
 - `/admin/cockpit`

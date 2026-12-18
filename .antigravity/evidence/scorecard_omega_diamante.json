@@ -1,6 +1,6 @@
 {
   "schema": "ear-os/omega-rojo-scorecard/1.0",
-  "generated_at": "2026-12-11T11:49:54.306Z",
+  "generated_at": "2026-12-17T18:05:27.119Z",
   "root": "D:\\EAR_OS_V2\\EAR_OS_V2",
   "score": "20/20",
   "verdict": "VERDE",
@@ -79,7 +79,7 @@
       "p0": true,
       "label": "0 secreto alcanzable desde cliente (INV-07)",
       "status": "VERIFICADO",
-      "detail": "935 ficheros \"use client\" escaneados, 0 secreto de servidor"
+      "detail": "959 ficheros \"use client\" escaneados, 0 secreto de servidor"
     },
     {
       "n": 9,

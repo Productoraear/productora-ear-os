@@ -1,0 +1,12 @@
+  // 2. Empresas / MICE / Corporativo (Factura NIF + formatos 6+ con audio multipista)
+  if (
+    /\b(?:empresa|empresas|corporativ|congreso|convencion|mice|factura|cif|nif|cena\s+de\s+empresa|evento\s+empresarial|marca|agencia|directivos)\b/.test(
+      q,
+    )
+  ) {
+    return {
+      vertical: 'empresas',
+      matched: true,
+      protocolCode: 'PROTOCOLO_CORPORATIVO_MULTIPISTA',
+      centralitaPhone: CENTRALITA_EAR_OS,
+      recommendedBasePriceEur: grupo6Eur,

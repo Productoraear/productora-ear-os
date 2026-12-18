@@ -1,17 +1,74 @@
 ═══ AUDITORÍA DE DERIVA TARIFARIA (COPY vs SSOT) ═══
-generatedAt        : 2026-12-11T11:48:53.101Z
+generatedAt        : 2026-12-17T18:05:08.703Z
 engine             : audit_tariff_copy_drift.cjs
 concurrency        : 16
 fileTimeoutMs      : 15000
-elapsedMs          : 11361
+elapsedMs          : 1130
 budgetExhausted    : false
-filesDiscovered    : 3063
-filesScanned       : 3063
+filesDiscovered    : 3165
+filesScanned       : 3165
 unreadableFiles    : 0
 canonicalRateEurKm : 0,50 €/km
-mentionsTotal      : 151
-mentionsAligned    : 151
+mentionsTotal      : 771
+mentionsAligned    : 145
 mentionsDrifted    : 0
 filesWithDrift     : 0
 driftByRate        : {}
-verdict            : SIN_DERIVA
+canonicalFranchise : 100 km
+canonicalHotelEur  : 80 €
+canonicalBaseEur   : 350 €
+franchiseMentions  : 257 (deriva 117) {"20":2,"25":2,"30":10,"40":1,"50":99,"100":140,"101":3}
+hotelMentions      : 144 (deriva 51) {"80":93,"120":51}
+baseMentions       : 173 (deriva 3)
+  franquicia 8 × src/lib/constants/global-ssot.ts
+  franquicia 4 × src/components/artists/ArtistCinematicProfile.tsx
+  franquicia 4 × src/components/artists/ArtistPanel360.tsx
+  franquicia 4 × src/components/hubs/SovereignIntentHubView.tsx
+  franquicia 4 × src/data/artists/productora-ear-e78903-full.ts
+  franquicia 4 × src/lib/logistics/rescueFleetEngine.ts
+  franquicia 4 × src/lib/providers/universal-provider-simulator.ts
+  franquicia 4 × scripts/audit_no_magic_money.ts
+  franquicia 4 × scripts/verify_provider_origin_separation.ts
+  franquicia 2 × src/app/(public)/arroces/page.tsx
+  franquicia 2 × src/app/(public)/arsenal/[...slug]/page.tsx
+  franquicia 2 × src/app/(public)/arsenal/[equipo]/[provincia]/page.tsx
+  hotel 6 × scripts/adversarial_artist_360_test.ts
+  hotel 6 × scripts/stress_finca_m3_challenger1.ts
+  hotel 4 × scripts/build_sitemap_23k_intent_matrix.cjs
+  hotel 4 × scripts/stress_ui_artist_360.ts
+  hotel 2 × src/app/(public)/mariachis/red/[provincia]/page.tsx
+  hotel 2 × src/data/telemetry/SITEMAP_23K_INTENT_MATRIX_DOSSIER.md
+  hotel 2 × src/features/search/utils/mentridaDistanceEngine.ts
+  hotel 2 × src/lib/providers/universal-provider-simulator.ts
+  hotel 2 × .cursorrules
+  hotel 2 × scripts/e2e_tier1_p0_suite.ts
+  hotel 2 × scripts/test-airbnb-booking-filters.ts
+  hotel 2 × scripts/test_challenger_m1_iter2.ts
+  suelo 1 × src/app/(public)/dominancia/page.tsx
+  suelo 1 × src/components/seo/GeoStructuredData.tsx
+  suelo 1 × scripts/verify_agentic_rag_pipeline.ts
+tierMentions       : 52 (deriva 21) esperado {"grupo-6-mariachi":600,"quinteto-750-mariachi":750,"grupo-9-mariachi-pro":900,"grupo-13-mariachi-premium":1300}
+  escalon 2 × src/app/(public)/dominancia/page.tsx
+  escalon 2 × src/app/reservar/page.tsx
+  escalon 2 × src/components/pricing/SClassPricingTerminal.tsx
+  escalon 2 × src/components/programmatic/SemanticBlockRenderer.tsx
+  escalon 1 × src/app/(public)/[vertical]/[intent]/page.tsx
+  escalon 1 × src/app/(public)/artistas/mariachis/page.tsx
+  escalon 1 × src/app/actions/agenticWorkflowActions.ts
+  escalon 1 × src/app/api/concierge/chat/route.ts
+  escalon 1 × src/app/api/reservar/solista/deposit/route.ts
+  escalon 1 × src/app/artistas/ArtistasNationalCatalogClient.tsx
+  escalon 1 × src/components/oraculo/OraculoPublicDrawer.tsx
+  escalon 1 × src/lib/agents/context/provider-context.ts
+  L24 [1800] { vertical: 'bodas', intent: 'mariachi-bodas-precios-espana', title: 'Mariachi para Bodas en España | Precios y Repertorio', description: 'Grupo mariachi profes
+  L29 [1300] 'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamble 900€, Gala Imperi
+  L906 [490] <option value="mariachi_trio">Mariachi Trío Acústico (490,00 €)</option>
+  L907 [650] <option value="mariachi_poker">Mariachi Cuarteto Clásico (650,00 €)</option>
+  L354 [350] metaDescription: `Garantiza una acústica impecable en tu boda en Toledo. Microfonía Shure Axient, L-Acoustics y ensamble mariachi/solista desde 350€. Bloquea fe
+  L505 [2200] *   Solista 350 € · Cuarteto 600 € · Sexteto 900 € · Pro 1.450 € · Monumental 2.200 € - 2.800 €
+  L193 [1300] // Un importe manipulado —350 € para un ensamble de 1.300 €— deja de llegar
+  L819 [1300] Calcula el kilometraje real (0,50 €/km), elige entre los 4 formatos homologados (Solista 350€, Cuarteto 600€, Gran Ensamble 900€, Gala Imperial 1.300€), configu
+  L45 [550] Contratación directa del tenor lírico Edwin Agudelo (Solista Premium 350€), Mariachis (Trío 550€, Quinteto 850€, Ensamble 13p 1.300€) y Cuartetos de Gala.
+  L45 [850] Contratación directa del tenor lírico Edwin Agudelo (Solista Premium 350€), Mariachis (Trío 550€, Quinteto 850€, Ensamble 13p 1.300€) y Cuartetos de Gala.
+totalDrift         : 192
+verdict            : DERIVA_DETECTADA
