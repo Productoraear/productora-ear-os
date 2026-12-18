@@ -48,9 +48,14 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
   const rawCat =
     firstParam(resolved.cat) ||
     firstParam(resolved.categoria) ||
-    firstParam(resolved.category);
+    firstParam(resolved.category) ||
+    firstParam(resolved.subsector) ||
+    firstParam(resolved.vertical);
   const rawSubcat =
-    firstParam(resolved.subcat) || firstParam(resolved.subcategory) || 'all';
+    firstParam(resolved.subcat) ||
+    firstParam(resolved.subcategory) ||
+    firstParam(resolved.subsector) ||
+    'all';
   const rawProv =
     firstParam(resolved.provincia) ||
     firstParam(resolved.province) ||

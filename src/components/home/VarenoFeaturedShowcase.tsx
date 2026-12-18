@@ -9,8 +9,10 @@ import {
   SceneRule,
 } from '@/components/home/SceneDirectorProvider';
 import {
+  ALL_SECTOR_ITEMS,
   CORE_SEARCH_CATEGORIES,
   OPEN_COMMAND_PALETTE_EVENT,
+  normalizeSearchText,
 } from '@/components/search/PublicCommandPalette';
 import {
   HERO_VARIANTS,
@@ -232,12 +234,18 @@ export function VarenoFeaturedShowcase({
   const [filmOpen, setFilmOpen] = useState<boolean>(false);
 
   const filteredQuickCategories = useMemo(() => {
-    const q = quickQuery.trim().toLowerCase();
+    const q = normalizeSearchText(quickQuery);
     if (!q) return CORE_SEARCH_CATEGORIES;
-    return CORE_SEARCH_CATEGORIES.filter(
-      (cat) =>
-        cat.label.toLowerCase().includes(q) ||
-        cat.subtitle.toLowerCase().includes(q),
+    return CORE_SEARCH_CATEGORIES.filter((cat) =>
+      normalizeSearchText(`${cat.label} ${cat.subtitle}`).includes(q),
+    );
+  }, [quickQuery]);
+
+  const filteredQuickSectors = useMemo(() => {
+    const q = normalizeSearchText(quickQuery);
+    if (!q) return ALL_SECTOR_ITEMS;
+    return ALL_SECTOR_ITEMS.filter((item) =>
+      normalizeSearchText(`${item.label} ${item.subtitle} ${item.subsector ?? ''}`).includes(q),
     );
   }, [quickQuery]);
 
@@ -455,46 +463,77 @@ export function VarenoFeaturedShowcase({
                   <div
                     id="home-search-categories-popover"
                     role="listbox"
-                    aria-label="Categorías y accesos rápidos"
+                    aria-label="Macro-verticales y sectores del catálogo"
                     className="absolute left-0 right-0 top-full z-40 mt-1.5 rounded-[2px] border border-[#4A473F] bg-[#11110F] shadow-2xl"
                   >
-                    <div className="border-b border-[#2B2A26] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A6A299]">
-                      Categorías y accesos rápidos
+                    <div className="flex items-center justify-between border-b border-[#2B2A26] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A6A299]">
+                      <span>6 Macro-verticales y todos los sectores</span>
+                      <span className="tabular-nums text-[#FFEEC8]">
+                        {filteredQuickCategories.length + filteredQuickSectors.length}
+                      </span>
                     </div>
-                    <ul className="max-h-72 overflow-y-auto divide-y divide-[#2B2A26]/70">
-                      {filteredQuickCategories.map((cat) => (
-                        <li key={cat.id}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setPopoverOpen(false);
-                              const params = new URLSearchParams();
-                              if (selectedProvince) params.set('provincia', selectedProvince);
-                              if (quickDate) params.set('fecha', quickDate);
-                              const targetUrl = new URL(cat.href, 'https://www.productoraear.com');
-                              params.forEach((v, k) => {
-                                if (!targetUrl.searchParams.has(k)) {
-                                  targetUrl.searchParams.set(k, v);
-                                }
-                              });
-                              router.push(`${targetUrl.pathname}${targetUrl.search}`);
-                            }}
-                            className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[#1A1A17]"
-                          >
-                            <div className="min-w-0">
-                              <p className="text-xs font-medium text-[#FFFBF2]">{cat.label}</p>
-                              <p className="truncate text-[11px] text-[#A6A299]">{cat.subtitle}</p>
-                            </div>
-                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
-                          </button>
-                        </li>
-                      ))}
-                      {filteredQuickCategories.length === 0 && (
-                        <li className="px-3 py-3 text-xs text-[#A6A299]">
-                          Sin categoría exacta. Pulsa <span className="font-mono text-[#FFEEC8]">Buscar</span> para filtrar todo el catálogo.
-                        </li>
+                    <div className="max-h-[340px] overflow-y-auto">
+                      {filteredQuickCategories.length > 0 && (
+                        <div className="grid grid-cols-1 gap-1 border-b border-[#2B2A26] p-2 sm:grid-cols-2">
+                          {filteredQuickCategories.map((cat) => (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onClick={() => {
+                                setPopoverOpen(false);
+                                const params = new URLSearchParams();
+                                if (cat.vertical) params.set('vertical', cat.vertical);
+                                if (cat.subsector) params.set('subsector', cat.subsector);
+                                if (selectedProvince) params.set('provincia', selectedProvince);
+                                if (quickDate) params.set('fecha', quickDate);
+                                router.push(`/proveedores?${params.toString()}`);
+                              }}
+                              className="flex items-center justify-between gap-2 rounded-[2px] border border-[#2B2A26] bg-[#151512] px-2.5 py-2 text-left transition-colors hover:border-[#FFEEC8]/60 hover:bg-[#1A1A17]"
+                            >
+                              <div className="min-w-0">
+                                <p className="truncate text-xs font-medium text-[#FFFBF2]">{cat.label}</p>
+                                <p className="truncate text-[10px] text-[#A6A299]">{cat.subtitle}</p>
+                              </div>
+                              <ArrowRight className="h-3 w-3 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
+                            </button>
+                          ))}
+                        </div>
                       )}
-                    </ul>
+
+                      {filteredQuickSectors.length > 0 && (
+                        <div className="p-2.5">
+                          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A6A299]">
+                            Sectores y subcategorías ({filteredQuickSectors.length})
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {filteredQuickSectors.map((sector) => (
+                              <button
+                                key={sector.id}
+                                type="button"
+                                onClick={() => {
+                                  setPopoverOpen(false);
+                                  const params = new URLSearchParams();
+                                  if (sector.vertical) params.set('vertical', sector.vertical);
+                                  if (sector.subsector) params.set('subsector', sector.subsector);
+                                  if (selectedProvince) params.set('provincia', selectedProvince);
+                                  if (quickDate) params.set('fecha', quickDate);
+                                  router.push(`/proveedores?${params.toString()}`);
+                                }}
+                                className="rounded-[2px] border border-[#4A473F] bg-[#080807] px-2.5 py-1 text-[11px] text-[#D6D3CC] transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
+                              >
+                                {sector.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {filteredQuickCategories.length === 0 && filteredQuickSectors.length === 0 && (
+                        <div className="px-3 py-4 text-xs text-[#A6A299]">
+                          Sin sector exacto para &ldquo;{quickQuery.trim()}&rdquo;. Pulsa <span className="font-mono text-[#FFEEC8]">Buscar</span> para filtrar todo el catálogo.
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>

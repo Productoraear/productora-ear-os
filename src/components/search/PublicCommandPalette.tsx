@@ -4,59 +4,185 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { getXmindServicesCatalog } from '@/lib/catalog/xmind-services-index';
+import {
+  CANONICAL_VERTICAL_LABELS,
+  SECTOR_TO_VERTICAL_MAP,
+  type CanonicalVertical,
+} from '@/lib/providers/trojan-horse-schema';
 
 export interface PaletteItem {
   readonly id: string;
   readonly label: string;
   readonly subtitle: string;
   readonly category: string;
+  readonly vertical?: CanonicalVertical;
+  readonly subsector?: string;
   readonly href: string;
 }
 
-export const CORE_SEARCH_CATEGORIES: readonly PaletteItem[] = [
-  {
-    id: 'cat-musica',
-    label: 'Música en Vivo y Mariachis',
-    subtitle: 'Edwin Agudelo, mariachis de gala, grupos y solistas verificados',
-    category: 'CATEGORÍA',
-    href: '/proveedores?categoria=Musica',
-  },
+export function normalizeSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+const SECTOR_DISPLAY_LABELS: Readonly<Record<string, string>> = Object.freeze({
+  finca: 'Fincas',
+  fincas: 'Fincas',
+  finca_alquiler: 'Fincas de alquiler',
+  masia: 'Masías',
+  masias: 'Masías',
+  cortijo: 'Cortijos',
+  hacienda: 'Haciendas',
+  palacio: 'Palacios',
+  castillo: 'Castillos',
+  hotel: 'Hoteles',
+  hoteles: 'Hoteles',
+  salon: 'Salones de banquetes',
+  restaurante: 'Restaurantes',
+  restaurante_boda: 'Restaurantes para boda',
+  bodega: 'Bodegas',
+  espacio_corporativo: 'Espacios corporativos',
+  espacios: 'Espacios singulares',
+  carpa: 'Carpas',
+  catering: 'Catering',
+  catering_boda: 'Catering de boda',
+  banquetes: 'Banquetes',
+  foodtruck: 'Food Trucks',
+  tartas: 'Tartas y pastelería',
+  reposteria: 'Repostería creativa',
+  mesa_dulce: 'Mesas dulces',
+  cortador_jamon: 'Cortador de jamón',
+  cocteleria: 'Coctelería móvil',
+  musica: 'Música en vivo',
+  musica_directo: 'Música en directo',
+  mariachi: 'Mariachis',
+  mariachis: 'Mariachis',
+  solista: 'Solistas y tenores',
+  orquesta: 'Orquestas',
+  banda: 'Bandas y grupos',
+  cuarteto: 'Cuartetos de cuerda',
+  flamenco: 'Flamenco en vivo',
+  gospel: 'Coros góspel',
+  animacion: 'Animación y shows',
+  espectaculos: 'Espectáculos',
+  shows_ecuestres: 'Shows ecuestres',
+  senior_care: 'Música senior / VIMUME',
+  dj: 'DJs',
+  discomovil: 'Discomóvil',
+  sonido: 'Sonido profesional',
+  iluminacion: 'Iluminación',
+  produccion_tecnica: 'Producción técnica AV',
+  escenarios: 'Escenarios y tarimas',
+  led: 'Pantallas LED',
+  foto: 'Fotógrafos',
+  fotografia: 'Fotografía',
+  video: 'Vídeo y cine',
+  fotografia_video: 'Fotografía y vídeo',
+  fotomaton: 'Fotomatón',
+  videomaton: 'Videomatón 360',
+  dron: 'Dron aéreo',
+  floristeria: 'Floristerías',
+  decoracion: 'Decoración',
+  floristeria_decoracion: 'Floristería y decoración',
+  wedding: 'Bodas integrales',
+  wedding_planner: 'Wedding Planner',
+  moda: 'Moda y vestidos',
+  joyeria: 'Joyería y alianzas',
+  transporte: 'Transporte',
+  autobus: 'Autobuses para invitados',
+  coches: 'Coches de boda',
+  invitaciones: 'Invitaciones',
+  detalles: 'Detalles de boda',
+  servicios: 'Servicios generales',
+  servicios_complementarios: 'Servicios complementarios',
+});
+
+export const CORE_SEARCH_CATEGORIES: readonly PaletteItem[] = Object.freeze([
   {
     id: 'cat-fincas',
-    label: 'Fincas y Espacios',
-    subtitle: 'Fincas, masías, hoteles y salones con aforo real en 52 provincias',
-    category: 'CATEGORÍA',
-    href: '/proveedores?categoria=Espacios',
+    label: CANONICAL_VERTICAL_LABELS.FINCAS_Y_ESPACIOS,
+    subtitle: 'Fincas, masías, hoteles, cortijos, castillos, bodegas y carpas',
+    category: 'VERTICAL',
+    vertical: 'FINCAS_Y_ESPACIOS',
+    subsector: 'fincas',
+    href: '/proveedores?vertical=FINCAS_Y_ESPACIOS',
+  },
+  {
+    id: 'cat-musica',
+    label: CANONICAL_VERTICAL_LABELS.MUSICA_Y_ESPECTACULOS,
+    subtitle: 'Mariachis, Edwin Agudelo, solistas, orquestas, bandas y shows',
+    category: 'VERTICAL',
+    vertical: 'MUSICA_Y_ESPECTACULOS',
+    subsector: 'musica',
+    href: '/proveedores?vertical=MUSICA_Y_ESPECTACULOS',
   },
   {
     id: 'cat-catering',
-    label: 'Catering de Autor',
-    subtitle: 'Gastronomía para bodas, banquetes y eventos de empresa',
-    category: 'CATEGORÍA',
-    href: '/proveedores?categoria=Catering',
+    label: CANONICAL_VERTICAL_LABELS.CATERING_Y_GASTRONOMIA,
+    subtitle: 'Catering, banquetes, food trucks, tartas, coctelería y jamón',
+    category: 'VERTICAL',
+    vertical: 'CATERING_Y_GASTRONOMIA',
+    subsector: 'catering',
+    href: '/proveedores?vertical=CATERING_Y_GASTRONOMIA',
+  },
+  {
+    id: 'cat-foto-video',
+    label: CANONICAL_VERTICAL_LABELS.FOTO_Y_VIDEO,
+    subtitle: 'Fotógrafos, vídeo de boda, fotomatón, videomatón 360 y dron',
+    category: 'VERTICAL',
+    vertical: 'FOTO_Y_VIDEO',
+    subsector: 'fotografia',
+    href: '/proveedores?vertical=FOTO_Y_VIDEO',
   },
   {
     id: 'cat-sonido',
-    label: 'Sonido e Iluminación',
-    subtitle: 'Equipos Bose, microfonía Shure y producción técnica AV',
-    category: 'CATEGORÍA',
-    href: '/servicios',
+    label: CANONICAL_VERTICAL_LABELS.SONIDO_E_ILUMINACION,
+    subtitle: 'DJs, discomóvil, sonido Bose, iluminación, escenarios y LED',
+    category: 'VERTICAL',
+    vertical: 'SONIDO_E_ILUMINACION',
+    subsector: 'sonido',
+    href: '/proveedores?vertical=SONIDO_E_ILUMINACION',
   },
   {
-    id: 'cat-b2b',
-    label: 'Eventos Corporativos B2B',
-    subtitle: 'Convenciones, galas, ferias y briefings para empresas',
-    category: 'CATEGORÍA',
-    href: '/empresarios',
+    id: 'cat-complementarios',
+    label: CANONICAL_VERTICAL_LABELS.SERVICIOS_COMPLEMENTARIOS,
+    subtitle: 'Floristerías, decoración, wedding planner, coches, autobuses y moda',
+    category: 'VERTICAL',
+    vertical: 'SERVICIOS_COMPLEMENTARIOS',
+    subsector: 'servicios',
+    href: '/proveedores?vertical=SERVICIOS_COMPLEMENTARIOS',
   },
-  {
-    id: 'cat-b2g',
-    label: 'Ayuntamientos B2G y VIMUME',
-    subtitle: 'Contratos menores Art. 118 LCSP, FACe/DIR3 e impacto social',
-    category: 'CATEGORÍA',
-    href: '/b2g',
-  },
-];
+]);
+
+export const ALL_SECTOR_ITEMS: readonly PaletteItem[] = (() => {
+  const seenLabels = new Set<string>();
+  const items: PaletteItem[] = [];
+  for (const [slug, vertical] of Object.entries(SECTOR_TO_VERTICAL_MAP)) {
+    const label =
+      SECTOR_DISPLAY_LABELS[slug] ??
+      slug
+        .split('_')
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(' ');
+    const dedupeKey = `${vertical}:${normalizeSearchText(label)}`;
+    if (seenLabels.has(dedupeKey)) continue;
+    seenLabels.add(dedupeKey);
+    const verticalLabel = CANONICAL_VERTICAL_LABELS[vertical];
+    items.push({
+      id: `sector-${slug}`,
+      label,
+      subtitle: verticalLabel,
+      category: 'SECTOR',
+      vertical,
+      subsector: slug,
+      href: `/proveedores?vertical=${encodeURIComponent(vertical)}&subsector=${encodeURIComponent(slug)}`,
+    });
+  }
+  return items;
+})();
 
 const QUICK_ROUTES: readonly PaletteItem[] = [
   {
@@ -86,6 +212,13 @@ const QUICK_ROUTES: readonly PaletteItem[] = [
     subtitle: 'Plano de mesas de 2 a 12 comensales y exportación A4 / SVG',
     category: 'HERRAMIENTA',
     href: '/seating-planner',
+  },
+  {
+    id: 'rt-b2g',
+    label: 'Ayuntamientos B2G y LCSP',
+    subtitle: 'Contratos menores Art. 118 LCSP y facturación DIR3 / FACe',
+    category: 'INSTITUCIONAL',
+    href: '/b2g',
   },
   {
     id: 'rt-vimume',
@@ -123,21 +256,21 @@ export function PublicCommandPalette(): React.JSX.Element | null {
       id: `div-${div.id}`,
       label: div.label,
       subtitle: `Explorar proveedores de ${div.label}`,
-      category: 'VERTICAL',
+      category: 'SERVICIO',
       href: `/proveedores?categoria=${encodeURIComponent(div.directoryCategory)}`,
     }));
-    return [...CORE_SEARCH_CATEGORIES, ...QUICK_ROUTES, ...xmindItems];
+    return [...CORE_SEARCH_CATEGORIES, ...ALL_SECTOR_ITEMS, ...QUICK_ROUTES, ...xmindItems];
   }, []);
 
   const filteredItems = useMemo<PaletteItem[]>(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return catalogItems.slice(0, 12);
-    return catalogItems.filter(
-      (item) =>
-        item.label.toLowerCase().includes(q) ||
-        item.subtitle.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q),
-    );
+    const q = normalizeSearchText(query);
+    if (!q) return catalogItems.slice(0, 24);
+    return catalogItems.filter((item) => {
+      const hay = normalizeSearchText(
+        `${item.label} ${item.subtitle} ${item.category} ${item.subsector ?? ''}`,
+      );
+      return hay.includes(q);
+    });
   }, [catalogItems, query]);
 
   const closePalette = useCallback(() => {
@@ -223,7 +356,7 @@ export function PublicCommandPalette(): React.JSX.Element | null {
       role="dialog"
       aria-modal="true"
       aria-label="Buscador inteligente del catálogo"
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#080807]/85 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#080807]/85 px-4 pt-[10vh] backdrop-blur-sm"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) closePalette();
       }}
@@ -240,7 +373,7 @@ export function PublicCommandPalette(): React.JSX.Element | null {
               setActiveIndex(0);
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder="Buscar servicio, artista, finca o provincia..."
+            placeholder="Buscar sector, servicio, artista, finca o provincia..."
             aria-label="Buscar servicio, artista, finca o provincia"
             className="w-full bg-transparent text-sm text-[#FFFBF2] placeholder:text-[#A39F96] focus:outline-none"
           />
@@ -305,7 +438,7 @@ export function PublicCommandPalette(): React.JSX.Element | null {
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2B2A26] bg-[#080807] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#A6A299]">
           <span>↑ ↓ navegar · Enter abrir · Esc cerrar</span>
-          <span className="text-[#FFEEC8]">Ctrl+K / ⌘K</span>
+          <span className="text-[#FFEEC8]">{catalogItems.length} rutas y sectores · Ctrl+K</span>
         </div>
       </div>
     </div>
