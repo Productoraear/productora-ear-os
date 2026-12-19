@@ -1,5 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import B2GInstitutionalPortal from '@/components/b2g/B2GInstitutionalPortal';
 import {
   TARIFA_BASE_SOLISTA_EUR,
@@ -7,32 +9,22 @@ import {
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 
-export const metadata: Metadata = {
-  title: 'Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS',
-  description: 'Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.',
-  keywords: [
-    'contrato menor ayuntamientos',
-    'art 118 lcsp servicios',
-    'facturae dir3 face toledo madrid',
-    'sonido fiestas patronales 18w',
-    'pantallas led p26 exterior ayuntamientos',
-    'protocolo de estado audio aes256',
-    'proyecto vimume sroi ayuntamientos',
-    'licitacion menor cultura festejos'
-  ],
-  alternates: {
-    canonical: 'https://productoraear.com/b2g',
-  },
-  openGraph: {
-    title: 'Portal B2G & Contratación Menor Art. 118 LCSP | Productora EAR',
-    description: 'Bypass administrativo para administraciones locales. Licitaciones menores blindadas en 14.250€ y facturación directa en FACe.',
-    url: 'https://productoraear.com/b2g',
-    siteName: 'Productora EAR — EAR OS',
-    locale: 'es_ES',
-    type: 'website',
-  },
-};
-
+export async function generateMetadata(props: { params: Promise<{ provincia: string; servicio: string }> }): Promise<Metadata> {
+  const { provincia, servicio } = await props.params;
+  const prov = PROVINCIAS_52_GRAPH[provincia];
+  if (!prov) notFound();
+  const name = prov.name;
+  const svc = servicio.replace(/-/g, ' ');
+  const title = `${svc.charAt(0).toUpperCase() + svc.slice(1)} para bodas en ${name} | Productora EAR`;
+  const description = `${svc.charAt(0).toUpperCase() + svc.slice(1)} para tu boda en ${name}: sonido, DJ, música en directo y fincas con presupuesto cerrado y reserva online. Pide disponibilidad.`;
+  const url = `https://productoraear.com/bodas/${provincia}/${servicio}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: 'Productora EAR', locale: 'es_ES', type: 'website' },
+  };
+}
 const b2gSchema = {
   '@context': 'https://schema.org',
   '@graph': [

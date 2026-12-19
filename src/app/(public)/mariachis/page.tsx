@@ -306,7 +306,7 @@ export default function MariachisPage() {
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1">
                   <span className="text-[#ecb613] font-bold block uppercase text-[10px]">Para Músicos &amp; Mariachis:</span>
-                  <p className="text-zinc-300 text-[11px]">Área Privada (`/studio/artist`), calendario ACID, contratos con seguro RC 1M€ y cobro del 80% neto directo a tu cuenta.</p>
+                  <p className="text-zinc-300 text-[11px]">Área Privada (`/studio/artist`), calendario sin duplicados, contratos con seguro RC 1M€ y cobro del 80% neto directo a tu cuenta.</p>
                 </div>
               </div>
             </div>
@@ -447,7 +447,7 @@ export default function MariachisPage() {
               <Lock size={18} className="text-[#ecb613]" />
               <h4 className="font-bold text-white uppercase font-syne">Bloqueo Atómico de Agenda</h4>
               <p className="text-white/50 font-sans leading-relaxed">
-                Ningún músico duplica una fecha reservada. Nuestro motor atómico ACID bloquea la exclusividad del servicio al instante.
+                Ningún músico duplica una fecha reservada. Nuestro motor atómico bloquea la exclusividad del servicio al instante.
               </p>
             </div>
 

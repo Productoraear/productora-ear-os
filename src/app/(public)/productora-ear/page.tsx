@@ -325,7 +325,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                     <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-400">
                         {EVENT_HUB.geoCount} landings provinciales (52 provincias × 4 verticales) y{' '}
                         {EVENT_HUB.intentCount} consultas transaccionales. Cada URL tiene copy propio,
-                        FAQ verificable, sello SHA-256 y salida real al checkout.
+                        FAQ verificable, sello de integridad y salida real al checkout.
                     </p>
                 </div>
 

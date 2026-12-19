@@ -221,7 +221,7 @@ export default async function FincasB2BPage() {
                             </p>
                         </div>
                         <div className="text-right">
-                            <span className="text-xs font-mono text-zinc-500 block">Tarifa Solista Oficial SSOT</span>
+                            <span className="text-xs font-mono text-zinc-500 block">Tarifa Solista Oficial</span>
                             <span className="text-2xl font-black font-syne text-[#ecb613]">{TARIFA_BASE_SOLISTA_EUR} €</span>
                         </div>
                     </div>

@@ -275,7 +275,7 @@ export function ContractSigningClient({
                         <div className="flex items-center gap-2">
                             <BadgePercent className="w-5 h-5 text-[#ecb613]" />
                             <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
-                                Desglose Económico Transparente (SSOT)
+                                Desglose Económico Transparente
                             </h2>
                         </div>
                         <span className="text-xs text-emerald-400 font-mono">
@@ -445,7 +445,7 @@ export function ContractSigningClient({
                             Contrato Criptográficamente Sellado
                         </h3>
                         <p className="text-sm text-gray-300 max-w-lg mx-auto">
-                            El expediente <span className="font-mono text-emerald-400">{requestId}</span> ha sido firmado y registrado con sello temporal SHA-256 inmutable.
+                            El expediente <span className="font-mono text-emerald-400">{requestId}</span> ha sido firmado y registrado con sello temporal inmutable.
                         </p>
                         {clientSignature && (
                             <div className="p-3 bg-black/40 rounded-xl border border-white/10 font-mono text-xs text-gray-400 max-w-md mx-auto break-all">

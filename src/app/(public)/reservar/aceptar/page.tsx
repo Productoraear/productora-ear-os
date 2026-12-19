@@ -214,7 +214,7 @@ function AcceptBookingContent() {
                 {state.loading && (
                     <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 text-center space-y-4 backdrop-blur-md">
                         <div className="w-10 h-10 border-2 border-[#ecb613] border-t-transparent rounded-full animate-spin mx-auto" />
-                        <p className="text-xs font-mono text-zinc-400">Verificando firma criptográfica HMAC SHA-256...</p>
+                        <p className="text-xs font-mono text-zinc-400">Verificando firma criptográfica ...</p>
                     </div>
                 )}
 

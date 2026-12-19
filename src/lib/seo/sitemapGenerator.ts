@@ -330,23 +330,18 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     case '3': {
       try {
-        const provinceSlugs = Object.keys(PROVINCIAS_52_GRAPH);
-        for (const prov of provinceSlugs) {
-          for (const serv of CANONICAL_GREMIO_SLUGS) {
-            addEntry(`${BASE_URL}/proveedores/${serv}-${prov}`, 0.75, 'weekly');
-          }
-        }
-        for (const muni of MUNICIPALITIES_DATABASE) {
-          if (muni.slug) {
-            addEntry(`${BASE_URL}/proveedores/${muni.slug}`, 0.70, 'weekly');
-          }
+        const { searchProvidersServer, sanitizePublicDirectoryProviders } = await import('@/lib/providers/directory-search-server');
+        const res = await searchProvidersServer({ limit: 500 });
+        for (const prov of sanitizePublicDirectoryProviders(res.providers)) {
+          const slug = (prov.slug || '').trim();
+          if (!slug || slug.startsWith('prov-')) continue;
+          addEntry(`${BASE_URL}/proveedores/${slug}`, 0.75, 'weekly');
         }
       } catch (err) {
-        console.warn('[SITEMAP-3] Error generando proveedores territoriales:', err);
+        console.warn('[SITEMAP-3] Error generando proveedores reales:', err);
       }
       break;
     }
-
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // PARTITION 4: DIRECTORIO Y COBERTURA MUNICIPAL
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -384,6 +379,7 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
 
         for (const item of allIntents) {
           if (!item.canonicalUrl) continue;
+          if (/\/proveedores\/[^/?#]+/.test(item.canonicalUrl)) continue;
           // Ponderación dinámica de prioridad según Opportunity Score
           const opp = item.opportunityScore || 0;
           const priority = opp > 20 ? 0.95 : opp > 10 ? 0.85 : 0.75;

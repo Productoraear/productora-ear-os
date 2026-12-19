@@ -1,11 +1,22 @@
+import type { Metadata } from "next";
 import AffiliateV2SovereignPanel from "@/components/affiliates/AffiliateV2SovereignPanel";
 
-export const metadata = {
-  title: "Panel de Afiliado Soberano · Commission Engine | EAR OS",
-  description:
-    "Área privada de afiliados y prescriptores: ledger inmutable de comisiones, Aura Wallet, pago directo transparente, liquidación dominical y gate KYC ≥ 3.000 €. Onboarding express en menos de 10 minutos.",
-};
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await props.params;
+  const nombre = slug.replace(/-/g, " ");
+  return {
+    title: `Productora EAR · ${nombre} | Música y sonido para eventos`,
+    description: `Productora EAR (${nombre}): música en directo, sonido profesional y producción para bodas y eventos con presupuesto cerrado y reserva online.`,
+    alternates: { canonical: `https://productoraear.com/productora-ear/${slug}` },
+  };
+}
 
-export default function PanelAfiliadoPage() {
-  return <AffiliateV2SovereignPanel />;
+export default async function PanelAfiliadoPage(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params;
+  return (
+    <main>
+      <h1 className="sr-only">Productora EAR · {slug.replace(/-/g, " ")}</h1>
+      <AffiliateV2SovereignPanel />
+    </main>
+  );
 }

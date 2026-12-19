@@ -854,7 +854,7 @@ export default function ArrocesSotaPage() {
                   className="w-full py-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#ecb613]/50 text-white font-bold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
                 >
                   <Music size={14} className="text-[#ecb613]" />
-                  <span>Maridaje con Show Solista Edwin Agudelo ({TARIFA_BASE_SOLISTA_EUR} € SSOT)</span>
+                  <span>Maridaje con Show Solista Edwin Agudelo ({TARIFA_BASE_SOLISTA_EUR} €)</span>
                 </Link>
 
                 <a

@@ -248,7 +248,7 @@ export async function POST(req: NextRequest, context: RouteContext) {
             )
           : await releaseEntitySlot(kind, entity.slug, payload.date ?? '', payload.timeSlot ?? '');
       if (payload.action === 'release' && payload.reason === 'finished_early' && outcome.success) {
-        const webhookUrl = process.env.N8N_WEBHOOK_URL?.trim();
+        const webhookUrl = (process.env.N8N_WHATSAPP_WEBHOOK_URL ?? process.env.N8N_WEBHOOK_URL)?.trim();
         if (webhookUrl) {
           const parsedAlert = Wf06BeautySlotAlertSchema.safeParse({
             workflowId: 'WF-06',
@@ -266,11 +266,11 @@ export async function POST(req: NextRequest, context: RouteContext) {
             requiresHuman: true,
           });
           if (parsedAlert.success) {
-            try { await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsedAlert.data), signal: AbortSignal.timeout(8000) }); } catch { /* fail-open en local/red */ }
+            try { await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(process.env.N8N_DISPATCH_SECRET ? { 'x-n8n-dispatch-secret': process.env.N8N_DISPATCH_SECRET } : {}) }, body: JSON.stringify(parsedAlert.data), signal: AbortSignal.timeout(8000) }); } catch { /* fail-open en local/red */ }
           }
         }
       }
-      return NextResponse.json( { ok: outcome.success, ...outcome, waitlistFlexible: payload.waitlistFlexible ?? false, }, { status: outcome.success ? 201 : 409 }, ); } if (payload.action === 'extend_30m') { const webhookUrl = process.env.N8N_WEBHOOK_URL?.trim(); if (webhookUrl) { const parsedAlert = Wf06BeautySlotAlertSchema.safeParse({ workflowId: 'WF-06', executionId: `exec_cal_${Date.now()}`, emittedAt: new Date().toISOString(), event: 'SLOT_EXTENDED_30M', entityKind: kind, entitySlug: entity.slug, date: payload.date ?? '', timeSlot: payload.timeSlot ?? '', deltaMinutes: CALENDAR_LOGISTICS_BUFFER_MINUTES, recipientRole: 'next_appointment', recipientPhone: (payload.clientPhone && /^\+[1-9]\d{6,14}$/.test(payload.clientPhone)) ? payload.clientPhone : CENTRALITA_EAR_OS.replace(/\s+/g, ''), centralitaUrl: `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`, requiresHuman: true, }); if (parsedAlert.success) { try { await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsedAlert.data), signal: AbortSignal.timeout(8000), }); } catch { /* fail-open en local/red */ } } } return NextResponse.json({ ok: true, action: 'extend_30m', date: payload.date, timeSlot: payload.timeSlot, deltaMinutes: CALENDAR_LOGISTICS_BUFFER_MINUTES, });
+      return NextResponse.json( { ok: outcome.success, ...outcome, waitlistFlexible: payload.waitlistFlexible ?? false, }, { status: outcome.success ? 201 : 409 }, ); } if (payload.action === 'extend_30m') { const webhookUrl = (process.env.N8N_WHATSAPP_WEBHOOK_URL ?? process.env.N8N_WEBHOOK_URL)?.trim(); if (webhookUrl) { const parsedAlert = Wf06BeautySlotAlertSchema.safeParse({ workflowId: 'WF-06', executionId: `exec_cal_${Date.now()}`, emittedAt: new Date().toISOString(), event: 'SLOT_EXTENDED_30M', entityKind: kind, entitySlug: entity.slug, date: payload.date ?? '', timeSlot: payload.timeSlot ?? '', deltaMinutes: CALENDAR_LOGISTICS_BUFFER_MINUTES, recipientRole: 'next_appointment', recipientPhone: (payload.clientPhone && /^\+[1-9]\d{6,14}$/.test(payload.clientPhone)) ? payload.clientPhone : CENTRALITA_EAR_OS.replace(/\s+/g, ''), centralitaUrl: `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`, requiresHuman: true, }); if (parsedAlert.success) { try { await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(process.env.N8N_DISPATCH_SECRET ? { 'x-n8n-dispatch-secret': process.env.N8N_DISPATCH_SECRET } : {}) }, body: JSON.stringify(parsedAlert.data), signal: AbortSignal.timeout(8000), }); } catch { /* fail-open en local/red */ } } } return NextResponse.json({ ok: true, action: 'extend_30m', date: payload.date, timeSlot: payload.timeSlot, deltaMinutes: CALENDAR_LOGISTICS_BUFFER_MINUTES, });
     }
 
     const record = await setEntityExternalIcal(kind, entity.slug, payload.icalUrl, entity.displayName);
