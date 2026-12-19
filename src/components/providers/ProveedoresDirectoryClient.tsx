@@ -1027,7 +1027,41 @@ export function ProveedoresDirectoryClient({
           {selectedCategory !== 'ALL' && (
             <>
               <span>/</span>
-              <span className="text-[#FF385C] uppercase font-bold">{selectedCategory}</span>
+              <span className="text-[#FFEEC8] uppercase font-bold">
+                {({
+                  finca: 'Fincas y Espacios',
+                  musica: 'Música y Espectáculos',
+                  catering: 'Catering y Gastronomía',
+                  foto: 'Foto y Vídeo',
+                  sonido: 'Sonido e Iluminación',
+                  servicios: 'Servicios Complementarios',
+                } as Record<string, string>)[selectedCategory] ?? selectedCategory}
+              </span>
+            </>
+          )}
+          {selectedSubcategory && selectedSubcategory !== 'all' && (
+            <>
+              <span>/</span>
+              <span className="text-[#ecb613] uppercase font-bold">
+                {({
+                  masia: 'Masías',
+                  masias: 'Masías',
+                  finca: 'Fincas',
+                  fincas: 'Fincas',
+                  cortijo: 'Cortijos',
+                  hacienda: 'Haciendas',
+                  palacio: 'Palacios',
+                  castillo: 'Castillos',
+                  hotel: 'Hoteles',
+                  bodega: 'Bodegas',
+                  carpa: 'Carpas',
+                  salon: 'Salones',
+                  restaurante: 'Restaurantes',
+                  mariachi: 'Mariachis',
+                  solista: 'Solistas',
+                  dj: 'DJs',
+                } as Record<string, string>)[selectedSubcategory] ?? selectedSubcategory}
+              </span>
             </>
           )}
           {selectedProvince && (
@@ -1099,8 +1133,8 @@ export function ProveedoresDirectoryClient({
                 <span className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/10 flex items-center gap-1.5">
                   <ShieldCheck size={12} className="text-emerald-400" /> RC acreditada por ficha
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/10 flex items-center gap-1.5">
-                  <Lock size={12} className="text-[#AAD6CD]" /> Reserva: 100 € Stripe
+                <span className="px-2.5 py-1 rounded-[2px] bg-[#151512] border border-[#4A473F] text-[#D6D3CC] flex items-center gap-1.5">
+                  <Lock size={12} className="text-[#FFEEC8] shrink-0" /> Presupuesto gratis · Contacto directo 10 € (deducible) · Bloqueo de fecha 100 € (sin cargo si no hay disponibilidad)
                 </span>
                 <a
                   href={CENTRALITA.tel}

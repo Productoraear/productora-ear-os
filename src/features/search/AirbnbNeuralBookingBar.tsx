@@ -72,6 +72,11 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
 
   if (!mounted) return null;
 
+  const urlSubsector = searchParams?.get('subsector') || searchParams?.get('subcat') || '';
+  const urlVertical = searchParams?.get('vertical') || searchParams?.get('categoria') || '';
+  const urlActiveFilterCount = (urlSubsector && urlSubsector !== 'all' ? 1 : urlVertical && urlVertical !== 'ALL' ? 1 : 0);
+  const activeFilterCount = selectedCategories.length + (sClassOnly ? 1 : 0) + (b2gMode ? 1 : 0) + (selectedCategories.length === 0 ? urlActiveFilterCount : 0);
+
   const distanceKm = getDistanceKm();
   const logistics = getLogisticsBreakdown();
   const acoustic = getAcousticDiagnostic();
@@ -223,7 +228,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                     Invitados & Audio
                   </span>
                   <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.2 rounded font-bold">
-                    {acoustic.wattsRms}W (12W/pax)
+                    {acoustic.wattsRms}W calibrados
                   </span>
                 </div>
                 <span className="text-xs font-bold text-white font-syne truncate block">
@@ -240,7 +245,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
               className="flex-1 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-syne font-bold text-xs flex items-center justify-center gap-2 transition-all"
             >
               <SlidersHorizontal size={16} className="text-[#ecb613]" />
-              <span>Filtros ({selectedCategories.length + (sClassOnly ? 1 : 0) + (b2gMode ? 1 : 0)})</span>
+              <span>Filtros ({activeFilterCount})</span>
             </button>
 
             <button
