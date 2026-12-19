@@ -1,12 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapPin, Star, ShieldCheck, ArrowRight, Sparkles, BadgeCheck } from 'lucide-react';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
 import {
   maskContactInfo,
   sanitizeCommercialIdentity,
 } from '@/lib/security/contact-gate-sanitizer';
+import {
+  FUNNEL_TEMP_EVENT,
+  readClientFunnelTemperature,
+  resolveSilentTemperatureCta,
+  writeClientFunnelTemperature,
+  type FunnelTemperature,
+} from '@/lib/scoring/leadScoreEngine';
 
 interface SClassVendorBodasCardProps {
   vendor: ProviderItem;
@@ -20,6 +27,15 @@ const FALLBACK_IMAGE =
 /** Cinco estrellas doradas con soporte de media estrella según el rating real. */
 function StarRating({ rating }: { rating: number }): React.ReactElement {
   const safeRating = Number.isFinite(rating) ? Math.min(5, Math.max(0, rating)) : 0;
+  const [funnelTemp, setFunnelTemp] = useState<FunnelTemperature>('FRIO');
+  useEffect(() => {
+    setFunnelTemp(readClientFunnelTemperature());
+    const onTemp = () => setFunnelTemp(readClientFunnelTemperature());
+    window.addEventListener(FUNNEL_TEMP_EVENT, onTemp);
+    return () => window.removeEventListener(FUNNEL_TEMP_EVENT, onTemp);
+  }, []);
+  const tempCta = resolveSilentTemperatureCta({ temperature: funnelTemp });
+
   return (
     <span
       className="flex items-center gap-0.5"
@@ -29,7 +45,16 @@ function StarRating({ rating }: { rating: number }): React.ReactElement {
       {Array.from({ length: 5 }, (_, index) => {
         const fill = Math.min(Math.max(safeRating - index, 0), 1);
         const pct = Math.round(fill * 100);
-        return (
+        const [funnelTemp, setFunnelTemp] = useState<FunnelTemperature>('FRIO');
+  useEffect(() => {
+    setFunnelTemp(readClientFunnelTemperature());
+    const onTemp = () => setFunnelTemp(readClientFunnelTemperature());
+    window.addEventListener(FUNNEL_TEMP_EVENT, onTemp);
+    return () => window.removeEventListener(FUNNEL_TEMP_EVENT, onTemp);
+  }, []);
+  const tempCta = resolveSilentTemperatureCta({ temperature: funnelTemp });
+
+  return (
           <span key={index} className="relative inline-flex h-[14px] w-[14px]">
             <Star size={14} className="absolute inset-0 text-white/15" fill="currentColor" />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${pct}%` }}>
@@ -64,6 +89,15 @@ export default function SClassVendorBodasCard({
   const hasPrice = rawPrice.length > 0;
   const reviewCount = vendor.reviews ?? 0;
   const hasRating = reviewCount > 0 && typeof vendor.rating === 'number';
+
+  const [funnelTemp, setFunnelTemp] = useState<FunnelTemperature>('FRIO');
+  useEffect(() => {
+    setFunnelTemp(readClientFunnelTemperature());
+    const onTemp = () => setFunnelTemp(readClientFunnelTemperature());
+    window.addEventListener(FUNNEL_TEMP_EVENT, onTemp);
+    return () => window.removeEventListener(FUNNEL_TEMP_EVENT, onTemp);
+  }, []);
+  const tempCta = resolveSilentTemperatureCta({ temperature: funnelTemp });
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_24px_60px_-20px_rgba(236,182,19,0.18)]">
@@ -154,11 +188,14 @@ export default function SClassVendorBodasCard({
         ) : (
           <button
             type="button"
-            onClick={onSelect}
-            aria-label={`Solicitar presupuesto de ${vendor.name}`}
+            onClick={() => {
+              writeClientFunnelTemperature('TIBIO');
+              onSelect?.();
+            }}
+            aria-label={`${tempCta.primaryLabel} de ${vendor.name}`}
             className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#258DCD] px-4 py-3 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 ease-out hover:bg-[#258DCD]/85 hover:shadow-lg hover:shadow-[#258DCD]/20 active:scale-[0.98]"
           >
-            <span>Solicitar Presupuesto</span>
+            <span>{tempCta.primaryLabel}</span>
             <ArrowRight size={15} />
           </button>
         )}

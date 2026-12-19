@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 /**
  * 🛰️ TELEMETRY UTILS - S-CLASS TRACKING
  */

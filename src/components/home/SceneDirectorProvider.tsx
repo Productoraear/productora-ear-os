@@ -204,12 +204,11 @@ export function SceneDirectorProvider({
           aria-modal="true"
           aria-label="Índice de Escenas"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-          onClick={() => setIsScrubberOpen(false)}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setIsScrubberOpen(false);
+          }}
         >
-          <div
-            className="w-full max-w-lg rounded-[2px] border border-[#2B2A26] bg-[#080807]/95 p-5 font-mono text-xs text-[#FFFBF2] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="w-full max-w-lg rounded-[2px] border border-[#2B2A26] bg-[#080807]/95 p-5 font-mono text-xs text-[#FFFBF2] shadow-2xl">
             <div className="mb-3 flex items-center justify-between border-b border-[#2B2A26] pb-2.5">
               <span className="text-[11px] uppercase tracking-[0.08em] text-[#FFEEC8]">
                 CAMERA HUD · ÍNDICE DE ESCENAS ({formattedCode})

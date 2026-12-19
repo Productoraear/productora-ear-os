@@ -100,3 +100,92 @@ export function calculateLeadScore(input: LeadInput): LeadScoreResult {
     recommendedAction
   };
 }
+
+export type FunnelTemperature = 'FRIO' | 'TIBIO' | 'LISTO';
+
+export const FUNNEL_TEMP_STORAGE_KEY = 'ear_os_funnel_temperature';
+export const FUNNEL_TEMP_EVENT = 'ear:funnel-temperature';
+
+export function resolveTemperatureFromScore(score: number): FunnelTemperature {
+  if (score >= 65) return 'LISTO';
+  if (score >= 40) return 'TIBIO';
+  return 'FRIO';
+}
+
+export function readClientFunnelTemperature(): FunnelTemperature {
+  if (typeof window === 'undefined') return 'FRIO';
+  try {
+    const raw = window.sessionStorage.getItem(FUNNEL_TEMP_STORAGE_KEY);
+    if (raw === 'TIBIO' || raw === 'LISTO') return raw;
+    return 'FRIO';
+  } catch {
+    return 'FRIO';
+  }
+}
+
+export function writeClientFunnelTemperature(temp: FunnelTemperature): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const current = readClientFunnelTemperature();
+    const rank: Record<FunnelTemperature, number> = { FRIO: 0, TIBIO: 1, LISTO: 2 };
+    if (rank[temp] > rank[current]) {
+      window.sessionStorage.setItem(FUNNEL_TEMP_STORAGE_KEY, temp);
+      window.dispatchEvent(new CustomEvent(FUNNEL_TEMP_EVENT, { detail: temp }));
+    }
+  } catch {
+    // ignore storage restriction
+  }
+}
+
+export interface SilentTemperatureCta {
+  readonly temperature: FunnelTemperature;
+  readonly primaryLabel: string;
+  readonly secondaryLabel: string;
+  readonly href: string;
+}
+
+export function resolveSilentTemperatureCta(input: {
+  score?: number;
+  temperature?: FunnelTemperature;
+  vertical?: string;
+  subsector?: string;
+  province?: string;
+  providerSlug?: string;
+}): SilentTemperatureCta {
+  const temperature =
+    input.temperature ??
+    (typeof input.score === 'number'
+      ? resolveTemperatureFromScore(input.score)
+      : readClientFunnelTemperature());
+
+  const params = new URLSearchParams();
+  if (input.vertical) params.set('vertical', input.vertical);
+  if (input.subsector) params.set('subsector', input.subsector);
+  if (input.province) params.set('provincia', input.province);
+  if (input.providerSlug) params.set('proveedor', input.providerSlug);
+  const qs = params.toString();
+  const href = qs ? `/presupuesto?${qs}` : '/presupuesto';
+
+  if (temperature === 'LISTO') {
+    return {
+      temperature,
+      primaryLabel: 'Bloquear fecha 100 € (sin cargo si no hay disponibilidad)',
+      secondaryLabel: 'Formalizar reserva',
+      href,
+    };
+  }
+  if (temperature === 'TIBIO') {
+    return {
+      temperature,
+      primaryLabel: 'Ver precio cerrado',
+      secondaryLabel: 'Desbloquear contacto directo 10 €',
+      href,
+    };
+  }
+  return {
+    temperature: 'FRIO',
+    primaryLabel: 'Presupuesto gratis',
+    secondaryLabel: 'Explorar disponibilidad',
+    href,
+  };
+}

@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 "use server";
 
 import { trackFleetUnit } from "./fleet-actions";

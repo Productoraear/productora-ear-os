@@ -8,7 +8,7 @@ export function DynamicContextBar() {
 
   return (
     <div className="flex items-center justify-between px-4 py-2 bg-black/60 backdrop-blur-md border-b border-white/10 overflow-x-hidden">
-      <span className="text-xs font-mono text-[#ecb613]">EAR OS // S-CLASS</span>
+      <span className="text-xs font-mono text-[#ecb613]">Productora EAR · Asistente</span>
       <button
         onClick={openTunnel}
         aria-pressed={isOpen}

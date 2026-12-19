@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 /**
  * ════════════════════════════════════════════════════════════════════════════
  * CONCIERGE HANDOFF — TOKEN DE SALTO FICHA ↔ WHATSAPP SIN FRICCIÓN (S-CLASS)

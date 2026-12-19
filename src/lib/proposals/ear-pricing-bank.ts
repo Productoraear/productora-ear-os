@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 /**
  * 🏛️ EAR OS V2 — BANCO DE PRECIOS Y CATÁLOGO DETERMINISTA S-CLASS
  * ------------------------------------------------------------------

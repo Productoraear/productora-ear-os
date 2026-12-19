@@ -14,6 +14,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import type { FunnelEventName } from './funnelEventTypes';
+import { writeClientFunnelTemperature } from '@/lib/scoring/leadScoreEngine';
 
 export interface FunnelEventContext {
   step?: number;
@@ -112,6 +113,11 @@ class FunnelTracker {
   }
 
   track(name: FunnelEventName, context: FunnelEventContext = {}): void {
+    if (name === 'DEPOSIT_INITIATED' || name === 'DEPOSIT_CONFIRMED') {
+      writeClientFunnelTemperature('LISTO');
+    } else if (name === 'QUOTE_VIEWED' || name === 'LEAD_SUBMITTED' || name === 'STEP_REACHED') {
+      writeClientFunnelTemperature('TIBIO');
+    }
     const payload: FunnelEventPayload = {
       eventId: newEventId(),
       sessionId: this.sessionId,

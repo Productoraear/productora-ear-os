@@ -713,6 +713,26 @@ export default async function EduardoMartinezMasterPage({
           </HorizonXGlow>
         </section>
 
+        <div className="my-8 flex flex-wrap items-center justify-between gap-4 border border-[#2B2A26] bg-[#11110F] p-5">
+          <p className="font-mono text-xs text-[#D6D3CC]">
+            ¿Quieres comprobar disponibilidad o combinar este espacio con música y producción?
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="/presupuesto?vertical=FINCAS_Y_ESPACIOS&subsector=restaurante_boda&provincia=Bizkaia"
+              className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-semibold uppercase text-[#080807] hover:bg-[#ecb613]"
+            >
+              Calcular presupuesto
+            </a>
+            <a
+              href="/proveedores?vertical=FINCAS_Y_ESPACIOS&provincia=Bizkaia"
+              className="rounded-[2px] border border-[#4A473F] px-4 py-2 font-mono text-xs uppercase text-[#FFFBF2] hover:border-[#FFEEC8]"
+            >
+              Ver más espacios
+            </a>
+          </div>
+        </div>
+
         {/* ━━━ 10. PIE DE PÁGINA INSTITUCIONAL & DATOS DE LA ALIANZA ━━━ */}
         <footer className="pt-10 border-t border-white/10 text-xs text-gray-400">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

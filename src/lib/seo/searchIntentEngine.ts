@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 // src/lib/seo/searchIntentEngine.ts
 //
 // MOTOR pSEO DE INTENCIÓN DE BÚSQUEDA (HORMOZI $100M GRAND SLAM OFFER)

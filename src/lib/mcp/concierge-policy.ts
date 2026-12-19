@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 /**
  * ════════════════════════════════════════════════════════════════════════════
  * CONCIERGE POLICY — POLÍTICA DURA DEL AGENTE SOBERANO FRONT-FACING (S-CLASS)

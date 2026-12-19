@@ -401,7 +401,7 @@ export default function EntityCalendarBoard({
                 {payload?.month.monthName ?? '—'} {cursor.year}
               </div>
               <div className="text-[10px] font-mono text-zinc-500">
-                {loading ? 'Consultando motor ACID…' : `${days.filter((d) => d.status === 'LIBRE').length} días libres`}
+                {loading ? 'Consultando disponibilidad en vivo…' : `${days.filter((d) => d.status === 'LIBRE').length} días libres`}
               </div>
             </div>
             <button
@@ -523,9 +523,11 @@ export default function EntityCalendarBoard({
               )}
 
               <div className="space-y-2">
-                {CALENDAR_TIME_SLOTS.map((slot) => {
+                {CALENDAR_TIME_SLOTS.map((slot, slotIdx) => {
                   const isBooked = selectedDay?.bookedSlots.includes(slot.startTime) ?? false;
                   const isSelected = selectedSlot === slot.startTime;
+                  const beautySlotLabels = ['Prueba de novia', 'Mañana', 'Tarde', 'Servicio en finca'] as const;
+                  const slotLabel = kind === 'moda' ? (beautySlotLabels[slotIdx] ?? slot.label) : slot.label;
                   return (
                     <button
                       key={slot.id}
@@ -542,7 +544,7 @@ export default function EntityCalendarBoard({
                     >
                       <span className="flex items-center gap-2 text-[11px] font-mono text-white">
                         <Clock size={12} className={isBooked ? 'text-rose-400' : 'text-[#ecb613]'} />
-                        {slot.startTime} · {slot.label}
+                        {slot.startTime} · {slotLabel}
                       </span>
                       <span
                         className={`text-[9px] font-mono px-1.5 py-0.5 rounded-full ${
@@ -688,7 +690,7 @@ export default function EntityCalendarBoard({
               <p className="text-[10px] font-mono text-zinc-500 leading-relaxed">
                 {selectedDate ? `Fecha seleccionada: ${selectedDate}. ` : 'Selecciona un día y una franja. '}
                 El depósito se descuenta al 100 % de la liquidación final y queda garantizado por
-                contrato con claves SHA-256.
+                contrato digital verificado.
               </p>
             </div>
           )}

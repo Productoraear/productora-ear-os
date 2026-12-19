@@ -54,6 +54,20 @@ export const MENU_FOLDERS: MenuFolder[] = [
         badge: 'Menús 2026',
         icon: Sparkles,
       },
+      {
+        title: 'Restaurante Eduardo Martínez',
+        desc: 'Salones y gastronomía concertada con presupuesto directo',
+        href: '/fincas/restaurante-eduardo-martinez',
+        badge: 'Finca',
+        icon: Building2,
+      },
+      {
+        title: 'Portal Demostrativo de Fincas',
+        desc: 'Vista operativa para propietarios y acuerdos de colaboración',
+        href: '/fincas/portal-demostrativo',
+        badge: 'Demo',
+        icon: Award,
+      },
     ],
   },
   {
@@ -105,6 +119,13 @@ export const MENU_FOLDERS: MenuFolder[] = [
         badge: 'Bose F1',
         icon: Radio,
       },
+      {
+        title: 'Transporte VIP y Logística de Invitados',
+        desc: 'Flota concertada, vehículos de gala y traslados a finca',
+        href: '/servicios/transporte-vip',
+        badge: 'VIP',
+        icon: Users,
+      },
     ],
   },
   {
@@ -119,6 +140,13 @@ export const MENU_FOLDERS: MenuFolder[] = [
         href: '/proveedores',
         badge: 'Catálogo Verificado',
         icon: Sliders,
+      },
+      {
+        title: 'Newsletter y Crónicas EAR',
+        desc: 'Guías técnicas, casos reales y agenda del sector',
+        href: '/blog/newsletter',
+        badge: 'Journal',
+        icon: Sparkles,
       },
     ],
   },

@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 'use client';
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';

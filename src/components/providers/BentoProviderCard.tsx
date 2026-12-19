@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -13,6 +13,13 @@ import {
   Lock,
   Sparkles
 } from 'lucide-react';
+import {
+  FUNNEL_TEMP_EVENT,
+  readClientFunnelTemperature,
+  resolveSilentTemperatureCta,
+  writeClientFunnelTemperature,
+  type FunnelTemperature,
+} from '@/lib/scoring/leadScoreEngine';
 import {
   resolveContactAccess,
   type ProviderContactTier,
@@ -227,6 +234,20 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
     ? provider.customUrl
     : `/presupuesto?proveedor=${encodeURIComponent(provider.slug || safeName)}`;
 
+  const [funnelTemp, setFunnelTemp] = useState<FunnelTemperature>('FRIO');
+  useEffect(() => {
+    setFunnelTemp(readClientFunnelTemperature());
+    const onTemp = () => setFunnelTemp(readClientFunnelTemperature());
+    window.addEventListener(FUNNEL_TEMP_EVENT, onTemp);
+    return () => window.removeEventListener(FUNNEL_TEMP_EVENT, onTemp);
+  }, []);
+
+  const tempCta = resolveSilentTemperatureCta({
+    temperature: funnelTemp,
+    province: provinceDisplay,
+    providerSlug: provider.slug || safeName,
+  });
+
   /**
    * ANTI-BYPASS CONTACT-GATE: en tarjetas de catálogo previas a fianza Reserva Garantizada,
    * el contacto se canaliza exclusivamente hacia la Centralita EAR OS (+34 693 693 048).
@@ -344,22 +365,26 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
           type="button"
           onClick={(e) => {
             e.stopPropagation();
+            writeClientFunnelTemperature('TIBIO');
             onSelect(provider);
           }}
           className="flex-1 py-2 px-3 rounded-lg bg-[#111115] hover:bg-[#1a1a24] text-white border border-[#22222a] hover:border-[#258DCD]/40 text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
         >
-          <span>Ver Ficha</span>
+          <span>{tempCta.temperature === 'FRIO' ? 'Ver Ficha' : tempCta.primaryLabel}</span>
           <ArrowUpRight className="w-3 h-3 text-[#258DCD]" />
         </button>
 
         <Link
-          href={reservationUrl}
-          onClick={(e) => e.stopPropagation()}
+          href={provider.customUrl ? reservationUrl : tempCta.href}
+          onClick={(e) => {
+            e.stopPropagation();
+            writeClientFunnelTemperature('LISTO');
+          }}
           className="py-2 px-3 rounded-lg bg-[#258DCD] hover:bg-[#1f74a8] text-black text-[11px] font-mono font-black uppercase tracking-wider flex items-center gap-1 transition-colors"
-          title="Bloquear Reserva Inmediata con 100 €"
+          title={tempCta.primaryLabel}
         >
           <Lock className="w-2.5 h-2.5" />
-          <span>100 €</span>
+          <span>{tempCta.temperature === 'LISTO' ? 'Bloquear 100 €' : tempCta.temperature === 'TIBIO' ? '10 € / 100 €' : 'Gratis'}</span>
         </Link>
 
         <button

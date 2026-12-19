@@ -1,14 +1,30 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useSovereignRole } from '@/shared/hooks/useSovereignRole';
 import { FileText, MapPin, Calendar, Heart, Shield, Award, Users, Volume2 } from 'lucide-react';
 import Link from 'next/link';
+import {
+  FUNNEL_TEMP_EVENT,
+  readClientFunnelTemperature,
+  resolveSilentTemperatureCta,
+  type FunnelTemperature,
+} from '@/lib/scoring/leadScoreEngine';
 
 export default function DynamicContextBar() {
   const pathname = usePathname();
   const { role, isB2G, isArtist } = useSovereignRole();
+  const [funnelTemp, setFunnelTemp] = useState<FunnelTemperature>('FRIO');
+
+  useEffect(() => {
+    setFunnelTemp(readClientFunnelTemperature());
+    const onTemp = () => setFunnelTemp(readClientFunnelTemperature());
+    window.addEventListener(FUNNEL_TEMP_EVENT, onTemp);
+    return () => window.removeEventListener(FUNNEL_TEMP_EVENT, onTemp);
+  }, []);
+
+  const tempCta = resolveSilentTemperatureCta({ temperature: funnelTemp });
 
   // En la raíz, admin y checkout nunca se muestra esta barra flotante
   if (pathname === '/' || pathname?.startsWith('/admin') || pathname?.startsWith('/checkout')) {
@@ -20,9 +36,9 @@ export default function DynamicContextBar() {
     return (
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] w-[90%] max-w-md">
         <div className="bg-black/90 backdrop-blur-2xl border border-[#ecb613]/20 rounded-full px-6 py-3 flex items-center justify-between shadow-[0_10px_40px_rgba(0,0,0,0.6)]">
-          <Link href="/cotizador" className="flex flex-col items-center justify-center p-2 text-white/70 hover:text-[#ecb613] transition-colors">
+          <Link href={tempCta.href} className="flex flex-col items-center justify-center p-2 text-white/70 hover:text-[#ecb613] transition-colors">
             <Heart className="w-5 h-5" />
-            <span className="text-[8px] mt-1 font-bold tracking-wider">COTIZADOR</span>
+            <span className="text-[8px] mt-1 font-bold tracking-wider uppercase">{tempCta.primaryLabel.slice(0, 18)}</span>
           </Link>
           <div className="h-6 w-[1px] bg-white/10" />
           <Link href="/artistas" className="flex flex-col items-center justify-center p-2 text-white/70 hover:text-[#ecb613] transition-colors">

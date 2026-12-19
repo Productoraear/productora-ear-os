@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 /**
  * ════════════════════════════════════════════════════════════════════════════
  * MARIACHI SEARCH INDEX — RESCATE DEL CLÚSTER MARIACHI EN LA BÚSQUEDA GLOBAL

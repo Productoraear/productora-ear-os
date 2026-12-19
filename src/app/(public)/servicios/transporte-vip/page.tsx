@@ -1,15 +1,37 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import ChauffeurVipView from '@/features/chauffeur/ui/ChauffeurVipView';
 
 export const metadata: Metadata = {
-  title: 'Flota VIP & Chauffeur S-Class | Productora EAR',
-  description: 'Logística de transporte privado de alta gama, blindaje ejecutivo y traslados para artistas y eventos S-Class en España.',
+  title: 'Flota VIP y Logística de Invitados | Productora EAR',
+  description: 'Logística de transporte privado de alta gama, traslados para artistas, coches de boda y autobuses en España.',
 };
 
 export default function TransporteVipPage() {
   return (
-    <main className="min-h-screen bg-[#030305] text-white">
+    <main className="min-h-screen bg-[#080807] text-[#FFFBF2]">
       <ChauffeurVipView location="Madrid" />
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 md:px-12 lg:px-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 border border-[#2B2A26] bg-[#11110F] p-6">
+          <p className="font-mono text-xs text-[#D6D3CC]">
+            Integra traslados VIP, coches clásicos o autobuses en tu presupuesto cerrado.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/presupuesto?vertical=SERVICIOS_COMPLEMENTARIOS&subsector=transporte&provincia=Madrid"
+              className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-semibold uppercase text-[#080807] hover:bg-[#ecb613]"
+            >
+              Presupuesto gratis
+            </Link>
+            <Link
+              href="/proveedores?vertical=SERVICIOS_COMPLEMENTARIOS&subsector=transporte&provincia=Madrid"
+              className="rounded-[2px] border border-[#4A473F] px-4 py-2 font-mono text-xs uppercase text-[#FFFBF2] hover:border-[#FFEEC8]"
+            >
+              Ver flota en catálogo
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

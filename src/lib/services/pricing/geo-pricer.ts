@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 import { geocodeAddress, geocodeAddressSync, normalizeCoords, GeoCoordinates } from "../geo/geocoder";
 import {
   DEPOSITO_STRIPE_EUR,

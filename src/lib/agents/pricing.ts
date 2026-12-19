@@ -1,3 +1,4 @@
+/** @deprecated Consolidado en el motor canonico (Lote 1). */
 import {
   TARIFA_BASE_SOLISTA_EUR,
   TARIFA_ESTANDAR_SOLISTA_EUR,
