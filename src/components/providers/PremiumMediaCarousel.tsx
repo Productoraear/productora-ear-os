@@ -42,8 +42,11 @@ const swipePower = (offset: number, velocity: number) => {
 export const PremiumMediaCarousel: React.FC<PremiumMediaCarouselProps> = React.memo(function PremiumMediaCarousel({ images, providerName }) {
   const [[page, direction], setPage] = useState([0, 0]);
 
-  const safeImages = images && images.length > 0
-    ? images.slice(0, 2)
+  const cleanedImages = Array.isArray(images)
+    ? Array.from(new Set(images.filter((src): src is string => typeof src === 'string' && src.trim().length > 0)))
+    : [];
+  const safeImages = cleanedImages.length > 0
+    ? cleanedImages
     : ['https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop'];
 
   const imageIndex = Math.abs(page % safeImages.length);
@@ -98,28 +101,34 @@ export const PremiumMediaCarousel: React.FC<PremiumMediaCarouselProps> = React.m
       {safeImages.length > 1 && (
         <>
           <button
+            type="button"
             onClick={() => paginate(-1)}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/20 backdrop-blur-xl border border-white/10 text-white shadow-xl opacity-0 group-hover:opacity-100 transition-all hover:bg-black/50 hover:scale-110 active:scale-95 z-10"
+            aria-label="Foto anterior"
+            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 backdrop-blur-xl border border-white/15 text-white shadow-xl opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all hover:bg-black/75 hover:scale-110 active:scale-95 z-10"
           >
             <ChevronLeft size={24} />
           </button>
 
           <button
+            type="button"
             onClick={() => paginate(1)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/20 backdrop-blur-xl border border-white/10 text-white shadow-xl opacity-0 group-hover:opacity-100 transition-all hover:bg-black/50 hover:scale-110 active:scale-95 z-10"
+            aria-label="Siguiente foto"
+            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 backdrop-blur-xl border border-white/15 text-white shadow-xl opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all hover:bg-black/75 hover:scale-110 active:scale-95 z-10"
           >
             <ChevronRight size={24} />
           </button>
 
           {/* Indicadores */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex max-w-[85%] items-center gap-1.5 overflow-x-auto px-2 py-1 scrollbar-none z-10">
             {safeImages.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
+                aria-label={`Ver foto ${idx + 1} de ${safeImages.length}`}
                 onClick={() => setPage([idx, idx > imageIndex ? 1 : -1])}
-                className={`h-1.5 rounded-full transition-all duration-500 ease-out ${idx === imageIndex
-                    ? 'w-8 bg-white shadow-[0_0_15px_rgba(255,255,255,0.8)]'
-                    : 'w-2 bg-white/30 hover:bg-white/50'
+                className={`h-1.5 shrink-0 rounded-full transition-all duration-500 ease-out ${idx === imageIndex
+                    ? 'w-7 bg-white shadow-[0_0_15px_rgba(255,255,255,0.8)]'
+                    : 'w-1.5 bg-white/35 hover:bg-white/60'
                   }`}
               />
             ))}

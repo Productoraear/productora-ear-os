@@ -496,7 +496,7 @@ function mapClientApiProviders(items: readonly ProviderItem[], selectedCategory:
     }
     const defaultFallback = getClientFallbackImage(rawCat, String(p.id || p.shaHash || p.name));
     const featured = validImages[0] || defaultFallback;
-    const finalGallery = validImages.length > 0 ? validImages.slice(0, 2) : [featured];
+    const finalGallery = validImages.length > 0 ? Array.from(new Set(validImages)) : [featured];
 
     return {
       id: p.id || p.shaHash || p.name,
@@ -1551,14 +1551,15 @@ export function ProveedoresDirectoryClient({
 
                 <div className="shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-white/10">
                   <PremiumMediaCarousel
-                    images={(activeModalProvider.gallery && activeModalProvider.gallery.length > 0
-                      ? activeModalProvider.gallery
-                      : activeModalProvider.imageUrls && activeModalProvider.imageUrls.length > 0
-                        ? activeModalProvider.imageUrls
-                        : activeModalProvider.img
-                          ? [activeModalProvider.img]
-                          : []
-                    ).slice(0, 2)}
+                    images={Array.from(
+                      new Set(
+                        [
+                          ...(Array.isArray(activeModalProvider.gallery) ? activeModalProvider.gallery : []),
+                          ...(Array.isArray(activeModalProvider.imageUrls) ? activeModalProvider.imageUrls : []),
+                          ...(activeModalProvider.img ? [activeModalProvider.img] : []),
+                        ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0),
+                      ),
+                    )}
                     providerName={activeModalProvider.name}
                   />
                 </div>

@@ -941,10 +941,11 @@ async function queryStaticProviders(
     const realGallery = Array.isArray(upstreamReal)
       ? upstreamReal.filter((u): u is string => typeof u === 'string')
       : getRealGallery(p.category, cleanImages);
+    const uniqueCleanImages = Array.from(new Set(cleanImages));
     const finalImages =
-      cleanImages.length >= 2
-        ? cleanImages.slice(0, 2)
-        : getApiAugmentedGallery(p.category, cleanImages).slice(0, 2);
+      uniqueCleanImages.length >= 2
+        ? uniqueCleanImages
+        : Array.from(new Set(getApiAugmentedGallery(p.category, uniqueCleanImages)));
 
     const rawPhone = (p.phone || p.telephone || '').trim();
     const cleanDigits = rawPhone.replace(/[^\d]/g, '');
@@ -1011,7 +1012,7 @@ async function queryStaticProviders(
       img: finalImages[0] || p.img,
       imageUrls: finalImages,
       gallery: finalImages,
-      galleryReal: realGallery.slice(0, 2),
+      galleryReal: Array.from(new Set(realGallery)),
       has_real_gallery: realGallery.length > 0,
       galleryAugmented: finalImages.length > realGallery.length,
     };

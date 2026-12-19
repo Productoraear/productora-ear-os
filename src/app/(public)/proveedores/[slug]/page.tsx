@@ -137,9 +137,7 @@ export default async function ProviderDetailEditorialPage({
     ...(Array.isArray(provider.gallery) ? provider.gallery : []),
   ].filter((src): src is string => typeof src === 'string' && src.trim().length > 0);
   const uniqueImages = Array.from(new Set(rawImages));
-  const galleryImages = isFree
-    ? uniqueImages.slice(0, MAX_FREE_LISTING_IMAGES)
-    : uniqueImages;
+  const galleryImages = uniqueImages;
 
   const schemaType = resolveSchemaType(provider.category || '');
   const jsonLd = {
@@ -340,8 +338,7 @@ export default async function ProviderDetailEditorialPage({
                 04 · Galería
               </p>
               <h2 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
-                Fotografías verificadas ({galleryImages.length}
-                {isFree ? ` / ${MAX_FREE_LISTING_IMAGES} máx.` : ''})
+                Fotografías verificadas ({galleryImages.length})
               </h2>
             </div>
           </div>
