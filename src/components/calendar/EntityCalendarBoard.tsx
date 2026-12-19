@@ -23,6 +23,7 @@ import {
   CALENDAR_MAX_SERVICES_PER_DAY,
   CALENDAR_TIME_SLOTS,
   getCalendarEntityKindMeta,
+  getCalendarTimeSlotsForKind,
 } from '@/lib/calendar/entity-calendar-types';
 import { DEPOSITO_STRIPE_EUR, CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { buildCalendarHandoffHref } from '@/lib/calendar/entity-calendar-engine';
@@ -118,6 +119,8 @@ export default function EntityCalendarBoard({
   initialIntent = null,
 }: EntityCalendarBoardProps) {
   const meta = getCalendarEntityKindMeta(kind);
+  const visibleSlots = useMemo(() => getCalendarTimeSlotsForKind(kind), [kind]);
+  const isModa = kind === 'moda';
 
   const [cursor, setCursor] = useState<{ year: number; monthIndex: number }>(() => {
     const base =
@@ -132,10 +135,12 @@ export default function EntityCalendarBoard({
   const [feedback, setFeedback] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(initialSlot);
+  const isModaSalonSlot = isModa && selectedSlot !== null && selectedSlot !== '18:00';
   const [pendingAction, setPendingAction] = useState<string | null>(null);
   const [clientName, setClientName] = useState<string>('');
   const [clientEmail, setClientEmail] = useState<string>('');
   const [clientPhone, setClientPhone] = useState<string>('');
+  const [waitlistFlexible, setWaitlistFlexible] = useState<boolean>(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [depositReturnStatus, setDepositReturnStatus] = useState<'confirmado' | 'cancelado' | null>(null);
 
@@ -243,6 +248,38 @@ export default function EntityCalendarBoard({
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.trim())) {
       setCheckoutError('Indica un correo electrónico válido para el recibo.');
+      return;
+    }
+    if (isModa && waitlistFlexible && clientPhone.trim().length < 7) {
+      setCheckoutError('Indica tu teléfono WhatsApp para avisarte en la lista flexible.');
+      return;
+    }
+    if (isModaSalonSlot && selectedSlot) {
+      setPendingAction('salon-request');
+      try {
+        const res = await fetch(`/api/calendar/${kind}/${encodeURIComponent(slug)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'reserve',
+            date: selectedDate,
+            timeSlot: selectedSlot,
+            waitlistFlexible,
+            clientPhone: clientPhone.trim() || undefined,
+          }),
+        });
+        const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (res.ok && json.ok) {
+          setFeedback(`Cita solicitada para el ${selectedDate} a las ${selectedSlot}.`);
+          await load();
+        } else {
+          setCheckoutError(json.error ?? 'No se pudo solicitar la cita.');
+        }
+      } catch {
+        setCheckoutError('Fallo de red al solicitar la cita.');
+      } finally {
+        setPendingAction(null);
+      }
       return;
     }
 
@@ -473,7 +510,7 @@ export default function EntityCalendarBoard({
 
           {!selectedDay && (
             <p className="text-xs text-zinc-400 font-mono">
-              Elige un día del calendario para ver las {CALENDAR_TIME_SLOTS.length} franjas canónicas y su estado real.
+              Elige un día del calendario para ver las {visibleSlots.length} franjas canónicas y su estado real.
             </p>
           )}
 
@@ -487,7 +524,7 @@ export default function EntityCalendarBoard({
                 <div className="flex items-center justify-between">
                   <span>Ocupadas</span>
                   <span className="font-bold text-[#ecb613]">
-                    {selectedDay.bookedSlots.length}/{CALENDAR_MAX_SERVICES_PER_DAY}
+                    {selectedDay.bookedSlots.length}/{isModa ? visibleSlots.length : CALENDAR_MAX_SERVICES_PER_DAY}
                   </span>
                 </div>
                 {selectedDay.reason && <p className="text-rose-300">{selectedDay.reason}</p>}
@@ -523,11 +560,10 @@ export default function EntityCalendarBoard({
               )}
 
               <div className="space-y-2">
-                {CALENDAR_TIME_SLOTS.map((slot, slotIdx) => {
+                {visibleSlots.map((slot) => {
                   const isBooked = selectedDay?.bookedSlots.includes(slot.startTime) ?? false;
                   const isSelected = selectedSlot === slot.startTime;
-                  const beautySlotLabels = ['Prueba de novia', 'Mañana', 'Tarde', 'Servicio en finca'] as const;
-                  const slotLabel = kind === 'moda' ? (beautySlotLabels[slotIdx] ?? slot.label) : slot.label;
+                  const slotLabel = slot.label;
                   return (
                     <button
                       key={slot.id}
@@ -593,6 +629,43 @@ export default function EntityCalendarBoard({
                   >
                     Liberar
                   </button>
+                  {isModa && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={pendingAction !== null}
+                        onClick={() =>
+                          void mutate({
+                            action: 'release',
+                            date: selectedDay?.date,
+                            timeSlot: selectedSlot,
+                            reason: 'finished_early',
+                          }).then((ok) => {
+                            if (ok) setFeedback(`Tramo ${selectedSlot} terminado y liberado.`);
+                          })
+                        }
+                        className="py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold font-mono text-[10px] hover:bg-emerald-500/30 transition-all"
+                      >
+                        Terminado · Liberar tramo
+                      </button>
+                      <button
+                        type="button"
+                        disabled={pendingAction !== null}
+                        onClick={() =>
+                          void mutate({
+                            action: 'extend_30m',
+                            date: selectedDay?.date,
+                            timeSlot: selectedSlot,
+                          }).then((ok) => {
+                            if (ok) setFeedback(`Aviso +30 min registrado para ${selectedSlot}.`);
+                          })
+                        }
+                        className="py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-200 font-bold font-mono text-[10px] hover:bg-amber-500/30 transition-all"
+                      >
+                        Se alarga +30 min
+                      </button>
+                    </>
+                  )}
                 </div>
               )}
             </>
@@ -637,11 +710,25 @@ export default function EntityCalendarBoard({
                   type="tel"
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
-                  placeholder="Teléfono (opcional)"
+                  placeholder={isModa && waitlistFlexible ? 'Teléfono WhatsApp *' : 'Teléfono (opcional)'}
                   aria-label="Teléfono de contacto"
                   maxLength={32}
                   className="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-500 focus:border-[#ecb613] focus:outline-none"
                 />
+                {isModa && (
+                  <label className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[10px] font-mono text-zinc-300 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={waitlistFlexible}
+                      onChange={(e) => {
+                        setWaitlistFlexible(e.target.checked);
+                        setCheckoutError(null);
+                      }}
+                      className="mt-0.5 accent-[#ecb613]"
+                    />
+                    <span>Avisarme por WhatsApp si se adelanta un hueco ese día (lista flexible)</span>
+                  </label>
+                )}
               </div>
 
               <button
@@ -658,7 +745,11 @@ export default function EntityCalendarBoard({
                 <CheckCircle2 size={14} />
                 {pendingAction === 'deposit-checkout'
                   ? 'Abriendo Stripe Checkout…'
-                  : `Bloquear Fecha con ${DEPOSITO_STRIPE_EUR} €`}
+                  : pendingAction === 'salon-request'
+                    ? 'Solicitando cita…'
+                    : isModaSalonSlot
+                      ? 'Solicitar cita'
+                      : `Bloquear Fecha con ${DEPOSITO_STRIPE_EUR} €`}
               </button>
 
               {checkoutError && (

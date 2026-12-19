@@ -56,7 +56,7 @@ export const WORKFLOW_ID_HEADER = 'x-ear-workflow-id' as const;
 export const WORKFLOW_SIGNATURE_TOLERANCE_SECONDS = 300 as const;
 
 /** Identificadores canónicos de los 5 workflows soberanos. */
-export const N8N_SOVEREIGN_WORKFLOW_IDS = ['WF-01', 'WF-02', 'WF-03', 'WF-04', 'WF-05'] as const;
+export const N8N_SOVEREIGN_WORKFLOW_IDS = ['WF-01', 'WF-02', 'WF-03', 'WF-04', 'WF-05', 'WF-06'] as const;
 
 export type N8nSovereignWorkflowId = (typeof N8N_SOVEREIGN_WORKFLOW_IDS)[number];
 
@@ -66,7 +66,7 @@ export const N8N_SOVEREIGN_WORKFLOW_LABELS: Readonly<Record<N8nSovereignWorkflow
   'WF-02': 'Stripe 50% Settlement → Facturación EAR-2027 + Split 80/10/10',
   'WF-03': 'Generador de Expedientes B2G Art. 118 LCSP',
   'WF-04': 'Centinela Price-Lock (purga de fechas > 72 h)',
-  'WF-05': 'Homologación de Proveedores (peaje 100 € + radios)',
+  'WF-05': 'Homologación de Proveedores (peaje 100 € + radios)', 'WF-06': 'Alertas WhatsApp de agenda belleza/moda (liberación o retraso +30m)',
 });
 
 /** Estados de lead aceptados por el bus (WF-01). */
@@ -354,12 +354,12 @@ export const Wf05ProviderHomologationSchema = z
 export type Wf05ProviderHomologation = z.infer<typeof Wf05ProviderHomologationSchema>;
 
 /** Unión discriminada por `workflowId` de los 5 contratos soberanos. */
-export const N8nWorkflowPayloadSchema = z.discriminatedUnion('workflowId', [
+export const Wf06BeautySlotAlertSchema = z.object({ workflowId: z.literal('WF-06'), executionId: z.string().min(1).max(120), emittedAt: z.string().min(1).max(64), event: z.enum(['SLOT_RELEASED_EARLY', 'SLOT_EXTENDED_30M']), entityKind: z.string().min(1).max(40), entitySlug: z.string().min(1).max(120), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), timeSlot: z.string().regex(/^\d{2}:\d{2}$/), deltaMinutes: z.number().int().min(0).max(120), recipientRole: z.enum(['waitlist_next', 'next_appointment']), recipientPhone: z.string().regex(/^\+[1-9]\d{6,14}$/), centralitaUrl: z.string().url().max(240), requiresHuman: z.boolean() }).strict(); export type Wf06BeautySlotAlert = z.infer<typeof Wf06BeautySlotAlertSchema>; export const N8nWorkflowPayloadSchema = z.discriminatedUnion('workflowId', [
   Wf01LeadIngestedSchema,
   Wf02PaymentDispatchedSchema,
   Wf03B2gDossierSchema,
   Wf04PriceLockExpiredSchema,
-  Wf05ProviderHomologationSchema,
+  Wf05ProviderHomologationSchema, Wf06BeautySlotAlertSchema,
 ]);
 
 export type N8nWorkflowPayload = z.infer<typeof N8nWorkflowPayloadSchema>;

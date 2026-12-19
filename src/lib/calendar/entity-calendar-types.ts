@@ -168,10 +168,28 @@ export const CALENDAR_TIME_SLOTS: readonly CalendarTimeSlot[] = Object.freeze([
   { id: 'slot_0130', startTime: '01:30', endTime: '03:00', timeRange: '01:30 - 03:00', label: 'Cierre Nocturno (+Suplemento)', period: 'noche', isLateNight: true },
 ]);
 
+/** Franjas reales de peluquería/novias para la categoría `moda` (sin nocturnas). */
+export const MODA_TIME_SLOTS: readonly CalendarTimeSlot[] = Object.freeze([
+  { id: 'moda_0930', startTime: '09:30', endTime: '11:00', timeRange: '09:30 - 11:00', label: 'Mañana', period: 'manana', isLateNight: false },
+  { id: 'moda_1100', startTime: '11:00', endTime: '12:30', timeRange: '11:00 - 12:30', label: 'Prueba de novia', period: 'manana', isLateNight: false },
+  { id: 'moda_1230', startTime: '12:30', endTime: '14:00', timeRange: '12:30 - 14:00', label: 'Mediodía', period: 'manana', isLateNight: false },
+  { id: 'moda_1630', startTime: '16:30', endTime: '18:00', timeRange: '16:30 - 18:00', label: 'Tarde', period: 'tarde', isLateNight: false },
+  { id: 'moda_1800', startTime: '18:00', endTime: '19:30', timeRange: '18:00 - 19:30', label: 'Servicio en finca', period: 'tarde', isLateNight: false },
+]);
+
+/** Devuelve las franjas visibles según la tipología de entidad. */
+export function getCalendarTimeSlotsForKind(kind: CalendarEntityKind): readonly CalendarTimeSlot[] {
+  return kind === 'moda' ? MODA_TIME_SLOTS : CALENDAR_TIME_SLOTS;
+}
+
 /** Resolución defensiva `HH:MM` → franja canónica. */
 export function findTimeSlot(startTime: string): CalendarTimeSlot | null {
   const normalized = startTime.trim().slice(0, 5);
-  return CALENDAR_TIME_SLOTS.find((slot) => slot.startTime === normalized) ?? null;
+  return (
+    CALENDAR_TIME_SLOTS.find((slot) => slot.startTime === normalized) ??
+    MODA_TIME_SLOTS.find((slot) => slot.startTime === normalized) ??
+    null
+  );
 }
 
 export type CalendarDayStatus = 'LIBRE' | 'PARCIAL' | 'BLOQUEADO' | 'PASADO';

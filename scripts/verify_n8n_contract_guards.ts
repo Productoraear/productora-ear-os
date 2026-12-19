@@ -65,8 +65,8 @@ check(
   'Centralita oficial = https://wa.me/34693693048',
 );
 check(
-  N8N_SOVEREIGN_WORKFLOW_IDS.length === 5,
-  'El contrato declara exactamente 5 workflows soberanos',
+  N8N_SOVEREIGN_WORKFLOW_IDS.length === 6,
+  'El contrato declara exactamente 6 workflows soberanos',
 );
 check(
   N8N_CONTRACT_LIMITS.intakePath === '/api/webhooks/n8n/workflow-intake',

@@ -22,7 +22,7 @@ import {
   resolveCalendarEntity,
 } from '@/lib/calendar/entity-registry';
 
-export const runtime = 'nodejs';
+import { CALENDAR_LOGISTICS_BUFFER_MINUTES } from '@/lib/calendar/entity-calendar-types'; import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot'; import { Wf06BeautySlotAlertSchema } from '@/lib/automation/n8n-workflow-contracts'; export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 interface RouteContext {
@@ -140,7 +140,7 @@ export async function GET(req: NextRequest, context: RouteContext) {
 }
 
 interface ParsedMutation {
-  readonly action: 'block' | 'unblock' | 'replace' | 'reserve' | 'release' | 'ical';
+  readonly action: 'block' | 'unblock' | 'replace' | 'reserve' | 'release' | 'extend_30m' | 'ical'; readonly reason?: string | null; readonly waitlistFlexible?: boolean; readonly clientPhone?: string | null;
   readonly date: string | null;
   readonly dates: readonly string[];
   readonly timeSlot: string | null;
@@ -158,7 +158,7 @@ function parseMutation(raw: unknown): ParsedMutation | null {
   const dates = Array.isArray(body.dates)
     ? body.dates.filter((value): value is string => typeof value === 'string' && ISO_DATE.test(value)).slice(0, 400)
     : [];
-  const icalUrl = typeof body.icalUrl === 'string' ? body.icalUrl.slice(0, 500) : null;
+  const icalUrl = typeof body.icalUrl === 'string' ? body.icalUrl.slice(0, 500) : null; const reason = typeof body.reason === 'string' ? body.reason.slice(0, 80) : null; const waitlistFlexible = body.waitlistFlexible === true; const clientPhone = typeof body.clientPhone === 'string' ? body.clientPhone.trim().slice(0, 32) : null;
 
   switch (action) {
     case 'block':
@@ -168,7 +168,7 @@ function parseMutation(raw: unknown): ParsedMutation | null {
       return { action, date: null, dates, timeSlot: null, icalUrl: null };
     case 'reserve':
     case 'release':
-      return date && timeSlot ? { action, date, dates: [], timeSlot, icalUrl: null } : null;
+    case 'release': return date && timeSlot ? { action, date, dates: [], timeSlot, icalUrl: null, reason, waitlistFlexible, clientPhone } : null; case 'extend_30m': return date && timeSlot ? { action, date, dates: [], timeSlot, icalUrl: null, reason, waitlistFlexible, clientPhone } : null;
     case 'ical':
       return { action, date: null, dates: [], timeSlot: null, icalUrl };
     default:
@@ -247,10 +247,30 @@ export async function POST(req: NextRequest, context: RouteContext) {
               entity.displayName,
             )
           : await releaseEntitySlot(kind, entity.slug, payload.date ?? '', payload.timeSlot ?? '');
-      return NextResponse.json(
-        { ok: outcome.success, ...outcome },
-        { status: outcome.success ? 201 : 409 },
-      );
+      if (payload.action === 'release' && payload.reason === 'finished_early' && outcome.success) {
+        const webhookUrl = process.env.N8N_WEBHOOK_URL?.trim();
+        if (webhookUrl) {
+          const parsedAlert = Wf06BeautySlotAlertSchema.safeParse({
+            workflowId: 'WF-06',
+            executionId: `exec_cal_${Date.now()}`,
+            emittedAt: new Date().toISOString(),
+            event: 'SLOT_RELEASED_EARLY',
+            entityKind: kind,
+            entitySlug: entity.slug,
+            date: payload.date ?? '',
+            timeSlot: payload.timeSlot ?? '',
+            deltaMinutes: 0,
+            recipientRole: 'waitlist_next',
+            recipientPhone: (payload.clientPhone && /^\+[1-9]\d{6,14}$/.test(payload.clientPhone)) ? payload.clientPhone : CENTRALITA_EAR_OS.replace(/\s+/g, ''),
+            centralitaUrl: `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`,
+            requiresHuman: true,
+          });
+          if (parsedAlert.success) {
+            try { await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsedAlert.data), signal: AbortSignal.timeout(8000) }); } catch { /* fail-open en local/red */ }
+          }
+        }
+      }
+      return NextResponse.json( { ok: outcome.success, ...outcome, waitlistFlexible: payload.waitlistFlexible ?? false, }, { status: outcome.success ? 201 : 409 }, ); } if (payload.action === 'extend_30m') { const webhookUrl = process.env.N8N_WEBHOOK_URL?.trim(); if (webhookUrl) { const parsedAlert = Wf06BeautySlotAlertSchema.safeParse({ workflowId: 'WF-06', executionId: `exec_cal_${Date.now()}`, emittedAt: new Date().toISOString(), event: 'SLOT_EXTENDED_30M', entityKind: kind, entitySlug: entity.slug, date: payload.date ?? '', timeSlot: payload.timeSlot ?? '', deltaMinutes: CALENDAR_LOGISTICS_BUFFER_MINUTES, recipientRole: 'next_appointment', recipientPhone: (payload.clientPhone && /^\+[1-9]\d{6,14}$/.test(payload.clientPhone)) ? payload.clientPhone : CENTRALITA_EAR_OS.replace(/\s+/g, ''), centralitaUrl: `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`, requiresHuman: true, }); if (parsedAlert.success) { try { await fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsedAlert.data), signal: AbortSignal.timeout(8000), }); } catch { /* fail-open en local/red */ } } } return NextResponse.json({ ok: true, action: 'extend_30m', date: payload.date, timeSlot: payload.timeSlot, deltaMinutes: CALENDAR_LOGISTICS_BUFFER_MINUTES, });
     }
 
     const record = await setEntityExternalIcal(kind, entity.slug, payload.icalUrl, entity.displayName);
