@@ -370,7 +370,7 @@ export default function SovereignArtistCard({
             <div className="flex items-end justify-between">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">
-                  Tarifa base SSOT
+                  Tarifa base oficial
                 </span>
                 <div className="font-mono text-2xl font-bold text-white">
                   {artist.basePrice}

@@ -121,6 +121,7 @@ export default function EntityCalendarBoard({
   const meta = getCalendarEntityKindMeta(kind);
   const visibleSlots = useMemo(() => getCalendarTimeSlotsForKind(kind), [kind]);
   const isModa = kind === 'moda';
+  const dailyCap = isModa ? visibleSlots.length : CALENDAR_MAX_SERVICES_PER_DAY;
 
   const [cursor, setCursor] = useState<{ year: number; monthIndex: number }>(() => {
     const base =
@@ -391,7 +392,7 @@ export default function EntityCalendarBoard({
           {[
             { label: 'Días bloqueados', value: String(payload?.summary.blockedCount ?? 0) },
             { label: 'Reservas confirmadas', value: String(payload?.summary.confirmedCount ?? 0) },
-            { label: 'Tope diario', value: `${CALENDAR_MAX_SERVICES_PER_DAY} pases` },
+            { label: 'Tope diario', value: `${dailyCap} pases` },
             { label: 'Próxima fecha libre', value: payload?.summary.nextFreeDate ?? '—' },
           ].map((stat) => (
             <div key={stat.label} className="rounded-2xl bg-black/40 border border-white/5 p-3">
@@ -487,7 +488,7 @@ export default function EntityCalendarBoard({
                   {day.status === 'BLOQUEADO' && <Lock size={9} className="absolute bottom-1 right-1" />}
                   {day.bookedSlots.length > 0 && day.status !== 'BLOQUEADO' && (
                     <span className="absolute bottom-1 left-1/2 -translate-x-1/2 text-[7px] font-mono text-[#ecb613]">
-                      {day.bookedSlots.length}/{CALENDAR_MAX_SERVICES_PER_DAY}
+                      {day.bookedSlots.length}/{dailyCap}
                     </span>
                   )}
                 </button>
@@ -780,8 +781,9 @@ export default function EntityCalendarBoard({
               </a>
               <p className="text-[10px] font-mono text-zinc-500 leading-relaxed">
                 {selectedDate ? `Fecha seleccionada: ${selectedDate}. ` : 'Selecciona un día y una franja. '}
-                El depósito se descuenta al 100 % de la liquidación final y queda garantizado por
-                contrato digital verificado.
+                {isModaSalonSlot
+                  ? 'Sin pago previo en citas de salón. Confirmación directa por WhatsApp.'
+                  : 'El depósito se descuenta al 100 % de la liquidación final y queda garantizado por contrato digital verificado.'}
               </p>
             </div>
           )}

@@ -162,7 +162,7 @@ export default function ReclamarRegaliasPage() {
             '@context': 'https://schema.org',
             '@type': 'Service',
             name: 'Recuperación de Regalías & Tracking Acústico S-Class',
-            description: 'Infraestructura FinTech y recuperación legal de derechos de autor con firma SHA-256.',
+            description: 'Infraestructura FinTech y recuperación legal de derechos de autor con firma electrónica.',
             provider: {
               '@type': 'Organization',
               name: 'Productora EAR',
@@ -198,7 +198,7 @@ export default function ReclamarRegaliasPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-zinc-400 font-normal max-w-3xl mx-auto leading-relaxed">
-            Instala el conector silencioso <strong className="text-zinc-200">Cue Bridge de 1-Clic</strong> o sube el historial de tu controladora (<strong className="text-zinc-200">VirtualDJ, Pioneer, Serato, Traktor, Denon</strong>). Genera un justificante de repertorio para entidades de gestión colectiva (SGAE / AIE) con sellado SHA-256 conforme al Art. 108 del TRLPI (RDL 1/1996).
+            Instala el conector silencioso <strong className="text-zinc-200">Cue Bridge de 1-Clic</strong> o sube el historial de tu controladora (<strong className="text-zinc-200">VirtualDJ, Pioneer, Serato, Traktor, Denon</strong>). Genera un justificante de repertorio para entidades de gestión colectiva (SGAE / AIE) con sellado criptográfico conforme al Art. 108 del TRLPI (RDL 1/1996).
           </p>
 
           <div role="note" aria-label="Descargo de responsabilidad oficial" className="max-w-3xl mx-auto rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/40 backdrop-blur-md p-5 text-left transition-all duration-300 ease-out hover:border-[#ecb613]/70">
@@ -330,7 +330,7 @@ export default function ReclamarRegaliasPage() {
                       <span>Expediente de Ejecución Emitido: {certificate.certificateId}</span>
                     </div>
                     <p className="text-xs font-mono text-zinc-400 mt-1">
-                      Firma SHA-256: <code className="text-[#ecb613]">{certificate.sha256Proof}</code>
+                      Firma: <code className="text-[#ecb613]">{certificate.sha256Proof}</code>
                     </p>
                   </div>
 
@@ -486,7 +486,7 @@ export default function ReclamarRegaliasPage() {
               </div>
               <h3 className="text-2xl font-bold text-white font-syne">El Vengador de Regalías</h3>
               <p className="text-xs text-zinc-400">
-                Auditoría ilimitada de bolos, expedientes SHA-256 e inicio de reclamación formal ante SGAE/AIE.
+                Auditoría ilimitada de bolos, expedientes certificados e inicio de reclamación formal ante SGAE/AIE.
               </p>
               <div className="pt-4 border-t border-white/10">
                 <span className="text-4xl font-black text-white font-mono">
@@ -503,7 +503,7 @@ export default function ReclamarRegaliasPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckBadgeIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
-                  <span>Firma Criptográfica SHA-256 por sesión</span>
+                  <span>Firma criptográfica por sesión</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckBadgeIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
@@ -533,7 +533,7 @@ export default function ReclamarRegaliasPage() {
               </div>
               <h3 className="text-2xl font-bold text-white font-syne">Blindaje Total Fincas S-Class</h3>
               <p className="text-xs text-zinc-400">
-                Certificación Forense de Ejecución Pública (Art. 108 TRLPI) para bodas y eventos privados, con trazabilidad SHA-256 del repertorio.
+                Certificación Forense de Ejecución Pública (Art. 108 TRLPI) para bodas y eventos privados, con trazabilidad del repertorio.
               </p>
               <div className="pt-4 border-t border-white/10">
                 <span className="text-4xl font-black text-white font-mono">
@@ -620,10 +620,10 @@ export default function ReclamarRegaliasPage() {
         <div className="bg-zinc-900/40 border border-white/10 rounded-3xl p-8 backdrop-blur-md">
           <h3 className="text-xl font-bold text-white font-syne mb-4 flex items-center gap-2">
             <LockClosedIcon className="w-5 h-5 text-[#ecb613]" />
-            ¿Qué Valor Probatorio Aporta el Expediente SHA-256? (Art. 108 TRLPI)
+            ¿Qué Valor Probatorio Aporta el Expediente? (Art. 108 TRLPI)
           </h3>
           <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            De acuerdo con el <strong className="text-white">Artículo 24 de la Ley 34/2002 (LSSI)</strong> y el <strong className="text-white">Real Decreto Legislativo 1/1996 de Propiedad Intelectual</strong>, un registro digital fechado con sellado criptográfico SHA-256 y vinculado a coordenadas GPS constituye un elemento probatorio técnico de la ejecución pública, cuya valoración corresponde a cada entidad de gestión colectiva (SGAE / AIE) y a los tribunales. Es una estimación orientativa de repertorio auditable y no sustituye la liquidación legal obligatoria.
+            De acuerdo con el <strong className="text-white">Artículo 24 de la Ley 34/2002 (LSSI)</strong> y el <strong className="text-white">Real Decreto Legislativo 1/1996 de Propiedad Intelectual</strong>, un registro digital fechado con sellado criptográfico y vinculado a coordenadas GPS constituye un elemento probatorio técnico de la ejecución pública, cuya valoración corresponde a cada entidad de gestión colectiva (SGAE / AIE) y a los tribunales. Es una estimación orientativa de repertorio auditable y no sustituye la liquidación legal obligatoria.
           </p>
         </div>
       </section>

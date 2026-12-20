@@ -93,7 +93,7 @@ export async function generateMetadata({
   }
   const provider = await resolveProviderBySlug(slug);
   if (!provider) {
-    return { title: 'Ficha no encontrada | Productora EAR' };
+    notFound();
   }
   const config = getVarenoEditorialConfig();
   const publicName = resolvePublicListingName(provider, config.antiBypassInitialsMode);

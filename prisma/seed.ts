@@ -2,6 +2,7 @@ import { PrismaClient, Role, WaybillStatus, VendorCategory, ClaimStatus, Commiss
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { upsertDespeinadasEstilistas } from '../scripts/upsert_despeinadas_estilistas';
 
 interface SovereignSeedProvider {
   readonly slug: string;
@@ -349,6 +350,9 @@ async function main() {
       `  ✔ Escáner Caballo de Troya conectado: ${seedPayload.providers.length} proveedores en seed (${seededProviders} nuevos insertados).`,
     );
   }
+
+  await upsertDespeinadasEstilistas(prisma);
+  console.log('  ✔ Proveedor moda verificado: despeinadas-estilistas (Méntrida, Toledo / Madrid)');
 
   console.log('✅ Poblamiento relacional S-Class completado con éxito (0 violaciones de FK).');
 }

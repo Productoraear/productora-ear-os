@@ -117,7 +117,6 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
       addEntry(`${BASE_URL}/reservar/solista`, 1.0, 'daily');
       addEntry(`${BASE_URL}/bodas`, 1.0, 'daily');
       addEntry(`${BASE_URL}/mariachis`, 0.95, 'daily');
-      addEntry(`${BASE_URL}/dj-para-bodas`, 0.95, 'daily');
       addEntry(`${BASE_URL}/bodas/dj`, 1.0, 'daily');
       addEntry(`${BASE_URL}/artistas`, 0.95, 'daily');
       addEntry(`${BASE_URL}/artistas/edwin-agudelo`, 0.95, 'weekly');
@@ -207,7 +206,6 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
       addEntry(`${BASE_URL}/neural-journey`, 0.85, 'weekly');
       addEntry(`${BASE_URL}/oraculo`, 0.85, 'weekly');
       addEntry(`${BASE_URL}/afiliados`, 0.80, 'monthly');
-      addEntry(`${BASE_URL}/precios`, 0.80, 'weekly');
       addEntry(`${BASE_URL}/presupuesto`, 0.80, 'weekly');
       addEntry(`${BASE_URL}/soberania-tecnica`, 0.80, 'monthly');
       addEntry(`${BASE_URL}/the-signal`, 0.75, 'weekly');

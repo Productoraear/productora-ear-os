@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
   title: 'Mariachis en Directo · Contratación Directa | EAR OS',
   description:
-    'Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamble 900€, Gala Imperial 1.300€), sonorización Bose calibrada y reserva garantizada con 100€ en Stripe.',
+    'Contrata mariachis en directo en España con Productora EAR: Solista 350 €, Cuarteto 600 €, Gran Ensamble 900 € y Gala 1.300 € con sonido Bose y reserva 100 €.',
   keywords: [
     'contratar mariachis españa',
     'mariachis en directo madrid',
@@ -156,7 +156,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-            Desde el formato íntimo solista hasta la orquesta monumental de 13 músicos. Presupuesto transparente basado en SSOT, acústica calibrada Bose conforme a la Ley 37/2003 y bloqueo atómico de fecha con depósito de 100 € en Stripe.
+            Desde el formato íntimo solista hasta la orquesta monumental de 13 músicos. Presupuesto transparente, acústica calibrada Bose conforme a la Ley 37/2003 y bloqueo atómico de fecha con depósito de 100 € en Stripe.
           </p>
 
           {/* DUAL CTA HERO */}

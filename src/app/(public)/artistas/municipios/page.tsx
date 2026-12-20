@@ -100,7 +100,7 @@ export default function ArtistasMunicipiosPage() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div className="space-y-2">
               <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#ecb613]">
-                Tarifa Oficial SSOT
+                Tarifa Oficial
               </span>
               <div className="flex items-baseline gap-3">
                 <span className="text-5xl md:text-6xl font-black italic tracking-tighter text-white font-syne">

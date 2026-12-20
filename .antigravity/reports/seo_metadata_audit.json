@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-17T17:57:41.217Z",
+  "auditedAt": "2026-12-20T22:09:52.880Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -14,16 +14,16 @@
     "pages": 350,
     "publicPages": 267,
     "internalPages": 83,
-    "withMetadata": 123,
-    "dynamic": 31,
-    "withoutMetadata": 196,
+    "withMetadata": 121,
+    "dynamic": 34,
+    "withoutMetadata": 195,
     "errored": 0,
     "layoutsIgnored": 12,
-    "jsonLdPages": 82,
-    "violations": 155,
-    "violationsPublic": 139,
+    "jsonLdPages": 80,
+    "violations": 141,
+    "violationsPublic": 125,
     "violationsInternal": 16,
-    "warnings": 309
+    "warnings": 308
   },
   "verdict": "FAIL",
   "violations": [
@@ -126,13 +126,6 @@
       "detail": "19 < 50"
     },
     {
-      "route": "/academia",
-      "surface": "public",
-      "file": "src/app/(public)/academia/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "178 > 160"
-    },
-    {
       "route": "/alquiler/:slug*",
       "surface": "public",
       "file": "src/app/(public)/alquiler/[...slug]/page.tsx",
@@ -173,20 +166,6 @@
       "file": "src/app/(public)/artistas/festivales/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "113 < 140"
-    },
-    {
-      "route": "/artistas/mariachis",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/mariachis/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "240 > 160"
-    },
-    {
-      "route": "/artistas/representacion",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/representacion/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "161 > 160"
     },
     {
       "route": "/artistas/shows",
@@ -259,13 +238,6 @@
       "detail": "133 < 140"
     },
     {
-      "route": "/b2g",
-      "surface": "public",
-      "file": "src/app/(public)/b2g/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "227 > 160"
-    },
-    {
       "route": "/bodas/dj",
       "surface": "public",
       "file": "src/app/(public)/bodas/dj/page.tsx",
@@ -301,20 +273,6 @@
       "detail": "75 > 60"
     },
     {
-      "route": "/bodas/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "227 > 160"
-    },
-    {
-      "route": "/bodas/:provincia/:servicio",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/[servicio]/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "227 > 160"
-    },
-    {
       "route": "/bodas/:provincia/:servicio/:municipio",
       "surface": "public",
       "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
@@ -327,6 +285,20 @@
       "file": "src/app/(public)/calculadora/page.tsx",
       "code": "DESC_TOO_LONG",
       "detail": "187 > 160"
+    },
+    {
+      "route": "/calendario/catering/restaurante-ezkertza-berria",
+      "surface": "public",
+      "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
+      "code": "TITLE_TOO_LONG",
+      "detail": "73 > 60"
+    },
+    {
+      "route": "/calendario/catering/restaurante-ezkertza-berria",
+      "surface": "public",
+      "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
+      "code": "DESC_TOO_SHORT",
+      "detail": "117 < 140"
     },
     {
       "route": "/catering-de-brasas",
@@ -693,13 +665,6 @@
       "detail": "177 > 160"
     },
     {
-      "route": "/productora-ear/:slug",
-      "surface": "public",
-      "file": "src/app/(public)/productora-ear/[slug]/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "201 > 160"
-    },
-    {
       "route": "/profesionales",
       "surface": "public",
       "file": "src/app/(public)/profesionales/page.tsx",
@@ -759,15 +724,8 @@
       "route": "/servicios/transporte-vip",
       "surface": "public",
       "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "46 < 50"
-    },
-    {
-      "route": "/servicios/transporte-vip",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
       "code": "DESC_TOO_SHORT",
-      "detail": "119 < 140"
+      "detail": "108 < 140"
     },
     {
       "route": "/servicios/:servicio/:provincia",
@@ -959,34 +917,6 @@
       "detail": "2 rutas comparten \"alquiler de sonido y pantallas led profesional\""
     },
     {
-      "route": "/b2g",
-      "surface": "public",
-      "file": "src/app/(public)/b2g/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "4 rutas comparten \"portal b2g · contratación menor lcsp art. 118\""
-    },
-    {
-      "route": "/bodas/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "4 rutas comparten \"portal b2g · contratación menor lcsp art. 118\""
-    },
-    {
-      "route": "/bodas/:provincia/:servicio",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/[servicio]/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "4 rutas comparten \"portal b2g · contratación menor lcsp art. 118\""
-    },
-    {
-      "route": "/bodas/:provincia/:servicio/:municipio",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "4 rutas comparten \"portal b2g · contratación menor lcsp art. 118\""
-    },
-    {
       "route": "/bodas/proveedor",
       "surface": "public",
       "file": "src/app/(public)/bodas/proveedor/page.tsx",
@@ -1041,34 +971,6 @@
       "file": "src/app/(public)/alquiler-equipos-sonido-audiovisuales/page.tsx",
       "code": "DUPLICATE_DESCRIPTION",
       "detail": "2 rutas comparten \"alquiler profesional de pantallas led p2.9 hdr, sonorización…\""
-    },
-    {
-      "route": "/b2g",
-      "surface": "public",
-      "file": "src/app/(public)/b2g/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "4 rutas comparten \"contratación pública simplificada (art. 118 lcsp) para ayunt…\""
-    },
-    {
-      "route": "/bodas/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "4 rutas comparten \"contratación pública simplificada (art. 118 lcsp) para ayunt…\""
-    },
-    {
-      "route": "/bodas/:provincia/:servicio",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/[servicio]/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "4 rutas comparten \"contratación pública simplificada (art. 118 lcsp) para ayunt…\""
-    },
-    {
-      "route": "/bodas/:provincia/:servicio/:municipio",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "4 rutas comparten \"contratación pública simplificada (art. 118 lcsp) para ayunt…\""
     },
     {
       "route": "/bodas/proveedor",
@@ -2212,8 +2114,8 @@
       "route": "/calendario/catering/restaurante-ezkertza-berria",
       "surface": "public",
       "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
-      "code": "ROUTE_WITHOUT_METADATA",
-      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+      "code": "CANONICAL_ABSENT",
+      "detail": "sin alternates.canonical"
     },
     {
       "route": "/calendario/catering/restaurante-otzarreta",
@@ -2534,13 +2436,6 @@
       "route": "/productora-ear",
       "surface": "public",
       "file": "src/app/(public)/productora-ear/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/productora-ear/:slug",
-      "surface": "public",
-      "file": "src/app/(public)/productora-ear/[slug]/page.tsx",
       "code": "CANONICAL_ABSENT",
       "detail": "sin alternates.canonical"
     },
@@ -4450,9 +4345,9 @@
       "file": "src/app/(public)/academia/page.tsx",
       "kind": "static",
       "title": "Academia S-Class · Formación Técnica para Artistas | EAR OS",
-      "description": "Campus LMS S-Class de Productora EAR: formación en riders homologados, protocolos B2G, microfonía Shure, mesas Behringer XR18 y tutoría IA Astra OS. Obtén tu insignia verificada.",
+      "description": "Campus LMS S-Class de Productora EAR: formación en riders homologados, protocolos B2G, microfonía Shure, mesas XR18 y tutoría IA Astra OS con insignia.",
       "titleLength": 59,
-      "descriptionLength": 178,
+      "descriptionLength": 151,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -4933,9 +4828,9 @@
       "file": "src/app/(public)/artistas/mariachis/page.tsx",
       "kind": "static",
       "title": "Mariachis en Directo · Contratación Directa | EAR OS",
-      "description": "Contrata las mejores agrupaciones de mariachis en España con Productora EAR. 4 formatos oficiales (Solista 350€, Cuarteto 600€, Gran Ensamble 900€, Gala Imperial 1.300€), sonorización Bose calibrada y reserva garantizada con 100€ en Stripe.",
+      "description": "Contrata mariachis en directo en España con Productora EAR: Solista 350 €, Cuarteto 600 €, Gran Ensamble 900 € y Gala 1.300 € con sonido Bose y reserva 100 €.",
       "titleLength": 52,
-      "descriptionLength": 240,
+      "descriptionLength": 158,
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://productoraear.com/artistas/mariachis",
@@ -5031,9 +4926,9 @@
       "file": "src/app/(public)/artistas/representacion/page.tsx",
       "kind": "static",
       "title": "Representación Artística y Management | Productora EAR",
-      "description": "Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. Tarifa Solista 350 € con depósito Stripe 100 €.",
+      "description": "Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones. Tarifa Solista 350 € con depósito Stripe de 100 €.",
       "titleLength": 54,
-      "descriptionLength": 161,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -5254,10 +5149,10 @@
       "surface": "public",
       "file": "src/app/(public)/b2g/page.tsx",
       "kind": "static",
-      "title": "Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS",
-      "description": "Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.",
-      "titleLength": 54,
-      "descriptionLength": 227,
+      "title": "Portal B2G Ayuntamientos · Licitación Art. 118 | EAR OS",
+      "description": "Portal B2G para Ayuntamientos y Diputaciones: contratos menores Art. 118 LCSP hasta 14.250 €, factura FACe DIR3, sonido homologado y memorias ODS 2030.",
+      "titleLength": 55,
+      "descriptionLength": 151,
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://productoraear.com/b2g",
@@ -5525,32 +5420,32 @@
       "route": "/bodas/:provincia",
       "surface": "public",
       "file": "src/app/(public)/bodas/[provincia]/page.tsx",
-      "kind": "static",
-      "title": "Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS",
-      "description": "Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.",
-      "titleLength": 54,
-      "descriptionLength": 227,
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/b2g",
+      "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": true,
+      "jsonLd": false,
       "emptyAdjectives": []
     },
     {
       "route": "/bodas/:provincia/:servicio",
       "surface": "public",
       "file": "src/app/(public)/bodas/[provincia]/[servicio]/page.tsx",
-      "kind": "static",
-      "title": "Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS",
-      "description": "Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.",
-      "titleLength": 54,
-      "descriptionLength": 227,
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/b2g",
+      "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": true,
+      "jsonLd": false,
       "emptyAdjectives": []
     },
     {
@@ -5589,11 +5484,11 @@
       "route": "/calendario/catering/restaurante-ezkertza-berria",
       "surface": "public",
       "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
-      "kind": "none",
-      "title": null,
-      "description": null,
-      "titleLength": null,
-      "descriptionLength": null,
+      "kind": "static",
+      "title": "Disponibilidad de Restaurante Ezkertza Berria · Catering · Productora EAR",
+      "description": "Calendario real de Restaurante Ezkertza Berria (Catering y Banquetes). Consulta días y franjas libres en tiempo real.",
+      "titleLength": 73,
+      "descriptionLength": 117,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -6807,11 +6702,11 @@
       "route": "/productora-ear/:slug",
       "surface": "public",
       "file": "src/app/(public)/productora-ear/[slug]/page.tsx",
-      "kind": "static",
-      "title": "Panel de Afiliado Soberano · Commission Engine | EAR OS",
-      "description": "Área privada de afiliados y prescriptores: ledger inmutable de comisiones, Aura Wallet, pago directo transparente, liquidación dominical y gate KYC ≥ 3.000 €. Onboarding express en menos de 10 minutos.",
-      "titleLength": 55,
-      "descriptionLength": 201,
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -7144,10 +7039,10 @@
       "surface": "public",
       "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
       "kind": "static",
-      "title": "Flota VIP & Chauffeur S-Class | Productora EAR",
-      "description": "Logística de transporte privado de alta gama, blindaje ejecutivo y traslados para artistas y eventos S-Class en España.",
-      "titleLength": 46,
-      "descriptionLength": 119,
+      "title": "Flota VIP y Logística de Invitados | Productora EAR",
+      "description": "Logística de transporte privado de alta gama, traslados para artistas, coches de boda y autobuses en España.",
+      "titleLength": 51,
+      "descriptionLength": 108,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,

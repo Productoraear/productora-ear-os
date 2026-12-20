@@ -105,7 +105,7 @@ const modules: PlaybookModule[] = [
     scriptSnippet:
       "«Para garantizaros que ningún otro evento pueda ocupar vuestro [Fecha], generamos un enlace seguro de Stripe con el depósito oficial de 100 €. Una vez confirmado, la fecha queda bloqueada para vosotros en exclusiva.»",
     actionItem:
-      "Generar el link de Stripe SHA-256 desde el panel de Facturación en cuanto muestren interés.",
+      "Generar el link de Stripe desde el panel de Facturación en cuanto muestren interés.",
   },
   {
     id: "mod-04",

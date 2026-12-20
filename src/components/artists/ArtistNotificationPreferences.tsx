@@ -61,7 +61,7 @@ const CHANNEL_META: readonly ChannelMeta[] = [
     id: "email",
     title: "Email de facturación",
     description:
-      "Liquidaciones, facturas y expedientes SHA-256. Requerido para operar con Stripe.",
+      "Liquidaciones, facturas y expedientes verificados. Requerido para operar con Stripe.",
     Icon: EnvelopeIcon,
   },
   {

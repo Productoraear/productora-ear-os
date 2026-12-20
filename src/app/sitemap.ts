@@ -64,6 +64,7 @@ const STATIC_ROUTES: StaticRoute[] = [
     { path: '/fincas', priority: 0.95, changeFrequency: 'daily' },
     { path: '/fincas/villa-escorial-park', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/fincas/jardines-la-cartuja', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/otzarreta', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/proveedores', priority: 0.95, changeFrequency: 'daily' },
     { path: '/artistas', priority: 0.9, changeFrequency: 'daily' },
     { path: '/artistas/edwin-agudelo', priority: 0.95, changeFrequency: 'weekly' },
@@ -74,6 +75,7 @@ const STATIC_ROUTES: StaticRoute[] = [
     { path: '/presupuesto', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/vimume', priority: 0.95, changeFrequency: 'daily' },
     { path: '/mariachis', priority: 0.95, changeFrequency: 'daily' },
+    { path: '/centralita-mariachis', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/mariachis/unirse', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/productora-ear', priority: 0.95, changeFrequency: 'daily' },
     { path: '/dj-para-bodas', priority: 0.9, changeFrequency: 'daily' },
@@ -235,9 +237,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }
     }
 
+    const CRUCIAL_INDEXABLE_PATHS = new Set([
+        `${BASE_URL}/otzarreta`,
+        `${BASE_URL}/centralita-mariachis`,
+    ]);
     const finalSeen = new Set<string>();
     return entries.filter((entry) => {
-        if (!isCleanIndexableSitemapUrl(entry.url) || finalSeen.has(entry.url)) {
+        const allowed = CRUCIAL_INDEXABLE_PATHS.has(entry.url) || isCleanIndexableSitemapUrl(entry.url);
+        if (!allowed || finalSeen.has(entry.url)) {
             return false;
         }
         finalSeen.add(entry.url);

@@ -219,10 +219,6 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
     {
       question: '¿En qué consiste el programa VIMUME y qué retorno social genera?',
       answer: 'VIMUME es el programa de neuro-musicoterapia financiado con el 10% del pago directo transparente de Productora EAR. Aplica estimulación acústica Gamma a 40 Hz en residencias senior, logrando un 74% de desescalada en psicofármacos y un SROI certificado de 4,85 € por cada euro invertido con deducciones fiscales de hasta el 80% bajo la Ley 49/2002.'
-    },
-    {
-      question: '¿Cómo licitan los ayuntamientos festejos y espectáculos con Productora EAR?',
-      answer: 'Bajo el Artículo 118 de la LCSP (contratos menores del sector público) con ajuste preventivo de seguridad fijado en menos de 14.250 €, incluyendo memoria técnica, insuficiencia de medios y sonometría homologada (< 75 dB SPL).'
     }
   ];
 
@@ -282,3 +278,23 @@ export const GeoStructuredData: React.FC<GeoStructuredDataProps> = React.memo(({
     </>
   );
 });
+
+
+const B2G_FAQ = {
+      question: '¿Cómo licitan los ayuntamientos festejos y espectáculos con Productora EAR?',
+      answer: 'Bajo el Artículo 118 de la LCSP (contratos menores del sector público) con ajuste preventivo de seguridad fijado en menos de 14.250 €, incluyendo memoria técnica, insuficiencia de medios y sonometría homologada (< 75 dB SPL).'
+    };
+
+/** JSON-LD FAQPage B2G: solo para /b2g, /ayuntamientos y /licitaciones. */
+export const B2GFaqJsonLd: React.FC = () => (
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [{ '@type': 'Question', name: B2G_FAQ.question, acceptedAnswer: { '@type': 'Answer', text: B2G_FAQ.answer } }],
+      }),
+    }}
+  />
+);

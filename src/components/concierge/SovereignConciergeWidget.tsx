@@ -885,7 +885,7 @@ export function SovereignConciergeWidget({
   // Ocultar completamente en /portal/*, /login/* y /panel/*; visible en /admin/* en modo CEO y en público tras >=40% scroll o lead templado
   if (
     !mounted ||
-    (!isAdminSurface && !homeScrollPassed) ||
+    (!isAdminSurface && !homeScrollPassed && !isOpen) ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/panel') ||
     pathname.startsWith('/portal')
@@ -894,7 +894,13 @@ export function SovereignConciergeWidget({
   }
 
   return (
-    <div className="fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-6 right-0 sm:right-6 z-[85] flex flex-col items-end select-none pointer-events-none">
+    <div
+      className={
+        isOpen
+          ? 'fixed inset-x-2 bottom-[calc(var(--ear-dock-h,5rem)+0.5rem)] sm:inset-x-auto sm:bottom-6 sm:right-6 z-[85] flex flex-col items-end select-none pointer-events-none'
+          : 'fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-6 right-0 sm:right-6 z-[85] flex flex-col items-end select-none pointer-events-none'
+      }
+    >
       {/* ─── MODAL CONCIERGE VARENO ─── */}
       {isOpen && (
         <div
@@ -902,7 +908,7 @@ export function SovereignConciergeWidget({
           role="dialog"
           aria-modal="true"
           aria-label="Asesor Productora EAR"
-          className="pointer-events-auto mb-0 sm:mb-3 flex h-[100dvh] w-full sm:h-[min(600px,85svh)] sm:w-[420px] flex-col overflow-hidden rounded-none sm:rounded-[2px] border border-[#ecb613]/50 bg-[#030305] text-[#F4F1EA] shadow-elevation-2 backdrop-blur-xl"
+          className="pointer-events-auto mb-0 sm:mb-3 flex h-[min(78dvh,calc(100dvh-var(--ear-dock-h,5.5rem)-1.5rem))] w-full sm:h-[min(600px,85svh)] sm:w-[420px] flex-col overflow-hidden rounded-none sm:rounded-[2px] border border-[#ecb613]/50 bg-[#030305] text-[#F4F1EA] shadow-elevation-2 backdrop-blur-xl"
         >
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-3">

@@ -1016,7 +1016,7 @@ export function ProveedoresDirectoryClient({
       }`}
     >
       <header className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 pt-24 md:pt-28 pb-4 mb-4 space-y-3">
-        <nav aria-label="Migas de pan" className="flex items-center gap-2 font-mono text-[11px] text-neutral-400">
+        <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-neutral-400">
           <Link href="/" className="hover:text-black dark:hover:text-white transition-colors">
             Inicio
           </Link>
@@ -1148,7 +1148,7 @@ export function ProveedoresDirectoryClient({
         )}
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 space-y-8 overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-4 space-y-8 overflow-x-hidden">
         {!isAirbnb && (
           <Suspense fallback={null}>
             <AirbnbNeuralBookingBar />
@@ -2038,7 +2038,7 @@ export function ProveedoresDirectoryClient({
             console.log(`[CLAIM VERIFIED] Provider ${id} claimed with token ${token}`);
           }}
         />
-      </main>
+      </div>
     </div>
   );
 }

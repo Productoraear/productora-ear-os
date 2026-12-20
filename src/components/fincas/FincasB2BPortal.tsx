@@ -281,12 +281,12 @@ export default function FincasB2BPortal() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-4">
-              <h1 className="font-syne text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-white tracking-tight leading-[0.98] break-words">
+              <h2 className="font-syne text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-white tracking-tight leading-[0.98] break-words">
                 Pacto de los 100 Fundadores:<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">
                   Igualamos tu cuota con tarifa vitalicia y 0% de fuga.
                 </span>
-              </h1>
+              </h2>
               <p className="text-white/70 text-sm sm:text-base max-w-3xl leading-relaxed">
                 Acceso reservado a directores y propietarios de fincas. Si estás pagando cuotas en portales tradicionales o directorios generalistas, <strong>igualamos tu tarifa mensual como cuota vitalicia congelada (0% IPC)</strong>, garantizamos que ningún competidor se anunciará en tu ficha y te liquidamos de <strong>10% al 15% de comisión por cada banquete</strong> vía SEPA en 7 días.
               </p>

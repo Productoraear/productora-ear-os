@@ -321,7 +321,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
         <section className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-2xl bg-[#050507] border border-white/10 p-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613] flex items-center gap-1.5">
-              <Zap size={12} /> Logística SSOT
+              <Zap size={12} /> Logística
             </p>
             <p className="font-body text-sm text-white/60 mt-2 leading-relaxed">
               {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde Méntrida a partir del km {LOGISTICA_KM_EXENTOS}. Suplemento +{SUPLEMENTO_HOTEL_EUR.toFixed(2).replace('.', ',')} € solo
@@ -342,7 +342,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
               <ShieldCheck size={12} /> reserva garantizada 100 €
             </p>
             <p className="font-body text-sm text-white/60 mt-2 leading-relaxed">
-              Firma SHA-256 emitida en servidor. Depósito reembolsable 24-72h en
+              Firma emitida en servidor. Depósito reembolsable 24-72h en
               Stripe.
             </p>
           </div>

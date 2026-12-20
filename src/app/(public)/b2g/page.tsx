@@ -7,10 +7,11 @@ import {
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
-
+
+import { B2GFaqJsonLd } from '@/components/seo/GeoStructuredData';
 export const metadata: Metadata = {
-  title: 'Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS',
-  description: 'Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.',
+  title: 'Portal B2G Ayuntamientos · Licitación Art. 118 | EAR OS',
+  description: 'Portal B2G para Ayuntamientos y Diputaciones: contratos menores Art. 118 LCSP hasta 14.250 €, factura FACe DIR3, sonido homologado y memorias ODS 2030.',
   keywords: [
     'contrato menor ayuntamientos',
     'art 118 lcsp servicios',
@@ -118,6 +119,7 @@ const b2gSchema = {
 export default function B2GPage() {
   return (
     <main className="w-full max-w-full overflow-x-hidden">
+      <B2GFaqJsonLd />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(b2gSchema) }}

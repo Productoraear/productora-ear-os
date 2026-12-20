@@ -423,7 +423,7 @@ export const ProSolicitudesTab: React.FC = () => {
                   <span className="font-bold text-white">{selectedSolicitud.lugar || 'Madrid'}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
-                  <span className="text-[10px] text-zinc-500 uppercase block">Tarifa SSOT</span>
+                  <span className="text-[10px] text-zinc-500 uppercase block">Tarifa oficial</span>
                   <span className="font-bold text-emerald-400">350,00 &euro; Base</span>
                 </div>
               </div>

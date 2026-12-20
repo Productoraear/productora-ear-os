@@ -25,7 +25,8 @@ import {
   LIMITE_B2G_LCSP_EUR,
   DEPOSITO_STRIPE_EUR
 } from '@/lib/constants/ear-os-ssot';
-
+
+import { B2GFaqJsonLd } from '@/components/seo/GeoStructuredData';
 type InstType = 'gobiernos' | 'ayuntamientos' | 'fundaciones';
 
 /** Destino del expediente administrativo (tripleta documental del portal). */
@@ -41,6 +42,7 @@ export default function AyuntamientosB2GPage() {
 
   return (
     <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white pt-24 pb-40 px-4 md:px-8 selection:bg-[#06b6d4] selection:text-black">
+      <B2GFaqJsonLd />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

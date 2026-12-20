@@ -341,7 +341,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                     {/* 5. Desglose transparente */}
                     <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex flex-col gap-2">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs text-white/60">Solista Edwin Agudelo (SSOT)</span>
+                            <span className="text-xs text-white/60">Solista Edwin Agudelo</span>
                             <span className="font-mono text-sm text-white font-bold">
                                 desde {EUR.format(presupuesto.tarifaBase)}
                             </span>

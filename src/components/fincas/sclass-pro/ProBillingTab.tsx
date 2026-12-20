@@ -205,7 +205,7 @@ export function ProBillingTab() {
           {generatedStripeLink && (
             <div className="p-3.5 rounded-xl bg-black border border-[#ecb613]/40 space-y-2 animate-in fade-in duration-200">
               <div className="text-[10px] font-mono text-[#ecb613] uppercase font-semibold">
-                ✓ Checkout SHA-256 Activo
+                ✓ Checkout Activo
               </div>
               <p className="text-[11px] font-mono text-zinc-400 truncate">
                 {generatedStripeLink}

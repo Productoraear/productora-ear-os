@@ -111,6 +111,15 @@ export function resolveCalendarEntity(
       category: 'catering',
     };
   }
+  if (slug === 'despeinadas-estilistas') {
+    return {
+      kind,
+      slug,
+      displayName: 'Despeinadas Estilistas · Méntrida (Toledo)',
+      source: 'provider',
+      category: 'moda',
+    };
+  }
   const provider = findEdgeProviderBySlug(slug);
   if (provider) {
     return {
@@ -136,6 +145,7 @@ export function resolveCalendarEntity(
  * solo conocen el slug, como la sesión del proveedor).
  */
 export function inferCalendarEntityKind(slug: string): CalendarEntityKind {
+  if (slug === 'despeinadas-estilistas') return 'moda';
   if (findArtistBySlug(slug)) return 'artista';
   const provider = findEdgeProviderBySlug(slug);
   if (provider) return CATEGORY_TO_KIND[provider.category] ?? 'servicios';

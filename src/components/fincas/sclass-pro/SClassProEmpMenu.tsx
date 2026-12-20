@@ -160,7 +160,7 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
             <span className="text-zinc-400">•</span>
             <span className="text-zinc-400">Rider Bose &lt; 75 dB SPL</span>
             <span className="text-zinc-400">•</span>
-            <span className="text-[#ecb613]">Depósito Stripe 100,00 € SHA-256</span>
+            <span className="text-[#ecb613]">Depósito Stripe 100,00 €</span>
           </div>
         </div>
       </footer>

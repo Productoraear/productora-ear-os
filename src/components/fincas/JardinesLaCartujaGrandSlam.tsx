@@ -345,9 +345,9 @@ export default function JardinesLaCartujaGrandSlam({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-syne font-black uppercase text-white">
+                <h2 className="text-base sm:text-lg font-syne font-black uppercase text-white">
                   Jardines La Cartuja
-                </h1>
+                </h2>
                 <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Plataforma Soberana EAR OS

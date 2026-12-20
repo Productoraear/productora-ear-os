@@ -49,6 +49,7 @@ const ADMIN_ROLES: readonly string[] = ['admin', 'editor', 'artist', 'provider']
 const ADMIN_PATHS: readonly string[] = [
   '/admin',
   '/command-center',
+  '/panel',
   // — Portales privados con sesión obligatoria (P0 2026-12-12) —
   //   Estaban en `ROUTE_GATING_BYPASS_PREFIXES` + `CERTIFIED_PRODUCTION_ROUTES`
   //   pero NO en `ADMIN_PATHS`: un visitante anónimo los veía abiertos (SIN
@@ -132,6 +133,10 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/alianzas',
   '/simulacion-mariachis',
   '/alquiler-equipos-sonido-audiovisuales',
+  '/alquiler',
+  '/alquiler-pantallas-led-madrid',
+  '/arroces',
+  '/catering-de-brasas',
   '/aviso-legal',
   '/privacidad',
   '/cookies',

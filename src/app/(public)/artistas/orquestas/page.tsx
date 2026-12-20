@@ -64,7 +64,7 @@ const FICHA_TECNICA: FichaTecnica[] = [
   { label: 'Duración Recomendada', value: '60 a 120 minutos en dos bloques' },
   { label: 'Repertorio de Apertura', value: 'El Rey, La Bikina, Si Nos Dejan' },
   { label: 'Cumplimiento Operativo', value: 'Seguro RC de montaje y coordinación directa de tiempos' },
-  { label: 'Tarifa Oficial SSOT', value: `Desde ${TARIFA_BASE_SOLISTA_EUR} € · Sin sobrecostes ocultos` },
+  { label: 'Tarifa Oficial', value: `Desde ${TARIFA_BASE_SOLISTA_EUR} € · Sin sobrecostes ocultos` },
 ];
 
 export default function OrquestasPage() {
@@ -123,7 +123,7 @@ export default function OrquestasPage() {
 
           <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
             <span className="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/25 font-mono">
-              Desde {TARIFA_BASE_SOLISTA_EUR} € · Tarifa Oficial SSOT
+              Desde {TARIFA_BASE_SOLISTA_EUR} € · Tarifa Oficial
             </span>
           </div>
         </section>

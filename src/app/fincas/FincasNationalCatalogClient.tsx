@@ -181,15 +181,15 @@ export default function FincasNationalCatalogClient() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Base de Datos Verificada • Productora EAR</span>
               </div>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
                 Directorio Nacional de <span className="text-amber-500">Fincas & Espacios</span>
-              </h1>
+              </h2>
               <p className="text-slate-400 max-w-2xl text-base sm:text-lg mt-2 font-light">
                 {total.toLocaleString()} fincas y complejos auditados en España para bodas de alto nivel, con homologación acústica y rider Bose F1.
               </p>
             </div>
 
-            <div className="bg-slate-900/90 border border-amber-500/30 backdrop-blur-md rounded-2xl p-5 text-center min-w-[220px] shadow-[0_0_30px_rgba(245,158,11,0.08)]">
+            <div className="bg-slate-900/90 border border-amber-500/30 backdrop-blur-md rounded-2xl p-5 text-center w-full md:w-auto md:min-w-[220px] shadow-[0_0_30px_rgba(245,158,11,0.08)]">
               <span className="block text-4xl font-black text-white font-mono tracking-tight">{total.toLocaleString()}</span>
               <span className="block text-xs font-semibold text-amber-500 uppercase tracking-widest mt-1">Fincas Reales en Red</span>
             </div>

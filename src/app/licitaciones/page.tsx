@@ -23,6 +23,7 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 import { OFFICIAL_B2G_CPV_CODES } from '@/lib/b2g/municipal-fast-track-engine';
 
+import { B2GFaqJsonLd } from '@/components/seo/GeoStructuredData';
 const VIMUME_SPLIT_PCT = Math.round(SPLIT_SOBERANO.vimume * 100);
 
 export const metadata: Metadata = {
@@ -80,6 +81,7 @@ const licitacionesSchema = {
 export default function LicitacionesPage(): React.JSX.Element {
   return (
     <main className="w-full max-w-full overflow-x-hidden bg-[#030305] text-white pt-24 pb-16">
+      <B2GFaqJsonLd />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(licitacionesSchema) }}

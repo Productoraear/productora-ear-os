@@ -1235,23 +1235,25 @@ export default function SeatingPlanner({
       {/* ── LIENZO + INSPECTOR + PANEL DE INVITADOS ───────────────────────── */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start print:hidden">
         <div className="min-w-0 flex-1 space-y-4">
-          <SeatingBoard
-            plan={plan}
-            selectedIds={selectedIds}
-            snapCm={snapCm}
-            corridorAudit={corridorAudit}
-            underlay={underlay}
-            rulerEnabled={rulerEnabled || calibrateMode}
-            onRulerComplete={handleRulerComplete}
-            onRulerPointsChange={calibrateMode ? handleCalibrationPoints : undefined}
-            onSelectIds={setSelectedIds}
-            onMoveBatch={handleMoveBatch}
-            onDuplicateForDrag={handleDuplicateForDrag}
-            onDragStart={handleDragStart}
-            onDragEnd={handleDragEnd}
-            onSeatClick={handleSeatClick}
-            onDropGuest={handleDropGuest}
-          />
+          <div className="w-full overflow-x-auto overscroll-x-contain rounded-2xl">
+            <SeatingBoard
+              plan={plan}
+              selectedIds={selectedIds}
+              snapCm={snapCm}
+              corridorAudit={corridorAudit}
+              underlay={underlay}
+              rulerEnabled={rulerEnabled || calibrateMode}
+              onRulerComplete={handleRulerComplete}
+              onRulerPointsChange={calibrateMode ? handleCalibrationPoints : undefined}
+              onSelectIds={setSelectedIds}
+              onMoveBatch={handleMoveBatch}
+              onDuplicateForDrag={handleDuplicateForDrag}
+              onDragStart={handleDragStart}
+              onDragEnd={handleDragEnd}
+              onSeatClick={handleSeatClick}
+              onDropGuest={handleDropGuest}
+            />
+          </div>
 
           <SeatToolbar
             selection={selection}

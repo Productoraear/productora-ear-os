@@ -19,7 +19,7 @@ const CANONICAL_URL = `${SITE_URL}/academia`;
 export const metadata: Metadata = {
   title: 'Academia S-Class · Formación Técnica para Artistas | EAR OS',
   description:
-    'Campus LMS S-Class de Productora EAR: formación en riders homologados, protocolos B2G, microfonía Shure, mesas Behringer XR18 y tutoría IA Astra OS. Obtén tu insignia verificada.',
+    'Campus LMS S-Class de Productora EAR: formación en riders homologados, protocolos B2G, microfonía Shure, mesas XR18 y tutoría IA Astra OS con insignia.',
   keywords: [
     'academia musical',
     'formación técnica audio',
@@ -164,7 +164,7 @@ export default function PublicAcademyPage() {
 
       {/* HERO SECTION AURA ONYX */}
       <section className="relative pt-24 pb-16 px-4 md:px-12 border-b border-white/10 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[#ecb613]/10 blur-[140px] pointer-events-none rounded-full" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[300px] bg-[#ecb613]/10 blur-[140px] pointer-events-none rounded-full" />
 
         <div className="max-w-6xl mx-auto text-center space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 border border-[#ecb613]/30 px-4 py-1.5 rounded-full bg-[#ecb613]/5 text-[#ecb613] text-xs font-mono tracking-widest uppercase">

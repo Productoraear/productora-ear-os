@@ -160,7 +160,7 @@ export default function ArtistDashboardPage() {
               Escalera de Valor & Cabina <span className="text-[#ecb613]">S-Class</span>
             </h1>
             <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
-              De la captación gratuita en cabina a la liquidación directa de cachés ({SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}) y defensa de regalías ante SGAE con firma SHA-256. Tarifa Solista {TARIFA_BASE_SOLISTA_EUR} € y depósito Stripe {DEPOSITO_STRIPE_EUR} €.
+              De la captación gratuita en cabina a la liquidación directa de cachés ({SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}) y defensa de regalías ante SGAE con firma digital verificada. Tarifa Solista {TARIFA_BASE_SOLISTA_EUR} € y depósito Stripe {DEPOSITO_STRIPE_EUR} €.
             </p>
           </div>
 
@@ -311,7 +311,7 @@ export default function ArtistDashboardPage() {
                         <span>Muestra de Certificado: {certificate.certificateId}</span>
                       </div>
                       <p className="text-xs font-mono text-zinc-400 mt-1">
-                        Firma SHA-256: <code className="text-[#ecb613]">{certificate.sha256Proof.substring(0, 32)}...</code>
+                        Código de verificación: <code className="text-[#ecb613]">{certificate.sha256Proof.substring(0, 32)}...</code>
                       </p>
                     </div>
 
@@ -414,7 +414,7 @@ export default function ArtistDashboardPage() {
                     <ScaleIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white font-syne">Expediente Legal Criptográfico SHA-256</h4>
+                    <h4 className="text-sm font-bold text-white font-syne">Expediente Legal Digital Verificado</h4>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       Emisión de actas de ejecución pública con validez ante SGAE/AIE/AGEDI conforme al Art. 108 de la Ley de Propiedad Intelectual.
                     </p>

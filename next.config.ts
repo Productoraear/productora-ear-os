@@ -360,6 +360,9 @@ const nextConfig: NextConfig = {
       },
       // 301 SEO · listado provincial de fincas: /fincas/{provincia} -> /fincas/p/{provincia}
       ...FINCAS_PROVINCIA_REDIRECTS,
+      { source: "/dj-para-bodas", destination: "/bodas/dj", permanent: true },
+      { source: "/catalogo-luces", destination: "/alquiler", permanent: true },
+      { source: "/precios", destination: "/presupuesto", permanent: true },
       // 301 CANÓNICO · árbol de artistas: colapsa la variante transpuesta
       // (genero/provincia) en la estructura oficial (provincia/genero) para
       // impedir duplicidad de indexación en Googlebot.

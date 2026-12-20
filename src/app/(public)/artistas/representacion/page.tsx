@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: 'Representación Artística y Management | Productora EAR',
   description:
-    'Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones musicales. Tarifa Solista 350 € con depósito Stripe 100 €.',
+    'Representación artística exclusiva, booking y dirección técnica para solistas, orquestas y formaciones. Tarifa Solista 350 € con depósito Stripe de 100 €.',
 };
 
 const TARIFA_FORMATEADA: string = TARIFA_BASE_SOLISTA_EUR.toFixed(2);
@@ -99,7 +99,7 @@ const FICHA_TECNICA: readonly FichaTecnicaItem[] = [
   {
     id: 'deposito',
     label: 'Depósito Transaccional',
-    value: `${DEPOSITO_FORMATEADO} € mediante Stripe con firma reserva garantizada SHA-256.`,
+    value: `${DEPOSITO_FORMATEADO} € mediante Stripe con firma reserva garantizada.`,
   },
 ] as const;
 

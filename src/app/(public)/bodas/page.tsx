@@ -147,7 +147,7 @@ export default function BodasPage() {
       />
 
       {/* Iluminación ambiental dorada champagne de gala */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1300px] h-[650px] bg-gradient-radial from-[#ecb613]/18 via-[#d4af37]/8 to-transparent blur-[180px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1300px] h-[650px] bg-gradient-radial from-[#ecb613]/18 via-[#d4af37]/8 to-transparent blur-[180px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-20 relative z-10 text-[#FFFBF2]">
 

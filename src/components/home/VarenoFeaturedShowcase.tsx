@@ -337,7 +337,7 @@ export function VarenoFeaturedShowcase({
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/55 to-[#080807]/75"
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-between px-[20px] pt-24 pb-10 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-between px-[20px] pt-8 pb-10 sm:pt-14 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
           <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFEEC8]/85">
             <div className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#ecb613] animate-pulse" aria-hidden="true" />
@@ -349,7 +349,7 @@ export function VarenoFeaturedShowcase({
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-            <h1 className="font-serif uppercase text-[clamp(36px,3.5vw,50px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
+            <h1 className="font-serif uppercase text-[34px] sm:text-[44px] lg:text-[50px] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
               {heroCopy.h1}
             </h1>
 
@@ -453,7 +453,7 @@ export function VarenoFeaturedShowcase({
                     type="button"
                     onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))}
                     aria-label="Abrir buscador inteligente Ctrl+K"
-                    className="shrink-0 rounded-[2px] border border-[#4A473F] bg-[#080807] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#FFEEC8] transition-colors hover:border-[#FFEEC8]"
+                    className="hidden sm:inline-block shrink-0 rounded-[2px] border border-[#4A473F] bg-[#080807] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#FFEEC8] transition-colors hover:border-[#FFEEC8]"
                   >
                     Ctrl+K / ⌘K
                   </button>
@@ -602,7 +602,7 @@ export function VarenoFeaturedShowcase({
                   alt={item.alt}
                   width={960}
                   height={600}
-                  loading="lazy"
+                  loading="eager"
                   className="h-full w-full object-cover"
                 />
                 <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-10 flex items-center justify-between font-mono text-[11px] text-[#FFEEC8] tabular-nums">
@@ -650,7 +650,7 @@ export function VarenoFeaturedShowcase({
               Conocer nuestro método →
             </Link>
           </div>
-          <div className="grid grid-cols-[1.4fr_1fr] gap-4 items-end">
+          <div className="grid grid-cols-1 sm:grid-cols-[1.4fr_1fr] gap-4 items-end">
             <FocusPullFrame className="aspect-[4/5] rounded-none border border-[#2B2A26] bg-[#1A1A17]" categoryCode="DIRECCIÓN">
               <img
                 src="/images/edwin-agudelo/edwin-agudelo-cantante-compositor-22.webp"
@@ -988,7 +988,7 @@ export function VarenoFeaturedShowcase({
                   alt={photo.alt}
                   width={480}
                   height={600}
-                  loading="lazy"
+                  loading="eager"
                   className="h-full w-full object-cover"
                 />
               </FocusPullFrame>
@@ -1186,7 +1186,7 @@ export function VarenoFeaturedShowcase({
                   alt={img.alt}
                   width={400}
                   height={400}
-                  loading="lazy"
+                  loading="eager"
                   className="h-full w-full object-cover"
                 />
               </FocusPullFrame>
@@ -1205,16 +1205,16 @@ export function VarenoFeaturedShowcase({
         className="border-t border-white/10 py-16"
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-          <div className="relative overflow-hidden rounded-[2px] border border-white/15">
+          <div className="relative flex min-h-[340px] sm:min-h-[384px] items-center overflow-hidden rounded-none border border-white/15">
             <img
               src="/images/Edwin%20Agudelo/fotos-boda-FINCA%20cerritos-madrid.jpg"
               alt="Cierre de evento en finca iluminada"
               width={1440}
               height={540}
               loading="lazy"
-              className="h-72 sm:h-96 w-full object-cover opacity-40"
+              className="absolute inset-0 h-full w-full object-cover opacity-40"
             />
-            <div className="absolute inset-0 flex flex-col items-start justify-center gap-5 bg-gradient-to-r from-[#080807]/95 via-[#080807]/75 to-transparent p-8 sm:p-12">
+            <div className="relative z-10 flex flex-col items-start justify-center gap-5 bg-gradient-to-r from-[#080807]/95 via-[#080807]/75 to-transparent p-6 sm:p-12">
               <h2 className="max-w-xl font-serif text-3xl sm:text-4xl text-[#FFFBF2]">
                 Asegura tu fecha hoy con tarifa cerrada y coordinación directa
               </h2>
