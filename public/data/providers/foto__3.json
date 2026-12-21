@@ -11470,7 +11470,9 @@
     },
     "source": "ssot+overture",
     "contact_ready": true,
-    "legacySlug": "prov-4808-22052"
+    "legacySlug": "prov-4808-22052",
+    "basePrice": 390,
+    "price": "Desde 390 €"
   },
   {
     "id": "v-7627",

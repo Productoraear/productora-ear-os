@@ -8118,7 +8118,15 @@
       "Diseño y Arte Floral",
       "Ramos Preservados",
       "Ambientación de Espacios",
-      "Centros de Mesa y Ceremonia"
+      "Centros de Mesa y Ceremonia",
+      "Servicio profesional de decoracion en Madrid",
+      "Atención y coordinación en Madrid",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -8132,11 +8140,41 @@
       {
         "question": "¿Con cuánta antelación debo ponerme en contacto contigo?",
         "answer": "Cuanto antes contactemos más ideas podemos buscar, pero recomendamos 3 meses de antelación. Aun así nos avisas con una semana antes, también lo haremos"
+      },
+      {
+        "question": "¿En qué zonas trabaja Amborella?",
+        "answer": "Amborella opera habitualmente en Madrid y en la provincia de Madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de decoracion?",
+        "answer": "Desde 475 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Amborella?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en Madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "source": "ssot",
     "contact_ready": false,
-    "legacySlug": "prov-661-30381"
+    "legacySlug": "prov-661-30381",
+    "basePrice": 475,
+    "price": "Desde 475 €"
   },
   {
     "id": "v-06926",

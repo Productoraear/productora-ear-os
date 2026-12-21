@@ -8016,7 +8016,15 @@
       "Menús Nupciales y Cóctel de Bienvenida",
       "Showcooking en Directo",
       "Cortador de Jamón Ibérico",
-      "Barra Libre y Coctelería"
+      "Barra Libre y Coctelería",
+      "Servicio profesional de catering en Madrid",
+      "Atención y coordinación en Madrid",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -8030,11 +8038,41 @@
       {
         "question": "¿Dispones de fincas donde celebrar el banquete?",
         "answer": "Sí, fuente del Miro, Villa de Estercuel, Sierra de Arcos, Santa Bárbara, Palacio Matutano-Daudén, Isabel de Segura, Salón Trufé"
+      },
+      {
+        "question": "¿En qué zonas trabaja Trufé Catering?",
+        "answer": "Trufé Catering opera habitualmente en Madrid y en la provincia de Madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de catering?",
+        "answer": "Desde 1000 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Trufé Catering?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de catering a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en Madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "source": "ssot",
     "contact_ready": false,
-    "legacySlug": "prov-4889-9363"
+    "legacySlug": "prov-4889-9363",
+    "basePrice": 1000,
+    "price": "Desde 1000 €"
   },
   {
     "id": "v-62017",

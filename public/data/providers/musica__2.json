@@ -18176,7 +18176,15 @@
       "Música en Directo (Ceremonia y Cóctel)",
       "Sonido Profesional Bose F1 / S1 Pro",
       "Repertorio Personalizado",
-      "Micrófonos Shure Beta 87A"
+      "Micrófonos Shure Beta 87A",
+      "Servicio profesional de musica en Madrid",
+      "Atención y coordinación en Madrid",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -18190,11 +18198,41 @@
       {
         "question": "Localización:",
         "answer": "En la montaña; En el campo"
+      },
+      {
+        "question": "¿En qué zonas trabaja Balcones de Bentomiz?",
+        "answer": "Balcones de Bentomiz opera habitualmente en Madrid y en la provincia de Madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de musica?",
+        "answer": "Desde 265 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Balcones de Bentomiz?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de musica a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en Madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "source": "ssot",
     "contact_ready": false,
-    "legacySlug": "prov-3585-33365"
+    "legacySlug": "prov-3585-33365",
+    "basePrice": 265,
+    "price": "Desde 265 €"
   },
   {
     "id": "v-1157",

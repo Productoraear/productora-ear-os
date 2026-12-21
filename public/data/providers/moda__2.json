@@ -13519,7 +13519,9 @@
     },
     "source": "ssot+overture",
     "contact_ready": true,
-    "legacySlug": "prov-4930-36045"
+    "legacySlug": "prov-4930-36045",
+    "basePrice": 4000,
+    "price": "Desde 4000 €"
   },
   {
     "id": "v-37534",
@@ -15844,7 +15846,7 @@
       },
       {
         "question": "¿Tienes algún pack para novios?",
-        "answer": "Sí, especial Lunas de Miel: Selección de destinos más demandados e itinerarios exclusivos para Novios, que se adapten a las diferentes preferencias de cada pareja. Además, regalos exclusivos por Bodas.net"
+        "answer": "Sí, especial Lunas de Miel: Selección de destinos más demandados e itinerarios exclusivos para Novios, que se adapten a las diferentes preferencias de cada pareja. Además, regalos exclusivos por directorio profesional"
       },
       {
         "question": "¿En qué zonas trabaja Angkor Viajes?",
@@ -20631,7 +20633,9 @@
     },
     "source": "ssot+overture",
     "contact_ready": true,
-    "legacySlug": "prov-2874-64959"
+    "legacySlug": "prov-2874-64959",
+    "basePrice": 325,
+    "price": "Desde 325 €"
   },
   {
     "id": "v-22507",
