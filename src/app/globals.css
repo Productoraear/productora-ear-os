@@ -17,6 +17,16 @@
    ════════════════════════════════════════════════════════════════════════════ */
 
 :root {
+  /* ── Tokens Semánticos Canónicos Vareno (RFC-004 · Bloque 1) ── */
+  --vareno-bg: #080807;
+  --vareno-surface: #11110F;
+  --vareno-card: #1A1A17;
+  --vareno-border: #2B2A26;
+  --vareno-cream: #FFEEC8;
+  --vareno-ivory: #FFFBF2;
+  --vareno-muted: #BDBAB3;
+  --vareno-red: #E5412D;
+
   /* Tokens de Diseño Dinámicos para EAR OS */
   --ear-bg-void: #080807;
   --ear-bg-surface: #09090d;
@@ -29,10 +39,6 @@
   --timing-fast: .25s;
   --timing-default: .4s;
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer base {
 

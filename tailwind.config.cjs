@@ -32,6 +32,17 @@ module.exports = {
           foreground: "var(--muted-foreground)",
         },
         border: "var(--border)",
+        // ── Tokens Semánticos Canónicos Vareno (RFC-004 · Bloque 1) ──
+        vareno: {
+          bg: "var(--vareno-bg)",
+          surface: "var(--vareno-surface)",
+          card: "var(--vareno-card)",
+          border: "var(--vareno-border)",
+          cream: "var(--vareno-cream)",
+          ivory: "var(--vareno-ivory)",
+          muted: "var(--vareno-muted)",
+          red: "var(--vareno-red)",
+        },
         // 🏛️ EAR OS 60-30-10 S-CLASS COLOR SYSTEM
         // 60% Dominant (OLED Black / Obsidian Canvas)
         obsidian: "#050505",
