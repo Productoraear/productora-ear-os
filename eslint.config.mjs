@@ -42,6 +42,26 @@ export default [
       "@typescript-eslint/ban-ts-comment": "off",
       "prefer-const": "warn",
       "no-undef": "off", // TypeScript handles this
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "@/adn_vault",
+                "@/adn_vault/**",
+                "**/adn_vault",
+                "**/adn_vault/**",
+                "@/adn_vault_staging",
+                "@/adn_vault_staging/**",
+                "**/adn_vault_staging",
+                "**/adn_vault_staging/**",
+              ],
+              message: "adn_vault y adn_vault_staging fueron eliminados en RFC-004 Bloque 0 (respaldo en tag backup/pre-block0-adn-vault).",
+            },
+          ],
+        },
+      ],
     },
   },
 
