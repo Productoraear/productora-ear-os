@@ -330,7 +330,7 @@ function resolveSemanticFiles(cleanInput: string): SemanticResolution {
         'src/lib/geo/mentrida-distance.ts'
       ],
       macro:
-        'LOGÍSTICA MÉNTRIDA KM 0: Cálculo geodésico de portes (0.50€/km tras km 50). Telemetría de vehículos Mercedes Vito y equipos acústicos Bose.',
+        'LOGÍSTICA MÉNTRIDA KM 0: Cálculo geodésico de portes (0,50 €/km tras km 100). Telemetría de vehículos Mercedes Vito y equipos acústicos Bose.',
       validation: 'npx tsc --noEmit -> Exit Code 0'
     };
   }

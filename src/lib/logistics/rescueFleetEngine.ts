@@ -6,6 +6,8 @@
  * incidente en evento (equipo caído, refuerzo de sonido, PAX extra).
  */
 
+import { LOGISTICA_KM_EXENTOS } from '@/lib/constants/ear-os-ssot';
+
 export type FleetClass = "micro" | "medio" | "pesado";
 
 export type RescueVehicle = {
@@ -20,7 +22,7 @@ export type RescueVehicle = {
   equipment: string[];
   /** Coste de movilización base (€) */
   mobilizationCostEur: number;
-  /** €/km aplicable desde Méntrida a partir del km 50 */
+  /** €/km aplicable desde Méntrida a partir del km 100 */
   costPerKmEur: number;
 };
 
@@ -55,8 +57,8 @@ const EARTH_RADIUS_KM = 6371;
 // Base logística soberana: Méntrida (Toledo)
 export const EAR_BASE: GeoPoint = { lat: 40.2385, lng: -4.1762 };
 
-// Umbral logístico canónico: 0,50 €/km a partir del km 50.
-const KM_FREE_THRESHOLD = 50;
+// Umbral logístico canónico desde SSOT: 0,50 €/km a partir del km 100.
+const KM_FREE_THRESHOLD = LOGISTICA_KM_EXENTOS;
 const AVG_SPEED_KMH = 75;
 
 export const RESCUE_FLEET: RescueVehicle[] = [
@@ -133,7 +135,7 @@ export function selectOptimalVehicle(
 
 /**
  * Calcula el coste logístico soberano:
- * - No se factura distancia hasta el km 50.
+ * - No se factura distancia hasta el km 100.
  * - A partir de ahí se aplica la tarifa por km del vehículo.
  * - Se suma la movilización base.
  */

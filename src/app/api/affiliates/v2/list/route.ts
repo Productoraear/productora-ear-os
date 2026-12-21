@@ -1,11 +1,23 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/security/adminGuard";
 
 export const dynamic = 'force-dynamic';
-
 export const runtime = "nodejs";
 
-export async function GET() {
+function isTestGarbageAffiliate(a: {
+    affiliateCode: string;
+    companyName: string | null;
+    user: { name: string | null; email: string };
+}): boolean {
+    const hay = `${a.affiliateCode} ${a.companyName ?? ''} ${a.user.name ?? ''} ${a.user.email}`.toLowerCase();
+    return /fgafdsgf|ear-fgafdsgf|asdfgh|qwerty|test-garbage/.test(hay);
+}
+
+export async function GET(request: Request) {
+    const auth = await requireAdmin(request);
+    if (!auth.ok) return auth.response;
+
     try {
         const affiliates = await prisma.affiliateProfile.findMany({
             include: {
@@ -23,7 +35,8 @@ export async function GET() {
             orderBy: { createdAt: "desc" },
         });
 
-        const items = affiliates.map((a) => {
+        const cleanAffiliates = affiliates.filter((a) => !isTestGarbageAffiliate(a));
+        const items = cleanAffiliates.map((a) => {
             const paid = a.ledgers
                 .filter((l) => l.status === "PAID")
                 .reduce((acc, l) => acc + l.amount, 0);
@@ -55,9 +68,10 @@ export async function GET() {
         });
 
         return NextResponse.json({ success: true, count: items.length, affiliates: items });
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const msg = error instanceof Error ? error.message : "Error cargando afiliados.";
         return NextResponse.json(
-            { success: false, error: error?.message || "Error cargando afiliados." },
+            { success: false, error: msg },
             { status: 500 }
         );
     }

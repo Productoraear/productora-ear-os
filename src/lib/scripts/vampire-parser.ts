@@ -19,9 +19,9 @@ function slugify(text: string): string {
 export async function runIngestion() {
   console.log("Initializing Directiva Omega V200.A Ingestion...");
 
-  // Primary paths from local system backups
-  const venuesPath = "H:\\00_PRODUCTORA_EAR\\BODEGA_CUARENTENA\\ear-gold\\productora-ear-app\\src\\data\\venues.json";
-  const providersPath = "H:\\00_PRODUCTORA_EAR\\BODEGA_CUARENTENA\\ear-gold\\productora-ear-app\\proveedores_completo.json";
+  // Primary paths configured via env (no hardcoded drive letters)
+  const venuesPath = process.env.VAMPIRE_VENUES_PATH || path.join(process.cwd(), 'public', 'data', 'venues.json');
+  const providersPath = process.env.VAMPIRE_PROVIDERS_PATH || path.join(process.cwd(), 'public', 'data', 'providers', 'providers_canonical.json');
 
   let venuesData: any[] = [];
   let providersData: any[] = [];
