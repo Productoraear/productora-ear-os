@@ -12,6 +12,7 @@ import {
   AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE,
   KYC_VERIFICATION_METHODS,
 } from '@/lib/legal/sovereign-legal-kyc';
+import PartnerMirrorPanel from '@/components/admin/affiliates/PartnerMirrorPanel';
 
 const SITE_URL = 'https://productoraear.com';
 const PAGE_PATH = '/afiliados';
@@ -316,6 +317,8 @@ export default function AfiliadosPage() {
             {splitArtistaPct}/{splitEarOsPct}/{splitVimumePct}
           </div>
         </section>
+
+        <PartnerMirrorPanel />
       </div>
     </main>
   );
