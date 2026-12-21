@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Heart,
   Building2,
@@ -69,18 +69,23 @@ export default function VisionInput({
   const [copiedPepita, setCopiedPepita] = useState<boolean>(false);
   const [copiedMegaprompt, setCopiedMegaprompt] = useState<boolean>(false);
 
+  const onRefineCompleteRef = useRef(onRefineComplete);
+  useEffect(() => {
+    onRefineCompleteRef.current = onRefineComplete;
+  }, [onRefineComplete]);
+
   // Refinamiento en tiempo real con el motor del oráculo
   const refinedOutput = useMemo<OracleRefinedOutput>(() => {
-    const res = refineWithVelocityOracle({
+    return refineWithVelocityOracle({
       rawVision,
       objective: selectedDimension,
       entityId,
     });
-    if (onRefineComplete) {
-      onRefineComplete(res);
-    }
-    return res;
-  }, [rawVision, selectedDimension, entityId, onRefineComplete]);
+  }, [rawVision, selectedDimension, entityId]);
+
+  useEffect(() => {
+    onRefineCompleteRef.current?.(refinedOutput);
+  }, [refinedOutput]);
 
   const handlePreloadTemplate = () => {
     onChangeRawVision(currentDimension.defaultSeedVision);
