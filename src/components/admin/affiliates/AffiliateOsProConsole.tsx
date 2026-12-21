@@ -13,6 +13,7 @@ import {
   RefreshCw,
   ShieldAlert,
   Sparkles,
+  UserPlus,
   Users,
   X,
 } from 'lucide-react';
@@ -38,11 +39,14 @@ import {
   type MassPayCandidate,
 } from '@/lib/affiliates/affiliate-pro-tools';
 import AffiliateVendorSaasTab from './AffiliateVendorSaasTab';
+import AffiliateOpsTab from './AffiliateOpsTab';
+import PartnerMirrorPanel from './PartnerMirrorPanel';
 
 type TabId =
   | 'resumen'
   | 'partners'
   | 'proveedores-saas'
+  | 'tendencias-red'
   | 'campanas'
   | 'deeplinks'
   | 'creatividades'
@@ -54,6 +58,7 @@ const TABS: readonly { id: TabId; label: string; icon: React.ComponentType<{ cla
   { id: 'resumen', label: 'Resumen & Copiloto IA', icon: Bot },
   { id: 'partners', label: 'Partners (25+ campos)', icon: Users },
   { id: 'proveedores-saas', label: 'Proveedores SaaS & Depósitos', icon: Sparkles },
+  { id: 'tendencias-red', label: 'Tendencias, Red & IA', icon: Activity },
   { id: 'campanas', label: 'Campañas & Reglas', icon: Sparkles },
   { id: 'deeplinks', label: 'Cupones, Deep Links & QR', icon: Link2 },
   { id: 'creatividades', label: 'Creatividades & WA', icon: Megaphone },
@@ -95,6 +100,8 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
   const [dbError, setDbError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [selectedPartner, setSelectedPartner] = useState<AffiliateDrawerRecord | null>(null);
+  const [previewPartner, setPreviewPartner] = useState<AffiliateDrawerRecord | null>(null);
+  const [studioEnabled, setStudioEnabled] = useState(true);
   const [drawerIban, setDrawerIban] = useState('');
   const [drawerIbanStatus, setDrawerIbanStatus] = useState<string | null>(null);
   const [drawerStatus, setDrawerStatus] = useState<AffiliateStatus>('PENDING');
@@ -127,6 +134,19 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
   const [afIbanA, setAfIbanA] = useState('');
   const [afIbanB, setAfIbanB] = useState('');
   const [afResult, setAfResult] = useState<string | null>(null);
+
+  // Create Affiliate modal state (POST /api/admin/affiliates)
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createEmail, setCreateEmail] = useState('');
+  const [createName, setCreateName] = useState('');
+  const [createCompanyName, setCreateCompanyName] = useState('');
+  const [createCifNif, setCreateCifNif] = useState('');
+  const [createPhone, setCreatePhone] = useState('');
+  const [createCategory, setCreateCategory] = useState('PRESCRIPTOR');
+  const [createTier, setCreateTier] = useState<'BRONZE' | 'SILVER' | 'GOLD' | 'PLATINUM'>('BRONZE');
+  const [createSubmitting, setCreateSubmitting] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
+  const [createSuccess, setCreateSuccess] = useState<string | null>(null);
 
   const loadAffiliates = useCallback(async () => {
     setLoading(true);
@@ -328,6 +348,78 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
     }
   };
 
+  const openCreateModal = () => {
+    setCreateError(null);
+    setCreateOpen(true);
+  };
+
+  const handleCreateAffiliate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreateError(null);
+    setCreateSuccess(null);
+    const email = createEmail.trim();
+    if (!email) {
+      setCreateError('El email es obligatorio.');
+      return;
+    }
+
+    const payload: {
+      email: string;
+      name?: string;
+      companyName?: string;
+      cifNif?: string;
+      phone?: string;
+      category: string;
+      tier: 'BRONZE' | 'SILVER' | 'GOLD' | 'PLATINUM';
+    } = {
+      email,
+      category: createCategory.trim() || 'PRESCRIPTOR',
+      tier: createTier,
+    };
+    if (createName.trim()) payload.name = createName.trim();
+    if (createCompanyName.trim()) payload.companyName = createCompanyName.trim();
+    if (createCifNif.trim()) payload.cifNif = createCifNif.trim();
+    if (createPhone.trim()) payload.phone = createPhone.trim();
+
+    setCreateSubmitting(true);
+    try {
+      const res = await fetch('/api/admin/affiliates', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        details?: { path?: string; message?: string }[];
+        affiliate?: { affiliateCode?: string };
+      };
+      if (!res.ok) {
+        const detailMsg = Array.isArray(data.details) && data.details.length > 0
+          ? ` (${data.details.map((d) => `${d.path ?? ''}: ${d.message ?? ''}`).join(', ')})`
+          : '';
+        setCreateError(`${data.error ?? `Error HTTP ${res.status}`}${detailMsg}`);
+        return;
+      }
+      const createdCode = data.affiliate?.affiliateCode ?? email;
+      setCreateSuccess(`Afiliado dado de alta correctamente: ${createdCode}`);
+      setCreateEmail('');
+      setCreateName('');
+      setCreateCompanyName('');
+      setCreateCifNif('');
+      setCreatePhone('');
+      setCreateCategory('PRESCRIPTOR');
+      setCreateTier('BRONZE');
+      setCreateOpen(false);
+      await loadAffiliates();
+    } catch {
+      setCreateError('Error de red al dar de alta el afiliado.');
+    } finally {
+      setCreateSubmitting(false);
+    }
+  };
+
   const openDrawer = (p: AffiliateDrawerRecord) => {
     setSelectedPartner(p);
     setDrawerIban(p.ibanMasked ?? '');
@@ -363,16 +455,40 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
             Arquitectura completa inspirada en Post Affiliate Pro: 25+ campos, Deep Links, QR, Antifraude, Pagos Masivos SEPA y Copiloto Zero-PII.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadAffiliates()}
-          disabled={loading}
-          className="inline-flex min-h-[40px] items-center gap-2 self-start rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-4 text-xs font-semibold text-[#FFEEC8] hover:border-[#FFEEC8]/40 disabled:opacity-50"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-          Actualizar
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#FFEEC8] px-4 text-xs font-bold text-[#080807] hover:bg-[#FFFBF2]"
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            Nuevo Afiliado
+          </button>
+          <button
+            type="button"
+            onClick={() => void loadAffiliates()}
+            disabled={loading}
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-4 text-xs font-semibold text-[#FFEEC8] hover:border-[#FFEEC8]/40 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Actualizar
+          </button>
+        </div>
       </header>
+
+      {createSuccess ? (
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
+          <span>{createSuccess}</span>
+          <button
+            type="button"
+            onClick={() => setCreateSuccess(null)}
+            className="rounded p-0.5 text-emerald-200/80 hover:text-emerald-100"
+            aria-label="Cerrar aviso"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      ) : null}
 
       {dbError ? (
         <div className="rounded-xl border border-[#E5412D]/40 bg-[#E5412D]/10 px-4 py-3 text-xs text-[#FFFBF2]">
@@ -452,7 +568,17 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
               placeholder="Buscar por código, nombre, empresa o tier..."
               className="w-full max-w-md rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 text-xs text-[#FFFBF2] placeholder-[#BDBAB3]/60"
             />
-            <Badge tone="real">{filteredPartners.length} partners en BD</Badge>
+            <div className="flex items-center gap-2">
+              <Badge tone="real">{filteredPartners.length} partners en BD</Badge>
+              <button
+                type="button"
+                onClick={openCreateModal}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFEEC8] px-3 py-1.5 text-xs font-bold text-[#080807] hover:bg-[#FFFBF2]"
+              >
+                <UserPlus className="h-3.5 w-3.5" />
+                Dar de alta
+              </button>
+            </div>
           </div>
 
           <div className="overflow-x-auto rounded-xl border border-[#2B2A26] bg-[#11110F]">
@@ -484,13 +610,20 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
                       <td className="px-4 py-3 font-mono">{p.kycStatus}</td>
                       <td className="px-4 py-3 font-mono">{fmtEur(p.totalSalesGenerated)} €</td>
                       <td className="px-4 py-3 font-mono">{fmtEur(p.commissionsPending)} €</td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 flex flex-wrap gap-1.5">
                         <button
                           type="button"
                           onClick={() => openDrawer(p)}
                           className="rounded border border-[#FFEEC8]/40 px-2.5 py-1 text-[11px] font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8]/10"
                         >
                           Drawer 25+
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewPartner(p)}
+                          className="rounded border border-[#2B2A26] bg-[#1A1A17] px-2.5 py-1 text-[11px] font-semibold text-[#FFFBF2] hover:border-[#FFEEC8]/40"
+                        >
+                          Ver como afiliado
                         </button>
                       </td>
                     </tr>
@@ -504,6 +637,15 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
 
       {/* TAB 2B · PROVEEDORES SAAS & DEPÓSITOS (ADENDA 8B.1) */}
       {activeTab === 'proveedores-saas' && <AffiliateVendorSaasTab />}
+
+      {/* TAB 2C · TENDENCIAS, RED, BROADCAST & COPILOTO IA (ADENDA 8B.2) */}
+      {activeTab === 'tendencias-red' && (
+        <AffiliateOpsTab
+          affiliates={affiliates}
+          studioEnabled={studioEnabled}
+          onToggleStudio={setStudioEnabled}
+        />
+      )}
 
       {/* TAB 3 · CAMPAÑAS & REGLAS */}
       {activeTab === 'campanas' && (
@@ -660,6 +802,213 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
               <Badge tone="phase2">PENDIENTE FASE 2 (BD)</Badge>
             </div>
             <p className="mt-2 text-xs text-[#BDBAB3]">0 registros inversos todavía. Se activará al conectar la tabla dedicada en Bloque 8B.</p>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL ALTA MANUAL DE AFILIADO (POST /api/admin/affiliates) */}
+      {createOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+          <form
+            onSubmit={(e) => void handleCreateAffiliate(e)}
+            className="w-full max-w-lg space-y-4 rounded-2xl border border-[#2B2A26] bg-[#11110F] p-6"
+          >
+            <div className="flex items-center justify-between border-b border-[#2B2A26] pb-3">
+              <div>
+                <h2 className="text-base font-bold text-[#FFEEC8]">Dar de Alta Nuevo Afiliado</h2>
+                <p className="text-xs text-[#BDBAB3]">
+                  Crea prescriptor con enlace canónico y Aura Wallet automática. La comisión se deriva del motor SSOT según tier.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCreateOpen(false)}
+                className="rounded p-1 text-[#BDBAB3] hover:text-[#FFFBF2]"
+                aria-label="Cerrar modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {createError ? (
+              <div className="rounded-lg border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-2 text-xs text-[#FFFBF2]">
+                {createError}
+              </div>
+            ) : null}
+
+            <div className="grid gap-3 text-xs sm:grid-cols-2">
+              <label className="sm:col-span-2 space-y-1">
+                <span className="text-[#BDBAB3]">Email del afiliado *</span>
+                <input
+                  type="email"
+                  required
+                  value={createEmail}
+                  onChange={(e) => setCreateEmail(e.target.value)}
+                  placeholder="partner@finca.es"
+                  className="w-full rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 text-[#FFFBF2] placeholder-[#BDBAB3]/50"
+                />
+              </label>
+
+              <label className="space-y-1">
+                <span className="text-[#BDBAB3]">Nombre de contacto</span>
+                <input
+                  type="text"
+                  value={createName}
+                  onChange={(e) => setCreateName(e.target.value)}
+                  placeholder="Nombre y apellidos"
+                  className="w-full rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 text-[#FFFBF2] placeholder-[#BDBAB3]/50"
+                />
+              </label>
+
+              <label className="space-y-1">
+                <span className="text-[#BDBAB3]">Empresa / Finca</span>
+                <input
+                  type="text"
+                  value={createCompanyName}
+                  onChange={(e) => setCreateCompanyName(e.target.value)}
+                  placeholder="Ej. Finca Los Olivos SL"
+                  className="w-full rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 text-[#FFFBF2] placeholder-[#BDBAB3]/50"
+                />
+              </label>
+
+              <label className="space-y-1">
+                <span className="text-[#BDBAB3]">CIF / NIF (validado fiscal)</span>
+                <input
+                  type="text"
+                  value={createCifNif}
+                  onChange={(e) => setCreateCifNif(e.target.value)}
+                  placeholder="Opcional (ej. B12345678)"
+                  className="w-full rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 font-mono text-[#FFFBF2] placeholder-[#BDBAB3]/50"
+                />
+              </label>
+
+              <label className="space-y-1">
+                <span className="text-[#BDBAB3]">Teléfono</span>
+                <input
+                  type="tel"
+                  value={createPhone}
+                  onChange={(e) => setCreatePhone(e.target.value)}
+                  placeholder="+34 600 000 000"
+                  className="w-full rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 text-[#FFFBF2] placeholder-[#BDBAB3]/50"
+                />
+              </label>
+
+              <label className="space-y-1">
+                <span className="text-[#BDBAB3]">Categoría / Rol</span>
+                <select
+                  value={createCategory}
+                  onChange={(e) => setCreateCategory(e.target.value)}
+                  className="w-full rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 text-[#FFFBF2]"
+                >
+                  <optgroup label="Prescripción y Organización">
+                    <option value="PRESCRIPTOR">PRESCRIPTOR — Prescriptor general</option>
+                    <option value="WEDDING_PLANNER">WEDDING_PLANNER — Wedding Planner</option>
+                    <option value="ORGANIZADOR_EVENTOS">ORGANIZADOR_EVENTOS — Organizador de eventos</option>
+                    <option value="AGENCIA">AGENCIA — Agencia de eventos / marketing</option>
+                    <option value="REPRESENTANTE_MANAGER">REPRESENTANTE_MANAGER — Representante / Manager</option>
+                    <option value="EVENT_CONCIERGE">EVENT_CONCIERGE — Concierge / Protocolo</option>
+                    <option value="EMBAJADOR">EMBAJADOR — Embajador de marca</option>
+                  </optgroup>
+                  <optgroup label="Espacios y Hostelería">
+                    <option value="FINCA_ESPACIO">FINCA_ESPACIO — Finca / Espacio para bodas</option>
+                    <option value="HOTEL_RESTAURANTE">HOTEL_RESTAURANTE — Hotel / Restaurante</option>
+                    <option value="MAITRE_CATERING">MAITRE_CATERING — Maître / Dirección de sala</option>
+                    <option value="SALA_CLUB">SALA_CLUB — Sala / Club / Terraza</option>
+                    <option value="CATERING">CATERING — Catering / Brasas</option>
+                    <option value="DECORACION_FLORES">DECORACION_FLORES — Decoración / Floristería</option>
+                  </optgroup>
+                  <optgroup label="Artistas, Música y Técnica">
+                    <option value="ARTISTA">ARTISTA — Artista / Solista</option>
+                    <option value="MUSICO">MUSICO — Músico / Agrupación</option>
+                    <option value="CANTANTE">CANTANTE — Cantante / Vocalista</option>
+                    <option value="MARIACHI">MARIACHI — Mariachi</option>
+                    <option value="DJ">DJ — DJ / Cabina</option>
+                    <option value="SONIDO_TECNICO">SONIDO_TECNICO — Sonido / Técnico AV</option>
+                    <option value="ILUMINACION_SCENICA">ILUMINACION_SCENICA — Iluminación / Escenario</option>
+                    <option value="FOTOGRAFO_VIDEO">FOTOGRAFO_VIDEO — Fotografía / Vídeo</option>
+                    <option value="PROVEEDOR">PROVEEDOR — Proveedor de catálogo</option>
+                    <option value="VENDOR_SAAS">VENDOR_SAAS — Proveedor SaaS (3er Rol)</option>
+                  </optgroup>
+                  <optgroup label="B2B, Salud, B2G y Corporativo">
+                    <option value="RESIDENCIA_VIMUME">RESIDENCIA_VIMUME — Residencia / Centro VIMUME</option>
+                    <option value="CLINICA_B2B">CLINICA_B2B — Clínica (Dental / Vet / Salud)</option>
+                    <option value="AYUNTAMIENTO_B2G">AYUNTAMIENTO_B2G — Ayuntamiento / Entidad B2G</option>
+                    <option value="EMPRESA_CORPORATIVA">EMPRESA_CORPORATIVA — Empresa / RRHH</option>
+                    <option value="ASOCIACION_FUNDACION">ASOCIACION_FUNDACION — Asociación / Fundación</option>
+                    <option value="UNIVERSIDAD_ACADEMIA">UNIVERSIDAD_ACADEMIA — Universidad / Academia</option>
+                  </optgroup>
+                  <optgroup label="Digital, Medios y Alianzas">
+                    <option value="INFLUENCER_CREADOR">INFLUENCER_CREADOR — Creador / Influencer</option>
+                    <option value="MEDIO_COMUNICACION">MEDIO_COMUNICACION — Medio / Prensa / Blog</option>
+                    <option value="COMERCIAL_EXTERNO">COMERCIAL_EXTERNO — Comercial externo</option>
+                    <option value="PARTNER_ESTRATEGICO">PARTNER_ESTRATEGICO — Partner estratégico</option>
+                    <option value="OTRO">OTRO — Otro rol</option>
+                  </optgroup>
+                </select>
+              </label>
+
+              <label className="space-y-1">
+                <span className="text-[#BDBAB3]">Tier inicial</span>
+                <select
+                  value={createTier}
+                  onChange={(e) => setCreateTier(e.target.value as 'BRONZE' | 'SILVER' | 'GOLD' | 'PLATINUM')}
+                  className="w-full rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 text-[#FFFBF2]"
+                >
+                  <option value="BRONZE">BRONZE</option>
+                  <option value="SILVER">SILVER</option>
+                  <option value="GOLD">GOLD</option>
+                  <option value="PLATINUM">PLATINUM</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="flex justify-end gap-2 border-t border-[#2B2A26] pt-3">
+              <button
+                type="button"
+                onClick={() => setCreateOpen(false)}
+                className="rounded-lg border border-[#2B2A26] bg-[#1A1A17] px-4 py-2 text-xs font-semibold text-[#BDBAB3] hover:text-[#FFFBF2]"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                disabled={createSubmitting}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2 text-xs font-bold text-[#080807] hover:bg-[#FFFBF2] disabled:opacity-50"
+              >
+                <UserPlus className="h-3.5 w-3.5" />
+                {createSubmitting ? 'Dando de alta...' : 'Dar de Alta'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* MODAL VISTA PREVIA ADMIN — SOLO LECTURA (ADENDA 8B.2) */}
+      {previewPartner && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+          <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#2B2A26] bg-[#080807] p-4 space-y-3">
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setPreviewPartner(null)}
+                className="inline-flex items-center gap-1 rounded border border-[#2B2A26] bg-[#1A1A17] px-3 py-1.5 text-xs text-[#FFFBF2]"
+              >
+                <X className="h-3.5 w-3.5" /> Cerrar vista previa
+              </button>
+            </div>
+            <PartnerMirrorPanel
+              previewMode
+              studioEnabled={studioEnabled}
+              previewAffiliate={{
+                code: previewPartner.affiliateCode,
+                tier: previewPartner.tier,
+                kycVerified: previewPartner.kycStatus === 'VERIFIED',
+                label: previewPartner.companyName ?? previewPartner.name ?? previewPartner.affiliateCode,
+                conversionsCount: previewPartner.conversionsCount,
+                pendingEur: previewPartner.commissionsPending,
+                paidEur: previewPartner.commissionsPaid,
+              }}
+            />
           </div>
         </div>
       )}

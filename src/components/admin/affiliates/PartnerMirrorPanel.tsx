@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Copy, Download, Lock, ShieldCheck, Unlock } from 'lucide-react';
+import { Copy, Download, Eye, Lock, ShieldCheck, Sparkles, Unlock } from 'lucide-react';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import {
   buildAffiliateDeepLink,
@@ -13,39 +13,75 @@ import {
   evaluateCampaignGate,
   renderAffiliateShortcodes,
 } from '@/lib/affiliates/affiliate-pro-engine';
+import {
+  checkStudioDailyQuota,
+  generateAffiliateStudioContent,
+  type StudioContentFormat,
+} from '@/lib/affiliates/affiliate-ops-engine';
 
-export default function PartnerMirrorPanel(): React.JSX.Element {
-  const [partnerCode, setPartnerCode] = useState('EAR-PARTNER-01');
-  const [partnerTier, setPartnerTier] = useState('BRONZE');
-  const [kycVerified, setKycVerified] = useState(false);
+export interface PartnerMirrorPreviewData {
+  readonly code: string;
+  readonly tier: string;
+  readonly kycVerified: boolean;
+  readonly label?: string | null;
+  readonly conversionsCount?: number;
+  readonly pendingEur?: number;
+  readonly paidEur?: number;
+}
+
+export interface PartnerMirrorPanelProps {
+  readonly previewMode?: boolean;
+  readonly previewAffiliate?: PartnerMirrorPreviewData;
+  readonly studioEnabled?: boolean;
+}
+
+export default function PartnerMirrorPanel({
+  previewMode = false,
+  previewAffiliate,
+  studioEnabled = true,
+}: PartnerMirrorPanelProps): React.JSX.Element {
+  const [partnerCode, setPartnerCode] = useState(previewAffiliate?.code ?? 'EAR-PARTNER-01');
+  const [partnerTier, setPartnerTier] = useState(previewAffiliate?.tier ?? 'BRONZE');
+  const [kycVerified, setKycVerified] = useState(previewAffiliate?.kycVerified ?? false);
   const [copied, setCopied] = useState<string | null>(null);
+
+  // Estudio de Contenido IA (máx. 5 generaciones/día)
+  const [studioFormat, setStudioFormat] = useState<StudioContentFormat>('POST');
+  const [studioCampaign, setStudioCampaign] = useState('Bodas 2027');
+  const [studioUsedToday, setStudioUsedToday] = useState(0);
+  const [studioOutput, setStudioOutput] = useState<string>('');
+  const maxDaily = 5;
+
+  const effectiveCode = (previewMode ? previewAffiliate?.code : partnerCode) || 'EAR-PARTNER-01';
+  const effectiveTier = (previewMode ? previewAffiliate?.tier : partnerTier) || 'BRONZE';
+  const effectiveKyc = previewMode ? Boolean(previewAffiliate?.kycVerified) : kycVerified;
 
   const link = useMemo(
     () =>
       buildAffiliateDeepLink({
-        affiliateCode: partnerCode || 'EAR-PARTNER-01',
+        affiliateCode: effectiveCode,
         targetPath: '/presupuesto',
         mode: 'short',
         canal: 'wa',
       }),
-    [partnerCode],
+    [effectiveCode],
   );
 
   const qrSvg = useMemo(
-    () => buildDeterministicQrSvg(link, `EAR · ${(partnerCode || 'EAR').toUpperCase()}`),
-    [link, partnerCode],
+    () => buildDeterministicQrSvg(link, `EAR · ${effectiveCode.toUpperCase()}`),
+    [link, effectiveCode],
   );
 
   const healthScore = useMemo(
     () =>
       computePartnerHealthScore({
-        kycVerified,
+        kycVerified: effectiveKyc,
         isActive: true,
-        conversionsCount: 0,
+        conversionsCount: previewAffiliate?.conversionsCount ?? 0,
         fraudFlagsOpen: 0,
         ibanValid: false,
       }),
-    [kycVerified],
+    [effectiveKyc, previewAffiliate?.conversionsCount],
   );
 
   const bannerHtml = useMemo(
@@ -53,14 +89,29 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
       renderAffiliateShortcodes(
         `<a href="{{link}}" rel="sponsored noopener">Reserva con ventaja en Productora EAR (Código {{code}} · Nivel {{tier}})</a>`,
         {
-          code: (partnerCode || 'EAR-PARTNER-01').toUpperCase(),
+          code: effectiveCode.toUpperCase(),
           link,
-          coupon: (partnerCode || 'EAR-PARTNER-01').toUpperCase(),
-          tier: partnerTier,
+          coupon: effectiveCode.toUpperCase(),
+          tier: effectiveTier,
         },
       ),
-    [partnerCode, partnerTier, link],
+    [effectiveCode, effectiveTier, link],
   );
+
+  const quota = checkStudioDailyQuota(studioUsedToday, maxDaily);
+
+  const handleGenerateStudio = () => {
+    if (!quota.allowed) return;
+    const text = generateAffiliateStudioContent({
+      format: studioFormat,
+      campaignName: studioCampaign.trim() || 'Eventos Productora EAR',
+      affiliateCode: effectiveCode,
+      link,
+      coupon: effectiveCode,
+    });
+    setStudioOutput(text);
+    setStudioUsedToday((n) => n + 1);
+  };
 
   const copy = async (k: string, val: string) => {
     try {
@@ -77,7 +128,7 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `qr-${(partnerCode || 'ear').toLowerCase()}.svg`;
+    a.download = `qr-${effectiveCode.toLowerCase()}.svg`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -87,6 +138,15 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
       aria-label="Vista espejo del Portal Partner"
       className="rounded-3xl border border-[#2B2A26] bg-[#11110F] p-6 sm:p-8 space-y-6 text-[#FFFBF2]"
     >
+      {previewMode && (
+        <div className="flex items-center gap-2 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-4 py-2.5 text-xs font-mono font-bold uppercase text-[#FFEEC8]">
+          <Eye className="h-4 w-4 shrink-0" />
+          <span>
+            MODO VISTA PREVIA ADMIN — SOLO LECTURA ({previewAffiliate?.label ?? effectiveCode})
+          </span>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2B2A26] pb-4">
         <div>
           <p className="text-[11px] font-mono uppercase tracking-wider text-[#FFEEC8]">
@@ -96,7 +156,7 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
             Tu Panel de Prescriptor en Directo
           </h2>
           <p className="mt-1 text-xs text-[#BDBAB3]">
-            Previsualiza tus herramientas de atribución, Health Score, campañas desbloqueadas y cobro (cuota auraWallet o IBAN ≥ 50,00 €).
+            Atribución, Health Score, campañas desbloqueadas, Estudio IA y cobro (auraWallet o IBAN ≥ 50,00 €).
           </p>
         </div>
         <div className="inline-flex items-center gap-2 rounded-lg border border-[#FFEEC8]/30 bg-[#1A1A17] px-3 py-2 text-xs font-mono text-[#FFEEC8]">
@@ -105,12 +165,12 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
         </div>
       </div>
 
-      {/* 4 KPIs REALES (en vista pública anónima parten de 0) */}
+      {/* 4 KPIs REALES */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: 'Pedidos', val: '0' },
-          { label: 'Pendiente (Escrow +48h)', val: '0,00 €' },
-          { label: 'Pagado (PAID_LOCKED)', val: '0,00 €' },
+          { label: 'Pedidos', val: String(previewAffiliate?.conversionsCount ?? 0) },
+          { label: 'Pendiente (Escrow +48h)', val: `${(previewAffiliate?.pendingEur ?? 0).toFixed(2)} €` },
+          { label: 'Pagado (PAID_LOCKED)', val: `${(previewAffiliate?.paidEur ?? 0).toFixed(2)} €` },
           { label: 'Clientes Lifetime', val: '0' },
         ].map((k) => (
           <div key={k.label} className="rounded-xl border border-[#2B2A26] bg-[#1A1A17] p-4">
@@ -126,17 +186,19 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
             <label className="space-y-1 text-xs">
               <span className="text-[#BDBAB3]">Tu código de afiliado</span>
               <input
-                value={partnerCode}
+                value={effectiveCode}
+                disabled={previewMode}
                 onChange={(e) => setPartnerCode(e.target.value)}
-                className="w-full rounded border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 font-mono"
+                className="w-full rounded border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 font-mono disabled:opacity-60"
               />
             </label>
             <label className="space-y-1 text-xs">
               <span className="text-[#BDBAB3]">Nivel actual</span>
               <select
-                value={partnerTier}
+                value={effectiveTier}
+                disabled={previewMode}
                 onChange={(e) => setPartnerTier(e.target.value)}
-                className="w-full rounded border border-[#2B2A26] bg-[#1A1A17] px-3 py-2"
+                className="w-full rounded border border-[#2B2A26] bg-[#1A1A17] px-3 py-2 disabled:opacity-60"
               >
                 <option value="BRONZE">BRONZE</option>
                 <option value="SILVER">SILVER</option>
@@ -145,14 +207,16 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
               </select>
             </label>
           </div>
-          <label className="flex items-center gap-2 text-xs text-[#BDBAB3]">
-            <input
-              type="checkbox"
-              checked={kycVerified}
-              onChange={(e) => setKycVerified(e.target.checked)}
-            />
-            Simular KYC verificado (para ver campañas desbloqueadas)
-          </label>
+          {!previewMode && (
+            <label className="flex items-center gap-2 text-xs text-[#BDBAB3]">
+              <input
+                type="checkbox"
+                checked={kycVerified}
+                onChange={(e) => setKycVerified(e.target.checked)}
+              />
+              Simular KYC verificado (para ver campañas desbloqueadas)
+            </label>
+          )}
           <div className="rounded border border-[#2B2A26] bg-[#11110F] p-3 font-mono text-[11px] break-all text-[#FFEEC8]">
             {link}
           </div>
@@ -192,13 +256,67 @@ export default function PartnerMirrorPanel(): React.JSX.Element {
         </div>
       </div>
 
+      {/* Estudio de Contenido IA */}
+      {studioEnabled && (
+        <div className="rounded-2xl border border-[#2B2A26] bg-[#080807] p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FFEEC8]">
+              <Sparkles className="h-4 w-4" /> Estudio de Contenido IA (Fallback determinista)
+            </span>
+            <span className="font-mono text-[11px] text-[#BDBAB3]">
+              Cuota diaria: {quota.remaining}/{maxDaily} restantes
+            </span>
+          </div>
+          <div className="grid gap-3 text-xs sm:grid-cols-3">
+            <select
+              value={studioFormat}
+              onChange={(e) => setStudioFormat(e.target.value as StudioContentFormat)}
+              className="rounded border border-[#2B2A26] bg-[#1A1A17] px-2.5 py-2"
+            >
+              <option value="POST">Post redes</option>
+              <option value="EMAIL">Email</option>
+              <option value="AD">Anuncio</option>
+              <option value="SHORT_VIDEO">Vídeo corto</option>
+            </select>
+            <input
+              value={studioCampaign}
+              onChange={(e) => setStudioCampaign(e.target.value)}
+              placeholder="Campaña o servicio"
+              className="rounded border border-[#2B2A26] bg-[#1A1A17] px-2.5 py-2"
+            />
+            <button
+              type="button"
+              disabled={!quota.allowed}
+              onClick={handleGenerateStudio}
+              className="rounded bg-[#FFEEC8] px-3 py-2 font-bold text-[#080807] disabled:opacity-40"
+            >
+              Generar guion
+            </button>
+          </div>
+          {studioOutput ? (
+            <div className="space-y-2">
+              <pre className="whitespace-pre-wrap rounded border border-[#2B2A26] bg-[#11110F] p-3 font-mono text-[11px] text-[#FFFBF2]">
+                {studioOutput}
+              </pre>
+              <button
+                type="button"
+                onClick={() => void copy('studio', studioOutput)}
+                className="inline-flex items-center gap-1.5 rounded border border-[#FFEEC8]/40 px-3 py-1.5 text-xs font-semibold text-[#FFEEC8]"
+              >
+                <Copy className="h-3.5 w-3.5" /> {copied === 'studio' ? 'Copiado' : 'Copiar guion'}
+              </button>
+            </div>
+          ) : null}
+        </div>
+      )}
+
       {/* Promotion Gates */}
       <div className="grid gap-3 md:grid-cols-3">
         {DEFAULT_CAMPAIGN_PRESETS.slice(0, 3).map((c) => {
           const gate = evaluateCampaignGate({
-            partnerTier,
+            partnerTier: effectiveTier,
             partnerHealthScore: healthScore,
-            partnerKycVerified: kycVerified,
+            partnerKycVerified: effectiveKyc,
             minTier: c.visibility === 'PRIVADA' ? 'SILVER' : 'BRONZE',
             minHealthScore: c.visibility === 'PRIVADA' ? 60 : 0,
             requireKyc: c.visibility === 'PRIVADA',
