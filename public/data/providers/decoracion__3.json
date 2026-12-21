@@ -42,7 +42,26 @@
     ],
     "provenance": "d315cc83b008852cbdc7856c7b18d0e4ae2beb666a8a694b0157b4b0497d3336",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Avilés",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja GloboDecor?": "GloboDecor opera habitualmente en Avilés y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 150 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende GloboDecor?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-204110",
@@ -87,7 +106,26 @@
     ],
     "provenance": "5496818f0ba0bce52a4b2d867a4371c58c47399979c6ba43a17f0102f1525b7d",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Castellón",
+      "Atención y coordinación en Castelló/castellón De La Plana",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Globofiesta?": "Globofiesta opera habitualmente en Castelló/castellón De La Plana y en la provincia de Castellón, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 60 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Globofiesta?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Castellón?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-141311",
@@ -132,7 +170,26 @@
     ],
     "provenance": "adae52f1afa0a748b199800247677f17e5342d3bab9ba99fd3967a963b35483d",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Castellón",
+      "Atención y coordinación en La Vall D'uixó",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Globos Capricho?": "Globos Capricho opera habitualmente en La Vall D'uixó y en la provincia de Castellón, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 25 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Globos Capricho?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Castellón?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-290917",
@@ -210,7 +267,26 @@
     ],
     "provenance": "9f043c842f67837c166b8a7d1d00288b32123443c917bc465209544718beb538",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Cáceres",
+      "Atención y coordinación en Cáceres",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Hakuna Matata?": "Hakuna Matata opera habitualmente en Cáceres y en la provincia de Cáceres, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 40 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Hakuna Matata?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Cáceres?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-268971",
@@ -255,7 +331,26 @@
     ],
     "provenance": "16460bc303245a22048d655a6a07c62cb6a7db1cd27d9434fde5f143690ede49",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Sevilla",
+      "Atención y coordinación en Sevilla",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Hidalux?": "Hidalux opera habitualmente en Sevilla y en la provincia de Sevilla, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 150 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Hidalux?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Sevilla?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-49991",
@@ -300,7 +395,26 @@
     ],
     "provenance": "dd316b33d2da1b0350d56f412f2c201afa71137b90dc12c23c0b6c3a19f3b605",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Hielo Tallado?": "Hielo Tallado opera habitualmente en Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 120 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Hielo Tallado?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-170325",
@@ -345,7 +459,26 @@
     ],
     "provenance": "268bafb3f55a7e0c20a95c2e22e4e66bea6206bfa4115568fa7dd387e07687be",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Salamanca",
+      "Atención y coordinación en Salamanca",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Hot3D?": "Hot3D opera habitualmente en Salamanca y en la provincia de Salamanca, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 1 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Hot3D?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Salamanca?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-90168",
@@ -390,7 +523,26 @@
     ],
     "provenance": "ed97d0a3a9dc21bcbba5fe44b27de0824ffd646f2b553c551dd3a25bd1f18257",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Cáceres",
+      "Atención y coordinación en Cáceres",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Imagen Corporativa 3D?": "Imagen Corporativa 3D opera habitualmente en Cáceres y en la provincia de Cáceres, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 15 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Imagen Corporativa 3D?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Cáceres?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-180786",
@@ -435,7 +587,26 @@
     ],
     "provenance": "c68902604e293e19d9f98ec08de601f8267e3fc9a7ebf68015e5be61bd31de0a",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Zamora",
+      "Atención y coordinación en Zamora",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Inkgrid Letters?": "Inkgrid Letters opera habitualmente en Zamora y en la provincia de Zamora, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 20 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Inkgrid Letters?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Zamora?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-139193",
@@ -480,7 +651,26 @@
     ],
     "provenance": "024dff6a95ea86c18423b232ee8848a742382a39c4627a9d284a0d86e526ebf7",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Girona",
+      "Atención y coordinación en Fornells De La Selva",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Irina Santani?": "Irina Santani opera habitualmente en Fornells De La Selva y en la provincia de Girona, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 350 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Irina Santani?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Girona?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-136997",
@@ -525,7 +715,26 @@
     ],
     "provenance": "2e635a91d4849d51d892a81aa2a7810f851b25402c4e0623370a922a3f9aac4f",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Iularte?": "Iularte opera habitualmente en Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 50 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Iularte?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-188631",
@@ -570,7 +779,26 @@
     ],
     "provenance": "ac1e648f48fe289b46db15dbd97a359b1d075f5ed1fc07497b34da5af660cd13",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Girona",
+      "Atención y coordinación en Platja D'aro",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja JardindERE?": "JardindERE opera habitualmente en Platja D'aro y en la provincia de Girona, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 300000 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende JardindERE?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Girona?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-283499",
@@ -613,7 +841,26 @@
     ],
     "provenance": "c9a6f1708431a630f7bdb52ed6260e4d698fb296d517ce6c1b6dfbb5ef199c9c",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Oviedo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Kamendi?": "Kamendi opera habitualmente en Oviedo y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 80 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Kamendi?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-296379",
@@ -658,7 +905,26 @@
     ],
     "provenance": "b56aa00d0b1776e07b0a2dca6520bb759ede3d1ab6a4b24fb304086c20c0ccb5",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Toledo",
+      "Atención y coordinación en Quintanar De La Orden",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Kuquis?": "Kuquis opera habitualmente en Quintanar De La Orden y en la provincia de Toledo, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Kuquis?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Toledo?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-289029",
@@ -703,7 +969,26 @@
     ],
     "provenance": "92f9ffe8721c9b0e30d571d28c7d9f7f1d5e61f163ee14421d52976b4ac6df90",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Las Palmas De Gran Canaria",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja La Botica de Leo?": "La Botica de Leo opera habitualmente en Las Palmas De Gran Canaria y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende La Botica de Leo?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-205384",
@@ -748,7 +1033,26 @@
     ],
     "provenance": "caf537a135d44e51320518480f55a98d7a825d9ee3483d84a3bbcae5f85a8a90",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Aguilas",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja La Cometa Amarilla?": "La Cometa Amarilla opera habitualmente en Aguilas y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 150 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende La Cometa Amarilla?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-279325",
@@ -793,7 +1097,26 @@
     ],
     "provenance": "806a02ed506f8b6fe7cca631271a2b31908b1c3fb636d489267886fdc68f5379",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Cáceres",
+      "Atención y coordinación en Trujillo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja La Toscana?": "La Toscana opera habitualmente en Trujillo y en la provincia de Cáceres, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 500 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende La Toscana?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Cáceres?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-75937",
@@ -838,7 +1161,26 @@
     ],
     "provenance": "20248101250bac1e96870e99c77f6df4abb85f527486b6d6627fd47897991698",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Letras con Luces?": "Letras con Luces opera habitualmente en Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 170 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Letras con Luces?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-70373",
@@ -883,7 +1225,26 @@
     ],
     "provenance": "01808401e58257d87d32fb7817e2775100dcf6bde0391b19d94f56ac2a44e227",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Castellón",
+      "Atención y coordinación en Castelló/castellón De La Plana",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Letras Letras?": "Letras Letras opera habitualmente en Castelló/castellón De La Plana y en la provincia de Castellón, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Letras Letras?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Castellón?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-123637",
@@ -924,7 +1285,26 @@
     ],
     "provenance": "272671fde8504d09a2540ef864fdb876d083a9de6c3f5fd7179d836439d17582",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Ciudad Real",
+      "Atención y coordinación en La Solana",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Letras Love?": "Letras Love opera habitualmente en La Solana y en la provincia de Ciudad Real, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Letras Love?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Ciudad Real?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-173831",
@@ -969,7 +1349,26 @@
     ],
     "provenance": "4c21ff3da1a6d6f8314ab066ea3a9d31f2286f66e1a6a0cb445c55af20a98d15",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Castellón",
+      "Atención y coordinación en Almassora/almazora",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Letraschulis?": "Letraschulis opera habitualmente en Almassora/almazora y en la provincia de Castellón, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 50 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Letraschulis?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Castellón?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-299269",
@@ -1014,7 +1413,26 @@
     ],
     "provenance": "1a9d7fb6dc713a324ab762483cbcb02956938cd0cc7efed340312d4e544d48ff",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Caravaca De La Cruz",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Luz de Idun?": "Luz de Idun opera habitualmente en Caravaca De La Cruz y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 60 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Luz de Idun?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-301209",
@@ -1059,7 +1477,26 @@
     ],
     "provenance": "1f6f25e3f7a7431ea2dab0e7283be3163bc93dfea12f8c661b0aa351e494adc8",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Telde",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja M.design.3d?": "M.design.3d opera habitualmente en Telde y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 80 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende M.design.3d?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-249508",
@@ -1104,7 +1541,26 @@
     ],
     "provenance": "44179271aa1dafb12e956316629332de44e7b877c25284467db820c84698a883",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Castellón",
+      "Atención y coordinación en Castelló/castellón De La Plana",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Magic?": "Magic opera habitualmente en Castelló/castellón De La Plana y en la provincia de Castellón, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 500 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Magic?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Castellón?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-297995",
@@ -1145,7 +1601,26 @@
     ],
     "provenance": "ed73cdf965e83b982d6d118dba5a31abea92734106447ba143bff9993f71b6ec",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Pola De Siero",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Magnolia Events?": "Magnolia Events opera habitualmente en Pola De Siero y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Magnolia Events?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-195147",
@@ -1190,7 +1665,26 @@
     ],
     "provenance": "f7a6c5b8ec0f18c89a180f4a05fbe58edc2fddf8f3151274c7de54eea7a0fd69",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Sevilla",
+      "Atención y coordinación en Estepa",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Maia Reina Arte Floral?": "Maia Reina Arte Floral opera habitualmente en Estepa y en la provincia de Sevilla, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 50000 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Maia Reina Arte Floral?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Sevilla?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-155627",
@@ -1235,7 +1729,26 @@
     ],
     "provenance": "58ae97fa9427fe0785437f5e5c7564529ca5b2eeab61a438b251f33952a555e4",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Sevilla",
+      "Atención y coordinación en Sevilla",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Majuelo?": "Majuelo opera habitualmente en Sevilla y en la provincia de Sevilla, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 600 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Majuelo?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Sevilla?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-118185",
@@ -1280,7 +1793,26 @@
     ],
     "provenance": "555a642718cde7dfb12954e5f9aee8ad11a832e9f064417f54a1a629b99f12ff",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Las Palmas De Gran Canaria",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Makana Shop?": "Makana Shop opera habitualmente en Las Palmas De Gran Canaria y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 16 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Makana Shop?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-278799",
@@ -1325,7 +1857,26 @@
     ],
     "provenance": "e4604e4eb4c8e9e8df69e9a2324bb9a5bf0f0871e3a17ed86ed2147e4a4a7642",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Las Palmas De Gran Canaria",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Makeup Creando Sin Límite?": "Makeup Creando Sin Límite opera habitualmente en Las Palmas De Gran Canaria y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Makeup Creando Sin Límite?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-273345",
@@ -1370,7 +1921,26 @@
     ],
     "provenance": "4486687eb853cdda1f4b14738347007cbdc8bb1ea095d8af65ca72ea2497b363",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Castellón",
+      "Atención y coordinación en Vinaròs",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Manchise Events?": "Manchise Events opera habitualmente en Vinaròs y en la provincia de Castellón, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Manchise Events?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Castellón?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-209876",
@@ -1415,7 +1985,26 @@
     ],
     "provenance": "d55386f90783613a39ab91bd1e8fc0c75378b1d5d04dac6985bd8ac7428692df",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Oviedo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Marta Berlín Interiorismo?": "Marta Berlín Interiorismo opera habitualmente en Oviedo y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 1000 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Marta Berlín Interiorismo?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-171847",
@@ -1460,7 +2049,26 @@
     ],
     "provenance": "e19344b9d1ab90509eb4fadcc7b9dabe66ba97caf441058d86cd7224cab87b4a",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Caravaca De La Cruz",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Más que corcho?": "Más que corcho opera habitualmente en Caravaca De La Cruz y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 1 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Más que corcho?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-180994",
@@ -1505,7 +2113,26 @@
     ],
     "provenance": "8ccf054f61f4d3c88eb652edc3d9d49321720006ea4dbe32aeb736b8295f5b60",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Las Palmas De Gran Canaria",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Más que flores?": "Más que flores opera habitualmente en Las Palmas De Gran Canaria y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 8500 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Más que flores?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-74682",
@@ -1550,7 +2177,26 @@
     ],
     "provenance": "01dd16e57dccddcbea784dc0a0747d03286ecc30352157df188662f5fdbe2945",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Ciudad Real",
+      "Atención y coordinación en Ciudad Real",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Matius Publicidad?": "Matius Publicidad opera habitualmente en Ciudad Real y en la provincia de Ciudad Real, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 40 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Matius Publicidad?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Ciudad Real?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-187013",
@@ -1595,7 +2241,26 @@
     ],
     "provenance": "d415b0105455d28dd4736d4e5a199c05a2fde9f22b8b37450051c74f819f3509",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Corralejo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Melmacramel?": "Melmacramel opera habitualmente en Corralejo y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 500 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Melmacramel?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-298933",
@@ -1675,7 +2340,26 @@
     ],
     "provenance": "d33e1ab324d33389772cdaa396e72f87d7d7a96a9dc4c59feabdb861c4c41360",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en La Rioja",
+      "Atención y coordinación en Logroño",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Mi Globito Azul?": "Mi Globito Azul opera habitualmente en Logroño y en la provincia de La Rioja, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 35 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Mi Globito Azul?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en La Rioja?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-272845",
@@ -1718,7 +2402,26 @@
     ],
     "provenance": "bc693cc755efb1bc543dfb16f492382b934873624e860b86d2802c156b86bb4b",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Lleida",
+      "Atención y coordinación en Solsona",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Moments de Brilli?": "Moments de Brilli opera habitualmente en Solsona y en la provincia de Lleida, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 20 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Moments de Brilli?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Lleida?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-282481",
@@ -1802,7 +2505,26 @@
     ],
     "provenance": "463a884179d6f8b47dc52ad7cd5b5bfbd4b2a9869ee72ce8a8acac7232224119",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Telde",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Mundo Boda?": "Mundo Boda opera habitualmente en Telde y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 50 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Mundo Boda?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-255437",
@@ -1847,7 +2569,26 @@
     ],
     "provenance": "97a69149d8e44a0cf03eb59ac9b5971faa46b96baee9947de59868cfe998d20b",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Cartagena",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Musa Decorativa?": "Musa Decorativa opera habitualmente en Cartagena y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 150 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Musa Decorativa?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-258099",
@@ -1892,7 +2633,26 @@
     ],
     "provenance": "460ea465d55098affd4d5309b331414d197966c8f3ec1c45ccc18a096ba6948a",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Sevilla",
+      "Atención y coordinación en San Juan De Aznalfarache",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja My Little Dream Eventos?": "My Little Dream Eventos opera habitualmente en San Juan De Aznalfarache y en la provincia de Sevilla, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 300 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende My Little Dream Eventos?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Sevilla?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-257371",
@@ -1937,7 +2697,26 @@
     ],
     "provenance": "9fc0658c1a6078b775ae0b161114955e23a2e57705b908c94afd358546f8d3a8",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Myss Magnolia?": "Myss Magnolia opera habitualmente en Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 500 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Myss Magnolia?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-221728",
@@ -1982,7 +2761,26 @@
     ],
     "provenance": "9ce0fe300715785700e46c8d25d6f2a9711c086c0cb7ef0513bdf33733faf384",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Sevilla",
+      "Atención y coordinación en Santiponce",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Mysslylo?": "Mysslylo opera habitualmente en Santiponce y en la provincia de Sevilla, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 10 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Mysslylo?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Sevilla?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-257447",
@@ -2027,7 +2825,26 @@
     ],
     "provenance": "1a977641f459bd663a939c3bf79a17993ea48fe682110c304dd1858837249bf7",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Ciudad Real",
+      "Atención y coordinación en Ciudad Real",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Naturshome?": "Naturshome opera habitualmente en Ciudad Real y en la provincia de Ciudad Real, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 60 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Naturshome?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Ciudad Real?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-236154",
@@ -2072,7 +2889,26 @@
     ],
     "provenance": "8e5dd7468e947706cad8d02eac128eb33ea931537fc0b0c48391330bfe3c7bb5",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Molina De Segura",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Neón pro?": "Neón pro opera habitualmente en Molina De Segura y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 35 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Neón pro?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-258747",
@@ -2117,7 +2953,26 @@
     ],
     "provenance": "6d6ffe59f79d2531d3a730430af466915f8baecc86f3d82a7cd2bc22d1771808",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Avilés",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Neones Glam?": "Neones Glam opera habitualmente en Avilés y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Neones Glam?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-172841",
@@ -2162,7 +3017,26 @@
     ],
     "provenance": "f1f3b76c5a879408ffc65f90f65c0c76c7c159fb39a001a6db6b7a27d01dc01a",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Castrillón",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Neonia Eventos - Neones&Letras?": "Neonia Eventos - Neones&Letras opera habitualmente en Castrillón y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 80 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Neonia Eventos - Neones&Letras?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-274581",
@@ -2207,7 +3081,26 @@
     ],
     "provenance": "c3611b058371ab7f2fbfa12271a64b308c7b314dfa401ab699921eeda7bce24f",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Avilés",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Neonik?": "Neonik opera habitualmente en Avilés y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Neonik?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-288221",
@@ -2252,7 +3145,26 @@
     ],
     "provenance": "1972d485f646e24b5ad554cedfae955c129bbc4d826194ec03fea34c7e169353",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Sevilla",
+      "Atención y coordinación en Sevilla",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Pablo del Alba Eventos?": "Pablo del Alba Eventos opera habitualmente en Sevilla y en la provincia de Sevilla, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Pablo del Alba Eventos?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Sevilla?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-106718",
@@ -2297,7 +3209,26 @@
     ],
     "provenance": "fa8d72a16829ea554e9218a9d64df4d194d0f1d464a135d4e00eae88c4dafe63",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Cartagena",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Party Producciones?": "Party Producciones opera habitualmente en Cartagena y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Party Producciones?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-250294",
@@ -2342,7 +3273,26 @@
     ],
     "provenance": "33680c023fbba9672420895a4e0c9f87b8ddbd68d404f625c088821e2cfdb6f0",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja PartyPrim?": "PartyPrim opera habitualmente en Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 70 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende PartyPrim?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-268173",
@@ -2387,7 +3337,26 @@
     ],
     "provenance": "151badc7de960305bbd17576493aeb4ff677f09d164d0f0fe2e599369c798a68",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Cádiz",
+      "Atención y coordinación en Cádiz",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Patricia Fedriani?": "Patricia Fedriani opera habitualmente en Cádiz y en la provincia de Cádiz, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Patricia Fedriani?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Cádiz?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-102910",
@@ -2432,7 +3401,26 @@
     ],
     "provenance": "85cf2a59a1e17e2344cec2813d264645645e2c0825eb140dc9e432b3aad01c09",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Cádiz",
+      "Atención y coordinación en Algeciras",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja PGP Eventos?": "PGP Eventos opera habitualmente en Algeciras y en la provincia de Cádiz, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende PGP Eventos?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Cádiz?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-206364",
@@ -2477,7 +3465,26 @@
     ],
     "provenance": "e6ffcf226e4671eb8a1c0e8e98fcdc97121eeef43f13a951706f063ab01e76ec",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Toledo",
+      "Atención y coordinación en La Villa De Don Fadrique",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Planta Nature?": "Planta Nature opera habitualmente en La Villa De Don Fadrique y en la provincia de Toledo, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 1 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Planta Nature?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Toledo?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-255415",
@@ -2522,7 +3529,26 @@
     ],
     "provenance": "167a0d3903c54c71f59d4fb10a2d8c26264635e5afd35f311a51a27053b175cb",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Sevilla",
+      "Atención y coordinación en Sevilla",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Ramé design?": "Ramé design opera habitualmente en Sevilla y en la provincia de Sevilla, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 200 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Ramé design?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Sevilla?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-263279",
@@ -2567,7 +3593,26 @@
     ],
     "provenance": "ea3cf00acf3b3c53cbe70b35e7aa61e477b0e1ee76f26d0f24558ec9c3a181b3",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Pola De Laviana",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Rexiyol?": "Rexiyol opera habitualmente en Pola De Laviana y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 200 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Rexiyol?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-233778",
@@ -2612,7 +3657,26 @@
     ],
     "provenance": "21ca9f6e625a3b5a824b2f5d9a155bdf7edf301e983edf0f49af15f3c30a336d",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Toledo",
+      "Atención y coordinación en Guadamur",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja RL Decoflor?": "RL Decoflor opera habitualmente en Guadamur y en la provincia de Toledo, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende RL Decoflor?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Toledo?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-236092",
@@ -2657,7 +3721,26 @@
     ],
     "provenance": "84d3c538b1e806626ae793b065573a1158b67fff7387510385e66c514a8eab31",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Pola De Siero",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Rocío Tirado Álvarez?": "Rocío Tirado Álvarez opera habitualmente en Pola De Siero y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 500 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Rocío Tirado Álvarez?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-80047",
@@ -2702,7 +3785,26 @@
     ],
     "provenance": "da19f73fce070be52a92d6a3395a1b54259b214966dc373e59467c11765ec615",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Alhama De Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Serendia?": "Serendia opera habitualmente en Alhama De Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Serendia?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-132739",
@@ -2747,7 +3849,26 @@
     ],
     "provenance": "8ba524eafd79b672354ed2e5b2358deb927cfc2227bd0e65be0b5bd5ceeaee3e",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Toledo",
+      "Atención y coordinación en Mocejon",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Sin Flores No Hay Paraíso?": "Sin Flores No Hay Paraíso opera habitualmente en Mocejon y en la provincia de Toledo, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 200 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Sin Flores No Hay Paraíso?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Toledo?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-300659",
@@ -2792,7 +3913,26 @@
     ],
     "provenance": "86af893a1874f07944a2fe26791c519249f683038813a0ac9c383deddb714c15",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Cáceres",
+      "Atención y coordinación en Villanueva De La Vera",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja State of Play?": "State of Play opera habitualmente en Villanueva De La Vera y en la provincia de Cáceres, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 80 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende State of Play?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Cáceres?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-84997",
@@ -2837,7 +3977,26 @@
     ],
     "provenance": "4fc95f17bac43ebcb3c8de7130c6ef31d1bc36eaf6e37dd6cbe6013b5e527101",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Castellón",
+      "Atención y coordinación en Vinaròs",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Sueños rosa?": "Sueños rosa opera habitualmente en Vinaròs y en la provincia de Castellón, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Sueños rosa?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Castellón?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-45653",
@@ -2882,7 +4041,26 @@
     ],
     "provenance": "beb61c589856b7ad07fe645581e60c79b56094483f0d1fd428aa312d2b88321b",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Oviedo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Tatachán?": "Tatachán opera habitualmente en Oviedo y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 50 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Tatachán?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-68240",
@@ -2927,7 +4105,26 @@
     ],
     "provenance": "e1841f0ee1075801e008e1ad99a151a16899ba1e0406aef62f49d39de60103d6",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Asturias",
+      "Atención y coordinación en Villaviciosa",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja The Welly Home?": "The Welly Home opera habitualmente en Villaviciosa y en la provincia de Asturias, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 1 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende The Welly Home?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Asturias?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-257945",
@@ -2972,7 +4169,26 @@
     ],
     "provenance": "4f13c1b06e41e479b90b062e3a1bd4abd8969f6a754484e2ebdbdadcc8583c84",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Tipi - top?": "Tipi - top opera habitualmente en Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 200 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Tipi - top?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-294409",
@@ -3017,7 +4233,26 @@
     ],
     "provenance": "eb452deb94c289423c4d561b1d77bf832b7e55b39799fbc56c74b123ab9bc1b7",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Las Palmas De Gran Canaria",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja TM art house?": "TM art house opera habitualmente en Las Palmas De Gran Canaria y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende TM art house?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-227526",
@@ -3062,7 +4297,26 @@
     ],
     "provenance": "f7b4db68f9c43fe0ba321e463f209102d7fe259c25fab9b8c21b94867c86f596",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Murcia",
+      "Atención y coordinación en Murcia",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Tu Fiesta Ideal?": "Tu Fiesta Ideal opera habitualmente en Murcia y en la provincia de Murcia, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 350 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Tu Fiesta Ideal?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Murcia?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-295593",
@@ -3107,7 +4361,26 @@
     ],
     "provenance": "fc7a2d0b2b73fc90975b08e801fbbea02dfb784a95f3ec83554aefe00baf2d7d",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Arrecife",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Victoria Carus Studio?": "Victoria Carus Studio opera habitualmente en Arrecife y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "0 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Victoria Carus Studio?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-53529",
@@ -3187,7 +4460,26 @@
     ],
     "provenance": "d67698ec9ddd7a77a97addc8d4ad61fc1695768eed7ba2a6f2c066a0d500b918",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Girona",
+      "Atención y coordinación en Girona",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Vintage Events?": "Vintage Events opera habitualmente en Girona y en la provincia de Girona, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 150 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Vintage Events?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Girona?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-274161",
@@ -3232,7 +4524,26 @@
     ],
     "provenance": "4c11673ae05f4871fd1555573e91e0f42afb7b0c1e16a2e29adf6f228cd110a6",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Tinajo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja VIV Décor?": "VIV Décor opera habitualmente en Tinajo y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 1050 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende VIV Décor?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-138625",
@@ -3277,7 +4588,26 @@
     ],
     "provenance": "6eb56f2d0be081cd5314a3ff4c9cb8a1e6d7de03c1e122f341d33276ae2acf8e",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Las Palmas",
+      "Atención y coordinación en Las Palmas De Gran Canaria",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Viva Eventos GC?": "Viva Eventos GC opera habitualmente en Las Palmas De Gran Canaria y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 50 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Viva Eventos GC?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-264743",
@@ -3322,7 +4652,26 @@
     ],
     "provenance": "56c02a3a197fcf5f99fe0cd85c880c9ff9267d4132ea8d8b5d13e0af47bae3c9",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Salamanca",
+      "Atención y coordinación en Salamanca",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Weddingful by Print&Copy?": "Weddingful by Print&Copy opera habitualmente en Salamanca y en la provincia de Salamanca, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 100 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Weddingful by Print&Copy?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Salamanca?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-80876",
@@ -5248,7 +6597,26 @@
     ],
     "provenance": "424cf08efc5e0e63ffb3e3106069a4c41eb4a595f89e50a708ebd686117c990c",
     "source": "html-vault",
-    "contact_ready": true
+    "contact_ready": true,
+    "services_list": [
+      "Servicio profesional de decoracion en Cádiz",
+      "Atención y coordinación en Jerez De La Frontera",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
+    ],
+    "faqs": {
+      "¿En qué zonas trabaja Madera Zone?": "Madera Zone opera habitualmente en Jerez De La Frontera y en la provincia de Cádiz, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de decoracion?": "Desde 180 € (referencia orientativa). El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Madera Zone?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de decoracion a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Cádiz?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-34326",

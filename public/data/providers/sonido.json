@@ -136,7 +136,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en AN",
+      "Atención y coordinación en Bailén",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "web": "http://www.djaen.es/",
     "email": "aceite@djaen.es",
@@ -159,7 +167,16 @@
       "phone_verified": true
     },
     "source": "ssot+overture",
-    "contact_ready": true
+    "contact_ready": true,
+    "faqs": {
+      "¿En qué zonas trabaja DJaén?": "DJaén opera habitualmente en Bailén y en la provincia de AN, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de sonido?": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende DJaén?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en AN?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-53195",
@@ -206,7 +223,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en M",
+      "Atención y coordinación en Colmenar Viejo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "web": "https://elmiradordelsauce.es/",
     "instagram": "https://www.instagram.com/laurelcatering",
@@ -228,7 +253,16 @@
     },
     "source": "ssot+overture",
     "contact_ready": true,
-    "legacySlug": "prov-2466-53195"
+    "legacySlug": "prov-2466-53195",
+    "faqs": {
+      "¿En qué zonas trabaja El Mirador del Sauce?": "El Mirador del Sauce opera habitualmente en Colmenar Viejo y en la provincia de M, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de sonido?": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende El Mirador del Sauce?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en M?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-09026",
@@ -275,7 +309,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en madrid",
+      "Atención y coordinación en Valdemorillo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -289,6 +331,34 @@
       {
         "question": "Localización:",
         "answer": "En el campo; A las afueras de la ciudad"
+      },
+      {
+        "question": "¿En qué zonas trabaja Finca El Albero?",
+        "answer": "Finca El Albero opera habitualmente en Valdemorillo y en la provincia de madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Finca El Albero?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "http://www.fincaelalbero.com/",
@@ -358,7 +428,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en madrid",
+      "Atención y coordinación en San Fernando de Henares",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -372,6 +450,34 @@
       {
         "question": "Al contratar el servicio, te encargas de:",
         "answer": "El transporte; La entrega del material alquilado; El montaje; El desmontaje; La recogida"
+      },
+      {
+        "question": "¿En qué zonas trabaja Lago Empedrado?",
+        "answer": "Lago Empedrado opera habitualmente en San Fernando de Henares y en la provincia de madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Lago Empedrado?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "http://www.lagoempedrado.com",
@@ -441,7 +547,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en madrid",
+      "Atención y coordinación en Chinchón",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -455,6 +569,34 @@
       {
         "question": "Localización:",
         "answer": "En el campo; A las afueras de la ciudad"
+      },
+      {
+        "question": "¿En qué zonas trabaja Molino del Manto?",
+        "answer": "Molino del Manto opera habitualmente en Chinchón y en la provincia de madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Molino del Manto?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "http://www.molinodelmanto.com/",
@@ -528,7 +670,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en madrid",
+      "Atención y coordinación en Loeches",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -542,6 +692,34 @@
       {
         "question": "¿Qué incluye el pack de boda?",
         "answer": "Iluminación de espacios abiertos con métodos rápidos y muy discretos, para obtener el máximo rendimiento sin necesidad de tener que realizar una instalación compleja dado que todo va por wifi"
+      },
+      {
+        "question": "¿En qué zonas trabaja Oscylight?",
+        "answer": "Oscylight opera habitualmente en Loeches y en la provincia de madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Oscylight?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "http://www.oscylight.com/",
@@ -614,7 +792,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en madrid",
+      "Atención y coordinación en Alcorcón",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -628,6 +814,34 @@
       {
         "question": "¿Dispones de showroom para ver ejemplos de montaje?",
         "answer": "No"
+      },
+      {
+        "question": "¿En qué zonas trabaja Sieventos?",
+        "answer": "Sieventos opera habitualmente en Alcorcón y en la provincia de madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Sieventos?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "https://serviciosintegralesparaeventos.com/",
@@ -700,7 +914,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en MD",
+      "Atención y coordinación en Getafe",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -714,6 +936,34 @@
       {
         "question": "¿Con cuánta antelación debo ponerme en contacto contigo?",
         "answer": "Con toda la que te sea posible, siempre podremos organizar tu evento. Hemos tenido reservas desde 2 años antes hasta 2 semanas antes, ¡estamos preparados!"
+      },
+      {
+        "question": "¿En qué zonas trabaja Bearpro Creative?",
+        "answer": "Bearpro Creative opera habitualmente en Getafe y en la provincia de MD, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Bearpro Creative?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en MD?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "http://Bearpro.es/",
@@ -781,7 +1031,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en Madrid",
+      "Atención y coordinación en Colmenar Viejo",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -795,6 +1053,34 @@
       {
         "question": "Localización:",
         "answer": "A las afueras de la ciudad"
+      },
+      {
+        "question": "¿En qué zonas trabaja Casa Paulino?",
+        "answer": "Casa Paulino opera habitualmente en Colmenar Viejo y en la provincia de Madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Casa Paulino?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en Madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "http://www.casapaulinodealonsocano.com",
@@ -861,7 +1147,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en M",
+      "Atención y coordinación en Alpedrete",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -875,6 +1169,34 @@
       {
         "question": "Al contratar el servicio, te encargas de:",
         "answer": "El montaje; El desmontaje"
+      },
+      {
+        "question": "¿En qué zonas trabaja Jaimas Sahara?",
+        "answer": "Jaimas Sahara opera habitualmente en Alpedrete y en la provincia de M, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Jaimas Sahara?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en M?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "https://www.jaimas-sahara.com/",
@@ -944,7 +1266,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en Madrid",
+      "Atención y coordinación en Madrid",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "faqs": [
       {
@@ -958,6 +1288,34 @@
       {
         "question": "Al contratar el servicio, te encargas de:",
         "answer": "El transporte; La entrega del material alquilado; El montaje; El desmontaje; La recogida"
+      },
+      {
+        "question": "¿En qué zonas trabaja Party 10?",
+        "answer": "Party 10 opera habitualmente en Madrid y en la provincia de Madrid, con posibilidad de desplazamiento bajo solicitud."
+      },
+      {
+        "question": "¿Qué tarifa orientativa tiene el servicio de sonido?",
+        "answer": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR."
+      },
+      {
+        "question": "¿Cómo se solicita disponibilidad para una fecha concreta?",
+        "answer": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial."
+      },
+      {
+        "question": "¿Incluye coordinación con otros servicios del evento?",
+        "answer": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores."
+      },
+      {
+        "question": "¿Qué tipo de eventos atiende Party 10?",
+        "answer": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio."
+      },
+      {
+        "question": "¿Cómo se formaliza la reserva?",
+        "answer": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación."
+      },
+      {
+        "question": "¿Con cuánta antelación conviene reservar en Madrid?",
+        "answer": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
       }
     ],
     "web": "http://www.party10.es",
@@ -1025,7 +1383,15 @@
       "Cobertura Completa del Evento",
       "Reportaje Vídeo 4K y Drone",
       "Galería Digital HD Privada",
-      "Sesión Preboda / Postboda"
+      "Sesión Preboda / Postboda",
+      "Servicio profesional de sonido en Las Palmas",
+      "Atención y coordinación en Las Palmas De Gran Canaria",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "web": "http://www.sonorite.es/",
     "enrichment_evidence": {
@@ -1045,7 +1411,16 @@
     },
     "source": "ssot+overture",
     "contact_ready": true,
-    "legacySlug": "prov-harvest-sonorit-57142"
+    "legacySlug": "prov-harvest-sonorit-57142",
+    "faqs": {
+      "¿En qué zonas trabaja Sonorité?": "Sonorité opera habitualmente en Las Palmas De Gran Canaria y en la provincia de Las Palmas, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de sonido?": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Sonorité?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en Las Palmas?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "v-09394",
@@ -1092,7 +1467,15 @@
       "Sonorización Profesional",
       "Iluminación Escénica y Robótica",
       "Cabina DJ y Mezcla en Directo",
-      "Microfonía Inalámbrica"
+      "Microfonía Inalámbrica",
+      "Servicio profesional de sonido en barcelona",
+      "Atención y coordinación en Gavà",
+      "Presupuesto detallado y cerrado antes del evento",
+      "Reserva segura mediante plataforma Productora EAR",
+      "Contrato formal con condiciones de fecha y horario",
+      "Soporte de coordinación con el resto de proveedores",
+      "Desplazamiento configurable según ubicación del evento",
+      "Adaptación a bodas, eventos privados y corporativos"
     ],
     "facebook": "https://www.facebook.com/108560588421010",
     "enrichment_evidence": {
@@ -1111,7 +1494,16 @@
       "phone_verified": true
     },
     "source": "ssot+overture",
-    "contact_ready": true
+    "contact_ready": true,
+    "faqs": {
+      "¿En qué zonas trabaja Espectacular?": "Espectacular opera habitualmente en Gavà y en la provincia de barcelona, con posibilidad de desplazamiento bajo solicitud.",
+      "¿Qué tarifa orientativa tiene el servicio de sonido?": "Presupuesto cerrado según fecha y alcance. El importe final se confirma tras validar fecha, horario y necesidades del evento en Productora EAR.",
+      "¿Cómo se solicita disponibilidad para una fecha concreta?": "Puedes consultar disponibilidad y bloquear tu fecha a través del formulario de presupuesto de Productora EAR sin compromiso inicial.",
+      "¿Incluye coordinación con otros servicios del evento?": "Sí, la producción se coordina de forma centralizada con horarios, accesos y equipo técnico del resto de proveedores.",
+      "¿Qué tipo de eventos atiende Espectacular?": "Atiende bodas, celebraciones privadas y eventos corporativos adaptando la propuesta de sonido a cada espacio.",
+      "¿Cómo se formaliza la reserva?": "Una vez confirmada la disponibilidad, la reserva se formaliza con presupuesto cerrado y condiciones claras de cancelación.",
+      "¿Con cuánta antelación conviene reservar en barcelona?": "Se recomienda solicitar fecha con la mayor antelación posible, especialmente en temporada alta de bodas y fines de semana."
+    }
   },
   {
     "id": "k-cf0bf7e95e5e",

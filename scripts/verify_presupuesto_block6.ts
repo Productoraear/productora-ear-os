@@ -113,6 +113,8 @@ async function runOfflineSuite(): Promise<void> {
     'PAYMENT_REQUIRED',
     'SLOT_CONFLICT',
     'SERVICE_UNAVAILABLE',
+    'INVALID_PAYLOAD',
+    'INVALID_PRESUPUESTO_INPUT',
   ] as const;
   const codesMatch =
     PresupuestoErrorCodeSchema.options.length === expectedCodes.length &&
@@ -120,7 +122,7 @@ async function runOfflineSuite(): Promise<void> {
   record(
     'OFFLINE_ERROR_CODE_ENUM',
     codesMatch,
-    `Enum exacto de 7 códigos: ${PresupuestoErrorCodeSchema.options.join(', ')}`
+    `Enum exacto de 9 códigos: ${PresupuestoErrorCodeSchema.options.join(', ')}`
   );
 
   const errParse = PresupuestoApiErrorSchema.safeParse({
