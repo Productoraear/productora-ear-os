@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import { FreeViabilityScanner } from '@/components/scanner/FreeViabilityScanner';
 import { Sparkles, ShieldCheck, Star } from 'lucide-react';
@@ -5,9 +6,16 @@ import Link from 'next/link';
 import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Escáner de Viabilidad Acústica Gratis Online | EAR OS',
-  description:
-    'Comprueba en 60 segundos la presión sonora legal (Ley 37/2003), potencia sonido calibrado y presupuesto real para tu evento, boda o gala sin comisiones de agencia.',
+  ...buildCanonicalMetadata({
+    path: "/escaner-gratis",
+    title: "Diagnóstico Técnico Gratuito en España | Productora EAR",
+    description: "Diagnóstico Técnico Gratuito con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Diagnóstico Técnico Gratuito en España | Productora EAR",
+  description: "Diagnóstico Técnico Gratuito con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/escaner-gratis",
+  },
 };
 
 export default function EscanerGratisPage() {

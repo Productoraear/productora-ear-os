@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -28,19 +29,16 @@ function sanitizeProvince(raw: string | undefined): string {
 }
 
 export const metadata: Metadata = {
-    title: 'Alta de agrupaciones de mariachi · 0 € de cuota fija',
-    description:
-        'Registra tu agrupación de mariachi: sin alta, sin mensualidad y sin coste por contacto. Solo compartes el 10 % de infraestructura cuando el bolo se cobra y el depósito de ${formatEurCopy(DEPOSITO_STRIPE_EUR)} es deducible para el cliente.',
-    alternates: { canonical: `${BASE_URL}/mariachis/unirse` },
-    openGraph: {
-        type: 'website',
-        locale: 'es_ES',
-        url: `${BASE_URL}/mariachis/unirse`,
-        siteName: 'Productora EAR',
-        title: 'Alta de agrupaciones de mariachi · 0 € de cuota fija',
-        description:
-            'Plaza de red sin cuota mensual: el grupo cobra el 80 % de cada bolo y la centralita solo factura cuando hay evento cobrado.',
-    },
+  ...buildCanonicalMetadata({
+    path: "/mariachis/unirse",
+    title: "Únete a la Red de Mariachis en España | Productora EAR",
+    description: "Únete a la Red de Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Únete a la Red de Mariachis en España | Productora EAR",
+  description: "Únete a la Red de Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/mariachis/unirse",
+  },
 };
 
 export default async function MariachiJoinPage({

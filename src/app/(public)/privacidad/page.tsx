@@ -1,6 +1,16 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
+import type { Metadata } from 'next';
 export const metadata = {
-  title: 'Política de Privacidad',
-  description: 'Política de privacidad de EAR OS v2.',
+  ...buildCanonicalMetadata({
+    path: "/privacidad",
+    title: "Política de Privacidad RGPD en España | Productora EAR",
+    description: "Política de Privacidad RGPD en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  }),
+  title: "Política de Privacidad RGPD en España | Productora EAR",
+  description: "Política de Privacidad RGPD en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/privacidad",
+  },
 }
 
 export default function PrivacidadPage() {

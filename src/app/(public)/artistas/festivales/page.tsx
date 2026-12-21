@@ -1,3 +1,5 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
+import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { generateArtistSEOMeta, generateEventSchema } from '@/lib/artists/seo';
@@ -9,7 +11,18 @@ import {
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 
-export const metadata = generateArtistSEOMeta('festivales', 'España');
+export const metadata: Metadata = {
+  ...buildCanonicalMetadata({
+    path: "/artistas/festivales",
+    title: "Mariachis y Shows para Festivales | Productora EAR",
+    description: "Mariachis y Shows para Festivales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online.",
+  }),
+  title: "Mariachis y Shows para Festivales | Productora EAR",
+  description: "Mariachis y Shows para Festivales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online.",
+  alternates: {
+    canonical: "https://www.productoraear.com/artistas/festivales",
+  },
+};
 
 export default function ArtistasFestivalesPage() {
   const schema = generateEventSchema('festivales', 'España');

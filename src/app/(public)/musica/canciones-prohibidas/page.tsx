@@ -1,28 +1,18 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import ProhibitedSongsVault from '@/components/music/ProhibitedSongsVault';
 
 export const metadata: Metadata = {
-  title: 'Bóveda de Canciones Prohibidas · Filtro Musical | EAR OS',
-  description:
-    'Configura la lista negra de canciones que jamás deben sonar en tu boda o evento de alta gala, genera el código QR de peticiones para las mesas y filtra las solicitudes de los invitados en tiempo real con alternativas de gala.',
-  alternates: { canonical: '/musica/canciones-prohibidas' },
-  openGraph: {
-    title: 'Bóveda de Canciones Prohibidas | Filtro Musical para DJs y Fincas | EAR OS',
-    description:
-      'Veta los temas que no quieres escuchar jamás, comparte un QR en cada mesa y filtra las peticiones de los invitados en tiempo real.',
-    url: 'https://productoraear.com/musica/canciones-prohibidas',
-    type: 'website',
-    locale: 'es_ES',
-    siteName: 'Productora EAR',
+  ...buildCanonicalMetadata({
+    path: "/musica/canciones-prohibidas",
+    title: "Guía Musical para Bodas en España | Productora EAR",
+    description: "Guía Musical para Bodas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  }),
+  title: "Guía Musical para Bodas en España | Productora EAR",
+  description: "Guía Musical para Bodas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/musica/canciones-prohibidas",
   },
-  keywords: [
-    'canciones prohibidas bodas',
-    'lista negra de canciones',
-    'filtro musical DJ bodas',
-    'QR peticiones invitados',
-    'fincas para bodas',
-    'EAR OS',
-  ],
 };
 
 const jsonLd = {

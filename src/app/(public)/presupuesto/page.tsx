@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import TinderMatcherClient from '@/app/components/public/TinderMatcherClient';
@@ -26,16 +27,15 @@ import { SceneRule } from '@/components/home/SceneDirectorProvider';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Diseña tu Presupuesto a Medida | Productora EAR',
-  description:
-    'Configura tu presupuesto en 5 pasos claros: compara pack llave en mano o selección a medida partida por partida en las 52 provincias.',
+  ...buildCanonicalMetadata({
+    path: "/presupuesto",
+    title: "Configurador de Presupuesto en España | Productora EAR",
+    description: "Configurador de Presupuesto con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Configurador de Presupuesto en España | Productora EAR",
+  description: "Configurador de Presupuesto con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://www.productoraear.com/presupuesto',
-    languages: {
-      'es-ES': 'https://www.productoraear.com/presupuesto',
-      en: 'https://www.productoraear.com/en#budget',
-      'x-default': 'https://www.productoraear.com/presupuesto',
-    },
+    canonical: "https://www.productoraear.com/presupuesto",
   },
 };
 

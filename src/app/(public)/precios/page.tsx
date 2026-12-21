@@ -1,6 +1,16 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
+import type { Metadata } from 'next';
 export const metadata = {
-  title: 'Precios | EAR',
-  description: 'Planes y precios de Productora EAR',
+  ...buildCanonicalMetadata({
+    path: "/precios",
+    title: "Precios y Tarifas Oficiales en España | Productora EAR",
+    description: "Precios y Tarifas Oficiales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Precios y Tarifas Oficiales en España | Productora EAR",
+  description: "Precios y Tarifas Oficiales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/precios",
+  },
 };
 
 type Plan = {

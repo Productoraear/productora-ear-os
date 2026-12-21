@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import DecisionBelt from '@/components/acg/DecisionBelt';
 import {
@@ -174,7 +175,9 @@ export default function AcgPage() {
       />
 
       <div className="max-w-7xl mx-auto">
-        <DecisionBelt />
+        <Suspense fallback={null}>
+          <DecisionBelt />
+        </Suspense>
 
         {/* Grafo de interlinking tridimensional visible */}
         <section className="mt-16 pt-10 border-t border-white/10">

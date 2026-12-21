@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import { ProveedoresDirectoryClient } from '@/components/providers/ProveedoresDirectoryClient';
 import { PROVIDERS_GRAND_TOTAL } from '@/lib/constants/providers-manifest';
@@ -21,16 +22,15 @@ import { SceneRule } from '@/components/home/SceneDirectorProvider';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Directorio de Fincas, Artistas y Proveedores | Productora EAR',
-  description:
-    'Explora fincas verificadas, catering, música en directo y proveedores homologados en 52 provincias de España con fianza protegida.',
+  ...buildCanonicalMetadata({
+    path: "/proveedores",
+    title: "Directorio de Proveedores en España | Productora EAR",
+    description: "Directorio de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Directorio de Proveedores en España | Productora EAR",
+  description: "Directorio de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://www.productoraear.com/proveedores',
-    languages: {
-      'es-ES': 'https://www.productoraear.com/proveedores',
-      en: 'https://www.productoraear.com/en#directory',
-      'x-default': 'https://www.productoraear.com/proveedores',
-    },
+    canonical: "https://www.productoraear.com/proveedores",
   },
 };
 

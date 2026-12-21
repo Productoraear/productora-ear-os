@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -19,11 +20,15 @@ import { ArtistPricingMatrix } from '@/app/components/artists/ArtistPricingMatri
 import { ArtistTestimonials } from '@/app/components/artists/ArtistTestimonials';
 
 export const metadata: Metadata = {
-  title: 'DJs & Ingeniería Rítmica S-Class | Productora EAR',
-  description:
-    'Contrata DJs profesionales y servicios de diseño de iluminación y sonido de gala para eventos corporativos, institucionales y fiestas exclusivas. Tarifa solista desde 350 €.',
+  ...buildCanonicalMetadata({
+    path: "/artistas/djs",
+    title: "DJs Profesionales para Eventos en España | Productora EAR",
+    description: "DJs Profesionales para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "DJs Profesionales para Eventos en España | Productora EAR",
+  description: "DJs Profesionales para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://productoraear.com/artistas/djs',
+    canonical: "https://www.productoraear.com/artistas/djs",
   },
 };
 

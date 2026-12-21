@@ -1,8 +1,17 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Política de Cookies',
-  description: 'Información sobre el uso de cookies en EAR OS.',
+  ...buildCanonicalMetadata({
+    path: "/cookies",
+    title: "Política de Cookies Web en España | Productora EAR",
+    description: "Política de Cookies Web en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  }),
+  title: "Política de Cookies Web en España | Productora EAR",
+  description: "Política de Cookies Web en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/cookies",
+  },
 };
 
 export default function CookiesPage() {

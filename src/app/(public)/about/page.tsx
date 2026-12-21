@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import About from '@/widgets/about/AboutWidget';
@@ -12,46 +13,15 @@ const OG_DESCRIPTION =
   'Dirección artística, música en directo, fincas verificadas y producción integral de eventos en las 52 provincias de España.';
 
 export const metadata: Metadata = {
-  title: {
-    default: PAGE_TITLE,
-    template: '%s | Productora EAR',
-  },
-  description: PAGE_DESCRIPTION,
-  keywords: [
-    'Productora EAR',
-    'producción de eventos España',
-    'quiénes somos',
-    'música en directo bodas',
-    'dirección artística',
-    'producción ejecutiva',
-    'impacto social VIMUME',
-  ],
+  ...buildCanonicalMetadata({
+    path: "/about",
+    title: "Quiénes Somos en España · Eventos | Productora EAR",
+    description: "Quiénes Somos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  }),
+  title: "Quiénes Somos en España · Eventos | Productora EAR",
+  description: "Quiénes Somos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
   alternates: {
-    canonical: PAGE_PATH,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
-  },
-  openGraph: {
-    title: PAGE_TITLE,
-    description: OG_DESCRIPTION,
-    type: 'website',
-    locale: 'es_MX',
-    siteName: 'Productora EAR',
-    url: `${SITE_URL}${PAGE_PATH}`,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: PAGE_TITLE,
-    description: OG_DESCRIPTION,
+    canonical: "https://www.productoraear.com/about",
   },
 };
 

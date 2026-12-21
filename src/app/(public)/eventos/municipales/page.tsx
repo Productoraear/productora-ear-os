@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -11,9 +12,16 @@ import {
 import { Shield, Volume2, PhoneCall, FileText, ArrowRight, Sparkles, Building2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Fiestas Patronales y Festivales Municipales | EAR OS',
-  description: 'Gestión integral, licitaciones menores y contratación artística para ayuntamientos bajo Art. 118 LCSP con techo preventivo.',
-  keywords: ['contratos menores ayuntamientos', 'fiestas patronales lcsp', 'licitaciones sonido ferias', 'productora ear b2g']
+  ...buildCanonicalMetadata({
+    path: "/eventos/municipales",
+    title: "Eventos Municipales y Cultura en España | Productora EAR",
+    description: "Eventos Municipales y Cultura con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Eventos Municipales y Cultura en España | Productora EAR",
+  description: "Eventos Municipales y Cultura con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/eventos/municipales",
+  },
 };
 
 const B2G_MUNICIPAL_SCHEMA = {

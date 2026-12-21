@@ -1,12 +1,20 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 import EspacioEditorSClass from '@/features/espacio/ui/EspacioEditorSClass';
 
 export const metadata: Metadata = {
-    title: 'Tu Espacio · Panel de Edición Individual',
-    description:
-        'Edita tu espacio individual verificable: identidad, localización, servicios, galería y apariencia. Acceso sellado con doble verificación Google · Apple · Meta · Correo + WhatsApp 2FA.'
+  ...buildCanonicalMetadata({
+    path: "/espacio",
+    title: "Espacios y Fincas de Eventos en España | Productora EAR",
+    description: "Espacios y Fincas de Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Espacios y Fincas de Eventos en España | Productora EAR",
+  description: "Espacios y Fincas de Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/espacio",
+  },
 };
 
 export default function EspacioPage() {

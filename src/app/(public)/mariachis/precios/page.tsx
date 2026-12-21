@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React, { Suspense } from "react";
 import UniversalPricingEngine from "@/components/booking/UniversalPricingEngine";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -21,10 +21,12 @@ export default function MariachisPreciosPage() {
       </div>
 
       <div className="max-w-4xl mx-auto">
-        <UniversalPricingEngine 
-          categorySlug="mariachis"
-          title="Precios Oficiales de Mariachis y Reserva Garantizada"
-        />
+        <Suspense fallback={null}>
+          <UniversalPricingEngine 
+            categorySlug="mariachis"
+            title="Precios Oficiales de Mariachis y Reserva Garantizada"
+          />
+        </Suspense>
       </div>
     </div>
   );

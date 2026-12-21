@@ -1,12 +1,20 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 import MesaMaestroSClass from '@/features/bodas/ui/MesaMaestroSClass';
 
 export const metadata: Metadata = {
-    title: 'Gestión de Mesas · Herramientas de Boda',
-    description:
-        'Centro de mando avanzado para la gestión de mesas e invitados: plano visual, arrastrar y soltar, auto-asignación inteligente por grupos y exportación a PDF.'
+  ...buildCanonicalMetadata({
+    path: "/bodas/herramientas/mesas",
+    title: "Gestión de Mesas de Boda en España | Productora EAR",
+    description: "Gestión de Mesas de Boda con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  }),
+  title: "Gestión de Mesas de Boda en España | Productora EAR",
+  description: "Gestión de Mesas de Boda con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/bodas/herramientas/mesas",
+  },
 };
 
 export default function MesasHerramientaPage() {

@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -18,10 +19,17 @@ import { prisma } from '@/lib/prisma';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Propuesta Compartible de Evento | Productora EAR',
-  description:
-    'Consulta tu propuesta compartible con vigencia de 72 horas, precios cerrados y reserva protegida en Productora EAR.',
-  robots: { index: false, follow: false },
+  ...buildCanonicalMetadata({
+    path: "/presupuesto/compartido",
+    title: "Presupuesto Compartido en España · Eventos | Productora EAR",
+    description: "Presupuesto Compartido con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+    robots: { index: false, follow: false },
+  }),
+  title: "Presupuesto Compartido en España · Eventos | Productora EAR",
+  description: "Presupuesto Compartido con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/presupuesto/compartido",
+  },
 };
 
 interface SharedQuotePageProps {

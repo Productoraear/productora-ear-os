@@ -519,10 +519,10 @@ export const OFFICIAL_EXTRAS: AdditionalService[] = [
   },
   {
     id: 'solista-edwin',
-    name: 'Actuación Solista de Gala — Edwin Agudelo (SSOT)',
+    name: 'Actuación Solista de Gala — Edwin Agudelo',
     price: 350,
     perPax: false,
-    desc: 'Voz lírica y repertorio de gala para ceremonia civil o cóctel de bienvenida (tarifa base SSOT)'
+    desc: 'Voz lírica y repertorio de gala para ceremonia civil o cóctel de bienvenida (tarifa base oficial)'
   },
   {
     id: 'dj-residente',

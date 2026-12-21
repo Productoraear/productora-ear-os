@@ -1,22 +1,18 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import AcousticConscienceMeter from '@/components/tools/AcousticConscienceMeter';
 import { LIMITE_SPL_DB, WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Sonómetro PWA · Medidor Acústico Ley 37/2003 | EAR OS',
-  description:
-    'Medidor acústico pedagógico en tiempo real con Web Audio API. Autorregulación acústica conforme a la Ley 37/2003 del Ruido para cócteles, bodas, festejos populares y centros senior VIMUME.',
-  openGraph: {
-    title: 'Sonómetro de Conciencia PWA | Medidor Acústico Ley 37/2003 | EAR OS',
-    description:
-      'Mide el nivel sonoro ambiental en dBA y contrasta con los límites de la Ley 37/2003 según contexto. Herramienta pedagógica de autorregulación, no homologada.',
-    type: 'website',
-    locale: 'es_ES',
-    url: 'https://ear-os.com/sonometro',
-    siteName: 'EAR OS',
-  },
+  ...buildCanonicalMetadata({
+    path: "/sonometro",
+    title: "Control Acústico y Sonómetro en España | Productora EAR",
+    description: "Control Acústico y Sonómetro con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Control Acústico y Sonómetro en España | Productora EAR",
+  description: "Control Acústico y Sonómetro con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: '/sonometro',
+    canonical: "https://www.productoraear.com/sonometro",
   },
 };
 

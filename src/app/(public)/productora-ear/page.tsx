@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -38,35 +39,16 @@ const HUB_URL = `${EAR_EVENTOS_CANONICAL_BASE}/productora-ear`;
 const ACCENTS = ['oro', 'rubi', 'cyan', 'oro'] as const;
 
 export const metadata: Metadata = {
-    title: 'Productora EAR · Bodas y Eventos en 52 Provincias | EAR OS',
-    description:
-        'Producción de bodas y eventos en toda España: 268 landings provinciales, música en directo, sonido homologado Ley 37/2003, depósito de 100 € deducible y presupuesto por escrito.',
-    keywords: [
-        'productora de bodas espana',
-        'bodas y eventos espana',
-        'produccion de bodas',
-        'mariachi para bodas',
-        'boda en finca',
-        'eventos de empresa',
-    ],
-    alternates: { canonical: HUB_URL },
-    openGraph: {
-        title: 'Productora EAR · Bodas y Eventos en España',
-        description:
-            '52 provincias, 268 landings verificadas y una sola productora: música, sonido y coordinación con depósito deducible.',
-        url: HUB_URL,
-        siteName: 'Productora EAR',
-        locale: 'es_ES',
-        type: 'website',
-        images: [
-            {
-                url: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop',
-                width: 1200,
-                height: 630,
-                alt: 'Productora EAR · boda y eventos en España',
-            },
-        ],
-    },
+  ...buildCanonicalMetadata({
+    path: "/productora-ear",
+    title: "Productora de Eventos y Música en España | Productora EAR",
+    description: "Productora de Eventos y Música con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Productora de Eventos y Música en España | Productora EAR",
+  description: "Productora de Eventos y Música con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/productora-ear",
+  },
 };
 
 /** Construye la matriz de 268 URLs (4 verticales + intenciones). */

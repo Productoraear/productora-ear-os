@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import B2GInstitutionalPortal from '@/components/b2g/B2GInstitutionalPortal';
@@ -7,11 +8,15 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Canal Instituciones · Contratación LCSP Art. 118 | EAR OS',
-  description:
-    'Gabinete técnico para Administraciones Locales, Ayuntamientos y Diputaciones. Contratación menor simplificada, facturación FACe y programas ODS 2030. Tarifa Solista desde 350 €.',
+  ...buildCanonicalMetadata({
+    path: "/instituciones",
+    title: "Eventos para Instituciones en España | Productora EAR",
+    description: "Eventos para Instituciones con Productora EAR: producción técnica, artistas verificados, presupuestos cerrados y documentación para entidades públicas en.",
+  }),
+  title: "Eventos para Instituciones en España | Productora EAR",
+  description: "Eventos para Instituciones con Productora EAR: producción técnica, artistas verificados, presupuestos cerrados y documentación para entidades públicas en.",
   alternates: {
-    canonical: 'https://productoraear.com/instituciones',
+    canonical: "https://www.productoraear.com/instituciones",
   },
 };
 

@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
@@ -14,9 +15,16 @@ import type { TableShape } from '@/lib/seating/seating-plan';
 import { OTZARRETA_SEATING_PRESET } from '@/lib/constants/otzarreta-entity';
 
 export const metadata: Metadata = {
-  title: 'Planificador de Mesas Pro | Productora EAR',
-  description:
-    'Organiza las mesas de tu evento sobre un plano métrico: redondas, rectangulares y presidenciales. Aforo validado contra la ficha del espacio, plano compartible e imprimible.',
+  ...buildCanonicalMetadata({
+    path: "/servicios",
+    title: "Servicios Locales por Zona en España | Productora EAR",
+    description: "Servicios Locales por Zona con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Servicios Locales por Zona en España | Productora EAR",
+  description: "Servicios Locales por Zona con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/servicios",
+  },
 };
 
 /**

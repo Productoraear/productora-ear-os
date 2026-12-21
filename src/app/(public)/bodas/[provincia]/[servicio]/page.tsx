@@ -22,7 +22,7 @@ export async function generateMetadata(props: { params: Promise<{ provincia: str
   const svc = servicio.replace(/-/g, ' ');
   const title = `${svc.charAt(0).toUpperCase() + svc.slice(1)} para bodas en ${name} | Productora EAR`;
   const description = `${svc.charAt(0).toUpperCase() + svc.slice(1)} para tu boda en ${name}: sonido, DJ, música en directo y fincas con presupuesto cerrado y reserva online. Pide disponibilidad.`;
-  const url = `https://productoraear.com/bodas/${provincia}/${servicio}`;
+  const url = `https://www.productoraear.com/bodas/${provincia}/${servicio}`;
   return {
     title,
     description,

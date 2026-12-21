@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import type { Metadata } from 'next';
 import {
@@ -26,15 +27,16 @@ import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsigh
 const FINCAS_HUB_ASIN = resolveEntityAsin('finca', 'fincas-homologadas');
 
 export const metadata: Metadata = {
-    title: 'Fincas y Venues B2B · Pacto 100 Fundadores | EAR OS',
-    description:
-        'Pacto de los 100 Fundadores para propietarios de fincas: igualamos tu cuota anterior con tarifa vitalicia y 0% de fuga a competidores. ' +
-        `Simulador de menús 2026, garantía acústica Ley 37/2003 y bloqueo de visita técnica con depósito deducible de ${DEPOSITO_STRIPE_EUR} €.`,
-    other: {
-        'ear:asin': FINCAS_HUB_ASIN,
-        'ear:entity-name': 'Red de Fincas Homologadas EAR OS',
-        'ear:category': 'Fincas',
-    },
+  ...buildCanonicalMetadata({
+    path: "/fincas",
+    title: "Fincas para Bodas y Eventos en España | Productora EAR",
+    description: "Fincas para Bodas y Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Fincas para Bodas y Eventos en España | Productora EAR",
+  description: "Fincas para Bodas y Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/fincas",
+  },
 };
 
 const OFFER_SCHEMA = {

@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,25 +12,15 @@ import {
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 
 export const metadata: Metadata = {
-  title: 'Productora EAR · Bodas, Eventos y Música en 52 Provincias',
-  description:
-    'Plataforma de contratación directa en 52 provincias de España: fincas verificadas, música en directo con Edwin Agudelo y producción técnica integral con fianza protegida.',
+  ...buildCanonicalMetadata({
+    path: "/",
+    title: "Eventos y Música en Directo en España | Productora EAR",
+    description: "Eventos y Música en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Eventos y Música en Directo en España | Productora EAR",
+  description: "Eventos y Música en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://www.productoraear.com',
-    languages: {
-      'es-ES': 'https://www.productoraear.com',
-      en: 'https://www.productoraear.com/en',
-      'x-default': 'https://www.productoraear.com',
-    },
-  },
-  openGraph: {
-    title: 'Productora EAR · Bodas, Eventos y Música en 52 Provincias',
-    description:
-      'Gastronomía y fincas verificadas en toda España, música en directo (Edwin Agudelo) y sonido profesional con presupuesto cerrado.',
-    url: 'https://www.productoraear.com',
-    siteName: 'Productora EAR',
-    locale: 'es_ES',
-    type: 'website',
+    canonical: "https://www.productoraear.com/",
   },
 };
 

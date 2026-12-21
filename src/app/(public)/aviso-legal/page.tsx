@@ -1,9 +1,17 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Aviso Legal | Productora EAR',
-  description:
-    'Información societaria, propiedad intelectual y responsabilidad operativa de Productora EAR bajo el estándar de transparencia EAR OS.',
+  ...buildCanonicalMetadata({
+    path: "/aviso-legal",
+    title: "Aviso Legal Corporativo en España | Productora EAR",
+    description: "Aviso Legal Corporativo en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  }),
+  title: "Aviso Legal Corporativo en España | Productora EAR",
+  description: "Aviso Legal Corporativo en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/aviso-legal",
+  },
 };
 
 interface LegalSection {

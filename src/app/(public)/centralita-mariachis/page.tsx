@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -38,35 +39,16 @@ import {
 const HUB_URL = `${MARIACHI_CANONICAL_BASE}/centralita-mariachis`;
 
 export const metadata: Metadata = {
-    title: 'Centralita de Mariachis · Contratación Directa | EAR OS',
-    description:
-        'Centralita de Mariachis: contratación directa de mariachi con Edwin Agudelo. 220 landings, 40 mercados en España y Europa, depósito de 100 € deducible, rider acústico Ley 37/2003 y presupuesto por escrito.',
-    keywords: [
-        'centralita de mariachis',
-        'contratar mariachi europa',
-        'mariachi para bodas',
-        'serenata sorpresa',
-        'mariachi XV años',
-        'mariachi fiestas patronales',
-    ],
-    alternates: { canonical: HUB_URL },
-    openGraph: {
-        title: 'Centralita de Mariachis · Edwin Agudelo',
-        description:
-            'Mariachi en directo con contratación directa: 40 mercados, depósito de 100 € deducible y rider acústico homologado.',
-        url: HUB_URL,
-        siteName: 'Productora EAR',
-        locale: 'es_ES',
-        type: 'website',
-        images: [
-            {
-                url: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop',
-                width: 1200,
-                height: 630,
-                alt: 'Centralita de Mariachis · mariachi en directo para bodas y eventos',
-            },
-        ],
-    },
+  ...buildCanonicalMetadata({
+    path: "/centralita-mariachis",
+    title: "Centralita Nacional Mariachis en España | Productora EAR",
+    description: "Centralita Nacional Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Centralita Nacional Mariachis en España | Productora EAR",
+  description: "Centralita Nacional Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/centralita-mariachis",
+  },
 };
 
 const ACCENTS = ['oro', 'rubi', 'cyan', 'oro'] as const;

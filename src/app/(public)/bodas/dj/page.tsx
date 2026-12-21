@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -21,36 +22,16 @@ import { WATTS_PER_PAX } from '@/lib/constants/ear-os-ssot';
 export const revalidate = 900; // 15 min ISR
 
 export const metadata: Metadata = {
-  title: 'DJ para Bodas · Depósito 100€ reserva garantizada Directo | EAR OS',
-  description: 'Los mejores DJs para bodas en España con cabina Pioneer, sonido Bose calibrado a sonido profesional calibrado, iluminación robótica y garantía 0% cancelaciones. Congela tu fecha con 100 € en Stripe (pago directo transparente). Contacto directo: +34 693 693 048.',
-  keywords: [
-    'dj para bodas',
-    'dj bodas espana',
-    'contratar dj boda',
-    'dj para bodas precios',
-    'dj profesional bodas madrid',
-    'musica barra libre boda',
-    'discoteca movil bodas'
-  ],
+  ...buildCanonicalMetadata({
+    path: "/bodas/dj",
+    title: "DJ para Bodas con Reserva en España | Productora EAR",
+    description: "DJ para Bodas con Reserva con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "DJ para Bodas con Reserva en España | Productora EAR",
+  description: "DJ para Bodas con Reserva con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://productoraear.com/bodas/dj'
+    canonical: "https://www.productoraear.com/bodas/dj",
   },
-  openGraph: {
-    title: 'DJ para Bodas ® | Pista Llena Garantizada y Sonido de Festival | Productora EAR',
-    description: 'Cabina Pioneer, sonido Bose sonido profesional calibrado, microfonía Shure y repertorio a la carta. Reserva con depósito protegido de 100 €.',
-    url: 'https://productoraear.com/bodas/dj',
-    siteName: 'Productora EAR',
-    images: [
-      {
-        url: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop',
-        width: 1200,
-        height: 630,
-        alt: 'DJ Profesional para Bodas y Eventos'
-      }
-    ],
-    locale: 'es_ES',
-    type: 'website'
-  }
 };
 
 // Carga de DJs reales desde el data lake

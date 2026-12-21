@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
@@ -15,9 +16,16 @@ import { OTZARRETA_SEATING_PRESET } from '@/lib/constants/otzarreta-entity';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 export const metadata: Metadata = {
-  title: 'Planificador de Mesas Pro | Productora EAR',
-  description:
-    'Organiza las mesas de tu evento sobre un plano métrico: redondas, rectangulares y presidenciales. Aforo validado contra la ficha del espacio, plano compartible e imprimible.',
+  ...buildCanonicalMetadata({
+    path: "/seating-planner",
+    title: "Planificador de Mesas Online en España | Productora EAR",
+    description: "Planificador de Mesas Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Planificador de Mesas Online en España | Productora EAR",
+  description: "Planificador de Mesas Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/seating-planner",
+  },
 };
 
 /**

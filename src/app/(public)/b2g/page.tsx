@@ -7,7 +7,8 @@ import {
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
-
+
+
 import { B2GFaqJsonLd } from '@/components/seo/GeoStructuredData';
 export const metadata: Metadata = {
   title: 'Portal B2G Ayuntamientos · Licitación Art. 118 | EAR OS',
@@ -23,12 +24,12 @@ export const metadata: Metadata = {
     'licitacion menor cultura festejos'
   ],
   alternates: {
-    canonical: 'https://productoraear.com/b2g',
+    canonical: 'https://www.productoraear.com/b2g',
   },
   openGraph: {
     title: 'Portal B2G & Contratación Menor Art. 118 LCSP | Productora EAR',
     description: 'Bypass administrativo para administraciones locales. Licitaciones menores blindadas en 14.250€ y facturación directa en FACe.',
-    url: 'https://productoraear.com/b2g',
+    url: 'https://www.productoraear.com/b2g',
     siteName: 'Productora EAR — EAR OS',
     locale: 'es_ES',
     type: 'website',

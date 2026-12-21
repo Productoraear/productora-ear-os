@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -10,11 +11,16 @@ import { ArtistPricingMatrix } from '@/app/components/artists/ArtistPricingMatri
 import { ArtistTestimonials } from '@/app/components/artists/ArtistTestimonials';
 
 export const metadata: Metadata = {
-  title: 'Shows de Impacto S-Class | Productora EAR',
-  description: 'Contrata espectáculos ecuestres y bandas monumentales de mariachi. Edwin Agudelo cantando a caballo y ensambles masivos para eventos corporativos de gran escala.',
+  ...buildCanonicalMetadata({
+    path: "/artistas/shows",
+    title: "Shows de Impacto en Directo en España | Productora EAR",
+    description: "Shows de Impacto en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Shows de Impacto en Directo en España | Productora EAR",
+  description: "Shows de Impacto en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://productoraear.com/artistas/shows',
-  }
+    canonical: "https://www.productoraear.com/artistas/shows",
+  },
 };
 
 interface LocalizedShow {

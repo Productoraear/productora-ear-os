@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
@@ -8,8 +9,16 @@ import Link from 'next/link';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Reserva Inmediata | Talent OS',
-  description: 'Bloqueo de fecha y reserva de talento mediante el gatillo de 1€.',
+  ...buildCanonicalMetadata({
+    path: "/artistas",
+    title: "Reserva Directa de Artista en España | Productora EAR",
+    description: "Reserva Directa de Artista con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Reserva Directa de Artista en España | Productora EAR",
+  description: "Reserva Directa de Artista con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/artistas",
+  },
 };
 
 interface PageProps {

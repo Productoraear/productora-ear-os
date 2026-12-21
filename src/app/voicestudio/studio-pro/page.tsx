@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
@@ -5,9 +6,16 @@ import DawWorkspace from "@/components/voicestudio/DawWorkspace";
 import DistributionRadar from "@/components/voicestudio/DistributionRadar";
 
 export const metadata: Metadata = {
-  title: "Studio Pro · DAW Soberano y Radar Omnicanal | EAR OS",
-  description:
-    "Mesa de producción musical soberana con 4 stems (Lead Vocal, Percusión, Bajo, Armonía), masterización AES TD1004 a -14 LUFS, generación de ISRC/UPC y tracking omnicanal de streams.",
+  ...buildCanonicalMetadata({
+    path: "/voicestudio/studio-pro",
+    title: "Estudio Vocal Profesional en España | Productora EAR",
+    description: "Estudio Vocal Profesional con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Estudio Vocal Profesional en España | Productora EAR",
+  description: "Estudio Vocal Profesional con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/voicestudio/studio-pro",
+  },
 };
 
 export default function StudioProPage() {

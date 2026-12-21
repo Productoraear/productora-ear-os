@@ -1,46 +1,17 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import { Metadata } from 'next';
 import FincasLandingClient from './FincasLandingClient';
 
 export const metadata: Metadata = {
-  title: 'Fincas para Bodas · Espacios Sin Comisiones | EAR OS',
-  description: 'Alquiler de fincas exclusivas para bodas en Madrid, Toledo y Guadalajara. Presupuesto transparente, libertad de catering y acústica auditada para música en vivo.',
-  keywords: [
-    'fincas para bodas en madrid',
-    'fincas para bodas en toledo',
-    'alquiler de fincas bodas',
-    'fincas con encanto bodas',
-    'fincas de boda sin exclusividad',
-    'fincas de boda con alojamiento'
-  ],
+  ...buildCanonicalMetadata({
+    path: "/fincas-landing",
+    title: "Espacios y Fincas en España en España | Productora EAR",
+    description: "Espacios y Fincas en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Espacios y Fincas en España en España | Productora EAR",
+  description: "Espacios y Fincas en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://fincasparaboda.com/fincas-landing',
-  },
-  openGraph: {
-    title: 'Fincas para Bodas en Madrid y Toledo | Sin Comisiones Ocultas',
-    description: 'Encuentra el espacio perfecto para tu boda con acústica auditada y libertad total de proveedores.',
-    url: 'https://fincasparaboda.com/fincas-landing',
-    siteName: 'FincasParaBoda.com',
-    images: [
-      {
-        url: 'https://fincasparaboda.com/og-fincas.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Fincas Exclusivas para Bodas en Madrid y Toledo',
-      },
-    ],
-    locale: 'es_ES',
-    type: 'website',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    canonical: "https://www.productoraear.com/fincas-landing",
   },
 };
 

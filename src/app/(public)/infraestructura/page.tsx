@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -7,9 +8,16 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Infraestructura | Productora EAR',
-  description:
-    'Infraestructura técnica de Productora EAR: frontend, APIs, datos y despliegue. Reserva directa desde 350 €.',
+  ...buildCanonicalMetadata({
+    path: "/infraestructura",
+    title: "Infraestructura Técnica Eventos en España | Productora EAR",
+    description: "Infraestructura Técnica Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online.",
+  }),
+  title: "Infraestructura Técnica Eventos en España | Productora EAR",
+  description: "Infraestructura Técnica Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online.",
+  alternates: {
+    canonical: "https://www.productoraear.com/infraestructura",
+  },
 };
 
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;

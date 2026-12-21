@@ -178,7 +178,11 @@ export default function SClassVendorBodasCard({
         {/* CTA Solicitar Presupuesto o Ver Ficha VIP */}
         {vendor.customUrl ? (
           <a
-            href={vendor.customUrl}
+            href={
+              vendor.customUrl === '/arroces' || vendor.customUrl === '/catering-brasas'
+                ? '/catering-de-brasas'
+                : vendor.customUrl
+            }
             aria-label={`Ver Ficha VIP y Menús de ${vendor.name}`}
             className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-3 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 ease-out hover:bg-[#FFEEC8]/85 hover:shadow-lg hover:shadow-[#FFEEC8]/20 active:scale-[0.98]"
           >

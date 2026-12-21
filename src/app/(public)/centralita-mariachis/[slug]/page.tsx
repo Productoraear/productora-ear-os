@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -18,9 +19,16 @@ const EAR_PCT = Math.round(SPLIT_SOBERANO.earOs * 100);
 const VIMUME_PCT = Math.round(SPLIT_SOBERANO.vimume * 100);
 
 export const metadata: Metadata = {
-  title: 'Área de Proveedor · Homologación contratación directa transparente | EAR OS',
-  description: `Espacio privado para proveedores: reclama tu ficha con 2FA, obtén homologación acústica y cobra con liquidación transparente del pago directo transparente ${ARTISTA_PCT}/${EAR_PCT}/${VIMUME_PCT}.`,
-  alternates: { canonical: 'https://productoraear.com/bodas/proveedor' },
+  ...buildCanonicalMetadata({
+    path: "/centralita-mariachis",
+    title: "Centralita Mariachis Local en España | Productora EAR",
+    description: "Centralita Mariachis Local con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Centralita Mariachis Local en España | Productora EAR",
+  description: "Centralita Mariachis Local con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/centralita-mariachis",
+  },
 };
 
 const FEATURES = [

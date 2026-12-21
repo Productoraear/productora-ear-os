@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { FileText } from 'lucide-react';
@@ -11,10 +12,17 @@ import { CENTRALITA } from '@/lib/phone-constants';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Reserva Confirmada | Seguimiento de Convoy en Vivo',
-  description:
-    'Tu fianza está verificada. Sigue en vivo el convoy logístico hacia tu espacio.',
-  robots: { index: false, follow: false },
+  ...buildCanonicalMetadata({
+    path: "/boda/reserva-confirmada",
+    title: "Reserva de Boda Confirmada en España | Productora EAR",
+    description: "Reserva de Boda Confirmada con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+    robots: { index: false, follow: false },
+  }),
+  title: "Reserva de Boda Confirmada en España | Productora EAR",
+  description: "Reserva de Boda Confirmada con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/boda/reserva-confirmada",
+  },
 };
 
 interface ReservaConfirmadaPageProps {

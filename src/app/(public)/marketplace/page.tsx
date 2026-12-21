@@ -1,8 +1,17 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Marketplace | EAR',
-  description: 'Marketplace de la Productora EAR',
+  ...buildCanonicalMetadata({
+    path: "/marketplace",
+    title: "Marketplace de Proveedores en España | Productora EAR",
+    description: "Marketplace de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Marketplace de Proveedores en España | Productora EAR",
+  description: "Marketplace de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/marketplace",
+  },
 };
 
 export default function MarketplacePage() {

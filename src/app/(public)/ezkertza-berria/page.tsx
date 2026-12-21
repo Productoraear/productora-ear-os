@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import {
@@ -52,33 +53,15 @@ const EZKERTZA_CTA_SOURCE = {
 const EZKERTZA_ASIN = resolveEntityAsin('finca', 'restaurante-ezkertza-berria');
 
 export const metadata: Metadata = {
-  title: 'Restaurante Ezkertza Berria · Bodas, Asador y Banquetes | EAR OS',
-  description:
-    `Banquetes nupciales exclusivos para hasta ${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales en caserío tradicional en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas. ${EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM}.`,
+  ...buildCanonicalMetadata({
+    path: "/ezkertza-berria",
+    title: "Restaurante Ezkertza Berria en España | Productora EAR",
+    description: "Restaurante Ezkertza Berria con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Restaurante Ezkertza Berria en España | Productora EAR",
+  description: "Restaurante Ezkertza Berria con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://productoraear.com/ezkertza-berria',
-  },
-  other: {
-    'ear:asin': EZKERTZA_ASIN,
-    'ear:entity-name': 'Restaurante Ezkertza Berria',
-    'ear:category': 'Fincas',
-  },
-  openGraph: {
-    title: 'Restaurante Ezkertza Berria | Bodas, Asador & Banquetes de Gala en Derio',
-    description:
-      `Caserío vasco en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con capacidad para ${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales, parking privado de más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas, jardines y alta parrilla al carbón. ${EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM}.`,
-    url: 'https://productoraear.com/ezkertza-berria',
-    siteName: 'Productora EAR',
-    locale: 'es_ES',
-    type: 'website',
-    images: [
-      {
-        url: 'https://www.ezkertzaberria.com/wp-content/uploads/2021/05/Fachada-Principal-1.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Restaurante Ezkertza Berria · Fachada Principal del Caserío en Derio',
-      },
-    ],
+    canonical: "https://www.productoraear.com/ezkertza-berria",
   },
 };
 

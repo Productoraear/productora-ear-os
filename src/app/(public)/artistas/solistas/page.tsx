@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -13,11 +14,16 @@ import { FounderNoteCard } from '@/components/founder/FounderNoteCard';
 import { SovereignBookingTimeline } from '@/components/founder/SovereignBookingTimeline';
 
 export const metadata: Metadata = {
-  title: 'Contratar Cantantes Solistas S-Class | Productora EAR',
-  description: 'Contrata solistas premium de mariachi y ranchera tradicional. Edwin Agudelo, solista insignia de gala. Equipamiento Bose de alta fidelidad y directos sin intermediarios.',
+  ...buildCanonicalMetadata({
+    path: "/artistas/solistas",
+    title: "Cantantes Solistas en Directo en España | Productora EAR",
+    description: "Cantantes Solistas en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Cantantes Solistas en Directo en España | Productora EAR",
+  description: "Cantantes Solistas en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://productoraear.com/artistas/solistas',
-  }
+    canonical: "https://www.productoraear.com/artistas/solistas",
+  },
 };
 
 interface LocalizedSolista {

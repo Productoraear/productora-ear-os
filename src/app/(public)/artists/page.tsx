@@ -1,15 +1,17 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import ArtistasPage from '../artistas/page';
 
 export const metadata: Metadata = {
-  title: 'Artistas | Productora EAR',
-  description:
-    'Catálogo de artistas representados por Productora EAR: perfiles, géneros, próximos shows y disponibilidad para booking.',
-  openGraph: {
-    title: 'Artistas | Productora EAR',
-    description:
-      'Catálogo de artistas representados por Productora EAR: perfiles, géneros, próximos shows y disponibilidad para booking.',
-    type: 'website',
+  ...buildCanonicalMetadata({
+    path: "/artists",
+    title: "Catálogo de Artistas en Vivo en España | Productora EAR",
+    description: "Catálogo de Artistas en Vivo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Catálogo de Artistas en Vivo en España | Productora EAR",
+  description: "Catálogo de Artistas en Vivo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/artists",
   },
 };
 

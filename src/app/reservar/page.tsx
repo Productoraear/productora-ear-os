@@ -1,12 +1,19 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles, Music, Users, ShieldCheck, ArrowRight, Star, Lock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Reserva Oficial de Artistas & Shows en Directo | EAR OS",
-  description:
-    "Reserva oficial con garantía contractual y depósito de 100 € en Stripe. Elige entre el Solista Insignia Edwin Agudelo (350 €) o explora el Catálogo Nacional de 6.710 artistas auditados.",
-  alternates: { canonical: "https://productoraear.com/reservar" },
+  ...buildCanonicalMetadata({
+    path: "/reservar",
+    title: "Reserva Directa Protegida en España | Productora EAR",
+    description: "Reserva Directa Protegida con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Reserva Directa Protegida en España | Productora EAR",
+  description: "Reserva Directa Protegida con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/reservar",
+  },
 };
 
 export default function ReservarHubPage() {

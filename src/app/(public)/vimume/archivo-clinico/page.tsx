@@ -1,9 +1,18 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Archivo Clínico VIMUME · Musicoterapia 40 Hz | EAR OS',
-  description: 'Protocolo de intervención neuroacústica en residencias de mayores y centros de día. Seguridad clínica estricta < 75 dB SPL.',
+  ...buildCanonicalMetadata({
+    path: "/vimume/archivo-clinico",
+    title: "VIMUME Archivo Clínico en España · Eventos | Productora EAR",
+    description: "VIMUME Archivo Clínico con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda España.",
+  }),
+  title: "VIMUME Archivo Clínico en España · Eventos | Productora EAR",
+  description: "VIMUME Archivo Clínico con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/vimume/archivo-clinico",
+  },
 };
 
 export default function ArchivoClinicoPage() {

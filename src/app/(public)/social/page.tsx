@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -7,9 +8,16 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Social | EAR',
-  description:
-    'Comunidad e impacto social de la Productora EAR. Tarifa Solista transparente y reserva directa.',
+  ...buildCanonicalMetadata({
+    path: "/social",
+    title: "Impacto Social y Cultura en España | Productora EAR",
+    description: "Impacto Social y Cultura con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  }),
+  title: "Impacto Social y Cultura en España | Productora EAR",
+  description: "Impacto Social y Cultura con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/social",
+  },
 };
 
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;

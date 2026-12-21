@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
@@ -17,58 +18,16 @@ const CANONICAL_URL =
   'https://ear-os.com/alquiler-equipos-sonido-audiovisuales';
 
 export const metadata: Metadata = {
-  title:
-    'Alquiler de Sonido y Pantallas LED Profesional | EAR OS',
-  description:
-    'Alquiler profesional de pantallas LED P2.9 HDR, sonorización Bose F1 / L-Acoustics e iluminación robótica DMX para bodas de gala, convenciones corporativas y festivales. Montaje certificado, técnicos titulados y cobertura nacional.',
-  keywords: [
-    'alquiler pantallas LED',
-    'alquiler equipos sonido',
-    'iluminación DMX eventos',
-    'sonorización profesional bodas',
-    'pantalla LED gigante alquiler',
-    'alquiler audiovisual corporativo',
-    'Productora EAR'
-  ],
+  ...buildCanonicalMetadata({
+    path: "/alquiler",
+    title: "Catálogo Alquiler Audiovisual en España | Productora EAR",
+    description: "Catálogo Alquiler Audiovisual con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Catálogo Alquiler Audiovisual en España | Productora EAR",
+  description: "Catálogo Alquiler Audiovisual con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: CANONICAL_URL
+    canonical: "https://www.productoraear.com/alquiler",
   },
-  openGraph: {
-    type: 'website',
-    locale: 'es_ES',
-    url: CANONICAL_URL,
-    siteName: 'Productora EAR',
-    title:
-      'Alquiler de Equipos de Sonido, Pantallas LED Gigantes & Iluminación DMX | Productora EAR',
-    description:
-      'Infraestructura escénica audiovisual de alta definición: pantallas LED P2.9 HDR, sonorización Bose F1 / L-Acoustics e iluminación robótica DMX. Montaje certificado y técnicos titulados.',
-    images: [
-      {
-        url: 'https://ear-os.com/og/alquiler-audiovisuales.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Alquiler de pantallas LED y sonido profesional — Productora EAR'
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title:
-      'Alquiler de Equipos de Sonido, Pantallas LED Gigantes & Iluminación DMX',
-    description:
-      'Pantallas LED P2.9 HDR, sonorización Bose F1 / L-Acoustics e iluminación DMX para eventos de gala y corporativos.',
-    images: ['https://ear-os.com/og/alquiler-audiovisuales.jpg']
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1
-    }
-  }
 };
 
 const SERVICE_JSON_LD = {

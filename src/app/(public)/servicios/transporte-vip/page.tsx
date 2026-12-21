@@ -1,10 +1,19 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import ChauffeurVipView from '@/features/chauffeur/ui/ChauffeurVipView';
 
 export const metadata: Metadata = {
-  title: 'Flota VIP y Logística de Invitados | Productora EAR',
-  description: 'Logística de transporte privado de alta gama, traslados para artistas, coches de boda y autobuses en España.',
+  ...buildCanonicalMetadata({
+    path: "/servicios/transporte-vip",
+    title: "Transporte VIP para Eventos en España | Productora EAR",
+    description: "Transporte VIP para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Transporte VIP para Eventos en España | Productora EAR",
+  description: "Transporte VIP para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/servicios/transporte-vip",
+  },
 };
 
 export default function TransporteVipPage() {

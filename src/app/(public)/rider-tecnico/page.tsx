@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -7,9 +8,16 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Rider Técnico | EAR',
-  description:
-    'Rider técnico para producción de eventos EAR. Tarifa Solista 350 € con audio, iluminación y electricidad profesional.',
+  ...buildCanonicalMetadata({
+    path: "/rider-tecnico",
+    title: "Rider Técnico Audiovisual en España | Productora EAR",
+    description: "Rider Técnico Audiovisual con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Rider Técnico Audiovisual en España | Productora EAR",
+  description: "Rider Técnico Audiovisual con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/rider-tecnico",
+  },
 };
 
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;

@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -21,17 +22,16 @@ import { VimumeB2GCompiler } from '@/features/b2g/ui/VimumeB2GCompiler';
 import { VimumeOntologyExplorer } from '@/features/vimume/ui/VimumeOntologyExplorer';
 
 export const metadata: Metadata = {
-  title: 'VIMUME B2G | Generador de Memorias Art. 118 LCSP (<15.000 €)',
-  description: 'Auto-compilador de pliegos técnicos y memorias justificativas para contratos menores de servicios municipales. Estimulación neuroacústica en centros de mayores y residencias.',
-  keywords: [
-    'Contrato Menor Art 118 LCSP',
-    'VIMUME B2G',
-    'Envejecimiento Activo Ayuntamientos',
-    'Soledad No Deseada',
-    'Pliego Tecnico Mayores',
-    'Edwin Agudelo Tenor',
-    'Musicoterapia Geriatria Menor 15000'
-  ]
+  ...buildCanonicalMetadata({
+    path: "/vimume/b2g",
+    title: "VIMUME Contratación Pública en España | Productora EAR",
+    description: "VIMUME Contratación Pública con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda España.",
+  }),
+  title: "VIMUME Contratación Pública en España | Productora EAR",
+  description: "VIMUME Contratación Pública con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/vimume/b2g",
+  },
 };
 
 export default function VimumeB2GPage() {

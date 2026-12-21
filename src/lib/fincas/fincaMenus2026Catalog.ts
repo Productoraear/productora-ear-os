@@ -575,12 +575,12 @@ export const FINCA_EXTRAS_2026: readonly FincaComplemento2026[] = Object.freeze(
   },
   {
     id: 'solista-edwin',
-    name: 'Actuación Solista de Gala — Edwin Agudelo (SSOT)',
+    name: 'Actuación Solista de Gala — Edwin Agudelo',
     priceEur: TARIFA_BASE_SOLISTA_EUR, // 350.00 € canónicos
     priceCents: 35000,
     isPerPax: false,
     category: 'audiovisual',
-    desc: 'Voz lírica y repertorio de gala para ceremonia civil o cóctel de bienvenida (tarifa base SSOT)',
+    desc: 'Voz lírica y repertorio de gala para ceremonia civil o cóctel de bienvenida (tarifa base oficial)',
   },
   {
     id: 'dj-residente',

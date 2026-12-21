@@ -17,7 +17,7 @@ export async function generateMetadata(props: { params: Promise<{ provincia: str
   const name = prov.name;
   const title = `Bodas en ${name}: música, sonido y fincas | Productora EAR`;
   const description = `Organiza tu boda en ${name}: DJ, música en directo, sonido profesional y fincas con presupuesto cerrado y reserva online. Pide disponibilidad.`;
-  const url = `https://productoraear.com/bodas/${provincia}`;
+  const url = `https://www.productoraear.com/bodas/${provincia}`;
   return {
     title,
     description,

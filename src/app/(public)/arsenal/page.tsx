@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SovereignArsenalCommerceHub } from '@/components/arsenal/SovereignArsenalCommerceHub';
 
-const SITE_URL = 'https://ear-os.com';
+const SITE_URL = 'https://www.productoraear.com';
 const CANONICAL_PATH = '/arsenal';
 const CANONICAL_URL = `${SITE_URL}${CANONICAL_PATH}`;
 

@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import { MiEventoSuiteClient } from '@/components/mi-evento/MiEventoSuiteClient';
@@ -6,11 +7,15 @@ import { loadMiEventoState } from '@/lib/mi-evento/mi-evento-store';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Mi Evento · Centro Integral de Organización | Productora EAR',
-  description:
-    'Organiza tu boda o evento corporativo sin registro previo: checklist adaptativo, comparador privado multi-tier, invitados con 9 alérgenos, seating sincronizado y álbum QR.',
+  ...buildCanonicalMetadata({
+    path: "/mi-evento",
+    title: "Resumen de tu Evento Online en España | Productora EAR",
+    description: "Resumen de tu Evento Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Resumen de tu Evento Online en España | Productora EAR",
+  description: "Resumen de tu Evento Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://www.productoraear.com/mi-evento',
+    canonical: "https://www.productoraear.com/mi-evento",
   },
 };
 

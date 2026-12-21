@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -63,13 +64,15 @@ const EZKERTZA_CTA_SOURCE = {
 const EZKERTZA_ASIN = resolveEntityAsin('finca', 'restaurante-eduardo-martinez');
 
 export const metadata: Metadata = {
-  title: 'Restaurante Eduardo Martínez · Finca Canónica | EAR OS',
-  description:
-    'Dossier maestro para Eduardo Martínez: Caserío Ezkertza Berria en Derio (Bizkaia · Txorierri). Recorrido cinematográfico Altura, storytelling interactivo, análisis ROI vs portales pasivos y malla de 126 landings propietarias.',
-  other: {
-    'ear:asin': EZKERTZA_ASIN,
-    'ear:entity-name': 'Ezkertza Berria',
-    'ear:category': 'Fincas',
+  ...buildCanonicalMetadata({
+    path: "/fincas/restaurante-eduardo-martinez",
+    title: "Restaurante Eduardo Martínez en España | Productora EAR",
+    description: "Restaurante Eduardo Martínez con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Restaurante Eduardo Martínez en España | Productora EAR",
+  description: "Restaurante Eduardo Martínez con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/fincas/restaurante-eduardo-martinez",
   },
 };
 

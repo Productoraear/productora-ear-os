@@ -1,10 +1,19 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
+import type { Metadata } from 'next';
 import Link from "next/link";
 import { DEMO_SLUGS, DEMO_META } from "./demo-registry";
 
 export const metadata = {
-    title: "Sandbox Visual 3D — EAR OS",
-    description:
-        "Galería S-Class de demostraciones WebGL: three, @react-three/fiber, @react-three/drei y shadergradient.",
+  ...buildCanonicalMetadata({
+    path: "/sandbox/visual",
+    title: "Entorno Visual de Pruebas en España | Productora EAR",
+    description: "Entorno Visual de Pruebas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Entorno Visual de Pruebas en España | Productora EAR",
+  description: "Entorno Visual de Pruebas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/sandbox/visual",
+  },
 };
 
 const ACCENT = "#FFEEC8";

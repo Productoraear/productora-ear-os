@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
@@ -32,33 +33,16 @@ import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 const CANONICAL_URL = 'https://productoraear.com/mariachis';
 
 export const metadata: Metadata = {
-  title: 'Contratar Mariachis en España · Precio Cerrado | EAR OS',
-  description: 'Mariachis profesionales en toda España con precio cerrado desde 350€. Edwin Agudelo (Mariachi de Gala) como voz de referencia, formatos desde solista hasta 8 integrantes. Reserva segura con 100€ deducibles en Stripe, logística transparente y formación adaptada al límite de ruido de cada finca.',
-  keywords: [...MARIACHI_KEYWORDS_METADATA],
+  ...buildCanonicalMetadata({
+    path: "/mariachis",
+    title: "Mariachis en Vivo en España en España | Productora EAR",
+    description: "Mariachis en Vivo en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Mariachis en Vivo en España en España | Productora EAR",
+  description: "Mariachis en Vivo en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: CANONICAL_URL
+    canonical: "https://www.productoraear.com/mariachis",
   },
-  openGraph: {
-    type: 'website',
-    locale: 'es_ES',
-    url: CANONICAL_URL,
-    siteName: 'Productora EAR',
-    title: '▷ Contratar Mariachis en España | Precio Cerrado y Reserva Garantizada | Productora EAR',
-    description: 'La primera plataforma de contratación directa de mariachis con despacho tipo Uber, cálculo kilométrico exacto, depósito seguro en Stripe y dirección artística de Edwin Agudelo.',
-    images: [
-      {
-        url: 'https://productoraear.com/og-mariachis.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Mariachi de Gala Edwin Agudelo - Productora EAR'
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Contratar Mariachis en España | Productora EAR',
-    description: 'Precio cerrado, voz de Edwin Agudelo, trajes de charro de gran gala y reserva con depósito de 100 € en Stripe.'
-  }
 };
 
 export default function MariachisPage() {

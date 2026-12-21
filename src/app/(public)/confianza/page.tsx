@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -23,21 +24,15 @@ import { sanitizeFreeTextContact } from '@/lib/security/contact-gate-sanitizer';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Confianza verificable · Registro público de pruebas | EAR OS',
-  description:
-    'Cada promesa de EAR OS con su estado, la URL donde se prueba y la fecha de medición. Sin evidencia no hay fila publicada.',
+  ...buildCanonicalMetadata({
+    path: "/confianza",
+    title: "Confianza y Verificación en España | Productora EAR",
+    description: "Confianza y Verificación en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  }),
+  title: "Confianza y Verificación en España | Productora EAR",
+  description: "Confianza y Verificación en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
   alternates: {
-    canonical: 'https://www.productoraear.com/confianza',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    title: 'Confianza verificable · Registro público de pruebas',
-    description: 'Promesa, estado, URL de prueba y fecha. Verificable hasta el último byte.',
-    url: 'https://www.productoraear.com/confianza',
-    type: 'website',
+    canonical: "https://www.productoraear.com/confianza",
   },
 };
 

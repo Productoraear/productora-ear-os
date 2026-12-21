@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -11,25 +12,15 @@ import {
 const BASE_URL = 'https://www.productoraear.com';
 
 export const metadata: Metadata = {
-  title: 'Productora EAR · Luxury Weddings, Live Music & Venues in Spain',
-  description:
-    'Book curated wedding venues, catering, audiovisual production and live tenor Edwin Agudelo across 52 provinces in Spain with protected escrow deposits.',
+  ...buildCanonicalMetadata({
+    path: "/en",
+    title: "Live Music & Events Spain en España | Productora EAR",
+    description: "Live Music & Events Spain con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Live Music & Events Spain en España | Productora EAR",
+  description: "Live Music & Events Spain con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: `${BASE_URL}/en`,
-    languages: {
-      'es-ES': BASE_URL,
-      en: `${BASE_URL}/en`,
-      'x-default': BASE_URL,
-    },
-  },
-  openGraph: {
-    title: 'Productora EAR · Events & Live Music Across 52 Provinces in Spain',
-    description:
-      'Verified venues, multi-service event planning and direct live performance booking with transparent contracts.',
-    url: `${BASE_URL}/en`,
-    siteName: 'Productora EAR',
-    locale: 'en_US',
-    type: 'website',
+    canonical: "https://www.productoraear.com/en",
   },
 };
 

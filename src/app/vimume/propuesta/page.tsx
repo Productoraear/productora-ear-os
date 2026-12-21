@@ -1,9 +1,19 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
+import type { Metadata } from 'next';
 import React from "react";
 import Link from "next/link";
 
 export const metadata = {
-  title: "VIMUME | Propuesta Institucional B2B & B2G",
-  description: "Musicoterapia sensorial activa y estimulación cognitiva para personas mayores bajo marco de Contrato Menor (Art. 118 LCSP).",
+  ...buildCanonicalMetadata({
+    path: "/vimume/propuesta",
+    title: "Propuesta Institucional VIMUME en España | Productora EAR",
+    description: "Propuesta Institucional VIMUME con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda.",
+  }),
+  title: "Propuesta Institucional VIMUME en España | Productora EAR",
+  description: "Propuesta Institucional VIMUME con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda.",
+  alternates: {
+    canonical: "https://www.productoraear.com/vimume/propuesta",
+  },
 };
 
 export default function VimumePropuestaPage() {

@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import { LumenWebGPUShaderCanvas } from '@/components/lumen/LumenWebGPUShaderCanvas';
@@ -8,9 +9,16 @@ import { LumenInteractiveShowcase } from '@/components/lumen/LumenInteractiveSho
 import { LumenPricingTerminal } from '@/components/lumen/LumenPricingTerminal';
 
 export const metadata: Metadata = {
-  title: 'Lumen Showcase · Productora EAR OS',
-  description:
-    'Experiencia visual y acústica de alta gama inspirada en HorizonX Lumen. Ingeniería sonora, solista de gala y contratación soberana.',
+  ...buildCanonicalMetadata({
+    path: "/lumen",
+    title: "Iluminación Escénica Lumen en España | Productora EAR",
+    description: "Iluminación Escénica Lumen con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Iluminación Escénica Lumen en España | Productora EAR",
+  description: "Iluminación Escénica Lumen con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/lumen",
+  },
 };
 
 export default function LumenPage() {

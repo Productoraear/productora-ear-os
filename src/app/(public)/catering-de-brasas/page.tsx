@@ -1,23 +1,20 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Flame, Shield, Phone, Calendar, Star } from 'lucide-react';
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-    title: 'Catering de Brasas · Ritual Ibérico en Vivo | EAR OS',
-    description:
-        'Showcooking de brasas en vivo para bodas y fincas de gala en Madrid y Toledo. Carnes maduradas, carbón de encina y fianza protegida con contratación directa transparente.',
-    alternates: {
-        canonical: 'https://productoraear.com/catering-de-brasas',
-    },
-    openGraph: {
-        title: 'Catering de Brasas S-Class | Ritual Ibérico en Vivo',
-        description: 'Showcooking gastronómico de brasas en vivo con cortes madurados a la brasa de encina.',
-        url: 'https://productoraear.com/catering-de-brasas',
-        siteName: 'Productora EAR',
-        locale: 'es_ES',
-        type: 'website',
-    },
+  ...buildCanonicalMetadata({
+    path: "/catering-de-brasas",
+    title: "Catering de Brasas en Vivo en España | Productora EAR",
+    description: "Catering de Brasas en Vivo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Catering de Brasas en Vivo en España | Productora EAR",
+  description: "Catering de Brasas en Vivo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/catering-de-brasas",
+  },
 };
 
 export default function CateringBrasasPage(): React.JSX.Element {

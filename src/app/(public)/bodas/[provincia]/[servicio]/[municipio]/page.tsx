@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import { Metadata } from 'next';
 import B2GInstitutionalPortal from '@/components/b2g/B2GInstitutionalPortal';
@@ -8,28 +9,15 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS',
-  description: 'Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.',
-  keywords: [
-    'contrato menor ayuntamientos',
-    'art 118 lcsp servicios',
-    'facturae dir3 face toledo madrid',
-    'sonido fiestas patronales 18w',
-    'pantallas led p26 exterior ayuntamientos',
-    'protocolo de estado audio aes256',
-    'proyecto vimume sroi ayuntamientos',
-    'licitacion menor cultura festejos'
-  ],
+  ...buildCanonicalMetadata({
+    path: "/bodas",
+    title: "Servicios para Bodas Locales en España | Productora EAR",
+    description: "Servicios para Bodas Locales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Servicios para Bodas Locales en España | Productora EAR",
+  description: "Servicios para Bodas Locales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://productoraear.com/b2g',
-  },
-  openGraph: {
-    title: 'Portal B2G & Contratación Menor Art. 118 LCSP | Productora EAR',
-    description: 'Bypass administrativo para administraciones locales. Licitaciones menores blindadas en 14.250€ y facturación directa en FACe.',
-    url: 'https://productoraear.com/b2g',
-    siteName: 'Productora EAR — EAR OS',
-    locale: 'es_ES',
-    type: 'website',
+    canonical: "https://www.productoraear.com/bodas",
   },
 };
 

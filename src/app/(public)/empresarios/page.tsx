@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -15,11 +16,16 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Acompañamiento Estratégico para Empresarios | EAR OS',
-  description: 'Acompañamiento estratégico y táctico para empresarios y marcas de alto valor. Planes desde 1000€/mes con garantía de ROI por escrito.',
+  ...buildCanonicalMetadata({
+    path: "/empresarios",
+    title: "Eventos para Empresas B2B en España | Productora EAR",
+    description: "Eventos para Empresas B2B con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Eventos para Empresas B2B en España | Productora EAR",
+  description: "Eventos para Empresas B2B con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://productoraear.com/empresarios',
-  }
+    canonical: "https://www.productoraear.com/empresarios",
+  },
 };
 
 export default function EmpresariosPage() {

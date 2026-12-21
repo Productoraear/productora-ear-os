@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
 import { Music, ShieldCheck, Sparkles, Volume2 } from 'lucide-react';
 import JardinesLaCartujaGrandSlam from '@/components/fincas/JardinesLaCartujaGrandSlam';
@@ -12,10 +13,15 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Música en Directo en Jardines La Cartuja Valencia | EAR OS',
-  description: `Coordinación musical, limitadores acústicos Ley 37/2003 y cotizador oficial para bodas en Jardines La Cartuja (El Puig, Valencia). Reserva de depósito de ${DEPOSITO_STRIPE_EUR} € reserva garantizada.`,
+  ...buildCanonicalMetadata({
+    path: "/fincas/jardines-la-cartuja",
+    title: "Jardines La Cartuja Valencia en España | Productora EAR",
+    description: "Jardines La Cartuja Valencia con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Jardines La Cartuja Valencia en España | Productora EAR",
+  description: "Jardines La Cartuja Valencia con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: 'https://www.productoraear.com/fincas/jardines-la-cartuja',
+    canonical: "https://www.productoraear.com/fincas/jardines-la-cartuja",
   },
 };
 

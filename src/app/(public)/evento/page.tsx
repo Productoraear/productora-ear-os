@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -10,10 +11,16 @@ import { PROVIDERS_GRAND_TOTAL } from '@/lib/constants/providers-manifest';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Plano de evento completo · 122 servicios · EAR OS',
-  description:
-    'Barrido completo del ecosistema: cada servicio de un evento busca proveedor real con afinidad mínima del 75 %, entra al carrito y bloquea su propia fecha con garantía de 1 €.',
-  robots: { index: true, follow: true },
+  ...buildCanonicalMetadata({
+    path: "/evento",
+    title: "Panel de Gestión de Evento en España | Productora EAR",
+    description: "Panel de Gestión de Evento con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Panel de Gestión de Evento en España | Productora EAR",
+  description: "Panel de Gestión de Evento con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/evento",
+  },
 };
 
 export default function EventPlannerPage() {

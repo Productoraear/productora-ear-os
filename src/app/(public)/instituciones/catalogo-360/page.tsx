@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -8,17 +9,15 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Catálogo Integral 360 · Entidades Públicas | EAR OS',
-  description:
-    'Catálogo integral 360 de servicios técnicos para entidades públicas y privadas: escenarios, sonido, iluminación, pirotecnia y personal técnico. Tarifa Solista 350 € y packs de inventario con pliegos B2G.',
+  ...buildCanonicalMetadata({
+    path: "/instituciones/catalogo-360",
+    title: "Catálogo Institucional 360 en España | Productora EAR",
+    description: "Catálogo Institucional 360 con Productora EAR: producción técnica, artistas verificados, presupuestos cerrados y documentación para entidades públicas en.",
+  }),
+  title: "Catálogo Institucional 360 en España | Productora EAR",
+  description: "Catálogo Institucional 360 con Productora EAR: producción técnica, artistas verificados, presupuestos cerrados y documentación para entidades públicas en.",
   alternates: {
-    canonical: '/instituciones/catalogo-360',
-  },
-  openGraph: {
-    title: 'Catálogo Integral 360 | EAR OS',
-    description:
-      'Servicios técnicos integrales para entidades públicas y privadas. Tarifa Solista 350 € y packs de inventario con pliegos B2G.',
-    type: 'website',
+    canonical: "https://www.productoraear.com/instituciones/catalogo-360",
   },
 };
 

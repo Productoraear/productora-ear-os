@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 /**
  * 💎 ESPEJO /oraculo — Reutiliza la suite Oráculo Diamante Rojo.
  * Ruta canónica: /academia/oraculo. Este espejo mantiene la URL corta viva.
@@ -14,11 +15,15 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 
 export const metadata: Metadata = {
-  title: 'Oráculo Diamante Rojo · Diagnóstico Estratégico | EAR OS',
-  description:
-    'Suite Oráculo Diamante Rojo: diagnóstico estratégico de alto rendimiento. Tarifa Solista transparente y reserva directa.',
+  ...buildCanonicalMetadata({
+    path: "/oraculo",
+    title: "Asistente de Eventos Online en España | Productora EAR",
+    description: "Asistente de Eventos Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Asistente de Eventos Online en España | Productora EAR",
+  description: "Asistente de Eventos Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: '/academia/oraculo',
+    canonical: "https://www.productoraear.com/oraculo",
   },
 };
 

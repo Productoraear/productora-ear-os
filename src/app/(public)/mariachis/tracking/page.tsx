@@ -1,10 +1,19 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 ﻿import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sala de Control y Radar en Vivo | Productora EAR",
-  description: "Seguimiento en tiempo real de tu mariachi o artista contratado. Estado de ruta, contacto directo y confirmación de llegada.",
+  ...buildCanonicalMetadata({
+    path: "/mariachis/tracking",
+    title: "Seguimiento de Mariachis en España | Productora EAR",
+    description: "Seguimiento de Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  }),
+  title: "Seguimiento de Mariachis en España | Productora EAR",
+  description: "Seguimiento de Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  alternates: {
+    canonical: "https://www.productoraear.com/mariachis/tracking",
+  },
 };
 
 interface TrackingPageProps {

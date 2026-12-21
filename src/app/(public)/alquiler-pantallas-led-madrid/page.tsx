@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -27,30 +28,15 @@ const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const BRAND_NAME = 'Productora EAR — Producciones y Sonorización';
 
 export const metadata: Metadata = {
-  title: 'Alquiler de Pantallas LED en Madrid y Toledo | EAR OS',
-  description:
-    'Alquiler de pantallas LED modulares P2.9 y P3.9 para bodas, conciertos y eventos corporativos en Madrid. Montaje técnico, seguro de RC y operador de vídeo en vivo. Desde 2x1m hasta 6x3m.',
+  ...buildCanonicalMetadata({
+    path: "/alquiler-pantallas-led-madrid",
+    title: "Alquiler Pantallas LED Madrid en España | Productora EAR",
+    description: "Alquiler Pantallas LED Madrid con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  }),
+  title: "Alquiler Pantallas LED Madrid en España | Productora EAR",
+  description: "Alquiler Pantallas LED Madrid con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
   alternates: {
-    canonical: CANONICAL_URL,
-  },
-  openGraph: {
-    title: 'Alquiler de Pantallas LED en Madrid | Productora EAR',
-    description:
-      'Pantallas LED modulares P2.9 y P3.9 con procesadores Novastar y sonorización Bose F1 para eventos en Madrid y Toledo.',
-    url: CANONICAL_URL,
-    type: 'website',
-    siteName: BRAND_NAME,
-    locale: 'es_ES',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Alquiler de Pantallas LED en Madrid | Productora EAR',
-    description:
-      'Pantallas LED modulares P2.9 y P3.9 con procesadores Novastar y sonorización Bose F1 para eventos en Madrid y Toledo.',
-  },
-  robots: {
-    index: true,
-    follow: true,
+    canonical: "https://www.productoraear.com/alquiler-pantallas-led-madrid",
   },
 };
 

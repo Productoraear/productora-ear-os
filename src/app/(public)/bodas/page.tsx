@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -321,7 +321,9 @@ export default function BodasPage() {
 
         {/* 2.6. TAXONOMÍA CANÓNICA DE GREMIOS + FILTROS FACETADOS (bodas.net S-Class) */}
         <section className="pt-10">
-          <WeddingTaxonomyExplorer />
+          <Suspense fallback={null}>
+            <WeddingTaxonomyExplorer />
+          </Suspense>
         </section>
 
         {/* 2.5. HERRAMIENTAS DE BODA PRO (GESTIÓN DE MESAS S-CLASS) */}

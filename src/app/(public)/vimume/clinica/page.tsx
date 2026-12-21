@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, FileText, Brain, Sparkles, MessageCircle, CalendarCheck } from 'lucide-react';
@@ -40,9 +40,9 @@ const PRICE_JSON_LD = {
   },
 };
 
-export default function VimumeClinicaPage() {
+function VimumeClinicaContent() {
   const searchParams = useSearchParams();
-  const mode = searchParams.get('mode');
+  void searchParams.get('mode');
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-[#f5f1e8] selection:bg-[#FFEEC8] selection:text-black font-sans pt-28 pb-32 px-4 md:px-8">
@@ -156,5 +156,13 @@ export default function VimumeClinicaPage() {
         <VIMUMEClinicalBlock />
       </div>
     </div>
+  );
+}
+
+export default function VimumeClinicaPage() {
+  return (
+    <Suspense fallback={null}>
+      <VimumeClinicaContent />
+    </Suspense>
   );
 }

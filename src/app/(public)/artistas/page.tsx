@@ -26,11 +26,11 @@ export const metadata: Metadata = {
     "Productora EAR",
     "Méntrida Toledo",
   ],
-  alternates: { canonical: "https://productoraear.com/artistas" },
+  alternates: { canonical: "https://www.productoraear.com/artistas" },
   openGraph: {
     type: "profile",
     locale: "es_ES",
-    url: "https://productoraear.com/artistas",
+    url: "https://www.productoraear.com/artistas",
     siteName: "Productora EAR",
     title: "Directorio Nacional de Artistas & Shows en Directo · Productora EAR",
     description:

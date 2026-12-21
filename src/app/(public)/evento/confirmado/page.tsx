@@ -1,3 +1,4 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -6,8 +7,17 @@ import { CheckCircle2, Lock, CalendarDays } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Garantía de reserva confirmada · EAR OS',
-  robots: { index: false, follow: false },
+  ...buildCanonicalMetadata({
+    path: "/evento/confirmado",
+    title: "Confirmación de tu Evento en España | Productora EAR",
+    description: "Confirmación de tu Evento con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+    robots: { index: false, follow: false },
+  }),
+  title: "Confirmación de tu Evento en España | Productora EAR",
+  description: "Confirmación de tu Evento con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  alternates: {
+    canonical: "https://www.productoraear.com/evento/confirmado",
+  },
 };
 
 interface PageProps {

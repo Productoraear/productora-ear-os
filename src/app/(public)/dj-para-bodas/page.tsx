@@ -1,11 +1,17 @@
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'DJ para Bodas · Sonido Profesional y reserva garantizada | EAR OS',
-  description: 'Contratación oficial de DJs para bodas con psicología de pista, sonido Bose, seguro de RC y garantía 0% cancelaciones con relevo garantizado.',
+  ...buildCanonicalMetadata({
+    path: "/dj-para-bodas",
+    title: "DJ para Bodas en España en España | Productora EAR",
+    description: "DJ para Bodas en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+  }),
+  title: "DJ para Bodas en España en España | Productora EAR",
+  description: "DJ para Bodas en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
   alternates: {
-    canonical: 'https://productoraear.com/bodas/dj',
+    canonical: "https://www.productoraear.com/dj-para-bodas",
   },
 };
 
