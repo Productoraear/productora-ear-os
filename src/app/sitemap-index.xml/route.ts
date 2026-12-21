@@ -32,13 +32,9 @@ export async function GET(): Promise<NextResponse> {
   const origin = resolveSitemapOrigin();
   const lastmod = new Date().toISOString().split('T')[0];
 
-  // Shards del catálogo de eventos (hub + 8 familias + 300 intenciones +
-  // 15.600 intención×provincia). Se derivan del inventario real, no de una
-  // constante: si mañana la taxonomía crece, el índice crece solo.
-  const eventShardPaths = getEventShardIds()
-    .map((shardId) => getEventShardPublicPath(shardId))
-    .filter((path): path is string => path !== null);
-
+  // RFC-004 · Bloque 4: particiones estrictamente disjuntas y no vacías
+  // (/sitemap.xml + /sitemaps/proveedores.xml Tier A).
+  const eventShardPaths: string[] = [];
   const entries = buildSitemapIndexEntries(origin, lastmod, eventShardPaths);
 
   return new NextResponse(renderSitemapIndexXml(entries), {

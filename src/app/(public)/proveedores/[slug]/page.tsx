@@ -24,6 +24,8 @@ import {
   resolvePublicListingName,
 } from '@/lib/providers/marketplace-rules';
 import {
+  evaluateProviderQualityTier,
+  findProviderBySlugStatic,
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
 } from '@/lib/providers/directory-search-server';
@@ -51,11 +53,19 @@ function safeDecodeSlug(rawSlug: string): string | null {
   }
 }
 
-async function resolveProviderBySlug(rawSlug: string): Promise<ProviderItem | null> {
+async function resolveProviderBySlug(
+  rawSlug: string,
+): Promise<{ provider: ProviderItem; quality: ReturnType<typeof evaluateProviderQualityTier> } | null> {
   const cleanSlug = safeDecodeSlug(rawSlug);
   if (!cleanSlug) return null;
   const normalizedTarget = normalizeSlugToken(cleanSlug);
   if (!normalizedTarget) return null;
+
+  // Fast O(1) exact lookup against the canonical static directory (same source as /sitemaps/proveedores.xml)
+  const staticHit = findProviderBySlugStatic(cleanSlug);
+  if (staticHit) {
+    return staticHit;
+  }
 
   const byQuery = await searchProvidersServer({
     q: cleanSlug.replace(/-/g, ' '),
@@ -67,17 +77,19 @@ async function resolveProviderBySlug(rawSlug: string): Promise<ProviderItem | nu
     const pSlug = normalizeSlugToken(p.slug || String(p.id));
     return pSlug === normalizedTarget || String(p.id) === cleanSlug;
   });
-  if (exact) return exact;
+  if (exact) return { provider: exact, quality: evaluateProviderQualityTier(exact) };
 
   // Second pass: direct fallback scan on first page if slug was hyphenated ID
   const fallback = await searchProvidersServer({ limit: 48 });
   const fallbackSanitized = sanitizePublicDirectoryProviders(fallback.providers);
-  return (
+  const fallbackMatch =
     fallbackSanitized.find((p) => {
       const pSlug = normalizeSlugToken(p.slug || String(p.id));
       return pSlug === normalizedTarget || String(p.id) === cleanSlug;
-    }) ?? null
-  );
+    }) ?? null;
+  return fallbackMatch
+    ? { provider: fallbackMatch, quality: evaluateProviderQualityTier(fallbackMatch) }
+    : null;
 }
 
 function resolveSchemaType(category: string): 'MusicGroup' | 'EventVenue' | 'LocalBusiness' {
@@ -101,8 +113,12 @@ export async function generateMetadata({
   if (slug === 'edwin-agudelo') {
     return { title: 'Edwin Agudelo | Productora EAR' };
   }
-  const provider = await resolveProviderBySlug(slug);
-  if (!provider) {
+  const resolved = await resolveProviderBySlug(slug);
+  if (!resolved) {
+    notFound();
+  }
+  const { provider, quality } = resolved;
+  if (quality.tier === 'C') {
     notFound();
   }
   const config = getVarenoEditorialConfig();
@@ -113,6 +129,10 @@ export async function generateMetadata({
     description:
       provider.description?.slice(0, 155) ||
       `${publicName} en ${location || 'España'}. Solicita disponibilidad y presupuesto con Productora EAR.`,
+    robots: {
+      index: quality.indexable,
+      follow: true,
+    },
     alternates: {
       canonical: `https://www.productoraear.com/proveedores/${encodeURIComponent(slug)}`,
     },
@@ -131,10 +151,15 @@ export default async function ProviderDetailEditorialPage({
     redirect('/artistas/edwin-agudelo');
   }
 
-  const provider = await resolveProviderBySlug(slug);
-  if (!provider) {
+  const resolved = await resolveProviderBySlug(slug);
+  if (!resolved) {
     notFound();
   }
+  const { provider, quality } = resolved;
+  if (quality.tier === 'C') {
+    notFound();
+  }
+  const isTierB = quality.tier === 'B';
 
   const config = getVarenoEditorialConfig();
   const isFree = isFreeDirectoryListing(provider);
@@ -195,6 +220,32 @@ export default async function ProviderDetailEditorialPage({
 
       {/* 01 · EL ESPACIO / PRESENTACIÓN */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {isTierB && (
+          <div className="mb-6 flex flex-col gap-3 rounded-xl border border-[#FFEEC8]/35 bg-[#1A1A17] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+                Ficha en revisión de completitud · Solicita atención directa
+              </p>
+              <p className="mt-1 text-xs text-[#BDBAB3]">
+                Esta ficha está disponible con los datos actuales. Si eres el titular, reclama tu perfil para completarla y activar su posicionamiento.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/reclamar-perfil?slug=${encodeURIComponent(slug)}&name=${encodeURIComponent(provider.name)}`}
+                className="inline-flex items-center justify-center rounded-[2px] bg-[#FFEEC8] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#080807] hover:bg-[#FFFBF2]"
+              >
+                Reclamar ficha
+              </Link>
+              <a
+                href={`tel:${CENTRALITA_EAR_OS.replace(/\s+/g, '')}`}
+                className="inline-flex items-center justify-center rounded-[2px] border border-[#2B2A26] px-4 py-2 text-xs font-semibold text-[#FFFBF2] hover:border-[#FFEEC8]"
+              >
+                {CENTRALITA_EAR_OS}
+              </a>
+            </div>
+          </div>
+        )}
         <nav className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E8A80]">
           <Link href="/" className="hover:text-[#FFEEC8]">
             Inicio

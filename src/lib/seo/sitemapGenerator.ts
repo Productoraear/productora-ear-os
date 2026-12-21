@@ -125,7 +125,6 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
       // (next.config.ts, redirects permanent:true). Un <loc> que redirige quema
       // presupuesto de rastreo: se publica el destino final, no el alias.
       addEntry(`${BASE_URL}/catering-de-brasas`, 0.95, 'weekly');
-      addEntry(`${BASE_URL}/arroces`, 0.98, 'daily');
       addEntry(`${BASE_URL}/alquiler-pantallas-led-madrid`, 0.85, 'weekly');
       addEntry(`${BASE_URL}/alquiler-equipos-sonido-audiovisuales`, 0.90, 'weekly');
 
@@ -328,15 +327,12 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     case '3': {
       try {
-        const { searchProvidersServer, sanitizePublicDirectoryProviders } = await import('@/lib/providers/directory-search-server');
-        const res = await searchProvidersServer({ limit: 500 });
-        for (const prov of sanitizePublicDirectoryProviders(res.providers)) {
-          const slug = (prov.slug || '').trim();
-          if (!slug || slug.startsWith('prov-')) continue;
+        const { loadAllTierAProviderSlugs } = await import('@/lib/providers/directory-search-server');
+        for (const slug of loadAllTierAProviderSlugs()) {
           addEntry(`${BASE_URL}/proveedores/${slug}`, 0.75, 'weekly');
         }
       } catch (err) {
-        console.warn('[SITEMAP-3] Error generando proveedores reales:', err);
+        console.warn('[SITEMAP-3] Error generando proveedores Tier A:', err);
       }
       break;
     }

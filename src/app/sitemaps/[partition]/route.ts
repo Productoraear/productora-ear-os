@@ -11,7 +11,7 @@ import {
 import { resolveSitemapOrigin } from '@/lib/seo/canonicalSite';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { MARIACHI_LANDINGS } from '@/lib/mariachi/mariachiLandingCatalog';
-import { sanitizePublicDirectoryProviders, searchProvidersServer } from '@/lib/providers/directory-search-server';
+import { loadAllTierAProviderSlugs } from '@/lib/providers/directory-search-server';
 import {
   buildEventShardEntries,
   parseEventShardId,
@@ -99,11 +99,8 @@ async function buildVerticalEntries(
   }
 
   if (vertical === 'proveedores') {
-    const res = await searchProvidersServer({ limit: 500 });
-    const providers = sanitizePublicDirectoryProviders(res.providers);
-    for (const prov of providers) {
-      const slug = (prov.slug || '').trim();
-      if (!slug || slug.startsWith('prov-')) continue;
+    const tierASlugs = loadAllTierAProviderSlugs();
+    for (const slug of tierASlugs) {
       const url = `${origin}/proveedores/${slug}`;
       if (isCleanIndexableSitemapUrl(url)) {
         entries.push({

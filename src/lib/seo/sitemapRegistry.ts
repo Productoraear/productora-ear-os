@@ -90,23 +90,22 @@ export function buildSitemapIndexEntries(
   lastmod: string,
   extraSitemapPaths: readonly string[] = []
 ): SitemapIndexEntry[] {
-  const entries: SitemapIndexEntry[] = [];
+  // RFC-004 · Bloque 4: particiones estrictamente disjuntas y no vacías.
+  // - /sitemap.xml            -> rutas curadas, geográficas, mariachis y matriz municipal
+  // - /sitemaps/proveedores.xml -> exclusivamente fichas Tier A (computeListingQualityTier)
+  const entries: SitemapIndexEntry[] = [
+    { loc: `${origin}/sitemap.xml`, lastmod },
+    { loc: `${origin}${PUBLIC_PARTITION_BASE_PATH}/proveedores.xml`, lastmod },
+  ];
 
-  for (const path of PUBLIC_SINGLE_SITEMAPS) {
-    entries.push({ loc: `${origin}${path}`, lastmod });
-  }
-
-  for (const vertical of SITEMAP_VERTICAL_IDS) {
-    entries.push({ loc: `${origin}${PUBLIC_PARTITION_BASE_PATH}/${vertical}.xml`, lastmod });
-  }
-
-  for (const id of SITEMAP_PARTITION_IDS) {
-    entries.push({ loc: `${origin}${PUBLIC_PARTITION_BASE_PATH}/${id}.xml`, lastmod });
-  }
-
+  const seen = new Set(entries.map((entry) => entry.loc));
   for (const path of extraSitemapPaths) {
     if (!path.startsWith('/')) continue;
-    entries.push({ loc: `${origin}${path}`, lastmod });
+    const loc = `${origin}${path}`;
+    if (!seen.has(loc)) {
+      seen.add(loc);
+      entries.push({ loc, lastmod });
+    }
   }
 
   return entries;

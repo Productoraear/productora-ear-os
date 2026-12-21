@@ -22,29 +22,24 @@ const TEMPERATURE_PROFILES: Readonly<Record<LeadTemperature, TemperatureProfile>
     changefreq: "daily",
     paths: [
       "/reservar/solista",
-      "/reservar/solista/blindaje-vip",
-      "/reservar/boda",
-      "/reservar/evento-corporativo",
+      "/presupuesto",
     ],
   },
   TEMPLADO: {
     priority: 0.8,
     changefreq: "weekly",
     paths: [
-      "/precios",
-      "/fincas-homologadas",
-      "/comparativas/solista-vs-orquesta",
-      "/comparativas/dj-vs-musica-en-directo",
+      "/fincas",
+      "/comparar",
     ],
   },
   FRIO: {
     priority: 0.6,
     changefreq: "monthly",
     paths: [
-      "/ideas/musica-para-bodas",
-      "/estilos/jazz-acustico",
-      "/estilos/flamenco-de-gala",
-      "/guia/decibelios-eventos",
+      "/bodas",
+      "/artistas",
+      "/blog",
     ],
   },
 };

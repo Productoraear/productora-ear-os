@@ -1,6 +1,6 @@
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
+import { computeListingQualityTier } from '@/lib/providers/listing-quality-tier';
 import {
-  computeWeightedCompletionPct,
   mapSectorToCanonicalVertical,
   type CanonicalVertical,
 } from '@/lib/providers/trojan-horse-schema';
@@ -116,26 +116,40 @@ export function computeProviderAffinityScore(
     Math.round((hasStyleMatch ? 5 : 2) + ((bayesian - 3.5) / 1.5) * 5),
   );
 
-  const galleryCount = Array.isArray(provider.gallery)
-    ? provider.gallery.length
-    : provider.img
-      ? 1
-      : 0;
+  const galleryImages: string[] = [];
+  if (typeof provider.img === 'string' && provider.img.trim().length > 0) {
+    galleryImages.push(provider.img.trim());
+  }
+  if (Array.isArray(provider.gallery)) {
+    for (const img of provider.gallery) {
+      if (typeof img === 'string' && img.trim().length > 0) {
+        galleryImages.push(img.trim());
+      }
+    }
+  }
   const faqsCount =
     provider.faqs && !Array.isArray(provider.faqs)
       ? Object.keys(provider.faqs).length
       : Array.isArray(provider.faqs)
         ? provider.faqs.length
         : 0;
-  const completion = computeWeightedCompletionPct({
-    realPhotosCount: galleryCount,
-    hasStructuredRates:
+  const quality = computeListingQualityTier({
+    id: provider.id,
+    slug: provider.slug,
+    name: provider.name ?? null,
+    category: provider.category ?? null,
+    province: provider.province ?? null,
+    municipality: provider.municipality ?? null,
+    images: galleryImages,
+    structuredRates:
       (typeof provider.basePrice === 'number' && provider.basePrice > 0) ||
       Boolean(provider.price && provider.price !== 'Cotización personalizada') ||
       (Array.isArray(provider.services_list) && provider.services_list.length > 0),
-    answeredFaqsCount: Math.max(faqsCount, provider.description ? 15 : 0),
-    hasActiveCalendar: dateFree,
-    hasVerifiedIdentityAndPhone: Boolean(provider.verified || provider.isClaimed || provider.isPreferred),
+    faqsCount: Math.max(faqsCount, provider.description ? 15 : 0),
+    attributesCount: Array.isArray(provider.services_list) ? provider.services_list.length : 0,
+    calendarActive: dateFree,
+    identityVerified: Boolean(provider.verified || provider.isClaimed || provider.isPreferred),
+    locationVerified: Boolean(provider.province && provider.municipality),
   });
 
   const endorsementBoostPct =
@@ -172,8 +186,8 @@ export function computeProviderAffinityScore(
     qualityStyleScore10,
     endorsementBoostPct,
     distanceKm,
-    completionPct: completion.completionPct,
-    matchmakerEligible: completion.matchmakerEligible,
+    completionPct: quality.score,
+    matchmakerEligible: quality.inMatchmaker,
     explanation: `${scorePct} % afinidad · ${parts.join(', ')}`,
     canonicalVertical: mappedVertical.vertical,
   };

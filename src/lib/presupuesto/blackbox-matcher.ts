@@ -12,6 +12,7 @@ import {
   getCategoryFields,
   type ProviderProfileCategory,
 } from '@/lib/providers/trojan-horse-schema';
+import { getTierAProviderSlugSet } from '@/lib/providers/directory-search-server';
 import { computeTripleEngineSnapshot } from '@/lib/presupuesto/triple-engine-orchestrator';
 import {
   computeAcousticGuidance,
@@ -162,7 +163,12 @@ function getOccasionWeights(
 
 export function matchBlackBoxPack(rawInput: z.input<typeof BlackBoxInputSchema>): BlackBoxPackResult {
   const input = BlackBoxInputSchema.parse(rawInput);
-  const catalog = loadCuratedCatalog().filter((r) => !/100 canciones|agencias? de viajes|fot[oó]grafos?|detalles de boda|gu[ií]a de/i.test(r.name));
+  const tierASlugs = getTierAProviderSlugSet();
+  const catalog = loadCuratedCatalog().filter(
+    (r) =>
+      tierASlugs.has(r.slug) &&
+      !/100 canciones|agencias? de viajes|fot[oó]grafos?|detalles de boda|gu[ií]a de/i.test(r.name),
+  );
   const targetTotalCents = Math.round(input.targetBudgetEur * 100);
   const locationFold = normalizeFold(input.provinceOrLocation);
   const acoustic = computeAcousticGuidance(input.pax, input.isOutdoor);

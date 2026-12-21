@@ -20,6 +20,10 @@ import { prisma } from '@/lib/prisma';
 import { resolvePublicProviderDisplayName } from '@/lib/providers/contact-gate';
 import { projectPublicGeoLocation } from '@/lib/providers/geo-privacy';
 import { evaluateIslandTerritory } from '@/lib/providers/islands-highticket-rules';
+import {
+  computeListingQualityTier,
+  type ListingQualityResult,
+} from '@/lib/providers/listing-quality-tier';
 import { isFreeDirectoryListing } from '@/lib/providers/marketplace-rules';
 import {
   computeWeightedCompletionPct,
@@ -1477,4 +1481,237 @@ export async function lookupRawProviderPhone(slugOrId: string): Promise<string |
   }
 
   return null;
+}
+
+export interface ProviderQualityCandidate {
+  slug?: string | null;
+  id?: string | number | null;
+  name?: string | null;
+  category?: string | null;
+  province?: string | null;
+  municipality?: string | null;
+  address?: string | null;
+  img?: string | null;
+  gallery?: unknown;
+  imageUrls?: unknown;
+  basePrice?: number | null;
+  price?: string | number | null;
+  faqs?: unknown;
+  services_list?: unknown;
+  isClaimed?: boolean;
+  verified?: boolean;
+  isPreferred?: boolean;
+  status?: string | null;
+}
+
+export function evaluateProviderQualityTier(
+  provider: ProviderQualityCandidate,
+): ListingQualityResult {
+  const images: string[] = [];
+  if (typeof provider.img === 'string' && provider.img.trim().length > 0) {
+    images.push(provider.img.trim());
+  }
+  if (Array.isArray(provider.gallery)) {
+    for (const entry of provider.gallery) {
+      if (typeof entry === 'string' && entry.trim().length > 0) {
+        images.push(entry.trim());
+      }
+    }
+  }
+  if (Array.isArray(provider.imageUrls)) {
+    for (const entry of provider.imageUrls) {
+      if (typeof entry === 'string' && entry.trim().length > 0) {
+        images.push(entry.trim());
+      }
+    }
+  }
+
+  const faqsCount =
+    provider.faqs && typeof provider.faqs === 'object'
+      ? Array.isArray(provider.faqs)
+        ? provider.faqs.length
+        : Object.keys(provider.faqs as Record<string, unknown>).length
+      : 0;
+  const attributesCount = Array.isArray(provider.services_list) ? provider.services_list.length : 0;
+
+  const hasStructuredRates =
+    (typeof provider.basePrice === 'number' && Number.isFinite(provider.basePrice) && provider.basePrice > 0) ||
+    Boolean(
+      provider.price !== null &&
+        provider.price !== undefined &&
+        String(provider.price).trim().length > 0 &&
+        !/consultar|personalizada/i.test(String(provider.price)),
+    );
+
+  return computeListingQualityTier({
+    id: provider.id ?? undefined,
+    slug: provider.slug ?? undefined,
+    name: provider.name ?? null,
+    category: provider.category ?? null,
+    province: provider.province ?? null,
+    municipality: provider.municipality ?? null,
+    images,
+    structuredRates: hasStructuredRates,
+    faqsCount,
+    attributesCount,
+    calendarActive: Boolean(
+      provider.isClaimed || provider.verified || provider.isPreferred || provider.status === 'ACTIVE',
+    ),
+    identityVerified: Boolean(provider.verified || provider.isClaimed || provider.isPreferred),
+    locationVerified: Boolean(provider.province && (provider.municipality || provider.address)),
+  });
+}
+
+let cachedTierASlugs: string[] | null = null;
+
+export function loadAllTierAProviderSlugs(): string[] {
+  if (cachedTierASlugs !== null) return cachedTierASlugs;
+  const found = new Set<string>();
+  try {
+    const dir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'data', 'providers');
+    if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+      cachedTierASlugs = [];
+      return cachedTierASlugs;
+    }
+    const files = fs
+      .readdirSync(/*turbopackIgnore: true*/ dir)
+      .filter((name) => name.endsWith('.json') && !name.includes('manifest') && !name.includes('index'));
+    for (const file of files) {
+      const fullPath = path.join(/*turbopackIgnore: true*/ dir, file);
+      const parsed = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ fullPath, 'utf8')) as unknown;
+      const items = Array.isArray(parsed)
+        ? parsed
+        : typeof parsed === 'object' && parsed !== null && Array.isArray((parsed as { providers?: unknown[] }).providers)
+          ? (parsed as { providers: unknown[] }).providers
+          : typeof parsed === 'object' && parsed !== null && Array.isArray((parsed as { items?: unknown[] }).items)
+            ? (parsed as { items: unknown[] }).items
+            : [];
+      for (const raw of items) {
+        if (typeof raw !== 'object' || raw === null) continue;
+        const p = raw as ProviderQualityCandidate;
+        const slug = typeof p.slug === 'string' ? p.slug.trim() : '';
+        if (!slug || slug.startsWith('prov-')) continue;
+        if (evaluateProviderQualityTier(p).inSitemap) {
+          found.add(slug);
+        }
+      }
+    }
+  } catch {
+    return [];
+  }
+  cachedTierASlugs = [...found].sort();
+  return cachedTierASlugs;
+}
+
+export function getTierAProviderSlugSet(): ReadonlySet<string> {
+  return new Set(loadAllTierAProviderSlugs());
+}
+
+function normalizeStaticSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+let cachedStaticProviderMap: Map<string, ProviderQualityCandidate> | null = null;
+
+function getStaticProviderMap(): Map<string, ProviderQualityCandidate> {
+  if (cachedStaticProviderMap !== null) return cachedStaticProviderMap;
+  const map = new Map<string, ProviderQualityCandidate>();
+  try {
+    const dir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'data', 'providers');
+    if (fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+      const files = fs
+        .readdirSync(/*turbopackIgnore: true*/ dir)
+        .filter((name) => name.endsWith('.json') && !name.includes('manifest') && !name.includes('index'));
+      for (const file of files) {
+        const fullPath = path.join(/*turbopackIgnore: true*/ dir, file);
+        const parsed = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ fullPath, 'utf8')) as unknown;
+        const items = Array.isArray(parsed)
+          ? parsed
+          : typeof parsed === 'object' && parsed !== null && Array.isArray((parsed as { providers?: unknown[] }).providers)
+            ? (parsed as { providers: unknown[] }).providers
+            : typeof parsed === 'object' && parsed !== null && Array.isArray((parsed as { items?: unknown[] }).items)
+              ? (parsed as { items: unknown[] }).items
+              : [];
+        for (const raw of items) {
+          if (typeof raw !== 'object' || raw === null) continue;
+          const p = raw as ProviderQualityCandidate;
+          if (typeof p.slug === 'string' && p.slug.trim().length > 0) {
+            const key = normalizeStaticSlug(p.slug);
+            if (key && !map.has(key)) map.set(key, p);
+          }
+          if (typeof p.id === 'string' || typeof p.id === 'number') {
+            const idKey = String(p.id).trim().toLowerCase();
+            if (idKey && !map.has(idKey)) map.set(idKey, p);
+          }
+        }
+      }
+    }
+  } catch {
+    // Fail-closed: returns empty map
+  }
+  cachedStaticProviderMap = map;
+  return map;
+}
+
+export function findProviderBySlugStatic(
+  rawSlug: string,
+): { provider: ProviderItem; quality: ListingQualityResult } | null {
+  const clean = rawSlug.trim();
+  if (!clean) return null;
+  const map = getStaticProviderMap();
+  const key = normalizeStaticSlug(clean);
+  const rawRecord = map.get(key) ?? map.get(clean.toLowerCase());
+  if (!rawRecord) return null;
+
+  const quality = evaluateProviderQualityTier(rawRecord);
+  const r = rawRecord as RawProviderRecord;
+  const gallery: string[] = [];
+  if (typeof r.img === 'string' && r.img.trim().length > 0) gallery.push(r.img.trim());
+  if (Array.isArray(r.gallery)) {
+    for (const img of r.gallery) {
+      if (typeof img === 'string' && img.trim().length > 0) gallery.push(img.trim());
+    }
+  }
+  if (Array.isArray(r.imageUrls)) {
+    for (const img of r.imageUrls) {
+      if (typeof img === 'string' && img.trim().length > 0) gallery.push(img.trim());
+    }
+  }
+  const uniqueGallery = Array.from(new Set(gallery));
+
+  const provider: ProviderItem = {
+    id: r.id ?? key,
+    slug: typeof r.slug === 'string' && r.slug.trim().length > 0 ? r.slug.trim() : key,
+    name: typeof r.name === 'string' && r.name.trim().length > 0 ? r.name.trim() : key,
+    category: typeof r.category === 'string' ? r.category : 'Servicios',
+    province: typeof r.province === 'string' ? r.province : '',
+    municipality: typeof r.municipality === 'string' ? r.municipality : '',
+    description:
+      typeof r.description === 'string' && r.description.trim().length > 0
+        ? sanitizeFreeTextContact(r.description)
+        : typeof r.description_full === 'string'
+          ? sanitizeFreeTextContact(r.description_full)
+          : '',
+    price:
+      typeof r.price === 'string' || typeof r.price === 'number'
+        ? String(r.price)
+        : typeof r.priceLabel === 'string'
+          ? r.priceLabel
+          : 'Consultar',
+    img: uniqueGallery[0] ?? '',
+    gallery: uniqueGallery,
+    rating: typeof r.rating === 'number' ? r.rating : undefined,
+    reviews: typeof r.reviews === 'number' ? r.reviews : typeof r.reviewsCount === 'number' ? r.reviewsCount : undefined,
+    verified: Boolean(r.verified),
+    isClaimed: Boolean(r.isClaimed),
+    isPreferred: Boolean(r.isPreferred),
+    phone: CENTRALITA_EAR_OS,
+  };
+
+  return { provider, quality };
 }
