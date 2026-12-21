@@ -549,7 +549,7 @@ Responde de forma ejecutiva y concisa.`;
                     {selectedProvider.has_real_phone && selectedProvider.phone ? (
                       <>
                         <a
-                          href={`tel:${selectedProvider.phone}`}
+                          href={`tel:${selectedProvider.phone.replace(/[^\d+]/g, '')}`}
                           className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold flex items-center gap-2 shadow-lg shadow-emerald-950/50 transition-colors"
                         >
                           <PhoneCall className="w-4 h-4" />

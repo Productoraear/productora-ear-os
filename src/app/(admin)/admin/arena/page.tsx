@@ -188,6 +188,9 @@ function AdminArenaDashboardContent(): React.ReactElement {
       {/* CABECERA */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
         <div>
+          <span className="inline-flex mb-2 px-2 py-0.5 rounded border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[10px] font-mono font-bold uppercase text-[#FFEEC8]">
+            SIMULADOR / PROYECCIÓN · Elo K=32 local
+          </span>
           <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase mb-1">
             <Swords className="w-4 h-4" /> EAR OS ARENA (ARENA.AI PROTOCOL)
           </div>

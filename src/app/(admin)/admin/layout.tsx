@@ -23,6 +23,8 @@ import type { AdminMetric } from '@/lib/admin/metrics-provenance';
 import {
   AJUSTE_PREVENTIVO_B2G_EUR,
   DEPOSITO_STRIPE_EUR,
+  LOGISTICA_EUR_PER_KM,
+  SOLISTA_KM_INCLUIDOS,
   SPLIT_SOBERANO,
   TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
@@ -457,7 +459,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                 </button>
               </div>
               <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-                <strong>En lenguaje claro:</strong> Estás en <strong>{pageTitle}</strong> ({pageSubtitle}). Aquí controlas la operación sin depender de programadores. Recuerda la regla de oro del sistema: el <strong>Hub Méntrida (350 € base + 0,50 €/km &gt; 50 km)</strong> aplica exclusivamente a <strong>Edwin Agudelo</strong>; todos los demás proveedores calculan tarifas y distancias desde su propia sede registrada con <strong>Match Bilateral de Expectativas</strong>.
+                <strong>En lenguaje claro:</strong> Estás en <strong>{pageTitle}</strong> ({pageSubtitle}). Aquí controlas la operación sin depender de programadores. Recuerda la regla de oro del sistema: el <strong>Hub Méntrida ({TARIFA_BASE_SOLISTA_EUR.toFixed(0)} € base + {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km &gt; {SOLISTA_KM_INCLUIDOS} km)</strong> aplica exclusivamente a <strong>Edwin Agudelo</strong>; todos los demás proveedores calculan tarifas y distancias desde su propia sede registrada con <strong>Match Bilateral de Expectativas</strong>.
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <Link

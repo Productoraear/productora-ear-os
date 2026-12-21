@@ -194,7 +194,7 @@ export const CEO_OPERATIONAL_DIMENSIONS: readonly CeoOperationalDimension[] = Ob
     label: 'Gobernanza & SRE',
     roleTag: 'SYSTEM ARCHITECTURE',
     badge: 'SENTINEL SSOT',
-    summary: 'Centinela cefa76c2..., arnés 22 compuertas, Blast Radius AST.',
+    summary: `Centinela ${SENTINEL_HASH_SSOT.slice(0, 8)}..., arnés 22 compuertas, Blast Radius AST.`,
     description: 'Custodia constitucional del repositorio, verificación mecánica reproducible, radio de impacto transitivo y cero deuda técnica.',
     canonicalRuleIds: [2, 3, 4, 10, 50, 93, 94, 96, 99, 100],
     canonicalInvariants: [

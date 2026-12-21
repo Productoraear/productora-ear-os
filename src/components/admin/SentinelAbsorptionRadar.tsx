@@ -138,7 +138,7 @@ export default function SentinelAbsorptionRadar() {
           >
             {scan ? scan.pending : '—'}
           </div>
-          <p className="text-[11px] text-zinc-500 mt-1 font-mono">en H:\ pendientes de absorción</p>
+          <p className="text-[11px] text-zinc-500 mt-1 font-mono">en archivo local pendientes de absorción</p>
         </div>
 
         <div
@@ -352,7 +352,7 @@ export default function SentinelAbsorptionRadar() {
       >
         <p className="text-xs text-zinc-500 font-mono text-center sm:text-left">
           Mueve documentos ligeros a{' '}
-          <span className="text-zinc-300">H:\ARCHIVO_HISTORICO_EAR\ABSORBIDOS_COMPLETOS\</span>{' '}
+          <span className="text-zinc-300">ARCHIVO_HISTORICO_EAR/ABSORBIDOS_COMPLETOS/</span>{' '}
           y libera el repo Git.
         </p>
         <div className="flex gap-3">

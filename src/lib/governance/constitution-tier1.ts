@@ -9,7 +9,9 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-export const SENTINEL_HASH_SSOT = 'cefa76c2c6a3f92f57acf74f654932c02bf66774502102cb4f932520aaa64b2b';
+import { KNOWN_GOOD_SSOT_HASH } from '@/lib/security/ssotIntegrityGuard';
+
+export const SENTINEL_HASH_SSOT = KNOWN_GOOD_SSOT_HASH;
 
 export interface BusinessFrontDefinition {
   readonly id: string;
@@ -108,7 +110,7 @@ export interface Tier1HealthReport {
  * Verifica la integridad criptográfica del Centinela SSOT.
  */
 export function verifySentinelIntegrity(candidateHash: string = SENTINEL_HASH_SSOT): boolean {
-  return candidateHash === 'cefa76c2c6a3f92f57acf74f654932c02bf66774502102cb4f932520aaa64b2b';
+  return candidateHash === KNOWN_GOOD_SSOT_HASH;
 }
 
 /**

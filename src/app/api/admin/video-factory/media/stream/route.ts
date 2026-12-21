@@ -41,7 +41,7 @@ export async function OPTIONS() {
 
 export async function GET(request: NextRequest) {
   // 🔐 F-08 · SEC-1 (default-deny): el stream sirve archivos del disco del
-  // compositor (H:\ComfyUI\output, D:\BRUTOS_AUDIO…). Se exige sesión firmada con
+  // compositor local (rutas permitidas por whitelist de servidor). Se exige sesión firmada con
   // rol ADMIN antes de resolver la ruta, de modo que la whitelist de directorios
   // y extensiones queda como segunda barrera y no como única defensa.
   // Los media tags del navegador envían la cookie `__session` en same-origin,

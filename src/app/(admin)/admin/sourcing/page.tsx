@@ -19,6 +19,13 @@ import initialLeads from '@/data/sourcing/vimume_senior_leads.json';
 import { BudgetMatrix } from './components/BudgetMatrix';
 import { MetricProvenanceBadge } from '@/components/admin/MetricProvenanceBadge';
 import { staticMetric } from '@/lib/admin/metrics-provenance';
+import { LOGISTICA_EUR_PER_KM, SOLISTA_KM_INCLUIDOS } from '@/lib/constants/ear-os-ssot';
+
+function toSafeTelHref(raw: string): string | null {
+  const cleaned = raw.split(';')[0].trim().replace(/[^\d+]/g, '');
+  if (cleaned.replace(/\D/g, '').length < 9) return null;
+  return `tel:${cleaned}`;
+}
 
 interface Lead {
   id: string;
@@ -223,7 +230,7 @@ export default function SourcingHubPage() {
             <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Radio Km 0 (&lt;50 km)</span>
+                  <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Radio Km 0 (&lt;{SOLISTA_KM_INCLUIDOS} km)</span>
                   <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-105 transition-transform">
                     <MapPin className="w-4 h-4" />
                   </div>
@@ -325,7 +332,7 @@ export default function SourcingHubPage() {
               {[
                 { id: 'TODOS', label: 'Todos los Centros' },
                 { id: 'VERIFICADOS', label: '✓ Solo Teléfonos Verificados' },
-                { id: 'CERO_KM', label: '0 € Km (<50 km)' },
+                { id: 'CERO_KM', label: `0 € Km (<${SOLISTA_KM_INCLUIDOS} km)` },
                 { id: 'RESIDENCIAS', label: 'Residencias' },
                 { id: 'CENTROS_DIA', label: 'Centros de Día' },
                 { id: 'JUBILADOS', label: 'Hogares del Jubilado' }
@@ -392,7 +399,7 @@ export default function SourcingHubPage() {
                           {lead.distancia_km <= 50 ? (
                             <span className="text-emerald-400 font-bold">{lead.distancia_km} km (0 € Km)</span>
                           ) : (
-                            <span className="text-zinc-400">{lead.distancia_km} km (+{((lead.distancia_km - 50) * 1.5).toFixed(0)}€)</span>
+                            <span className="text-zinc-400">{lead.distancia_km} km (+{Math.max(0, Math.round((lead.distancia_km - SOLISTA_KM_INCLUIDOS) * LOGISTICA_EUR_PER_KM))}€)</span>
                           )}
                         </div>
                       </td>
@@ -407,16 +414,23 @@ export default function SourcingHubPage() {
 
                             if (isReal) {
                               const dialNumber = rawPhone.split(';')[0].trim();
+                              const telHref = toSafeTelHref(dialNumber);
                               return (
                                 <div className="flex items-center gap-1.5">
-                                  <a
-                                    href={`tel:${dialNumber.replace(/\s+/g, '')}`}
-                                    className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold font-mono text-xs flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.3)] transition"
-                                    title="Llamar a línea verificada"
-                                  >
-                                    <PhoneCall className="w-3.5 h-3.5" />
-                                    <span>{dialNumber}</span>
-                                  </a>
+                                  {telHref ? (
+                                    <a
+                                      href={telHref}
+                                      className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold font-mono text-xs flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.3)] transition"
+                                      title="Llamar a línea verificada"
+                                    >
+                                      <PhoneCall className="w-3.5 h-3.5" />
+                                      <span>{dialNumber}</span>
+                                    </a>
+                                  ) : (
+                                    <span className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-400 font-mono text-xs">
+                                      Teléfono inválido
+                                    </span>
+                                  )}
                                   <button
                                     onClick={() => handleCopyPhone(dialNumber)}
                                     className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white"

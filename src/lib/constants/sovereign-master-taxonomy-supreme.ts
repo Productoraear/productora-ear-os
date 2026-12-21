@@ -22,7 +22,9 @@ export interface SovereignMasterCategory {
   }[];
 }
 
-export const SOVEREIGN_TOTAL_PUBLISHABLE_PROVIDERS = 13094;
+import { PROVIDERS_GRAND_TOTAL } from '@/lib/constants/providers-manifest';
+
+export const SOVEREIGN_TOTAL_PUBLISHABLE_PROVIDERS = PROVIDERS_GRAND_TOTAL;
 
 export const SOVEREIGN_MASTER_TAXONOMY_SUPREME: readonly SovereignMasterCategory[] = Object.freeze([
   // 1. ESPACIOS & FINCAS

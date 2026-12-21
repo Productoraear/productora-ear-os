@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/security/adminGuard';
+import { PROVIDERS_GRAND_TOTAL } from '@/lib/constants/providers-manifest';
+import { KNOWN_GOOD_SSOT_HASH } from '@/lib/security/ssotIntegrityGuard';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 
 export interface DiagnosticProbe {
   readonly id: string;
@@ -59,9 +62,15 @@ export async function GET(req: Request) {
     process.env.NEXT_PUBLIC_BUILD_SHA ||
     'local-dev';
 
+  const missingEnv: string[] = [];
+  if (!process.env.STRIPE_SECRET_KEY) missingEnv.push('STRIPE_SECRET_KEY');
+  if (!process.env.FIREBASE_ADMIN_PROJECT_ID) missingEnv.push('FIREBASE_ADMIN_PROJECT_ID');
   const whatsappConfigured = Boolean(
     process.env.WHATSAPP_VERIFY_TOKEN && process.env.WHATSAPP_APP_SECRET,
   );
+  if (!process.env.WHATSAPP_VERIFY_TOKEN) missingEnv.push('WHATSAPP_VERIFY_TOKEN');
+  if (!process.env.WHATSAPP_APP_SECRET) missingEnv.push('WHATSAPP_APP_SECRET');
+
   const stripeConfigured = Boolean(process.env.STRIPE_SECRET_KEY);
 
   const tierA = report?.catalog?.after?.A ?? null;
@@ -78,12 +87,12 @@ export async function GET(req: Request) {
       id: 'health-money-prod',
       title: 'Sonda 1 · Salud, Dinero y Producción',
       description:
-        'Comprueba la versión activa desplegada y la disponibilidad de la configuración de cobro.',
+        'Comprueba la versión activa desplegada, sello SSOT vigente y disponibilidad de Stripe.',
       status: stripeConfigured ? 'ok' : 'warn',
-      value: `SHA ${String(buildSha).slice(0, 8)}`,
+      value: `SHA ${String(buildSha).slice(0, 8)} · SSOT ${KNOWN_GOOD_SSOT_HASH.slice(0, 8)}`,
       detail: stripeConfigured
         ? 'Pasarela Stripe configurada · contratos de pago verificados.'
-        : 'Sin clave Stripe en este entorno local · pendiente en producción.',
+        : 'Falta STRIPE_SECRET_KEY en este entorno · configurar en Coolify.',
     },
     {
       id: 'catalog-quality-contact-gate',
@@ -91,25 +100,26 @@ export async function GET(req: Request) {
       description:
         'Fichas indexables en Google (Tier A) frente a catálogo en revisión y protección de datos personales.',
       status:
-        report === null ? 'pending' : piiLeaks === 0 && (tierA ?? 0) > 0 ? 'ok' : 'warn',
+        report === null ? 'warn' : piiLeaks === 0 && (tierA ?? 0) > 0 ? 'ok' : 'warn',
       value:
-        tierA !== null ? `A: ${tierA} · B: ${tierB ?? 0} · C: ${tierC ?? 0}` : 'Sin lectura',
+        tierA !== null
+          ? `A: ${tierA} · B: ${tierB ?? 0} · C: ${tierC ?? 0}`
+          : `${PROVIDERS_GRAND_TOTAL.toLocaleString('es-ES')} en manifiesto`,
       detail:
         report === null
-          ? 'Pendiente de ejecutar scripts/harvest_unified_bodas_and_rates.mjs.'
+          ? 'Sin reporte local unified_harvest_report.json (conteo leído del manifiesto real en disco).'
           : `Fugas de contacto/emails detectadas: ${piiLeaks ?? 0}.`,
     },
     {
       id: 'centralita-11888',
       title: 'Sonda 3 · Embudo Centralita 11888',
-      description:
-        'Proveedores sin tarifa pública listos para captación telefónica (+34 693 693 048) y propuesta de mejora.',
+      description: `Proveedores sin tarifa pública listos para captación telefónica (${CENTRALITA_EAR_OS}) y propuesta de mejora.`,
       status: centralitaCount !== null ? 'ok' : 'pending',
       value: centralitaCount !== null ? `${centralitaCount} fichas` : 'Sin lectura',
       detail:
         centralitaCount !== null
           ? 'Canalizadas a la Centralita EAR OS sin exponer teléfonos privados.'
-          : 'Sin lectura / Pendiente de ejecutar el reporte unificado.',
+          : 'Sin lectura / Pendiente de ejecutar scripts/harvest_unified_bodas_and_rates.mjs.',
     },
     {
       id: 'harvest-sitemaps',
@@ -128,10 +138,10 @@ export async function GET(req: Request) {
       description:
         'Estado de las rutas clave de presupuesto, salud y webhook de WhatsApp Business.',
       status: whatsappConfigured ? 'ok' : 'warn',
-      value: whatsappConfigured ? 'WhatsApp OK' : 'WhatsApp pendiente',
+      value: whatsappConfigured ? 'WhatsApp OK' : 'Revisar variables',
       detail: whatsappConfigured
         ? 'Webhook WhatsApp configurado · /api/health y /presupuesto operativos.'
-        : 'Faltan variables de WhatsApp en este entorno (verificar en Coolify).',
+        : `Faltan variables: ${missingEnv.join(', ')} (verificar en Coolify).`,
     },
   ];
 
@@ -139,6 +149,7 @@ export async function GET(req: Request) {
     ok: true,
     checkedAt: new Date().toISOString(),
     durationMs: Date.now() - startedAt,
+    missingEnv,
     probes,
   });
 }

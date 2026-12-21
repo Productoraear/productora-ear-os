@@ -14,13 +14,13 @@ const Body = z.object({ items: z.array(Item).min(1) });
 
 export async function GET(req: Request) {
   const a = await requireAdmin(req);
-  if (a instanceof Response) return a;
+  if (!a.ok) return a.response;
   return NextResponse.json({ canEdit: true });
 }
 
 export async function POST(req: Request) {
   const a = await requireAdmin(req);
-  if (a instanceof Response) return a;
+  if (!a.ok) return a.response;
   const p = Body.safeParse(await req.json().catch(() => null));
   if (!p.success) return NextResponse.json({ error: "Datos invalidos" }, { status: 400 });
   const h = 'export interface GaleriaFotoSeo { readonly src: string; readonly title: string; readonly alt: string; readonly span?: 1 | 2; readonly focal?: "top" | "center" | "bottom"; readonly hidden?: boolean; readonly caption?: string; readonly keywords?: string; }\n';

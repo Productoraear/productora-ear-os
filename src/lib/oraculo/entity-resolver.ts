@@ -9,6 +9,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
+import { KNOWN_GOOD_SSOT_HASH } from '@/lib/security/ssotIntegrityGuard';
 import {
   TARIFA_BASE_SOLISTA_EUR,
   TARIFA_ESTANDAR_SOLISTA_EUR,
@@ -46,7 +47,7 @@ export const GLOBAL_SYSTEM_INVARIANTS: GlobalSystemInvariants = Object.freeze({
   limiteB2gLegalEur: LIMITE_B2G_LCSP_EUR,
   costeAlergenosEur: 0.0,
   limiteAcusticoLegalDb: LIMITE_SPL_DB,
-  sha256ConstitutionalHash: 'cefa76c2c6a3f92f57acf74f654932c02bf66774502102cb4f932520aaa64b2b',
+  sha256ConstitutionalHash: KNOWN_GOOD_SSOT_HASH,
 });
 
 /**

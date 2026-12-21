@@ -248,7 +248,7 @@ function WhatsAppDispatchContent(): ReactNode {
 
         <div className="flex items-center gap-3">
           <a
-            href={`tel:${CENTRAL_PHONE}`}
+            href={`tel:${CENTRAL_PHONE.replace(/[^\d+]/g, '')}`}
             className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 flex items-center gap-2 transition-all"
           >
             <PhoneCall size={14} className="text-[#FFEEC8]" />

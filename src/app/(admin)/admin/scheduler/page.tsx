@@ -145,9 +145,12 @@ export default function AdminSchedulerPage(): React.JSX.Element {
       {/* ───────────────────────────────────────────────────────────────────── */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8] mb-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#FFEEC8] mb-1">
             <Calendar className="w-3.5 h-3.5" />
             <span>ORQUESTADOR AUTÓNOMO QRONOS · VAMPIRE RAG ENGINE</span>
+            <span className="px-2 py-0.5 rounded border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[10px] font-bold uppercase text-[#FFEEC8]">
+              SIMULADOR / PROYECCIÓN
+            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black font-syne text-white tracking-tight flex items-center gap-3">
             Programador y Despacho Multi-Agente

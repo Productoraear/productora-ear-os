@@ -200,7 +200,7 @@ export default function DirectoryPanel({ enabled, context, onSelectContext }: Di
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href={`tel:${CENTRALITA_TEL}`}
+            href={`tel:${CENTRALITA_TEL.replace(/[^\d+]/g, '')}`}
             className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#FFEEC8] px-3 text-[11px] font-bold text-black hover:bg-[#d8a40f]"
           >
             Llamar

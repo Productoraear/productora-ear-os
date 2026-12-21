@@ -134,6 +134,9 @@ export default function AdminCalibratorProxyPage(): React.ReactElement {
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[10px] font-mono text-[#FFEEC8] font-bold uppercase mb-3">
             🎛️ Gestión Delegada · Catálogo de Iluminación 2026
           </div>
+          <span className="ml-2 inline-flex px-2 py-0.5 rounded border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[10px] font-mono font-bold uppercase text-[#FFEEC8]">
+            SIMULADOR / PROYECCIÓN
+          </span>
           <h1 className="text-3xl sm:text-4xl font-black font-syne text-white tracking-tight">
             Calibrador de Proveedores &amp; Catálogo
           </h1>

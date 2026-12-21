@@ -53,7 +53,7 @@ export function SentinelErrorFallback({
             </div>
             <p className="text-xs font-mono text-zinc-400 leading-relaxed">
                 El motor bare-metal no pudo inicializar la telemetría en vivo. Los archivos en{' '}
-                <span className="text-zinc-300">H:\</span> permanecen intactos y no se ha consumido ningún
+                <span className="text-zinc-300">el archivo local</span> permanecen intactos y no se ha consumido ningún
                 token de API.
             </p>
             {error.digest ? (

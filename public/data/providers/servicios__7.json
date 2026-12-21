@@ -10676,39 +10676,6 @@
     "contact_ready": true
   },
   {
-    "id": "k-caf58a655a74",
-    "name": "Inicio",
-    "slug": "inicio-madrid",
-    "category": "servicios",
-    "province": "Madrid",
-    "phone": "+34 634 936 909",
-    "telephone": "+34 634 936 909",
-    "phone_kind": "MOVIL",
-    "has_real_phone": true,
-    "hasDirectPhone": true,
-    "verified": true,
-    "img": "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200",
-    "gallery": [
-      "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200",
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
-    ],
-    "imageUrls": [
-      "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200",
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
-    ],
-    "description": "Descubre recetas, inspiración para tu hogar, recomendaciones de estilo y otras ideas que probar.",
-    "description_full": "Descubre recetas, inspiración para tu hogar, recomendaciones de estilo y otras ideas que probar.",
-    "services_list": [
-      "Servicio Homologado S-Class",
-      "Atención Personalizada",
-      "Garantía de Contratación EAR",
-      "Cobertura RC 1.000.000 €"
-    ],
-    "source": "ssot",
-    "contact_ready": true,
-    "legacySlug": "prov-51"
-  },
-  {
     "id": "v-40012",
     "vendorId": "40012",
     "name": "La Couture",
@@ -11015,36 +10982,6 @@
       "Atención Personalizada",
       "Garantía de Contratación EAR",
       "Cobertura RC 1.000.000 €"
-    ],
-    "source": "ssot",
-    "contact_ready": true
-  },
-  {
-    "id": "k-6f3f2ddfae3e",
-    "name": "Privacy",
-    "slug": "prov-slug-privacy",
-    "category": "servicios",
-    "province": "Madrid",
-    "phone": "725597216",
-    "telephone": "725597216",
-    "phone_kind": "MOVIL",
-    "has_real_phone": true,
-    "hasDirectPhone": true,
-    "verified": true,
-    "img": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
-    "gallery": [
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
-    ],
-    "imageUrls": [
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
-    ],
-    "description": "Get a quick overview of our Privacy policies and learn how OneTrust uses your data and respects your privacy.",
-    "description_full": "Get a quick overview of our Privacy policies and learn how OneTrust uses your data and respects your privacy.",
-    "services_list": [
-      "Cobertura Completa del Evento",
-      "Reportaje Vídeo 4K y Drone",
-      "Galería Digital HD Privada",
-      "Sesión Preboda / Postboda"
     ],
     "source": "ssot",
     "contact_ready": true

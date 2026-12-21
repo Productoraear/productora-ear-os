@@ -148,9 +148,14 @@ function JourneyHeatmapContent(): ReactNode {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-syne tracking-tight text-white uppercase">
-            CUSTOMER JOURNEY HEATMAP S-CLASS
-          </h1>
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <h1 className="text-2xl sm:text-3xl font-bold font-syne tracking-tight text-white uppercase">
+              CUSTOMER JOURNEY HEATMAP S-CLASS
+            </h1>
+            <span className="px-2 py-0.5 rounded border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[10px] font-mono font-bold uppercase text-[#FFEEC8]">
+              SIMULADOR / PROYECCIÓN
+            </span>
+          </div>
           <p className="text-xs font-mono text-zinc-400 mt-1">
             Validación de la regla de oro: Leads HOT capturados en <span className="text-[#FFEEC8]">≤3 clics y ≤45 segundos</span> con depósito Price-Lock SHA-256
           </p>

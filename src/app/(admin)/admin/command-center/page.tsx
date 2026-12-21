@@ -131,7 +131,7 @@ const TOOLS: ToolCard[] = [
     category: 'INTELLIGENCE',
     icon: Layers,
     tag: 'ZTM KNOWLEDGE',
-    description: 'Generador de enlaces atómicos y catálogos visuales en Markdown hacia H:\\00_PRODUCTORA_EAR\\EAR_ABSORBED_VAULT.',
+    description: 'Generador de enlaces atómicos y catálogos visuales en Markdown hacia el archivo local EAR_ABSORBED_VAULT.',
     actionType: 'TRIGGER',
     localPath: 'INDEXADOR_MAESTRO_OBSIDIAN.bat',
     status: 'ACTIVE',

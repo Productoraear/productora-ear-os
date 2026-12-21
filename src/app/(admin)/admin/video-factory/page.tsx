@@ -127,7 +127,7 @@ export default function VideoFactoryProDashboard() {
     }
   };
 
-  // 6. FastH3 Outputs (H:\ComfyUI\output)
+  // 6. FastH3 Outputs (almacenamiento local ComfyUI configurado por entorno)
   const [fasth3Outputs, setFasth3Outputs] = useState<FastH3OutputFile[]>([]);
   const [isLoadingOutputs, setIsLoadingOutputs] = useState(false);
 

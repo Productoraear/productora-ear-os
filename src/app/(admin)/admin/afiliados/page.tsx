@@ -177,7 +177,11 @@ export default function AfiliadosAdminCatminPage() {
       const res = await fetch('/api/affiliates/v2/list');
       const data = await res.json();
       if (data.success && Array.isArray(data.affiliates)) {
-        setAffiliates(data.affiliates);
+        const isTestGarbage = (a: AffiliateItem) => {
+          const hay = `${a.affiliateCode} ${a.companyName ?? ''} ${a.name ?? ''} ${a.email}`.toLowerCase();
+          return /fgafdsgf|ear-fgafdsgf|asdfgh|qwerty|test-garbage/.test(hay);
+        };
+        setAffiliates(data.affiliates.filter((a: AffiliateItem) => !isTestGarbage(a)));
       } else {
         setAffiliates([]);
       }

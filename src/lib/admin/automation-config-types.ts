@@ -329,7 +329,7 @@ export const CANONICAL_AUTOMATIONS: AutomationTaskItem[] = [
     department: 'DEP_07_DEVSECOPS',
     departmentName: 'Dirección de Tecnología, SRE & Autocura',
     name: 'Rotador Secretos & SSOT Hash Integrity',
-    description: 'Vigilancia criptográfica de la Zona Cero SHA-256 cefa76c2...',
+    description: 'Vigilancia criptográfica de la Zona Cero SHA-256 cce29f65...',
     enabled: true,
     hitlAutonomyLevel: 90
   },

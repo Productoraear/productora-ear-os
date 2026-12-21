@@ -197,7 +197,7 @@ export async function POST(
     if (!fs.existsSync(workflowPath)) {
       return jsonResponse<ErrorResponse>(
         {
-          error: `Plantilla oficial ${WORKFLOW_FILE} no encontrada en H:\\ComfyUI.`,
+          error: `Plantilla oficial ${WORKFLOW_FILE} no encontrada en el directorio de ComfyUI configurado.`,
         },
         500,
       );
@@ -264,7 +264,7 @@ export async function POST(
     } catch {
       return jsonResponse<ErrorResponse>(
         {
-          error: `ComfyUI no está conectado en ${COMFY_URL}. Ejecuta H:\\ComfyUI\\START_FASTH3_COMFYUI.bat para iniciar el motor.`,
+          error: `ComfyUI no está conectado en ${COMFY_URL}. Inicia el motor local FastH3/ComfyUI (GPU local) para generar vídeo.`,
         },
         503,
       );
