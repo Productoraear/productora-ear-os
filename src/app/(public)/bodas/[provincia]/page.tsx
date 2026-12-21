@@ -6,6 +6,10 @@ import BodasProvinciaLanding from '@/components/bodas/BodasProvinciaLanding';
 
 export const dynamic = 'force-static';
 
+export function generateStaticParams(): Array<{ provincia: string }> {
+  return Object.keys(PROVINCIAS_52_GRAPH).map((provincia) => ({ provincia }));
+}
+
 export async function generateMetadata(props: { params: Promise<{ provincia: string }> }): Promise<Metadata> {
   const { provincia } = await props.params;
   const prov = PROVINCIAS_52_GRAPH[provincia];

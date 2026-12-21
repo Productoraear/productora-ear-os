@@ -25,12 +25,31 @@
  * ════════════════════════════════════════════════════════════════════════════
  */
 
+import { ARTIST_OCCASIONS } from '@/lib/artists/artist-occasions';
+import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
+import { ARTIST_SUBCATEGORIES } from '@/lib/taxonomy/universal-taxonomy-router';
+
+const PROVINCE_KEYS: ReadonlySet<string> = new Set(
+  Object.keys(PROVINCIAS_52_GRAPH).map((key) => key.toLowerCase()),
+);
+const ARTIST_GENRE_KEYS: ReadonlySet<string> = new Set(
+  (ARTIST_SUBCATEGORIES as readonly string[]).map((key) => key.toLowerCase()),
+);
+const ARTIST_OCCASION_KEYS: ReadonlySet<string> = new Set(
+  (ARTIST_OCCASIONS as readonly string[]).map((key) => key.toLowerCase()),
+);
+
 /**
  * Alias exactos: pathname normalizado (minusculas, sin barra final) → destino
  * canonico. El destino puede incluir query (`/proveedores?q=...`), que se
  * fusiona con lo que traiga el visitante sin pisarse.
  */
 export const LEGACY_ROUTE_ALIASES: Readonly<Record<string, string>> = Object.freeze({
+  // — Unificación SEO de rutas clon/cortas (evita 307 del dark-launch gate) —
+  '/arroces': '/catering-de-brasas',
+  '/precios': '/presupuesto',
+  '/dj-para-bodas': '/bodas/dj',
+
   // — Slug legacy del caserío en Derio → ruta canónica definitiva —
   '/otzarreta': '/ezkertza-berria',
   '/restaurante-otzarreta': '/ezkertza-berria',
@@ -209,6 +228,42 @@ export function resolveLegacyRouteAlias(pathname: string): string | null {
     const stripped: string = stripLegacyProviderSuffixes(providerSegment);
     if (stripped.length >= 3) {
       return `/proveedores?q=${encodeURIComponent(stripped.replace(/-/g, ' '))}`;
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Redirecciones canónicas consolidadas en O(1) para evitar inflar `next.config.ts`
+ * por encima de 1.000 rutas custom (RFC-004 · Bloque 2):
+ *   1. `/fincas/{provincia}` -> `/fincas/p/{provincia}`
+ *   2. `/{vertical}/musica/{genero}/{provincia}/{slug}` -> `/{vertical}/musica/{provincia}/{genero}/{slug}`
+ */
+export function resolveCanonicalTaxonomyRedirect(pathname: string): string | null {
+  const clean = String(pathname ?? '').trim().replace(/\/+$/, '');
+  if (!clean || clean === '/') return null;
+
+  const rawSegments = clean.split('/').filter(Boolean);
+  if (rawSegments.length === 2 && rawSegments[0].toLowerCase() === 'fincas') {
+    const prov = rawSegments[1].toLowerCase();
+    if (PROVINCE_KEYS.has(prov)) {
+      return `/fincas/p/${prov}`;
+    }
+  }
+
+  if (rawSegments.length === 5 && rawSegments[1].toLowerCase() === 'musica') {
+    const vertical = rawSegments[0].toLowerCase();
+    const genero = rawSegments[2].toLowerCase();
+    const provincia = rawSegments[3].toLowerCase();
+    const slug = rawSegments[4];
+    if (
+      slug.length > 0 &&
+      ARTIST_OCCASION_KEYS.has(vertical) &&
+      ARTIST_GENRE_KEYS.has(genero) &&
+      PROVINCE_KEYS.has(provincia)
+    ) {
+      return `/${vertical}/musica/${provincia}/${genero}/${slug}`;
     }
   }
 

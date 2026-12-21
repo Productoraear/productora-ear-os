@@ -43,9 +43,19 @@ function normalizeSlugToken(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+function safeDecodeSlug(rawSlug: string): string | null {
+  try {
+    return decodeURIComponent(rawSlug).trim();
+  } catch {
+    return null;
+  }
+}
+
 async function resolveProviderBySlug(rawSlug: string): Promise<ProviderItem | null> {
-  const cleanSlug = decodeURIComponent(rawSlug).trim();
+  const cleanSlug = safeDecodeSlug(rawSlug);
+  if (!cleanSlug) return null;
   const normalizedTarget = normalizeSlugToken(cleanSlug);
+  if (!normalizedTarget) return null;
 
   const byQuery = await searchProvidersServer({
     q: cleanSlug.replace(/-/g, ' '),

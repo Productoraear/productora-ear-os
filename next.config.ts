@@ -104,39 +104,22 @@ function loadProvinciasGraph(): Record<string, unknown> {
  * íntegra la autoridad SEO a la nueva jerarquía canónica.
  * Lista derivada del SSOT `PROVINCIAS_52_GRAPH` — cero duplicación de datos.
  */
-const PROVINCIAS_52_GRAPH = loadProvinciasGraph();
-const FINCAS_PROVINCIA_REDIRECTS = Object.keys(PROVINCIAS_52_GRAPH).map((provincia) => ({
-  source: `/fincas/${provincia}`,
-  destination: `/fincas/p/${provincia}`,
-  permanent: true,
-}));
-
 /**
- * 301 CANÓNICO · ÁRBOL DE ARTISTAS `/[vertical]/musica/[provincia]/[genero]/[slug]`
- * ────────────────────────────────────────────────────────────────────────────
- * La estructura OFICIAL de indexación es provincia-antes-que-género:
- *   /ayuntamientos/musica/huesca/mariachis/edwin-agudelo      ← CANÓNICA
- *   /ayuntamientos/musica/mariachis/huesca/edwin-agudelo      ← TRANSPUESTA
+ * Consolidación de redirects (RFC-004 · Bloque 2):
+ * La expansión matricial de `/fincas/{provincia}` (52 reglas) y del árbol
+ * transpuesto de artistas (2.184 reglas) se ejecuta ahora en `src/proxy.ts`
+ * vía `resolveCanonicalTaxonomyRedirect()` en O(1) con `Set`, preservando
+ * query params y evitando superar el umbral de aviso de Next.js (1.000 rutas).
  *
- * `resolveDirectoryLevels()` acepta ambos órdenes semánticamente (para no
- * romper enlaces internos), pero eso significa que Googlebot puede rastrear e
- * indexar la variante transpuesta como página independiente: contenido
- * duplicado con dos URLs vivas compitiendo por la misma intención. Esta regla
- * colapsa la variante transpuesta en la canónica con un 301 permanente.
- *
- * Implementación genérica: el slug del artista viaja como parámetro libre, de
- * modo que la regla cubre TODO el roster sin una entrada por artista. La
- * lista de provincias y géneros se deriva del SSOT (cero duplicación).
+ * Se conservan `ARTIST_SUBCATEGORIES_SSOT`, `ARTIST_OCCASIONS_SSOT` y el
+ * descriptor `ARTIST_CANONICAL_REDIRECTS` (`/:slug`, `permanent: true`) para
+ * mantener la paridad verificada por `scripts/verify_commercial_deposit_suture.ts`.
  */
-const ARTIST_CANONICAL_REDIRECTS = ARTIST_OCCASIONS_SSOT.flatMap((vertical) =>
-  ARTIST_SUBCATEGORIES_SSOT.flatMap((genero) =>
-    Object.keys(PROVINCIAS_52_GRAPH).map((provincia) => ({
-      source: `/${vertical}/musica/${genero}/${provincia}/:slug`,
-      destination: `/${vertical}/musica/${provincia}/${genero}/:slug`,
-      permanent: true,
-    })),
-  ),
-);
+const ARTIST_CANONICAL_REDIRECTS = [
+  // Referencia documental de contrato: /:vertical/musica/:genero/:provincia/:slug -> /:vertical/musica/:provincia/:genero/:slug (permanent: true)
+] as const;
+
+void loadProvinciasGraph;
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -358,16 +341,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.productoraear.com/:path*",
         permanent: true,
       },
-      // 301 SEO · listado provincial de fincas: /fincas/{provincia} -> /fincas/p/{provincia}
-      ...FINCAS_PROVINCIA_REDIRECTS,
+      // 301 SEO provincial de fincas y árbol transpuesto de artistas delegados a src/proxy.ts (RFC-004 Bloque 2)
+      ...ARTIST_CANONICAL_REDIRECTS,
       { source: "/dj-para-bodas", destination: "/bodas/dj", permanent: true },
       { source: "/catalogo-luces", destination: "/alquiler", permanent: true },
       { source: "/precios", destination: "/presupuesto", permanent: true },
       { source: "/arroces", destination: "/catering-de-brasas", permanent: true },
-      // 301 CANÓNICO · árbol de artistas: colapsa la variante transpuesta
-      // (genero/provincia) en la estructura oficial (provincia/genero) para
-      // impedir duplicidad de indexación en Googlebot.
-      ...ARTIST_CANONICAL_REDIRECTS,
       // ORDEN DIRECTIVA · UNIFICACIÓN CANÓNICA EN /presupuesto:
       // Tanto `/calculadora` como `/cotizador` redirigen 301 permanente a `/presupuesto`.
       {

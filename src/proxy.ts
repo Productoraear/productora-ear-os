@@ -21,14 +21,20 @@
  * LÓGICA DE NEGOCIO: SIN CAMBIOS respecto al `middleware` anterior.
  * ════════════════════════════════════════════════════════════════════════════
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { SCLASS_12_FINCAS_HOMOLOGADAS } from '@/lib/constants/fincas-catalog';
 import {
   resolveVerticalFromHost,
   isPathAllowedForVertical,
   checkVerticalCircuitBreaker,
 } from '@/lib/domains/sovereign-domain-registry';
-import { resolveLegacyRouteAlias } from '@/lib/routing/legacy-route-aliases';
+import {
+  resolveCanonicalTaxonomyRedirect,
+  resolveLegacyRouteAlias,
+} from '@/lib/routing/legacy-route-aliases';
 
 /**
  * EAR OS Proxy (S-Class)
@@ -286,6 +292,91 @@ function hasValidAdminSession(request: NextRequest): boolean {
   return Boolean(token) && ADMIN_ROLES.some((allowed) => role === allowed);
 }
 
+function normalizeProviderSlugToken(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+let cachedProviderSlugs: Set<string> | null = null;
+
+function getKnownProviderSlugs(): Set<string> | null {
+  if (cachedProviderSlugs !== null) return cachedProviderSlugs;
+  try {
+    const dir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'data', 'providers');
+    if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) return null;
+    const files = fs
+      .readdirSync(/*turbopackIgnore: true*/ dir)
+      .filter((name) => name.endsWith('.json') && !name.includes('manifest') && !name.includes('index'));
+    const slugs = new Set<string>([
+      'restaurante-ezkertza-berria',
+      'edwin-agudelo',
+      'dashboard',
+    ]);
+    for (const finca of SCLASS_12_FINCAS_HOMOLOGADAS) {
+      if (finca.slug) slugs.add(normalizeProviderSlugToken(finca.slug));
+    }
+    for (const file of files) {
+      const fullPath = path.join(/*turbopackIgnore: true*/ dir, file);
+      const raw = fs.readFileSync(/*turbopackIgnore: true*/ fullPath, 'utf8');
+      const data = JSON.parse(raw) as unknown;
+      const items = Array.isArray(data)
+        ? data
+        : typeof data === 'object' && data !== null && Array.isArray((data as { providers?: unknown[] }).providers)
+          ? (data as { providers: unknown[] }).providers
+          : typeof data === 'object' && data !== null && Array.isArray((data as { items?: unknown[] }).items)
+            ? (data as { items: unknown[] }).items
+            : [];
+      for (const entry of items) {
+        if (typeof entry !== 'object' || entry === null) continue;
+        const rec = entry as { slug?: unknown; id?: unknown };
+        if (typeof rec.slug === 'string' && rec.slug.trim().length > 0) {
+          slugs.add(normalizeProviderSlugToken(rec.slug));
+        }
+        if (typeof rec.id === 'string' || typeof rec.id === 'number') {
+          const idToken = String(rec.id).trim().toLowerCase();
+          if (idToken.length > 0) slugs.add(idToken);
+        }
+      }
+    }
+    cachedProviderSlugs = slugs;
+    return slugs;
+  } catch {
+    return null;
+  }
+}
+
+function buildProviderNotFoundHtml(): string {
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Ruta no encontrada | Productora EAR</title>
+  <style>
+    body { background: #080807; color: #FFFBF2; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; box-sizing: border-box; }
+    .card { max-width: 520px; width: 100%; background: #11110F; border: 1px solid #2B2A26; border-radius: 2px; padding: 36px; }
+    .eyebrow { font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #FFEEC8; margin: 0 0 12px; }
+    h1 { font-size: 28px; margin: 0 0 12px; color: #FFFBF2; }
+    p { font-size: 14px; line-height: 1.6; color: #BDBAB3; margin: 0 0 24px; }
+    a { display: inline-block; padding: 12px 20px; background: #FFEEC8; color: #080807; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Productora EAR · 404</p>
+    <h1>Proveedor no encontrado</h1>
+    <p>Esta ficha no existe o ha sido retirada del directorio. Explora el catálogo verificado en las 52 provincias.</p>
+    <a href="/proveedores">Ver proveedores</a>
+  </main>
+</body>
+</html>`;
+}
+
 /** Página de geo-restricción (CO) — endurecida y sin dependencias externas. */
 function buildGeoBlockHtml(): string {
   return `<!DOCTYPE html>
@@ -491,7 +582,8 @@ export function proxy(request: NextRequest) {
   //        conocida cae al directorio (`/proveedores`), nunca a un 404.
   //      · `src/app/(public)/proveedores/[slug]/page.tsx` aplica el MISMO
   //        resolutor como defensa en profundidad.
-  const legacyAlias: string | null = resolveLegacyRouteAlias(url.pathname);
+  const legacyAlias: string | null =
+    resolveLegacyRouteAlias(url.pathname) ?? resolveCanonicalTaxonomyRedirect(url.pathname);
   if (legacyAlias !== null) {
     const aliasParts: string[] = legacyAlias.split('?');
     const aliasTarget = new URL(aliasParts[0], request.url);
@@ -550,6 +642,34 @@ export function proxy(request: NextRequest) {
   }
   if (url.pathname === '/servicios/mariachis' || url.pathname === '/artistas/mariachis') {
     return NextResponse.redirect(new URL('/mariachis', request.url), 301);
+  }
+
+  // 5.9. Proveedores dinámicos: emitir HTTP 404 real ANTES del streaming de
+  //      Next.js cuando el slug no existe en el directorio (RFC-004 · Bloque 2).
+  if (url.pathname.startsWith('/proveedores/')) {
+    const segs = url.pathname.split('/').filter(Boolean);
+    if (segs.length === 2) {
+      let decoded: string | null = null;
+      try {
+        decoded = decodeURIComponent(segs[1]).trim();
+      } catch {
+        decoded = null;
+      }
+      const slugToken = decoded ? normalizeProviderSlugToken(decoded) : '';
+      const known = getKnownProviderSlugs();
+      const rawLower = decoded ? decoded.toLowerCase() : '';
+      if (!slugToken || (known !== null && !known.has(slugToken) && !known.has(rawLower))) {
+        return new NextResponse(buildProviderNotFoundHtml(), {
+          status: 404,
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'x-robots-tag': 'noindex, nofollow',
+            'x-ear-vertical': vertical.id,
+            'x-ear-not-found': 'provider-slug-missing',
+          },
+        });
+      }
+    }
   }
 
   // 5.9. Portal del proveedor (Fase 0 · blindaje): sin sesión válida de
