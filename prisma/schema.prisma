@@ -1125,9 +1125,16 @@ model AffiliateProfile {
   commissionRate      Float         @default(10.0)
   isHomologated       Boolean       @default(true)
   isActive            Boolean       @default(true)
-  kycStatus           KycStatus     @default(NOT_REQUIRED)
-  totalSalesGenerated Int           @default(0)
-  createdAt           DateTime      @default(now())
+  kycStatus             KycStatus     @default(NOT_REQUIRED)
+  totalSalesGenerated   Int           @default(0)
+  // RFC-008 · Adenda 8B.1 — 3er Rol (Vendor SaaS)
+  vendorEnabled         Boolean       @default(false)
+  vendorDepositCents    Int           @default(0)
+  minVendorDepositCents Int           @default(5000)
+  depositRequired       Boolean       @default(false)
+  shareSalesMode        String        @default("ALL_AFFILIATES") // DISABLE_ALL | ALL_AFFILIATES | MY_AFFILIATES
+  sponsorAffiliateId    String?
+  createdAt             DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
   ledgers   commissionLedger[]
@@ -2498,10 +2505,19 @@ model AffiliateCampaign {
   cookieDays      Int      @default(90)
   holdHours       Int      @default(48) // Escrow +48h post-evento
   minTier         String   @default("BRONZE")
-  minHealthScore  Int      @default(0)
-  requireKyc      Boolean  @default(false)
-  isActive        Boolean  @default(true)
-  createdAt       DateTime @default(now())
+  minHealthScore      Int      @default(0)
+  requireKyc          Boolean  @default(false)
+  isActive            Boolean  @default(true)
+  // RFC-008 · Adenda 8B.1 — Aprobación, Tarifa SaaS Admin y 5 tipos de tracking
+  vendorId            String?
+  approvalStatus      String   @default("APPROVED") // IN_REVIEW | APPROVED | REJECTED
+  trackingKind        String   @default("SALE") // SALE | PROGRAM_CLICK | GENERAL_CLICK | ACTION_PPL | NETWORK_MLM
+  adminSaleFeeType    String   @default("PERCENT_BPS") // PERCENT_BPS | FIXED_CENTS
+  adminSaleFeeValue   Int      @default(0)
+  adminClickAllow     String   @default("UNIQUE") // UNIQUE | MULTIPLE
+  adminClickBatchSize Int      @default(10)
+  adminClickFeeCents  Int      @default(0)
+  createdAt           DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
   @@index([vertical, isActive], name: "idx_aff_campaign_vertical_active")

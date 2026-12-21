@@ -37,10 +37,12 @@ import {
   filterMassPayEligible,
   type MassPayCandidate,
 } from '@/lib/affiliates/affiliate-pro-tools';
+import AffiliateVendorSaasTab from './AffiliateVendorSaasTab';
 
 type TabId =
   | 'resumen'
   | 'partners'
+  | 'proveedores-saas'
   | 'campanas'
   | 'deeplinks'
   | 'creatividades'
@@ -51,6 +53,7 @@ type TabId =
 const TABS: readonly { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'resumen', label: 'Resumen & Copiloto IA', icon: Bot },
   { id: 'partners', label: 'Partners (25+ campos)', icon: Users },
+  { id: 'proveedores-saas', label: 'Proveedores SaaS & Depósitos', icon: Sparkles },
   { id: 'campanas', label: 'Campañas & Reglas', icon: Sparkles },
   { id: 'deeplinks', label: 'Cupones, Deep Links & QR', icon: Link2 },
   { id: 'creatividades', label: 'Creatividades & WA', icon: Megaphone },
@@ -498,6 +501,9 @@ export default function AffiliateOsProConsole(): React.JSX.Element {
           </div>
         </div>
       )}
+
+      {/* TAB 2B · PROVEEDORES SAAS & DEPÓSITOS (ADENDA 8B.1) */}
+      {activeTab === 'proveedores-saas' && <AffiliateVendorSaasTab />}
 
       {/* TAB 3 · CAMPAÑAS & REGLAS */}
       {activeTab === 'campanas' && (
