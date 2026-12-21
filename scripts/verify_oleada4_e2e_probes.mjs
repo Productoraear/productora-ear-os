@@ -148,7 +148,7 @@ async function run() {
 
   // 2. Tier A / B / C probes
   const tierASlug = 'alba-pifarre-lleida';
-  const tierBSlug = 'finca-los-sauces-denire-eventos-45446';
+  const tierBSlug = 'bsound-44702';
   const tierCSlug = '42-street-restaurante-95849';
 
   const rA = await rawGet(`/proveedores/${tierASlug}`);
